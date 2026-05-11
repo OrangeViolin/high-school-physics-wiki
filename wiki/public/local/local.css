@@ -1,2 +1,218 @@
-/* Project-specific CSS overrides */
-/* Add your customizations here */
+/* ==========================================================
+ * local/local.css — Project-specific wiki styles
+ * Loaded after main.css. Override or extend as needed.
+ * ========================================================== */
+
+/* ----------------------------------------------------------
+ * 1. PROJECT COLORS (customize these)
+ * ----------------------------------------------------------
+ * Uncomment and adjust to override the defaults from main.css.
+ *
+ * :root {
+ *   --fg: #f0f4ff;          /* main text color */
+ *   --accent: #5b9bd5;      /* link / highlight color */
+ *   --bg: #0d1117;          /* page background */
+ *   --bg-box: #161b22;      /* card / infobox background */
+ * }
+ */
+
+/* ----------------------------------------------------------
+ * 2. PAGE TYPE BORDERS
+ * Remove the left accent bar for specific page types,
+ * or customize per type. Add/remove types to match your project.
+ * ----------------------------------------------------------*/
+/*
+article[data-type="person"],
+article[data-type="concept"],
+article[data-type="event"],
+article[data-type="organization"] {
+  border-left: none;
+  padding-left: 0;
+}
+*/
+
+/* ----------------------------------------------------------
+ * 3. PN PARAGRAPH SYSTEM (generic — keep as-is)
+ * ---------------------------------------------------------- */
+
+/* Scroll offset so sticky nav doesn't cover jump targets */
+p[id^="pn-"] { scroll-margin-top: 56px; }
+
+/* PN label (shown inline before paragraphs) */
+.pn-label {
+  color: var(--fg-muted);
+  font-size: .75em;
+  font-family: var(--mono, monospace);
+  user-select: none;
+  margin-right: .3em;
+  white-space: nowrap;
+}
+
+/* PN citation links e.g. （007-042） */
+a.pn-citation {
+  color: var(--fg-muted);
+  font-size: .82em;
+  text-decoration: none;
+  font-family: var(--mono, monospace);
+  border-bottom: 1px dotted var(--fg-muted);
+  scroll-margin-top: 60px;
+}
+a.pn-citation:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Flash animation when jumping to a cited paragraph */
+@keyframes pn-flash {
+  0%   { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  100% { background: transparent; }
+}
+.pn-highlight {
+  animation: pn-flash 2s ease-out forwards;
+  border-radius: 3px;
+}
+
+/* Wide screen: float PN labels to the left margin (chapter pages) */
+@media (min-width: 1200px) {
+  article[data-type="chapter"] { padding-left: 6.5em; }
+  article[data-type="chapter"] .pn-label {
+    float: left;
+    margin-left: -6.8em;
+    width: 6.2em;
+    text-align: right;
+    clear: both;
+    font-size: 0.72em;
+  }
+  article[data-type="chapter"] blockquote .pn-label {
+    margin-left: calc(-6.8em - (1em / 0.72) - 3px);
+  }
+}
+
+/* ----------------------------------------------------------
+ * 4. SEMANTIC BLOCKS (generic — keep as-is)
+ * ---------------------------------------------------------- */
+
+/* :::table block */
+.wiki-table {
+  display: block;
+  margin: 1.5em 0;
+  position: relative;
+}
+.wiki-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.wiki-table th,
+.wiki-table td {
+  border: 1px solid var(--border, #334);
+  padding: .35em .6em;
+  vertical-align: top;
+}
+.wiki-table th {
+  background: var(--bg-box, #1e2530);
+  font-weight: 600;
+  text-align: left;
+}
+/* Customize row colors to match your theme: */
+.wiki-table tr:nth-child(odd)  td { background: var(--bg, #0d1117); }
+.wiki-table tr:nth-child(even) td { background: var(--bg-box, #161b22); }
+.wiki-table figcaption {
+  margin-top: .4em;
+  font-size: .85em;
+  color: var(--fg-muted);
+  text-align: center;
+}
+.wiki-table .pn-label {
+  display: block;
+  margin-bottom: .3em;
+}
+
+/* :::image block */
+.wiki-figure {
+  display: block;
+  text-align: center;
+  margin: 1.5em auto;
+  position: relative;
+}
+.wiki-figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.wiki-figure figcaption {
+  margin-top: .5em;
+  font-size: .85em;
+  color: var(--fg-muted);
+}
+.wiki-figure .pn-label {
+  display: block;
+  margin-bottom: .3em;
+}
+
+/* ----------------------------------------------------------
+ * 5. READING SETTINGS PANEL (generic — keep as-is)
+ * ---------------------------------------------------------- */
+.settings-wrap { position: relative; }
+.settings-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--bg-nav);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: .6em .9em;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  z-index: 100;
+  min-width: 130px;
+}
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-family: var(--sans);
+  font-size: .88em;
+  color: var(--fg);
+  cursor: pointer;
+  padding: .25em 0;
+  user-select: none;
+}
+.setting-item input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+}
+.topnav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* ----------------------------------------------------------
+ * 6. LIST PAGE WIKILINKS IN HEADINGS (generic pattern)
+ * Makes [[wikilinks]] inside h2 headings clickable.
+ * Enable if your project has list/index pages.
+ * ---------------------------------------------------------- */
+/*
+article[data-type="list"] h2 .wikilink {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+article[data-type="list"] h2 .wikilink:hover { color: var(--accent); }
+article[data-type="list"] h2 .wikilink::after {
+  content: " ↗";
+  font-size: 0.6em;
+  opacity: 0.4;
+  vertical-align: super;
+  font-style: normal;
+}
+article[data-type="list"] h2 .wikilink:hover::after { opacity: 1; }
+*/
+
+/* ----------------------------------------------------------
+ * 7. PROJECT-SPECIFIC OVERRIDES
+ * Add your own styles below this line.
+ * ---------------------------------------------------------- */
