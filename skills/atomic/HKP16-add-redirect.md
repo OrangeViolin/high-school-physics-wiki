@@ -1,0 +1,38 @@
+---
+id: HKP16-add-redirect
+group: H
+wu: 5
+diff_limit: 新文件1行
+sources: [three-body, shiji-kb]
+applicable: true
+priority: H-P2
+---
+
+# HKP16 add-redirect — 建重定向页
+
+**定义**：为已有页面的别名（aliases 字段中的值）新建独立 REDIRECT 文件，使 broken link 能自动解析。
+
+## 与 HKP4 的区别
+
+- HKP4 add-alias：在已有页面加 alias（修改 frontmatter）
+- HKP16 add-redirect：新建 `pages/{别名}.md` 文件（内容仅一行 REDIRECT）
+
+## 触发条件
+
+- 页面有 `aliases:` 字段，但部分别名没有对应的 REDIRECT 页面
+- 或 broken link TARGET 确认为已有页面别名，但缺少 REDIRECT 文件
+
+## 执行步骤
+
+1. 确认别名对应的规范页面 id
+2. 新建 `wiki/public/pages/{别名}.md`：
+   ```markdown
+   #REDIRECT [[规范页id]]
+   ```
+3. 更新 pages.json 的 alias_index
+
+## 后置检查
+
+- REDIRECT 文件存在
+- 内容仅一行 `#REDIRECT [[...]]`
+- alias_index 已更新
