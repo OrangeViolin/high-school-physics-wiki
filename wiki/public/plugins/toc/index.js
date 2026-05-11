@@ -1,0 +1,136 @@
+/**
+ * toc — 页面目录插件
+ *
+ * 监听 wiki:pageRendered 事件，在每次页面渲染后：
+ *   - 从 #article 提取 h2/h3，生成左侧可折叠章节目录
+ *   - 为标题注入 §前缀 id（供页内锚点定位）
+ *   - 在 h1 内注入折叠按钮（☰）
+ *   - 绑定 Scrollspy，滚动时高亮当前小节
+ */
+
+import { escapeHtml } from '../../js/util.js';
+
+export default {
+  async init(core) {
+    document.addEventListener('wiki:pageRendered', () => buildPageToc());
+  },
+};
+
+function buildPageToc() {
+  const article = document.getElementById('article');
+  if (!article) return;
+  const toc = document.getElementById('toc-sidebar');
+  if (!toc) return;
+
+  const headings = article.querySelectorAll('h2, h3');
+  if (headings.length === 0) {
+    toc.hidden = true;
+    toc.innerHTML = '';
+    const oldToggle = article.querySelector('.toc-toggle');
+    if (oldToggle) oldToggle.remove();
+    return;
+  }
+
+  // 为标题生成唯一 ID 并收集条目
+  const seen = new Set();
+  const entries = [];
+  headings.forEach(h => {
+    const text = h.textContent.trim();
+    let id = text.replace(/\s+/g, '-')
+      .replace(/[^\w一-鿿　-鿿-]/g, '')
+      .substring(0, 60);
+    if (!id) id = 'heading';
+    let n = 0;
+    let uid = id;
+    while (seen.has(uid)) { n++; uid = id + '-' + n; }
+    seen.add(uid);
+    h.id = '§' + uid;
+    entries.push({ level: h.tagName === 'H2' ? 2 : 3, id: h.id, text });
+  });
+
+  // 构建树：h2 为根，h3 挂载到前一个 h2 下
+  const tree = [];
+  let stack = null;
+  for (const e of entries) {
+    if (e.level === 2) {
+      stack = { id: e.id, text: e.text, children: [] };
+      tree.push(stack);
+    } else if (e.level === 3 && stack) {
+      stack.children.push({ id: e.id, text: e.text });
+    }
+  }
+
+  const html = tree.map(entry => {
+    const href = `#${encodeURIComponent(entry.id)}`;
+    const link = `<a href="${href}">${escapeHtml(entry.text)}</a>`;
+    if (entry.children.length === 0) {
+      return `<div class="toc-h2">${link}</div>`;
+    }
+    return `<details class="toc-section" open>
+      <summary>${link}</summary>
+      <div class="toc-children">
+        ${entry.children.map(c => {
+          const ch = `#${encodeURIComponent(c.id)}`;
+          return `<div class="toc-h3"><a href="${ch}">${escapeHtml(c.text)}</a></div>`;
+        }).join('')}
+      </div>
+    </details>`;
+  }).join('');
+
+  toc.innerHTML = html;
+  toc.hidden = false;
+
+  // 折叠按钮（置于 h1 内）
+  const h1 = article.querySelector('h1');
+  let toggle = article.querySelector('.toc-toggle');
+  if (!toggle && h1) {
+    toggle = document.createElement('span');
+    toggle.className = 'toc-toggle';
+    toggle.title = '章节目录';
+    toggle.role = 'button';
+    toggle.tabIndex = 0;
+    toggle.textContent = '☰';
+    h1.insertBefore(toggle, h1.firstChild);
+  }
+  if (toggle) {
+    toggle.onclick = e => { e.preventDefault(); document.body.classList.toggle('toc-collapsed'); };
+  }
+
+  // 点击目录链接平滑滚动到锚点
+  if (toc._tocClick) toc.removeEventListener('click', toc._tocClick);
+  toc._tocClick = e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    const el = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  toc.addEventListener('click', toc._tocClick);
+
+  // Scrollspy：滚动时高亮当前小节
+  if (toc._scrollSpy) window.removeEventListener('scroll', toc._scrollSpy);
+  const spyLinks = [...toc.querySelectorAll('a[href^="#"]')];
+  if (spyLinks.length > 0) {
+    const idToA = new Map(spyLinks.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+    const ids = [...idToA.keys()];
+    let raf = null;
+    const spy = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const threshold = 72;
+        let active = ids[0];
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= threshold) active = id;
+        }
+        idToA.forEach((a, id) => a.classList.toggle('toc-active', id === active));
+        const det = idToA.get(active)?.closest('details.toc-section');
+        if (det && !det.open) det.open = true;
+      });
+    };
+    window.addEventListener('scroll', spy, { passive: true });
+    toc._scrollSpy = spy;
+    spy();
+  }
+}

@@ -1,0 +1,245 @@
+/**
+ * recent — 修订历史插件
+ *
+ * 提供三个视图：
+ *   Special:Recent          最近修订列表（分页）
+ *   #?history=<page>        单页修订历史
+ *   #?revision=<page>&rev=  查看某一历史版本
+ *
+ * 启用后在 core 上挂载：
+ *   core.renderHistory(core, page)
+ *   core.renderRevision(core, page, revId)
+ *
+ * 可配置项（local/config/recent.js）：
+ *   DISPLAY_LIMIT   最多加载的修订条数，默认 500
+ *   PAGE_SIZE       每页显示条数，默认 50
+ */
+
+import { escapeHtml, hideSidebar } from '../../js/util.js';
+import { parseMarkdown } from '../../js/parser.js';
+
+export default {
+  async init(core, cfg = {}) {
+    const DISPLAY_LIMIT = cfg.DISPLAY_LIMIT ?? 500;
+    const PAGE_SIZE     = cfg.PAGE_SIZE     ?? 50;
+
+    core.registerSpecialPage({
+      id: 'Special:Recent',
+      async render(c, params) {
+        const pageNum = parseInt(params?.get('page') || '1', 10);
+        await renderRecent(c, pageNum, { DISPLAY_LIMIT, PAGE_SIZE });
+      },
+    });
+
+    core.renderHistory  = (c, page)          => renderHistory(c, page);
+    core.renderRevision = (c, page, revId)   => renderRevision(c, page, revId);
+  },
+};
+
+// ── 辅助函数 ─────────────────────────────────────────────────────────────────
+
+function fmtTimestamp(iso) {
+  try {
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ` +
+      `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch { return iso; }
+}
+
+function buildPager(current, total) {
+  const mk = (n, label, cls = '') =>
+    n === current
+      ? `<span class="pager-current">${label}</span>`
+      : `<a class="pager-link${cls ? ' ' + cls : ''}" href="#${encodeURIComponent('Special:Recent')}?page=${n}">${label}</a>`;
+  const parts = [];
+  if (current > 1) parts.push(mk(current - 1, '← 上一页', 'prev'));
+  const lo = Math.max(1, current - 2);
+  const hi = Math.min(total, current + 2);
+  if (lo > 1) parts.push(mk(1, '1'));
+  if (lo > 2) parts.push('<span class="pager-gap">…</span>');
+  for (let i = lo; i <= hi; i++) parts.push(mk(i, String(i)));
+  if (hi < total - 1) parts.push('<span class="pager-gap">…</span>');
+  if (hi < total) parts.push(mk(total, String(total)));
+  if (current < total) parts.push(mk(current + 1, '下一页 →', 'next'));
+  return `<nav class="pager">${parts.join(' ')}</nav>`;
+}
+
+function sizeCell(added, removed) {
+  if (added === null || added === undefined) return `<td class="rc-size rc-size-zero">—</td>`;
+  if (added > 0 && removed === 0) return `<td class="rc-size rc-size-plus">+${added}</td>`;
+  if (added === 0 && removed > 0) return `<td class="rc-size rc-size-minus">−${removed}</td>`;
+  if (added > 0 && removed > 0)   return `<td class="rc-size rc-size-mixed"><span class="rc-plus">+${added}</span> <span class="rc-minus">−${removed}</span></td>`;
+  return `<td class="rc-size rc-size-zero">±0</td>`;
+}
+
+// ── renderRecent ─────────────────────────────────────────────────────────────
+
+async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
+  const bust = `?v=${Math.floor(Date.now() / 60000)}`;
+  const r = await fetch('recent.lite.jsonl' + bust);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const text = await r.text();
+
+  const allEntries = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
+  const recent = allEntries.slice(-DISPLAY_LIMIT).reverse();
+
+  const totalEntries = recent.length;
+  const totalPages   = Math.max(1, Math.ceil(totalEntries / PAGE_SIZE));
+  pageNum = Math.min(Math.max(1, pageNum), totalPages);
+
+  const slice = recent.slice((pageNum - 1) * PAGE_SIZE, pageNum * PAGE_SIZE);
+
+  const rows = slice.map(e => {
+    const pageLink = `<a href="#${encodeURIComponent(e.page)}">${escapeHtml(e.page)}</a>`;
+    const histLink = `<a href="#?history=${encodeURIComponent(e.page)}">历史</a>`;
+    const revLink  = `<a href="#?revision=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">${escapeHtml(e.rev_id)}</a>`;
+    const diffLink = `<a href="#?diff=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">diff</a>`;
+    return `<tr>
+      <td class="rc-time">${escapeHtml(fmtTimestamp(e.timestamp))}</td>
+      <td class="rc-page">${pageLink}</td>
+      <td class="rc-author">${escapeHtml(e.author)}</td>
+      ${sizeCell(e.diff_add ?? null, e.diff_del ?? null)}
+      <td class="rc-summary">${escapeHtml(e.summary || '')}</td>
+      <td class="rc-rev">${revLink} · ${diffLink} · ${histLink}</td>
+    </tr>`;
+  }).join('');
+
+  const uniquePages = new Set(recent.map(e => e.page)).size;
+  const logNote = allEntries.length > DISPLAY_LIMIT
+    ? `（共 ${allEntries.length} 条，显示最新 ${DISPLAY_LIMIT} 条）` : '';
+
+  const body = slice.length === 0
+    ? '<p class="category-empty">暂无修订记录。</p>'
+    : `<table class="recent-changes">
+        <thead><tr><th>时间</th><th>页面</th><th>作者</th><th>大小</th><th>摘要</th><th>修订</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      ${totalPages > 1 ? buildPager(pageNum, totalPages) : ''}`;
+
+  document.getElementById('article').innerHTML =
+    `<nav class="category-crumb"><a href="#">← 首页</a></nav>
+     <h1>最近修订 <small class="muted">第 ${pageNum}/${totalPages} 页</small></h1>
+     <p class="category-summary">显示 <strong>${totalEntries}</strong> 条修订 · <strong>${uniquePages}</strong> 个页面 ${escapeHtml(logNote)}</p>
+     ${body}`;
+
+  document.body.classList.add('is-home');
+  hideSidebar();
+  document.getElementById('crumb').textContent = '最近修订';
+  document.title = '最近修订 · 人工智能简史 Wiki';
+  document.getElementById('src-info').textContent = 'recent.lite.jsonl';
+  document.getElementById('broken-info').textContent = '';
+  window.scrollTo(0, 0);
+}
+
+// ── renderHistory ─────────────────────────────────────────────────────────────
+
+async function renderHistory(core, page) {
+  const r = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  if (!r.ok) {
+    if (r.status === 404) {
+      const meta  = core.registry.pages[page];
+      const label = meta?.label || page;
+      document.getElementById('article').innerHTML = `
+        <h1>${escapeHtml(label)} <span class="src-view-badge">修订历史</span></h1>
+        <p class="muted"><a href="#${encodeURIComponent(page)}">← 返回阅读页</a></p>
+        <p class="muted">暂无修改记录。</p>`;
+      document.getElementById('crumb').textContent = `修订历史 / ${label}`;
+      document.title = `${label} 修订历史 · 人工智能简史 Wiki`;
+      document.getElementById('src-info').textContent = '';
+      document.getElementById('broken-info').textContent = '';
+      return;
+    }
+    throw new Error('HTTP ' + r.status);
+  }
+
+  const text = await r.text();
+  const revs = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l)).reverse();
+  const latestRevId   = revs.length ? revs[0].rev_id : '';
+  const revisionCount = revs.length;
+
+  const rows = revs.map(rev => {
+    const isLatest = rev.rev_id === latestRevId;
+    const tag      = isLatest ? ' <span class="rev-badge">最新</span>' : '';
+    const revLink  = `<a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(rev.rev_id)}">${escapeHtml(rev.rev_id)}</a>`;
+    const diffLink = rev.parent_rev
+      ? `<a href="#?diff=${encodeURIComponent(page)}&rev=${encodeURIComponent(rev.rev_id)}">diff</a>`
+      : '<span class="muted">diff</span>';
+    const hLines = rev.content ? rev.content.split('\n').length : '—';
+    const hadd   = rev.diff ? rev.diff.filter(d => d[0] === '+').length : null;
+    const hrem   = rev.diff ? rev.diff.filter(d => d[0] === '-').length : null;
+    return `<tr>
+      <td class="rc-time">${escapeHtml(fmtTimestamp(rev.timestamp))}${tag}</td>
+      <td class="rc-author">${escapeHtml(rev.author)}</td>
+      <td class="rc-summary">${escapeHtml(rev.summary || '')}</td>
+      <td class="rc-size">${hLines}</td>
+      ${sizeCell(hadd, hrem)}
+      <td class="rc-diff">${diffLink}</td>
+      <td class="rc-rev">${revLink}${tag}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('article').innerHTML =
+    `<nav class="category-crumb">
+       <a href="#">← 首页</a> ·
+       <a href="#${encodeURIComponent(page)}">← ${escapeHtml(page)}</a>
+     </nav>
+     <h1>${escapeHtml(page)} · 修订历史</h1>
+     <p class="category-summary">共 <strong>${revisionCount}</strong> 条修订</p>
+     <table class="recent-changes">
+       <thead><tr><th>时间</th><th>作者</th><th>摘要</th><th>行数</th><th>变化</th><th>diff</th><th>修订</th></tr></thead>
+       <tbody>${rows}</tbody>
+     </table>`;
+
+  document.body.classList.add('is-home');
+  hideSidebar();
+  document.getElementById('crumb').textContent = `修订历史 / ${page}`;
+  document.title = `${page} 修订历史 · 人工智能简史 Wiki`;
+  document.getElementById('src-info').textContent = `history/${page}.jsonl`;
+  document.getElementById('broken-info').textContent = '';
+  window.scrollTo(0, 0);
+}
+
+// ── renderRevision ────────────────────────────────────────────────────────────
+
+async function renderRevision(core, page, revId) {
+  const r = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  if (!r.ok) {
+    if (r.status === 404) {
+      const meta  = core.registry.pages[page];
+      const label = meta?.label || page;
+      document.getElementById('article').innerHTML = `
+        <h1>${escapeHtml(label)} <span class="src-view-badge">修订历史</span></h1>
+        <p class="muted"><a href="#${encodeURIComponent(page)}">← 返回阅读页</a></p>
+        <p class="muted">暂无修改记录。</p>`;
+      return;
+    }
+    throw new Error('HTTP ' + r.status);
+  }
+
+  const text = await r.text();
+  const revs = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
+  const rev  = revs.find(x => x.rev_id === revId);
+  if (!rev) throw new Error(`rev not found: ${revId}`);
+  if (rev.content == null) throw new Error(`rev missing content: ${revId}`);
+
+  const meta = core.registry.pages[page] || { type: 'meta', label: page, path: '' };
+  const { html } = await parseMarkdown(core, rev.content, { pid: page, meta });
+
+  const banner = `<div class="rev-banner">
+    <strong>历史版本</strong> · 修订 <code>${escapeHtml(revId)}</code> ·
+    <a href="#${encodeURIComponent(page)}">→ 当前版本</a> ·
+    <a href="#?history=${encodeURIComponent(page)}">→ 全部修订</a> ·
+    <a href="#?diff=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">→ vs 上版 diff</a>
+  </div>`;
+
+  document.getElementById('article').innerHTML = banner + html;
+  hideSidebar();
+  document.body.classList.add('is-home');
+  document.getElementById('crumb').textContent = `${page} @ ${revId}`;
+  document.title = `${page} @ ${revId} · 人工智能简史 Wiki`;
+  document.getElementById('src-info').textContent = `history/${page}/${revId}.md`;
+  document.getElementById('broken-info').textContent = '';
+  window.scrollTo(0, 0);
+}
+
