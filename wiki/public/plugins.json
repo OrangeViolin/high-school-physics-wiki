@@ -1,0 +1,233 @@
+{
+  "plugins": [
+    {
+      "id": "variable",
+      "entry": "plugins/variable/index.js",
+      "name": "模板变量",
+      "version": "1.0.0",
+      "core": true,
+      "description": "替换 MD 源中的 {{varName}} 占位符，变量定义见 local/config/variables.js"
+    },
+    {
+      "id": "recent",
+      "entry": "plugins/recent/index.js",
+      "name": "修订历史",
+      "version": "1.0.0",
+      "core": true,
+      "description": "Special:Recent 最近修订列表、单页修订历史、历史版本查看"
+    },
+    {
+      "id": "diff",
+      "entry": "plugins/diff/index.js",
+      "name": "版本差异",
+      "version": "1.0.0",
+      "core": true,
+      "description": "#?diff=<page>&rev=<id> 行级版本差异视图；优先读 recent.diff.jsonl，降级到 history/<page>.jsonl LCS 计算"
+    },
+    {
+      "id": "browse",
+      "entry": "plugins/browse/index.js",
+      "name": "分面浏览器",
+      "version": "1.0.0",
+      "core": true,
+      "description": "Special:AllPages 与 Type/Tag 分类页的分面浏览界面；禁用后回退为简单 A-Z 列表"
+    },
+    {
+      "id": "sidebar",
+      "entry": "plugins/sidebar/index.js",
+      "name": "侧边栏",
+      "version": "1.0.0",
+      "core": true,
+      "description": "渲染页面右侧栏的图片区（sidebar-portrait）与坐标地图区（sidebar-map），并控制整体可见性"
+    },
+    {
+      "id": "bold-terms",
+      "entry": "plugins/bold-terms/index.js",
+      "name": "页名加粗",
+      "version": "1.0.0",
+      "core": true,
+      "description": "监听 wiki:pageRendered，在正文中对当前页名和别名做 DOM 级加粗"
+    },
+    {
+      "id": "event-linkify",
+      "entry": "plugins/event-linkify/index.js",
+      "name": "事件页字段 Wikilink",
+      "version": "1.0.0",
+      "core": true,
+      "description": "监听 wiki:pageRendered，将事件页正文中指定加粗字段的值自动转为 wikilink"
+    },
+    {
+      "id": "category",
+      "entry": "plugins/category/index.js",
+      "name": "分类页",
+      "version": "1.0.0",
+      "core": true,
+      "description": "渲染 #?type= / #?tag= 分类页与 Special:AllPages 简单列表；拼音首字过滤"
+    },
+    {
+      "id": "page-footer",
+      "entry": "plugins/page-footer/index.js",
+      "name": "页面标签页脚",
+      "version": "1.0.0",
+      "core": true,
+      "description": "通过 onAfterRender hook 在正文末尾注入类型标签与自由标签 footer"
+    },
+    {
+      "id": "chapter",
+      "entry": "plugins/chapter/index.js",
+      "name": "章节阅读增强",
+      "version": "1.0.0",
+      "core": true,
+      "description": "章节页对话高亮、诗词检测、对话续段缩进、前后章导航；全页面阅读进度条"
+    },
+    {
+      "id": "toc",
+      "entry": "plugins/toc/index.js",
+      "name": "页面目录",
+      "version": "1.0.0",
+      "core": true,
+      "description": "从页面 h2/h3 自动生成左侧可折叠目录，含折叠按钮与 Scrollspy 高亮"
+    },
+    {
+      "id": "infobox",
+      "entry": "plugins/infobox/index.js",
+      "name": "信息框",
+      "version": "1.0.0",
+      "core": true,
+      "description": "将 frontmatter 字段渲染为右侧信息框；字段标签与分组由 local/config/infobox.js 配置"
+    },
+    {
+      "id": "hero",
+      "entry": "plugins/hero/index.js",
+      "name": "首页英雄区",
+      "version": "1.0.0",
+      "core": true,
+      "description": "首页标题、矩阵字符雨动画与搜索框外壳；文本内容由 local/config/hero.js 配置"
+    },
+    {
+      "id": "search",
+      "entry": "plugins/search/index.js",
+      "name": "首页搜索",
+      "version": "1.0.0",
+      "core": true,
+      "description": "首页词条搜索与全文检索（FTS）；绑定 #wiki-search 输入框"
+    },
+    {
+      "id": "home",
+      "entry": "plugins/home/index.js",
+      "name": "首页渲染",
+      "version": "1.0.0",
+      "core": true,
+      "description": "首页精选卡片、书籍章节导航、搜索入口渲染"
+    },
+    {
+      "id": "autolink",
+      "entry": "plugins/autolink/index.js",
+      "name": "自动 Wikilink",
+      "version": "1.0.0",
+      "description": "正文中出现的已知词条名自动转为 wikilink；默认关闭，可通过 topnav 按钮或 ?autolink=1 开启"
+    },
+    {
+      "id": "pn-citation",
+      "entry": "plugins/pn-citation/index.js",
+      "name": "PN 段落引文",
+      "version": "1.0.0",
+      "description": "将 （NNN-PPP） 格式引文渲染为指向章节段落的链接；为原文段落注入锚点 id"
+    },
+    {
+      "id": "footnote",
+      "entry": "plugins/footnote/index.js",
+      "name": "脚注",
+      "version": "1.0.0",
+      "description": "渲染 [^id] 内联引用与 [^id]: 定义"
+    },
+    {
+      "id": "semantic-block",
+      "entry": "plugins/semantic-block/index.js",
+      "name": "语义块",
+      "version": "1.0.0",
+      "description": "处理页面中的 :::image 图片块、:::seealso 参见区块、:::infobox、:::meta、:::query 语义块"
+    },
+    {
+      "id": "semantic-query",
+      "entry": "plugins/semantic-query/index.js",
+      "name": "语义查询",
+      "version": "1.1.0",
+      "description": "::: query 块渲染；支持布尔过滤与 computed 表达式字段",
+      "dependencies": [
+        "semantic-block"
+      ]
+    },
+    {
+      "id": "backlinks",
+      "entry": "plugins/backlinks/index.js",
+      "name": "反向引用",
+      "version": "1.0.0",
+      "description": "在文章末尾注入「被以下页面引用」区块，数据来自 backlinks.json"
+    },
+    {
+      "id": "sealso",
+      "entry": "plugins/sealso/index.js",
+      "name": "参见链接",
+      "version": "1.0.0",
+      "description": "根据 frontmatter seealso 字段，在页面底部自动注入「参见」区块"
+    },
+    {
+      "id": "place-map",
+      "entry": "plugins/place-map/index.js",
+      "name": "地名地图",
+      "version": "1.0.0",
+      "description": "地名页面 sidebar 中渲染 Leaflet 地图（需 frontmatter coords: [lon, lat]）"
+    },
+    {
+      "id": "route-map",
+      "entry": "plugins/route-map/index.js",
+      "name": "路线地图",
+      "version": "1.0.0",
+      "description": "::: route 块：将地点序列渲染为带箭头的 Leaflet 路线地图",
+      "dependencies": [
+        "semantic-block"
+      ]
+    },
+    {
+      "id": "geomap",
+      "entry": "plugins/geomap/index.js",
+      "name": "地理概览地图",
+      "version": "1.0.0",
+      "description": "::: geomap 块：多地点图钉地图，适合分布等地理概览",
+      "dependencies": [
+        "semantic-block"
+      ]
+    },
+    {
+      "id": "source-view",
+      "entry": "plugins/source-view/index.js",
+      "name": "源码查看",
+      "version": "1.0.0",
+      "core": true,
+      "description": "渲染 #?source=<page> 路由，展示页面 Markdown 源码"
+    },
+    {
+      "id": "want-button",
+      "entry": "plugins/want-button/index.js",
+      "name": "想要此页面",
+      "version": "1.0.0",
+      "description": "仅 localhost：在 404 页面注入「想要此页面」按钮，调用 /api/want"
+    },
+    {
+      "id": "math",
+      "entry": "plugins/math/index.js",
+      "name": "KaTeX 数学公式",
+      "version": "1.0.0",
+      "description": "渲染 $...$ 行内公式和 $$...$$ 块级公式（需联网加载 KaTeX CDN）"
+    },
+    {
+      "id": "semantic-history",
+      "entry": "plugins/semantic-history/index.js",
+      "name": "语义历史",
+      "version": "1.0.0",
+      "core": true,
+      "description": "按类型/作者/变更类型/日期查询修订历史；Special:SemanticHistory"
+    }
+  ]
+}

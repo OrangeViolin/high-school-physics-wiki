@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工智能简史 Wiki — AI发展史百科</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="local/local.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="#" class="brand">人工智能简史 Wiki</a>
+    <form class="topnav-search" id="topnav-form">
+      <input id="topnav-q" name="q" type="search" placeholder="搜索页面…" autocomplete="off" list="topnav-pages">
+      <datalist id="topnav-pages"></datalist>
+    </form>
+    <span id="crumb" class="crumb"></span>
+    <span class="spacer"></span>
+    <a href="#Special%3AAllPages" class="topnav-link">所有页面</a>
+    <a href="#Special%3AAll" class="topnav-link">特殊页面</a>
+    <a href="#Special%3ARandom" class="topnav-link">随机页面</a>
+    <a href="#Special%3ARecent" class="topnav-link">最近修订</a>
+    <a href="https://github.com/baojie/ai-history/issues/new" class="topnav-link" target="_blank" rel="noopener">提想法</a>
+    <a href="https://github.com/baojie/ai-history" class="topnav-link" target="_blank" rel="noopener">GitHub</a>
+    <div class="settings-wrap">
+      <button id="settings-toggle" class="topnav-link topnav-btn" title="阅读设置">设置</button>
+      <div id="settings-panel" class="settings-panel" hidden>
+        <label class="setting-item">
+          <input type="checkbox" id="setting-autolink">
+          <span>自动链接</span>
+        </label>
+      </div>
+    </div>
+    <a href="#About" class="topnav-link">关于</a>
+    <span id="status" class="status"></span>
+  </div>
+</nav>
+
+<main class="page" id="page-root">
+  <aside class="toc-sidebar" id="toc-sidebar" hidden></aside>
+  <aside class="sidebar" id="sidebar" hidden>
+    <div class="infobox" id="infobox" hidden></div>
+    <figure class="sidebar-portrait" id="sidebar-portrait" hidden></figure>
+  </aside>
+  <article id="article">
+    <p class="loading">载入中…</p>
+  </article>
+</main>
+
+<footer>
+  <small>
+    <span id="src-info"></span>
+    <span id="broken-info"></span>
+    <span class="footer-license">
+      《人工智能简史》版权归尼克（Nick）所有。本 Wiki 为 AI 辅助整理的二次研究，版权条款待版权方确定。
+    </span>
+  </small>
+</footer>
+
+<script type="module" src="js/core.js?v=20260512a"></script>
+<script type="module" src="local/local.js"></script>
+<script>
+fetch('pages.lite.json').then(r=>r.json()).then(data=>{
+  const dl = document.getElementById('topnav-pages');
+  const pages = data.pages ? Object.values(data.pages) : [];
+  const labelToId = {};
+  pages.forEach(p=>{
+    const o = document.createElement('option');
+    const label = p.label || p.id || '';
+    o.value = label;
+    dl.appendChild(o);
+    labelToId[label] = p.id || label;
+    labelToId[p.id || label] = p.id || label;
+    (p.aliases||[]).forEach(a=>{
+      if(typeof a === 'string'){
+        const ao = document.createElement('option'); ao.value = a; dl.appendChild(ao);
+        labelToId[a] = p.id || label;
+      }
+    });
+  });
+  document.getElementById('topnav-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const v = document.getElementById('topnav-q').value.trim();
+    if (!v) return;
+    const pid = labelToId[v];
+    if (pid) {
+      location.hash = encodeURIComponent(pid);
+    } else {
+      location.hash = encodeURIComponent('Special:AllPages') + '?s=' + encodeURIComponent(v);
+    }
+  });
+}).catch(()=>{
+  document.getElementById('topnav-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const v = document.getElementById('topnav-q').value.trim();
+    if (v) location.hash = encodeURIComponent(v);
+  });
+});
+</script>
+</body>
+</html>
