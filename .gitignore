@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+wiki/public/pages.json
+wiki/public/pages.lite.json
+wiki/public/backlinks.json
+wiki/public/recent.*.jsonl
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Local overrides (not committed, project-specific)
+# wiki/public/local/
+
+# Logs (optional - you may want to commit these)
+# wiki/logs/
+
+# Corpus (usually not committed due to copyright)
+corpus/raw/*.txt
+corpus/raw/*.pdf
