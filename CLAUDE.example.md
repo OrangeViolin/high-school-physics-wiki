@@ -16,6 +16,14 @@ MEMEX_ROOT="$HOME/memex"
 export MEMEX_ROOT
 ```
 
+## /boot
+
+定义在 `.claude/commands/boot.md`。执行 `BIOS.md`，推进下一个未完成的 phase。
+
+## 启动
+
+BIOS.md 不存在时，从 `$MEMEX_ROOT/BIOS.example.md` 复制并适配为本 wiki 的 BIOS，然后执行 `/boot`。
+
 ## 初始化
 
 ### 首次搭建
@@ -39,6 +47,9 @@ mkdir -p corpus docs logs/butler logs/build \
 ln -s "$MEMEX_ROOT/.claude/skills/butler" .claude/skills/butler
 ln -s "$MEMEX_ROOT/.claude/skills/enrich" .claude/skills/enrich
 ln -s "$MEMEX_ROOT/.claude/skills/wiki"   .claude/skills/wiki
+
+# 6. 链接共享 commands
+ln -s "$MEMEX_ROOT/.claude/commands/boot.md" .claude/commands/boot.md
 ```
 
 本 wiki 扩展的 skills 放在 `local/skills/`，由本文件对应节显式加载。

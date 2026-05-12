@@ -7,17 +7,21 @@
 
 ---
 
-## Phase 0：环境检查
+## Phase 0：基础文件
+
+- [ ] 从 `$MEMEX_ROOT/README.example.md` 复制并编辑 `README.md`
+- [ ] 从 `$MEMEX_ROOT/CHANGELOG.example.md` 复制并编辑 `CHANGELOG.md`
+- [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
+- [ ] 创建 `LAW.md`
+- [ ] 目录结构（corpus/ site/ docs/ logs/ data/ local/ 等）
+- [ ] 共享 skills 链接（butler, enrich, wiki）
+- [ ] site submodule 初始化
+
+## Phase 1：环境验证
 
 - [ ] `$MEMEX_ROOT` 已指向 `~/memex`
 - [ ] `~/memex` symlink 有效
 - [ ] Git 仓库已克隆
-
-## Phase 1：基础设施
-
-- [ ] 目录结构已建立（corpus/ site/ docs/ logs/ data/ local/ 等）
-- [ ] 共享 skills 已链接（butler, enrich, wiki）
-- [ ] site submodule 已初始化
 
 ## Phase 2：语料导入
 
