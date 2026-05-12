@@ -5,104 +5,137 @@ wu: 20
 diff_limit: 每页≤30行变动
 sources: [honglou, ai-history, shiji-kb]
 applicable: true
-origin: honglou 对话记录分析，2026-05（butler大量enrich后的破折号密集段落技术债）
+origin: 合并自 HKP31 + FIX6（2026-05）。HKP31 提供批量扫描，FIX6 提供语义精准替换，两者修复逻辑完全相同，统一维护。
 ---
 
-# H31 fix-dash-density — 破折号密集段落修复
+# H31 fix-dash-density — 破折号滥用修复
 
-**定义**：扫描 wiki 页面，找出单段内连续使用大量 `——` 的"密集型"破折号段落，将其替换为合适标点并拆分为更短段落。**不删减任何内容。**
+**定义**：扫描 wiki 页面，找出 prose 层中违规使用 `——` 的段落，按语义判断替换为正确标点并在必要时拆分段落。**不删减任何内容。**
+
+支持两种调用模式：
+- **批量模式**（默认）：扫描全库，按密度排序，逐页处理
+- **单页模式**：`HKP31 PAGE`，直接对指定页面执行
 
 ## 背景
 
-Butler 在大量执行 enrich 时，会产生一种典型文风：用 `——` 作为万能连接词，形成超长链式结构：
+Butler 在大量执行 enrich 时，产生典型链式文风：
 
 ```
-某人——做了某事——导致了结果——体现了性格——与另一件事形成对照——说明了主题——在后文中……
+某人——做了某事——导致了结果——体现了性格——与另一件事形成对照——说明了主题
 ```
 
-这种文风在主题性概念页（社会习俗类、场景类）的"叙事功能"节中尤为集中，阅读体验极差。
+这种"A——B——C——D"串联是最常见的 AI 生成腔，必须系统性清除。
 
-## 密集型 vs 散布型
+## 违规 vs 合法
 
-| 类型 | 定义 | 处理方式 |
-|------|------|---------|
-| **密集型** | 单段内 `——` 出现 ≥ 5 次 | 必须修复 |
-| 散布型 | 单段内 `——` 出现 1-2 次 | 正常用法，不处理 |
-| 引文中的 `——` | blockquote 或标题内 | **绝对不处理** |
+| 场景 | 处理 |
+|------|------|
+| prose 层任何 `——` | **必须全部清零** |
+| blockquote / 标题行内 | **绝对不处理** |
+| 生卒年 `（1903—1957）` | 保留（单破折号 `—`，非双 `——`） |
 
-## 触发条件
+**目标**：处理后 prose 层 `——` 数量 = 0，不允许任何例外。
 
-- butler 执行大量 enrich 操作后的定期质检
-- 用户反映某页面文风僵硬、可读性差
-- housekeeping-scan 发现某类页面（概念页/主题页）普遍存在此问题
+## 替换规则（语义优先）
+
+**必须逐处语义判断，不可全局替换。**
+
+| 违规用法 | 替换方式 | 示例 |
+|---------|---------|------|
+| 句子连接 `A——B` | 句号断开 | `A。B。` |
+| 递进 `行为——结果` | 冒号或句号 | `行为：结果` / `行为。结果。` |
+| 并列枚举 `A——B——C` | 逗号/顿号 | `A、B、C` |
+| 转折 `前文——但是后文` | 转折连词 | `前文。但是后文。` |
+| 补充插入 `主句——补充` | 逗号或括号 | `主句（补充）` |
+| 括注定义 `"X"——即Y` | 即/逗号 | `"X"，即Y` |
+| 引导举例 `门槛低——哲学家、科学家` | 逗号 | `门槛低，哲学家、科学家` |
+| 书目副标题 `（1975）——奠基之作` | 括号 | `（1975）（奠基之作）` |
+| 修辞性插入 `标题——副标题` | 冒号或括号 | `标题：副标题` / `标题（副标题）` |
+
+## 段落拆分
+
+以下任一条件成立，**必须拆分**（不能仅换标点了事）：
+
+1. 单段含 ≥3 个 `——`
+2. **段落超过 150 字**（无论破折号数量）
+
+超过 150 字的段落通常已经堆叠了多个语义层次，即使破折号不多，也应按语义边界拆成多个短段。
+
+**拆分原则**：
+- 每段围绕一个核心意思
+- 拆分边界选在语义完整的句子结尾（句号处）
+- 零删减：所有原文信息完整保留，只重组
+- 拆分后每段目标长度：50–120 字
+
+**示例**：
+
+原文（200 字，含 2 处破折号）：
+```
+A观点如此，B也支持——原因是C。这导致了D，并通过E影响了F——G则代表了反方立场，认为H。
+```
+
+拆分后：
+```
+A观点如此，B也支持，原因是C。这导致了D，并通过E影响了F。
+
+G则代表了反方立场，认为H。
+```
 
 ## 执行步骤
 
-### 步骤一：扫描定位
+### 步骤一：扫描（批量模式）
 
 ```python
 import re, pathlib
 
-def count_dash_density(text):
-    """统计每段的破折号密度"""
-    paragraphs = text.split('\n\n')
+def scan_violations(pages_dir='wiki/public/pages'):
     results = []
-    for i, para in enumerate(paragraphs):
-        if para.startswith('>') or para.startswith('#'):
-            continue  # 跳过 blockquote 和标题
-        dashes = len(re.findall('——', para))
-        if dashes >= 5:
-            results.append((i, dashes, para[:80]))
-    return results
+    for f in pathlib.Path(pages_dir).glob('*.md'):
+        text = f.read_text()
+        dash_count = 0
+        long_paras = 0
+        for para in text.split('\n\n'):
+            if para.startswith('>') or para.startswith('#'):
+                continue
+            dash_count += len(re.findall('——', para))
+            if len(para) > 150:
+                long_paras += 1
+        if dash_count >= 2 or long_paras >= 1:
+            results.append((dash_count, long_paras, f.name))
+    return sorted(results, reverse=True)
 
-for f in pathlib.Path('wiki/public/pages').glob('*.md'):
-    text = f.read_text()
-    hits = count_dash_density(text)
-    if hits:
-        print(f'{f.name}: {sum(h[1] for h in hits)} 处密集破折号')
+for dashes, longs, name in scan_violations():
+    print(f'破折号:{dashes:3d}  长段:{longs}  {name}')
 ```
 
-### 步骤二：逐段修复
+单页模式直接跳到步骤二。
 
-对每个密集型段落，按以下规则替换：
+### 步骤二：逐处语义判断
 
-| 原始用法 | 替换方式 | 示例 |
-|---------|---------|------|
-| 递进关系 `A——B——C` | 改为句号分段 | `A。B。C。` |
-| 引出结果 `行为——结果` | 改为冒号 | `行为：结果` |
-| 并列枚举 `A——B——C（同级）` | 改为逗号或分号 | `A、B、C` |
-| 转折 `前文——但是后文` | 改为"但是"/"然而" | `前文。但是后文` |
-| 补充说明 `主句——补充` | 改为括号或另起一段 | `主句（补充）` |
+```bash
+grep -n "——" wiki/public/pages/<SLUG>.md | grep -v "^[0-9]*:>"
+```
+
+对每处 `——` 阅读上下文，按上方替换规则选择正确标点。
 
 ### 步骤三：写入
 
 ```bash
-python3 wiki/scripts/edit_page.py SLUG - --summary "fix: H31 修复密集破折号段落" --author butler << 'EOF'
+python3 wiki/scripts/edit_page.py SLUG - --summary "fix: H31 修复破折号滥用" --author butler << 'EOF'
 [修复后的完整内容]
 EOF
 ```
 
-## 验证
+### 步骤四：验证
 
 ```bash
-# 修复后确认密集型破折号已消除
-python3 -c "
-import re
-text = open('wiki/public/pages/SLUG.md').read()
-paras = text.split('\n\n')
-dense = [p[:50] for p in paras if not p.startswith('>') and len(re.findall('——', p)) >= 5]
-print(f'密集型段落剩余: {len(dense)}')
-"
+grep "——" wiki/public/pages/<SLUG>.md | grep -v "^>"
+# 必须返回空。有任何输出 = 修复不完整，需继续处理。
 ```
 
 ## 注意事项
 
-- **不处理 blockquote 和标题**：引文中的破折号是原文 surface form，绝对不改
-- **内容一字不少**：修复是标点替换 + 分段，不得删减任何实质内容
-- **每次处理 1-3 页**：避免单轮修复过多，难以回滚
-- **优先处理概念/主题页**：人物页的破折号密度通常较低，概念页更常见
-
-## 后置检查
-
-- 修复后段落字数总量与修复前相同（允许因新增标点微增）
-- 无 blockquote 内容被修改（`git diff` 中无 `> ` 行的改动）
+- **blockquote 和标题绝对不改**：引文中的破折号是原文 surface form
+- **内容一字不少**：修复是标点替换 + 分段，不得删减实质内容
+- **每轮处理 1-3 页**：避免单轮修复过多，难以回滚
+- **优先处理概念/主题页**：enrich 后这类页面密度最高
