@@ -37,17 +37,33 @@ function resolveArgs() {
   const args = process.argv.slice(2);
   let root = process.cwd();
   let port = 1956;
-  for (const a of args) {
-    if (/^\d+$/.test(a)) {
-      port = parseInt(a, 10);
+  let fallback = null;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--fallback' && args[i + 1]) {
+      fallback = path.resolve(args[++i]);
+    } else if (/^\d+$/.test(args[i])) {
+      port = parseInt(args[i], 10);
     } else {
-      root = path.resolve(a);
+      root = path.resolve(args[i]);
     }
   }
-  return { root, port };
+  return { root, port, fallback };
 }
 
-function makeHandler(root) {
+function serveFile(filePath, urlPath, res) {
+  let final = filePath;
+  const ext  = path.extname(final).toLowerCase();
+  const type = MIME[ext] || 'application/octet-stream';
+  res.writeHead(200, {
+    'Content-Type': type,
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+  });
+  fs.createReadStream(final).on('error', () => res.end()).pipe(res);
+  console.log(`  GET ${urlPath} → 200`);
+}
+
+function makeHandler(root, fallback) {
   return (req, res) => {
     let urlPath;
     try {
@@ -63,22 +79,27 @@ function makeHandler(root) {
     }
 
     fs.stat(filePath, (err, stat) => {
-      if (err) {
+      if (!err) {
+        const final = stat.isDirectory() ? path.join(filePath, 'index.html') : filePath;
+        return serveFile(final, urlPath, res);
+      }
+      // 主目录未找到 → 尝试 fallback 目录
+      if (fallback) {
+        const fbPath = path.normalize(path.join(fallback, urlPath));
+        if (!fbPath.startsWith(fallback)) { res.writeHead(403); res.end('Forbidden'); return; }
+        fs.stat(fbPath, (err2, stat2) => {
+          if (!err2) {
+            const final = stat2.isDirectory() ? path.join(fbPath, 'index.html') : fbPath;
+            console.log(`  GET ${urlPath} → fallback`);
+            return serveFile(final, urlPath, res);
+          }
+          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end(`404 Not Found: ${urlPath}`);
+        });
+      } else {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end(`404 Not Found: ${urlPath}`);
-        return;
       }
-      let final = filePath;
-      if (stat.isDirectory()) final = path.join(filePath, 'index.html');
-      const ext  = path.extname(final).toLowerCase();
-      const type = MIME[ext] || 'application/octet-stream';
-      res.writeHead(200, {
-        'Content-Type': type,
-        'Cache-Control': 'no-store',
-        'Access-Control-Allow-Origin': '*',
-      });
-      fs.createReadStream(final).on('error', () => res.end()).pipe(res);
-      console.log(`  ${req.method} ${urlPath} → 200`);
     });
   };
 }
@@ -108,12 +129,13 @@ function tryListen(handler, port, attempt = 0) {
 }
 
 function main() {
-  const { root, port } = resolveArgs();
+  const { root, port, fallback } = resolveArgs();
   if (!fs.existsSync(root)) {
     console.error(`根目录不存在: ${root}`); process.exit(1);
   }
   console.log(`根目录: ${root}`);
-  tryListen(makeHandler(root), port);
+  if (fallback) console.log(`引擎回退: ${fallback}`);
+  tryListen(makeHandler(root, fallback), port);
 }
 
 main();
