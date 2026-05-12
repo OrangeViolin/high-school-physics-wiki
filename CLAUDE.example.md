@@ -1,0 +1,93 @@
+# {{Wiki Name}} — Claude 入口
+
+> **首先阅读宪法：** `$MEMEX_ROOT/CONSTITUTION.md`（全局不可违背规则）
+> **其次阅读本地法律：** `LAW.md`（本 wiki 补充规则）
+> **然后启动 BIOS：** `BIOS.md`（引导建设流程）
+> 如有冲突，宪法优先。本文档仅作入口说明。
+
+---
+
+## MEMEX_ROOT
+
+共享代码源位于 `~/memex`（本机 symlink）。所有脚本、skills、CONSTITUTION 均通过此路径引用。
+
+```bash
+MEMEX_ROOT="$HOME/memex"
+export MEMEX_ROOT
+```
+
+## 初始化
+
+### 首次搭建
+
+```bash
+# 1. 创建基础文件（从 memex example 复制）
+cp "$MEMEX_ROOT/README.example.md"     README.md
+cp "$MEMEX_ROOT/CHANGELOG.example.md"  CHANGELOG.md
+cp "$MEMEX_ROOT/BIOS.example.md"       BIOS.md
+cp "$MEMEX_ROOT/.gitignore.example"    .gitignore
+
+# 2. 编辑 README.md 填入 wiki 名称和描述
+# 3. 编辑 CHANGELOG.md 初始化首条记录
+
+# 4. 创建目录结构
+mkdir -p corpus docs logs/butler logs/build \
+         data private tmp \
+         local/atomic local/config local/script local/skills local/memory
+
+# 5. 链接共享 skills
+ln -s "$MEMEX_ROOT/.claude/skills/butler" .claude/skills/butler
+ln -s "$MEMEX_ROOT/.claude/skills/enrich" .claude/skills/enrich
+ln -s "$MEMEX_ROOT/.claude/skills/wiki"   .claude/skills/wiki
+```
+
+本 wiki 扩展的 skills 放在 `local/skills/`，由本文件对应节显式加载。
+
+## 项目配置
+
+### PN 映射
+
+| 范围 | 内容 |
+|------|------|
+| — | — |
+
+### 页面类型
+
+| type | 含义 |
+|------|------|
+| person | 人物 |
+| concept | 概念/技术 |
+| event | 事件 |
+| organization | 组织 |
+
+### Frontmatter
+
+```yaml
+---
+id: entry-name
+type: person
+label: 显示名
+aliases: []
+tags: []
+description: 一句话描述
+---
+```
+
+## 工作流
+
+```bash
+# 新建页面
+python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" SLUG - \
+  --summary "新增：SLUG" --author butler << 'EOF'
+[frontmatter + content]
+EOF
+
+# 本地预览
+bash "$MEMEX_ROOT/wiki/wiki.sh"
+
+# 发布
+bash publish.sh
+git add site
+git commit -m "wiki: update"
+git push
+```

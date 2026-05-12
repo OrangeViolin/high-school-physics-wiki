@@ -1,6 +1,6 @@
 # ============================================================
 # Wiki 项目 .gitignore 通用模板
-# 基于 ai-history / three-body / tongjian / shiji-kb / honglou
+# 适用于 MEMEX_ROOT 共享架构
 # ============================================================
 
 # Python
@@ -30,18 +30,19 @@ tmp/
 
 # 运行时锁文件
 *.lock
-wiki/logs/butler/*.lock
+logs/butler/*.lock
 .claude/scheduled_tasks.lock
 
 # 运行时日志
 *.log
-wiki/logs/wiki-server.log
-wiki/logs/butler/*.log
+logs/butler/*.log
+
+# 中间数据
+data/
 
 # 私有内容（草稿、本地笔记等）
 private/
 
-# Claude Code 本地配置（用户专属）
+# Claude Code 本地覆盖（用户专属，不提交）
 .claude/worktrees/
 .claude/settings.local.json
-.claude/settings.json
