@@ -17,24 +17,30 @@
 - [ ] 共享 skills 链接（butler, enrich, wiki）
 - [ ] site submodule 初始化
 
-## Phase 1：环境验证
+## Phase 1：引擎搭建
+
+- [ ] **向用户建议本地调试端口号**（根据 wiki 内容特点推荐，用户确认后继续）
+- [ ] 从 `$MEMEX_ROOT/wiki-daemon.sh.example` 复制并适配 `wiki-daemon.sh`
+- [ ] 更新 `README.md` 加入端口信息和启动方式
+
+## Phase 2：环境验证
 
 - [ ] `$MEMEX_ROOT` 已指向 `~/memex`
 - [ ] `~/memex` symlink 有效
 - [ ] Git 仓库已克隆
 
-## Phase 2：语料导入
+## Phase 3：语料导入
 
 - [ ] 原文语料放入 `corpus/raw/`
 - [ ] 运行导入脚本生成章节页面
 
-## Phase 3：首批页面
+## Phase 4：首批页面
 
 - [ ] 运行 discover 扫描语料，生成 wanted list
 - [ ] 创建首批 stub 页面
 - [ ] 验证本地预览
 
-## Phase 4：持续建设
+## Phase 5：持续建设
 
 进入 butler 循环：
 
