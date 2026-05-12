@@ -1,7 +1,92 @@
 # Wiki 项目宪法
 
 > 本文档记录所有 Wiki 项目通用的不可违背约定。
-> 后续新建 Wiki 项目时，复制本文件并在各项目的 CLAUDE.md 中补充项目特定规范。
+> 各 Wiki 项目不复制本文件，通过 `MEMEX_ROOT` 引用共享的原始文件。
+> 各项目在 `CLAUDE.md`（入口）、`LAW.md`（本地法律）中补充项目特定规范。
+
+---
+
+## 零、多 Wiki 共享架构
+
+### 0.1 MEMEX_ROOT 约定
+
+所有 Wiki 项目将 memex 仓库作为共享代码源，通过相对路径 `../memex` 引用。
+
+每个 Wiki 项目根目录下不复制共享代码，只保留独有内容与本地配置。
+
+### 0.2 通用目录约定
+
+```
+wiki-root/
+├── publish.sh               # 发布脚本：打包资源 → site/wiki/
+├── .claude/                  # Claude 配置
+│   ├── settings.json         # 本 wiki 权限设置
+│   ├── commands/             # 斜杠命令（symlink 或本地）
+│   └── skills/               # symlinks → $MEMEX_ROOT/.claude/skills/
+├── corpus/                   # 原文语料（只读，不可修改）
+├── site/                     # 发布网站（git submodule，对应 GitHub Pages 仓库）
+│   └── wiki/                 # publish.sh 的目标目录
+│       ├── pages/            # 构建好的页面
+│       ├── history/          # 页面修订历史
+│       ├── pages.json        # 注册表
+│       ├── pages.lite.json   # 精简注册表
+│       ├── js/
+│       │   └── local/        # local/config/ → minify → *.min.js
+│       └── index.html        # 引用 CDN: memex@vX.Y.Z/memex.min.js + memex-plugins.min.js
+├── docs/                     # 构建过程产生的文档
+├── logs/                     # 运行日志
+│   ├── butler/               # butler 日志、队列
+│   └── build/                # 页面建立过程记录
+├── data/                     # 中间数据（句子库、索引等）
+├── private/                  # 本地数据（gitignored）
+├── tmp/                      # 临时数据
+├── local/                    # 本地定制（均为 git 跟踪）
+│   ├── atomic/               # 本 wiki 扩展的原子动作
+│   ├── config/               # 插件本地设定（→ publish → site/wiki/js/local/*.min.js）
+│   ├── script/               # 本 wiki 特有的脚本
+│   ├── skills/               # 本 wiki 扩展的 skills
+│   └── memory/               # 本 wiki 积累的知识（Claude memory）
+├── README.md                 # 项目说明
+├── CHANGELOG.md              # 变更日志
+├── .gitignore                # git 忽略规则
+├── CLAUDE.md                 # 入口文件，说明如何载入所有其他内容
+└── LAW.md                    # 宪法之下的本地法律，不可违背
+```
+
+### 0.3 Skills 不复制
+
+所有 skills 集中存放在 `$MEMEX_ROOT/.claude/skills/`，各 wiki 通过 symlink 引用：
+
+```bash
+ln -s ../memex/.claude/skills/butler   .claude/skills/butler
+ln -s ../memex/.claude/skills/enrich   .claude/skills/enrich
+ln -s ../memex/.claude/skills/wiki     .claude/skills/wiki
+# ... 各 wiki 选择性链接所需 skills
+```
+
+本 wiki 扩展的 skills 放在 `local/skills/`，由 CLAUDE.md 显式加载。
+
+### 0.4 法律文件层级
+
+| 文件 | 位置 | 说明 |
+|------|------|------|
+| `CONSTITUTION.md` | memex 根目录 | 全局宪法，不可违背 |
+| `LAW.md` | wiki 根目录 | 宪法之下的本地法律 |
+| `CLAUDE.md` | wiki 根目录 | 入口文件，说明如何载入所有内容 |
+
+`CLAUDE.md` 是 Claude 进入项目时首先读取的入口文件，必须说明：
+- `MEMEX_ROOT` 位置
+- 引用了哪些共享 skills
+- 本 wiki 特定规范（PN 映射、页面类型等）
+
+### 0.5 Wiki 引擎版本与 CDN 分发
+
+Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wiki 共享：
+
+- `memex@vX.Y.Z/memex.min.js` — 核心引擎（core, renderer, router, parser 等）
+- `memex@vX.Y.Z/memex-plugins.min.js` — 插件集合
+
+本地配置从 `local/config/` 编译后发布到 `site/wiki/js/local/*.min.js`，每个 wiki 独立。
 
 ---
 
@@ -56,18 +141,20 @@
 
 ## 二、页面编辑工具链
 
-**禁止直接用 Write/Edit 工具写 `wiki/public/pages/` 下的文件。**
+**禁止直接用 Write/Edit 工具写页面文件。所有页面操作必须通过脚本。**
 
-所有页面操作必须通过脚本（保证 revision 历史完整性）：
+每个 wiki 使用 `$MEMEX_ROOT` 下的共享脚本（保证 revision 历史完整性）：
 
 ```bash
-# 新建页面
-python3 wiki/scripts/add_page.py SLUG - --summary "新增：SLUG" --author butler << 'EOF'
+# 新建页面（从任意 wiki 目录执行）
+python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" SLUG - \
+  --summary "新增：SLUG" --author butler << 'EOF'
 [完整页面内容]
 EOF
 
 # 编辑页面（--enrich 自动检查旧版所有 ## 节在新版中保留）
-python3 wiki/scripts/edit_page.py SLUG - --summary "更新：SLUG" --author butler --enrich << 'EOF'
+python3 "$MEMEX_ROOT/wiki/scripts/edit_page.py" SLUG - \
+  --summary "更新：SLUG" --author butler --enrich << 'EOF'
 [完整新内容，必须保留旧版所有 ## 节]
 EOF
 ```
@@ -238,9 +325,9 @@ wiki: 更新词条「图灵」「达特茅斯会议」
 每次修改 JS 文件后必须执行语法检查：
 
 ```bash
-node --check site/wiki/js/renderer.js
-node --check site/wiki/js/main.js
-node --check site/wiki/js/router.js
+MEMEX_ROOT="$MEMEX_ROOT"  # 或设为 ../memex
+node --check "$MEMEX_ROOT/wiki/public/js/renderer.js"
+node --check "$MEMEX_ROOT/wiki/public/js/router.js"
 ```
 
 常见高发故障：
@@ -313,16 +400,16 @@ blockquote 引文的完整格式：
 ## 十一、本地开发
 
 ```bash
-# 本地预览（http://localhost:1956）
-bash wiki/wiki.sh
+# 本地预览（从任意 wiki 目录执行）
+bash "$MEMEX_ROOT/wiki/wiki.sh"
 
 # 构建注册表
-python3 wiki/scripts/build_registry.py wiki/public/pages \
-  --out wiki/public/pages.json \
-  --out-lite wiki/public/pages.lite.json
+python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" site/wiki/pages \
+  --out site/wiki/pages.json \
+  --out-lite site/wiki/pages.lite.json
 
-# 发布到 GitHub Pages
-bash wiki/scripts/publish.sh
+# 发布到 site/wiki/
+bash publish.sh
 git add site
 git commit -m "wiki: 发布"
 git push
@@ -330,4 +417,4 @@ git push
 
 ---
 
-*本文档适用于所有 Wiki 项目。项目特定规范在各项目的 CLAUDE.md 中补充。*
+*本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*
