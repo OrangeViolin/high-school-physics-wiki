@@ -24,6 +24,25 @@ export function showFatal(msg) {
 
 export const QUALITY_BADGE = { premium: '旗舰', featured: '精品', standard: '标准' };
 
+/**
+ * 加载某页的全部修订（主文件 + 所有归档文件），按时间升序返回。
+ * 归档文件命名：history/<page>.1.jsonl, .2.jsonl, ...（数字越大越新）
+ */
+export async function historyAll(page) {
+  const all = [];
+  for (let n = 1; n <= 9999; n++) {
+    const ar = await fetch(`history/${encodeURIComponent(page)}.${n}.jsonl`);
+    if (!ar.ok) break;
+    const t = await ar.text();
+    t.split('\n').filter(l => l.trim()).forEach(l => all.push(JSON.parse(l)));
+  }
+  const r = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = await r.text();
+  t.split('\n').filter(l => l.trim()).forEach(l => all.push(JSON.parse(l)));
+  return all;
+}
+
 export function hideSidebar() {
   const sidebar = document.getElementById('sidebar');
   if (sidebar) sidebar.hidden = true;

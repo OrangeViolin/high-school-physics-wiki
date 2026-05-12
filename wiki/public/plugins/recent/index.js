@@ -15,7 +15,7 @@
  *   PAGE_SIZE       每页显示条数，默认 50
  */
 
-import { escapeHtml, hideSidebar } from '../../js/util.js';
+import { escapeHtml, hideSidebar, historyAll } from '../../js/util.js';
 import { parseMarkdown } from '../../js/parser.js';
 
 export default {
@@ -135,9 +135,10 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
 // ── renderHistory ─────────────────────────────────────────────────────────────
 
 async function renderHistory(core, page) {
-  const r = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
-  if (!r.ok) {
-    if (r.status === 404) {
+  // Check main file first to handle 404 gracefully
+  const probe = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  if (!probe.ok) {
+    if (probe.status === 404) {
       const meta  = core.registry.pages[page];
       const label = meta?.label || page;
       document.getElementById('article').innerHTML = `
@@ -150,11 +151,10 @@ async function renderHistory(core, page) {
       document.getElementById('broken-info').textContent = '';
       return;
     }
-    throw new Error('HTTP ' + r.status);
+    throw new Error('HTTP ' + probe.status);
   }
 
-  const text = await r.text();
-  const revs = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l)).reverse();
+  const revs = (await historyAll(page)).reverse();
   const latestRevId   = revs.length ? revs[0].rev_id : '';
   const revisionCount = revs.length;
 
@@ -203,9 +203,9 @@ async function renderHistory(core, page) {
 // ── renderRevision ────────────────────────────────────────────────────────────
 
 async function renderRevision(core, page, revId) {
-  const r = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
-  if (!r.ok) {
-    if (r.status === 404) {
+  const probe = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  if (!probe.ok) {
+    if (probe.status === 404) {
       const meta  = core.registry.pages[page];
       const label = meta?.label || page;
       document.getElementById('article').innerHTML = `
@@ -214,12 +214,16 @@ async function renderRevision(core, page, revId) {
         <p class="muted">暂无修改记录。</p>`;
       return;
     }
-    throw new Error('HTTP ' + r.status);
+    throw new Error('HTTP ' + probe.status);
   }
 
-  const text = await r.text();
-  const revs = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
-  const rev  = revs.find(x => x.rev_id === revId);
+  const mainText = await probe.text();
+  const mainRevs = mainText.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
+  let rev = mainRevs.find(x => x.rev_id === revId);
+  if (!rev) {
+    const all = await historyAll(page);
+    rev = all.find(x => x.rev_id === revId);
+  }
   if (!rev) throw new Error(`rev not found: ${revId}`);
   if (rev.content == null) throw new Error(`rev missing content: ${revId}`);
 

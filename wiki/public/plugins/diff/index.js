@@ -14,7 +14,7 @@
  * CSS 定义在 css/main.css（.diff-* 系列选择器）。
  */
 
-import { escapeHtml, hideSidebar } from '../../js/util.js';
+import { escapeHtml, hideSidebar, historyAll } from '../../js/util.js';
 
 export default {
   async init(core) {
@@ -54,17 +54,14 @@ async function renderDiff(core, page, revId) {
 
   if (!chunks || needMeta) {
     source = `history/${page}.jsonl`;
-    const r = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const text = await r.text();
-    const revs = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
-    const cur  = revs.find(x => x.rev_id === revId);
+    const allRevs = await historyAll(page);
+    const cur = allRevs.find(x => x.rev_id === revId);
     if (!cur) throw new Error(`rev not found: ${revId}`);
     curMeta = cur;
     if (!chunks) {
       let prevContent = '';
       if (cur.parent_rev) {
-        const prevRev = revs.find(x => x.rev_id === cur.parent_rev);
+        const prevRev = allRevs.find(x => x.rev_id === cur.parent_rev);
         if (prevRev) prevContent = prevRev.content || '';
       }
       chunks = computeLineDiff(prevContent, cur.content || '');
