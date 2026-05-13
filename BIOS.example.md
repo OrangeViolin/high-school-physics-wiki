@@ -70,7 +70,7 @@
 **必须创建（被插件静态 import，缺失直接崩溃）：**
 
 - [ ] `site/wiki/local/LocalSettings.js`
-  - 模板：`$MEMEX_ROOT/wiki/dist/LocalSettings.js`
+  - 模板：`$MEMEX_ROOT/dist/LocalSettings.js`
   - 必填：`wgSiteName`、`wgEnabledPlugins`、`wgDisabledPlugins`
 - [ ] `site/wiki/local/config/types.js`：`TYPE_LABELS`（词条类型 → 显示标签）
 - [ ] `site/wiki/local/config/hero.js`：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
