@@ -89,8 +89,14 @@ async function boot() {
 async function loadPlugins(core) {
   let manifest;
   try {
-    const r = await fetch('plugins.json?t=' + Date.now());
-    if (!r.ok) return;
+    const bust = '?t=' + Date.now();
+    let r = await fetch('plugins.json' + bust);
+    if (!r.ok) {
+      const cdn = document.querySelector('meta[name=cdn-base]')?.content;
+      if (!cdn) return;
+      r = await fetch(cdn + '/plugins.json' + bust);
+      if (!r.ok) return;
+    }
     manifest = await r.json();
   } catch {
     return;
