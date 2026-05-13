@@ -1,5 +1,5 @@
 // LocalSettings.js — wiki 本地配置
-// 模板位于 $MEMEX_ROOT/dist/LocalSettings.js，复制到 site/wiki/local/ 后修改。
+// 模板位于 $MEMEX_ROOT/docs/dist/LocalSettings.js，复制到 site/wiki/local/ 后修改。
 
 export const wgSiteName = 'Wiki Name';
 

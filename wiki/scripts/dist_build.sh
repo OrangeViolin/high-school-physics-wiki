@@ -5,16 +5,16 @@
 #   bash wiki/scripts/dist_build.sh
 #
 # 产物:
-#   dist/memex.min.js       — 核心引擎（core + 依赖，ES Module）
-#   dist/memex.min.js.map   — Source map
-#   dist/LocalSettings.js   — 本地配置模板（每个 wiki 需自定义）
+#   docs/dist/memex.min.js       — 核心引擎（core + 依赖，ES Module）
+#   docs/dist/memex.min.js.map   — Source map
+#   docs/dist/LocalSettings.js   — 本地配置模板（每个 wiki 需自定义）
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WIKI_DIR="$SCRIPT_DIR/.."
 ROOT="$WIKI_DIR/.."
 PUBLIC_DIR="$WIKI_DIR/public"
-DIST_DIR="$ROOT/dist"
+DIST_DIR="$ROOT/docs/dist"
 
 mkdir -p "$DIST_DIR"
 
