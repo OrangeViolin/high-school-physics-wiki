@@ -4,10 +4,13 @@ A general-purpose framework for transforming any large corpus into a structured,
 
 > Named after Vannevar Bush's 1945 vision of a memory extender. Here, the machine doesn't just store knowledge; it builds and refines it autonomously.
 
-**Derived from three production wikis:**
+**Derived from production wikis:**
+- [史记知识库](../shiji-kb/) — 20,000+ entities from *Shiji* (Records of the Grand Historian)
 - [三体 Wiki](../three-body/) — 1,200+ entries on Liu Cixin's *Three-Body Problem* trilogy
-- [史记知识库](../shiji-kb/) — 20,000+ entities from Shiji (Records of the Grand Historian)
 - [红楼梦 Wiki](../honglou/) — 2,500+ entries on *Dream of the Red Chamber*, built in 2 days
+- [资治通鉴 Wiki](../tongjian/) — *Zizhi Tongjian* encyclopedia, online at [tongjian.memify.wiki](https://tongjian.memify.wiki/)
+- [人工智能简史 Wiki](../ai-history/) — 1,700+ entries on the history of AI, based on Nick's *A Brief History of Artificial Intelligence* (3rd ed., 2026)
+- [AIMA Wiki](../aima/) — structured companion to Russell & Norvig's *AI: A Modern Approach* (4th ed., 2020)
 
 ---
 
@@ -54,30 +57,55 @@ Plug in any text corpus. Define your entity types. Run `/butler`. The wiki build
 
 ## Architecture
 
+### Multi-Wiki Shared Engine
+
+Memex uses a **single shared engine** model: the JS/CSS engine lives in `wiki/public/` and is distributed via GitHub Pages CDN. Each derived wiki contains only its own content and local config — no engine code is duplicated.
+
+```
+memex (shared engine)                each wiki project
+─────────────────────                ────────────────
+wiki/public/  ──CDN──►  docs/wiki/index.html (onerror fallback)
+  js/core.js                docs/wiki/local/    ← wiki-specific config
+  css/main.css              docs/wiki/pages/    ← wiki content
+  plugins/                  corpus/             ← source texts (read-only)
+                            ref/                ← project docs
+docs/dist/    ──jsDelivr──► cdn-base in index.html
+  memex.min.js
+```
+
+**Engine CDN (GitHub Pages):** `https://baojie.github.io/memex/dist/`
+- `memex.min.js` — bundled core engine (ES Module)
+- Built with `bash wiki/scripts/dist_build.sh`; published on push to `main`
+
+**Local development:** `wiki-daemon.sh` runs `serve.js` with `--fallback wiki/public/` so local engine files are served transparently without any CDN.
+
+### Repository Layout
+
 ```
 memex/
-├── corpus/                  # Source texts (read-only)
-│   └── raw/                 # Original files (never modified)
 ├── wiki/
-│   ├── public/              # Static SPA frontend
-│   │   ├── index.html
-│   │   ├── pages/           # Wiki entries (Markdown + YAML frontmatter)
-│   │   ├── pages.json       # Registry (auto-generated)
-│   │   └── js/ css/         # Renderer, search, plugins
+│   ├── public/              # Engine source (JS/CSS/plugins — shared across all wikis)
+│   │   ├── js/core.js       # Main engine entry point
+│   │   ├── css/main.css
+│   │   └── plugins/         # Plugin system
+│   ├── server/serve.js      # Dev server with --fallback support
 │   └── scripts/             # Build and maintenance scripts
-│       ├── build_registry.py
-│       ├── compute_quality.py
-│       └── publish.sh
-├── skills/                  # Agent skill definitions (English)
+│       ├── dist_build.sh    # Bundle engine → docs/dist/memex.min.js
+│       └── build_registry.py
+├── docs/dist/               # Built engine artifacts (GitHub Pages source)
+│   └── memex.min.js
+├── ref/                     # Project reference docs (workflows, specs, architecture)
+├── skills/                  # Agent skill definitions
 │   ├── SKILL_W0_butler.md   # Butler master protocol
 │   ├── SKILL_W1_explore.md  # Discovery and queue management
 │   ├── SKILL_W2_actions.md  # Atomic operations
 │   ├── SKILL_W3_quality.md  # Quality standards
 │   ├── SKILL_W5_reflect.md  # Self-reflection and improvement
 │   └── SKILL_W9_schema.md   # Schema reflection
+├── CONSTITUTION.md          # Cross-wiki iron laws
+├── BIOS.example.md          # New wiki setup guide (Phase 0–5)
 ├── queue.md                 # Content creation queue (P1/P2/P3)
-├── rules.md                 # Accumulated error patterns (grows over time)
-├── CLAUDE.md                # Project-specific Claude rules
+├── rules.md                 # Accumulated error patterns
 └── .claude/
     ├── settings.json        # Harness deny list + hooks
     └── skills/
@@ -327,13 +355,17 @@ Inherited from `../shared-rules.md` — hard-won lessons from all three wikis:
 ## Methodology Lineage
 
 ```
-Shiji KB (exploration)     → discovered all core patterns; paid the price in errors
+Shiji KB (exploration)       → discovered all core patterns; paid the price in errors
   ↓
 Three-Body Wiki (refinement) → automated reflection cycles; formalized Butler; perfected Harness
   ↓
-Honglou Wiki (maturity)    → 2,510 entries in 2 days; proof that methodology transfers
+Honglou Wiki (maturity)      → 2,510 entries in 2 days; proof that methodology transfers
   ↓
-Memex (generalization)     → extract the universal framework; apply to any corpus
+Memex (generalization)       → extract the universal framework; apply to any corpus
+  ↓
+Tongjian Wiki                → classical Chinese history; multi-wiki shared engine architecture
+AI-History Wiki              → 1,700+ entries; first wiki built entirely on shared engine
+AIMA Wiki                    → English-language source; i18n plugin; CDN distribution
 ```
 
 The framework is itself a knowledge base — it evolves as you apply it. Every lesson learned on a new corpus should flow back into the SKILL files.
