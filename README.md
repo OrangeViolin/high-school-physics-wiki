@@ -5,12 +5,12 @@ A general-purpose framework for transforming any large corpus into a structured,
 > Named after Vannevar Bush's 1945 vision of a memory extender. Here, the machine doesn't just store knowledge; it builds and refines it autonomously.
 
 **Derived from production wikis:**
-- [史记知识库](https://github.com/baojie/shiji-kb) — 20,000+ entities from *Shiji* (Records of the Grand Historian)
-- [三体 Wiki](https://github.com/baojie/three-body) — 1,200+ entries on Liu Cixin's *Three-Body Problem* trilogy
-- [红楼梦 Wiki](https://github.com/baojie/honglou) — 2,500+ entries on *Dream of the Red Chamber*, built in 2 days
-- [资治通鉴 Wiki](https://github.com/baojie/tongjian) — *Zizhi Tongjian* encyclopedia, online at [tongjian.memify.wiki](https://tongjian.memify.wiki/)
-- [人工智能简史 Wiki](https://github.com/baojie/ai-history) — 1,700+ entries on the history of AI, based on Nick's *A Brief History of Artificial Intelligence* (3rd ed., 2026)
-- [AIMA Wiki](https://github.com/baojie/aima) — structured companion to Russell & Norvig's *AI: A Modern Approach* (4th ed., 2020)
+- [史记知识库](https://github.com/baojie/shiji-kb) — 20,000+ entities from *Shiji* (Records of the Grand Historian) · [shiji.memify.wiki](https://shiji.memify.wiki/)
+- [三体 Wiki](https://github.com/baojie/three-body) — 1,200+ entries on Liu Cixin's *Three-Body Problem* trilogy · [threebody.memify.wiki](https://threebody.memify.wiki/)
+- [红楼梦 Wiki](https://github.com/baojie/honglou) — 2,500+ entries on *Dream of the Red Chamber*, built in 2 days · [honglou.memify.wiki](https://honglou.memify.wiki/)
+- [资治通鉴 Wiki](https://github.com/baojie/tongjian) — *Zizhi Tongjian* encyclopedia · [tongjian.memify.wiki](https://tongjian.memify.wiki/)
+- [人工智能简史 Wiki](https://github.com/baojie/ai-history) — 1,700+ entries on the history of AI, based on Nick's *A Brief History of Artificial Intelligence* (3rd ed., 2026) · [ai-history.memify.wiki](https://ai-history.memify.wiki/)
+- [AIMA Wiki](https://github.com/baojie/aima) — structured companion to Russell & Norvig's *AI: A Modern Approach* (4th ed., 2020) · [aima.memify.wiki](https://aima.memify.wiki/)
 
 ---
 
