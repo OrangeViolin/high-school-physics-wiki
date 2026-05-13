@@ -148,12 +148,21 @@ description: 一句话介绍
 
 > 此文件直接创建（`Write` 工具），无需经过 `add_page.py`——About 页是初始设置的一次性操作，不需要修订历史记录。
 
+> ⚠️ **创建后必须重建注册表**：`./wiki-daemon.sh start` 会自动重建 `pages.json` + `pages.lite.json`。
+> 这两个文件需要 commit 到 repo，线上静态部署才能找到页面。
+
 ### 1-F 验证
 
+**本地验证：**
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
 - [ ] 确认页面正常渲染（空 Wiki，无报错）
 - [ ] 点击 topnav「关于」，确认 About 页面正常显示
-- [ ] 打开浏览器开发者工具 → Network，确认无非预期 404
+- [ ] 打开浏览器开发者工具 → Network，确认无非预期 404（`*.config.js` 的 404 正常，可忽略）
+
+**提交内容（线上部署前必做）：**
+- [ ] 确认 `docs/wiki/pages.json` 和 `pages.lite.json` 已包含所有页面
+- [ ] commit 并 push `docs/wiki/` 目录（含 pages.json、pages.lite.json、pages/、local/、index.html）
+- [ ] 等待 Cloudflare Pages 部署完成，访问线上 URL 验证 About 页面可正常打开
 
 ---
 
