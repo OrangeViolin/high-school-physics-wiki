@@ -5,7 +5,11 @@ import { loadRegistry, loadFullRegistry, extendRegistry } from './registry.js';
 import { setupRouter } from './router.js';
 import { createMarkdownIt } from './parser.js';
 import { showFatal } from './util.js';
-import { wgSiteName, wgEnabledPlugins, wgDisabledPlugins } from '../local/LocalSettings.js';
+import * as _settings from '../local/LocalSettings.js';
+const wgSiteName       = _settings.wgSiteName       ?? 'Wiki';
+const wgEnabledPlugins = _settings.wgEnabledPlugins  ?? [];
+// wgDisabledPlugins 是高级选项，仅需强制关闭 core 插件时才导出
+const wgDisabledPlugins = _settings.wgDisabledPlugins ?? [];
 
 const DEBUG = new URLSearchParams(location.search).has('debug');
 const log = DEBUG ? (...a) => console.log('[wiki]', ...a) : () => {};
@@ -123,7 +127,7 @@ async function loadPlugins(core) {
         const bust = entry.version ? '?v=' + entry.version : '';
         return Promise.all([
           import('../' + entry.entry + bust),
-          import('../local/config/' + entry.id + '.js').catch(() => ({})),
+          import('../local/config/' + entry.id + '.config.js').catch(() => ({})),
         ]);
       })
     );
