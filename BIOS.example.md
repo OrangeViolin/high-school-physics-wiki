@@ -67,50 +67,37 @@
 引擎插件通过 **静态 import** 或 **动态 import** 读取 `site/wiki/local/` 下的配置，
 缺失静态 import 文件会导致插件模块加载失败，页面卡在「载入中」。
 
-**第一步：询问用户默认语言**（影响 i18n.config.js）
-
-> 目前支持 `zh`（中文）和 `en`（English）。
-> 根据 wiki 的语料和目标读者推荐合适的默认语言，用户确认后填入 i18n.config.js。
-
 **必须创建（被插件静态 import，缺失直接崩溃）：**
 
 - [ ] `site/wiki/local/LocalSettings.js`
   - 模板：`$MEMEX_ROOT/wiki/dist/LocalSettings.js`
   - 必填：`wgSiteName`、`wgEnabledPlugins`、`wgDisabledPlugins`
-- [ ] `site/wiki/local/config/i18n.config.js`
-  - 必填：`defaultLang`（`'zh'` 或 `'en'`，由上一步用户确认的语言填入）
-  ```js
-  // i18n.config.js
-  export const defaultLang = 'zh'; // 或 'en'
-  ```
-  - 说明：用户在 topnav 设置面板切换后会覆盖此值并存入 localStorage；此处设置的是新用户首次访问时的默认值
-- [ ] `site/wiki/local/config/types.js`
-  - 必填：`TYPE_LABELS`（`{ concept, person, system, … }` → 显示标签）
-- [ ] `site/wiki/local/config/hero.js`
-  - 必填：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
-  - `BOOK_META`：`[{ label, subtitle, min, max }, …]`，每项对应一组章节范围
-- [ ] `site/wiki/local/config/home.js`
-  - 必填：`CORE_FEATURED`（精选 ID 数组）、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`（Set）、`DISCLAIMER`
-- [ ] `site/wiki/local/config/infobox.js`
-  - 必填：`FIELD_LABELS`（字段键 → 显示标签）、`INFOBOX_SKIP`（Set）、`FIELD_GROUPS`（`[{ label, fields }]`）
-- [ ] `site/wiki/local/config/variables.js`
-  - 必填：`VARIABLES`（`{ varName: (core, ctx) => value }` 形式）
+- [ ] `site/wiki/local/config/types.js`：`TYPE_LABELS`（词条类型 → 显示标签）
+- [ ] `site/wiki/local/config/hero.js`：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
+- [ ] `site/wiki/local/config/home.js`：`CORE_FEATURED`、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`、`DISCLAIMER`
+- [ ] `site/wiki/local/config/infobox.js`：`FIELD_LABELS`、`INFOBOX_SKIP`、`FIELD_GROUPS`
+- [ ] `site/wiki/local/config/variables.js`：`VARIABLES`
 
-**插件动态配置（按需创建，不创建则自动降级为 `{}`）：**
+**插件动态配置（`{id}.config.js`）：**
 
-只为**需要定制**的插件创建 `site/wiki/local/config/{id}.config.js`，无需为所有插件建空文件。
+每个插件在 `$MEMEX_ROOT/wiki/public/plugins.json` 中声明 `"localConfig"` 字段：
+- `"required"` — 配置文件必须存在，否则插件实质上不工作；**在具体 wiki 的 BIOS 1-D 中列出并逐一创建**
+- `"optional"` — 有合理默认值，需定制时再创建
+- `"no"` — 不读取 localConfig，无需任何配置文件
 
-| 插件 | 可配置项 | 典型用途 |
-|------|----------|----------|
-| `i18n` | `defaultLang` | 项目默认语言（见上文，**必填**） |
-| `category` | `PINYIN_INITIAL` | 中文词条拼音首字母映射 |
-| `chapter` | `DEFAULT_BOOK_LABEL` | 章节页默认书名标签 |
-| `event-linkify` | `LINKIFY_FIELDS` | 事件页自动转 wikilink 的字段名列表 |
-| `hero` | `buildHeroBackground`, `startHeroAnimation` | 首页背景与动画 |
-| `semantic-block` | `INFOBOX_FIELD_MAP`, `TYPE_VALUE_MAP`, `META_FIELD_LABELS` | 语义块字段映射 |
-| `semantic-query` | `QUERY_FIELD_LABELS`, `QUERY_TYPE_LABELS`, `NORMALIZERS`, `KB_URL` | 查询块显示标签与归一化规则 |
+**具体 wiki 的 BIOS 操作指示：**
 
-> 其余插件不读取 localConfig，无需创建配置文件。
+> 执行以下命令查出当前所有 `required` 插件，在具体 wiki 的 BIOS.md 1-D 节逐一列出并创建 stub：
+> ```bash
+> node -e "
+> const p = JSON.parse(require('fs').readFileSync('$MEMEX_ROOT/wiki/public/plugins.json'));
+> p.plugins.filter(x => x.localConfig === 'required')
+>   .forEach(x => console.log(x.id, '—', x.localConfigKeys?.join(', ')));
+> "
+> ```
+> 对每个 `required` 插件，询问用户相关配置值，创建包含正确内容（非空）的 `.config.js` 文件。
+> `optional` 插件按需创建，`no` 插件跳过。
+
 > 命名约定：`{id}.config.js`，由引擎以 `import('../local/config/' + id + '.config.js')` 动态加载。
 
 ### 1-E 验证
