@@ -5,8 +5,8 @@
  */
 
 import { escapeHtml, TYPE_LABELS, hideSidebar } from '../../js/util.js';
-import { BOOK_META } from '../../local/config/hero.js';
-import { CORE_FEATURED, PREFACE_IDS, APPENDIX_IDS, HOME_SECTIONS, SKIP_TYPES, DISCLAIMER } from '../../local/config/home.js';
+import { BOOK_META } from 'wiki:local/config/hero.js';
+import { CORE_FEATURED, PREFACE_IDS, APPENDIX_IDS, HOME_SECTIONS, SKIP_TYPES, DISCLAIMER } from 'wiki:local/config/home.js';
 
 const QUALITY_RANK = { premium: 1000, featured: 500, standard: 100, basic: 10, stub: 0 };
 

@@ -46,11 +46,17 @@
   └── images/        ← 图片（可选）
   ```
 - [ ] 创建 `docs/wiki/index.html`，要点：
-  - `<meta name="cdn-base" content="...">` 配置 CDN 基地址（暂填占位符）
+  - `<meta name="cdn-base" content="https://baojie.github.io/memex/dist">` 配置 CDN 基地址
   - 外部依赖（katex / markdown-it / js-yaml）直接从 jsDelivr 加载
+  - **import map**（必须在所有 `type="module"` 之前）：
+    ```html
+    <script type="importmap">
+    { "imports": { "wiki:local/": "./local/", "wiki:plugins/": "./plugins/" } }
+    </script>
+    ```
   - 引擎样式：`<link href="css/main.css" onerror="降级至 cdn-base/css/main.css">`
   - 引擎脚本：`<script type="module" src="js/core.js" onerror="降级至 cdn-base/js/core.js">`
-  - 本地开发时，`css/main.css` 和 `js/core.js` 均由 serve.js 的 `--fallback` 透明补足，onerror 不会触发
+  - 本地开发：`css/main.css`、`js/core.js`、`plugins/` 均由 serve.js `--fallback` 从 `$MEMEX_ROOT/wiki/public/` 透明补足
 
 ### 1-C 适配 wiki-daemon.sh
 

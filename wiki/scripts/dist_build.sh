@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# dist_build.sh — 构建 memex.min.js
+# dist_build.sh — 构建 docs/dist/（引擎 CDN 分发目录）
 #
 # 用法:
 #   bash wiki/scripts/dist_build.sh
 #
-# 产物:
-#   docs/dist/memex.min.js       — 核心引擎（core + 依赖，ES Module）
-#   docs/dist/memex.min.js.map   — Source map
-#   docs/dist/LocalSettings.js   — 本地配置模板（每个 wiki 需自定义）
+# 产物 (docs/dist/):
+#   js/core.js         — 核心引擎 bundle（ES Module，wiki:local/* 和 wiki:plugins/* 为外部依赖）
+#   js/core.js.map     — Source map
+#   css/main.css       — 样式表
+#   plugins/*/index.js — 所有插件（原样复制）
+#   plugins.json       — 插件清单
+#   LocalSettings.js   — 本地配置模板（新 wiki 复制到 docs/wiki/local/ 后修改）
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -16,26 +19,36 @@ ROOT="$WIKI_DIR/.."
 PUBLIC_DIR="$WIKI_DIR/public"
 DIST_DIR="$ROOT/docs/dist"
 
-mkdir -p "$DIST_DIR"
+mkdir -p "$DIST_DIR/js" "$DIST_DIR/css"
 
-echo "→ 构建 memex.min.js ..."
+echo "→ 构建 js/core.js ..."
 npx esbuild "$PUBLIC_DIR/js/core.js" \
   --bundle \
   --format=esm \
-  --external:'../local/*' \
-  --external:'../plugins/*' \
+  --external:'wiki:local/*' \
+  --external:'wiki:plugins/*' \
   --external:'../*.html' \
   --external:'../pages/*' \
   --external:'./test/*' \
   --external:vitest \
-  --outfile="$DIST_DIR/memex.min.js" \
+  --outfile="$DIST_DIR/js/core.js" \
   --minify \
   --sourcemap 2>&1
+
+echo "→ 复制 css/main.css ..."
+cp "$PUBLIC_DIR/css/main.css" "$DIST_DIR/css/main.css"
+
+echo "→ 复制 plugins/ ..."
+rm -rf "$DIST_DIR/plugins"
+cp -r "$PUBLIC_DIR/plugins" "$DIST_DIR/plugins"
+
+echo "→ 复制 plugins.json ..."
+cp "$PUBLIC_DIR/plugins.json" "$DIST_DIR/plugins.json"
 
 echo "→ 生成 LocalSettings.js 模板 ..."
 cat > "$DIST_DIR/LocalSettings.js" << 'SETTINGS'
 // LocalSettings.js — wiki 本地配置
-// 模板位于 $MEMEX_ROOT/dist/LocalSettings.js，复制到 site/wiki/local/ 后修改。
+// 模板位于 $MEMEX_ROOT/docs/dist/LocalSettings.js，复制到 docs/wiki/local/ 后修改。
 
 export const wgSiteName = 'Wiki Name';
 
@@ -53,4 +66,6 @@ SETTINGS
 
 echo ""
 echo "✓ 构建完成："
-ls -lh "$DIST_DIR/"*.js
+echo "  js/core.js   $(du -sh "$DIST_DIR/js/core.js" | cut -f1)"
+echo "  css/main.css $(du -sh "$DIST_DIR/css/main.css" | cut -f1)"
+echo "  plugins/     $(ls "$DIST_DIR/plugins" | wc -l | tr -d ' ') 个插件"

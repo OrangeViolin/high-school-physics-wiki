@@ -13,7 +13,7 @@
  */
 
 import { DEFAULT_VARIABLES } from './defaults.js';
-import { VARIABLES } from '../../local/config/variables.js';
+import { VARIABLES } from 'wiki:local/config/variables.js';
 
 const ALL_VARIABLES = { ...DEFAULT_VARIABLES, ...VARIABLES };
 

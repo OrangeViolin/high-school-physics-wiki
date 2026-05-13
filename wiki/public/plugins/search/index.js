@@ -16,7 +16,7 @@
  */
 
 import { escapeHtml } from '../../js/util.js';
-import { SEARCH_PLACEHOLDER_FTS } from '../../local/config/hero.js';
+import { SEARCH_PLACEHOLDER_FTS } from 'wiki:local/config/hero.js';
 
 export default {
   async init(core) {
