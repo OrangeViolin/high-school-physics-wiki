@@ -131,6 +131,34 @@ export const STRINGS = {
     // ── Settings 页 ───────────────────────────────────────────────────────────
     settings_note:        '所有插件默认启用，无需手动配置。',
     settings_special:     '特殊页面',
+
+    // ── 首页 ──────────────────────────────────────────────────────────────────
+    home_more_recent:     '更多修订记录 →',
+    home_random:          '随机词条 →',
+
+    // ── 修订历史列表列头 ──────────────────────────────────────────────────────
+    rc_col_time:          '时间',
+    rc_col_page:          '页面',
+    rc_col_author:        '作者',
+    rc_col_size:          '大小',
+    rc_col_summary:       '摘要',
+    rc_col_revision:      '修订',
+    rc_col_changes:       '变化',
+    rc_col_lines:         '行数',
+    rc_back_home:         '← 首页',
+    rc_prev_page:         '← 上一页',
+    rc_next_page:         '下一页 →',
+    rc_hist_badge:        '修订历史',
+    rc_back_to_page:      '← 返回阅读页',
+    rv_hist_version:      '历史版本',
+    rv_current:           '→ 当前版本',
+    rv_all_revisions:     '→ 全部修订',
+    rv_diff_prev:         '→ vs 上版 diff',
+
+    // ── Infobox 固定字段标签 ──────────────────────────────────────────────────
+    ib_canonical_name:    '规范名',
+    ib_birth_ce:          '生',
+    ib_death_ce:          '卒',
   },
 
   en: {
@@ -255,5 +283,33 @@ export const STRINGS = {
     // ── Settings page ─────────────────────────────────────────────────────────
     settings_note:        'All plugins are enabled by default.',
     settings_special:     'Special Pages',
+
+    // ── Home page ─────────────────────────────────────────────────────────────
+    home_more_recent:     'More recent changes →',
+    home_random:          'Random entry →',
+
+    // ── Revision history column headers ──────────────────────────────────────
+    rc_col_time:          'Time',
+    rc_col_page:          'Page',
+    rc_col_author:        'Author',
+    rc_col_size:          'Size',
+    rc_col_summary:       'Summary',
+    rc_col_revision:      'Revision',
+    rc_col_changes:       'Changes',
+    rc_col_lines:         'Lines',
+    rc_back_home:         '← Home',
+    rc_prev_page:         '← Prev',
+    rc_next_page:         'Next →',
+    rc_hist_badge:        'Revision History',
+    rc_back_to_page:      '← Back to article',
+    rv_hist_version:      'Historical version',
+    rv_current:           '→ Current version',
+    rv_all_revisions:     '→ All revisions',
+    rv_diff_prev:         '→ diff vs prev',
+
+    // ── Infobox fixed field labels ────────────────────────────────────────────
+    ib_canonical_name:    'Canonical Name',
+    ib_birth_ce:          'Born',
+    ib_death_ce:          'Died',
   },
 };

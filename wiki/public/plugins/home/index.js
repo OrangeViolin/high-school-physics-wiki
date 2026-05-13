@@ -32,19 +32,21 @@ export async function renderHome(core) {
   const existingBody = article.querySelector('.wiki-home > .home-body');
   const hasHero      = article.querySelector('.home-hero');
 
+  const t = k => core.t?.(k) ?? k;
+
   if (existingBody && hasHero) {
     const countEl = article.querySelector('.hero-count');
-    if (countEl) countEl.textContent = `共收录 ${totalPages} 页 · ${entityCount} 个词条 · ${personCount} 位人物`;
-    existingBody.innerHTML = buildHomeBodyHtml(bookCardsHtml, sections, totalPages);
+    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} entries · ${personCount} ${t('person').toLowerCase()}s`;
+    existingBody.innerHTML = buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t);
   } else {
     const heroHtml = core.buildHeroHtml?.(entityCount, totalPages, personCount) ?? '';
     article.innerHTML = `<div class="wiki-home">
       ${heroHtml}
-      <div class="home-body">${buildHomeBodyHtml(bookCardsHtml, sections, totalPages)}</div>
+      <div class="home-body">${buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t)}</div>
     </div>`;
     document.body.classList.add('is-home');
     hideSidebar();
-    document.getElementById('crumb').textContent = '首页';
+    document.getElementById('crumb').textContent = t('home');
     document.title = core.siteName || document.title;
     core.startHeroAnimation?.();
   }
@@ -90,7 +92,7 @@ function buildHomeSections(pages) {
 
 // ── 首页 HTML 模板 ────────────────────────────────────────────────────────────
 
-function buildHomeBodyHtml(bookCardsHtml, sections, totalPages) {
+function buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t = k => k) {
   const sectionHtml = sections.map(({ title, subtitle, cardsHtml }) => {
     if (!cardsHtml) return '';
     const subHtml = subtitle ? `<span class="home-section-sub">${escapeHtml(subtitle)}</span>` : '';
@@ -104,9 +106,9 @@ function buildHomeBodyHtml(bookCardsHtml, sections, totalPages) {
   return `<div class="home-books">${bookCardsHtml}</div>
     ${sectionHtml}
     <nav class="home-links">
-      <a href="#${encodeURIComponent('Special:AllPages')}" class="home-link">全部 ${totalPages} 页 →</a>
-      <a href="#${encodeURIComponent('Special:Recent')}"   class="home-link">更多修订记录 →</a>
-      <a href="#${encodeURIComponent('Special:Random')}"   class="home-link">随机词条 →</a>
+      <a href="#${encodeURIComponent('Special:AllPages')}" class="home-link">${t('all_pages')} (${totalPages}) →</a>
+      <a href="#${encodeURIComponent('Special:Recent')}"   class="home-link">${t('home_more_recent')}</a>
+      <a href="#${encodeURIComponent('Special:Random')}"   class="home-link">${t('home_random')}</a>
     </nav>
     <p class="home-disclaimer">${DISCLAIMER}</p>`;
 }

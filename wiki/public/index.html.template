@@ -94,6 +94,24 @@
           document.head.appendChild(s);
         "></script>
 
+<!-- Settings panel toggle -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var toggle = document.getElementById('settings-toggle');
+  var panel  = document.getElementById('settings-panel');
+  if (!toggle || !panel) return;
+  toggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    panel.hidden = !panel.hidden;
+  });
+  document.addEventListener('click', function(e) {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) {
+      panel.hidden = true;
+    }
+  });
+});
+</script>
+
 <!-- 搜索框自动补全 -->
 <script>
 fetch('pages.lite.json').then(function(r){ return r.json(); }).then(function(data){

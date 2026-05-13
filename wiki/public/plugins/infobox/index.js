@@ -36,14 +36,16 @@ async function renderInfobox(core, front, meta, pid) {
     if (v != null && v !== '') rows.push(`<tr><th>${escapeHtml(k)}</th><td>${v}</td></tr>`);
   };
 
+  const t = k => core.t?.(k) ?? k;
+
   // ── 特殊字段（先于分组处理）──
   if (front.canonical_name && front.canonical_name !== (front.label || meta.label)) {
-    push('规范名', escapeHtml(front.canonical_name));
+    push(t('ib_canonical_name'), escapeHtml(front.canonical_name));
   }
   handled.add('canonical_name');
 
   if (front.aliases && front.aliases.length) {
-    push('别名', front.aliases.map(a => {
+    push(t('aliases'), front.aliases.map(a => {
       const escaped = escapeHtml(a);
       if (a !== pid && core.registry.pages[a]) return `<a href="#${encodeURIComponent(a)}">${escaped}</a>`;
       return escaped;
@@ -51,21 +53,27 @@ async function renderInfobox(core, front, meta, pid) {
   }
   handled.add('aliases');
 
-  push('类型', TYPE_LABELS[front.type || meta.type] || front.type || meta.type);
+  push(t('type'), TYPE_LABELS[front.type || meta.type] || front.type || meta.type);
   handled.add('type');
 
   if (front.tags && front.tags.length) {
-    push('标签', front.tags.map(t => linkifyValue(t, core.registry)).join(' · '));
+    push(t('tags'), front.tags.map(tag => linkifyValue(tag, core.registry)).join(' · '));
   }
   handled.add('tags');
 
   if (front.birth_ce != null) {
-    push('生', front.birth_ce < 0 ? `公元前 ${-front.birth_ce} 年` : `公元 ${front.birth_ce} 年`);
+    const yr = Math.abs(front.birth_ce);
+    push(t('ib_birth_ce'), front.birth_ce < 0
+      ? (core.lang === 'en' ? `${yr} BCE` : `公元前 ${yr} 年`)
+      : (core.lang === 'en' ? `${yr} CE`  : `公元 ${yr} 年`));
   }
   handled.add('birth_ce');
 
   if (front.death_ce != null) {
-    push('卒', front.death_ce < 0 ? `公元前 ${-front.death_ce} 年` : `公元 ${front.death_ce} 年`);
+    const yr = Math.abs(front.death_ce);
+    push(t('ib_death_ce'), front.death_ce < 0
+      ? (core.lang === 'en' ? `${yr} BCE` : `公元前 ${yr} 年`)
+      : (core.lang === 'en' ? `${yr} CE`  : `公元 ${yr} 年`));
   }
   handled.add('death_ce');
 
