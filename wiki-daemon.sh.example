@@ -15,7 +15,7 @@ MEMEX_ROOT="${MEMEX_ROOT:-$HOME/memex}"
 WIKI_NAME="{{WIKI_NAME}}"
 PORT="${2:-{{PORT}}}"
 
-PUBLIC_DIR="site/wiki"
+PUBLIC_DIR="docs/wiki"
 REGISTRY_SCRIPT="$MEMEX_ROOT/wiki/scripts/build_registry.py"
 SERVE_SCRIPT="$MEMEX_ROOT/wiki/server/serve.js"
 PID_FILE="/tmp/${WIKI_NAME}-wiki.pid"

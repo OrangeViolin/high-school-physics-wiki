@@ -13,9 +13,9 @@
 - [ ] 从 `$MEMEX_ROOT/CHANGELOG.example.md` 复制并编辑 `CHANGELOG.md`
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
 - [ ] 创建 `LAW.md`
-- [ ] 目录结构（corpus/ site/ ref/ logs/ data/ local/ 等）
+- [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
 - [ ] 共享 skills 链接（butler, enrich, wiki）
-- [ ] site submodule 初始化
+- [ ] docs submodule 初始化
 
 ## Phase 1：引擎搭建
 
@@ -28,24 +28,24 @@
 - [ ] 根据 wiki 内容特点推荐一个有纪念意义的端口号，告知用户并等待确认
 - [ ] 用户确认后，将 `端口 | Wiki名 | 理由` 追加到 `common-ports.md` 的「已分配」表
 
-### 1-B 建立 site/ 结构
+### 1-B 建立 docs/ 结构
 
-- [ ] 在 `site/` 根目录创建 `index.html`，内容为重定向到 `wiki/`：
+- [ ] 在 `docs/` 根目录创建 `index.html`，内容为重定向到 `wiki/`：
   ```html
   <!DOCTYPE html>
   <meta charset="UTF-8">
   <meta http-equiv="refresh" content="0; url=wiki/">
   <script>location.replace('wiki/');</script>
   ```
-- [ ] 建立 `site/wiki/` 目录，仅含内容目录（**不建 js/ css/**，引擎由服务器回退）：
+- [ ] 建立 `docs/wiki/` 目录，仅含内容目录（**不建 js/ css/**，引擎由服务器回退）：
   ```
-  site/wiki/
+  docs/wiki/
   ├── index.html     ← 主页面
   ├── pages/         ← wiki 页面（初始为空）
   ├── local/         ← 本地覆盖（可选）
   └── images/        ← 图片（可选）
   ```
-- [ ] 创建 `site/wiki/index.html`，要点：
+- [ ] 创建 `docs/wiki/index.html`，要点：
   - `<meta name="cdn-base" content="...">` 配置 CDN 基地址（暂填占位符）
   - 外部依赖（katex / markdown-it / js-yaml）直接从 jsDelivr 加载
   - 引擎样式：`<link href="css/main.css" onerror="降级至 cdn-base/css/main.css">`
@@ -57,26 +57,26 @@
 - [ ] 从 `$MEMEX_ROOT/wiki-daemon.sh.example` 复制为 `wiki-daemon.sh`，修改：
   - `WIKI_NAME`：项目短名
   - `PORT`：上一步确认的端口号
-  - `PUBLIC_DIR`：`site/wiki`
+  - `PUBLIC_DIR`：`docs/wiki`
   - 添加 `ENGINE_DIR="$MEMEX_ROOT/wiki/public"`
   - 启动命令改为 `node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$ENGINE_DIR"`
 - [ ] 更新 `README.md` 加入端口信息和启动方式
 
 ### 1-D 本地 JS 配置文件初始化
 
-引擎插件通过 **静态 import** 或 **动态 import** 读取 `site/wiki/local/` 下的配置，
+引擎插件通过 **静态 import** 或 **动态 import** 读取 `docs/wiki/local/` 下的配置，
 缺失静态 import 文件会导致插件模块加载失败，页面卡在「载入中」。
 
 **必须创建（被插件静态 import，缺失直接崩溃）：**
 
-- [ ] `site/wiki/local/LocalSettings.js`
+- [ ] `docs/wiki/local/LocalSettings.js`
   - 模板：`$MEMEX_ROOT/docs/dist/LocalSettings.js`
   - 必填：`wgSiteName`、`wgEnabledPlugins`、`wgDisabledPlugins`
-- [ ] `site/wiki/local/config/types.js`：`TYPE_LABELS`（词条类型 → 显示标签）
-- [ ] `site/wiki/local/config/hero.js`：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
-- [ ] `site/wiki/local/config/home.js`：`CORE_FEATURED`、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`、`DISCLAIMER`
-- [ ] `site/wiki/local/config/infobox.js`：`FIELD_LABELS`、`INFOBOX_SKIP`、`FIELD_GROUPS`
-- [ ] `site/wiki/local/config/variables.js`：`VARIABLES`
+- [ ] `docs/wiki/local/config/types.js`：`TYPE_LABELS`（词条类型 → 显示标签）
+- [ ] `docs/wiki/local/config/hero.js`：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
+- [ ] `docs/wiki/local/config/home.js`：`CORE_FEATURED`、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`、`DISCLAIMER`
+- [ ] `docs/wiki/local/config/infobox.js`：`FIELD_LABELS`、`INFOBOX_SKIP`、`FIELD_GROUPS`
+- [ ] `docs/wiki/local/config/variables.js`：`VARIABLES`
 
 **插件动态配置（`{id}.config.js`）：**
 
@@ -103,7 +103,7 @@
 ### 1-E 创建 About 页面
 
 topnav 的「关于」链接指向 `#About`，若页面不存在则显示 404。
-在 `site/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
+在 `docs/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
 
 **询问用户以下信息后创建文件：**
 - Wiki 主题一句话介绍

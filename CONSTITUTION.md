@@ -18,13 +18,13 @@
 
 ```
 wiki-root/
-├── publish.sh               # 发布脚本：打包资源 → site/wiki/
+├── publish.sh               # 发布脚本：打包资源 → docs/wiki/
 ├── .claude/                  # Claude 配置
 │   ├── settings.json         # 本 wiki 权限设置
 │   ├── commands/             # 斜杠命令（symlink 或本地）
 │   └── skills/               # symlinks → $MEMEX_ROOT/.claude/skills/
 ├── corpus/                   # 原文语料（只读，不可修改）
-├── site/                     # 发布网站（git submodule，对应 GitHub Pages 仓库）
+├── docs/                     # 发布网站（git submodule，对应 GitHub Pages 仓库）
 │   └── wiki/                 # publish.sh 的目标目录
 │       ├── pages/            # 构建好的页面
 │       ├── history/          # 页面修订历史
@@ -42,7 +42,7 @@ wiki-root/
 ├── tmp/                      # 临时数据
 ├── local/                    # 本地定制（均为 git 跟踪）
 │   ├── atomic/               # 本 wiki 扩展的原子动作
-│   ├── config/               # 插件本地设定（→ publish → site/wiki/js/local/*.min.js）
+│   ├── config/               # 插件本地设定（→ publish → docs/wiki/js/local/*.min.js）
 │   ├── script/               # 本 wiki 特有的脚本
 │   ├── skills/               # 本 wiki 扩展的 skills
 │   └── memory/               # 本 wiki 积累的知识（Claude memory）
@@ -86,7 +86,7 @@ Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wi
 - `memex@vX.Y.Z/memex.min.js` — 核心引擎（core, renderer, router, parser 等）
 - `memex@vX.Y.Z/memex-plugins.min.js` — 插件集合
 
-本地配置从 `local/config/` 编译后发布到 `site/wiki/js/local/*.min.js`，每个 wiki 独立。
+本地配置从 `local/config/` 编译后发布到 `docs/wiki/js/local/*.min.js`，每个 wiki 独立。
 
 ---
 
@@ -404,11 +404,11 @@ blockquote 引文的完整格式：
 bash "$MEMEX_ROOT/wiki/wiki.sh"
 
 # 构建注册表
-python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" site/wiki/pages \
-  --out site/wiki/pages.json \
-  --out-lite site/wiki/pages.lite.json
+python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" docs/wiki/pages \
+  --out docs/wiki/pages.json \
+  --out-lite docs/wiki/pages.lite.json
 
-# 发布到 site/wiki/
+# 发布到 docs/wiki/
 bash publish.sh
 git add site
 git commit -m "wiki: 发布"
