@@ -51,7 +51,12 @@
   - **import map**（必须在所有 `type="module"` 之前）：
     ```html
     <script type="importmap">
-    { "imports": { "wiki:local/": "./local/", "wiki:plugins/": "./plugins/" } }
+    {
+      "imports": {
+        "wiki:local/": "./local/",
+        "wiki:plugins/": "https://baojie.github.io/memex/dist/plugins/"
+      }
+    }
     </script>
     ```
   - 引擎样式：`<link href="css/main.css" onerror="降级至 cdn-base/css/main.css">`
