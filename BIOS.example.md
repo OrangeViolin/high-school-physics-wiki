@@ -100,11 +100,48 @@
 
 > 命名约定：`{id}.config.js`，由引擎以 `import('../local/config/' + id + '.config.js')` 动态加载。
 
-### 1-E 验证
+### 1-E 创建 About 页面
+
+topnav 的「关于」链接指向 `#About`，若页面不存在则显示 404。
+在 `site/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
+
+**询问用户以下信息后创建文件：**
+- Wiki 主题一句话介绍
+- 语料来源（书名 / 作者 / 版本 / 年份）
+- 目标读者
+- 版权 / 使用声明
+
+**文件结构：**
+
+```markdown
+---
+id: About
+type: overview
+label: 关于本 Wiki
+aliases: [关于, About]
+description: 一句话介绍
+---
+
+# 关于本 Wiki
+
+## 语料来源
+…
+
+## 使用说明
+…
+
+## 版权声明
+…
+```
+
+> 此文件直接创建（`Write` 工具），无需经过 `add_page.py`——About 页是初始设置的一次性操作，不需要修订历史记录。
+
+### 1-F 验证
 
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
 - [ ] 确认页面正常渲染（空 Wiki，无报错）
-- [ ] 打开浏览器开发者工具 → Network，确认无 404（local/config/ 下所有文件均 200）
+- [ ] 点击 topnav「关于」，确认 About 页面正常显示
+- [ ] 打开浏览器开发者工具 → Network，确认无非预期 404
 
 ---
 
