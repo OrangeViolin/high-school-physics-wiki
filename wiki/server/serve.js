@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 人工智能简史 Wiki 本地静态服务器 (无外部依赖, 仅用 Node 内置 http/fs)。
+/* Memex Wiki 本地静态服务器 (无外部依赖, 仅用 Node 内置 http/fs)。
  *
  * 用法:
  *   node wiki/server/serve.js [root] [port]
@@ -122,8 +122,8 @@ function tryListen(handler, port, attempt = 0) {
   server.listen(port, '0.0.0.0', () => {
     const { address, port: p } = server.address();
     const hostname = os.hostname();
-    console.log(`人工智能简史 Wiki · http://${address}:${p}/  (本机)`);
-    console.log(`人工智能简史 Wiki · http://${hostname}:${p}/  (局域网)`);
+    console.log(`Memex · http://${address}:${p}/  (本机)`);
+    console.log(`Memex · http://${hostname}:${p}/  (局域网)`);
     console.log('  Ctrl+C 停止\n');
   });
 }
