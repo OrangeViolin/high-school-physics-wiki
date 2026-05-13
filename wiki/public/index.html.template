@@ -46,6 +46,18 @@
     <a href="#Special%3AAll"      class="topnav-link" data-i18n="special_pages">特殊页面</a>
     <a href="#Special%3ARandom"   class="topnav-link" data-i18n="random">随机页面</a>
     <a href="#Special%3ARecent"   class="topnav-link" data-i18n="recent">最近修订</a>
+    <!-- Optional: <a href="https://github.com/{{owner}}/{{repo}}/issues/new" class="topnav-link" target="_blank" rel="noopener">提想法</a> -->
+    <!-- Optional: <a href="https://github.com/{{owner}}/{{repo}}" class="topnav-link" target="_blank" rel="noopener">GitHub</a> -->
+    <div class="settings-wrap">
+      <button id="settings-toggle" class="topnav-link topnav-btn" data-i18n="settings">设置</button>
+      <div id="settings-panel" class="settings-panel" hidden>
+        <label class="setting-item">
+          <input type="checkbox" id="setting-autolink">
+          <span data-i18n="auto_wikilink">自动链接</span>
+        </label>
+        <!-- i18n 插件会在此自动注入语言选择器 -->
+      </div>
+    </div>
     <a href="#About" class="topnav-link" data-i18n="about">关于</a>
     <span id="status" class="status"></span>
   </div>

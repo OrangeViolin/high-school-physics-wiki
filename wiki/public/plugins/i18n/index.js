@@ -58,7 +58,21 @@ export default {
     core.hooks.onBoot.tap(() => {
       applyI18nToDOM(core);
 
-      const panel = document.getElementById('settings-panel');
+      // 设置面板开关：点击 toggle 按钮显示/隐藏 panel，点击外部关闭
+      const toggle = document.getElementById('settings-toggle');
+      const panel  = document.getElementById('settings-panel');
+      if (toggle && panel) {
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          panel.hidden = !panel.hidden;
+        });
+        document.addEventListener('click', (e) => {
+          if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) {
+            panel.hidden = true;
+          }
+        });
+      }
+
       if (!panel) return;
 
       const label = document.createElement('label');
