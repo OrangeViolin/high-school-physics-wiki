@@ -1,0 +1,5 @@
+var k={person:"\u4EBA\u7269",organization:"\u673A\u6784",event:"\u4E8B\u4EF6",concept:"\u6982\u5FF5",chapter:"\u7AE0\u8282",overview:"\u7EFC\u8FF0",list:"\u5217\u8868"};function p(i,t,n){let e=i[t];if(!e||e.length===0)return"";let o={};for(let s of e){let a=n[s.type]||s.type||"\u5176\u4ED6";(o[a]||(o[a]=[])).push(s)}return`
+<section class="backlinks" id="backlinks">
+  <h2 class="bl-heading">\u88AB\u4EE5\u4E0B\u9875\u9762\u5F15\u7528</h2>
+  <div class="bl-body">${Object.entries(o).sort(([s],[a])=>s.localeCompare(a,"zh")).map(([s,a])=>{let l=a.map(r=>`<a class="wikilink resolved bl-link" href="#${encodeURIComponent(r.id)}">${r.label}</a>`).join("");return`<span class="bl-group"><span class="bl-group-label">${s}</span>${l}</span>`}).join("")}</div>
+</section>`}var b={async init(i,{TYPE_LABELS:t=k}={}){i.hooks.onBoot.add(async n=>{try{let e=await fetch("backlinks.json");e.ok?n.backlinks=await e.json():n.backlinks={}}catch{n.backlinks={}}}),i.hooks.onAfterRender.add((n,{pid:e})=>{if(!i.backlinks)return n;let o=p(i.backlinks,e,t);if(!o)return n;let s=n.lastIndexOf('<p class="page-history-link">');return s!==-1?n.slice(0,s)+o+n.slice(s):n+o})}};export{b as default};
