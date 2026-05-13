@@ -96,13 +96,22 @@
 - [ ] `site/wiki/local/config/variables.js`
   - 必填：`VARIABLES`（`{ varName: (core, ctx) => value }` 形式）
 
-**各插件动态配置（缺失自动降级为 `{}`，但创建空文件可消除 404）：**
+**插件动态配置（按需创建，不创建则自动降级为 `{}`）：**
 
-为 `plugins.json` 中每个插件创建 `site/wiki/local/config/{id}.config.js`（空文件即可）。
-插件列表与 id 参见 `$MEMEX_ROOT/wiki/public/plugins.json`。
+只为**需要定制**的插件创建 `site/wiki/local/config/{id}.config.js`，无需为所有插件建空文件。
 
-> **命名约定**：动态配置文件后缀为 `.config.js`（即 `{id}.config.js`），
-> 由引擎 `core.js` 以 `import('../local/config/' + id + '.config.js')` 加载。
+| 插件 | 可配置项 | 典型用途 |
+|------|----------|----------|
+| `i18n` | `defaultLang` | 项目默认语言（见上文，**必填**） |
+| `category` | `PINYIN_INITIAL` | 中文词条拼音首字母映射 |
+| `chapter` | `DEFAULT_BOOK_LABEL` | 章节页默认书名标签 |
+| `event-linkify` | `LINKIFY_FIELDS` | 事件页自动转 wikilink 的字段名列表 |
+| `hero` | `buildHeroBackground`, `startHeroAnimation` | 首页背景与动画 |
+| `semantic-block` | `INFOBOX_FIELD_MAP`, `TYPE_VALUE_MAP`, `META_FIELD_LABELS` | 语义块字段映射 |
+| `semantic-query` | `QUERY_FIELD_LABELS`, `QUERY_TYPE_LABELS`, `NORMALIZERS`, `KB_URL` | 查询块显示标签与归一化规则 |
+
+> 其余插件不读取 localConfig，无需创建配置文件。
+> 命名约定：`{id}.config.js`，由引擎以 `import('../local/config/' + id + '.config.js')` 动态加载。
 
 ### 1-E 验证
 
