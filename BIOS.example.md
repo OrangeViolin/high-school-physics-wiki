@@ -62,11 +62,55 @@
   - 启动命令改为 `node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$ENGINE_DIR"`
 - [ ] 更新 `README.md` 加入端口信息和启动方式
 
-### 1-D 验证
+### 1-D 本地 JS 配置文件初始化
+
+引擎插件通过 **静态 import** 或 **动态 import** 读取 `site/wiki/local/` 下的配置，
+缺失静态 import 文件会导致插件模块加载失败，页面卡在「载入中」。
+
+**第一步：询问用户默认语言**（影响 i18n.config.js）
+
+> 目前支持 `zh`（中文）和 `en`（English）。
+> 根据 wiki 的语料和目标读者推荐合适的默认语言，用户确认后填入 i18n.config.js。
+
+**必须创建（被插件静态 import，缺失直接崩溃）：**
+
+- [ ] `site/wiki/local/LocalSettings.js`
+  - 模板：`$MEMEX_ROOT/wiki/dist/LocalSettings.js`
+  - 必填：`wgSiteName`、`wgEnabledPlugins`、`wgDisabledPlugins`
+- [ ] `site/wiki/local/config/i18n.config.js`
+  - 必填：`defaultLang`（`'zh'` 或 `'en'`，由上一步用户确认的语言填入）
+  ```js
+  // i18n.config.js
+  export const defaultLang = 'zh'; // 或 'en'
+  ```
+  - 说明：用户在 topnav 设置面板切换后会覆盖此值并存入 localStorage；此处设置的是新用户首次访问时的默认值
+- [ ] `site/wiki/local/config/types.js`
+  - 必填：`TYPE_LABELS`（`{ concept, person, system, … }` → 显示标签）
+- [ ] `site/wiki/local/config/hero.js`
+  - 必填：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
+  - `BOOK_META`：`[{ label, subtitle, min, max }, …]`，每项对应一组章节范围
+- [ ] `site/wiki/local/config/home.js`
+  - 必填：`CORE_FEATURED`（精选 ID 数组）、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`（Set）、`DISCLAIMER`
+- [ ] `site/wiki/local/config/infobox.js`
+  - 必填：`FIELD_LABELS`（字段键 → 显示标签）、`INFOBOX_SKIP`（Set）、`FIELD_GROUPS`（`[{ label, fields }]`）
+- [ ] `site/wiki/local/config/variables.js`
+  - 必填：`VARIABLES`（`{ varName: (core, ctx) => value }` 形式）
+
+**各插件动态配置（缺失自动降级为 `{}`，但创建空文件可消除 404）：**
+
+为 `plugins.json` 中每个插件创建 `site/wiki/local/config/{id}.config.js`（空文件即可）。
+插件列表与 id 参见 `$MEMEX_ROOT/wiki/public/plugins.json`。
+
+> **命名约定**：动态配置文件后缀为 `.config.js`（即 `{id}.config.js`），
+> 由引擎 `core.js` 以 `import('../local/config/' + id + '.config.js')` 加载。
+
+### 1-E 验证
 
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
 - [ ] 确认页面正常渲染（空 Wiki，无报错）
-- [ ] 访问 `http://localhost:<PORT>/` 确认自动跳转到 `wiki/`
+- [ ] 打开浏览器开发者工具 → Network，确认无 404（local/config/ 下所有文件均 200）
+
+---
 
 ## Phase 2：环境验证
 

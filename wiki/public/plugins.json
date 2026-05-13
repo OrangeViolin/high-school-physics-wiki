@@ -1,6 +1,14 @@
 {
   "plugins": [
     {
+      "id": "i18n",
+      "entry": "plugins/i18n/index.js",
+      "name": "国际化",
+      "version": "1.0.0",
+      "core": true,
+      "description": "多语言支持（zh / en）。挂载 core.t(key) / core.lang / core.setLang()；topnav 设置面板注入语言选择器。默认语言由 local/config/i18n.config.js 的 defaultLang 指定。"
+    },
+    {
       "id": "variable",
       "entry": "plugins/variable/index.js",
       "name": "模板变量",
