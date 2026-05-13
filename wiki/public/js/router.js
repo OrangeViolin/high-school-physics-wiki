@@ -25,7 +25,7 @@ async function route(core, signal) {
     await _route(core, signal);
   } catch (e) {
     if (e.name === 'AbortError') return;
-    showFatal(`路由错误：${e.message}`);
+    showFatal((core.t?.('route_error') ?? 'Routing error') + '：' + e.message);
   } finally {
     if (!signal.aborted) setStatus('');
   }
@@ -118,7 +118,7 @@ async function _route(core, signal) {
 
   const [pid, meta] = resolved;
   const article = document.getElementById('article');
-  article.innerHTML = '<p class="loading">载入中…</p>';
+  article.innerHTML = `<p class="loading">${core.t?.('loading') ?? 'Loading…'}</p>`;
   article.dataset.type = '';
   document.body.classList.remove('is-home');
 
@@ -261,13 +261,13 @@ function renderFmRedirect(core, pid, meta, target) {
   const article = document.getElementById('article');
   article.innerHTML =
     `<h1>${escapeHtml(label)}</h1>` +
-    `<div class="redirect-notice"><span class="redirect-arrow">⇒</span> 重定向至 ${noticeBody}</div>`;
+    `<div class="redirect-notice"><span class="redirect-arrow">⇒</span> ${core.t?.('redirect_to') ?? 'Redirect to'} ${noticeBody}</div>`;
   const h1 = article.querySelector('h1');
-  if (h1) injectH1Tabs(h1, pid);
+  if (h1) injectH1Tabs(core, h1, pid);
   document.getElementById('crumb').textContent = label;
-  document.title = label + ' · 人工智能简史 Wiki';
+  document.title = label + ' · ' + core.siteName;
   document.getElementById('src-info').innerHTML =
-    `<a href="${escapeHtml(meta.path)}" class="src-link" target="_blank">源文件: ${escapeHtml(meta.path)}</a>`;
+    `<a href="${escapeHtml(meta.path)}" class="src-link" target="_blank">${core.t?.('source_file') ?? 'Source'}: ${escapeHtml(meta.path)}</a>`;
   document.getElementById('broken-info').textContent = '';
 }
 

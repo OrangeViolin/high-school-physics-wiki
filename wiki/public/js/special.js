@@ -5,24 +5,24 @@ import { escapeHtml } from './util.js';
 // 所有硬编码的 Special 页。新增 Special 页时只需在此添加一行。
 // renderSpecialAll 自动用这个列表生成 Special:All 索引。
 const SPECIAL_PAGES = [
-  { id: 'Special:Recent',    label: '最近修订',     desc: '最近修订记录（滚动窗口，最新 500 条）' },
-  { id: 'Special:AllPages',  label: '所有页面',     desc: '所有 wiki 页面的完整列表，支持分组切换' },
-  { id: 'Special:Statistics', label: '统计 (Statistics)', desc: '知识库统计：K 值增长曲线、质量分布、页面计数' },
-  { id: 'Special:Settings',  label: '设置',         desc: '用户设置' },
-  { id: 'Special:Plugins',   label: '插件列表',     desc: '已安装插件列表' },
-  { id: 'Special:All',       label: '所有特殊页面', desc: '所有特殊系统页面索引' },
-  { id: 'Special:Random',    label: '随机页',       desc: '随机跳转到一个非章节页面' },
-  { id: 'Special:Variables',       label: '模板变量',   desc: '所有可在页面中使用的 {{变量名}} 及其当前值' },
-  { id: 'Special:SemanticHistory', label: '语义历史',   desc: '按页面类型、作者、变更类型、日期查询修订历史' },
+  { id: 'Special:Recent',          key: 'sp_recent',      desc: '最近修订记录（滚动窗口，最新 500 条）' },
+  { id: 'Special:AllPages',        key: 'sp_all_pages',   desc: '所有 wiki 页面的完整列表，支持分组切换' },
+  { id: 'Special:Statistics',      key: 'sp_statistics',  desc: '知识库统计：K 值增长曲线、质量分布、页面计数' },
+  { id: 'Special:Settings',        key: 'sp_settings',    desc: '用户设置' },
+  { id: 'Special:Plugins',         key: 'sp_plugins',     desc: '已安装插件列表' },
+  { id: 'Special:All',             key: 'sp_all',         desc: '所有特殊系统页面索引' },
+  { id: 'Special:Random',          key: 'sp_random',      desc: '随机跳转到一个非章节页面' },
+  { id: 'Special:Variables',       key: 'sp_variables',   desc: '所有可在页面中使用的 {{变量名}} 及其当前值' },
+  { id: 'Special:SemanticHistory', key: 'sp_sem_hist',    desc: '按页面类型、作者、变更类型、日期查询修订历史' },
 ];
 
-function setPage(title, html) {
+function setPage(core, title, html) {
   document.body.classList.remove('is-home');
   document.getElementById('article').innerHTML = html;
   const ib = document.getElementById('infobox');
   if (ib) ib.outerHTML = '<aside class="infobox" id="infobox" hidden></aside>';
   document.getElementById('crumb').textContent = 'Special / ' + title;
-  document.title = title + ' · 人工智能简史 Wiki';
+  document.title = title + ' · ' + core.siteName;
   document.getElementById('src-info').innerHTML = '';
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
@@ -54,10 +54,11 @@ async function getPluginDefs(force = false) {
 }
 
 export async function renderSpecialSettings(core) {
-  setPage('Settings', `
+  const t = k => core.t?.(k) ?? k;
+  setPage(core, t('special_settings'), `
     <h1>Special:Settings</h1>
-    <p class="muted">所有插件默认启用，无需手动配置。</p>
-    <h2>特殊页面</h2>
+    <p class="muted">${t('settings_note')}</p>
+    <h2>${t('settings_special')}</h2>
     <p>→ <a href="#${encodeURIComponent('Special:Plugins')}">Special:Plugins</a> &nbsp;
        → <a href="#${encodeURIComponent('Special:All')}">Special:All</a></p>
   `);
@@ -65,31 +66,33 @@ export async function renderSpecialSettings(core) {
 
 /* ── Special:Plugins ── */
 export async function renderSpecialPlugins(core) {
+  const t = k => core.t?.(k) ?? k;
   const PLUGIN_DEFS = await getPluginDefs(true);
 
   const makeRow = p => `<tr>
     <td><strong>${escapeHtml(p.name)}</strong></td>
     <td><small class="muted">${escapeHtml(p.id || p.key || '')}</small></td>
-    <td>${p.corePlugin ? '🔒 核心' : '✅ 已启用'}</td>
+    <td>${p.corePlugin ? t('plugin_core_badge') : t('plugin_enabled_badge')}</td>
     <td><small class="muted">${escapeHtml(p.desc)}</small></td>
   </tr>`;
 
+  const cols = `<th>${t('plugin_col_plugin')}</th><th>${t('plugin_col_id')}</th><th>${t('plugin_col_status')}</th><th>${t('plugin_col_desc')}</th>`;
   const coreRows     = PLUGIN_DEFS.filter(p =>  p.corePlugin).map(makeRow).join('');
   const optionalRows = PLUGIN_DEFS.filter(p => !p.corePlugin).map(makeRow).join('');
 
   const optionalSection = optionalRows ? `
-    <h2>可选插件</h2>
+    <h2>${t('plugin_optional_title')}</h2>
     <table>
-      <thead><tr><th>插件</th><th>ID</th><th>状态</th><th>说明</th></tr></thead>
+      <thead><tr>${cols}</tr></thead>
       <tbody>${optionalRows}</tbody>
     </table>` : '';
 
-  setPage('Plugins', `
+  setPage(core, t('special_plugins'), `
     <h1>Special:Plugins</h1>
 
-    <h2>核心插件 <small class="muted">（始终启用）</small></h2>
+    <h2>${t('plugin_core_title')} <small class="muted">（始终启用）</small></h2>
     <table>
-      <thead><tr><th>插件</th><th>ID</th><th>状态</th><th>说明</th></tr></thead>
+      <thead><tr>${cols}</tr></thead>
       <tbody>${coreRows}</tbody>
     </table>
     ${optionalSection}
@@ -98,34 +101,37 @@ export async function renderSpecialPlugins(core) {
 
 /* ── Special:All ── */
 export function renderSpecialAll(core) {
+  const t = k => core.t?.(k) ?? k;
+
   // 用 Map 去重：优先级 SPECIAL_PAGES > core.specialPages > registry
   // 避免插件 registerSpecialPage 与硬编码列表重复导致 label=undefined 出现两次
   const byPid = new Map();
-  const put = (pid, label) => {
-    if (!byPid.has(pid) || !byPid.get(pid).label) byPid.set(pid, { pid, label });
+  const put = (pid, entry) => {
+    if (!byPid.has(pid)) byPid.set(pid, entry);
   };
 
-  SPECIAL_PAGES.forEach(p => put(p.id, p.label));
-  (core.specialPages || []).forEach(p => put(p.id, p.label));
+  SPECIAL_PAGES.forEach(p => put(p.id, { pid: p.id, key: p.key }));
+  (core.specialPages || []).forEach(p => put(p.id, { pid: p.id, label: p.label }));
   Object.entries(core.registry.pages)
     .filter(([pid]) => pid.startsWith('Special:'))
-    .forEach(([pid, e]) => put(pid, e.label || pid));
+    .forEach(([pid, e]) => put(pid, { pid, label: e.label || pid }));
 
   const all = [...byPid.values()].sort((a, b) => a.pid.localeCompare(b.pid));
 
-  const rows = all.map(({ pid, label }) => {
+  const rows = all.map(({ pid, key, label }) => {
     const def = SPECIAL_PAGES.find(p => p.id === pid);
+    const displayLabel = key ? t(key) : escapeHtml(label || pid);
     return `<tr>
       <td><a href="#${encodeURIComponent(pid)}">${escapeHtml(pid)}</a></td>
-      <td>${escapeHtml(label)}</td>
+      <td>${displayLabel}</td>
       <td class="muted">${def ? escapeHtml(def.desc) : ''}</td>
     </tr>`;
   }).join('');
 
-  setPage('All Special Pages', `
-    <h1>Special:All — 所有特殊系统页面</h1>
+  setPage(core, t('special_all'), `
+    <h1>Special:All — ${t('sp_all')}</h1>
     <table>
-      <thead><tr><th>页面 ID</th><th>标题</th><th>说明</th></tr></thead>
+      <thead><tr><th>${t('sp_col_id')}</th><th>${t('sp_col_title')}</th><th>${t('sp_col_desc')}</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   `);
@@ -133,6 +139,8 @@ export function renderSpecialAll(core) {
 
 /* ── Special:Statistics — 统计页（K 值增长 + 质量分布）── */
 export async function renderSpecialStatistics(core) {
+  const t = k => core.t?.(k) ?? k;
+
   // 加载时间线数据
   let timeline = [];
   try {
@@ -162,15 +170,15 @@ export async function renderSpecialStatistics(core) {
   const qualityStackHtml = buildQualityStackChart(timeline);
 
   // 质量分布表格
-  const QUALITY_LABELS = [
-    ['premium', '旗舰', '#9f7aea'],
-    ['featured', '精品', '#4f9cf9'],
-    ['standard', '标准', '#68d391'],
-    ['basic',    '基础', '#fbd38d'],
-    ['stub',     '存根', '#fc8181'],
+  const QUALITY_TIERS = [
+    ['premium',  t('quality_premium'), '#9f7aea'],
+    ['featured', t('quality_featured'), '#4f9cf9'],
+    ['standard', t('quality_standard'), '#68d391'],
+    ['basic',    t('quality_basic'),    '#fbd38d'],
+    ['stub',     t('quality_stub'),     '#fc8181'],
   ];
   const total = Object.values(qc).reduce((a, b) => a + b, 0) || 1;
-  const qualityRows = QUALITY_LABELS.map(([key, label, color]) => {
+  const qualityRows = QUALITY_TIERS.map(([key, label, color]) => {
     const n = qc[key] || 0;
     const pct = (n / total * 100).toFixed(1);
     const barW = Math.round(n / total * 200);
@@ -201,26 +209,26 @@ export async function renderSpecialStatistics(core) {
     `<tr><td>${i + 1}</td><td><a href="#${encodeURIComponent(p.pid)}">${escapeHtml(p.pid)}</a></td><td>${p.k}</td></tr>`
   ).join('') : '';
 
-  setPage('统计 (Statistics)', `
-    <h1>Special:Statistics — 知识库统计</h1>
+  setPage(core, t('special_statistics'), `
+    <h1>Special:Statistics — ${t('special_statistics')}</h1>
 
     <div class="k-stat-bar">
-      <div class="k-stat"><span class="k-stat-val">${K}</span><span class="k-stat-label">当前 K 值</span></div>
-      <div class="k-stat"><span class="k-stat-val">${pages}</span><span class="k-stat-label">总页数</span></div>
-      <div class="k-stat"><span class="k-stat-val">${premium}</span><span class="k-stat-label">旗舰页 (premium)</span></div>
-      <div class="k-stat"><span class="k-stat-val">${hitRate}</span><span class="k-stat-label">链接命中率</span></div>
+      <div class="k-stat"><span class="k-stat-val">${K}</span><span class="k-stat-label">${t('stat_current_k')}</span></div>
+      <div class="k-stat"><span class="k-stat-val">${pages}</span><span class="k-stat-label">${t('stat_total_pages')}</span></div>
+      <div class="k-stat"><span class="k-stat-val">${premium}</span><span class="k-stat-label">${t('stat_premium_pages')}</span></div>
+      <div class="k-stat"><span class="k-stat-val">${hitRate}</span><span class="k-stat-label">${t('stat_link_hit_rate')}</span></div>
     </div>
 
-    <h2>K 值增长曲线</h2>
+    <h2>${t('stat_k_chart')}</h2>
     ${chartHtml}
 
-    <h2>旗舰页增长</h2>
+    <h2>${t('stat_premium_chart')}</h2>
     ${premiumChartHtml}
 
-    <h2>质量分布随时间变化</h2>
+    <h2>${t('stat_quality_time')}</h2>
     ${qualityStackHtml}
 
-    <h2>当前质量分布</h2>
+    <h2>${t('stat_quality_current')}</h2>
     <p class="chart-desc">五级质量体系由 <code>compute_quality.py</code> 自动评定。只有 <b>premium</b> 旗舰页可出现在首页。</p>
     <table>
       <thead><tr><th>级别</th><th>数量</th><th>占比</th><th>分布</th></tr></thead>
@@ -230,7 +238,7 @@ export async function renderSpecialStatistics(core) {
     <h2>K 值公式定义</h2>
     ${formula}
 
-    <h2>K 值 Top 10 页面</h2>
+    <h2>${t('stat_top10')}</h2>
     <table>
       <thead><tr><th>#</th><th>页面</th><th>K</th></tr></thead>
       <tbody>${top10}</tbody>
@@ -245,8 +253,8 @@ export async function renderSpecialStatistics(core) {
     </ul>
 
     <p class="muted">Special: 系统页本身不计入 K。
-    →&nbsp;<a href="#${encodeURIComponent('Special:Settings')}">设置</a>
-    &nbsp;·&nbsp;<a href="#${encodeURIComponent('Special:All')}">所有特殊页面</a></p>
+    →&nbsp;<a href="#${encodeURIComponent('Special:Settings')}">Special:Settings</a>
+    &nbsp;·&nbsp;<a href="#${encodeURIComponent('Special:All')}">Special:All</a></p>
   `);
 }
 

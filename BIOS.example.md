@@ -16,6 +16,9 @@
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
 - [ ] 共享 skills 链接（butler, enrich, wiki）
 - [ ] docs submodule 初始化
+- [ ] **确认界面语言**：询问用户此 Wiki 的默认界面语言（`zh` 中文 / `en` English）。
+  此设置影响：UI 标签、Special 页标题、导航文字。内容页（About、corpus）单独用相应语言写作。
+  记录语言代码，后续在 `i18n.config.js` 中设置 `defaultLang`。
 
 ## Phase 1：引擎搭建
 
@@ -45,24 +48,12 @@
   ├── local/         ← 本地覆盖（可选）
   └── images/        ← 图片（可选）
   ```
-- [ ] 创建 `docs/wiki/index.html`，要点：
-  - `<meta name="cdn-base" content="https://baojie.github.io/memex/dist">` 配置 CDN 基地址
-  - 外部依赖（katex / markdown-it / js-yaml）直接从 jsDelivr 加载
-  - **import map**（必须在所有 `type="module"` 之前）：
-    ```html
-    <!-- Import map：本地用 /plugins/（serve.js fallback），生产用 CDN -->
-    <script>
-    (function () {
-      var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      var plugins = local ? '/plugins/' : 'https://baojie.github.io/memex/dist/plugins/';
-      var map = '{"imports":{"@wiki/local/":"./local/","@wiki/plugins/":"' + plugins + '"}}';
-      document.write('<script type="importmap">' + map + '<' + '/script>');
-    }());
-    </script>
-    ```
-  - 引擎样式：`<link href="css/main.css" onerror="降级至 cdn-base/css/main.css">`
-  - 引擎脚本：`<script type="module" src="js/core.js" onerror="降级至 cdn-base/js/core.js">`
-  - 本地开发：`css/main.css`、`js/core.js`、`plugins/` 均由 serve.js `--fallback` 从 `$MEMEX_ROOT/wiki/public/` 透明补足
+- [ ] 创建 `docs/wiki/index.html`：
+  - 从 `$MEMEX_ROOT/wiki/public/index.html.template` 复制，替换 `{{Wiki Name}}` 和 `{{Footer text}}`
+  - **不要修改 import map 脚本**——它已正确处理本地/生产双环境
+  - topnav 链接文字用 `data-i18n="key"` 标注，i18n 插件启动后自动替换
+  - `lang` 属性（`<html lang="zh-CN">`）由 i18n 插件在运行时动态更新，无需手动改
+  - 架构要点：`css/main.css`、`js/core.js`、`plugins/` 本地由 serve.js `--fallback` 透明提供；生产由 CDN 提供
 
 ### 1-C 适配 wiki-daemon.sh
 
@@ -89,6 +80,11 @@
 - [ ] `docs/wiki/local/config/home.js`：`CORE_FEATURED`、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`、`DISCLAIMER`
 - [ ] `docs/wiki/local/config/infobox.js`：`FIELD_LABELS`、`INFOBOX_SKIP`、`FIELD_GROUPS`
 - [ ] `docs/wiki/local/config/variables.js`：`VARIABLES`
+- [ ] `docs/wiki/local/config/i18n.config.js`：
+  ```js
+  export const defaultLang = 'zh'; // 或 'en'，取自 Phase 0 确认的语言
+  ```
+  此文件设定界面默认语言。用户可在 Special:Settings 中切换，偏好持久化到 localStorage。
 
 **插件动态配置（`{id}.config.js`）：**
 

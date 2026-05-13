@@ -10,9 +10,23 @@
  *   export const defaultLang = 'zh';   // 'zh' | 'en'
  *
  * 语言优先级：localStorage（用户上次选择）> i18n.config.js（项目默认）> 'zh'（全局兜底）
+ *
+ * HTML 中用 data-i18n="key" 标记需翻译的文本节点，
+ * 用 data-i18n-placeholder="key" 标记需翻译的 placeholder 属性。
+ * applyI18nToDOM 在 onBoot 和 setLang 时自动替换。
  */
 
 import { STRINGS, SUPPORTED_LANGS, DEFAULT_LANG } from './strings.js';
+
+function applyI18nToDOM(core) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = core.t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = core.t(el.getAttribute('data-i18n-placeholder'));
+  });
+  document.documentElement.lang = core.lang === 'zh' ? 'zh-CN' : core.lang;
+}
 
 export default {
   init(core, localConfig) {
@@ -36,12 +50,14 @@ export default {
       if (!SUPPORTED_LANGS.includes(newLang) || newLang === core.lang) return;
       core.lang = newLang;
       core.setSetting('lang', newLang);
-      // 触发重渲染：重放当前 hash
+      applyI18nToDOM(core);
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     };
 
-    // ── 注入 topnav 语言选择器 ────────────────────────────────────────────────
+    // ── onBoot：替换静态 HTML 中的 data-i18n 占位符，注入语言选择器 ──────────
     core.hooks.onBoot.tap(() => {
+      applyI18nToDOM(core);
+
       const panel = document.getElementById('settings-panel');
       if (!panel) return;
 

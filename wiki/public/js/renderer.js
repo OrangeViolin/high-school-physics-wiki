@@ -25,7 +25,7 @@ export async function renderPage(core, pid, meta, mdText) {
 
   await mountInfobox(core, front, meta, pid);
   mountPageMeta(core, articleEl, front, meta, pid);
-  mountStatusBar(meta, broken);
+  mountStatusBar(core, meta, broken);
 
   window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('wiki:pageRendered', { detail: { pid, meta, front, articleEl } }));
@@ -67,40 +67,42 @@ function mountPageMeta(core, articleEl, front, meta, pid) {
   }
 
   const h1 = articleEl.querySelector('h1');
-  if (h1) injectH1Tabs(h1, pid);
+  if (h1) injectH1Tabs(core, h1, pid);
 
   document.getElementById('src-panel')?.remove();
 }
 
-export function injectH1Tabs(h1, pid) {
+export function injectH1Tabs(core, h1, pid) {
   h1.querySelector('.src-tab')?.remove();
   h1.querySelector('.orig-tab')?.remove();
   const mkTab = (href, cls, text) => Object.assign(document.createElement('a'), { href, className: cls, textContent: text });
-  h1.appendChild(mkTab(`#?source=${encodeURIComponent(pid)}`,  'src-tab',          '查看源码'));
-  h1.appendChild(mkTab(`#?history=${encodeURIComponent(pid)}`, 'src-tab hist-tab', '修订历史'));
+  h1.appendChild(mkTab(`#?source=${encodeURIComponent(pid)}`,  'src-tab',          core.t?.('source')  ?? '源码'));
+  h1.appendChild(mkTab(`#?history=${encodeURIComponent(pid)}`, 'src-tab hist-tab', core.t?.('history') ?? '历史'));
 }
 
-function mountStatusBar(meta, broken) {
+function mountStatusBar(core, meta, broken) {
+  const sfLabel = core.t?.('source_file') ?? 'Source';
   document.getElementById('src-info').innerHTML =
-    `<a href="${escapeHtml(meta.path)}" class="src-link" target="_blank">源文件: ${escapeHtml(meta.path)}</a>`;
+    `<a href="${escapeHtml(meta.path)}" class="src-link" target="_blank">${sfLabel}: ${escapeHtml(meta.path)}</a>`;
   const brokenEl = document.getElementById('broken-info');
   if (!broken.length) { brokenEl.textContent = ''; return; }
   const uniq = [...new Set(broken)].sort();
-  brokenEl.innerHTML = ` · 断链 ${uniq.length}：` + uniq.map(b => `<code>${escapeHtml(b)}</code>`).join(' ');
+  const blLabel = core.t?.('broken_links') ?? 'Broken';
+  brokenEl.innerHTML = ` · ${blLabel} ${uniq.length}：` + uniq.map(b => `<code>${escapeHtml(b)}</code>`).join(' ');
 }
 
 // ── renderNotFound ────────────────────────────────────────────────────────────
 
 export function renderNotFound(core, target) {
-  const siteTitle = core.siteName;
+  const t = core.t?.bind(core) ?? (k => k);
   document.getElementById('article').innerHTML =
-    `<h1>页面不存在</h1>
-     <p>未找到页面 <code>${escapeHtml(target)}</code>。</p>
-     <p><a href="#">回到首页</a></p>`;
+    `<h1>${t('page_not_found')}</h1>
+     <p>${t('page_not_found_msg').replace('%s', `<code>${escapeHtml(target)}</code>`)}</p>
+     <p><a href="#">${t('back_to_home')}</a></p>`;
   hideSidebar();
   document.body.classList.add('is-home');
-  document.getElementById('crumb').textContent = '未找到';
-  document.title = '未找到 · ' + siteTitle;
+  document.getElementById('crumb').textContent = t('not_found');
+  document.title = t('not_found') + ' · ' + core.siteName;
   document.getElementById('src-info').textContent = '';
   document.getElementById('broken-info').textContent = '';
   core.injectWantButton?.(target);

@@ -36,6 +36,7 @@ export const STRINGS = {
     quality_basic:     '基础',
     quality_standard:  '标准',
     quality_featured:  '精品',
+    quality_premium:   '旗舰',
 
     // ── 侧边栏 / infobox ──────────────────────────────────────────────────────
     tags:              '标签',
@@ -81,6 +82,55 @@ export const STRINGS = {
     // ── 地图 ──────────────────────────────────────────────────────────────────
     map_zoom:          '点击放大',
     no_coord:          '无可用坐标数据',
+
+    // ── 页面状态 ──────────────────────────────────────────────────────────────
+    page_not_found:     '页面不存在',
+    page_not_found_msg: '未找到页面 %s。',
+    back_to_home:       '回到首页',
+    broken_links:       '断链',
+    source_file:        '源文件',
+    route_error:        '路由错误',
+
+    // ── special 页面标签（Special:All 列表用）────────────────────────────────
+    sp_recent:          '最近修订',
+    sp_all_pages:       '所有页面',
+    sp_statistics:      '统计',
+    sp_settings:        '设置',
+    sp_plugins:         '插件列表',
+    sp_all:             '所有特殊页面',
+    sp_random:          '随机页',
+    sp_variables:       '模板变量',
+    sp_sem_hist:        '语义历史',
+
+    // ── 统计页 ────────────────────────────────────────────────────────────────
+    stat_current_k:        '当前 K 值',
+    stat_total_pages:      '总页数',
+    stat_premium_pages:    '旗舰页',
+    stat_link_hit_rate:    '链接命中率',
+    stat_k_chart:          'K 值增长曲线',
+    stat_premium_chart:    '旗舰页增长',
+    stat_quality_time:     '质量分布随时间变化',
+    stat_quality_current:  '当前质量分布',
+    stat_top10:            'Top 10 页面',
+
+    // ── 插件列表页 ────────────────────────────────────────────────────────────
+    plugin_core_title:    '核心插件',
+    plugin_core_badge:    '🔒 核心',
+    plugin_enabled_badge: '✅ 已启用',
+    plugin_optional_title:'可选插件',
+    plugin_col_plugin:    '插件',
+    plugin_col_id:        'ID',
+    plugin_col_status:    '状态',
+    plugin_col_desc:      '说明',
+
+    // ── Special:All 列表头 ────────────────────────────────────────────────────
+    sp_col_id:            '页面 ID',
+    sp_col_title:         '标题',
+    sp_col_desc:          '说明',
+
+    // ── Settings 页 ───────────────────────────────────────────────────────────
+    settings_note:        '所有插件默认启用，无需手动配置。',
+    settings_special:     '特殊页面',
   },
 
   en: {
@@ -110,6 +160,7 @@ export const STRINGS = {
     quality_basic:     'Basic',
     quality_standard:  'Standard',
     quality_featured:  'Featured',
+    quality_premium:   'Premium',
 
     // ── 侧边栏 / infobox ──────────────────────────────────────────────────────
     tags:              'Tags',
@@ -155,5 +206,54 @@ export const STRINGS = {
     // ── 地图 ──────────────────────────────────────────────────────────────────
     map_zoom:          'Click to enlarge',
     no_coord:          'No coordinate data available',
+
+    // ── page state ────────────────────────────────────────────────────────────
+    page_not_found:     'Page Not Found',
+    page_not_found_msg: 'Page %s not found.',
+    back_to_home:       'Back to Home',
+    broken_links:       'Broken links',
+    source_file:        'Source file',
+    route_error:        'Routing error',
+
+    // ── special page labels ───────────────────────────────────────────────────
+    sp_recent:          'Recent Changes',
+    sp_all_pages:       'All Pages',
+    sp_statistics:      'Statistics',
+    sp_settings:        'Settings',
+    sp_plugins:         'Installed Plugins',
+    sp_all:             'All Special Pages',
+    sp_random:          'Random Page',
+    sp_variables:       'Template Variables',
+    sp_sem_hist:        'Semantic History',
+
+    // ── statistics page ───────────────────────────────────────────────────────
+    stat_current_k:        'Current K Score',
+    stat_total_pages:      'Total Pages',
+    stat_premium_pages:    'Premium Pages',
+    stat_link_hit_rate:    'Link Hit Rate',
+    stat_k_chart:          'K Score Growth',
+    stat_premium_chart:    'Premium Page Growth',
+    stat_quality_time:     'Quality Distribution Over Time',
+    stat_quality_current:  'Current Quality Distribution',
+    stat_top10:            'Top 10 Pages',
+
+    // ── plugins page ──────────────────────────────────────────────────────────
+    plugin_core_title:    'Core Plugins',
+    plugin_core_badge:    '🔒 Core',
+    plugin_enabled_badge: '✅ Enabled',
+    plugin_optional_title:'Optional Plugins',
+    plugin_col_plugin:    'Plugin',
+    plugin_col_id:        'ID',
+    plugin_col_status:    'Status',
+    plugin_col_desc:      'Description',
+
+    // ── Special:All columns ───────────────────────────────────────────────────
+    sp_col_id:            'Page ID',
+    sp_col_title:         'Title',
+    sp_col_desc:          'Description',
+
+    // ── Settings page ─────────────────────────────────────────────────────────
+    settings_note:        'All plugins are enabled by default.',
+    settings_special:     'Special Pages',
   },
 };
