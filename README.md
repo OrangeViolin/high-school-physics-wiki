@@ -18,13 +18,14 @@ A general-purpose framework for transforming any large corpus into a structured,
 
 Memex is a **framework**, not an application. It provides:
 
-1. **A Butler agent** — a perpetual-loop AI agent that reads a corpus and writes wiki pages
-2. **A skill system** — structured English skill documents that the agent executes
-3. **A quality pipeline** — automatic scoring, reflection cycles, and convergence detection
-4. **Safety harness** — Claude Code hooks that enforce hard constraints at the tool-call layer
-5. **A static SPA frontend** — zero-dependency wiki viewer, deployable to GitHub Pages
+1. **A shared wiki engine** — a zero-dependency SPA frontend (JS/CSS/plugins) served from a single CDN, reused across all derived wikis without duplication
+2. **A plugin system** — 30+ plugins declared in `plugins.json`, each with `localConfig: required/optional/no`; wikis only configure what they need
+3. **A Butler agent** — a perpetual-loop AI agent that reads a corpus and writes wiki pages
+4. **A skill system** — structured Markdown skill documents that the agent reads and executes
+5. **A quality pipeline** — automatic scoring, reflection cycles, and convergence detection
+6. **Safety harness** — Claude Code hooks that enforce hard constraints at the tool-call layer
 
-Plug in any text corpus. Define your entity types. Run `/butler`. The wiki builds itself, reflects on its own errors, and improves over time.
+Plug in any text corpus. Follow the BIOS setup guide. Run `/butler`. The wiki builds itself, reflects on its own errors, and improves over time.
 
 ---
 
@@ -62,55 +63,58 @@ Plug in any text corpus. Define your entity types. Run `/butler`. The wiki build
 Memex uses a **single shared engine** model: the JS/CSS engine lives in `wiki/public/` and is distributed via GitHub Pages CDN. Each derived wiki contains only its own content and local config — no engine code is duplicated.
 
 ```
-memex (shared engine)                each wiki project
-─────────────────────                ────────────────
-wiki/public/  ──CDN──►  docs/wiki/index.html (onerror fallback)
-  js/core.js                docs/wiki/local/    ← wiki-specific config
-  css/main.css              docs/wiki/pages/    ← wiki content
-  plugins/                  corpus/             ← source texts (read-only)
-                            ref/                ← project docs
-docs/dist/    ──jsDelivr──► cdn-base in index.html
-  memex.min.js
+memex (shared engine)                    each wiki project
+─────────────────────                    ────────────────
+wiki/public/                             docs/wiki/
+  js/core.js   ← local dev fallback ──►   index.html   (onerror → CDN)
+  css/main.css                             local/       ← wiki config
+  plugins/                                 pages/       ← wiki content
+                                           images/
+docs/dist/     ← GitHub Pages CDN ──────► cdn-base meta tag
+  memex.min.js   https://baojie.github.io/memex/dist/
 ```
 
-**Engine CDN (GitHub Pages):** `https://baojie.github.io/memex/dist/`
-- `memex.min.js` — bundled core engine (ES Module)
-- Built with `bash wiki/scripts/dist_build.sh`; published on push to `main`
+**Local development:** `wiki-daemon.sh` starts `serve.js --fallback wiki/public/`, so engine files (js/css/plugins) are served transparently from memex without any CDN or copying.
 
-**Local development:** `wiki-daemon.sh` runs `serve.js` with `--fallback wiki/public/` so local engine files are served transparently without any CDN.
+**Production:** `docs/wiki/index.html` has `onerror` fallback on `<link>` and `<script>` that loads from the CDN base URL. Swap the `cdn-base` meta tag to point at `https://baojie.github.io/memex/dist/` (or jsDelivr proxy of it).
+
+**Engine build:** `bash wiki/scripts/dist_build.sh` bundles `wiki/public/js/core.js` → `docs/dist/memex.min.js` via esbuild. Push to `main`; GitHub Pages serves it automatically.
 
 ### Repository Layout
 
 ```
 memex/
 ├── wiki/
-│   ├── public/              # Engine source (JS/CSS/plugins — shared across all wikis)
+│   ├── public/              # Engine source — shared across all wikis (never copy to a wiki)
 │   │   ├── js/core.js       # Main engine entry point
 │   │   ├── css/main.css
-│   │   └── plugins/         # Plugin system
+│   │   ├── plugins/         # 30+ plugins (plugins.json declares each plugin's localConfig)
+│   │   └── plugins.json     # Plugin manifest
 │   ├── server/serve.js      # Dev server with --fallback support
 │   └── scripts/             # Build and maintenance scripts
-│       ├── dist_build.sh    # Bundle engine → docs/dist/memex.min.js
-│       └── build_registry.py
-├── docs/dist/               # Built engine artifacts (GitHub Pages source)
-│   └── memex.min.js
-├── ref/                     # Project reference docs (workflows, specs, architecture)
-├── skills/                  # Agent skill definitions
-│   ├── SKILL_W0_butler.md   # Butler master protocol
-│   ├── SKILL_W1_explore.md  # Discovery and queue management
-│   ├── SKILL_W2_actions.md  # Atomic operations
-│   ├── SKILL_W3_quality.md  # Quality standards
-│   ├── SKILL_W5_reflect.md  # Self-reflection and improvement
-│   └── SKILL_W9_schema.md   # Schema reflection
-├── CONSTITUTION.md          # Cross-wiki iron laws
+│       ├── dist_build.sh    # esbuild: wiki/public/js/core.js → docs/dist/memex.min.js
+│       ├── build_registry.py
+│       ├── add_page.py      # Create wiki page (with revision history)
+│       ├── edit_page.py     # Edit wiki page (append-only enforced)
+│       └── compute_quality.py
+├── docs/dist/               # GitHub Pages source — built engine artifacts
+│   ├── memex.min.js         # Bundled engine (ES Module)
+│   └── LocalSettings.js     # Config template for new wikis
+├── ref/                     # Reference docs: workflows, specs, architecture history
+├── CONSTITUTION.md          # Cross-wiki iron laws (append-only, git safety, PN format…)
 ├── BIOS.example.md          # New wiki setup guide (Phase 0–5)
-├── queue.md                 # Content creation queue (P1/P2/P3)
-├── rules.md                 # Accumulated error patterns
+├── wiki-daemon.sh.example   # Dev server template for each wiki
 └── .claude/
-    ├── settings.json        # Harness deny list + hooks
-    └── skills/
-        ├── butler/          # /butler — perpetual loop
-        └── wiki/            # /wiki   — publish
+    ├── settings.json        # Harness: deny list + PreToolUse/PostToolUse hooks
+    └── skills/              # Slash commands (symlinked into each wiki's .claude/skills/)
+        ├── butler/          # /butler  — perpetual build loop
+        ├── wiki/            # /wiki    — publish (authorized to commit + push)
+        ├── enrich/          # /enrich  — upgrade one page's quality tier
+        ├── editor/          # /editor  — editorial quality audit
+        ├── daily/           # /daily   — fill in missing daily work logs
+        ├── msg/             # /msg     — generate commit message from staged diff
+        ├── commit/          # /commit  — group changes and commit by topic
+        └── why/             # /why     — diagnose and fix bugs
 ```
 
 ---
@@ -271,43 +275,52 @@ Dangerous operations blocked at harness level:
 
 ## Adapting to a New Corpus
 
-### Week 0 — Minimum Viable Ontology
+### Setup (BIOS Phase 0–2)
 
-1. Put your source texts in `corpus/raw/`
-2. Define 3–5 entity types (almost every domain needs: person, place, event)
-3. Run PN assignment script on your corpus
-4. Process 5–10% of the text; aim for coverage, not perfection
-5. Start `/butler`
+See `BIOS.example.md` for the full checklist. In short:
 
-### Week 1–2 — First Reflection
+1. Clone or create a new wiki repo
+2. Copy base files from memex templates (`README.example.md`, `CHANGELOG.example.md`, `.gitignore.example`)
+3. Create `LAW.md` — your wiki's local rules (PN mapping, page types, corpus declaration)
+4. Symlink shared skills from `$MEMEX_ROOT/.claude/skills/`
+5. Set up `docs/wiki/` and `wiki-daemon.sh` (Phase 1-A through 1-F)
 
-1. Tally what types appeared most; which boundaries were ambiguous?
-2. Identify systematic errors (same mistake repeating across entries)
-3. Add correction rules to `rules.md`; update relevant SKILL files
-4. Expand entity types as needed — add them to `SKILL_W3_quality.md`
+### Content Build (BIOS Phase 3–5)
 
-### Week 3+ — Breadth and Depth in Parallel
-
-- Breadth: more corpus coverage
-- Depth: quality-tier upgrades for existing stubs
-- Every 29 rounds: mandatory W5 reflection
-- Merge lessons into SKILL files so the next project starts ahead
+1. Put source texts in `corpus/raw/` (read-only from that point)
+2. Run PN assignment; generate chapter pages
+3. Start `/butler` — it discovers, creates, and enriches autonomously
+4. Every 29 rounds: mandatory W5 reflection — clusters errors, codifies rules
+5. Run `/editor` periodically to audit butler's work
+6. Merge lessons back into SKILL files so the next project starts ahead
 
 ---
 
-## Running Locally
+## Starting a New Wiki
+
+Follow `BIOS.example.md` — it guides you through Phase 0–5:
+
+- **Phase 0** — copy base files, create `LAW.md`, link shared skills
+- **Phase 1** — set up `docs/` structure, adapt `wiki-daemon.sh`, create local config files, About page
+- **Phase 2** — verify environment
+- **Phase 3** — import corpus, generate chapter pages
+- **Phase 4** — first batch of stub pages
+- **Phase 5** — enter `/butler` perpetual loop
+
+## Running Locally (per wiki)
+
+Each wiki has its own `wiki-daemon.sh` with a unique port:
 
 ```bash
-# Start local server (port 1453 by default)
-bash wiki/wiki.sh
-
-# Or specify port
-bash wiki/wiki.sh 9001
+./wiki-daemon.sh start    # start dev server
+./wiki-daemon.sh stop     # stop
+./wiki-daemon.sh status   # check
+./wiki-daemon.sh log      # tail logs
 ```
 
-Then open http://localhost:1453.
+The daemon runs `serve.js docs/wiki <PORT> --fallback $MEMEX_ROOT/wiki/public/`, serving the wiki's content from `docs/wiki/` and transparently falling back to the shared engine in memex.
 
-## Publishing
+## Publishing (per wiki)
 
 ```bash
 /wiki
@@ -315,40 +328,64 @@ Then open http://localhost:1453.
 
 Or manually:
 ```bash
-python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json
-python3 wiki/scripts/compute_quality.py
-bash wiki/scripts/publish.sh
-git add wiki/public docs
+python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" docs/wiki/pages \
+  --out docs/wiki/pages.json --out-lite docs/wiki/pages.lite.json
+git add docs/wiki
 git commit -m "wiki: update"
 git push
+```
+
+## Building the Engine (memex only)
+
+```bash
+bash wiki/scripts/dist_build.sh   # → docs/dist/memex.min.js
+git add docs/dist
+git commit -m "build: update engine"
+git push   # GitHub Pages auto-publishes docs/dist/
 ```
 
 ---
 
 ## Skills Reference
 
-| Skill | Purpose |
-|-------|---------|
+Skills live in `.claude/skills/` and are invoked as slash commands. Each wiki symlinks the shared skills it needs.
+
+| Skill | Command | Purpose |
+|-------|---------|---------|
+| `butler/` | `/butler` | Perpetual build loop — discover, create, enrich, publish |
+| `wiki/` | `/wiki` | Publish: rebuild registry → commit → push |
+| `enrich/` | `/enrich PAGE` | Upgrade one page's quality tier |
+| `editor/` | `/editor` | Editorial audit: check recent butler work for violations |
+| `daily/` | `/daily [DATE]` | Fill in missing daily work logs from git history |
+| `msg/` | `/msg [X]` | Generate commit message from staged diff |
+| `commit/` | `/commit` | Group all changes by topic and commit one by one |
+| `why/` | `/why` | Diagnose and fix bugs or visual anomalies |
+| `serendipity/` | `/serendipity` | Random page → web search → fill real gaps |
+| `chapter-scan/` | `/chapter-scan` | Per-chapter audit: find missing entries |
+
+Butler sub-skills (read by the butler agent, not invoked directly):
+
+| File | Purpose |
+|------|---------|
 | `SKILL_W0_butler.md` | Master protocol — roles, invariants, perpetual loop |
-| `SKILL_W1_explore.md` | Discovery: scanning broken links, corpus mining, queue management |
+| `SKILL_W1_explore.md` | Discovery: broken links, corpus mining, queue management |
 | `SKILL_W2_actions.md` | Atomic operations: create stub, enrich, link, housekeeping |
 | `SKILL_W3_quality.md` | Quality standards, tier definitions, scoring rubrics |
 | `SKILL_W5_reflect.md` | Self-reflection: root cause analysis, rule codification |
 | `SKILL_W9_schema.md` | Schema reflection: type audit, ontology evolution |
 
-All skills are English Markdown documents. The agent reads them; humans can read and edit them.
-
 ---
 
-## Shared Rules (Cross-Project Iron Laws)
+## Cross-Wiki Iron Laws
 
-Inherited from `../shared-rules.md` — hard-won lessons from all three wikis:
+Defined in `CONSTITUTION.md` — hard-won lessons from six production wikis:
 
-1. **Append-only** — never overwrite existing content; only add
+1. **Append-only** — never overwrite existing content; only add new sections
 2. **Source everything** — every factual claim needs a PN citation
 3. **Corpus is read-only** — never modify files in `corpus/`
 4. **Git safety** — no `git commit`, `git add -A`, `git push --force`, `git reset --hard` except via `/wiki`
-5. **Wikilink format** — `[[entry name]]` or `[[entry name|display text]]`
+5. **Page edits via scripts** — always use `add_page.py` / `edit_page.py`; never raw Write/Edit tools
+6. **Wikilink format** — `[[entry name]]` or `[[entry name|display text]]`
 
 ---
 
