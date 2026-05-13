@@ -17,8 +17,19 @@
 - [ ] 共享 skills 链接（butler, enrich, wiki）
 - [ ] docs submodule 初始化
 - [ ] **确认界面语言**：询问用户此 Wiki 的默认界面语言（`zh` 中文 / `en` English）。
-  此设置影响：UI 标签、Special 页标题、导航文字。内容页（About、corpus）单独用相应语言写作。
-  记录语言代码，后续在 `i18n.config.js` 中设置 `defaultLang`。
+
+  > ⚠️ **语言是强约束**，在此确认后必须贯穿所有后续步骤：
+  > - `i18n.config.js` 的 `defaultLang`
+  > - `types.js` 的类型标签
+  > - `infobox.js` 的字段标签和分组名
+  > - `hero.js` 的 TAGLINE、BOOK_META 文字
+  > - `home.js` 的 HOME_SECTIONS 标签和 DISCLAIMER
+  > - `About.md` 正文
+  >
+  > 以上文件中所有**用户可见字符串**都必须用选定语言书写。
+  > UI 框架字符串（topnav 按钮、Special 页标题）由引擎 i18n 系统自动处理，无需手动翻译。
+  >
+  > 记录语言代码 `WIKI_LANG`（`zh` 或 `en`），后续步骤按此选择对应模板。
 
 ## Phase 1：引擎搭建
 
@@ -70,21 +81,129 @@
 引擎插件通过 **静态 import** 或 **动态 import** 读取 `docs/wiki/local/` 下的配置，
 缺失静态 import 文件会导致插件模块加载失败，页面卡在「载入中」。
 
+> **语言约束**：下列所有含用户可见字符串的配置文件，必须按 Phase 0 确认的 `WIKI_LANG` 书写。
+> 对应选择正确的模板版本（`zh` 或 `en`）。
+
 **必须创建（被插件静态 import，缺失直接崩溃）：**
 
 - [ ] `docs/wiki/local/LocalSettings.js`
   - 模板：`$MEMEX_ROOT/docs/dist/LocalSettings.js`
   - 必填：`wgSiteName`、`wgEnabledPlugins`、`wgDisabledPlugins`
-- [ ] `docs/wiki/local/config/types.js`：`TYPE_LABELS`（词条类型 → 显示标签）
-- [ ] `docs/wiki/local/config/hero.js`：`EYEBROW`、`TITLE`、`TAGLINE`、`DOC_TITLE`、`SEARCH_PLACEHOLDER`、`SEARCH_PLACEHOLDER_FTS`、`BOOK_META`
-- [ ] `docs/wiki/local/config/home.js`：`CORE_FEATURED`、`PREFACE_IDS`、`APPENDIX_IDS`、`HOME_SECTIONS`、`SKIP_TYPES`、`DISCLAIMER`
-- [ ] `docs/wiki/local/config/infobox.js`：`FIELD_LABELS`、`INFOBOX_SKIP`、`FIELD_GROUPS`
-- [ ] `docs/wiki/local/config/variables.js`：`VARIABLES`
-- [ ] `docs/wiki/local/config/i18n.config.js`：
+
+- [ ] `docs/wiki/local/config/i18n.config.js`
+
   ```js
-  export const defaultLang = 'zh'; // 或 'en'，取自 Phase 0 确认的语言
+  // WIKI_LANG = zh
+  export const defaultLang = 'zh';
   ```
-  此文件设定界面默认语言。用户可在 Special:Settings 中切换，偏好持久化到 localStorage。
+  ```js
+  // WIKI_LANG = en
+  export const defaultLang = 'en';
+  ```
+
+- [ ] `docs/wiki/local/config/types.js` — 词条类型显示标签（根据 LAW.md 中实际使用的类型调整）
+
+  ```js
+  // WIKI_LANG = zh
+  export const TYPE_LABELS = {
+    concept: '概念', person: '人物', event: '事件',
+    organization: '机构', place: '地点', overview: '综述',
+    chapter: '章节', list: '列表',
+  };
+  ```
+  ```js
+  // WIKI_LANG = en
+  export const TYPE_LABELS = {
+    concept: 'Concept', person: 'Person', event: 'Event',
+    organization: 'Organization', place: 'Place', overview: 'Overview',
+    chapter: 'Chapter', list: 'List',
+  };
+  ```
+
+- [ ] `docs/wiki/local/config/infobox.js` — 信息框字段标签和分组
+
+  ```js
+  // WIKI_LANG = zh
+  export const FIELD_LABELS = {
+    label: '名称', description: '简述', born: '出生', died: '逝世',
+    nationality: '国籍', affiliation: '所属机构', field: '研究领域',
+    chapter: '相关章节',
+  };
+  export const INFOBOX_SKIP = new Set(['id', 'type', 'quality', 'tags', 'coords', 'aliases']);
+  export const FIELD_GROUPS = [
+    { label: '基本信息', fields: ['label', 'description', 'born', 'died', 'nationality'] },
+    { label: '学术信息', fields: ['affiliation', 'field', 'chapter'] },
+  ];
+  ```
+  ```js
+  // WIKI_LANG = en
+  export const FIELD_LABELS = {
+    label: 'Name', description: 'Description', born: 'Born', died: 'Died',
+    nationality: 'Nationality', affiliation: 'Affiliation', field: 'Field',
+    chapter: 'Chapter(s)',
+  };
+  export const INFOBOX_SKIP = new Set(['id', 'type', 'quality', 'tags', 'coords', 'aliases']);
+  export const FIELD_GROUPS = [
+    { label: 'Overview', fields: ['label', 'description', 'born', 'died', 'nationality'] },
+    { label: 'Academic', fields: ['affiliation', 'field', 'chapter'] },
+  ];
+  ```
+
+- [ ] `docs/wiki/local/config/hero.js` — 首页英雄区文字（询问用户 Wiki 名称、副标题、书籍结构后填写）
+
+  ```js
+  // WIKI_LANG = zh
+  export const EYEBROW   = '{{作者}} · {{版本}}';
+  export const TITLE     = '{{Wiki 名称}}';
+  export const TAGLINE   = '{{一句话介绍}}';
+  export const DOC_TITLE = '{{Wiki 名称}} — {{一句话介绍}}';
+  export const SEARCH_PLACEHOLDER     = '搜索词条…';
+  export const SEARCH_PLACEHOLDER_FTS = '全文检索…';
+  export const BOOK_META = [
+    { label: '第一部分', subtitle: '第 1–N 章：…', min: 1, max: N },
+  ];
+  ```
+  ```js
+  // WIKI_LANG = en
+  export const EYEBROW   = '{{Author}} · {{Edition}}';
+  export const TITLE     = '{{Wiki Name}}';
+  export const TAGLINE   = '{{One-line description}}';
+  export const DOC_TITLE = '{{Wiki Name}} — {{One-line description}}';
+  export const SEARCH_PLACEHOLDER     = 'Search entries…';
+  export const SEARCH_PLACEHOLDER_FTS = 'Full-text search…';
+  export const BOOK_META = [
+    { label: 'Part I', subtitle: 'Ch. 1–N: …', min: 1, max: N },
+  ];
+  ```
+
+- [ ] `docs/wiki/local/config/home.js` — 首页分区和免责声明
+
+  ```js
+  // WIKI_LANG = zh
+  export const CORE_FEATURED = [];
+  export const PREFACE_IDS   = [];
+  export const APPENDIX_IDS  = [];
+  export const HOME_SECTIONS = [
+    { label: '核心概念', tag: null, type: 'concept', featuredOnly: false, limit: 8 },
+    { label: '重要人物', tag: null, type: 'person',  featuredOnly: false, limit: 6 },
+  ];
+  export const SKIP_TYPES = new Set(['chapter', 'list', 'overview']);
+  export const DISCLAIMER = '本 Wiki 基于《{{书名}}》整理，仅供学习研究使用。';
+  ```
+  ```js
+  // WIKI_LANG = en
+  export const CORE_FEATURED = [];
+  export const PREFACE_IDS   = [];
+  export const APPENDIX_IDS  = [];
+  export const HOME_SECTIONS = [
+    { label: 'Core Concepts', tag: null, type: 'concept', featuredOnly: false, limit: 8 },
+    { label: 'Key People',    tag: null, type: 'person',  featuredOnly: false, limit: 6 },
+  ];
+  export const SKIP_TYPES = new Set(['chapter', 'list', 'overview']);
+  export const DISCLAIMER = 'This wiki is based on <em>{{Title}}</em>. For academic reference only.';
+  ```
+
+- [ ] `docs/wiki/local/config/variables.js`：`VARIABLES`（无语言限制，按需填写）
 
 **插件动态配置（`{id}.config.js`）：**
 
@@ -103,23 +222,23 @@
 >   .forEach(x => console.log(x.id, '—', x.localConfigKeys?.join(', ')));
 > "
 > ```
-> 对每个 `required` 插件，询问用户相关配置值，创建包含正确内容（非空）的 `.config.js` 文件。
+> 对每个 `required` 插件，询问用户相关配置值，**按 `WIKI_LANG` 填写可见字符串**，创建包含正确内容（非空）的 `.config.js` 文件。
 > `optional` 插件按需创建，`no` 插件跳过。
 
 > 命名约定：`{id}.config.js`，由引擎以 `import('../local/config/' + id + '.config.js')` 动态加载。
 
 ### 1-E 创建 About 页面
 
-topnav 的「关于」链接指向 `#About`，若页面不存在则显示 404。
+topnav 的「关于/About」链接指向 `#About`，若页面不存在则显示 404。
 在 `docs/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
 
-**询问用户以下信息后创建文件：**
+**询问用户以下信息后创建文件（语言必须与 `WIKI_LANG` 一致）：**
 - Wiki 主题一句话介绍
 - 语料来源（书名 / 作者 / 版本 / 年份）
 - 目标读者
 - 版权 / 使用声明
 
-**文件结构：**
+**WIKI_LANG = zh：**
 
 ```markdown
 ---
@@ -139,6 +258,29 @@ description: 一句话介绍
 …
 
 ## 版权声明
+…
+```
+
+**WIKI_LANG = en：**
+
+```markdown
+---
+id: About
+type: overview
+label: About This Wiki
+aliases: [About, 关于]
+description: One-line description
+---
+
+# About This Wiki
+
+## Source Material
+…
+
+## Usage Notes
+…
+
+## Copyright & Attribution
 …
 ```
 
