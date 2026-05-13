@@ -13,7 +13,7 @@
 - [ ] 从 `$MEMEX_ROOT/CHANGELOG.example.md` 复制并编辑 `CHANGELOG.md`
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
 - [ ] 创建 `LAW.md`
-- [ ] 目录结构（corpus/ site/ docs/ logs/ data/ local/ 等）
+- [ ] 目录结构（corpus/ site/ ref/ logs/ data/ local/ 等）
 - [ ] 共享 skills 链接（butler, enrich, wiki）
 - [ ] site submodule 初始化
 
@@ -24,7 +24,7 @@
 
 ### 1-A 确认本地调试端口
 
-- [ ] 打开 `$MEMEX_ROOT/docs/common-ports.md`，查阅已占用端口和已分配 Wiki 端口表
+- [ ] 打开 `$MEMEX_ROOT/ref/common-ports.md`，查阅已占用端口和已分配 Wiki 端口表
 - [ ] 根据 wiki 内容特点推荐一个有纪念意义的端口号，告知用户并等待确认
 - [ ] 用户确认后，将 `端口 | Wiki名 | 理由` 追加到 `common-ports.md` 的「已分配」表
 

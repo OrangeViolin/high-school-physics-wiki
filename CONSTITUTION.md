@@ -33,7 +33,7 @@ wiki-root/
 │       ├── js/
 │       │   └── local/        # local/config/ → minify → *.min.js
 │       └── index.html        # 引用 CDN: memex@vX.Y.Z/memex.min.js + memex-plugins.min.js
-├── docs/                     # 构建过程产生的文档
+├── ref/                      # 项目参考文档（工作流、规范、架构说明等）
 ├── logs/                     # 运行日志
 │   ├── butler/               # butler 日志、队列
 │   └── build/                # 页面建立过程记录
