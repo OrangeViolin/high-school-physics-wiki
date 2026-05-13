@@ -6,7 +6,7 @@
  * renderHome 已拆入 plugins/home/index.js，在此 re-export。
  */
 
-import { escapeHtml, TYPE_LABELS, QUALITY_BADGE } from './util.js';
+import { escapeHtml, TYPE_LABELS, QUALITY_BADGE, hideSidebar } from './util.js';
 import { parseMarkdown } from './parser.js';
 // home-plugin 已拆至 plugins/home/index.js，保持 re-export 以兼容 router.js 导入路径
 export { renderHome } from '../plugins/home/index.js';
