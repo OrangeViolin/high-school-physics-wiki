@@ -8,7 +8,7 @@
 #   js/core.js         — 核心引擎 bundle（ES Module，wiki:local/* 和 wiki:plugins/* 为外部依赖）
 #   js/core.js.map     — Source map
 #   css/main.css       — 样式表
-#   plugins/*/index.js — 所有插件（原样复制）
+#   plugins/*/index.js — 所有插件（逐个 minify，不含 README）
 #   plugins.json       — 插件清单
 #   LocalSettings.js   — 本地配置模板（新 wiki 复制到 docs/wiki/local/ 后修改）
 
@@ -38,9 +38,21 @@ npx esbuild "$PUBLIC_DIR/js/core.js" \
 echo "→ 复制 css/main.css ..."
 cp "$PUBLIC_DIR/css/main.css" "$DIST_DIR/css/main.css"
 
-echo "→ 复制 plugins/ ..."
+echo "→ 构建 plugins/ ..."
 rm -rf "$DIST_DIR/plugins"
-cp -r "$PUBLIC_DIR/plugins" "$DIST_DIR/plugins"
+for src in "$PUBLIC_DIR/plugins"/*/index.js; do
+  plugin_name="$(basename "$(dirname "$src")")"
+  out="$DIST_DIR/plugins/$plugin_name/index.js"
+  mkdir -p "$(dirname "$out")"
+  npx esbuild "$src" \
+    --bundle \
+    --format=esm \
+    --external:'wiki:local/*' \
+    --external:'wiki:plugins/*' \
+    --external:vitest \
+    --outfile="$out" \
+    --minify 2>&1
+done
 
 echo "→ 复制 plugins.json ..."
 cp "$PUBLIC_DIR/plugins.json" "$DIST_DIR/plugins.json"
