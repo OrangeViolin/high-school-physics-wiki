@@ -50,13 +50,14 @@
   - 外部依赖（katex / markdown-it / js-yaml）直接从 jsDelivr 加载
   - **import map**（必须在所有 `type="module"` 之前）：
     ```html
-    <script type="importmap">
-    {
-      "imports": {
-        "@wiki/local/": "./local/",
-        "@wiki/plugins/": "https://baojie.github.io/memex/dist/plugins/"
-      }
-    }
+    <!-- Import map：本地用 /plugins/（serve.js fallback），生产用 CDN -->
+    <script>
+    (function () {
+      var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var plugins = local ? '/plugins/' : 'https://baojie.github.io/memex/dist/plugins/';
+      var map = '{"imports":{"@wiki/local/":"./local/","@wiki/plugins/":"' + plugins + '"}}';
+      document.write('<script type="importmap">' + map + '<' + '/script>');
+    }());
     </script>
     ```
   - 引擎样式：`<link href="css/main.css" onerror="降级至 cdn-base/css/main.css">`
