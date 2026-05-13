@@ -1,6 +1,6 @@
 /* 纯工具函数。类型显示名由 local/config/types.js 统一定义。 */
 
-export { TYPE_LABELS } from 'wiki:local/config/types.js';
+export { TYPE_LABELS } from '@wiki/local/config/types.js';
 
 export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) =>

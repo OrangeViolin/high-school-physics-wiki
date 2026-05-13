@@ -10,7 +10,7 @@
 
 import { escapeHtml, TYPE_LABELS } from '../../js/util.js';
 import { resolvePageId } from '../../js/registry.js';
-import { FIELD_LABELS, INFOBOX_SKIP, FIELD_GROUPS } from 'wiki:local/config/infobox.js';
+import { FIELD_LABELS, INFOBOX_SKIP, FIELD_GROUPS } from '@wiki/local/config/infobox.js';
 
 const FIELD_IN_GROUP = new Map();
 for (const g of FIELD_GROUPS) for (const k of g.fields) FIELD_IN_GROUP.set(k, g.label);

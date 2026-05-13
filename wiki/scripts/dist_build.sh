@@ -5,7 +5,7 @@
 #   bash wiki/scripts/dist_build.sh
 #
 # 产物 (docs/dist/):
-#   js/core.js         — 核心引擎 bundle（ES Module，wiki:local/* 和 wiki:plugins/* 为外部依赖）
+#   js/core.js         — 核心引擎 bundle（ES Module，@wiki/local/* 和 @wiki/plugins/* 为外部依赖）
 #   js/core.js.map     — Source map
 #   css/main.css       — 样式表
 #   plugins/*/index.js — 所有插件（逐个 minify，不含 README）
@@ -25,8 +25,8 @@ echo "→ 构建 js/core.js ..."
 npx esbuild "$PUBLIC_DIR/js/core.js" \
   --bundle \
   --format=esm \
-  --external:'wiki:local/*' \
-  --external:'wiki:plugins/*' \
+  --external:'@wiki/local/*' \
+  --external:'@wiki/plugins/*' \
   --external:'../*.html' \
   --external:'../pages/*' \
   --external:'./test/*' \
@@ -47,8 +47,8 @@ for src in "$PUBLIC_DIR/plugins"/*/index.js; do
   npx esbuild "$src" \
     --bundle \
     --format=esm \
-    --external:'wiki:local/*' \
-    --external:'wiki:plugins/*' \
+    --external:'@wiki/local/*' \
+    --external:'@wiki/plugins/*' \
     --external:vitest \
     --outfile="$out" \
     --minify 2>&1

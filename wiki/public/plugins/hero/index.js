@@ -16,7 +16,7 @@
 import { hideSidebar } from '../../js/util.js';
 import {
   EYEBROW, TITLE, TAGLINE, DOC_TITLE, SEARCH_PLACEHOLDER,
-} from 'wiki:local/config/hero.js';
+} from '@wiki/local/config/hero.js';
 
 export default {
   async init(core, localConfig) {

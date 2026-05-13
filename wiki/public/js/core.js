@@ -5,7 +5,7 @@ import { loadRegistry, loadFullRegistry, extendRegistry } from './registry.js';
 import { setupRouter } from './router.js';
 import { createMarkdownIt } from './parser.js';
 import { showFatal } from './util.js';
-import * as _settings from 'wiki:local/LocalSettings.js';
+import * as _settings from '@wiki/local/LocalSettings.js';
 const wgSiteName       = _settings.wgSiteName       ?? 'Wiki';
 const wgEnabledPlugins = _settings.wgEnabledPlugins  ?? [];
 // wgDisabledPlugins 是高级选项，仅需强制关闭 core 插件时才导出
@@ -132,8 +132,8 @@ async function loadPlugins(core) {
       batch.map(entry => {
         const bust = entry.version ? '?v=' + entry.version : '';
         return Promise.all([
-          import('wiki:' + entry.entry + bust),
-          import('wiki:local/config/' + entry.id + '.config.js').catch(() => ({})),
+          import('@wiki/' + entry.entry + bust),
+          import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({})),
         ]);
       })
     );

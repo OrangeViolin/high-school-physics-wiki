@@ -53,8 +53,8 @@
     <script type="importmap">
     {
       "imports": {
-        "wiki:local/": "./local/",
-        "wiki:plugins/": "https://baojie.github.io/memex/dist/plugins/"
+        "@wiki/local/": "./local/",
+        "@wiki/plugins/": "https://baojie.github.io/memex/dist/plugins/"
       }
     }
     </script>
