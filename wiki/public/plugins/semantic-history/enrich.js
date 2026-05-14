@@ -24,15 +24,15 @@ const CHANGE_TYPE_RULES = [
 ];
 
 export const CHANGE_TYPE_LABELS = {
-  new:          { zh: '新增',   color: '#276749' },
-  fix:          { zh: '修复',   color: '#9b2c2c' },
-  content:      { zh: '内容',   color: '#2b6cb0' },
-  refactor:     { zh: '重构',   color: '#553c9a' },
-  housekeeping: { zh: '维护',   color: '#7b5e1a' },
-  media:        { zh: '图片',   color: '#7b4d1a' },
-  home:         { zh: '首页',   color: '#1a5276' },
-  docs:         { zh: '文档',   color: '#285e4b' },
-  other:        { zh: '其他',   color: '#4a5568' },
+  new:          { zh: '新增',   en: 'New',          color: '#276749' },
+  fix:          { zh: '修复',   en: 'Fix',          color: '#9b2c2c' },
+  content:      { zh: '内容',   en: 'Content',      color: '#2b6cb0' },
+  refactor:     { zh: '重构',   en: 'Refactor',     color: '#553c9a' },
+  housekeeping: { zh: '维护',   en: 'Housekeeping', color: '#7b5e1a' },
+  media:        { zh: '图片',   en: 'Media',        color: '#7b4d1a' },
+  home:         { zh: '首页',   en: 'Home',         color: '#1a5276' },
+  docs:         { zh: '文档',   en: 'Docs',         color: '#285e4b' },
+  other:        { zh: '其他',   en: 'Other',        color: '#4a5568' },
 };
 
 export function parseChangeType(summary = '') {

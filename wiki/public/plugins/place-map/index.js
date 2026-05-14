@@ -91,7 +91,7 @@ export default {
           // 点击地图任意位置，在新 tab 打开 OpenStreetMap 大图
           const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=10/${lat}/${lon}`;
           el.style.cursor = 'pointer';
-          el.title = core.t?.('map_zoom') ?? '点击放大';
+          el.title = core.t?.('map_zoom') ?? 'Click to enlarge';
           map.on('click', () => window.open(osmUrl, '_blank', 'noopener'));
 
           _currentMap = map;

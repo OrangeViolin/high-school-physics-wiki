@@ -27,10 +27,10 @@ function expandAnchors(html) {
   return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span> ');
 }
 
-function expandCitations(html, chapterMap) {
+function expandCitations(html, chapterMap, core) {
   // 1. wikilink 展开形式
   html = html.replace(RE_CITATION_WIKILINK, (_match, nnn, ppp) => {
-    return buildCitationLink(nnn, ppp, chapterMap) ?? _match;
+    return buildCitationLink(nnn, ppp, chapterMap, core) ?? _match;
   });
 
   // 2. 纯文本形式（保护已有 <a> 标签内的内容）
@@ -41,19 +41,19 @@ function expandCitations(html, chapterMap) {
   });
 
   const expanded = protected_.replace(RE_CITATION_PLAIN, (_match, nnn, ppp) => {
-    return buildCitationLink(nnn, ppp, chapterMap) ?? _match;
+    return buildCitationLink(nnn, ppp, chapterMap, core) ?? _match;
   });
 
   return expanded.replace(/\x00a(\d+)\x00/g, (_, i) => anchors[+i]);
 }
 
-function buildCitationLink(nnn, ppp, chapterMap) {
+function buildCitationLink(nnn, ppp, chapterMap, core) {
   const pageId = chapterMap[nnn];
   if (!pageId) return null;
 
   const pn = `${nnn}-${ppp}`;
   const href = `#${encodeURIComponent(pageId)}?pn=${pn}`;
-  const volLabel = /^P/.test(nnn) ? pageId : `第${parseInt(nnn, 10)}卷`;
+  const volLabel = /^P/.test(nnn) ? pageId : core?.lang === 'zh' ? `第${parseInt(nnn, 10)}卷` : core?.lang === 'ja' ? `第${parseInt(nnn, 10)}巻` : `Vol.${parseInt(nnn, 10)}`;
   const title = `${volLabel} ¶${parseInt(ppp, 10)}`;
 
   return `（<a class="pn-citation" href="${href}" data-pn="pn-${pn}" title="${title}">${pn}</a>）`;
@@ -64,6 +64,7 @@ export default {
   version: '1.0.0',
 
   async init(core, { CHAPTER_MAP_URL = 'data/chapter_map.json' } = {}) {
+    const t = k => core.t?.(k) ?? k;
     let chapterMap = null;
 
     core.hooks.onBoot.add(async () => {
@@ -78,7 +79,7 @@ export default {
 
     core.hooks.onAfterRender.add((html) => {
       html = expandAnchors(html);
-      if (chapterMap) html = expandCitations(html, chapterMap);
+      if (chapterMap) html = expandCitations(html, chapterMap, core);
       return html;
     });
 
@@ -89,7 +90,7 @@ export default {
         const text = label.textContent.replace(/[[\]]/g, '');
         navigator.clipboard.writeText(text).catch(() => {});
         const orig = label.textContent;
-        label.textContent = '✓已复制';
+        label.textContent = t('copy_ok');
         setTimeout(() => { label.textContent = orig; }, 600);
         return;
       }
@@ -116,7 +117,7 @@ export default {
     core.pnCitation = {
       expand: (html) => {
         html = expandAnchors(html);
-        return chapterMap ? expandCitations(html, chapterMap) : html;
+        return chapterMap ? expandCitations(html, chapterMap, core) : html;
       },
     };
   },

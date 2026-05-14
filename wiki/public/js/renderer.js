@@ -77,8 +77,8 @@ export function injectH1Tabs(core, h1, pid) {
   h1.querySelector('.src-tab')?.remove();
   h1.querySelector('.orig-tab')?.remove();
   const mkTab = (href, cls, text) => Object.assign(document.createElement('a'), { href, className: cls, textContent: text });
-  h1.appendChild(mkTab(`#?source=${encodeURIComponent(pid)}`,  'src-tab',          core.t?.('source')  ?? '源码'));
-  h1.appendChild(mkTab(`#?history=${encodeURIComponent(pid)}`, 'src-tab hist-tab', core.t?.('history') ?? '历史'));
+  h1.appendChild(mkTab(`#?source=${encodeURIComponent(pid)}`,  'src-tab',          core.t?.('source')  ?? 'Source'));
+  h1.appendChild(mkTab(`#?history=${encodeURIComponent(pid)}`, 'src-tab hist-tab', core.t?.('history') ?? 'History'));
 }
 
 function mountStatusBar(core, meta, broken) {

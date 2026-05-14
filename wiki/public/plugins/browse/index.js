@@ -208,8 +208,8 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     const groups = FACETS.map(f => renderOneFacet(f, s)).join('');
     return `<aside class="facet-panel">
       <div class="facet-reset-row">
-        <strong>筛选</strong>
-        <button class="facet-reset-btn" id="facet-reset">清除</button>
+        <strong>${t('browse_filter_title')}</strong>
+        <button class="facet-reset-btn" id="facet-reset">${t('browse_clear')}</button>
       </div>
       ${groups}
     </aside>`;
@@ -224,7 +224,7 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
 
     const items = slice.map(p => {
       const badge = QUALITY_BADGE[p.quality]
-        ? `<span class="res-quality res-quality-${p.quality}">${QUALITY_BADGE[p.quality]}</span>` : '';
+        ? `<span class="res-quality res-quality-${p.quality}">${t(QUALITY_BADGE[p.quality])}</span>` : '';
       const score = p.quality_score != null
         ? `<span class="res-score">Q=${p.quality_score}</span>` : '';
       const booksHtml = (p.books || []).map(b =>
@@ -267,7 +267,7 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     ].join(' · ');
 
     return `<div class="res-header">
-        <span class="res-count">共 <strong>${total}</strong> 个页面${activeFilters ? ' · ' + activeFilters : ''}</span>
+        <span class="res-count"><strong>${total}</strong> ${core.lang === 'zh' ? '个页面' : core.lang === 'ja' ? 'ページ' : `page${total !== 1 ? 's' : ''}`}${activeFilters ? ' · ' + activeFilters : ''}</span>
       </div>
       <ul class="res-list">${items || `<li class="res-empty">${t('no_results')}</li>`}</ul>
       ${pagerHtml}`;
@@ -288,7 +288,7 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     return `
       <div class="ap-mobile-filters">
         <input id="ap-search" class="allpages-search" type="search"
-          placeholder="搜索页面名称或别名…" value="${escapeHtml(s.search)}">
+          placeholder="${t('search_placeholder')}" value="${escapeHtml(s.search)}">
         <select id="ap-type-select" class="ap-type-select">${typeOptions}</select>
         ${bookOptions ? `<select id="ap-book-select" class="ap-type-select">${bookOptions}</select>` : ''}
       </div>`;
@@ -303,7 +303,7 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
 
     if (isMobile) {
       article.innerHTML = `
-        <nav class="category-crumb"><a href="#">← 首页</a></nav>
+        <nav class="category-crumb"><a href="#">${t('rc_back_home')}</a></nav>
         <h1>${escapeHtml(TITLE)}</h1>
         <div class="allpages-mobile">
           ${renderMobileFilters(s)}
@@ -311,14 +311,14 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
         </div>`;
     } else {
       article.innerHTML = `
-        <nav class="category-crumb"><a href="#">← 首页</a></nav>
+        <nav class="category-crumb"><a href="#">${t('rc_back_home')}</a></nav>
         <h1>${escapeHtml(TITLE)}</h1>
         <div class="allpages-layout">
           ${renderFacets(s)}
           <div class="allpages-main">
             <div class="allpages-search-row">
               <input id="ap-search" class="allpages-search" type="search"
-                placeholder="搜索页面名称或别名…" value="${escapeHtml(s.search)}">
+                placeholder="${t('search_placeholder')}" value="${escapeHtml(s.search)}">
             </div>
             <div id="ap-results">${renderResults(results, s)}</div>
           </div>
@@ -329,9 +329,10 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     hideSidebar();
     document.getElementById('crumb').textContent = TITLE;
     document.title = `${TITLE} · ${document.title.split('·').pop().trim()}`;
-    document.getElementById('src-info').textContent = core.lang === 'en'
-      ? `${allEntries.length} pages`
-      : `共 ${allEntries.length} 页`;
+    document.getElementById('src-info').textContent = core.lang === 'zh'
+      ? `共 ${allEntries.length} 页`
+      : core.lang === 'ja' ? `${allEntries.length} ページ`
+      : `${allEntries.length} pages`;
     document.getElementById('broken-info').textContent = '';
     window.scrollTo(0, 0);
 

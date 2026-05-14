@@ -1,455 +1,295 @@
 /**
  * i18n/strings.js — UI 字符串翻译表
  *
- * 新增语言：在 STRINGS 中增加对应语言代码的对象，并将语言代码加入 SUPPORTED_LANGS。
- * 新增字符串：在所有已有语言中同步添加对应翻译；漏掉的 key 降级显示中文（DEFAULT_LANG）。
+ * 结构：{ [key]: { zh: '...', en: '...', ja: '...' } }
+ *
+ * 新増语言：在每个条目中增加对应语言代码，并将语言代码加入 SUPPORTED_LANGS。
+ * 新增字符串：在 STRINGS 中增加新 key，同时填写所有已支持语言的翻译。
+ * 漏掉某语言的 key 时，降级到 DEFAULT_LANG；DEFAULT_LANG 也缺失则返回 key 本身。
  */
 
-export const SUPPORTED_LANGS = ['zh', 'en'];
-export const DEFAULT_LANG = 'zh';
+export const SUPPORTED_LANGS = ['zh', 'en', 'ja'];
+export const DEFAULT_LANG = 'en';
 
 export const STRINGS = {
-  zh: {
-    // ── 通用 ──────────────────────────────────────────────────────────────────
-    loading:           '载入中…',
-    not_found:         '未找到',
-    error:             '加载失败',
-    no_results:        '无匹配结果',
-    copy_ok:           '✓ 已复制',
 
-    // ── 导航 / topnav ─────────────────────────────────────────────────────────
-    home:              '首页',
-    all_pages:         '所有页面',
-    special_pages:     '特殊页面',
-    random:            '随机页面',
-    recent:            '最近修订',
-    about:             '关于',
-    settings:          '设置',
+  // ── 通用 ──────────────────────────────────────────────────────────────────
+  loading:           { zh: '载入中…',             en: 'Loading…',                ja: '読み込み中…' },
+  not_found:         { zh: '未找到',               en: 'Not Found',               ja: '見つかりません' },
+  error:             { zh: '加载失败',             en: 'Load failed',             ja: '読み込み失敗' },
+  no_results:        { zh: '无匹配结果',           en: 'No results',              ja: '結果なし' },
+  copy_ok:           { zh: '✓ 已复制',             en: '✓ Copied',                ja: '✓ コピー済み' },
 
-    // ── 页面操作 ──────────────────────────────────────────────────────────────
-    source:            '查看源码',
-    history:           '修订历史',
-    redirect_to:       '重定向至',
+  // ── 导航 / topnav ─────────────────────────────────────────────────────────
+  home:              { zh: '首页',                 en: 'Home',                    ja: 'ホーム' },
+  all_pages:         { zh: '所有页面',             en: 'All Pages',               ja: '全ページ' },
+  special_pages:     { zh: '特殊页面',             en: 'Special Pages',           ja: '特別ページ' },
+  random:            { zh: '随机页面',             en: 'Random Page',             ja: 'ランダムページ' },
+  recent:            { zh: '最近修订',             en: 'Recent Changes',          ja: '最近の更新' },
+  about:             { zh: '关于',                 en: 'About',                   ja: 'について' },
+  settings:          { zh: '设置',                 en: 'Settings',                ja: '設定' },
+  feedback:          { zh: '反馈',                 en: 'Feedback',                ja: 'フィードバック' },
 
-    // ── 质量标签 ──────────────────────────────────────────────────────────────
-    quality_stub:      '存根',
-    quality_basic:     '基础',
-    quality_standard:  '标准',
-    quality_featured:  '精品',
-    quality_premium:   '旗舰',
+  // ── 页面操作 ──────────────────────────────────────────────────────────────
+  source:            { zh: '查看源码',             en: 'View Source',             ja: 'ソースを表示' },
+  history:           { zh: '修订历史',             en: 'History',                 ja: '履歴' },
+  redirect_to:       { zh: '重定向至',             en: 'Redirect to',             ja: 'リダイレクト先' },
 
-    // ── 侧边栏 / infobox ──────────────────────────────────────────────────────
-    tags:              '标签',
-    type:              '类型',
-    see_also:          '参见',
-    referenced_by:     '被以下页面引用',
+  // ── 质量标签 ──────────────────────────────────────────────────────────────
+  quality_stub:      { zh: '存根',                 en: 'Stub',                    ja: 'スタブ' },
+  quality_basic:     { zh: '基础',                 en: 'Basic',                   ja: '基本' },
+  quality_standard:  { zh: '标准',                 en: 'Standard',                ja: '標準' },
+  quality_featured:  { zh: '精品',                 en: 'Featured',                ja: '優良' },
+  quality_premium:   { zh: '旗舰',                 en: 'Premium',                 ja: '最優良' },
 
-    // ── 分类 / 浏览 ───────────────────────────────────────────────────────────
-    filter_initial:    '按拼音首字母过滤',
-    no_pages_in_cat:   '此分类下暂无页面。',
-    type_filter:       '类型',
-    tag_filter:        '标签',
+  // ── 侧边栏 / infobox ──────────────────────────────────────────────────────
+  tags:              { zh: '标签',                 en: 'Tags',                    ja: 'タグ' },
+  type:              { zh: '类型',                 en: 'Type',                    ja: '種類' },
+  see_also:          { zh: '参见',                 en: 'See Also',                ja: '関連項目' },
+  referenced_by:     { zh: '被以下页面引用',       en: 'Referenced by',           ja: '参照元ページ' },
 
-    // ── 修订历史 ──────────────────────────────────────────────────────────────
-    no_revisions:      '暂无修订记录。',
-    latest_badge:      '最新',
-    first_version:     '首个版本（无上一版），全部显示为新增',
+  // ── 分类 / 浏览 ───────────────────────────────────────────────────────────
+  filter_initial:    { zh: '按拼音首字母过滤',     en: 'Filter by first letter',  ja: '頭文字で絞り込む' },
+  no_pages_in_cat:   { zh: '此分类下暂无页面。',   en: 'No pages in this category.', ja: 'このカテゴリにはページがありません。' },
+  type_filter:       { zh: '类型',                 en: 'Type',                    ja: '種類' },
+  tag_filter:        { zh: '标签',                 en: 'Tag',                     ja: 'タグ' },
 
-    // ── 搜索 ──────────────────────────────────────────────────────────────────
-    search_placeholder:      '搜索页面名称或别名…',
-    search_placeholder_fts:  '全文检索…',
-    fts_toggle:              '全文检索',
+  // ── 修订历史 ──────────────────────────────────────────────────────────────
+  no_revisions:      { zh: '暂无修订记录。',       en: 'No revision history.',    ja: '編集履歴がありません。' },
+  latest_badge:      { zh: '最新',                 en: 'Latest',                  ja: '最新' },
+  first_version:     { zh: '首个版本（无上一版），全部显示为新增', en: 'First version (no previous), all shown as added', ja: '初版（前版なし）、すべて追加として表示' },
 
-    // ── 特殊页面标题 ──────────────────────────────────────────────────────────
-    special_all:        '所有页面',
-    special_recent:     '最近修订记录',
-    special_statistics: '统计 (Statistics)',
-    special_plugins:    '已安装插件列表',
-    special_settings:   '用户设置',
-    special_sem_hist:   '语义历史',
+  // ── 搜索 ──────────────────────────────────────────────────────────────────
+  search_placeholder:     { zh: '搜索页面名称或别名…',  en: 'Search pages or aliases…',  ja: 'ページ名または別名で検索…' },
+  search_placeholder_fts: { zh: '全文检索…',            en: 'Full-text search…',          ja: '全文検索…' },
+  fts_toggle:             { zh: '全文检索',              en: 'Full-text search',           ja: '全文検索' },
 
-    // ── 设置面板 ──────────────────────────────────────────────────────────────
-    auto_wikilink:     '自动链接',
-    lang_label:        '语言',
-    lang_zh:           '中文',
-    lang_en:           'English',
+  // ── 特殊页面标题 ──────────────────────────────────────────────────────────
+  special_all:        { zh: '所有页面',             en: 'All Pages',               ja: '全ページ' },
+  special_recent:     { zh: '最近修订记录',         en: 'Recent Changes',          ja: '最近の更新一覧' },
+  special_statistics: { zh: '统计 (Statistics)',    en: 'Statistics',              ja: '統計' },
+  special_plugins:    { zh: '已安装插件列表',       en: 'Installed Plugins',       ja: 'インストール済みプラグイン' },
+  special_settings:   { zh: '用户设置',             en: 'User Settings',           ja: 'ユーザー設定' },
+  special_sem_hist:   { zh: '语义历史',             en: 'Semantic History',        ja: 'セマンティック履歴' },
 
-    // ── want-button ───────────────────────────────────────────────────────────
-    want_button:       '⭐ 想要此页面',
-    want_queued:       '✅ 已加入队列',
-    want_failed:       '❌ 提交失败',
+  // ── 设置面板 ──────────────────────────────────────────────────────────────
+  auto_wikilink:     { zh: '自动链接',              en: 'Auto-wikilink',           ja: '自動リンク' },
+  lang_label:        { zh: '语言',                  en: 'Language',                ja: '言語' },
+  lang_zh:           { zh: '中文',                  en: '中文',                    ja: '中文' },
+  lang_en:           { zh: 'English',               en: 'English',                 ja: 'English' },
+  lang_ja:           { zh: '日语',                  en: 'Japanese',                ja: '日本語' },
 
-    // ── 地图 ──────────────────────────────────────────────────────────────────
-    map_zoom:          '点击放大',
-    no_coord:          '无可用坐标数据',
+  // ── want-button ───────────────────────────────────────────────────────────
+  want_button:       { zh: '⭐ 想要此页面',         en: '⭐ Want this page',        ja: '⭐ このページが欲しい' },
+  want_queued:       { zh: '✅ 已加入队列',         en: '✅ Added to queue',        ja: '✅ キューに追加済み' },
+  want_failed:       { zh: '❌ 提交失败',           en: '❌ Submission failed',     ja: '❌ 送信失敗' },
+  want_submitting:   { zh: '提交中…',               en: 'Submitting…',             ja: '送信中…' },
+  want_exists:       { zh: '已在队列中',            en: 'Already queued',          ja: 'すでにキューにあります' },
+  want_title:        { zh: '标记此页面待改进',      en: 'Mark for improvement',    ja: '改善候補としてマーク' },
 
-    // ── 页面状态 ──────────────────────────────────────────────────────────────
-    page_not_found:     '页面不存在',
-    page_not_found_msg: '未找到页面 %s。',
-    back_to_home:       '回到首页',
-    broken_links:       '断链',
-    source_file:        '源文件',
-    route_error:        '路由错误',
+  // ── 地图 ──────────────────────────────────────────────────────────────────
+  map_zoom:          { zh: '点击放大',              en: 'Click to enlarge',        ja: 'クリックして拡大' },
+  no_coord:          { zh: '无可用坐标数据',        en: 'No coordinate data available', ja: '座標データがありません' },
+  map_missing_coords:{ zh: '坐标缺失',              en: 'Missing coordinates',     ja: '座標が不明' },
+  map_iframe_title:  { zh: '地图',                  en: 'Map',                     ja: '地図' },
 
-    // ── special 页面标签（Special:All 列表用）────────────────────────────────
-    sp_recent:          '最近修订',
-    sp_all_pages:       '所有页面',
-    sp_statistics:      '统计',
-    sp_settings:        '设置',
-    sp_plugins:         '插件列表',
-    sp_all:             '所有特殊页面',
-    sp_random:          '随机页',
-    sp_variables:       '模板变量',
-    sp_sem_hist:        '语义历史',
+  // ── 页面状态 ──────────────────────────────────────────────────────────────
+  page_not_found:     { zh: '页面不存在',           en: 'Page Not Found',          ja: 'ページが見つかりません' },
+  page_not_found_msg: { zh: '未找到页面 %s。',      en: 'Page %s not found.',      ja: 'ページ %s が見つかりません。' },
+  back_to_home:       { zh: '回到首页',             en: 'Back to Home',            ja: 'ホームへ戻る' },
+  broken_links:       { zh: '断链',                 en: 'Broken links',            ja: '壊れたリンク' },
+  wl_unresolved:      { zh: '未解析',               en: 'Unresolved',              ja: '未解決' },
+  source_file:        { zh: '源文件',               en: 'Source file',             ja: 'ソースファイル' },
+  route_error:        { zh: '路由错误',             en: 'Routing error',           ja: 'ルーティングエラー' },
 
-    // ── 统计页 ────────────────────────────────────────────────────────────────
-    stat_current_k:        '当前 K 值',
-    stat_total_pages:      '总页数',
-    stat_premium_pages:    '旗舰页',
-    stat_link_hit_rate:    '链接命中率',
-    stat_k_chart:          'K 值增长曲线',
-    stat_premium_chart:    '旗舰页增长',
-    stat_quality_time:     '质量分布随时间变化',
-    stat_quality_current:  '当前质量分布',
-    stat_top10:            'Top 10 页面',
+  // ── special 页面标签 ──────────────────────────────────────────────────────
+  sp_recent:          { zh: '最近修订',             en: 'Recent Changes',          ja: '最近の更新' },
+  sp_all_pages:       { zh: '所有页面',             en: 'All Pages',               ja: '全ページ' },
+  sp_statistics:      { zh: '统计',                 en: 'Statistics',              ja: '統計' },
+  sp_settings:        { zh: '设置',                 en: 'Settings',                ja: '設定' },
+  sp_plugins:         { zh: '插件列表',             en: 'Installed Plugins',       ja: 'プラグイン一覧' },
+  sp_all:             { zh: '所有特殊页面',         en: 'All Special Pages',       ja: '全特別ページ' },
+  sp_random:          { zh: '随机页',               en: 'Random Page',             ja: 'ランダムページ' },
+  sp_variables:       { zh: '模板变量',             en: 'Template Variables',      ja: 'テンプレート変数' },
+  sp_sem_hist:        { zh: '语义历史',             en: 'Semantic History',        ja: 'セマンティック履歴' },
 
-    // ── 插件列表页 ────────────────────────────────────────────────────────────
-    plugin_core_title:    '核心插件',
-    plugin_core_badge:    '🔒 核心',
-    plugin_enabled_badge: '✅ 已启用',
-    plugin_optional_title:'可选插件',
-    plugin_col_plugin:    '插件',
-    plugin_col_id:        'ID',
-    plugin_col_status:    '状态',
-    plugin_col_desc:      '说明',
+  // ── 统计页 ────────────────────────────────────────────────────────────────
+  stat_current_k:        { zh: '当前 K 值',           en: 'Current K Score',          ja: '現在の K スコア' },
+  stat_total_pages:      { zh: '总页数',              en: 'Total Pages',              ja: '総ページ数' },
+  stat_premium_pages:    { zh: '旗舰页',              en: 'Premium Pages',            ja: '最優良ページ' },
+  stat_link_hit_rate:    { zh: '链接命中率',          en: 'Link Hit Rate',            ja: 'リンク命中率' },
+  stat_k_chart:          { zh: 'K 值增长曲线',        en: 'K Score Growth',           ja: 'K スコア推移' },
+  stat_premium_chart:    { zh: '旗舰页增长',          en: 'Premium Page Growth',      ja: '最優良ページ推移' },
+  stat_quality_time:     { zh: '质量分布随时间变化',  en: 'Quality Distribution Over Time', ja: '品質分布の推移' },
+  stat_quality_current:  { zh: '当前质量分布',        en: 'Current Quality Distribution', ja: '現在の品質分布' },
+  stat_top10:            { zh: 'Top 10 页面',         en: 'Top 10 Pages',             ja: 'トップ 10 ページ' },
+  stat_no_data:          { zh: '（暂无历史数据）',    en: 'No historical data yet',   ja: '（履歴データなし）' },
+  stat_no_premium_data:  { zh: '（暂无旗舰页历史数据）', en: 'No premium page history yet', ja: '（最優良ページの履歴データなし）' },
+  stat_formula_title:    { zh: 'K 值公式定义',        en: 'K-Score Formula',          ja: 'K スコアの計算式' },
+  stat_design_goals:     { zh: '设计目标',            en: 'Design Goals',             ja: '設計目標' },
+  stat_always_on:        { zh: '始终启用',            en: 'always enabled',           ja: '常時有効' },
+  stat_col_var:          { zh: '变量',                en: 'Variable',                 ja: '変数' },
+  stat_col_meaning:      { zh: '含义',                en: 'Meaning',                  ja: '意味' },
+  stat_col_level:        { zh: '级别',                en: 'Level',                    ja: '等級' },
+  stat_col_count:        { zh: '数量',                en: 'Count',                    ja: '数' },
+  stat_col_ratio:        { zh: '占比',                en: 'Ratio',                    ja: '割合' },
+  stat_col_dist:         { zh: '分布',                en: 'Distribution',             ja: '分布' },
+  stat_note_excl:        { zh: 'Special 系统页本身不计入 K。', en: 'Special system pages are not counted in K.', ja: 'Special システムページは K に含まれません。' },
+  stat_k_chart_desc:     { zh: '每次提交后计算的知识量总分。K 值越高，代表知识库的信息密度与覆盖深度越大。单次跳跃通常对应批量新增页面；平缓上升对应现有页面的深化扩写。', en: 'Total knowledge score calculated after each commit. A higher K score indicates greater information density and depth. Single jumps correspond to bulk page additions; gradual rises reflect deepening of existing pages.', ja: '各コミット後に計算される知識量の総スコア。K が高いほど情報密度と網羅深度が大きい。急上昇は一括追加、緩やかな上昇は既存ページの深化に対応します。' },
+  stat_premium_chart_desc: { zh: '旗舰页（premium）是通过 compute_quality.py 自动评定的最高质量词条，满足：有图 + ≥5节 + 散文≥1000字 + (PN≥10 或引文≥10 或散文≥2500)。旗舰页数量增长反映了知识库的深化进度。', en: 'Premium pages are the highest-quality entries assessed by compute_quality.py, meeting: has image + ≥5 sections + prose ≥1000 chars + (PN≥10 or citations≥10 or prose≥2500). Growth reflects knowledge base maturity.', ja: '最優良ページ（premium）は compute_quality.py で自動評定された最高品質の項目。条件：画像あり + 5節以上 + 散文≥1000字 + (PN≥10 または引用≥10 または散文≥2500)。増加数は知識ベースの成熟度を示します。' },
+  stat_premium_chart_warn: { zh: '曲线中的下降并不代表内容缩水，而是因为评定标准提高（如门槛字数或 PN 要求上调），导致部分页面从旗舰降为精品，待持续扩写后将重新升级。', en: 'Drops in the curve do not indicate content reduction; they reflect raised evaluation criteria (e.g., higher word or PN thresholds), causing some pages to be downgraded from premium to featured until further expanded.', ja: 'グラフの下降は内容の減少ではなく、評定基準の引き上げ（字数や PN 要件の向上）により一部ページが最優良から優良に降格したためです。追記後に再昇格します。' },
+  stat_quality_chart_desc: { zh: '各质量级别页面数量随时间的堆叠变化。数据从引入五级质量体系起积累。', en: 'Stacked change in page count per quality level over time. Data accumulated since the five-tier quality system was introduced.', ja: '各品質等級のページ数の推移（積み上げ）。5段階品質体系導入以降のデータ。' },
+  stat_quality_table_desc: { zh: '五级质量体系由 compute_quality.py 自动评定。只有 premium 旗舰页可出现在首页。', en: 'The five-tier quality system is automatically assessed by compute_quality.py. Only premium pages appear on the home page.', ja: '5段階品質体系は compute_quality.py で自動評定されます。最優良（premium）のみホームページに表示されます。' },
+  stat_k_axis:           { zh: 'K 值',               en: 'K Score',                  ja: 'K スコア' },
+  stat_date_axis:        { zh: '提交日期',            en: 'Commit date',              ja: 'コミット日' },
+  stat_premium_axis:     { zh: '旗舰页数',            en: 'Premium pages',            ja: '最優良ページ数' },
+  stat_goal_depth:       { zh: '反映知识深度，而非单纯字数——链接密度奖励内联结构', en: 'Reflects knowledge depth, not just word count — link density rewards inline structure', ja: '知識の深さを反映し、単なる文字数ではない — リンク密度が内部構造を評価' },
+  stat_goal_nodump:      { zh: '防止刷字数——log₂ 压缩使扩张收益递减',           en: 'Prevents padding — log₂ compression yields diminishing returns on expansion',       ja: '水増しを防ぐ — log₂ 圧縮により拡張の利得が逓減' },
+  stat_goal_quality:     { zh: '区分内容质量——Q 乘子激励高质量页面',             en: 'Distinguishes content quality — Q multiplier incentivizes high-quality pages',      ja: 'コンテンツ品質を区別する — Q 乗数が高品質ページを奨励' },
+  stat_goal_chapter:     { zh: '章节存根不淹没实体页——章节权重 0.4 刻意压缩',   en: 'Chapter stubs don\'t overshadow entity pages — chapter weight 0.4 is intentionally reduced', ja: '章節スタブが実体ページを圧迫しない — 章節重み 0.4 は意図的に抑えられている' },
+  stat_var_b_meaning:    { zh: '页面字节数',          en: 'Page byte count',          ja: 'ページバイト数' },
+  stat_var_b_note:       { zh: '去除 frontmatter 后 UTF-8 字节数', en: 'UTF-8 bytes after frontmatter removal', ja: 'frontmatter 除去後の UTF-8 バイト数' },
+  stat_var_d_meaning:    { zh: '链接密度（封顶 5.0）', en: 'Link density (cap 5.0)',  ja: 'リンク密度（上限 5.0）' },
+  stat_var_d_note:       { zh: 'wikilink 数 / (B/1000)', en: 'wikilink count / (B/1000)', ja: 'wikilink 数 / (B/1000)' },
+  stat_var_w_meaning:    { zh: '类型权重',            en: 'Type weight',              ja: 'タイプ重み' },
+  stat_var_w_note:       { zh: 'person/event/place=1.0 · topic=0.8 · chapter=0.4', en: 'person/event/place=1.0 · topic=0.8 · chapter=0.4', ja: 'person/event/place=1.0 · topic=0.8 · chapter=0.4' },
+  stat_var_q_meaning:    { zh: '质量分（0–90）',      en: 'Quality score (0–90)',     ja: '品質スコア（0–90）' },
+  stat_var_q_note:       { zh: '归一化为 Q∈[1, 3]', en: 'Normalized to Q∈[1, 3]',  ja: 'Q∈[1, 3] に正規化' },
 
-    // ── Special:All 列表头 ────────────────────────────────────────────────────
-    sp_col_id:            '页面 ID',
-    sp_col_title:         '标题',
-    sp_col_desc:          '说明',
+  // ── 插件列表页 ────────────────────────────────────────────────────────────
+  plugin_core_title:    { zh: '核心插件',            en: 'Core Plugins',            ja: 'コアプラグイン' },
+  plugin_core_badge:    { zh: '🔒 核心',             en: '🔒 Core',                 ja: '🔒 コア' },
+  plugin_enabled_badge: { zh: '✅ 已启用',           en: '✅ Enabled',               ja: '✅ 有効' },
+  plugin_optional_title:{ zh: '可选插件',            en: 'Optional Plugins',        ja: 'オプションプラグイン' },
+  plugin_col_plugin:    { zh: '插件',                en: 'Plugin',                  ja: 'プラグイン' },
+  plugin_col_id:        { zh: 'ID',                  en: 'ID',                      ja: 'ID' },
+  plugin_col_status:    { zh: '状态',                en: 'Status',                  ja: '状態' },
+  plugin_col_desc:      { zh: '说明',                en: 'Description',             ja: '説明' },
 
-    // ── Settings 页 ───────────────────────────────────────────────────────────
-    settings_note:        '所有插件默认启用，无需手动配置。',
-    settings_special:     '特殊页面',
+  // ── Special:All 列表头 ────────────────────────────────────────────────────
+  sp_col_id:            { zh: '页面 ID',             en: 'Page ID',                 ja: 'ページ ID' },
+  sp_col_title:         { zh: '标题',                en: 'Title',                   ja: 'タイトル' },
+  sp_col_desc:          { zh: '说明',                en: 'Description',             ja: '説明' },
 
-    // ── 首页 ──────────────────────────────────────────────────────────────────
-    home_more_recent:     '更多修订记录 →',
-    home_random:          '随机词条 →',
+  // ── Settings 页 ───────────────────────────────────────────────────────────
+  settings_note:        { zh: '所有插件默认启用，无需手动配置。', en: 'All plugins are enabled by default.', ja: 'すべてのプラグインはデフォルトで有効です。' },
+  settings_special:     { zh: '特殊页面',            en: 'Special Pages',           ja: '特別ページ' },
 
-    // ── 修订历史列表列头 ──────────────────────────────────────────────────────
-    rc_col_time:          '时间',
-    rc_col_page:          '页面',
-    rc_col_author:        '作者',
-    rc_col_size:          '大小',
-    rc_col_summary:       '摘要',
-    rc_col_revision:      '修订',
-    rc_col_changes:       '变化',
-    rc_col_lines:         '行数',
-    rc_back_home:         '← 首页',
-    rc_prev_page:         '← 上一页',
-    rc_next_page:         '下一页 →',
-    rc_hist_badge:        '修订历史',
-    rc_back_to_page:      '← 返回阅读页',
-    rv_hist_version:      '历史版本',
-    rv_current:           '→ 当前版本',
-    rv_all_revisions:     '→ 全部修订',
-    rv_diff_prev:         '→ vs 上版 diff',
+  // ── 首页 ──────────────────────────────────────────────────────────────────
+  home_more_recent:     { zh: '更多修订记录 →',      en: 'More recent changes →',   ja: 'さらに表示 →' },
+  home_random:          { zh: '随机词条 →',          en: 'Random entry →',          ja: 'ランダム →' },
 
-    // ── Infobox 固定字段标签 ──────────────────────────────────────────────────
-    ib_canonical_name:    '规范名',
-    ib_birth_ce:          '生',
-    ib_death_ce:          '卒',
+  // ── 修订历史列表列头 ──────────────────────────────────────────────────────
+  rc_col_time:          { zh: '时间',                en: 'Time',                    ja: '日時' },
+  rc_col_page:          { zh: '页面',                en: 'Page',                    ja: 'ページ' },
+  rc_col_author:        { zh: '作者',                en: 'Author',                  ja: '編集者' },
+  rc_col_size:          { zh: '大小',                en: 'Size',                    ja: 'サイズ' },
+  rc_col_summary:       { zh: '摘要',                en: 'Summary',                 ja: '概要' },
+  rc_col_revision:      { zh: '修订',                en: 'Revision',                ja: 'リビジョン' },
+  rc_col_changes:       { zh: '变化',                en: 'Changes',                 ja: '変更' },
+  rc_col_lines:         { zh: '行数',                en: 'Lines',                   ja: '行数' },
+  rc_back_home:         { zh: '← 首页',              en: '← Home',                  ja: '← ホーム' },
+  rc_prev_page:         { zh: '← 上一页',            en: '← Prev',                  ja: '← 前へ' },
+  rc_next_page:         { zh: '下一页 →',            en: 'Next →',                  ja: '次へ →' },
+  rc_hist_badge:        { zh: '修订历史',            en: 'Revision History',        ja: '編集履歴' },
+  rc_back_to_page:      { zh: '← 返回阅读页',        en: '← Back to article',       ja: '← 記事に戻る' },
+  rv_hist_version:      { zh: '历史版本',            en: 'Historical version',      ja: '過去のバージョン' },
+  rv_current:           { zh: '→ 当前版本',          en: '→ Current version',       ja: '→ 現在のバージョン' },
+  rv_all_revisions:     { zh: '→ 全部修订',          en: '→ All revisions',         ja: '→ 全リビジョン' },
+  rv_diff_prev:         { zh: '→ vs 上版 diff',      en: '→ diff vs prev',          ja: '→ 前版との差分' },
 
-    // ── 源码查看 ──────────────────────────────────────────────────────────────
-    source_badge:         '源码',
+  // ── Infobox 固定字段标签 ──────────────────────────────────────────────────
+  ib_canonical_name:    { zh: '规范名',              en: 'Canonical Name',          ja: '正式名称' },
+  ib_birth_ce:          { zh: '生',                  en: 'Born',                    ja: '生' },
+  ib_death_ce:          { zh: '卒',                  en: 'Died',                    ja: '没' },
 
-    // ── diff 视图 ─────────────────────────────────────────────────────────────
-    diff_title:           '版本差异',
-    diff_all_revisions:   '全部修订',
-    diff_view_rev:        '查看该版',
-    diff_cur_rev:         '本版',
-    diff_prev_rev:        '上版',
-    diff_first_version:   '首个版本（无上版），全部显示为新增',
-    diff_no_summary:      '（无）',
+  // ── 源码查看 ──────────────────────────────────────────────────────────────
+  source_badge:         { zh: '源码',                en: 'Source',                  ja: 'ソース' },
 
-    // ── browse ────────────────────────────────────────────────────────────────
-    browse_all_types:       '全部类型',
-    browse_all_volumes:     '全部书册',
-    browse_quality:         '内容质量',
+  // ── diff 视图 ─────────────────────────────────────────────────────────────
+  diff_title:           { zh: '版本差异',            en: 'Diff',                    ja: '差分' },
+  diff_all_revisions:   { zh: '全部修订',            en: 'All revisions',           ja: '全リビジョン' },
+  diff_view_rev:        { zh: '查看该版',            en: 'View revision',           ja: 'このバージョンを表示' },
+  diff_cur_rev:         { zh: '本版',                en: 'Current',                 ja: '現在版' },
+  diff_prev_rev:        { zh: '上版',                en: 'Parent',                  ja: '前版' },
+  diff_first_version:   { zh: '首个版本（无上版），全部显示为新增', en: 'First version (no parent), all shown as added', ja: '初版（前版なし）、すべて追加として表示' },
+  diff_no_summary:      { zh: '（无）',              en: '(none)',                  ja: '（なし）' },
 
-    // ── search ────────────────────────────────────────────────────────────────
-    search_no_match:        '没有匹配',
-    search_no_fts_match:    '原文中没有匹配',
-    search_view_all:        '查看全部结果 →',
-    chap_preface:           '前言',
-    chap_first:             '已是第一章',
-    chap_last:              '已是最后一章',
+  // ── browse ────────────────────────────────────────────────────────────────
+  browse_all_types:     { zh: '全部类型',            en: 'All types',               ja: 'すべての種類' },
+  browse_all_volumes:   { zh: '全部书册',            en: 'All volumes',             ja: 'すべての巻' },
+  browse_quality:       { zh: '内容质量',            en: 'Quality',                 ja: '品質' },
+  browse_filter_title:  { zh: '筛选',                en: 'Filter',                  ja: '絞り込み' },
+  browse_clear:         { zh: '清除',                en: 'Clear',                   ja: 'クリア' },
 
-    // ── semantic-history ─────────────────────────────────────────────────────
-    sh_major:               '重大',
-    sh_minor:               '轻微',
-    sh_no_results:          '无匹配修订。',
-    sh_prev_page:           '← 上页',
-    sh_next_page:           '下页 →',
-    sh_all_types:           '所有类型',
-    sh_all_authors:         '所有作者',
-    sh_all_changes:         '所有变更类型',
-    sh_any_scale:           '任意规模',
-    sh_filter:              '过滤',
-    sh_reset:               '重置',
-    sh_col_page:            '页面',
-    sh_col_change:          '变更类型',
-    sh_col_delta:           '大小变化',
+  // ── search ────────────────────────────────────────────────────────────────
+  search_no_match:      { zh: '没有匹配',            en: 'No match',                ja: '一致なし' },
+  search_no_fts_match:  { zh: '原文中没有匹配',      en: 'No match in source',      ja: '本文中に一致なし' },
+  search_view_all:      { zh: '查看全部结果 →',      en: 'View all results →',      ja: 'すべての結果を表示 →' },
+  chap_preface:         { zh: '前言',                en: 'Preface',                 ja: '序文' },
+  chap_first:           { zh: '已是第一章',          en: 'First chapter',           ja: '最初の章です' },
+  chap_last:            { zh: '已是最后一章',        en: 'Last chapter',            ja: '最後の章です' },
 
-    // ── statistics empty states ───────────────────────────────────────────────
-    stat_no_data:           '（暂无历史数据）',
-    stat_no_premium_data:   '（暂无旗舰页历史数据）',
+  // ── semantic-history ─────────────────────────────────────────────────────
+  sh_date_since:        { zh: '起始日期',            en: 'From date',               ja: '開始日' },
+  sh_date_until:        { zh: '截止日期',            en: 'To date',                 ja: '終了日' },
+  sh_major:             { zh: '重大',                en: 'Major',                   ja: '大規模' },
+  sh_minor:             { zh: '轻微',                en: 'Minor',                   ja: '軽微' },
+  sh_no_results:        { zh: '无匹配修订。',        en: 'No matching revisions.',  ja: '一致する編集がありません。' },
+  sh_prev_page:         { zh: '← 上页',              en: '← Prev',                  ja: '← 前へ' },
+  sh_next_page:         { zh: '下页 →',              en: 'Next →',                  ja: '次へ →' },
+  sh_all_types:         { zh: '所有类型',            en: 'All types',               ja: 'すべての種類' },
+  sh_all_authors:       { zh: '所有作者',            en: 'All authors',             ja: 'すべての編集者' },
+  sh_all_changes:       { zh: '所有变更类型',        en: 'All change types',        ja: 'すべての変更種別' },
+  sh_any_scale:         { zh: '任意规模',            en: 'Any scale',               ja: '規模を問わない' },
+  sh_filter:            { zh: '过滤',                en: 'Filter',                  ja: '絞り込む' },
+  sh_reset:             { zh: '重置',                en: 'Reset',                   ja: 'リセット' },
+  sh_col_page:          { zh: '页面',                en: 'Page',                    ja: 'ページ' },
+  sh_col_change:        { zh: '变更类型',            en: 'Change Type',             ja: '変更種別' },
+  sh_col_delta:         { zh: '大小变化',            en: 'Size Change',             ja: 'サイズ変化' },
 
-    // ── backlinks / misc ──────────────────────────────────────────────────────
-    bl_other:               '其他',
-    bool_yes:               '是',
-    bool_no:                '否',
-    seealso_see:            '📖 详细参见',
-    collapse:               '折叠',
-    expand:                 '展开',
-    map_missing_coords:     '坐标缺失',
+  // ── backlinks / misc ──────────────────────────────────────────────────────
+  bl_other:             { zh: '其他',                en: 'Other',                   ja: 'その他' },
+  bool_yes:             { zh: '是',                  en: 'Yes',                     ja: 'はい' },
+  bool_no:              { zh: '否',                  en: 'No',                      ja: 'いいえ' },
+  seealso_see:          { zh: '📖 详细参见',         en: '📖 See also',              ja: '📖 関連項目' },
+  collapse:             { zh: '折叠',                en: 'Collapse',                ja: '折りたたむ' },
+  expand:               { zh: '展开',                en: 'Expand',                  ja: '展開する' },
 
-    // ── 目录 / 首字过滤 ───────────────────────────────────────────────────────
-    toc_title:            '章节目录',
-    firstchar_all:        '全',
+  // ── 目录 / 首字过滤 ───────────────────────────────────────────────────────
+  toc_title:            { zh: '章节目录',            en: 'Contents',                ja: '目次' },
+  firstchar_all:        { zh: '全',                  en: 'All',                     ja: '全' },
 
-    // ── want-button ───────────────────────────────────────────────────────────
-    want_submitting:      '提交中…',
-    want_exists:          '已在队列中',
-    want_title:           '标记此页面待改进',
+  // ── 页面类型标签 ──────────────────────────────────────────────────────────
+  type_person:       { zh: '人物',   en: 'Person',       ja: '人物' },
+  type_organization: { zh: '组织',   en: 'Organization', ja: '組織' },
+  type_event:        { zh: '事件',   en: 'Event',        ja: '出来事' },
+  type_concept:      { zh: '概念',   en: 'Concept',      ja: '概念' },
+  type_chapter:      { zh: '章节',   en: 'Chapter',      ja: '章節' },
+  type_overview:     { zh: '概述',   en: 'Overview',     ja: '概要' },
+  type_list:         { zh: '列表',   en: 'List',         ja: 'リスト' },
+  type_place:        { zh: '地点',   en: 'Place',        ja: '場所' },
+  type_work:         { zh: '作品',   en: 'Work',         ja: '作品' },
+  type_topic:        { zh: '主题',   en: 'Topic',        ja: 'トピック' },
 
-    // ── 模板变量页 ────────────────────────────────────────────────────────────
-    var_col_name:         '变量名',
-    var_col_value:        '当前值',
-    var_col_source:       '来源',
-    var_page_level:       '（页面级）',
-    var_eval_failed:      '（求值失败）',
-  },
+  // ── 错误 / 系统 ───────────────────────────────────────────────────────────
+  error_title:          { zh: '错误',               en: 'Error',                   ja: 'エラー' },
 
-  en: {
-    // ── 通用 ──────────────────────────────────────────────────────────────────
-    loading:           'Loading…',
-    not_found:         'Not Found',
-    error:             'Load failed',
-    no_results:        'No results',
-    copy_ok:           '✓ Copied',
+  // ── semantic-query ────────────────────────────────────────────────────────
+  sq_no_data:           { zh: '数据未加载',          en: 'Data not loaded',         ja: 'データ未読み込み' },
+  sq_parse_error:       { zh: 'SQL 解析错误',        en: 'SQL parse error',         ja: 'SQL 解析エラー' },
+  sq_exec_error:        { zh: 'SQL 执行错误',        en: 'SQL execution error',     ja: 'SQL 実行エラー' },
 
-    // ── 导航 / topnav ─────────────────────────────────────────────────────────
-    home:              'Home',
-    all_pages:         'All Pages',
-    special_pages:     'Special Pages',
-    random:            'Random Page',
-    recent:            'Recent Changes',
-    about:             'About',
-    settings:          'Settings',
+  // ── chapter ───────────────────────────────────────────────────────────────
+  chap_back_toc:        { zh: '目录',               en: 'Contents',                ja: '目次' },
 
-    // ── 页面操作 ──────────────────────────────────────────────────────────────
-    source:            'View Source',
-    history:           'History',
-    redirect_to:       'Redirect to',
+  // ── semantic-history ─────────────────────────────────────────────────────
+  sh_revisions:         { zh: '条修订',             en: 'revisions',               ja: '件の編集' },
 
-    // ── 质量标签 ──────────────────────────────────────────────────────────────
-    quality_stub:      'Stub',
-    quality_basic:     'Basic',
-    quality_standard:  'Standard',
-    quality_featured:  'Featured',
-    quality_premium:   'Premium',
-
-    // ── 侧边栏 / infobox ──────────────────────────────────────────────────────
-    tags:              'Tags',
-    type:              'Type',
-    see_also:          'See Also',
-    referenced_by:     'Referenced by',
-
-    // ── 分类 / 浏览 ───────────────────────────────────────────────────────────
-    filter_initial:    'Filter by first letter',
-    no_pages_in_cat:   'No pages in this category.',
-    type_filter:       'Type',
-    tag_filter:        'Tag',
-
-    // ── 修订历史 ──────────────────────────────────────────────────────────────
-    no_revisions:      'No revision history.',
-    latest_badge:      'Latest',
-    first_version:     'First version (no previous), all shown as added',
-
-    // ── 搜索 ──────────────────────────────────────────────────────────────────
-    search_placeholder:      'Search pages or aliases…',
-    search_placeholder_fts:  'Full-text search…',
-    fts_toggle:              'Full-text search',
-
-    // ── 特殊页面标题 ──────────────────────────────────────────────────────────
-    special_all:        'All Pages',
-    special_recent:     'Recent Changes',
-    special_statistics: 'Statistics',
-    special_plugins:    'Installed Plugins',
-    special_settings:   'User Settings',
-    special_sem_hist:   'Semantic History',
-
-    // ── 设置面板 ──────────────────────────────────────────────────────────────
-    auto_wikilink:     'Auto-wikilink',
-    lang_label:        'Language',
-    lang_zh:           '中文',
-    lang_en:           'English',
-
-    // ── want-button ───────────────────────────────────────────────────────────
-    want_button:       '⭐ Want this page',
-    want_queued:       '✅ Added to queue',
-    want_failed:       '❌ Submission failed',
-
-    // ── 地图 ──────────────────────────────────────────────────────────────────
-    map_zoom:          'Click to enlarge',
-    no_coord:          'No coordinate data available',
-
-    // ── page state ────────────────────────────────────────────────────────────
-    page_not_found:     'Page Not Found',
-    page_not_found_msg: 'Page %s not found.',
-    back_to_home:       'Back to Home',
-    broken_links:       'Broken links',
-    source_file:        'Source file',
-    route_error:        'Routing error',
-
-    // ── special page labels ───────────────────────────────────────────────────
-    sp_recent:          'Recent Changes',
-    sp_all_pages:       'All Pages',
-    sp_statistics:      'Statistics',
-    sp_settings:        'Settings',
-    sp_plugins:         'Installed Plugins',
-    sp_all:             'All Special Pages',
-    sp_random:          'Random Page',
-    sp_variables:       'Template Variables',
-    sp_sem_hist:        'Semantic History',
-
-    // ── statistics page ───────────────────────────────────────────────────────
-    stat_current_k:        'Current K Score',
-    stat_total_pages:      'Total Pages',
-    stat_premium_pages:    'Premium Pages',
-    stat_link_hit_rate:    'Link Hit Rate',
-    stat_k_chart:          'K Score Growth',
-    stat_premium_chart:    'Premium Page Growth',
-    stat_quality_time:     'Quality Distribution Over Time',
-    stat_quality_current:  'Current Quality Distribution',
-    stat_top10:            'Top 10 Pages',
-
-    // ── plugins page ──────────────────────────────────────────────────────────
-    plugin_core_title:    'Core Plugins',
-    plugin_core_badge:    '🔒 Core',
-    plugin_enabled_badge: '✅ Enabled',
-    plugin_optional_title:'Optional Plugins',
-    plugin_col_plugin:    'Plugin',
-    plugin_col_id:        'ID',
-    plugin_col_status:    'Status',
-    plugin_col_desc:      'Description',
-
-    // ── Special:All columns ───────────────────────────────────────────────────
-    sp_col_id:            'Page ID',
-    sp_col_title:         'Title',
-    sp_col_desc:          'Description',
-
-    // ── Settings page ─────────────────────────────────────────────────────────
-    settings_note:        'All plugins are enabled by default.',
-    settings_special:     'Special Pages',
-
-    // ── Home page ─────────────────────────────────────────────────────────────
-    home_more_recent:     'More recent changes →',
-    home_random:          'Random entry →',
-
-    // ── Revision history column headers ──────────────────────────────────────
-    rc_col_time:          'Time',
-    rc_col_page:          'Page',
-    rc_col_author:        'Author',
-    rc_col_size:          'Size',
-    rc_col_summary:       'Summary',
-    rc_col_revision:      'Revision',
-    rc_col_changes:       'Changes',
-    rc_col_lines:         'Lines',
-    rc_back_home:         '← Home',
-    rc_prev_page:         '← Prev',
-    rc_next_page:         'Next →',
-    rc_hist_badge:        'Revision History',
-    rc_back_to_page:      '← Back to article',
-    rv_hist_version:      'Historical version',
-    rv_current:           '→ Current version',
-    rv_all_revisions:     '→ All revisions',
-    rv_diff_prev:         '→ diff vs prev',
-
-    // ── Infobox fixed field labels ────────────────────────────────────────────
-    ib_canonical_name:    'Canonical Name',
-    ib_birth_ce:          'Born',
-    ib_death_ce:          'Died',
-
-    // ── Source view ───────────────────────────────────────────────────────────
-    source_badge:         'Source',
-
-    // ── diff view ─────────────────────────────────────────────────────────────
-    diff_title:           'Diff',
-    diff_all_revisions:   'All revisions',
-    diff_view_rev:        'View revision',
-    diff_cur_rev:         'Current',
-    diff_prev_rev:        'Parent',
-    diff_first_version:   'First version (no parent), all shown as added',
-    diff_no_summary:      '(none)',
-
-    // ── browse ────────────────────────────────────────────────────────────────
-    browse_all_types:       'All types',
-    browse_all_volumes:     'All volumes',
-    browse_quality:         'Quality',
-
-    // ── search ────────────────────────────────────────────────────────────────
-    search_no_match:        'No match',
-    search_no_fts_match:    'No match in source',
-    search_view_all:        'View all results →',
-    chap_preface:           'Preface',
-    chap_first:             'First chapter',
-    chap_last:              'Last chapter',
-
-    // ── semantic-history ─────────────────────────────────────────────────────
-    sh_major:               'Major',
-    sh_minor:               'Minor',
-    sh_no_results:          'No matching revisions.',
-    sh_prev_page:           '← Prev',
-    sh_next_page:           'Next →',
-    sh_all_types:           'All types',
-    sh_all_authors:         'All authors',
-    sh_all_changes:         'All change types',
-    sh_any_scale:           'Any scale',
-    sh_filter:              'Filter',
-    sh_reset:               'Reset',
-    sh_col_page:            'Page',
-    sh_col_change:          'Change Type',
-    sh_col_delta:           'Size Change',
-
-    // ── statistics empty states ───────────────────────────────────────────────
-    stat_no_data:           'No historical data yet',
-    stat_no_premium_data:   'No premium page history yet',
-
-    // ── backlinks / misc ──────────────────────────────────────────────────────
-    bl_other:               'Other',
-    bool_yes:               'Yes',
-    bool_no:                'No',
-    seealso_see:            '📖 See also',
-    collapse:               'Collapse',
-    expand:                 'Expand',
-    map_missing_coords:     'Missing coordinates',
-
-    // ── TOC / first-char filter ───────────────────────────────────────────────
-    toc_title:            'Contents',
-    firstchar_all:        'All',
-
-    // ── want-button ───────────────────────────────────────────────────────────
-    want_submitting:      'Submitting…',
-    want_exists:          'Already queued',
-    want_title:           'Mark for improvement',
-
-    // ── template variables page ───────────────────────────────────────────────
-    var_col_name:         'Variable',
-    var_col_value:        'Value',
-    var_col_source:       'Source',
-    var_page_level:       '(page-level)',
-    var_eval_failed:      '(failed)',
-  },
+  // ── 模板变量页 ────────────────────────────────────────────────────────────
+  var_col_name:         { zh: '变量名',              en: 'Variable',                ja: '変数名' },
+  var_col_value:        { zh: '当前值',              en: 'Value',                   ja: '現在値' },
+  var_col_source:       { zh: '来源',                en: 'Source',                  ja: 'ソース' },
+  var_page_level:       { zh: '（页面级）',          en: '(page-level)',            ja: '（ページ単位）' },
+  var_eval_failed:      { zh: '（求值失败）',        en: '(failed)',                ja: '（評価失敗）' },
 };

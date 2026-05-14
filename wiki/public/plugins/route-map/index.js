@@ -135,13 +135,13 @@ function renderRouteMap(containerId, places, title) {
     if (missing.length) {
       const legendEl = document.getElementById(containerId + '-missing');
       if (legendEl) {
-        const missingLabel = window._routeMapT?.('map_missing_coords') ?? '坐标缺失';
+        const missingLabel = window._routeMapT?.('map_missing_coords') ?? 'Missing coords';
         legendEl.textContent = missingLabel + '：' + missing.map(p => `${p.idx}.${p.name}`).join('、');
       }
     }
 
     if (withCoords.length < 1) {
-      const noCoordLabel = window._routeMapT?.('no_coord') ?? '无可用坐标数据';
+      const noCoordLabel = window._routeMapT?.('no_coord') ?? 'No coordinate data';
       el.innerHTML = `<p style="color:#999;padding:8px">${noCoordLabel}</p>`;
       return;
     }

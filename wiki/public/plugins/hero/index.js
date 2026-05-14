@@ -47,7 +47,7 @@ export default {
       </div>`;
       document.body.classList.add('is-home');
       hideSidebar();
-      document.getElementById('crumb').textContent = core.t?.('home') ?? '首页';
+      document.getElementById('crumb').textContent = core.t?.('home') ?? 'Home';
       document.title = DOC_TITLE;
       core.startHeroAnimation();
     };
@@ -57,7 +57,7 @@ export default {
 // ── HTML 构建 ─────────────────────────────────────────────────────────────────
 
 function buildSearchBoxHtml(core) {
-  const ftsLabel = core?.t?.('fts_toggle') ?? '全文检索';
+  const ftsLabel = core?.t?.('fts_toggle') ?? 'Full-text search';
   return `<div class="hero-search">
     <input id="wiki-search" type="search"
       placeholder="${SEARCH_PLACEHOLDER}"
@@ -72,9 +72,11 @@ function buildSearchBoxHtml(core) {
 }
 
 function buildHeroHtml(entityCount, totalPages, personCount, buildBg, core) {
-  const countText = core?.lang === 'en'
-    ? `${totalPages} pages · ${entityCount} entries · ${personCount} people`
-    : `共收录 ${totalPages} 页 · ${entityCount} 个词条 · ${personCount} 位人物`;
+  const countText = core?.lang === 'zh'
+    ? `共收录 ${totalPages} 页 · ${entityCount} 个词条 · ${personCount} 位人物`
+    : core?.lang === 'ja'
+    ? `${totalPages} ページ · ${entityCount} 項目 · ${personCount} 人物`
+    : `${totalPages} pages · ${entityCount} entries · ${personCount} people`;
   return `<div class="home-hero">
     ${buildBg()}
     <div class="hero-overlay">

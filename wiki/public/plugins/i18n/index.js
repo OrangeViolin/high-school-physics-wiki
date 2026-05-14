@@ -41,8 +41,8 @@ export default {
 
     // ── 翻译函数 ──────────────────────────────────────────────────────────────
     core.t = (key) =>
-      STRINGS[core.lang]?.[key] ??
-      STRINGS[DEFAULT_LANG]?.[key] ??
+      STRINGS[key]?.[core.lang] ??
+      STRINGS[key]?.[DEFAULT_LANG] ??
       key;
 
     // ── 切换语言 ──────────────────────────────────────────────────────────────
@@ -55,24 +55,10 @@ export default {
     };
 
     // ── onBoot：替换静态 HTML 中的 data-i18n 占位符，注入语言选择器 ──────────
-    core.hooks.onBoot.tap(() => {
+    core.hooks.onBoot.add(() => {
       applyI18nToDOM(core);
 
-      // 设置面板开关：点击 toggle 按钮显示/隐藏 panel，点击外部关闭
-      const toggle = document.getElementById('settings-toggle');
-      const panel  = document.getElementById('settings-panel');
-      if (toggle && panel) {
-        toggle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          panel.hidden = !panel.hidden;
-        });
-        document.addEventListener('click', (e) => {
-          if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) {
-            panel.hidden = true;
-          }
-        });
-      }
-
+      const panel = document.getElementById('settings-panel');
       if (!panel) return;
 
       const label = document.createElement('label');

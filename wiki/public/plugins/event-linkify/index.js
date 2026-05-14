@@ -48,7 +48,7 @@ function linkifyEventFields(articleEl, registry, fields, core) {
       const a = document.createElement('a');
       a.href = `#${encodeURIComponent(resolved ? resolved[0] : name)}`;
       a.className = resolved ? 'wikilink resolved' : 'wikilink broken';
-      if (!resolved) a.title = `${core?.t?.('not_found') ?? '未解析'}: ${name}`;
+      if (!resolved) a.title = `${core?.t?.('not_found') ?? 'Unresolved'}: ${name}`;
       a.textContent = name;
       fragment.appendChild(a);
     }

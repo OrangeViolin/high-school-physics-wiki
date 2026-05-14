@@ -86,7 +86,7 @@ function buildPageToc(core) {
   if (!toggle && h1) {
     toggle = document.createElement('span');
     toggle.className = 'toc-toggle';
-    toggle.title = core?.t?.('toc_title') ?? '章节目录';
+    toggle.title = core?.t?.('toc_title') ?? 'Contents';
     toggle.role = 'button';
     toggle.tabIndex = 0;
     toggle.textContent = '☰';

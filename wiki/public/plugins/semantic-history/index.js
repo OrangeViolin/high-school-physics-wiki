@@ -97,7 +97,7 @@ async function renderSemanticHistory(core, params) {
     <h1>${title} <small style="font-size:.6em;font-weight:normal">Special:SemanticHistory</small></h1>
     ${buildStatsBar(all, filtered, t)}
     ${buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude, types, authors, changeTypes, t)}
-    <p style="color:#666;margin:.5em 0">${total} 条修订${total !== all.length ? `（共 ${all.length} 条）` : ''}</p>
+    <p style="color:#666;margin:.5em 0">${total} ${t('sh_revisions')}${total !== all.length ? (core.lang === 'zh' ? `（共 ${all.length} 条）` : `(${all.length} total)`) : ''}</p>
     ${buildTable(slice, t, core.lang)}
     ${buildPager(page, totalPg, p, t)}`;
 
@@ -140,15 +140,15 @@ function buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude
     </select>
     <select name="changeType">
       <option value="">${t('sh_all_changes')}</option>
-      ${changeTypes.map(ct => opt(ct, CHANGE_TYPE_LABELS[ct].zh, fChangeType)).join('')}
+      ${changeTypes.map(ct => opt(ct, core.lang === 'zh' ? CHANGE_TYPE_LABELS[ct].zh : (CHANGE_TYPE_LABELS[ct].en || CHANGE_TYPE_LABELS[ct].zh), fChangeType)).join('')}
     </select>
     <select name="magnitude">
       <option value="">${t('sh_any_scale')}</option>
       ${opt('major', t('sh_major'), fMagnitude)}
       ${opt('minor', t('sh_minor'), fMagnitude)}
     </select>
-    <input type="date" name="since" value="${esc(fSince)}" title="起始日期">
-    <input type="date" name="until" value="${esc(fUntil)}" title="截止日期">
+    <input type="date" name="since" value="${esc(fSince)}" title="${t('sh_date_since')}">
+    <input type="date" name="until" value="${esc(fUntil)}" title="${t('sh_date_until')}">
     <button type="submit">${t('sh_filter')}</button>
     <a href="#${encodeURIComponent('Special:SemanticHistory')}" class="sh-reset">${t('sh_reset')}</a>
   </form>`;
@@ -158,7 +158,7 @@ function buildTable(entries, t, lang) {
   if (!entries.length) return `<p>${t('sh_no_results')}</p>`;
   const rows = entries.map(e => {
     const ctInfo  = CHANGE_TYPE_LABELS[e.changeType] || CHANGE_TYPE_LABELS.other;
-    const ctLabel = lang === 'en' ? (ctInfo.en || ctInfo.zh) : ctInfo.zh;
+    const ctLabel = lang === 'zh' ? ctInfo.zh : (ctInfo.en || ctInfo.zh);
     const ctBadge  = `<span class="sh-badge" style="background:${ctInfo.color}">${ctLabel}</span>`;
     const magBadge = e.magnitude === 'major' ? `<span class="sh-badge sh-badge-major">${t('sh_major')}</span>` : '';
     const delta    = e.sizeDelta >= 0 ? `+${e.sizeDelta}` : `${e.sizeDelta}`;
@@ -216,7 +216,7 @@ function injectSemanticBadges(core) {
     const badge = document.createElement('span');
     badge.className = 'sh-badge';
     badge.style.background = info.color;
-    badge.textContent = info.zh;
+    badge.textContent = core.lang === 'zh' ? info.zh : (info.en || info.zh);
     const summaryCell = row.querySelector('td.summary, td:nth-child(3)');
     if (summaryCell) summaryCell.prepend(badge);
   });

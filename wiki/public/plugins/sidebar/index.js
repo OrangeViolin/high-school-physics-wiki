@@ -15,13 +15,13 @@ import { escapeHtml } from '../../js/util.js';
 
 export default {
   async init(core) {
-    core.renderSidebar = renderSidebar;
+    core.renderSidebar = (front, ibEl) => renderSidebar(front, ibEl, core);
   },
 };
 
-function renderSidebar(front, ibEl) {
-  renderSidebarPortrait(front);
-  renderSidebarMap(front);
+function renderSidebar(front, ibEl, core) {
+  renderSidebarPortrait(front, core);
+  renderSidebarMap(front, core);
 
   const sidebarEl   = document.getElementById('sidebar');
   const portraitEl  = document.getElementById('sidebar-portrait');
@@ -35,7 +35,7 @@ function renderSidebar(front, ibEl) {
 
 // ── 图片区 ────────────────────────────────────────────────────────────────────
 
-function renderSidebarPortrait(front) {
+function renderSidebarPortrait(front, core) {
   const el = document.getElementById('sidebar-portrait');
   if (!el) return;
 
@@ -59,7 +59,7 @@ function renderSidebarPortrait(front) {
   el.hidden = false;
   el.innerHTML = items.map((img, i) => `
     <div class="portrait-item${i > 0 ? ' portrait-item--sep' : ''}">
-      <a href="${escapeHtml(img.src)}" target="_blank" rel="noopener" class="portrait-zoom" title="点击放大">
+      <a href="${escapeHtml(img.src)}" target="_blank" rel="noopener" class="portrait-zoom" title="${core?.t?.('map_zoom') ?? 'Click to enlarge'}">
         <img src="${escapeHtml(img.src)}"
              alt="${escapeHtml(img.caption || front.label || '')}"
              loading="lazy"
@@ -71,7 +71,7 @@ function renderSidebarPortrait(front) {
 
 // ── 地图区 ────────────────────────────────────────────────────────────────────
 
-function renderSidebarMap(front) {
+function renderSidebarMap(front, core) {
   const el = document.getElementById('sidebar-map');
   if (!el) return;
 
@@ -94,7 +94,7 @@ function renderSidebarMap(front) {
       src="${osmEmbed}"
       style="width:100%;height:180px;border:none;display:block;"
       loading="lazy"
-      title="${escapeHtml(name)}地图"
+      title="${escapeHtml(name)} ${core?.t?.('map_iframe_title') ?? 'Map'}"
       referrerpolicy="no-referrer">
     </iframe>
     <div class="map-caption">${escapeHtml(name)}${source}</div>`;

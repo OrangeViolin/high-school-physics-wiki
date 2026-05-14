@@ -151,7 +151,7 @@ function bindHomeSearch(core) {
         resultsEl.innerHTML = hits.slice(0, 30).map(h => {
           const chapLabel = h.chapterN <= 0
             ? t('chap_preface')
-            : (core.lang === 'en' ? `Ch.${h.chapterN}` : `第${h.chapterN}章`);
+            : (core.lang === 'zh' || core.lang === 'ja' ? `第${h.chapterN}章` : `Ch.${h.chapterN}`);
           return `<li class="search-result-item fts-item">
             <a href="#${encodeURIComponent(h.chapterId)}?pn=${h.paraId}">
               <span class="fts-chap">${chapLabel}</span>
@@ -176,9 +176,9 @@ function bindHomeSearch(core) {
     resultsEl.innerHTML = matches.map(m => {
       const altHtml  = m.matched !== m.entry.label ? `<span class="match-alt">[${escapeHtml(m.matched)}]</span>` : '';
       const metaHtml = m.entry.total_refs != null
-        ? `<span class="match-meta">${core.lang === 'en'
-            ? `${m.entry.total_refs}× / ${m.entry.total_chapters ?? '-'} ch`
-            : `${m.entry.total_refs} 次 / ${m.entry.total_chapters ?? '-'} 篇`
+        ? `<span class="match-meta">${core.lang === 'zh'
+            ? `${m.entry.total_refs} 次 / ${m.entry.total_chapters ?? '-'} 篇`
+            : `${m.entry.total_refs}× / ${m.entry.total_chapters ?? '-'} ch`
           }</span>` : '';
       return `<li class="search-result-item">
         <a href="#${encodeURIComponent(m.pid)}">

@@ -104,13 +104,13 @@ function renderGeomap(containerId, pins, title) {
     if (missing.length) {
       const legendEl = document.getElementById(containerId + '-missing');
       if (legendEl) {
-        const missingLabel = window._geomapT?.('map_missing_coords') ?? '坐标缺失';
+        const missingLabel = window._geomapT?.('map_missing_coords') ?? 'Missing coords';
         legendEl.textContent = missingLabel + '：' + missing.map(p => p.label ? `${p.label}(${p.place})` : p.place).join('、');
       }
     }
 
     if (!withCoords.length) {
-      const noCoordLabel = window._geomapT?.('no_coord') ?? '无可用坐标数据';
+      const noCoordLabel = window._geomapT?.('no_coord') ?? 'No coordinate data';
       el.innerHTML = `<p style="color:#999;padding:8px">${noCoordLabel}</p>`;
       return;
     }

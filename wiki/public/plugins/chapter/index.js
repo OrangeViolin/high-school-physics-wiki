@@ -12,6 +12,7 @@ import { escapeHtml } from '../../js/util.js';
 export default {
   init(core, localConfig) {
     const defaultBookLabel = localConfig.DEFAULT_BOOK_LABEL ?? '';
+    const tocPageId = localConfig.TOC_PAGE_ID ?? '目录';
 
     document.addEventListener('wiki:pageRendered', ({ detail }) => {
       const { pid, meta, articleEl } = detail;
@@ -22,7 +23,7 @@ export default {
         highlightDialog(articleEl);
         detectPoemsInChapter(articleEl);
         indentDialogueContinuation(articleEl);
-        injectChapterNav(core, pid, meta, defaultBookLabel);
+        injectChapterNav(core, pid, meta, defaultBookLabel, tocPageId);
       }
     });
   },
@@ -59,7 +60,7 @@ function setupReadingProgress() {
 
 // ── 前后章导航 ────────────────────────────────────────────────────────────────
 
-function injectChapterNav(core, pid, meta, defaultBookLabel) {
+function injectChapterNav(core, pid, meta, defaultBookLabel, tocPageId = '目录') {
   const t = k => core.t?.(k) ?? k;
   const pages = core.registry.pages;
   const book = meta.book;
@@ -79,7 +80,7 @@ function injectChapterNav(core, pid, meta, defaultBookLabel) {
   const nextHtml = next
     ? `<a class="chapnav-next" href="#${encodeURIComponent(next[0])}">${escapeHtml(next[1].label)} →</a>`
     : `<span class="chapnav-next chapnav-disabled">${t('chap_last')} →</span>`;
-  const tocHtml = `<a class="chapnav-toc" href="#目录">↑ ${escapeHtml(bookLabel)}目录</a>`;
+  const tocHtml = `<a class="chapnav-toc" href="#${encodeURIComponent(tocPageId)}">↑ ${escapeHtml(bookLabel)} ${t('chap_back_toc')}</a>`;
 
   const nav = document.createElement('nav');
   nav.className = 'chapnav';

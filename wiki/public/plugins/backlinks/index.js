@@ -9,8 +9,8 @@
  */
 
 const DEFAULT_TYPE_LABELS = {
-  person: '人物', organization: '机构', event: '事件',
-  concept: '概念', chapter: '章节', overview: '综述', list: '列表',
+  person: 'type_person', organization: 'type_organization', event: 'type_event',
+  concept: 'type_concept', chapter: 'type_chapter', overview: 'type_overview', list: 'type_list',
 };
 
 function renderBacklinks(backlinks, pid, TYPE_LABELS, t) {
@@ -20,7 +20,7 @@ function renderBacklinks(backlinks, pid, TYPE_LABELS, t) {
   // 按 type 分组
   const groups = {};
   for (const e of entries) {
-    const g = TYPE_LABELS[e.type] || e.type || (t?.('bl_other') ?? '其他');
+    const g = TYPE_LABELS[e.type] ? t(TYPE_LABELS[e.type]) : (e.type || t('bl_other'));
     (groups[g] || (groups[g] = [])).push(e);
   }
 
@@ -36,7 +36,7 @@ function renderBacklinks(backlinks, pid, TYPE_LABELS, t) {
 
   return `
 <section class="backlinks" id="backlinks">
-  <h2 class="bl-heading">${t?.('referenced_by') ?? '被以下页面引用'}</h2>
+  <h2 class="bl-heading">${t?.('referenced_by') ?? 'Referenced by'}</h2>
   <div class="bl-body">${groupHtml}</div>
 </section>`;
 }

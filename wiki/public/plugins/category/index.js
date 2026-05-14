@@ -26,7 +26,7 @@ export default {
 
 function renderCategory(core, kind, value, pinyinInitial) {
   const t = k => core.t?.(k) ?? k;
-  const sortLocale = core.lang === 'en' ? 'en' : 'zh';
+  const sortLocale = core.lang === 'zh' ? 'zh' : core.lang === 'ja' ? 'ja' : 'en';
   const pages = core.registry.pages;
   const matches = [];
   for (const [pid, entry] of Object.entries(pages)) {
@@ -46,15 +46,15 @@ function renderCategory(core, kind, value, pinyinInitial) {
     let lifeS = '';
     if (life && life.birth != null && life.death != null) {
       const fmtYr = (yr, c) => yr < 0
-        ? (c.lang === 'en' ? `${-yr} BCE` : `前 ${-yr}`)
+        ? (c.lang === 'zh' ? `前 ${-yr}` : `${-yr} BCE`)
         : String(yr);
       const b = fmtYr(life.birth, core);
       const d = fmtYr(life.death, core);
       lifeS = `<span class="cat-life">${b}—${d}</span>`;
     }
-    const refLabel = core.lang === 'en'
-      ? `${p.total_refs}× / ${p.total_chapters} ch`
-      : `${p.total_refs} 次 / ${p.total_chapters} 篇`;
+    const refLabel = core.lang === 'zh'
+      ? `${p.total_refs} 次 / ${p.total_chapters} 篇`
+      : `${p.total_refs}× / ${p.total_chapters} ch`;
     const meta = p.total_refs != null ? `<span class="cat-meta">${refLabel}</span>` : '';
     return `<li data-alpha="${getPinyinInitial(p.label, pinyinInitial)}">
       <a href="#${encodeURIComponent(p.pid)}" class="cat-link">${escapeHtml(p.label)}</a>
@@ -64,9 +64,10 @@ function renderCategory(core, kind, value, pinyinInitial) {
 
   const filterBar = matches.length > 100
     ? buildFirstCharBarHtml(matches.map(p => p.label || p.pid), pinyinInitial, t) : '';
-  const nPagesLabel = core.lang === 'en'
-    ? `${matches.length} page${matches.length !== 1 ? 's' : ''}`
-    : `共 ${matches.length} 个页面`;
+  const nPagesLabel = core.lang === 'zh'
+    ? `共 ${matches.length} 个页面`
+    : core.lang === 'ja' ? `${matches.length} ページ`
+    : `${matches.length} page${matches.length !== 1 ? 's' : ''}`;
   const body = matches.length > 0
     ? `<div class="category-filterable">${filterBar}<ol class="category-list">${itemsHtml}</ol></div>`
     : `<p class="category-empty">${t('no_pages_in_cat')}</p>`;
@@ -84,7 +85,7 @@ function renderCategory(core, kind, value, pinyinInitial) {
   hideSidebar();
   document.getElementById('crumb').textContent = `${titleKind}：${displayValue}`;
   document.title = `${titleKind} ${displayValue} · ${core.siteName}`;
-  document.getElementById('src-info').textContent = `pages.json (${kind}=${value})`;
+  document.getElementById('src-info').textContent = `${kind}=${value}`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
 }
@@ -93,7 +94,7 @@ function renderCategory(core, kind, value, pinyinInitial) {
 
 function renderAllPagesList(core, pinyinInitial) {
   const t2 = k => core.t?.(k) ?? k;
-  const sortLocale = core.lang === 'en' ? 'en' : 'zh';
+  const sortLocale = core.lang === 'zh' ? 'zh' : core.lang === 'ja' ? 'ja' : 'en';
   const pages = core.registry.pages;
   const entries = Object.entries(pages)
     .filter(([id]) => !id.startsWith('Special:'))
@@ -111,9 +112,10 @@ function renderAllPagesList(core, pinyinInitial) {
     ? buildFirstCharBarHtml(entries.map(e => e.label), pinyinInitial, t2) : '';
   const body = `<div class="category-filterable">${filterBar}<ol class="category-list">${itemsHtml}</ol></div>`;
 
-  const nAllLabel = core.lang === 'en'
-    ? `${entries.length} page${entries.length !== 1 ? 's' : ''}`
-    : `共 ${entries.length} 个页面`;
+  const nAllLabel = core.lang === 'zh'
+    ? `共 ${entries.length} 个页面`
+    : core.lang === 'ja' ? `${entries.length} ページ`
+    : `${entries.length} page${entries.length !== 1 ? 's' : ''}`;
 
   document.getElementById('article').innerHTML =
     `<nav class="category-crumb"><a href="#">${t2('rc_back_home')}</a></nav>
@@ -128,7 +130,7 @@ function renderAllPagesList(core, pinyinInitial) {
   hideSidebar();
   document.getElementById('crumb').textContent = t2('all_pages');
   document.title = t2('all_pages') + ' · ' + core.siteName;
-  document.getElementById('src-info').textContent = `pages.json (${entries.length})`;
+  document.getElementById('src-info').textContent = `${entries.length} pages`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
 }
@@ -148,8 +150,8 @@ function buildFirstCharBarHtml(labels, pinyinInitial, t) {
   const used = new Set(labels.map(l => getPinyinInitial(l, pinyinInitial)).filter(c => c !== '#'));
   const ordered = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(l => used.has(l));
   if (ordered.length <= 2) return '';
-  const allLabel = t?.('firstchar_all') ?? '全';
-  const ariaLabel = t?.('filter_initial') ?? '按拼音首字母过滤';
+  const allLabel = t?.('firstchar_all') ?? 'All';
+  const ariaLabel = t?.('filter_initial') ?? 'Filter by initial';
   const btns = [{ char: '*', label: allLabel }, ...ordered.map(c => ({ char: c, label: c }))].map(({ char, label }, i) =>
     `<button class="firstchar-btn${i === 0 ? ' active' : ''}" data-char="${char}">${label}</button>`
   ).join('');

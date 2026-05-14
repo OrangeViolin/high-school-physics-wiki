@@ -15,7 +15,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 vi.mock('../util.js', () => ({
   escapeHtml:   s => String(s),
   TYPE_LABELS:  { person: '人物', concept: '概念', chapter: '章节' },
-  QUALITY_BADGE: { premium: '旗舰', featured: '精品', standard: '标准' },
+  QUALITY_BADGE: { premium: 'quality_premium', featured: 'quality_featured', standard: 'quality_standard', basic: 'quality_basic', stub: 'quality_stub' },
   hideSidebar:  vi.fn(),
 }));
 

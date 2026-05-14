@@ -30,14 +30,15 @@ import { evaluate } from './sql-evaluator.js';
  * 执行 SQL 查询并返回渲染 HTML。
  * 仅在 meta.query 存在时使用，替代 YAML 过滤。
  */
-function renderSQLQuery(meta, kbData) {
-  if (!kbData?.pages) return '<p class="query-error">数据未加载</p>';
+function renderSQLQuery(meta, kbData, core) {
+  const t = k => core.t?.(k) ?? k;
+  if (!kbData?.pages) return `<p class="query-error">${t('sq_no_data')}</p>`;
 
   let ast;
   try {
     ast = parseSQL(meta.query);
   } catch (e) {
-    return `<p class="query-error">SQL 解析错误: ${esc(e.message)}</p>`;
+    return `<p class="query-error">${t('sq_parse_error') + ':'} ${esc(e.message)}</p>`;
   }
 
   const normalizerFn = meta.normalizer ? (NORMALIZERS[meta.normalizer] || null) : null;
@@ -45,12 +46,13 @@ function renderSQLQuery(meta, kbData) {
   try {
     result = evaluate(ast, kbData.pages, normalizerFn);
   } catch (e) {
-    return `<p class="query-error">SQL 执行错误: ${esc(e.message)}</p>`;
+    return `<p class="query-error">${t('sq_exec_error') + ':'} ${esc(e.message)}</p>`;
   }
 
   const { columns, rows } = result;
   const titleHtml = meta.title ? `<div class="query-title">${esc(meta.title)}</div>` : '';
-  const countHtml = `<div class="query-count">${rows.length} 条结果</div>`;
+  const n = rows.length;
+  const countHtml = `<div class="query-count">${core.lang === 'zh' ? `${n} 条结果` : core.lang === 'ja' ? `${n} 件` : `${n} result${n !== 1 ? 's' : ''}`}</div>`;
   const display = meta.display || 'table';
 
   if (display === 'count') {
@@ -58,7 +60,7 @@ function renderSQLQuery(meta, kbData) {
   }
 
   if (rows.length === 0) {
-    return `${titleHtml}<p class="query-empty">无匹配结果</p>`;
+    return `${titleHtml}<p class="query-empty">${t('no_results')}</p>`;
   }
 
   if (display === 'list') {
@@ -73,7 +75,7 @@ function renderSQLQuery(meta, kbData) {
   // table (default for SQL mode)
   const thead = '<tr>' + columns.map(c => `<th>${esc(meta.field_labels?.[c] || c)}</th>`).join('') + '</tr>';
   const tbody = rows.map(row => {
-    const cells = columns.map(c => `<td>${esc(fmtQueryValue(c, row[c]))}</td>`).join('');
+    const cells = columns.map(c => `<td>${esc(fmtQueryValue(c, row[c], core))}</td>`).join('');
     return `<tr>${cells}</tr>`;
   }).join('');
   return `${titleHtml}${countHtml}
@@ -167,31 +169,80 @@ const LINKIFY_FIELDS = new Set([
 ]);
 
 let QUERY_FIELD_LABELS = {
-  label: '名称', type: '类型', tags: '标签',
-  total_refs: '引用', total_chapters: '章节数',
-  quality_score: '质量', featured: '精品',
-  birthday: '生日', gender: '性别',
-  father: '父亲', mother: '母亲', spouse: '配偶', children: '子女',
-  siblings: '兄弟姐妹', uncles: '叔伯舅', aunts: '姑姨婶',
-  nephews: '侄甥', nieces: '侄女甥女',
-  grandparents: '祖父母', grandchildren: '孙辈', cousins: '堂表亲', in_laws: '姻亲',
-  master: '主人', servants: '仆从',
-  fate: '结局',
-  date: '时间', location: '地点', participants: '参与人物', result: '结果',
-  region: '所属', modern_name: '今地名',
-  lifespan: '活跃期', birth_ce: '生', death_ce: '卒',
+  label:          { zh: '名称',      en: 'Name' },
+  type:           { zh: '类型',      en: 'Type' },
+  tags:           { zh: '标签',      en: 'Tags' },
+  total_refs:     { zh: '引用',      en: 'Refs' },
+  total_chapters: { zh: '章节数',    en: 'Chapters' },
+  quality_score:  { zh: '质量',      en: 'Quality' },
+  featured:       { zh: '精品',      en: 'Featured' },
+  birthday:       { zh: '生日',      en: 'Birthday' },
+  gender:         { zh: '性别',      en: 'Gender' },
+  father:         { zh: '父亲',      en: 'Father' },
+  mother:         { zh: '母亲',      en: 'Mother' },
+  spouse:         { zh: '配偶',      en: 'Spouse' },
+  children:       { zh: '子女',      en: 'Children' },
+  siblings:       { zh: '兄弟姐妹',  en: 'Siblings' },
+  uncles:         { zh: '叔伯舅',    en: 'Uncles' },
+  aunts:          { zh: '姑姨婶',    en: 'Aunts' },
+  nephews:        { zh: '侄甥',      en: 'Nephews' },
+  nieces:         { zh: '侄女甥女',  en: 'Nieces' },
+  grandparents:   { zh: '祖父母',    en: 'Grandparents' },
+  grandchildren:  { zh: '孙辈',      en: 'Grandchildren' },
+  cousins:        { zh: '堂表亲',    en: 'Cousins' },
+  in_laws:        { zh: '姻亲',      en: 'In-laws' },
+  master:         { zh: '主人',      en: 'Master' },
+  servants:       { zh: '仆从',      en: 'Servants' },
+  fate:           { zh: '结局',      en: 'Fate' },
+  date:           { zh: '时间',      en: 'Date' },
+  location:       { zh: '地点',      en: 'Location' },
+  participants:   { zh: '参与人物',  en: 'Participants' },
+  result:         { zh: '结果',      en: 'Result' },
+  region:         { zh: '所属',      en: 'Region' },
+  modern_name:    { zh: '今地名',    en: 'Modern Name' },
+  lifespan:       { zh: '活跃期',    en: 'Active Period' },
+  birth_ce:       { zh: '生',        en: 'Birth' },
+  death_ce:       { zh: '卒',        en: 'Death' },
 };
 
 let QUERY_TYPE_LABELS = {
-  person: '人物', place: '地点', state: '邦国', official: '官职',
-  identity: '身份', dynasty: '朝代', event: '事件', chapter: '章节',
-  topic: '主题', list: '列表', sanwen: '散文', story: '故事',
-  object: '器物', poem: '诗词', quote: '名句', concept: '概念',
-  food: '饮食', clothing: '服饰', medicine: '医药', game: '游戏',
-  book: '卷册', family: '家族', organization: '组织', symbol: '象征',
-  ritual: '礼仪', painting: '书画', overview: '综述', mythology: '神话',
-  music: '音乐', skill: '技能',
+  person:       { zh: '人物',   en: 'Person' },
+  place:        { zh: '地点',   en: 'Place' },
+  state:        { zh: '邦国',   en: 'State' },
+  official:     { zh: '官职',   en: 'Official Post' },
+  identity:     { zh: '身份',   en: 'Identity' },
+  dynasty:      { zh: '朝代',   en: 'Dynasty' },
+  event:        { zh: '事件',   en: 'Event' },
+  chapter:      { zh: '章节',   en: 'Chapter' },
+  topic:        { zh: '主题',   en: 'Topic' },
+  list:         { zh: '列表',   en: 'List' },
+  sanwen:       { zh: '散文',   en: 'Prose' },
+  story:        { zh: '故事',   en: 'Story' },
+  object:       { zh: '器物',   en: 'Object' },
+  poem:         { zh: '诗词',   en: 'Poem' },
+  quote:        { zh: '名句',   en: 'Quote' },
+  concept:      { zh: '概念',   en: 'Concept' },
+  food:         { zh: '饮食',   en: 'Food' },
+  clothing:     { zh: '服饰',   en: 'Clothing' },
+  medicine:     { zh: '医药',   en: 'Medicine' },
+  game:         { zh: '游戏',   en: 'Game' },
+  book:         { zh: '卷册',   en: 'Volume' },
+  family:       { zh: '家族',   en: 'Family' },
+  organization: { zh: '组织',   en: 'Organization' },
+  symbol:       { zh: '象征',   en: 'Symbol' },
+  ritual:       { zh: '礼仪',   en: 'Ritual' },
+  painting:     { zh: '书画',   en: 'Painting' },
+  overview:     { zh: '综述',   en: 'Overview' },
+  mythology:    { zh: '神话',   en: 'Mythology' },
+  music:        { zh: '音乐',   en: 'Music' },
+  skill:        { zh: '技能',   en: 'Skill' },
 };
+
+function getQueryLabel(map, key, lang) {
+  const e = map[key];
+  if (!e) return key;
+  return e[lang] || e.en || e.zh || key;
+}
 
 function matchesCondition(key, val, page) {
   if (key.endsWith('_min')) {
@@ -305,19 +356,20 @@ const CN_DAY = ['', '初一', '初二', '初三', '初四', '初五', '初六', 
   '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
   '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
 
-function fmtQueryValue(key, v) {
+function fmtQueryValue(key, v, core) {
+  const t = k => core?.t?.(k) ?? k;
   if (v == null || v === '') return '';
-  if (key === 'type') return QUERY_TYPE_LABELS[v] || String(v);
+  if (key === 'type') return getQueryLabel(QUERY_TYPE_LABELS, String(v), core?.lang || 'en');
   if (key === 'birthday' && typeof v === 'string' && /^\d{2}-\d{2}$/.test(v)) {
     const [m, d] = v.split('-').map(Number);
-    return `${CN_MONTH[m] || m}月${CN_DAY[d] || d}`;
+    return core?.lang === 'zh' ? `${CN_MONTH[m] || m}月${CN_DAY[d] || d}` : `${m}/${d}`;
   }
   if (key === 'birth_ce' || key === 'death_ce') {
     if (typeof v !== 'number') return String(v);
-    return v < 0 ? `前${-v}` : String(v);
+    return v < 0 ? (core?.lang === 'zh' ? `前${-v}` : `${-v} BCE`) : String(v);
   }
   if (Array.isArray(v)) return v.join(' · ');
-  if (typeof v === 'boolean') return v ? '是' : '';
+  if (typeof v === 'boolean') return v ? t('bool_yes') : '';
   if (typeof v === 'number') return String(v);
   return String(v);
 }
@@ -338,18 +390,20 @@ function fmtLinkField(key, v, dataSource) {
   return linkOne(v);
 }
 
-export function renderQueryBlock(meta, kbData) {
-  if (!kbData?.pages) return '<p class="query-error">数据未加载</p>';
+export function renderQueryBlock(meta, kbData, core) {
+  const t = k => core?.t?.(k) ?? k;
+  if (!kbData?.pages) return `<p class="query-error">${t('sq_no_data')}</p>`;
 
   // SQL 关系查询优先（与 YAML 过滤互斥）
   if (meta.query) {
-    return renderSQLQuery(meta, kbData);
+    return renderSQLQuery(meta, kbData, core);
   }
 
   const results = executeQuery(meta, kbData);
   const display = meta.display || 'list';
   const titleHtml = meta.title ? `<div class="query-title">${esc(meta.title)}</div>` : '';
-  const countHtml = `<div class="query-count">${results.length} 条结果</div>`;
+  const n = results.length;
+  const countHtml = `<div class="query-count">${core?.lang === 'zh' ? `${n} 条结果` : core?.lang === 'ja' ? `${n} 件` : `${n} result${n !== 1 ? 's' : ''}`}</div>`;
 
   if (display === 'count') {
     return `${titleHtml}${countHtml}`;
@@ -366,7 +420,7 @@ export function renderQueryBlock(meta, kbData) {
     for (const item of allResults) {
       const gv = item[groupField];
       if (gv == null || gv === '') continue;
-      const cv = item[countField] || '(未知)';
+      const cv = item[countField] || (core?.t?.('not_found') ?? 'Unknown');
       const normalizer = NORMALIZERS[meta.normalizer || 'default'];
       const keys = normalizer(gv);
       for (const gk of keys) {
@@ -396,9 +450,9 @@ export function renderQueryBlock(meta, kbData) {
 
     // 构建表格
     let table = '<table class="query-table"><thead><tr>';
-    table += `<th>${esc(QUERY_FIELD_LABELS[groupField] || groupField)}</th>`;
+    table += `<th>${esc(getQueryLabel(QUERY_FIELD_LABELS, groupField, core?.lang || 'en'))}</th>`;
     for (const v of sortedValues) {
-      table += `<th class="num">${esc(QUERY_TYPE_LABELS[v] || v)}</th>`;
+      table += `<th class="num">${esc(getQueryLabel(QUERY_TYPE_LABELS, v, core?.lang || 'en'))}</th>`;
     }
     table += '</tr></thead><tbody>';
     for (const gk of limitedGroups) {
@@ -414,7 +468,7 @@ export function renderQueryBlock(meta, kbData) {
   }
 
   if (results.length === 0) {
-    return `${titleHtml}<p class="query-empty">无匹配结果</p>`;
+    return `${titleHtml}<p class="query-empty">${t('no_results')}</p>`;
   }
 
   if (display === 'table') {
@@ -428,7 +482,7 @@ export function renderQueryBlock(meta, kbData) {
       ? meta.computed : {};
 
     const thead = '<tr>' + fields.map(f =>
-      `<th>${esc(customLabels[f] || QUERY_FIELD_LABELS[f] || f)}</th>`
+      `<th>${esc(customLabels[f] || getQueryLabel(QUERY_FIELD_LABELS, f, core?.lang || 'en'))}</th>`
     ).join('') + '</tr>';
 
     const tbody = results.map(item => {
@@ -440,7 +494,7 @@ export function renderQueryBlock(meta, kbData) {
         if (LINKIFY_FIELDS.has(f)) {
           return `<td>${fmtLinkField(f, val, kbData)}</td>`;
         }
-        return `<td>${esc(fmtQueryValue(f, val))}</td>`;
+        return `<td>${esc(fmtQueryValue(f, val, core))}</td>`;
       }).join('');
       return `<tr>${cells}</tr>`;
     }).join('');
@@ -575,7 +629,7 @@ export default {
         if (idx < 0 || idx >= blocks.length) return match;
         const block = blocks[idx];
         if (!block || block.blockType !== 'query') return match;
-        const rendered = renderQueryBlock(block.meta, kbData);
+        const rendered = renderQueryBlock(block.meta, kbData, core);
         console.log(`[sq] ${pid} 块#${idx} meta=`, block.meta, `结果长度=${rendered.length}`);
         // 仅替换占位符本身，保留段落内其他内容（标题文本等）
         const ph = PH_OPEN + idxStr + PH_CLOSE;

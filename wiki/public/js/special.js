@@ -2,18 +2,23 @@
 
 import { escapeHtml } from './util.js';
 
+// 通用多语言字段选取：优先 desc_<lang>，降级 desc_en，再降级 desc
+function pickDesc(entry, lang) {
+  return entry['desc_' + lang] || entry.desc_en || entry.desc || '';
+}
+
 // 所有硬编码的 Special 页。新增 Special 页时只需在此添加一行。
 // renderSpecialAll 自动用这个列表生成 Special:All 索引。
 const SPECIAL_PAGES = [
-  { id: 'Special:Recent',          key: 'sp_recent',      desc: '最近修订记录（滚动窗口，最新 500 条）',           desc_en: 'Recent changes log (rolling window, latest 500)' },
-  { id: 'Special:AllPages',        key: 'sp_all_pages',   desc: '所有 wiki 页面的完整列表，支持分组切换',          desc_en: 'Complete list of all wiki pages, with grouping support' },
-  { id: 'Special:Statistics',      key: 'sp_statistics',  desc: '知识库统计：K 值增长曲线、质量分布、页面计数',    desc_en: 'Knowledge base stats: K-score growth, quality distribution, page count' },
-  { id: 'Special:Settings',        key: 'sp_settings',    desc: '用户设置',                                        desc_en: 'User settings' },
-  { id: 'Special:Plugins',         key: 'sp_plugins',     desc: '已安装插件列表',                                  desc_en: 'List of installed plugins' },
-  { id: 'Special:All',             key: 'sp_all',         desc: '所有特殊系统页面索引',                            desc_en: 'Index of all special system pages' },
-  { id: 'Special:Random',          key: 'sp_random',      desc: '随机跳转到一个非章节页面',                        desc_en: 'Jump to a random non-chapter page' },
-  { id: 'Special:Variables',       key: 'sp_variables',   desc: '所有可在页面中使用的 {{变量名}} 及其当前值',      desc_en: 'All {{variable}} template variables and their current values' },
-  { id: 'Special:SemanticHistory', key: 'sp_sem_hist',    desc: '按页面类型、作者、变更类型、日期查询修订历史',    desc_en: 'Query revision history by type, author, change type, and date' },
+  { id: 'Special:Recent',          key: 'sp_recent',      desc: '最近修订记录（滚动窗口，最新 500 条）',           desc_en: 'Recent changes log (rolling window, latest 500)',                     desc_ja: '最近の更新ログ（直近 500 件）' },
+  { id: 'Special:AllPages',        key: 'sp_all_pages',   desc: '所有 wiki 页面的完整列表，支持分组切换',          desc_en: 'Complete list of all wiki pages, with grouping support',             desc_ja: '全 wiki ページの一覧、グループ切替対応' },
+  { id: 'Special:Statistics',      key: 'sp_statistics',  desc: '知识库统计：K 值增长曲线、质量分布、页面计数',    desc_en: 'Knowledge base stats: K-score growth, quality distribution, page count', desc_ja: 'ナレッジベース統計：K スコア推移・品質分布・ページ数' },
+  { id: 'Special:Settings',        key: 'sp_settings',    desc: '用户设置',                                        desc_en: 'User settings',                                                      desc_ja: 'ユーザー設定' },
+  { id: 'Special:Plugins',         key: 'sp_plugins',     desc: '已安装插件列表',                                  desc_en: 'List of installed plugins',                                          desc_ja: 'インストール済みプラグイン一覧' },
+  { id: 'Special:All',             key: 'sp_all',         desc: '所有特殊系统页面索引',                            desc_en: 'Index of all special system pages',                                  desc_ja: '全特別システムページの索引' },
+  { id: 'Special:Random',          key: 'sp_random',      desc: '随机跳转到一个非章节页面',                        desc_en: 'Jump to a random non-chapter page',                                  desc_ja: 'ランダムな非章節ページへジャンプ' },
+  { id: 'Special:Variables',       key: 'sp_variables',   desc: '所有可在页面中使用的 {{变量名}} 及其当前值',      desc_en: 'All {{variable}} template variables and their current values',       desc_ja: 'ページで使用可能な全 {{変数名}} と現在値' },
+  { id: 'Special:SemanticHistory', key: 'sp_sem_hist',    desc: '按页面类型、作者、变更类型、日期查询修订历史',    desc_en: 'Query revision history by type, author, change type, and date',      desc_ja: '種類・編集者・変更種別・日付で編集履歴を検索' },
 ];
 
 function setPage(core, title, html) {
@@ -40,14 +45,12 @@ async function getPluginDefs(force = false) {
     const m = await r.json();
     _pluginDefs = (m.plugins || []).map(p =>
       typeof p === 'string'
-        ? { key: p, name: p, name_en: p, desc: '', desc_en: '', corePlugin: false }
+        ? { key: p, names: { zh: p, en: p, ja: p }, descs: {}, id: p, corePlugin: false }
         : {
-            key:        p.settings_key || p.id,
-            name:       p.name || p.id,
-            name_en:    p.name_en || p.name || p.id,
-            desc:       p.description || '',
-            desc_en:    p.description_en || p.description || '',
-            id:         p.id,
+            key:   p.settings_key || p.id,
+            names: { zh: p.name || p.id, en: p.name_en || p.name || p.id, ja: p.name_ja || p.name_en || p.name || p.id },
+            descs: { zh: p.description_zh || '', en: p.description_en || p.description_zh || '', ja: p.description_ja || p.description_en || p.description_zh || '' },
+            id:    p.id,
             corePlugin: !!p.core,
           }
     );
@@ -71,12 +74,12 @@ export async function renderSpecialPlugins(core) {
   const t = k => core.t?.(k) ?? k;
   const PLUGIN_DEFS = await getPluginDefs(true);
 
-  const en = core.lang === 'en';
+  const lang = core.lang;
   const makeRow = p => `<tr>
-    <td><strong>${escapeHtml(en ? p.name_en : p.name)}</strong></td>
+    <td><strong>${escapeHtml(p.names[lang] || p.names.en || '')}</strong></td>
     <td><small class="muted">${escapeHtml(p.id || p.key || '')}</small></td>
     <td>${p.corePlugin ? t('plugin_core_badge') : t('plugin_enabled_badge')}</td>
-    <td><small class="muted">${escapeHtml(en ? p.desc_en : p.desc)}</small></td>
+    <td><small class="muted">${escapeHtml(p.descs[lang] || p.descs.en || '')}</small></td>
   </tr>`;
 
   const cols = `<th>${t('plugin_col_plugin')}</th><th>${t('plugin_col_id')}</th><th>${t('plugin_col_status')}</th><th>${t('plugin_col_desc')}</th>`;
@@ -93,7 +96,7 @@ export async function renderSpecialPlugins(core) {
   setPage(core, t('special_plugins'), `
     <h1>Special:Plugins</h1>
 
-    <h2>${t('plugin_core_title')} <small class="muted">（始终启用）</small></h2>
+    <h2>${t('plugin_core_title')} <small class="muted">（${t('stat_always_on')}）</small></h2>
     <table>
       <thead><tr>${cols}</tr></thead>
       <tbody>${coreRows}</tbody>
@@ -127,7 +130,7 @@ export function renderSpecialAll(core) {
     return `<tr>
       <td><a href="#${encodeURIComponent(pid)}">${escapeHtml(pid)}</a></td>
       <td>${displayLabel}</td>
-      <td class="muted">${def ? escapeHtml(core.lang === 'en' ? (def.desc_en || def.desc) : def.desc) : ''}</td>
+      <td class="muted">${def ? escapeHtml(pickDesc(def, core.lang)) : ''}</td>
     </tr>`;
   }).join('');
 
@@ -199,12 +202,12 @@ export async function renderSpecialStatistics(core) {
       <code>K = Σ_page  log₂(1+B) × (1 + min(D,5)) × W × clamp(q/30, 1, 3)</code>
     </blockquote>
     <table>
-      <thead><tr><th>变量</th><th>含义</th><th>说明</th></tr></thead>
+      <thead><tr><th>${t('stat_col_var')}</th><th>${t('stat_col_meaning')}</th><th>${t('plugin_col_desc')}</th></tr></thead>
       <tbody>
-        <tr><td><b>B</b></td><td>页面字节数</td><td>去除 frontmatter 后 UTF-8 字节数</td></tr>
-        <tr><td><b>D</b></td><td>链接密度（封顶 5.0）</td><td>wikilink 数 / (B/1000)</td></tr>
-        <tr><td><b>W</b></td><td>类型权重</td><td>person/event/place=1.0 · topic=0.8 · chapter=0.4</td></tr>
-        <tr><td><b>q</b></td><td>质量分（0–90）</td><td>归一化为 Q∈[1, 3]</td></tr>
+        <tr><td><b>B</b></td><td>${t('stat_var_b_meaning')}</td><td>${t('stat_var_b_note')}</td></tr>
+        <tr><td><b>D</b></td><td>${t('stat_var_d_meaning')}</td><td>${t('stat_var_d_note')}</td></tr>
+        <tr><td><b>W</b></td><td>${t('stat_var_w_meaning')}</td><td>${t('stat_var_w_note')}</td></tr>
+        <tr><td><b>q</b></td><td>${t('stat_var_q_meaning')}</td><td>${t('stat_var_q_note')}</td></tr>
       </tbody>
     </table>`;
 
@@ -232,30 +235,30 @@ export async function renderSpecialStatistics(core) {
     ${qualityStackHtml}
 
     <h2>${t('stat_quality_current')}</h2>
-    <p class="chart-desc">五级质量体系由 <code>compute_quality.py</code> 自动评定。只有 <b>premium</b> 旗舰页可出现在首页。</p>
+    <p class="chart-desc">${t('stat_quality_table_desc')}</p>
     <table>
-      <thead><tr><th>级别</th><th>数量</th><th>占比</th><th>分布</th></tr></thead>
+      <thead><tr><th>${t('stat_col_level')}</th><th>${t('stat_col_count')}</th><th>${t('stat_col_ratio')}</th><th>${t('stat_col_dist')}</th></tr></thead>
       <tbody>${qualityRows}</tbody>
     </table>
 
-    <h2>K 值公式定义</h2>
+    <h2>${t('stat_formula_title')}</h2>
     ${formula}
 
     <h2>${t('stat_top10')}</h2>
     <table>
-      <thead><tr><th>#</th><th>页面</th><th>K</th></tr></thead>
+      <thead><tr><th>#</th><th>${t('rc_col_page')}</th><th>K</th></tr></thead>
       <tbody>${top10}</tbody>
     </table>
 
-    <h2>设计目标</h2>
+    <h2>${t('stat_design_goals')}</h2>
     <ul>
-      <li>反映<b>知识深度</b>，而非单纯字数——链接密度奖励内联结构</li>
-      <li>防止刷字数——log₂ 压缩使扩张收益递减</li>
-      <li>区分内容质量——Q 乘子激励高质量页面</li>
-      <li>章节存根不淹没实体页——章节权重 0.4 刻意压缩</li>
+      <li>${t('stat_goal_depth')}</li>
+      <li>${t('stat_goal_nodump')}</li>
+      <li>${t('stat_goal_quality')}</li>
+      <li>${t('stat_goal_chapter')}</li>
     </ul>
 
-    <p class="muted">Special: 系统页本身不计入 K。
+    <p class="muted">${t('stat_note_excl')}
     →&nbsp;<a href="#${encodeURIComponent('Special:Settings')}">Special:Settings</a>
     &nbsp;·&nbsp;<a href="#${encodeURIComponent('Special:All')}">Special:All</a></p>
   `);
@@ -303,8 +306,7 @@ function buildKChart(timeline, t) {
   const { W, H, PAD, cw, ch, xScale, yScale, points, areaClose, yTickHtml, xTickHtml } = _buildSvgBase(timeline, vals, 'var(--accent)');
 
   return `
-  <p class="chart-desc">每次提交后计算的知识量总分。<b>K 值越高</b>，代表知识库的信息密度与覆盖深度越大。
-  单次跳跃通常对应批量新增页面；平缓上升对应现有页面的深化扩写。</p>
+  <p class="chart-desc">${t('stat_k_chart_desc')}</p>
   <div class="k-chart-wrap">
   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
     ${yTickHtml}
@@ -312,8 +314,8 @@ function buildKChart(timeline, t) {
     <polyline points="${points}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
     ${timeline.map((d, i) => `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(vals[i]).toFixed(1)}" r="3.5" fill="var(--accent)"/>`).join('')}
     ${xTickHtml}
-    <text x="${PAD.left - 8}" y="${PAD.top - 10}" font-size="12" fill="var(--accent)" text-anchor="end">K 值</text>
-    <text x="${PAD.left + cw / 2}" y="${H - 6}" font-size="12" fill="var(--fg-muted)" text-anchor="middle">提交日期</text>
+    <text x="${PAD.left - 8}" y="${PAD.top - 10}" font-size="12" fill="var(--accent)" text-anchor="end">${t('stat_k_axis')}</text>
+    <text x="${PAD.left + cw / 2}" y="${H - 6}" font-size="12" fill="var(--fg-muted)" text-anchor="middle">${t('stat_date_axis')}</text>
   </svg>
   </div>`;
 }
@@ -336,9 +338,7 @@ function buildPremiumChart(timeline, t) {
   }).join('');
 
   return `
-  <p class="chart-desc"><b>旗舰页</b>（premium）是通过 <code>compute_quality.py</code> 自动评定的最高质量词条，
-  满足：有图 + ≥5节 + 散文≥1000字 + (PN≥10 或引文≥10 或散文≥2500)。
-  旗舰页数量增长反映了知识库的深化进度。</p>
+  <p class="chart-desc">${t('stat_premium_chart_desc')}</p>
   <div class="k-chart-wrap">
   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
     ${yTickHtml}
@@ -346,11 +346,11 @@ function buildPremiumChart(timeline, t) {
     <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>
     ${dotHtml}
     ${xTickHtml}
-    <text x="${PAD.left - 8}" y="${PAD.top - 10}" font-size="12" fill="${color}" text-anchor="end">旗舰页数</text>
-    <text x="${PAD.left + cw / 2}" y="${H - 6}" font-size="12" fill="var(--fg-muted)" text-anchor="middle">提交日期</text>
+    <text x="${PAD.left - 8}" y="${PAD.top - 10}" font-size="12" fill="${color}" text-anchor="end">${t('stat_premium_axis')}</text>
+    <text x="${PAD.left + cw / 2}" y="${H - 6}" font-size="12" fill="var(--fg-muted)" text-anchor="middle">${t('stat_date_axis')}</text>
   </svg>
   </div>
-  <p class="chart-desc" style="color:var(--fg-muted)">⚠️ 曲线中的下降并不代表内容缩水，而是因为 <b>评定标准提高</b>（如门槛字数或 PN 要求上调），导致部分页面从旗舰降为精品，待持续扩写后将重新升级。</p>`;
+  <p class="chart-desc" style="color:var(--fg-muted)">⚠️ ${t('stat_premium_chart_warn')}</p>`;
 }
 
 /* 质量分布堆叠面积图 */
@@ -424,7 +424,7 @@ function buildQualityStackChart(timeline, t) {
   }).join('');
 
   return `
-  <p class="chart-desc">各质量级别页面数量随时间的堆叠变化。数据从引入五级质量体系（2026-04-26）起积累。</p>
+  <p class="chart-desc">${t('stat_quality_chart_desc')}</p>
   <div class="k-chart-wrap">
   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
     ${yTickHtml}

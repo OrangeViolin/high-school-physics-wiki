@@ -23,23 +23,23 @@ const _cache = new Map();
 // ---------- 字段表 ----------
 
 let INFOBOX_FIELD_MAP = [
-  ['canonical_name', '规范名'],
-  ['type',           '类型'],
-  ['birth_ce',       '生'],
-  ['death_ce',       '卒'],
-  ['native',         '籍贯'],
-  ['title',          '封号'],
-  ['office',         '官职'],
-  ['date',           '时间'],
-  ['end_date',       '终止'],
-  ['location',       '地点'],
-  ['participants',   '参与方'],
-  ['result',         '结果'],
-  ['modern_name',    '今地名'],
-  ['region',         '所属'],
-  ['tags',           '标签'],
-  ['aliases',        '别名'],
-  ['note',           '备注'],
+  ['canonical_name', '规范名',  'Name'],
+  ['type',           '类型',    'Type'],
+  ['birth_ce',       '生',      'Born'],
+  ['death_ce',       '卒',      'Died'],
+  ['native',         '籍贯',    'Origin'],
+  ['title',          '封号',    'Title'],
+  ['office',         '官职',    'Office'],
+  ['date',           '时间',    'Date'],
+  ['end_date',       '终止',    'End'],
+  ['location',       '地点',    'Location'],
+  ['participants',   '参与方',  'Participants'],
+  ['result',         '结果',    'Result'],
+  ['modern_name',    '今地名',  'Modern name'],
+  ['region',         '所属',    'Region'],
+  ['tags',           '标签',    'Tags'],
+  ['aliases',        '别名',    'Aliases'],
+  ['note',           '备注',    'Note'],
 ];
 
 let FIELD_MAP_KEYS = new Set([...INFOBOX_FIELD_MAP.map(([k]) => k), 'label']);
@@ -53,9 +53,16 @@ const SYSTEM_EXCLUDE_KEYS = new Set([
 const DATE_KEYS = new Set(['birth_ce', 'death_ce', 'date', 'end_date']);
 
 let TYPE_VALUE_MAP = {
-  person: '人物', place: '地名', state: '邦国', official: '官职',
-  identity: '身份', dynasty: '朝代', event: '事件',
-  chapter: '章节', topic: '主题', meta: '元页',
+  person:   { zh: '人物', en: 'Person' },
+  place:    { zh: '地名', en: 'Place' },
+  state:    { zh: '邦国', en: 'State' },
+  official: { zh: '官职', en: 'Office' },
+  identity: { zh: '身份', en: 'Identity' },
+  dynasty:  { zh: '朝代', en: 'Dynasty' },
+  event:    { zh: '事件', en: 'Event' },
+  chapter:  { zh: '章节', en: 'Chapter' },
+  topic:    { zh: '主题', en: 'Topic' },
+  meta:     { zh: '元页', en: 'Meta' },
 };
 
 // ---------- 工具 ----------
@@ -69,10 +76,14 @@ function esc(s) {
 function fmtValue(key, v) {
   if (v == null) return '';
   if (Array.isArray(v)) return v.map(String).join(' · ');
-  if (typeof v === 'boolean') return v ? (window._sbLang === 'en' ? 'Yes' : '是') : (window._sbLang === 'en' ? 'No' : '否');
-  if (key === 'type') return TYPE_VALUE_MAP[v] || String(v);
+  if (typeof v === 'boolean') return v ? (window._sbT?.('bool_yes') ?? 'Yes') : (window._sbT?.('bool_no') ?? 'No');
+  if (key === 'type') {
+    const entry = TYPE_VALUE_MAP[v];
+    if (entry) return window._sbLang === 'zh' ? entry.zh : entry.en;
+    return String(v);
+  }
   if (DATE_KEYS.has(key) && typeof v === 'number')
-    return v < 0 ? `前 ${-v}` : String(v);
+    return v < 0 ? (window._sbLang === 'zh' ? `前 ${-v}` : `${-v} BCE`) : String(v);
   return String(v);
 }
 
@@ -177,7 +188,7 @@ function renderSeeAlso(rawContent, resolve) {
     return result;
   }
 
-  const seeLabel = window._sbT?.('seealso_see') ?? '📖 详细参见';
+  const seeLabel = window._sbT?.('seealso_see') ?? '📖 See also';
   if (lines.length === 1) {
     return `<p class="seealso-block"><span class="seealso-label">${seeLabel}</span>${expandLine(lines[0])}</p>`;
   }
@@ -220,9 +231,10 @@ function renderImageBlock(block, core) {
 function renderInlineInfoboxHtml(meta) {
   const label = meta.label || '';
   const rows = [];
-  for (const [key, dispName] of INFOBOX_FIELD_MAP) {
+  for (const [key, zhName, enName] of INFOBOX_FIELD_MAP) {
     if (key === 'label' || !(key in meta)) continue;
     if (key === 'canonical_name' && meta.canonical_name === label) continue;
+    const dispName = window._sbLang === 'zh' ? zhName : (enName || zhName);
     const fv = fmtValue(key, meta[key]);
     if (fv) rows.push(`<tr><th>${esc(dispName)}</th><td>${esc(fv)}</td></tr>`);
   }
@@ -242,8 +254,9 @@ const SIDEBAR_HANDLED = new Set([
 
 function buildExtraInfoboxRows(blockMeta) {
   const rows = [];
-  for (const [key, dispName] of INFOBOX_FIELD_MAP) {
+  for (const [key, zhName, enName] of INFOBOX_FIELD_MAP) {
     if (SIDEBAR_HANDLED.has(key) || !(key in blockMeta)) continue;
+    const dispName = window._sbLang === 'zh' ? zhName : (enName || zhName);
     const fv = fmtValue(key, blockMeta[key]);
     if (fv) rows.push(`<tr><th>${esc(dispName)}</th><td>${esc(fv)}</td></tr>`);
   }
@@ -324,11 +337,11 @@ function injectStyles() {
 // ---------- meta 字段显示名 ----------
 
 let META_FIELD_LABELS = {
-  pn:             '原文位置',
-  event_type:     '事件类型',
-  location:       '地点',
-  chapter:        '来源章节',
-  paragraph_refs: '段落引用',
+  pn:             { zh: '原文位置',  en: 'Source Location' },
+  event_type:     { zh: '事件类型',  en: 'Event Type' },
+  location:       { zh: '地点',      en: 'Location' },
+  chapter:        { zh: '来源章节',  en: 'Source Chapter' },
+  paragraph_refs: { zh: '段落引用',  en: 'Paragraph Refs' },
 };
 
 function fmtMetaValue(key, v) {
@@ -356,7 +369,8 @@ function injectMetaBlock(blocks, core) {
   for (const mb of metaBlocks) {
     const rows = [];
     for (const [k, v] of Object.entries(mb.meta)) {
-      const label = META_FIELD_LABELS[k] || k;
+      const _mfl = META_FIELD_LABELS[k];
+      const label = _mfl ? (_mfl[core?.lang] || _mfl.en || _mfl.zh || k) : k;
       const fv = fmtMetaValue(k, v);
       if (fv) rows.push(`<tr><th>${esc(label)}</th><td>${fv}</td></tr>`);
     }
@@ -385,12 +399,12 @@ function initCollapseButtons() {
     const btn = document.createElement('button');
     btn.className = 'infobox-toggle';
     btn.textContent = '▲';
-    btn.setAttribute('aria-label', window._sbT?.('collapse') ?? '折叠');
+    btn.setAttribute('aria-label', window._sbT?.('collapse') ?? 'Collapse');
     h2.appendChild(btn);
     btn.addEventListener('click', () => {
       const c = aside.classList.toggle('collapsed');
       btn.textContent = c ? '▼' : '▲';
-      btn.setAttribute('aria-label', c ? (window._sbT?.('expand') ?? '展开') : (window._sbT?.('collapse') ?? '折叠'));
+      btn.setAttribute('aria-label', c ? (window._sbT?.('expand') ?? 'Expand') : (window._sbT?.('collapse') ?? 'Collapse'));
     });
   });
 }

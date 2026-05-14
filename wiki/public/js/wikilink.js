@@ -45,7 +45,7 @@ export function protectWikilinks(body) {
  *   @param {function} opts.escape   HTML 转义函数
  */
 export function expandWikilinks(html, tokens, opts) {
-  const { selfId, resolve, onBroken, escape } = opts;
+  const { selfId, resolve, onBroken, escape, t } = opts;
   return html.replace(PH_RE, (_, idxStr) => {
     const token = tokens[+idxStr];
     const { target, text, relation } = token;
@@ -60,7 +60,7 @@ export function expandWikilinks(html, tokens, opts) {
       onBroken(target);
       return `<a class="wikilink broken" href="#${encodeURIComponent(target)}"` +
         ` data-target="${escape(target)}"${relAttr}` +
-        ` title="未解析: ${escape(target)}">${escape(display)}</a>`;
+        ` title="${t?.('wl_unresolved') ?? 'Unresolved'}: ${escape(target)}">${escape(display)}</a>`;
     }
     const [pid] = resolved;
     let cls = pid === selfId ? 'wikilink self' : 'wikilink resolved';

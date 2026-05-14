@@ -47,14 +47,14 @@ function renderSeeAlsoList(items, resolve, t) {
     const pid = resolved ? resolved[0] : target;
     const label = display || (resolved?.[1]?.label) || target;
     const cls = resolved ? 'wikilink resolved' : 'wikilink broken';
-    const title = resolved ? '' : ` title="${t?.('not_found') ?? '未解析'}: ${esc(target)}"`;
+    const title = resolved ? '' : ` title="${t?.('not_found') ?? 'Unresolved'}: ${esc(target)}"`;
 
     return `<li><a class="${cls}" href="#${encodeURIComponent(pid)}"${title}>${esc(label)}</a></li>`;
   }).filter(Boolean);
 
   if (!links.length) return '';
 
-  const heading = t?.('see_also') ?? '参见';
+  const heading = t?.('see_also') ?? 'See also';
   return `<section class="sealso-section" aria-label="${esc(heading)}">
     <h2>${esc(heading)}</h2>
     <ul>${links.join('')}</ul>

@@ -75,6 +75,7 @@ export async function parseMarkdown(core, mdText, ctx = {}) {
     resolve: (target) => resolvePageId(target, core.registry),
     onBroken: (t) => broken.push(t),
     escape: escapeHtml,
+    t: k => core.t?.(k) ?? k,
   });
 
   // Hook: HTML 后处理

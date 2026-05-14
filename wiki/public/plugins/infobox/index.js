@@ -64,16 +64,16 @@ async function renderInfobox(core, front, meta, pid) {
   if (front.birth_ce != null) {
     const yr = Math.abs(front.birth_ce);
     push(t('ib_birth_ce'), front.birth_ce < 0
-      ? (core.lang === 'en' ? `${yr} BCE` : `公元前 ${yr} 年`)
-      : (core.lang === 'en' ? `${yr} CE`  : `公元 ${yr} 年`));
+      ? (core.lang === 'zh' ? `公元前 ${yr} 年` : `${yr} BCE`)
+      : (core.lang === 'zh' ? `公元 ${yr} 年`  : String(yr)));
   }
   handled.add('birth_ce');
 
   if (front.death_ce != null) {
     const yr = Math.abs(front.death_ce);
     push(t('ib_death_ce'), front.death_ce < 0
-      ? (core.lang === 'en' ? `${yr} BCE` : `公元前 ${yr} 年`)
-      : (core.lang === 'en' ? `${yr} CE`  : `公元 ${yr} 年`));
+      ? (core.lang === 'zh' ? `公元前 ${yr} 年` : `${yr} BCE`)
+      : (core.lang === 'zh' ? `公元 ${yr} 年`  : String(yr)));
   }
   handled.add('death_ce');
 

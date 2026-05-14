@@ -17,12 +17,12 @@ export function setStatus(msg) {
 export function showFatal(msg) {
   const article = document.getElementById('article');
   if (article) {
-    article.innerHTML = `<h1>错误</h1><p class="error">${escapeHtml(msg)}</p>`;
+    article.innerHTML = `<h1>Error</h1><p class="error">${escapeHtml(msg)}</p>`;
   }
   setStatus('');
 }
 
-export const QUALITY_BADGE = { premium: '旗舰', featured: '精品', standard: '标准' };
+export const QUALITY_BADGE = { premium: 'quality_premium', featured: 'quality_featured', standard: 'quality_standard', basic: 'quality_basic', stub: 'quality_stub' };
 
 /**
  * 加载某页的全部修订（主文件 + 所有归档文件），按时间升序返回。
