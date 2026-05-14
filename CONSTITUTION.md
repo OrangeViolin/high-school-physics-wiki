@@ -133,7 +133,40 @@ Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wi
 
 血泪教训：史记 wiki（2026-04-01/02）两次擅自 `git checkout` 恢复文件，第二次丢失 64 个章节的 PN 修复和人名修复，用户极度愤怒。
 
-### 1.3 原文只读
+### 1.3 Memex 只读——子 Wiki 禁止写入 Memex
+
+**任何独立 Wiki 项目（ai-history、honglou、shiji-kb、three-body、tongjian、aima 等）在 Claude 操作时，绝对禁止对 memex 目录的任何写操作。只有直接在 memex 项目自身目录下工作时才允许写入。**
+
+保护范围（包括但不限于）：
+
+| 禁止的操作 | 示例 |
+|-----------|------|
+| 禁止 Edit/Write 工具操作 memex 下的任何文件 | 禁止修改 `$MEMEX_ROOT/wiki/public/js/` 下的 JS 文件 |
+| 禁止 Bash 命令在 memex 下创建/修改/删除文件 | 禁止 `touch "$MEMEX_ROOT/..."`、`rm "$MEMEX_ROOT/..."` |
+| 禁止 `git` 操作改变 memex 仓库状态 | 禁止在非 memex 项目下对 `$MEMEX_ROOT` 执行 `git add/commit/push` |
+
+**允许的操作**（只读执行，不改变 memex 状态）：
+
+| 允许的操作 | 示例 |
+|-----------|------|
+| 调用 memex 的共享脚本（只执行不写入） | `python3 "$MEMEX_ROOT/wiki/scripts/add_page.py"` |
+| 读取 memex 的宪法和配置 | `cat "$MEMEX_ROOT/CONSTITUTION.md"` |
+| 读取 memex 的文件内容 | Read 工具读取 memex 下的文件 |
+| 通过 symlink 引用 memex 的 skills | `.claude/skills/ → $MEMEX_ROOT/.claude/skills/` |
+
+**路径识别**：
+
+- `$MEMEX_ROOT` 环境变量（通常为 `~/memex` 或实际路径 `/home/baojie/work/knowledge/memex`）
+- `~/memex` symlink 指向的实际路径
+- `/home/baojie/work/knowledge/memex/` 完整路径
+
+以上任一路径匹配即触发本规则。子 Wiki 项目中如果检测到文件路径以 memex 路径开头，必须拒绝执行写操作，报告用户该操作应在 memex 项目自身目录下进行。
+
+血泪教训：ai-history wiki 的 enrich 操作曾试图直接写入 `$MEMEX_ROOT/wiki/public/js/` 修改引擎代码以适配中文标点渲染，实际上引擎修改应在 memex 项目目录下进行，子 wiki 只应调整本地配置。
+
+**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`，在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的 git 操作保护规则。详见 `BIOS.example.md §0-C`。
+
+### 1.4 原文只读
 
 - `corpus/` 下的原文文本禁止任何修改
 - 由导入脚本生成的章节页面（如 `第???章.md`）禁止手工编辑

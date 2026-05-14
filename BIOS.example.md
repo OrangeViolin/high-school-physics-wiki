@@ -40,6 +40,34 @@
 - [ ] 共享 skills 链接（butler, enrich, wiki）
 - [ ] docs submodule 初始化
 
+### 0-C 安全初始化（必做）
+
+> ⚠️ **安全基线**：每个 wiki 的 `.claude/settings.json` 必须包含 memex 写入保护规则，
+> 防止 Claude 在该 wiki 目录下工作时误写 `$MEMEX_ROOT`。此步骤不可跳过。
+
+- [ ] **初始化 `.claude/settings.json`**（自动生成 deny 规则和常用 allow 规则）：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .
+  ```
+
+- [ ] **检查生成的保护规则** — 确认 deny 列表中包含以下三类 memex 路径：
+  ```json
+  "Bash(git -C \"$MEMEX_ROOT\"*)",
+  "Bash(git -C \"~/memex\"*)",
+  "Bash(git -C /home/baojie/work/knowledge/memex*)",
+  ```
+  这三条规则分别匹配通过环境变量、`~/memex` symlink、完整物理路径指向 memex 的 git 操作。
+
+- [ ] **确认 allow 列表满足需求** — 当前已预置常用命令：
+  - git status / log / diff / show
+  - registry 构建、publish
+  - butler 相关命令
+  - memex 共享脚本调用（add_page / edit_page / wiki.sh）
+
+  如有额外脚本需要调用，在此步骤补充到 `allow` 列表。**原则：尽量细化，只加真正需要的。**
+
+- [ ] **⚠️ 承诺规则**：确认 CONSTITUTION.md §1.3 已生效——任何对 `$MEMEX_ROOT` 的直接写操作（Edit/Write 工具、shell 重定向、cp/rm/mv 等）在子 wiki 项目中绝对禁止。`.claude/settings.json` 的 deny 规则提供 Bash 层的技术保障，但 Edit/Write 工具层的保护依赖此宪法承诺。
+
 ---
 
 ## Phase 1：引擎接通
@@ -308,7 +336,26 @@ description: One-line description
 > ⚠️ **创建后必须重建注册表**：`./wiki-daemon.sh start` 会自动重建 `pages.json` + `pages.lite.json`。
 > 这两个文件需要 commit 到 repo，线上静态部署才能找到页面。
 
-### 2-C 验证
+### 2-C Hero 视觉设计
+
+> **目标**：为首页设计一个有主题感的背景视觉（Canvas 动画 / SVG / 静态图），体现 Wiki 的内容特色。
+> 静态文字已在 2-A 的 `hero.js` 中完成；本步骤实现 `hero.config.js` 的动态部分。
+
+- [ ] 思考 Wiki 主题适合什么视觉隐喻（粒子网络 / 搜索树 / 星空 / 纯色渐变……）
+- [ ] 在具体 wiki 工作区执行 `/boot`，由 boot skill 主导设计与实现
+- [ ] 实现 `docs/wiki/local/config/hero.config.js`：
+
+  ```js
+  // buildHeroBackground() → 返回背景区 HTML 字符串（canvas / img / svg / ''）
+  // startHeroAnimation(setStop) → 启动动画，调用 setStop(fn) 注册清理函数
+  export function buildHeroBackground() { … }
+  export function startHeroAnimation(setStop) { … }
+  ```
+
+- [ ] 本地验证：`./wiki-daemon.sh start`，首页背景正常渲染，动画无报错
+- [ ] commit `docs/wiki/local/config/hero.config.js`
+
+### 2-D 验证
 
 **本地验证：**
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
