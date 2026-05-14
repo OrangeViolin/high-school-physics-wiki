@@ -37,8 +37,9 @@ wiki-root/
 ├── logs/                     # 运行日志
 │   ├── butler/               # butler 日志、队列
 │   └── build/                # 页面建立过程记录
-├── data/                     # 中间数据（句子库、索引等）
+├── data/                     # 核心数据资产（标注数据、结构化知识、句子库、索引等）
 ├── private/                  # 本地数据（gitignored）
+├── labs/                     # 实验性工作（研究、原型、探索）
 ├── tmp/                      # 临时数据
 ├── local/                    # 本地定制（均为 git 跟踪）
 │   ├── atomic/               # 本 wiki 扩展的原子动作
@@ -66,7 +67,13 @@ ln -s ../memex/.claude/skills/wiki     .claude/skills/wiki
 
 本 wiki 扩展的 skills 放在 `local/skills/`，由 CLAUDE.md 显式加载。
 
-### 0.4 法律文件层级
+### 0.4 TODO.md 约定
+
+各 wiki 根目录可存放 `TODO.md` 作为工作追踪文件。用户说"写入TODO"/"加入TODO"时，指的是编辑此文件，**而非**使用 `TodoWrite` 工具。功能需求应迁移至 GitHub Issues。
+
+---
+
+### 0.5 法律文件层级
 
 | 文件 | 位置 | 说明 |
 |------|------|------|
@@ -79,7 +86,7 @@ ln -s ../memex/.claude/skills/wiki     .claude/skills/wiki
 - 引用了哪些共享 skills
 - 本 wiki 特定规范（PN 映射、页面类型等）
 
-### 0.5 Wiki 引擎版本与 CDN 分发
+### 0.6 Wiki 引擎版本与 CDN 分发
 
 Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wiki 共享：
 
@@ -136,6 +143,15 @@ Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wi
 - 所有事实陈述必须有原文依据
 - 每条引文必须标注 PN 编号
 - 不确定时写「（待考证）」，禁止伪造 PN
+
+### 1.5 pn 与 event_ids 互相独立
+
+`pn`（段落引用号）与 `event_ids`（事件结构化编号）是两个完全独立的体系，修改一个时**不得联动修改**另一个：
+
+- `pn`：原文段落引用号，格式 `（CCC-PPP）`，用于定位原文
+- `event_ids`：事件结构化编号，格式 `[CCC-PPP]`，用于关联事件
+
+血泪教训：史记 wiki（2026-04-24）将 pn `(097-3.1)` 改为 `(097-6)` 时错误地将 event_ids `097-003` 改成了 `097-006`，导致事件关联失准。
 
 ---
 
@@ -241,6 +257,26 @@ EOF
 ✓ 正确：（001-PPP）
 ```
 
+### 3.3 `:::` 语义块空行规则
+
+`::: query`、`::: infobox`、`::: image` 等语义块前**必须空行**，否则 markdown-it 会将其与前文渲染到同一个 `<p>` 中，导致占位符正则无法匹配、块内容不渲染：
+
+```markdown
+✓ 正确：
+前文内容。
+
+::: infobox
+块内容
+:::
+
+✗ 错误：
+前文内容。
+::: infobox
+块内容
+```
+
+`:::` 块后建议空行（非强制），保持源文件可读性。
+
 ---
 
 ## 四、Wikilink 规范
@@ -272,14 +308,63 @@ EOF
 ✗ 罗素.md            id: 罗素
 ```
 
+### 4.5 单字禁链
+
+**单字页面禁止使用裸字作为 id**（如 `蕙.md`），自动 wikifier 会将正文中所有出现该字的地方错误链接到该页面（如"佳蕙"被拆分为"佳[[蕙]]"）。
+
+必须使用带消歧义后缀的完整词条名，正文中通过竖线语法隐藏后缀：
+
+```
+✓ 正确：[[蕙_(植物)|蕙]]
+✗ 错误：[[蕙]]·`蕙.md`
+```
+
+标准化消歧义后缀表：
+
+| 类别 | 后缀 | 类别 | 后缀 |
+|------|------|------|------|
+| 植物 | `_(植物)` | 动物 | `_(动物)` |
+| 器物 | `_(器物)` / `_(用具)` | 首饰 | `_(首饰)` |
+| 建筑 | `_(建筑)` | 身份 | `_(身份)` |
+| 自然 | `_(自然)` / `_(气象)` | 织物 | `_(织物)` |
+| 乐器 | `_(乐器)` | 药物 | `_(药物)` / `_(丹药)` |
+| 书法 | `_(书法)` | 交通 | `_(交通)` |
+| 礼器 | `_(礼器)` | 地貌 | `_(地貌)` |
+| 香料 | `_(香料)` | 游戏 | `_(游戏)` |
+| 家具 | `_(家具)` | 鞋履 | `_(鞋履)` |
+| 其他 | `_(概念)` 兜底 |
+
+### 4.6 链接禁忌
+
+以下类型的词汇不应添加 wikilink：
+
+1. **单字不链**：单个汉字不加链接（指向单字页面时用消歧义后缀 + 竖线语法，见 4.5）
+2. **截断不链**：末尾带省略号（`…`）的链接是编辑错误，应修复为完整词条名或去掉链接
+3. **时空外不链**：不属于本 wiki 作品时代背景的现代/外部词汇（如"中国""东南亚"），除非在原著中直接提及且 wiki 中有专属页面
+4. **通用词汇不链**：过于泛指的普通名词（"作者""习俗""京城""太太"等），除非在原著中有特定含义且有专属页面
+5. **语料未验证不链**：链接目标必须在原著原文中有直接提及（经 `corpus_search` 验证至少 1 条命中），自动脚本添加的链接不受此限
+
+**一句话原则**：红链应当是"尚未创建的页面"，而非"不应创建的页面"。
+
+### 4.7 历史人物必链
+
+**正文中出现的非虚构历史人物名（帝王、后妃、名将、文人等），一律添加 wikilink**，即使目标页面尚未创建（保持红链以待后续补页）。
+
+示例：
+```markdown
+案上设著[[武则天]]当日镜室中设的宝镜，一边摆著[[赵飞燕|飞燕]]立著舞过的金盘。
+```
+
 ---
 
 ## 五、Frontmatter 规范
 
+### 5.1 通用字段模板
+
 ```yaml
 ---
 id: 词条名
-type: person | concept | event | system | theory | organization | chapter | overview | list
+type: person       # 见 5.2 页面类型表
 label: 显示名
 aliases: [别名1, 别名2]
 tags: [标签]
@@ -294,7 +379,38 @@ featured: true
 ---
 ```
 
-**description 字段引号规则**：description 值内含引号（`"` 或 `'`）时，必须用另一种引号包裹整个值：
+### 5.2 页面类型
+
+| type | 含义 | 适用项目 |
+|------|------|---------|
+| person | 人物 | 所有项目 |
+| concept | 概念/技术/制度 | 所有项目 |
+| event | 事件 | 所有项目 |
+| organization | 机构/组织 | 所有项目 |
+| chapter | 原文章节页 | 所有项目 |
+| overview | 综述页 | 所有项目 |
+| list | 列表页 | 所有项目 |
+| theory | 理论/模型 | ai-history, three-body, aima |
+| system | 系统/程序 | ai-history, aima |
+| place | 地点 | three-body, honglou, tongjian |
+| quote | 名句 | three-body, tongjian |
+| book | 书册/卷 | three-body |
+| story | 故事 | three-body |
+| civilization | 文明 | three-body |
+| era | 纪元 | three-body |
+| law | 物理/宇宙法则 | three-body |
+| technology | 科技/设备 | three-body |
+| weapon | 武器 | three-body |
+| family | 家族 | honglou |
+| object | 器物/珍宝 | honglou |
+| time | 时间/节气 | honglou |
+| poem | 诗词 | honglou |
+
+各项目可在 `LAW.md` 或 `CLAUDE.md` 中补充项目特定的页面类型。
+
+### 5.3 description 字段引号规则
+
+description 值内含引号（`"` 或 `'`）时，必须用另一种引号包裹整个值：
 
 ```yaml
 ✓ 正确：description: '达特茅斯会议组织者，"人工智能"命名推广者'
@@ -302,6 +418,30 @@ featured: true
 ```
 
 血泪教训：麦卡锡词条（2026-05-10）description 外层双引号内含 `"人工智能"`，YAML 解析失败，整个 frontmatter 无法读取，infobox 不显示。
+
+### 5.4 YAML 特殊字符处理
+
+description、label 等自由文本字段值**含冒号或引号时，必须用单引号包裹**，否则 `build_registry.py` 的 YAML 解析失败，整个 frontmatter 被丢弃（type 变成 `"unknown"`、aliases 变成 `[]`）：
+
+```yaml
+# ❌ 错误：值含冒号，YAML 解析报错
+description: A knowledge base from "AI: A Modern Approach" by Russell.
+
+# ✅ 正确：用单引号包裹
+description: 'A knowledge base from "AI: A Modern Approach" by Russell.'
+```
+
+### 5.5 项目特定可选字段
+
+各项目可根据需要添加以下字段（均在 `LAW.md` 中声明）：
+
+**`cat`**（人物分类，tongjian 必填）：帝王 / 宗室 / 将相 / 将领 / 谋臣 / 谏臣 / 权臣 / 忠臣 / 外戚宦官 / 学者文士 / 刺客游侠
+
+**`dynasty`**（所属朝代，tongjian 推荐）：周 / 春秋 / 战国 / 秦 / 西汉 / 东汉 / 三国 / 隋 / 唐 / 宋 等
+
+**`event_type`**（事件分类，tongjian 必填）：战争 / 战役 / 政变 / 改革 / 外交 / 叛乱 / 继位 / 礼制 / 灾害
+
+**`books`**（所属书册，three-body 推荐）：如 `[三体I, 三体II, 三体III]`
 
 ---
 

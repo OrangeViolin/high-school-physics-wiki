@@ -7,16 +7,11 @@
 
 ---
 
-## Phase 0：基础文件
+## Phase 0：前置决策与基础文件
 
-- [ ] 从 `$MEMEX_ROOT/README.example.md` 复制并编辑 `README.md`
-- [ ] 从 `$MEMEX_ROOT/CHANGELOG.example.md` 复制并编辑 `CHANGELOG.md`
-- [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
-- [ ] 创建 `LAW.md`
-- [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
-- [ ] 共享 skills 链接（butler, enrich, wiki）
-- [ ] docs submodule 初始化
-- [ ] **确认界面语言**：询问用户此 Wiki 的默认界面语言（`zh` 中文 / `en` English）。
+### 0-A 两个前置决策（其余步骤均依赖）
+
+- [ ] **确认 WIKI_LANG**：询问用户此 Wiki 的默认界面语言（`zh` 中文 / `en` English）
 
   > ⚠️ **语言是强约束**，在此确认后必须贯穿所有后续步骤：
   > - `i18n.config.js` 的 `defaultLang`
@@ -28,13 +23,30 @@
   >
   > 以上文件中所有**用户可见字符串**都必须用选定语言书写。
   > UI 框架字符串（topnav 按钮、Special 页标题）由引擎 i18n 系统自动处理，无需手动翻译。
-  >
-  > 记录语言代码 `WIKI_LANG`（`zh` 或 `en`），后续步骤按此选择对应模板。
 
-## Phase 1：引擎搭建
+  确认后将 `WIKI_LANG=zh`（或 `en`）写入 `local/config.md`，butler / enrich 等 skill 后续直接读取，无需重问。
 
-> **目标**：Phase 1 结束后，执行 `./wiki-daemon.sh start` 即可在浏览器打开一个可用的空 Wiki。
+- [ ] **验证工具链**：
+  - `$MEMEX_ROOT` 已指向 `~/memex`，symlink 有效
+  - Git 仓库（主库 + site submodule，如有）均已正确克隆
+
+### 0-B 基础文件
+
+- [ ] 从 `$MEMEX_ROOT/README.example.md` 复制并编辑 `README.md`
+- [ ] 从 `$MEMEX_ROOT/CHANGELOG.example.md` 复制并编辑 `CHANGELOG.md`
+- [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
+- [ ] 创建 `LAW.md`
+- [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
+- [ ] 共享 skills 链接（butler, enrich, wiki）
+- [ ] docs submodule 初始化
+
+---
+
+## Phase 1：引擎接通
+
+> **目标**：Phase 1 结束后，执行 `./wiki-daemon.sh start` 即可在浏览器打开一个可启动的 Wiki（页面可以空白或报错，但进程不崩溃）。
 > 本地 **不新增任何引擎代码**，所有 JS/CSS 由 serve.js 从 `$MEMEX_ROOT/wiki/public/` 回退提供。
+> 本 Phase 全为机械操作，无需用户输入内容决策。
 
 ### 1-A 确认本地调试端口
 
@@ -77,13 +89,17 @@
   - 启动命令改为 `node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$ENGINE_DIR"`
 - [ ] 更新 `README.md` 加入端口信息和启动方式
 
-### 1-D 本地 JS 配置文件初始化
+---
+
+## Phase 2：Wiki 配置
+
+> **目标**：Phase 2 结束后，空 Wiki 完整可用：页面正常渲染，About 页可访问，控制台无报错。
+> 本 Phase 所有含用户可见字符串的文件，必须按 Phase 0-A 确认的 `WIKI_LANG` 书写（读取 `local/config.md`）。
+
+### 2-A 本地 JS 配置文件初始化
 
 引擎插件通过 **静态 import** 或 **动态 import** 读取 `docs/wiki/local/` 下的配置，
 缺失静态 import 文件会导致插件模块加载失败，页面卡在「载入中」。
-
-> **语言约束**：下列所有含用户可见字符串的配置文件，必须按 Phase 0 确认的 `WIKI_LANG` 书写。
-> 对应选择正确的模板版本（`zh` 或 `en`）。
 
 **必须创建（被插件静态 import，缺失直接崩溃）：**
 
@@ -211,13 +227,13 @@
 **插件动态配置（`{id}.config.js`）：**
 
 每个插件在 `$MEMEX_ROOT/wiki/public/plugins.json` 中声明 `"localConfig"` 字段：
-- `"required"` — 配置文件必须存在，否则插件实质上不工作；**在具体 wiki 的 BIOS 1-D 中列出并逐一创建**
+- `"required"` — 配置文件必须存在，否则插件实质上不工作；**在具体 wiki 的 BIOS 2-A 中列出并逐一创建**
 - `"optional"` — 有合理默认值，需定制时再创建
 - `"no"` — 不读取 localConfig，无需任何配置文件
 
 **具体 wiki 的 BIOS 操作指示：**
 
-> 执行以下命令查出当前所有 `required` 插件，在具体 wiki 的 BIOS.md 1-D 节逐一列出并创建 stub：
+> 执行以下命令查出当前所有 `required` 插件，在具体 wiki 的 BIOS.md 2-A 节逐一列出并创建 stub：
 > ```bash
 > node -e "
 > const p = JSON.parse(require('fs').readFileSync('$MEMEX_ROOT/wiki/public/plugins.json'));
@@ -230,7 +246,7 @@
 
 > 命名约定：`{id}.config.js`，由引擎以 `import('../local/config/' + id + '.config.js')` 动态加载。
 
-### 1-E 创建 About 页面
+### 2-B 创建 About 页面
 
 topnav 的「关于/About」链接指向 `#About`，若页面不存在则显示 404。
 在 `docs/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
@@ -292,12 +308,12 @@ description: One-line description
 > ⚠️ **创建后必须重建注册表**：`./wiki-daemon.sh start` 会自动重建 `pages.json` + `pages.lite.json`。
 > 这两个文件需要 commit 到 repo，线上静态部署才能找到页面。
 
-### 1-F 验证
+### 2-C 验证
 
 **本地验证：**
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
 - [ ] 确认页面正常渲染（空 Wiki，无报错）
-- [ ] 点击 topnav「关于」，确认 About 页面正常显示
+- [ ] 点击 topnav「关于/About」，确认 About 页面正常显示
 - [ ] 打开浏览器开发者工具 → Network，确认无非预期 404（`*.config.js` 的 404 正常，可忽略）
 
 **提交内容（线上部署前必做）：**
@@ -306,12 +322,6 @@ description: One-line description
 - [ ] 等待 Cloudflare Pages 部署完成，访问线上 URL 验证 About 页面可正常打开
 
 ---
-
-## Phase 2：环境验证
-
-- [ ] `$MEMEX_ROOT` 已指向 `~/memex`
-- [ ] `~/memex` symlink 有效
-- [ ] Git 仓库已克隆
 
 ## Phase 3：语料导入
 

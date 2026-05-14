@@ -164,6 +164,7 @@ article a.wikilink.broken { color: var(--link-broken); }
 article a.wikilink.self { color: var(--fg-muted); cursor: default; pointer-events: none; }
 
 .entity-tags { text-align: left; margin-top: .5em; }
+footer .entity-tags { text-align: center; }
 .tag-label { font-weight: 700; color: var(--fg-muted); font-size: .85em; font-family: var(--sans); }
 
 .infobox a { color: var(--link); text-decoration: none; }
@@ -847,12 +848,6 @@ body.is-home .reading-progress { display: none; }
   font-size: .9em;
 }
 .home-link:hover { text-decoration: underline; }
-.wiki-home .home-disclaimer {
-  text-align: center;
-  font-size: .8em;
-  color: var(--fg-muted);
-  margin-top: 2em;
-}
 
 .wiki-home .home-epigraph {
   margin: 2.5em auto 0;
