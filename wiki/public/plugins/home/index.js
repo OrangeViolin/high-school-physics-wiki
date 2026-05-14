@@ -114,10 +114,9 @@ function buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t = k => k) {
 }
 
 function renderBookCard({ label, subtitle, min, max }, pages) {
-  const chapNum = id => parseInt(id.replace(/\D/g, '')) || 0;
   const chapters = Object.entries(pages)
-    .filter(([id, m]) => m.type === 'chapter' && /^第\d+章/.test(id) && chapNum(id) >= min && chapNum(id) <= max)
-    .sort(([ia], [ib]) => chapNum(ia) - chapNum(ib));
+    .filter(([, m]) => m.type === 'chapter' && m.chapter != null && +m.chapter >= min && +m.chapter <= max)
+    .sort(([, a], [, b]) => +a.chapter - +b.chapter);
 
   const firstId = chapters[0]?.[0] ?? null;
   const href    = firstId ? `#${encodeURIComponent(firstId)}` : '#';
@@ -127,8 +126,10 @@ function renderBookCard({ label, subtitle, min, max }, pages) {
   ).join('');
 
   const chapListHtml = chapters.map(([id, m]) => {
-    const tip = m.description ? m.description.replace(/^第\d+章：?/, '') : '';
-    return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">第${chapNum(id)}章</a>`;
+    const n   = +m.chapter;
+    const lbl = /^第\d+章/.test(id) ? `第${n}章` : `Ch.${n}`;
+    const tip = (m.description || '').replace(/^第\d+章[：:]?\s*/, '');
+    return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">${lbl}</a>`;
   }).join('');
 
   const appendixHtml = APPENDIX_IDS.filter(id => pages[id]).map(id =>
