@@ -38,9 +38,9 @@
 
 ### 1-A 确认本地调试端口
 
-- [ ] 打开 `$MEMEX_ROOT/ref/common-ports.md`，查阅已占用端口和已分配 Wiki 端口表
+- [ ] 打开 `$MEMEX_ROOT/ref/spec/common-ports.md`，查阅已占用端口和已分配 Wiki 端口表
 - [ ] 根据 wiki 内容特点推荐一个有纪念意义的端口号，告知用户并等待确认
-- [ ] 用户确认后，将 `端口 | Wiki名 | 理由` 追加到 `common-ports.md` 的「已分配」表
+- [ ] 用户确认后，将 `端口 | Wiki名 | 理由` 追加到 `ref/spec/common-ports.md` 的「已分配」表
 
 ### 1-B 建立 docs/ 结构
 

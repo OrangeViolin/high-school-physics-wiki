@@ -421,98 +421,20 @@ git push
 
 ## 十二、插件 i18n 规范
 
-所有共享引擎插件（`wiki/public/plugins/` 及 `wiki/public/js/`）必须遵守以下 i18n 约定，确保英文 wiki 不会出现中文界面字符串。
+详见 **[ref/spec/i18n.md](ref/spec/i18n.md)**。
 
-### 12.1 字符串资源
+核心原则：所有共享引擎插件（`wiki/public/plugins/` 及 `wiki/public/js/`）不得硬编码任何语言的 UI 字符串，一律通过 `core.t(key)` 获取，确保英文 wiki 不出现中文界面字符串。
 
-- **所有** UI 文字必须通过 `core.t(key)` 获取，**禁止**在插件 JS 里硬编码任何语言的 UI 字符串。
-- 每个新 key 必须同时在 `plugins/i18n/strings.js` 的 `zh` 和 `en` 两个对象中添加。
-- 字符串 key 命名约定：`<插件前缀>_<含义>`，例如 `diff_title`、`want_submitting`。
+---
 
-```js
-// ✅ 正确
-const t = k => core.t?.(k) ?? k;
-btn.textContent = t('want_button');
+## 十三、命名规约
 
-// ❌ 禁止
-btn.textContent = '⭐ 想要此页面';
-```
+### 13.1 Butler → 管家
 
-### 12.2 传递 core / t 给辅助函数
+Butler（编辑自动化系统）在中文语境中一律称**管家**，禁止使用"但丁"。所有中文文档、日志、对话中引用时用"管家"。
 
-插件中的辅助函数如果生成 HTML，必须接收 `t`（或 `core`）作为参数，不能依赖模块级全局变量。
+英文语境或代码标识符中保留 `butler`（如 `logs/butler/`、`SKILL_W*` 文件、`--author butler`）。
 
-```js
-// ✅ 正确：t 作为参数传入
-function buildFilterBar(labels, pinyinInitial, t) { ... }
-
-// ❌ 禁止：在 init() 外部访问 core（模块级闭包除外）
-let _core;
-export default { init(core) { _core = core; } };
-```
-
-**注意先后顺序**：`const t = k => core.t?.(k) ?? k;` 必须在所有使用 `t` 的语句之前声明（`const` 存在时间死区，`use before declaration` 是静默 bug）。
-
-### 12.3 无法插值的字符串
-
-`strings.js` 不支持插值（占位符）。对于含变量的字符串，在插件内用 `core.lang` 条件判断：
-
-```js
-// 两种语言格式差异较大时
-const countText = core.lang === 'en'
-  ? `${n} page${n !== 1 ? 's' : ''}`
-  : `共 ${n} 个页面`;
-
-// BCE 年份
-const yr = core.lang === 'en' ? `${n} BCE` : `公元前 ${n} 年`;
-```
-
-### 12.4 排序 locale
-
-列表排序使用 `core.lang` 决定 locale，不硬写 `'zh'`：
-
-```js
-const locale = core.lang === 'en' ? 'en' : 'zh';
-entries.sort((a, b) => a.label.localeCompare(b.label, locale));
-```
-
-### 12.5 document.title
-
-所有 `document.title` 赋值必须使用 `core.siteName`，禁止硬编码 wiki 名称：
-
-```js
-// ✅ 正确
-document.title = `${label} · ${core.siteName}`;
-
-// ❌ 禁止
-document.title = `${label} · 人工智能简史 Wiki`;
-```
-
-### 12.6 插件清单双语 (plugins.json)
-
-`wiki/public/plugins.json` 中每个插件条目必须同时提供：
-
-| 字段 | 说明 |
-|------|------|
-| `name` | 中文名称 |
-| `name_en` | 英文名称 |
-| `description` | 中文描述（一句话） |
-| `description_en` | 英文描述（一句话） |
-
-`special.js` 的 `renderSpecialPlugins` 和 `renderSpecialAll` 根据 `core.lang` 自动选择正确字段。新增插件时必须同时填写四个字段。
-
-### 12.7 特殊页面描述 (SPECIAL_PAGES)
-
-`wiki/public/js/special.js` 中 `SPECIAL_PAGES` 数组每项需包含 `desc`（中文）和 `desc_en`（英文）两个字段。
-
-### 12.8 检查清单
-
-新增插件时，合并前必须确认：
-
-- [ ] 无硬编码中文 / 英文 UI 字符串（`grep "[一-鿿]" index.js` 只应出现注释）
-- [ ] 所有 `document.title` 使用 `core.siteName`
-- [ ] 所有 `document.getElementById('crumb')` 文字来自 `t()`
-- [ ] `strings.js` 新增所有用到的 key（中英双语）
-- [ ] `plugins.json` 填写 `name_en` / `description_en`
+---
 
 *本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*
