@@ -50,13 +50,14 @@
   python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .
   ```
 
-- [ ] **检查生成的保护规则** — 确认 deny 列表中包含以下三类 memex 路径：
+- [ ] **检查生成的保护规则** — 确认 deny 列表中包含三条宽泛 memex 路径拦截：
   ```json
-  "Bash(git -C \"$MEMEX_ROOT\"*)",
-  "Bash(git -C \"~/memex\"*)",
-  "Bash(git -C /home/baojie/work/knowledge/memex*)",
+  "Bash(*$MEMEX_ROOT*)",
+  "Bash(*~/memex*)",
+  "Bash(*/home/baojie/work/knowledge/memex*)",
   ```
-  这三条规则分别匹配通过环境变量、`~/memex` symlink、完整物理路径指向 memex 的 git 操作。
+  这三条规则分别通过环境变量、`~/memex` symlink、完整物理路径匹配，
+  **任何**引用 memex 路径的 Bash 命令都会被拒绝（包括 rm、cp、mv、重定向、git 等所有写操作）。
 
 - [ ] **确认 allow 列表满足需求** — 当前已预置常用命令：
   - git status / log / diff / show

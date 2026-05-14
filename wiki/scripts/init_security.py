@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""为新建 Wiki 初始化 .claude/settings.json，包含 memex 写入保护。
+
+用法:
+  python3 init_security.py <wiki_root> [--template ref/settings.template.json]
+
+功能:
+  1. 在 <wiki_root>/.claude/settings.json 中写入 allow/deny 规则
+  2. deny 规则包含 memex 路径保护，防止子 wiki 误写 memex 目录
+  3. 如果已有 settings.json，合并新增规则（不覆盖已有配置）
+"""
+
+import json
+import sys
+from pathlib import Path
+
+# 默认 deny 规则（所有 wiki 通用安全基线）
+DEFAULT_DENY = [
+    # --- Git 安全操作（禁止破坏性 git 命令）---
+    "Bash(git commit --amend*)",
+    "Bash(git commit --no-verify*)",
+    "Bash(git push --force*)",
+    "Bash(git push -f*)",
+    "Bash(git reset --hard*)",
+    "Bash(git checkout --*)",
+    "Bash(git restore*)",
+    "Bash(git add -A*)",
+    "Bash(git add .)",
+    "Bash(git add --all*)",
+
+    # --- Memex 写入保护（子 wiki 禁止操作 memex 仓库）---
+    # 宽泛拦截：任何引用 memex 路径的 Bash 命令均被阻止
+    # 通过 $MEMEX_ROOT 环境变量引用（大多数情况）
+    "Bash(*$MEMEX_ROOT*)",
+    # 通过 ~/memex symlink 引用
+    "Bash(*~/memex*)",
+    # 通过绝对路径引用
+    "Bash(*/home/baojie/work/knowledge/memex*)",
+    # 注：合法只读操作（共享脚本调用等）在 allow 列表中明确放行
+]
+
+# 默认 allow 规则（通用操作，各 wiki 按需扩展）
+DEFAULT_ALLOW = [
+    "Bash(git status)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "Bash(git show*)",
+    "Bash(git add wiki/public*)",
+    "Bash(python3 wiki/scripts/build_registry.py*)",
+    "Bash(bash wiki/scripts/wiki_commit.sh*)",
+    "Bash(bash wiki/scripts/publish.sh)",
+    "Bash(python3 wiki/scripts/butler/discover_wanted.py*)",
+    "Bash(python3 wiki/scripts/butler/corpus_search.py*)",
+    "Bash(python3 wiki/scripts/butler/record_action.py*)",
+    "Bash(cat wiki/logs/butler/*)",
+    # memex 共享脚本调用（只读执行，不写入 memex）
+    'Bash(python3 "$MEMEX_ROOT/wiki/scripts/add_page.py"*)',
+    'Bash(python3 "$MEMEX_ROOT/wiki/scripts/edit_page.py"*)',
+    'Bash(bash "$MEMEX_ROOT/wiki/wiki.sh"*)',
+]
+
+
+def merge_list(existing: list, defaults: list) -> list:
+    """合并已有列表与默认列表，保持顺序、去重。"""
+    seen = set(existing)
+    result = list(existing)
+    for item in defaults:
+        if item not in seen:
+            result.append(item)
+            seen.add(item)
+    return result
+
+
+def init_settings(wiki_root: Path, template_path: Path | None = None):
+    """初始化或更新 wiki 的 .claude/settings.json。"""
+    settings_file = wiki_root / ".claude" / "settings.json"
+    settings_file.parent.mkdir(parents=True, exist_ok=True)
+
+    # 加载已有配置（如果存在）
+    if settings_file.exists():
+        with open(settings_file) as f:
+            config = json.load(f)
+    elif template_path and template_path.exists():
+        with open(template_path) as f:
+            config = json.load(f)
+    else:
+        config = {}
+
+    # 确保 permissions 结构存在
+    perms = config.setdefault("permissions", {})
+    perms["deny"] = merge_list(perms.get("deny", []), DEFAULT_DENY)
+    perms["allow"] = merge_list(perms.get("allow", []), DEFAULT_ALLOW)
+
+    with open(settings_file, "w") as f:
+        json.dump(config, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    return settings_file
+
+
+def print_report(settings_file: Path):
+    """输出初始化报告。"""
+    print(f"✅ 安全配置已写入: {settings_file}")
+    print()
+    with open(settings_file) as f:
+        config = json.load(f)
+    deny = config.get("permissions", {}).get("deny", [])
+    memex_denies = [d for d in deny if any(
+        kw in d for kw in ["MEMEX_ROOT", "memex", "~/memex"]
+    )]
+    print(f"📋 Memex 保护规则: {len(memex_denies)} 条")
+    for d in memex_denies:
+        print(f"   🔒 {d}")
+    print(f"\n📋 总计 deny: {len(deny)} 条, allow: {len(config.get('permissions', {}).get('allow', []))} 条")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("用法: python3 init_security.py <wiki_root> [--template <path>]")
+        sys.exit(1)
+
+    wiki_root = Path(sys.argv[1]).resolve()
+    template_path = None
+    if "--template" in sys.argv:
+        idx = sys.argv.index("--template")
+        if idx + 1 < len(sys.argv):
+            template_path = Path(sys.argv[idx + 1])
+
+    if not wiki_root.is_dir():
+        print(f"❌ 目录不存在: {wiki_root}")
+        sys.exit(1)
+
+    settings_file = init_settings(wiki_root, template_path)
+    print_report(settings_file)
