@@ -25,6 +25,8 @@ export default {
 // ── 分类页 ────────────────────────────────────────────────────────────────────
 
 function renderCategory(core, kind, value, pinyinInitial) {
+  const t = k => core.t?.(k) ?? k;
+  const sortLocale = core.lang === 'en' ? 'en' : 'zh';
   const pages = core.registry.pages;
   const matches = [];
   for (const [pid, entry] of Object.entries(pages)) {
@@ -34,10 +36,8 @@ function renderCategory(core, kind, value, pinyinInitial) {
   matches.sort((a, b) => {
     const ra = a.total_refs || 0, rb = b.total_refs || 0;
     if (ra !== rb) return rb - ra;
-    return a.pid.localeCompare(b.pid, 'zh');
+    return a.pid.localeCompare(b.pid, sortLocale);
   });
-
-  const t = k => core.t?.(k) ?? k;
   const titleKind = kind === 'type' ? t('type_filter') : t('tag_filter');
   const displayValue = kind === 'type' ? (TYPE_LABELS[value] || value) : value;
 
@@ -92,11 +92,13 @@ function renderCategory(core, kind, value, pinyinInitial) {
 // ── AllPages 简单列表 ─────────────────────────────────────────────────────────
 
 function renderAllPagesList(core, pinyinInitial) {
+  const t2 = k => core.t?.(k) ?? k;
+  const sortLocale = core.lang === 'en' ? 'en' : 'zh';
   const pages = core.registry.pages;
   const entries = Object.entries(pages)
     .filter(([id]) => !id.startsWith('Special:'))
     .map(([id, p]) => ({ id, label: p.label || id, type: p.type || '' }))
-    .sort((a, b) => String(a.label).localeCompare(String(b.label), 'zh'));
+    .sort((a, b) => String(a.label).localeCompare(String(b.label), sortLocale));
 
   const itemsHtml = entries.map(p =>
     `<li data-alpha="${getPinyinInitial(p.label, pinyinInitial)}">
@@ -109,7 +111,6 @@ function renderAllPagesList(core, pinyinInitial) {
     ? buildFirstCharBarHtml(entries.map(e => e.label), pinyinInitial, t2) : '';
   const body = `<div class="category-filterable">${filterBar}<ol class="category-list">${itemsHtml}</ol></div>`;
 
-  const t2 = k => core.t?.(k) ?? k;
   const nAllLabel = core.lang === 'en'
     ? `${entries.length} page${entries.length !== 1 ? 's' : ''}`
     : `共 ${entries.length} 个页面`;
