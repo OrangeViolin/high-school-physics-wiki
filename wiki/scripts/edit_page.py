@@ -17,6 +17,8 @@
     - 新版 size < 旧版 size × 0.6 → 拒绝（退出码 4）
     - 退出码 2 可加 --allow-citation-edit 跳过（仅限去重/纠错）
     - 退出码 3/4 可加 --allow-shrink 跳过（仅限 redirect/merge）
+    - prose 段落含 ≥2 个 `——` → 拒绝（退出码 7，见 ref/散文质量强制规范.md）
+    - prose 段落超 200 字 → 拒绝（退出码 8，见 ref/散文质量强制规范.md）
 """
 from __future__ import annotations
 import argparse, re, subprocess, sys
@@ -29,9 +31,59 @@ REG    = ROOT / "wiki/scripts/build_registry.py"
 
 CITATION_SECTION = "## 原文引用"
 
+# 散文质量阈值（见 ref/散文质量强制规范.md）
+MAX_EMDASH_PER_PARA = 1      # 每段最多 1 个 ——
+MAX_PARA_LEN         = 200    # 每段最多 200 字
+
 
 def _has_citation(text: str) -> bool:
     return any(line.strip() == CITATION_SECTION for line in text.splitlines())
+
+
+# ── 散文质量检查 ──────────────────────────────────────────────────────────
+
+
+def _fix_em_dashes(text: str) -> str:
+    """自动修复：——这 → 。这 （安全替换，不影响合法用法）。"""
+    return re.sub(r"——([于是但这又而那])", r"。\1", text)
+
+
+def _check_emdash_density(text: str) -> None:
+    """硬拦截：prose 段落含 ≥MAX_EMDASH_PER_PARA+1 个 —— 则拒绝。"""
+    paras = re.split(r"\n\n+", text)
+    for i, para in enumerate(paras, 1):
+        stripped = para.strip()
+        if not stripped or stripped.startswith((">", "#", "|", "```", "---")):
+            continue
+        dashes = len(re.findall("——", para))
+        if dashes >= MAX_EMDASH_PER_PARA + 1:
+            preview = stripped[:80].replace("\n", " ")
+            print(
+                f"⛔ 散文质量拦截（退出码 7）：第 {i} 段含 {dashes} 个 ——\n"
+                f"   预览: {preview}…\n"
+                f"   详见 ref/散文质量强制规范.md",
+                file=sys.stderr,
+            )
+            sys.exit(7)
+
+
+def _check_para_length(text: str) -> None:
+    """硬拦截：prose 段落超 MAX_PARA_LEN 字则拒绝。"""
+    paras = re.split(r"\n\n+", text)
+    for i, para in enumerate(paras, 1):
+        stripped = para.strip()
+        if not stripped or stripped.startswith((">", "#", "|", "```", "---")):
+            continue
+        length = len(stripped)
+        if length > MAX_PARA_LEN:
+            preview = stripped[:80].replace("\n", " ")
+            print(
+                f"⛔ 散文质量拦截（退出码 8）：第 {i} 段 {length} 字（上限 {MAX_PARA_LEN}）\n"
+                f"   预览: {preview}…\n"
+                f"   详见 ref/散文质量强制规范.md",
+                file=sys.stderr,
+            )
+            sys.exit(8)
 
 
 def _rebuild_registry() -> None:
@@ -57,6 +109,8 @@ def main() -> None:
                     help="允许修改/删除原文引用节（去重/纠错专用）")
     ap.add_argument("--allow-shrink", action="store_true",
                     help="允许 frontmatter 丢失或内容大幅缩减（redirect/merge 专用）")
+    ap.add_argument("--allow-emdash", action="store_true",
+                    help="跳过破折号密度和段落长度检查（合法成对插入语等边缘情况）")
     ap.add_argument("--enrich", action="store_true",
                     help="追加模式：检查旧版 ## 节全部保留，禁止替换已有节")
     args = ap.parse_args()
@@ -135,6 +189,17 @@ def main() -> None:
             file=sys.stderr,
         )
         sys.exit(4)
+
+    # 散文质量自动修复 + 硬拦截（见 ref/散文质量强制规范.md）
+    new_content = _fix_em_dashes(new_content)
+    if not args.allow_emdash:
+        body = new_content
+        if body.lstrip().startswith("---"):
+            parts = body.split("---", 2)
+            if len(parts) >= 3:
+                body = parts[2]
+        _check_emdash_density(body)
+        _check_para_length(body)
 
     target.write_text(new_content, encoding="utf-8")
     print(f"✓ 更新 {target}")

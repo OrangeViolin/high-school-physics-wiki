@@ -37,7 +37,7 @@
 | PRJ | **Pr**o**j**ect | 6 | 项目管理（Issue、Git、CHANGELOG、成本统计） |
 | PRE | **Pre**processing | 11 | 数据库构建等原子预处理步骤（PRE1-11） |
 | QLT | **Qua****l**i**t**y | 11 | 质量审计 |
-| QUO | **Quo**tation | 19 | 引文标注（QUO1-19） |
+| QUO | **Quo**tation | 20 | 引文标注（QUO1-20） |
 | RCH | **e**n**R**i**ch** | 8 | 深化丰富（从 NEW 迁出） |
 | RSN | **Rea**so**n**ing | 5 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
 | REL | **Rel**ation | 5 | 关系构建（事件/人物/实体关系、SPO三元组） |
