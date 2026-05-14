@@ -5,222 +5,277 @@
       "entry": "plugins/i18n/index.js",
       "name": "国际化",
       "name_en": "Internationalization",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "required",
-      "localConfigKeys": ["defaultLang"],
-      "description": "多语言支持（zh / en）。挂载 core.t(key) / core.lang / core.setLang()；topnav 设置面板注入语言选择器。默认语言由 local/config/i18n.config.js 的 defaultLang 指定。",
-      "description_en": "Multi-language support (zh/en). Mounts core.t(key) / core.lang / core.setLang(); injects language selector into settings panel. Default language set in local/config/i18n.config.js."
+      "localConfigKeys": [
+        "defaultLang"
+      ],
+      "description_en": "Multi-language support (zh/en). Mounts core.t(key) / core.lang / core.setLang(); injects language selector into settings panel. Default language set in local/config/i18n.config.js.",
+      "description_zh": "多语言支持（zh / en）。挂载 core.t(key) / core.lang / core.setLang()；topnav 设置面板注入语言选择器。默认语言由 local/config/i18n.config.js 的 defaultLang 指定。",
+      "name_ja": "国際化",
+      "description_ja": "zh/en/ja 多言語対応。core.t(key) / core.lang / core.setLang() をマウント；設定パネルに言語セレクターを注入。"
     },
     {
       "id": "variable",
       "entry": "plugins/variable/index.js",
       "name": "模板变量",
       "name_en": "Template Variables",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "替换 MD 源中的 {{varName}} 占位符，变量定义见 local/config/variables.js",
-      "description_en": "Replaces {{varName}} placeholders in Markdown source; variables defined in local/config/variables.js"
+      "description_en": "Replaces {{varName}} placeholders in Markdown source; variables defined in local/config/variables.js",
+      "description_zh": "替换 MD 源中的 {{varName}} 占位符，变量定义见 local/config/variables.js。",
+      "name_ja": "テンプレート変数",
+      "description_ja": "MD ソース内の {{varName}} プレースホルダーを local/config/variables.js の定義で置換。"
     },
     {
       "id": "recent",
       "entry": "plugins/recent/index.js",
       "name": "修订历史",
       "name_en": "Revision History",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "Special:Recent 最近修订列表、单页修订历史、历史版本查看",
-      "description_en": "Special:Recent recent changes list, per-page revision history, historical version view"
+      "description_en": "Special:Recent recent changes list, per-page revision history, historical version view",
+      "description_zh": "Special:Recent 最近修订列表、单页修订历史、历史版本查看。",
+      "name_ja": "編集履歴",
+      "description_ja": "Special:Recent 最近の更新一覧・単ページ編集履歴・過去バージョン表示。"
     },
     {
       "id": "diff",
       "entry": "plugins/diff/index.js",
       "name": "版本差异",
       "name_en": "Diff Viewer",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "#?diff=<page>&rev=<id> 行级版本差异视图；优先读 recent.diff.jsonl，降级到 history/<page>.jsonl LCS 计算",
-      "description_en": "#?diff=<page>&rev=<id> line-level diff view; reads recent.diff.jsonl first, falls back to LCS from history/<page>.jsonl"
+      "description_en": "#?diff=<page>&rev=<id> line-level diff view; reads recent.diff.jsonl first, falls back to LCS from history/<page>.jsonl",
+      "description_zh": "#?diff=<page>&rev=<id> 行级版本差异视图；优先读 recent.diff.jsonl，降级到 history/<page>.jsonl LCS 计算。",
+      "name_ja": "差分ビューアー",
+      "description_ja": "#?diff=<page>&rev=<id> 行単位の差分表示；recent.diff.jsonl 優先、降格時は history/<page>.jsonl で LCS 計算。"
     },
     {
       "id": "browse",
       "entry": "plugins/browse/index.js",
       "name": "分面浏览器",
       "name_en": "Faceted Browser",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "Special:AllPages 与 Type/Tag 分类页的分面浏览界面；禁用后回退为简单 A-Z 列表",
-      "description_en": "Faceted browse UI for Special:AllPages and type/tag category pages; falls back to simple A-Z list if disabled"
+      "description_en": "Faceted browse UI for Special:AllPages and type/tag category pages; falls back to simple A-Z list if disabled",
+      "description_zh": "Special:AllPages 与 Type/Tag 分类页的分面浏览界面；禁用后回退为简单 A-Z 列表。",
+      "name_ja": "ファセットブラウザー",
+      "description_ja": "Special:AllPages と Type/Tag カテゴリページのファセット検索；無効時は単純な A–Z リストに降格。"
     },
     {
       "id": "sidebar",
       "entry": "plugins/sidebar/index.js",
       "name": "侧边栏",
       "name_en": "Sidebar",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "渲染页面右侧栏的图片区（sidebar-portrait）与坐标地图区（sidebar-map），并控制整体可见性",
-      "description_en": "Renders portrait image and coordinate map in right sidebar, controls overall visibility"
+      "description_en": "Renders portrait image and coordinate map in right sidebar, controls overall visibility",
+      "description_zh": "渲染页面右侧栏的图片区（sidebar-portrait）与坐标地图区（sidebar-map），并控制整体可见性。",
+      "name_ja": "サイドバー",
+      "description_ja": "ページ右サイドバーの画像エリア（sidebar-portrait）と座標マップエリア（sidebar-map）を描画し、全体の表示を制御。"
     },
     {
       "id": "bold-terms",
       "entry": "plugins/bold-terms/index.js",
       "name": "页名加粗",
       "name_en": "Bold Page Terms",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "监听 wiki:pageRendered，在正文中对当前页名和别名做 DOM 级加粗",
-      "description_en": "Bolds current page name and aliases in article body after rendering"
+      "description_en": "Bolds current page name and aliases in article body after rendering",
+      "description_zh": "监听 wiki:pageRendered，在正文中对当前页名和别名做 DOM 级加粗。",
+      "name_ja": "ページ名太字化",
+      "description_ja": "wiki:pageRendered をリッスンし、本文中の現在ページ名と別名を DOM レベルで太字化。"
     },
     {
       "id": "event-linkify",
       "entry": "plugins/event-linkify/index.js",
       "name": "事件页字段 Wikilink",
       "name_en": "Event Field Wikilink",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "required",
-      "localConfigKeys": ["LINKIFY_FIELDS"],
-      "description": "监听 wiki:pageRendered，将事件页正文中指定加粗字段的值自动转为 wikilink。LINKIFY_FIELDS 为空时插件不执行任何操作。",
-      "description_en": "Converts specified bold field values in event pages to wikilinks. No-op when LINKIFY_FIELDS is empty."
+      "localConfigKeys": [
+        "LINKIFY_FIELDS"
+      ],
+      "description_en": "Converts specified bold field values in event pages to wikilinks. No-op when LINKIFY_FIELDS is empty.",
+      "description_zh": "监听 wiki:pageRendered，将事件页正文中指定加粗字段的值自动转为 wikilink。LINKIFY_FIELDS 为空时插件不执行任何操作。",
+      "name_ja": "イベントフィールド Wikilink",
+      "description_ja": "wiki:pageRendered をリッスンし、イベントページ本文の指定太字フィールド値を自動的に wikilink に変換。"
     },
     {
       "id": "category",
       "entry": "plugins/category/index.js",
       "name": "分类页",
       "name_en": "Category Pages",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "optional",
-      "localConfigKeys": ["PINYIN_INITIAL"],
-      "description": "渲染 #?type= / #?tag= 分类页与 Special:AllPages 简单列表；拼音首字过滤（需 PINYIN_INITIAL 映射）",
-      "description_en": "Renders #?type= / #?tag= category pages and Special:AllPages list; first-letter filter (requires PINYIN_INITIAL)"
+      "localConfigKeys": [
+        "PINYIN_INITIAL"
+      ],
+      "description_en": "Renders #?type= / #?tag= category pages and Special:AllPages list; first-letter filter (requires PINYIN_INITIAL)",
+      "description_zh": "渲染 #?type= / #?tag= 分类页与 Special:AllPages 简单列表；拼音首字过滤（需 PINYIN_INITIAL 映射）。",
+      "name_ja": "カテゴリページ",
+      "description_ja": "#?type= / #?tag= カテゴリページと Special:AllPages の簡易リストを描画（拼音マッピングは PINYIN_INITIAL 設定が必要）。"
     },
     {
       "id": "page-footer",
       "entry": "plugins/page-footer/index.js",
       "name": "页面标签页脚",
       "name_en": "Page Tag Footer",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "通过 onAfterRender hook 在正文末尾注入类型标签与自由标签 footer",
-      "description_en": "Injects type and tag footer at end of article via onAfterRender hook"
+      "description_en": "Injects type and tag footer at end of article via onAfterRender hook",
+      "description_zh": "通过 onAfterRender hook 在正文末尾注入类型标签与自由标签 footer。",
+      "name_ja": "ページタグフッター",
+      "description_ja": "onAfterRender フックで本文末尾に種類タグと自由タグの footer を注入。"
     },
     {
       "id": "chapter",
       "entry": "plugins/chapter/index.js",
       "name": "章节阅读增强",
       "name_en": "Chapter Reading",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "optional",
-      "localConfigKeys": ["DEFAULT_BOOK_LABEL"],
-      "description": "章节页对话高亮、诗词检测、对话续段缩进、前后章导航；全页面阅读进度条",
-      "description_en": "Chapter dialogue highlighting, poem detection, prev/next chapter navigation; full-page reading progress bar"
+      "localConfigKeys": [
+        "DEFAULT_BOOK_LABEL"
+      ],
+      "description_en": "Chapter dialogue highlighting, poem detection, prev/next chapter navigation; full-page reading progress bar",
+      "description_zh": "章节页对话高亮、诗词检测、对话续段缩进、前后章导航；全页面阅读进度条。",
+      "name_ja": "章節読書支援",
+      "description_ja": "セリフハイライト・詩検出・会話継続インデント・前後章ナビ；全ページ読書進捗バー。"
     },
     {
       "id": "toc",
       "entry": "plugins/toc/index.js",
       "name": "页面目录",
       "name_en": "Table of Contents",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "从页面 h2/h3 自动生成左侧可折叠目录，含折叠按钮与 Scrollspy 高亮",
-      "description_en": "Auto-generates collapsible left-side TOC from h2/h3 headings, with toggle button and Scrollspy"
+      "description_en": "Auto-generates collapsible left-side TOC from h2/h3 headings, with toggle button and Scrollspy",
+      "description_zh": "从页面 h2/h3 自动生成左侧可折叠目录，含折叠按钮与 Scrollspy 高亮。",
+      "name_ja": "目次",
+      "description_ja": "ページの h2/h3 から折りたたみ可能な左サイドバー目次を自動生成；折りたたみボタンと Scrollspy ハイライト付き。"
     },
     {
       "id": "infobox",
       "entry": "plugins/infobox/index.js",
       "name": "信息框",
       "name_en": "Infobox",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "将 frontmatter 字段渲染为右侧信息框；字段标签与分组由 local/config/infobox.js 配置",
-      "description_en": "Renders frontmatter fields as right-side infobox; field labels and groups configured in local/config/infobox.js"
+      "description_en": "Renders frontmatter fields as right-side infobox; field labels and groups configured in local/config/infobox.js",
+      "description_zh": "将 frontmatter 字段渲染为右侧信息框；字段标签与分组由 local/config/infobox.js 配置。",
+      "name_ja": "情報ボックス",
+      "description_ja": "frontmatter フィールドを右側の情報ボックスに描画；フィールドラベルとグループは local/config/infobox.js で設定。"
     },
     {
       "id": "hero",
       "entry": "plugins/hero/index.js",
       "name": "首页英雄区",
       "name_en": "Hero Banner",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "optional",
-      "localConfigKeys": ["buildHeroBackground", "startHeroAnimation"],
-      "description": "首页标题、背景与搜索框外壳；文本内容由 local/config/hero.js 配置，背景/动画由 hero.config.js 提供",
-      "description_en": "Homepage title, background, and search box shell; text configured in local/config/hero.js"
+      "localConfigKeys": [
+        "buildHeroBackground",
+        "startHeroAnimation"
+      ],
+      "description_en": "Homepage title, background, and search box shell; text configured in local/config/hero.js",
+      "description_zh": "首页标题、背景与搜索框外壳；文本内容由 local/config/hero.js 配置，背景/动画由 hero.config.js 提供。",
+      "name_ja": "ヒーローバナー",
+      "description_ja": "ホームページのタイトル・背景・検索ボックス外枠；テキスト内容は local/config/hero.js で提供。"
     },
     {
       "id": "search",
       "entry": "plugins/search/index.js",
       "name": "首页搜索",
       "name_en": "Homepage Search",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "首页词条搜索与全文检索（FTS）；绑定 #wiki-search 输入框",
-      "description_en": "Homepage entry search and full-text search (FTS); binds to #wiki-search input"
+      "description_en": "Homepage entry search and full-text search (FTS); binds to #wiki-search input",
+      "description_zh": "首页词条搜索与全文检索（FTS）；绑定 #wiki-search 输入框。",
+      "name_ja": "ホームページ検索",
+      "description_ja": "ホームページの項目検索と全文検索（FTS）；#wiki-search 入力ボックスにバインド。"
     },
     {
       "id": "home",
       "entry": "plugins/home/index.js",
       "name": "首页渲染",
       "name_en": "Homepage Renderer",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "首页精选卡片、书籍章节导航、搜索入口渲染",
-      "description_en": "Homepage featured cards, book chapter navigation, search entry rendering"
+      "description_en": "Homepage featured cards, book chapter navigation, search entry rendering",
+      "description_zh": "首页精选卡片、书籍章节导航、搜索入口渲染。",
+      "name_ja": "ホームページ描画",
+      "description_ja": "ホームページの特集カード・書籍章節ナビ・検索エントリー描画。"
     },
     {
       "id": "autolink",
       "entry": "plugins/autolink/index.js",
       "name": "自动 Wikilink",
       "name_en": "Auto Wikilink",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "正文中出现的已知词条名自动转为 wikilink；默认关闭，可通过 topnav 按钮或 ?autolink=1 开启",
-      "description_en": "Auto-converts known page names in article body to wikilinks; off by default, enable via topnav or ?autolink=1"
+      "description_en": "Auto-converts known page names in article body to wikilinks; off by default, enable via topnav or ?autolink=1",
+      "description_zh": "正文中出现的已知词条名自动转为 wikilink；默认关闭，可通过 topnav 按钮或 ?autolink=1 开启。",
+      "name_ja": "自動 Wikilink",
+      "description_ja": "本文中に現れる既知の項目名を自動的に wikilink に変換；デフォルト無効、topnav ボタンまたは ?autolink=1 で有効化。"
     },
     {
       "id": "pn-citation",
       "entry": "plugins/pn-citation/index.js",
       "name": "PN 段落引文",
       "name_en": "PN Paragraph Citations",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "将 （NNN-PPP） 格式引文渲染为指向章节段落的链接；为原文段落注入锚点 id",
-      "description_en": "Renders (NNN-PPP) citations as links to chapter paragraphs; injects anchor IDs into source paragraphs"
+      "description_en": "Renders (NNN-PPP) citations as links to chapter paragraphs; injects anchor IDs into source paragraphs",
+      "description_zh": "将 （NNN-PPP） 格式引文渲染为指向章节段落的链接；为原文段落注入锚点 id。",
+      "name_ja": "PN 段落引用",
+      "description_ja": "（NNN-PPP）形式の引用を章節段落へのリンクに描画；原文段落にアンカー ID を注入。"
     },
     {
       "id": "footnote",
       "entry": "plugins/footnote/index.js",
       "name": "脚注",
       "name_en": "Footnotes",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "渲染 [^id] 内联引用与 [^id]: 定义",
-      "description_en": "Renders [^id] inline references and [^id]: definitions"
+      "description_en": "Renders [^id] inline references and [^id]: definitions",
+      "description_zh": "渲染 [^id] 内联引用与 [^id]: 定义。",
+      "name_ja": "脚注",
+      "description_ja": "[^id] インライン引用と [^id]: 定義を描画。"
     },
     {
       "id": "semantic-block",
       "entry": "plugins/semantic-block/index.js",
       "name": "语义块",
       "name_en": "Semantic Blocks",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "optional",
-      "localConfigKeys": ["INFOBOX_FIELD_MAP", "TYPE_VALUE_MAP", "META_FIELD_LABELS"],
-      "description": "处理页面中的 :::image 图片块、:::seealso 参见区块、:::infobox、:::meta、:::query 语义块",
-      "description_en": "Handles :::image, :::seealso, :::infobox, :::meta, :::query semantic blocks in pages"
+      "localConfigKeys": [
+        "INFOBOX_FIELD_MAP",
+        "TYPE_VALUE_MAP",
+        "META_FIELD_LABELS"
+      ],
+      "description_en": "Handles :::image, :::seealso, :::infobox, :::meta, :::query semantic blocks in pages",
+      "description_zh": "处理页面中的 :::image 图片块、:::seealso 参见区块、:::infobox、:::meta、:::query 语义块。",
+      "name_ja": "セマンティックブロック",
+      "description_ja": ":::image 画像ブロック・:::seealso 参照ブロック・:::meta・:::query セマンティックブロックを処理。"
     },
     {
       "id": "semantic-query",
@@ -229,110 +284,135 @@
       "name_en": "Semantic Query",
       "version": "1.1.0",
       "localConfig": "optional",
-      "localConfigKeys": ["QUERY_FIELD_LABELS", "QUERY_TYPE_LABELS", "NORMALIZERS", "KB_URL"],
-      "description": "::: query 块渲染；支持布尔过滤与 computed 表达式字段",
+      "localConfigKeys": [
+        "QUERY_FIELD_LABELS",
+        "QUERY_TYPE_LABELS",
+        "NORMALIZERS",
+        "KB_URL"
+      ],
       "description_en": "::: query block renderer; supports boolean filters and computed expression fields",
       "dependencies": [
         "semantic-block"
-      ]
+      ],
+      "description_zh": "::: query 块渲染；支持布尔过滤与 computed 表达式字段。",
+      "name_ja": "セマンティッククエリ",
+      "description_ja": "::: query ブロック描画；ブール絞り込みと computed 式フィールドをサポート。"
     },
     {
       "id": "backlinks",
       "entry": "plugins/backlinks/index.js",
       "name": "反向引用",
       "name_en": "Backlinks",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "在文章末尾注入「被以下页面引用」区块，数据来自 backlinks.json",
-      "description_en": "Injects 'Referenced by' section at end of article; data from backlinks.json"
+      "description_en": "Injects 'Referenced by' section at end of article; data from backlinks.json",
+      "description_zh": "在文章末尾注入「被以下页面引用」区块，数据来自 backlinks.json。",
+      "name_ja": "被参照ページ",
+      "description_ja": "記事末尾に「参照元ページ」セクションを注入；データは backlinks.json から取得。"
     },
     {
       "id": "sealso",
       "entry": "plugins/sealso/index.js",
       "name": "参见链接",
       "name_en": "See Also Links",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "根据 frontmatter seealso 字段，在页面底部自动注入「参见」区块",
-      "description_en": "Auto-injects 'See Also' section at bottom of page from frontmatter seealso field"
+      "description_en": "Auto-injects 'See Also' section at bottom of page from frontmatter seealso field",
+      "description_zh": "根据 frontmatter seealso 字段，在页面底部自动注入「参见」区块。",
+      "name_ja": "参照リンク",
+      "description_ja": "frontmatter の seealso フィールドに基づき、ページ下部に「関連項目」セクションを自動注入。"
     },
     {
       "id": "place-map",
       "entry": "plugins/place-map/index.js",
       "name": "地名地图",
       "name_en": "Place Map",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "地名页面 sidebar 中渲染 Leaflet 地图（需 frontmatter coords: [lon, lat]）",
-      "description_en": "Renders Leaflet map in sidebar for place pages (requires frontmatter coords: [lon, lat])"
+      "description_en": "Renders Leaflet map in sidebar for place pages (requires frontmatter coords: [lon, lat])",
+      "description_zh": "地名页面 sidebar 中渲染 Leaflet 地图（需 frontmatter coords: [lon, lat]）。",
+      "name_ja": "地名マップ",
+      "description_ja": "地名ページのサイドバーに Leaflet マップを描画（frontmatter に coords: [lon, lat] が必要）。"
     },
     {
       "id": "route-map",
       "entry": "plugins/route-map/index.js",
       "name": "路线地图",
       "name_en": "Route Map",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "::: route 块：将地点序列渲染为带箭头的 Leaflet 路线地图",
       "description_en": "::: route block: renders a sequence of places as an arrow-connected Leaflet route map",
       "dependencies": [
         "semantic-block"
-      ]
+      ],
+      "description_zh": "::: route 块：将地点序列渲染为带箭头的 Leaflet 路线地图。",
+      "name_ja": "ルートマップ",
+      "description_ja": "::: route ブロック：地点の系列を矢印付き Leaflet ルートマップとして描画。"
     },
     {
       "id": "geomap",
       "entry": "plugins/geomap/index.js",
       "name": "地理概览地图",
       "name_en": "Geographic Overview Map",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "::: geomap 块：多地点图钉地图，适合分布等地理概览",
       "description_en": "::: geomap block: multi-place pin map for geographic distribution overviews",
       "dependencies": [
         "semantic-block"
-      ]
+      ],
+      "description_zh": "::: geomap 块：多地点图钉地图，适合分布等地理概览。",
+      "name_ja": "地理概観マップ",
+      "description_ja": "::: geomap ブロック：複数地点のピンマップ、分布などの地理概観に適している。"
     },
     {
       "id": "source-view",
       "entry": "plugins/source-view/index.js",
       "name": "源码查看",
       "name_en": "Source View",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "渲染 #?source=<page> 路由，展示页面 Markdown 源码",
-      "description_en": "Renders #?source=<page> route, displaying page Markdown source with syntax highlighting"
+      "description_en": "Renders #?source=<page> route, displaying page Markdown source with syntax highlighting",
+      "description_zh": "渲染 #?source=<page> 路由，展示页面 Markdown 源码。",
+      "name_ja": "ソース表示",
+      "description_ja": "#?source=<page> ルートを描画し、ページの Markdown ソースコードを表示。"
     },
     {
       "id": "want-button",
       "entry": "plugins/want-button/index.js",
       "name": "想要此页面",
       "name_en": "Want This Page",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "仅 localhost：在 404 页面注入「想要此页面」按钮，调用 /api/want",
-      "description_en": "Localhost only: injects 'Want this page' button on 404 pages, calls /api/want"
+      "description_en": "Localhost only: injects 'Want this page' button on 404 pages, calls /api/want",
+      "description_zh": "仅 localhost：在 404 页面注入「想要此页面」按钮，调用 /api/want。",
+      "name_ja": "欲しいページボタン",
+      "description_ja": "localhost 限定：404 ページに「このページが欲しい」ボタンを注入し、/api/want を呼び出す。"
     },
     {
       "id": "math",
       "entry": "plugins/math/index.js",
       "name": "KaTeX 数学公式",
       "name_en": "KaTeX Math",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "localConfig": "no",
-      "description": "渲染 $...$ 行内公式和 $$...$$ 块级公式（需联网加载 KaTeX CDN）",
-      "description_en": "Renders $...$ inline and $$...$$ block math formulas (requires KaTeX CDN)"
+      "description_en": "Renders $...$ inline and $$...$$ block math formulas (requires KaTeX CDN)",
+      "description_zh": "渲染 $...$ 行内公式和 $$...$$ 块级公式（需联网加载 KaTeX CDN）。",
+      "name_ja": "KaTeX 数式",
+      "description_ja": "$...$ インライン数式と $$...$$ ブロック数式を描画（KaTeX CDN のオンライン読み込みが必要）。"
     },
     {
       "id": "semantic-history",
       "entry": "plugins/semantic-history/index.js",
       "name": "语义历史",
       "name_en": "Semantic History",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "core": true,
       "localConfig": "no",
-      "description": "按类型/作者/变更类型/日期查询修订历史；Special:SemanticHistory",
-      "description_en": "Query revision history by type, author, change type, date; Special:SemanticHistory"
+      "description_en": "Query revision history by type, author, change type, date; Special:SemanticHistory",
+      "description_zh": "按类型/作者/变更类型/日期查询修订历史；Special:SemanticHistory。",
+      "name_ja": "セマンティック履歴",
+      "description_ja": "種類・編集者・変更種別・日付で編集履歴を検索；Special:SemanticHistory。"
     }
   ]
 }

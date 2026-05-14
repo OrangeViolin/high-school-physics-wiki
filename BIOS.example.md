@@ -23,7 +23,7 @@
   > - `types.js` 的类型标签
   > - `infobox.js` 的字段标签和分组名
   > - `hero.js` 的 TAGLINE、BOOK_META 文字
-  > - `home.js` 的 HOME_SECTIONS 标签和 DISCLAIMER
+  > - `home.js` 的 HOME_SECTIONS 标签
   > - `About.md` 正文
   >
   > 以上文件中所有**用户可见字符串**都必须用选定语言书写。
@@ -65,6 +65,7 @@
   - topnav 链接文字用 `data-i18n="key"` 标注，i18n 插件启动后自动替换
   - `lang` 属性（`<html lang="zh-CN">`）由 i18n 插件在运行时动态更新，无需手动改
   - 架构要点：`css/main.css`、`js/core.js`、`plugins/` 本地由 serve.js `--fallback` 透明提供；生产由 CDN 提供
+  - **⚠️ Footer 只保留一个**：`page-footer` 等引擎插件会在运行时向 `<footer>` 内注入分类标签。不要在此 `index.html` 中额外添加第二个 `<footer>`，否则页面底部会出现双 footer。
 
 ### 1-C 适配 wiki-daemon.sh
 
@@ -188,7 +189,8 @@
     { label: '重要人物', tag: null, type: 'person',  featuredOnly: false, limit: 6 },
   ];
   export const SKIP_TYPES = new Set(['chapter', 'list', 'overview']);
-  export const DISCLAIMER = '本 Wiki 基于《{{书名}}》整理，仅供学习研究使用。';
+  // ⚠️ DISCLAIMER 不再由引擎渲染（footer 已包含许可证文字）。
+  //   保留导出仅用于兼容，新项目可删除或留空。
   ```
   ```js
   // WIKI_LANG = en
@@ -200,7 +202,8 @@
     { label: 'Key People',    tag: null, type: 'person',  featuredOnly: false, limit: 6 },
   ];
   export const SKIP_TYPES = new Set(['chapter', 'list', 'overview']);
-  export const DISCLAIMER = 'This wiki is based on <em>{{Title}}</em>. For academic reference only.';
+  // ⚠️ DISCLAIMER is no longer rendered by the engine (the <footer> already contains license info).
+  //    Kept as export only for compatibility; new projects may delete or leave empty.
   ```
 
 - [ ] `docs/wiki/local/config/variables.js`：`VARIABLES`（无语言限制，按需填写）

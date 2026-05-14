@@ -6,7 +6,7 @@
 
 import { escapeHtml, TYPE_LABELS, hideSidebar } from '../../js/util.js';
 import { BOOK_META } from '@wiki/local/config/hero.js';
-import { CORE_FEATURED, PREFACE_IDS, APPENDIX_IDS, HOME_SECTIONS, SKIP_TYPES, DISCLAIMER } from '@wiki/local/config/home.js';
+import { CORE_FEATURED, PREFACE_IDS, APPENDIX_IDS, HOME_SECTIONS, SKIP_TYPES } from '@wiki/local/config/home.js';
 
 const QUALITY_RANK = { premium: 1000, featured: 500, standard: 100, basic: 10, stub: 0 };
 
@@ -51,7 +51,7 @@ export async function renderHome(core) {
     core.startHeroAnimation?.();
   }
 
-  document.getElementById('src-info').textContent = 'pages.json';
+  // src-info 由 renderer.js/mountStatusBar 管理
   document.getElementById('broken-info').textContent = '';
   core.bindHomeSearch?.(core);
 }
@@ -110,7 +110,7 @@ function buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t = k => k) {
       <a href="#${encodeURIComponent('Special:Recent')}"   class="home-link">${t('home_more_recent')}</a>
       <a href="#${encodeURIComponent('Special:Random')}"   class="home-link">${t('home_random')}</a>
     </nav>
-    <p class="home-disclaimer">${DISCLAIMER}</p>`;
+    `;
 }
 
 function renderBookCard({ label, subtitle, min, max }, pages) {
