@@ -1,6 +1,6 @@
 # atomic/ — 原子任务定义库
 
-> 共 278 个原子动作（统计于 2026-05-14 · general: 185, classical-chinese: 62, literary-fiction: 16, academic-text: 11, sci-fi: 4）
+> 共 280 个原子动作（统计于 2026-05-14 · general: 185, classical-chinese: 64, literary-fiction: 16, academic-text: 11, sci-fi: 4）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化原子动作定义。
 
@@ -25,7 +25,7 @@
 | FIX | **Fix** | 22 | 错误修复（FIX1-22） |
 | FLD | **F**ie**ld** | 8 | 字段/标签维护 |
 | HKP | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
-| IMG | **Im**a**g**e | 9 | 配图（IMG1-8） |
+| IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | KLG | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | LNK | **L**i**n**K | 18 | 链接管理 |
 | LNT | **L**i**n**t** | 5 | 格式检查（段落/标点/frontmatter/HTML/表格） |
@@ -208,6 +208,7 @@
 | IMG6-extract-corpus-portrait | 20 | 从书稿提取人物肖像注入（corpus 图片标记→person 词条 image 字段） | general | [shiji-kb] |
 | IMG7-batch-fetch-portrait | 3 | Wikimedia 人物肖像批量获取（英文名→Wikipedia API→image 字段） | general | [ai-history, general] |
 | IMG8-batch-image-quality | 15 | 批量插图质量修复 | general | [shiji-kb] |
+| IMG9-historical-map | 15 | 从历史地图集裁切地图截图（place/state 页面） | classical-chinese | [shiji-kb] |
 
 ### KLG · 知识库管驭
 
@@ -386,6 +387,7 @@
 | QUO17-full-prose-citation | 25 | 整篇散文/诏令全文引用（不截断，嵌套 blockquote+PN 标注） | general | [shiji-kb] |
 | QUO18-foreshadowing-track | 30 | 伏笔/互见发现标注 | general | [three-body] |
 | QUO19-genre-deep-annotation | 25 | 特殊文体深度解析 | literary-fiction | [three-body] |
+| QUO20-entity-citation-search | 30 | 基于实体标注的结构化引文检索 | classical-chinese | [shiji-kb] |
 
 ### RCH · 深化丰富
 

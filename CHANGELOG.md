@@ -18,6 +18,11 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `refactor` sidebar 插件传入 `core` 以支持 `t()` 翻译；wikilink 断链 tooltip 通过 `t('wl_unresolved')` 翻译
 - `refactor` chapter 插件 TOC 页 ID 从硬编码 `#目录` 改为 `localConfig.TOC_PAGE_ID` 可配置
 - `fix` 全面消除 `wiki/public/js/` 和 `plugins/` 中所有硬编码 UI 字符串（28 个文件）
+- `docs` CONSTITUTION.md 补充：pn/event_ids 独立规则（1.5）、`:::` 块空行规则（3.3）、单字禁链+消歧义后缀表（4.5）、五类链接禁忌（4.6）、历史人物必链（4.7）、frontmatter 页面类型总表/YAML 引号规则/项目特定字段（5.1-5.5）
+- `feat` 新增原子动作 IMG9-historical-map（历史地图裁切）+ QUO20-entity-citation-search（实体标注引文检索），移植对应脚本到 scripts/atomic/
+- `feat` 创建 templates/settings.json 作为新 wiki 权限模板
+- `feat` 记忆系统：汇总各 wiki memory 文件 → memex memory（multi_wiki_architecture + memory_sources）
+- `fix` 原子动作统计从 278 → 280，classical-chinese 从 62 → 64
 
 ## 2026-05-06
 
