@@ -5,15 +5,15 @@ import { escapeHtml } from './util.js';
 // 所有硬编码的 Special 页。新增 Special 页时只需在此添加一行。
 // renderSpecialAll 自动用这个列表生成 Special:All 索引。
 const SPECIAL_PAGES = [
-  { id: 'Special:Recent',          key: 'sp_recent',      desc: '最近修订记录（滚动窗口，最新 500 条）' },
-  { id: 'Special:AllPages',        key: 'sp_all_pages',   desc: '所有 wiki 页面的完整列表，支持分组切换' },
-  { id: 'Special:Statistics',      key: 'sp_statistics',  desc: '知识库统计：K 值增长曲线、质量分布、页面计数' },
-  { id: 'Special:Settings',        key: 'sp_settings',    desc: '用户设置' },
-  { id: 'Special:Plugins',         key: 'sp_plugins',     desc: '已安装插件列表' },
-  { id: 'Special:All',             key: 'sp_all',         desc: '所有特殊系统页面索引' },
-  { id: 'Special:Random',          key: 'sp_random',      desc: '随机跳转到一个非章节页面' },
-  { id: 'Special:Variables',       key: 'sp_variables',   desc: '所有可在页面中使用的 {{变量名}} 及其当前值' },
-  { id: 'Special:SemanticHistory', key: 'sp_sem_hist',    desc: '按页面类型、作者、变更类型、日期查询修订历史' },
+  { id: 'Special:Recent',          key: 'sp_recent',      desc: '最近修订记录（滚动窗口，最新 500 条）',           desc_en: 'Recent changes log (rolling window, latest 500)' },
+  { id: 'Special:AllPages',        key: 'sp_all_pages',   desc: '所有 wiki 页面的完整列表，支持分组切换',          desc_en: 'Complete list of all wiki pages, with grouping support' },
+  { id: 'Special:Statistics',      key: 'sp_statistics',  desc: '知识库统计：K 值增长曲线、质量分布、页面计数',    desc_en: 'Knowledge base stats: K-score growth, quality distribution, page count' },
+  { id: 'Special:Settings',        key: 'sp_settings',    desc: '用户设置',                                        desc_en: 'User settings' },
+  { id: 'Special:Plugins',         key: 'sp_plugins',     desc: '已安装插件列表',                                  desc_en: 'List of installed plugins' },
+  { id: 'Special:All',             key: 'sp_all',         desc: '所有特殊系统页面索引',                            desc_en: 'Index of all special system pages' },
+  { id: 'Special:Random',          key: 'sp_random',      desc: '随机跳转到一个非章节页面',                        desc_en: 'Jump to a random non-chapter page' },
+  { id: 'Special:Variables',       key: 'sp_variables',   desc: '所有可在页面中使用的 {{变量名}} 及其当前值',      desc_en: 'All {{variable}} template variables and their current values' },
+  { id: 'Special:SemanticHistory', key: 'sp_sem_hist',    desc: '按页面类型、作者、变更类型、日期查询修订历史',    desc_en: 'Query revision history by type, author, change type, and date' },
 ];
 
 function setPage(core, title, html) {
@@ -40,11 +40,13 @@ async function getPluginDefs(force = false) {
     const m = await r.json();
     _pluginDefs = (m.plugins || []).map(p =>
       typeof p === 'string'
-        ? { key: p, name: p, desc: '', corePlugin: false }
+        ? { key: p, name: p, name_en: p, desc: '', desc_en: '', corePlugin: false }
         : {
             key:        p.settings_key || p.id,
             name:       p.name || p.id,
+            name_en:    p.name_en || p.name || p.id,
             desc:       p.description || '',
+            desc_en:    p.description_en || p.description || '',
             id:         p.id,
             corePlugin: !!p.core,
           }
@@ -69,11 +71,12 @@ export async function renderSpecialPlugins(core) {
   const t = k => core.t?.(k) ?? k;
   const PLUGIN_DEFS = await getPluginDefs(true);
 
+  const en = core.lang === 'en';
   const makeRow = p => `<tr>
-    <td><strong>${escapeHtml(p.name)}</strong></td>
+    <td><strong>${escapeHtml(en ? p.name_en : p.name)}</strong></td>
     <td><small class="muted">${escapeHtml(p.id || p.key || '')}</small></td>
     <td>${p.corePlugin ? t('plugin_core_badge') : t('plugin_enabled_badge')}</td>
-    <td><small class="muted">${escapeHtml(p.desc)}</small></td>
+    <td><small class="muted">${escapeHtml(en ? p.desc_en : p.desc)}</small></td>
   </tr>`;
 
   const cols = `<th>${t('plugin_col_plugin')}</th><th>${t('plugin_col_id')}</th><th>${t('plugin_col_status')}</th><th>${t('plugin_col_desc')}</th>`;
@@ -124,7 +127,7 @@ export function renderSpecialAll(core) {
     return `<tr>
       <td><a href="#${encodeURIComponent(pid)}">${escapeHtml(pid)}</a></td>
       <td>${displayLabel}</td>
-      <td class="muted">${def ? escapeHtml(def.desc) : ''}</td>
+      <td class="muted">${def ? escapeHtml(core.lang === 'en' ? (def.desc_en || def.desc) : def.desc) : ''}</td>
     </tr>`;
   }).join('');
 
