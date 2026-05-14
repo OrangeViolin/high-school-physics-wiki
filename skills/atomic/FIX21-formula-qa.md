@@ -3,7 +3,8 @@ id: FIX21-formula-qa
 group: F
 wu: 15
 diff_limit: 每章 20 行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: F-P2
 ---

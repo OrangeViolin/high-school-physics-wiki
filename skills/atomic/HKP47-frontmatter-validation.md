@@ -3,7 +3,8 @@ id: HKP47-frontmatter-validation
 group: HKP
 wu: 15
 diff_limit: 每轮≤200页扫描，修复≤30页
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: three-body wiki批量新建词条后发现frontmatter字段缺失/类型错误（era字段值域外、born非整数等）；2026-04 schema校验实践
 ---

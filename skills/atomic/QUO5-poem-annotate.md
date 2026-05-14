@@ -3,7 +3,8 @@ id: QUO5-poem-annotate
 group: B
 wu: 25
 diff_limit: 25行
-sources: [honglou]
+sources: [three-body]
+scope: literary-fiction
 applicable: false
 ---
 

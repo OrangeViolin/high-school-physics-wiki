@@ -3,7 +3,8 @@ id: FIX9-quote-attribution-audit
 group: FIX
 wu: 40
 diff_limit: 每轮≤20条引文校验
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: three-body wiki 发现 Butler 生成的引文存在三类问题：PN 错误（引文在错误章节）、归因错误（话语归属错误人物）、虚构引文（语料中根本不存在）；需系统性校验；2026-04 实践
 ---

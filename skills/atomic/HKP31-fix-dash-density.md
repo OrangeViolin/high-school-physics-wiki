@@ -3,9 +3,10 @@ id: HKP31-fix-dash-density
 group: H
 wu: 20
 diff_limit: 每页≤30行变动
-sources: [honglou, ai-history, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 origin: 合并自 HKP31 + FIX6（2026-05）。HKP31 提供批量扫描，FIX6 提供语义精准替换，两者修复逻辑完全相同，统一维护。
+scope: general
 ---
 
 # H31 fix-dash-density — 破折号滥用修复

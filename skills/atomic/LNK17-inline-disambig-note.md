@@ -2,7 +2,8 @@
 id: LNK17-inline-disambig-note
 wu: 20
 diff_limit: 每轮≤30处注入
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki 为同名历史人物添加行内消歧注"（按：通鉴另有...，非同一人。）"；解决同名异人在词条正文中造成的读者困惑；2026-05 实践
 ---
@@ -102,12 +103,12 @@ def generate_disambig_note(name: str, homonym_slugs: list, pages_json: dict) -> 
 5. 词条简介（description 字段）不注入（保持简洁）
 ```
 
-## ai-history 适用性
+## 消歧注适用场景
 
-此模式在 ai-history 中同样适用，例如：
-- 多个同名"约翰·麦卡锡"（人名冲突）
-- "图灵"作为人名和"图灵奖"概念的消歧
-- "香农"（信息论香农）与其他场合的区分
+此模式在多项目共存的 wiki 中同样适用，例如：
+- 多个同名人物（人名冲突）
+- 同一名称既指人物又指奖项/概念的消歧
+- 不同领域同名概念的区分
 
 ## WU 说明
 

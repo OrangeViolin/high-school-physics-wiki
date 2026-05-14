@@ -3,8 +3,9 @@ id: QUO4-enrich-original-quote
 group: B
 wu: 30
 diff_limit: 30行
-sources: [honglou, tongjian]
+sources: [honglou]
 applicable: true
+scope: general
 ---
 
 # B4 enrich-original-quote — 总结式 PN 升级为原文引文

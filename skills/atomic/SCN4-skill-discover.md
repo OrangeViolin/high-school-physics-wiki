@@ -3,7 +3,8 @@ id: SCN4-skill-discover
 group: D
 wu: 60
 diff_limit: queue.md 10行
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: false
 ---
 

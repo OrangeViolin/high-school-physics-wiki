@@ -3,7 +3,8 @@ id: PRE9-corpus-ocr-qa
 group: P
 wu: 40
 diff_limit: 每章≤20行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: P-P1
 ---

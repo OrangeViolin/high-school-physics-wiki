@@ -3,8 +3,9 @@ id: QUO7-pn-format-lint
 group: B
 wu: 10
 diff_limit: 自动修复
-sources: [ai-history, honglou, three-body, tongjian]
+sources: [three-body]
 applicable: true
+scope: general
 ---
 
 # QUO7 pn-format-lint — PN 引注格式全库巡检

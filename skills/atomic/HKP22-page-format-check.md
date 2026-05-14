@@ -4,6 +4,7 @@ group: H
 wu: 5
 diff_limit: 3行
 sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P1（每11轮）
 ---

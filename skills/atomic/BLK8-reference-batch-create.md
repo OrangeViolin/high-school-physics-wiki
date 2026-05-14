@@ -3,7 +3,8 @@ id: BLK8-reference-batch-create
 group: BLK
 wu: 500
 diff_limit: 每轮≤100篇建页
-sources: [ai-history]
+sources: [shiji-kb]
+scope: academic-text
 applicable: true
 origin: ai-history wiki refman.py解析书末参考文献章节批量建立type=reference页面；已建392页；含citation_type分类/BibTeX解析/slug冲突检测/butler队列生成；create-reference-page.md；2026-05 实践
 ---

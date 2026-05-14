@@ -3,7 +3,8 @@ id: SCN15-pn-accuracy-audit
 group: SCN
 wu: 30
 diff_limit: 每轮≤50个词条
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 审计词条"本书引用"节的PN引文是否准确对应corpus原文，验证段落编号对齐和引文文字匹配；2026-05 实践
 ---

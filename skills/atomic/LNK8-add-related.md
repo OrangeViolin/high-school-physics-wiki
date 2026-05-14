@@ -3,7 +3,8 @@ id: LNK8-add-related
 group: C
 wu: 10
 diff_limit: 5行
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P2
 ---

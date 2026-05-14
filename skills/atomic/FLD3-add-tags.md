@@ -2,9 +2,10 @@
 id: FLD3-add-tags
 wu: 5
 diff_limit: 1行
-sources: [three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # FLD3 add-tags — 补标签

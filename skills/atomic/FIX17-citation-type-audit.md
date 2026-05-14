@@ -3,7 +3,8 @@ id: FIX17-citation-type-audit
 group: FIX
 wu: 25
 diff_limit: 每轮全库扫描一次
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 修复refman.py将会议论文误标为arxiv/book章节误标等citation_type字段系统性错误；BibTeX字段优先级规则；2026-05 实践
 ---

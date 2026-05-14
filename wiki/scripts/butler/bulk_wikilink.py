@@ -2,6 +2,12 @@
 """
 bulk_wikilink.py — 为所有非章节页面自动添加 [[wikilink]]。
 
+数据依赖:
+  reads: wiki/public/pages/*.md — 所有非章节页面
+  reads: wiki/public/pages.json — 词条标签/别名注册表
+  writes: wiki/public/pages/*.md — 直接修改页面（通过 edit_page.py）
+  depends: wiki/scripts/edit_page.py — 写入接口
+
 对每个实体页面，扫描正文，将已知词条标签/别名（来自 pages.json）
 包裹为 [[wikilinks]]。
 

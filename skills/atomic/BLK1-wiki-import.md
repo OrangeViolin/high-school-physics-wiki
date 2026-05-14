@@ -3,8 +3,9 @@ id: BLK1-wiki-import
 group: E
 wu: 50
 diff_limit: batch 5页
-sources: [honglou, tongjian]
+sources: [honglou]
 applicable: partial
+scope: general
 ---
 
 # E1 wiki-import — 外部百科导入

@@ -2,7 +2,8 @@
 id: LNK15-alias-namespace-dedup
 wu: 25
 diff_limit: 每轮≤100页审计，冲突修复每轮≤10条
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: three-body wiki中短别名（如"叶""汪"）被多个页面注册，导致 wikilink 解析歧义；2026-04 alias冲突检测实践
 ---
@@ -30,7 +31,7 @@ wiki 内部链接通过别名解析（`[[叶]]` → `[[叶文洁]]`）。当多�
   "eto" → 地球三体组织 ✅（同一页面，允许）
 
 类型C：跨项目污染（多wiki合并时）
-  "威尔逊" → honglou的威尔逊 vs ai-history的威尔逊
+  "威尔逊" → 不同项目的同名人物（需加命名空间前缀）
 ```
 
 ## 审计脚本

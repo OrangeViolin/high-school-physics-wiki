@@ -3,9 +3,10 @@ id: HKP13-format-check
 group: H
 wu: 5
 diff_limit: 3行
-sources: [three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P1
+scope: general
 ---
 
 # HKP13 format-check — 基础格式修复

@@ -4,6 +4,7 @@ group: H
 wu: 5
 diff_limit: 每次≤5页
 sources: [shiji-kb]
+scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（永不物理删除wiki页面的软删除策略）
 ---

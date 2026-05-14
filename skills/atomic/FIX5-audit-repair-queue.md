@@ -4,6 +4,7 @@ group: R
 wu: 1
 diff_limit: 0行（只扫描不修改）
 sources: [shiji-kb]
+scope: general
 applicable: true
 trigger: 每11轮或手动触发
 ---

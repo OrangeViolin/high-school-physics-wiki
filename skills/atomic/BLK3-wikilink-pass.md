@@ -3,8 +3,9 @@ id: BLK3-wikilink-pass
 group: E
 wu: 50
 diff_limit: 每页≤20行
-sources: [honglou, tongjian]
+sources: [honglou]
 applicable: true
+scope: general
 ---
 
 # E3 wikilink-pass — 增量自动链接化

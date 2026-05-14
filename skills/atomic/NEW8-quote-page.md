@@ -3,9 +3,10 @@ id: NEW8-quote-page
 group: A
 wu: 60
 diff_limit: 每页≤40行
-sources: [three-body, ai-history, honglou]
+sources: [three-body]
 applicable: true
 origin: three-body 对话记录分析，2026-05（三体金句独立词条页建设经验）
+scope: general
 ---
 
 # A8 quote-page — 独立金句词条页
@@ -107,7 +108,7 @@ EOF
 - **不捏造引用背景**：说话人和语境必须来自 corpus 验证，不能靠模型知识猜测
 - **金句≠概念**：金句词条的 type 应为 `quote`（若 renderer 支持）或 `concept`，不是 `event`
 - **入队方式**：手动加入 queue.md P2，标注"金句页：XXX"
-- **honglou 参考**：B4 poem-annotate 解析诗词含义，NEW8 quote-page 解析金句意义，逻辑相似但对象不同
+- **参考**：诗词注析动作解析诗词含义与金句解析逻辑相似但对象不同，赏析方法可互参
 
 ## WU 说明
 

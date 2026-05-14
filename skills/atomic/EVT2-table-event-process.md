@@ -3,6 +3,7 @@ name: EVT2-table-event-process
 description: 十表专用事件处理——从古籍年表/世系表章节中提取事件，处理表格特有的结构化事件提取挑战。
 wu: 40
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # EVT2: 十表专用事件处理

@@ -3,6 +3,7 @@ name: COR7-classical-translate
 description: 文言白话翻译——将古籍文本按段落(PN)翻译为现代白话文，保持语义准确性和可读性。
 wu: 60
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # COR7: 文言白话翻译

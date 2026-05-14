@@ -2,9 +2,10 @@
 id: FLD5-single-char-disambig
 wu: 10
 diff_limit: 每页1行（id 重命名）+ 入链修复
-sources: [honglou, shiji-kb, ai-history]
+sources: [shiji-kb]
 applicable: true
 origin: honglou 对话记录分析，2026-05（45个单字页面批量消歧义改名经验）
+scope: general
 ---
 
 # FLD5 single-char-disambig — 单字页面消歧义改名
@@ -95,7 +96,7 @@ python3 wiki/scripts/build_registry.py
 
 ## 注意事项
 
-- **大多数无真实入链**：honglou 45 个单字页面中，实际只有约 2 个有真实入链，其余直接重命名即可
+- **大多数无真实入链**：大量单字页面中，实际只有少数有真实入链，其余直接重命名即可
 - **REDIRECT 页保留**：原单字 id 改为 REDIRECT，保证旧链接不失效
 - **批量但逐一确认**：每次处理 5-10 个，重建注册表后验证，避免批量错误难以回滚
 - **自动 wikify 后再运行**：在 BLK3/BLK4 大规模 wikify 后运行此动作，因为新 wikify 会暴露更多单字链接问题

@@ -2,7 +2,8 @@
 id: FLD1-update-description
 wu: 5
 diff_limit: 1行
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P2
 ---

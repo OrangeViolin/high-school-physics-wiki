@@ -3,7 +3,8 @@ id: BLK9-book-paper-tag-classify
 group: BLK
 wu: 50
 diff_limit: 每轮全库扫描一次
-sources: [ai-history]
+sources: [shiji-kb]
+scope: academic-text
 applicable: true
 origin: ai-history wiki 为type=reference词条批量分类书籍/论文标签，按citation_type字段推断，用于前端过滤和统计；2026-05 实践
 ---

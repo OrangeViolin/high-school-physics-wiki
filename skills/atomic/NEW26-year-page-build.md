@@ -3,7 +3,8 @@ id: NEW26-year-page-build
 group: NEW
 wu: 25
 diff_limit: 每轮≤10个年份页
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki type=year的年度进展页，含出生/逝世/事件/出版物四类:::query动态块+书中提及手写节；已建179个年份页；与tongjian的年份页（干支纪年，NEW18）完全不同；2026-05 实践
 ---

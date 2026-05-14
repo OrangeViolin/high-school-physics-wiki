@@ -3,9 +3,10 @@ id: HKP3-add-quote
 group: H
 wu: 20
 diff_limit: 10行
-sources: [three-body, shiji-kb, honglou, tongjian, ai-history]
+sources: [shiji-kb]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # HKP3 add-quote — 补引文（内务版）

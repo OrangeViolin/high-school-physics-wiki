@@ -3,7 +3,8 @@ id: NEW33-regime-page-build
 group: A
 wu: 25
 diff_limit: 每页+40行
-sources: [tongjian]
+sources: [shiji-kb]
+scope: classical-chinese
 applicable: true
 priority: A-P2
 ---

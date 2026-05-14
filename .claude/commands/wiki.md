@@ -1,5 +1,5 @@
 ---
-description: 一键发布 ai-history Wiki：publish.sh → git add site/ corpus/*.md → commit → push。明确授权自动 commit 和 push，覆盖 CLAUDE.md 限制。
+description: 一键发布 ai-history Wiki：publish.sh → git add site/ wiki/public corpus → commit（不自动 push）
 ---
 
 # /wiki — ai-history Wiki 一键发布
@@ -8,7 +8,7 @@ description: 一键发布 ai-history Wiki：publish.sh → git add site/ corpus/
 
 **此 command 明确授权以下操作，覆盖 CLAUDE.md 的通用限制**：
 - ✅ 自动执行 `git commit`（无需用户二次确认）
-- ✅ 自动执行 `git push`（无需用户二次确认）
+- ❌ 不自动 push（由用户手动推送）
 
 ## 执行步骤
 
@@ -46,14 +46,13 @@ git add site/ wiki/public corpus
 - 新增/更新/修复/删除 具体内容
 ```
 
-### Step 3 — Commit + Push
+### Step 3 — Commit（不自动 push）
 
 ```bash
 git commit -m "<生成的消息>"
-git push
 ```
 
-输出 commit hash 和 push 结果。
+输出 commit hash，提示用户手动 `git push`。
 
 ## 禁止事项
 
@@ -65,4 +64,5 @@ git push
 
 ```
 ✓ 发布完成：<commit hash> · <首行消息>
+⚠️ 未 push，手动执行 git push 以发布到 GitHub Pages
 ```

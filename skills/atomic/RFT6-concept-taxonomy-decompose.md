@@ -2,7 +2,8 @@
 id: RFT6-concept-taxonomy-decompose
 wu: 60
 diff_limit: 每轮≤1个主分类审计
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki 对concept/人物/事件等大类词条执行分类体系审计，识别内部异质子群，规划分类分解方案并输出CSV；驱动 HKP53 迁移和 NEW 系列新类型建立；2026-05 实践
 ---
@@ -133,15 +134,17 @@ def export_decompose_plan(audit_result: dict, page_type: str,
 子群规模 < 3：不建议独立类型，用 tags 处理
 ```
 
-## ai-history 中的典型分解案例
+## 典型分解案例
+
+以科技/学术百科为例（各项目按自身分类体系调整）：
 
 ```
 concept（总数~300）分解为：
-├── theory（~40）：神经网络理论、信息论、计算复杂度
-├── system（~50）：GPS、MYCIN、AlphaGo
-├── algorithm（~30）：反向传播、SGD、Transformer
-├── benchmark（~20）：ImageNet、MNIST、GLUE
-├── dataset（~15）：数据集类词条
+├── theory（~40）：核心理论类
+├── system（~50）：软件/硬件系统
+├── algorithm（~30）：算法类
+├── benchmark（~20）：基准测试
+├── dataset（~15）：数据集类
 └── concept（~145）：保留无法细分的概念
 ```
 

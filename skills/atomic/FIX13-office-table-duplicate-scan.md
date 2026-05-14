@@ -3,7 +3,8 @@ id: FIX13-office-table-duplicate-scan
 group: FIX
 wu: 35
 diff_limit: 每轮≤50个官职页诊断
-sources: [tongjian]
+sources: [shiji-kb]
+scope: classical-chinese
 applicable: true
 origin: tongjian wiki 诊断官职历任表中重复记录（同一人多次出现）和伪标题（误提取的非人名字符串）；含6种误提取模式识别；2026-05 实践
 ---

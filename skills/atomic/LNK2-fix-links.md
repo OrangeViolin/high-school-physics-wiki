@@ -3,8 +3,9 @@ id: LNK2-fix-links
 group: C
 wu: 10
 diff_limit: 5行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # C2 fix-links — 修复断链

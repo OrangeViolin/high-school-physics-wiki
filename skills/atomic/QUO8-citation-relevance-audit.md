@@ -3,7 +3,8 @@ id: QUO8-citation-relevance-audit
 group: B
 wu: 30
 diff_limit: 每页≤20行
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（引文选取不当导致质量问题的系统修复经验）
 ---

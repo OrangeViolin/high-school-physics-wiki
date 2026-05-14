@@ -2,16 +2,17 @@
 id: RFT3-segment-paragraphs
 wu: 200
 diff_limit: 每章≤50行拆分变动；禁止删减任何字符
-sources: [honglou, shiji-kb, tongjian]
+sources: [shiji-kb]
 applicable: false
 origin: honglou 对话记录分析，2026-05（120回章节段落切分经验）
+scope: general
 ---
 
 # RFT3 segment-paragraphs — 章节长段落语义切分
 
 **定义**：扫描原文章节页面，将超过阈值（≥ 300 字）的过长段落按语义边界切分为更短段落，提升阅读体验。**不新增 PN 编号，不删减任何字符。**
 
-> ai-history 当前不适用（无原文章节页面），收录为迁移参考。
+> 若无原文章节页面则不适用，收录为迁移参考。
 
 ## 与 HKP21-restructure-sections 的区别
 

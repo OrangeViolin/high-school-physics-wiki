@@ -3,7 +3,8 @@ id: PRE10-dialogue-visual-format
 group: P
 wu: 20
 diff_limit: 每章≤15行
-sources: [honglou]
+sources: [three-body]
+scope: literary-fiction
 applicable: true
 priority: P-P2
 ---

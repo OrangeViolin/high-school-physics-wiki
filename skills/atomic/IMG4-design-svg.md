@@ -3,8 +3,9 @@ id: IMG4-design-svg
 group: G
 wu: 5
 diff_limit: 1-2行 frontmatter + SVG文件
-sources: []
+sources: [shiji-kb]
 applicable: full
+scope: general
 ---
 
 # G4 design-svg — 为页面设计 SVG 配图

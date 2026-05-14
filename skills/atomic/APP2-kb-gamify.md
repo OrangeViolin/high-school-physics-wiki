@@ -3,6 +3,7 @@ name: APP2-kb-gamify
 description: 知识库游戏化——将知识库内容转化为游戏元素（知识→技能卡、事件→剧情、实体→角色）。
 wu: 120
 scope: general
+sources: [shiji-kb]
 ---
 
 # APP2: 知识库游戏化

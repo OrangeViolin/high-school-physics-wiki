@@ -3,7 +3,8 @@ id: HKP45-stale-lock-cleanup
 group: HKP
 wu: 20
 diff_limit: 基础设施层，不直接修改页面内容
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: false
 origin: three-body 多实例Butler运行中出现孤立轮号（实例崩溃后锁文件残留），导致页面被永久"占用"，需定期清理；2026-04 实践
 ---

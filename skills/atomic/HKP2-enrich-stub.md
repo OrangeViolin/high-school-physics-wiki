@@ -3,9 +3,10 @@ id: HKP2-enrich-stub
 group: H
 wu: 40
 diff_limit: 20行
-sources: [three-body, shiji-kb, honglou, tongjian, ai-history]
+sources: [shiji-kb]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # HKP2 enrich-stub — 存根补内容（内务版）

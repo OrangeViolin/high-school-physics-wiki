@@ -2,9 +2,10 @@
 id: LNK10-add-redirect
 wu: 5
 diff_limit: 新文件1行
-sources: [three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # LNK10 add-redirect — 建重定向页

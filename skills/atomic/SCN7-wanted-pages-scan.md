@@ -3,9 +3,10 @@ id: SCN7-wanted-pages-scan
 group: D
 wu: 30
 diff_limit: wanted_pages.json + queue.md ≤ 20行新增
-sources: [ai-history, honglou, shiji-kb, tongjian, three-body]
+sources: [shiji-kb]
 applicable: true
 origin: shiji-kb 对话记录分析，2026-05
+scope: general
 ---
 
 # D7 wanted-pages-scan — 红链频率扫描（WantedPages）
@@ -70,4 +71,4 @@ for item in data[:20]:
 
 ## 规律：批量操作的后效
 
-> shiji-kb 经验：BLK6（外链迁移）将 604 个文件的旧外链改成 wikilink 后，SCN7 扫描发现 `[[齐]]`（93 入链）、`[[楚]]`（84 入链）等立即跃升为高优候选——这是批量操作的自然"后效"，应标准化为 BLK 操作的收尾步骤。
+> 经验：BLK 批量操作（如外链迁移）将大量旧外链改成 wikilink 后，SCN7 扫描会发现高引用词条立即跃升为高优候选——这是批量操作的自然"后效"，应标准化为 BLK 操作的收尾步骤。

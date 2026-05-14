@@ -3,7 +3,8 @@ id: QUO6-pn-verify
 group: B
 wu: 15
 diff_limit: 1-5行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 ---
 

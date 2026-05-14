@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """
-发现被 wiki pages 引用但尚无页面的词条（broken wikilinks），按引用次数排序。
+discover_wanted.py — 发现被引用但无对应页面的词条（broken wikilinks）。
+
+数据依赖:
+  reads: wiki/public/pages/*.md — 扫描 [[wikilink]] 引用
+  reads: wiki/public/pages.json — 页面注册表
+  reads: 章节页面高频词（Phase 2 语料驱动）
+  writes: stdout（broken link 列表），不修改文件
 
 两阶段策略：
   Phase 1: 扫描所有 [[wikilink]] 找无对应页的 broken links（引用驱动）

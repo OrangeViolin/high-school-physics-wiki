@@ -4,6 +4,7 @@ group: D
 wu: 50
 diff_limit: queue.md 25行
 sources: [three-body]
+scope: literary-fiction
 applicable: partial
 ---
 
@@ -34,8 +35,8 @@ D1/D2 依赖工具统计或语料检索，D3 依赖**叙事记忆或主题判断
 
 ## 本项目适用性
 
-ai-history 可将此动作用于发现"AI 史上的关键时刻"词条，例如：
-- 达特茅斯会议的某具体时刻
-- 某次重大突破/失败（如 AI Winter 转折点）
+此动作适用于有"名场面"概念的叙事类 wiki。非叙事类项目（如学术/百科）可将此方法用于发现关键转折点词条，例如：
+- 重要历史时刻的具体事件
+- 某次重大突破/失败（如行业转折点）
 
 当 D1/D2 发现能力不足时，用 D3 补充。

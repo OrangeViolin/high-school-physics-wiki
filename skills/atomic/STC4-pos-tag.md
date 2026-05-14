@@ -3,6 +3,7 @@ name: STC4-pos-tag
 description: 词法分析/POS标注——为古籍文本进行字级词性标注，识别名词、动词、形容词等词性，辅助实体发现。
 wu: 60
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # STC4: 词法分析/POS标注

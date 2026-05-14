@@ -2,8 +2,9 @@
 id: FLD4-books-field
 wu: 5
 diff_limit: 1行
-sources: [three-body, honglou]
+sources: [three-body]
 applicable: false
+scope: literary-fiction
 ---
 
 # FLD4 books-field — 补出场书册字段
@@ -12,9 +13,9 @@ applicable: false
 
 ## ⚠️ 本项目不适用
 
-`books` 字段专为多卷本小说 wiki 设计（如三体三部曲、红楼梦）——记录词条出场于哪一卷。
+`books` 字段专为多卷本小说 wiki 设计——记录词条出场于哪一卷。
 
-ai-history wiki 不使用 `books` 字段，此动作不适用。
+若项目不使用 `books` 字段则此动作不适用。
 
 ## 参考（供多卷本 wiki）
 

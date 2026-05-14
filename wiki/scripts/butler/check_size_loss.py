@@ -2,6 +2,11 @@
 """
 check_size_loss.py — 原子操作后的字数损失审查。
 
+数据依赖:
+  reads: wiki/public/pages/<slug>.md — 当前页面内容
+  reads: git diff HEAD — 上一版本的页面内容
+  writes: stdout（JSON 结果），stderr（人类可读消息），不修改 wiki 文件
+
 比较页面最新版本与上一版本：
   - 关键节（## 参考文献 等）丢失：critical
   - 字数缩减 ≥ 阈值（默认 20%）：critical

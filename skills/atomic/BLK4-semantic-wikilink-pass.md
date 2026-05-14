@@ -3,7 +3,8 @@ id: BLK4-semantic-wikilink-pass
 group: E
 wu: 80
 diff_limit: 每页≤30行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 ---
 

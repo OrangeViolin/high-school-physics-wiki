@@ -4,6 +4,7 @@ group: A
 wu: 30
 diff_limit: 每页+50行
 sources: [three-body]
+scope: literary-fiction
 applicable: true
 priority: A-P2
 ---

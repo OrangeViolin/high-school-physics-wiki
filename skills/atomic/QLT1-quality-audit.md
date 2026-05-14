@@ -2,7 +2,8 @@
 id: QLT1-quality-audit
 wu: 100
 diff_limit: 0行（只产出报告）
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P3（每11轮）
 ---

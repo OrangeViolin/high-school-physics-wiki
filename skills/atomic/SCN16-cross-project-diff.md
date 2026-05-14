@@ -3,9 +3,10 @@ id: SCN16-cross-project-diff
 group: D
 wu: 30
 diff_limit: 报告最多 50 行
-sources: [ai-history, honglou]
+sources: [honglou]
 applicable: true
 priority: D-P1
+scope: general
 ---
 
 # SCN16 cross-project-diff — 跨项目全维度差异分析
@@ -27,7 +28,7 @@ priority: D-P1
 ## 执行步骤
 
 1. **遍历所有兄弟 wiki 项目**
-   - 确定项目列表（`ai-history`, `honglou`, `three-body` 等）
+   - 确定项目列表（根据实际管理的 wiki 项目集合）
    - 确认各项目路径可访问
 
 2. **对每个维度做 diff**
@@ -61,7 +62,7 @@ priority: D-P1
 ```
 SCN16 跨项目差异报告
 扫描日期：YYYY-MM-DD
-项目对比：ai-history vs honglou vs three-body vs shiji-kb
+项目对比：各 wiki 项目
 ─────────────────────────────────────────
 
 【critical】建议立即移植

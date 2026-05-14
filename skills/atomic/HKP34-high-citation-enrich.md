@@ -3,9 +3,10 @@ id: HKP34-high-citation-enrich
 group: H
 wu: 300
 diff_limit: 每页追加≤60行；并发时各 Agent 独立负责不同页面
-sources: [three-body, ai-history]
+sources: [three-body]
 applicable: true
 origin: three-body 对话记录分析，2026-05（被引用最多的24页并发深化到15000字节经验）
+scope: general
 ---
 
 # H34 high-citation-enrich — 高引用页面并发深化
@@ -113,7 +114,7 @@ done
 - **并发 Agent 不得同时处理相互引用的页面**：否则可能产生内容冲突（Agent A 写了对 Agent B 正在处理页面的新描述，B 未看到）
 - **每页独立 edit_page.py**：多 Agent 不共享文件，各自用完整新内容写入
 - **深化后需重建注册表**：`python3 wiki/scripts/build_registry.py`
-- **字节目标随项目调整**：three-body 用 15000B，其他项目可能不同，以 featured 门槛为准
+- **字节目标随项目调整**：以各项目的 featured 门槛字节数为准
 
 ## WU 说明
 

@@ -4,6 +4,7 @@ group: NEW
 wu: 35
 diff_limit: 每轮≤5个技术词条
 sources: [three-body]
+scope: sci-fi
 applicable: false
 origin: three-body wiki 中"二向箔""智子""水滴"等虚构科技词条需兼顾技术原理、叙事功能、宇宙学意义三个层次；普通 concept 页面结构不足以承载；2026-04 实践
 ---

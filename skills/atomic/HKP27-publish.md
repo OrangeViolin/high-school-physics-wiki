@@ -3,9 +3,10 @@ id: HKP27-publish
 group: H
 wu: 20
 diff_limit: git commit
-sources: [ai-history, shiji-kb, three-body]
+sources: [shiji-kb]
 applicable: true
 priority: H-P3（每17轮）
+scope: general
 ---
 
 # HKP27 publish — 发布 Wiki

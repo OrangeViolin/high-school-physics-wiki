@@ -3,7 +3,8 @@ id: PRE7-chapter-pn-assign
 group: PRE
 wu: 40
 diff_limit: 每轮≤1章标注
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 为corpus各章节首次分配[NNN-PPP]段落编号体系；含图片块/代码块/对话块特殊处理；连续性验证；docs/PN编号操作规范.md；2026-05 实践
 ---

@@ -3,7 +3,8 @@ id: MTD1-create-skill
 group: S
 wu: 120
 diff_limit: 80行
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: false
 ---
 

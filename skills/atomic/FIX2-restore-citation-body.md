@@ -4,6 +4,7 @@ group: R
 wu: 3
 diff_limit: 10-30行
 sources: [shiji-kb]
+scope: general
 applicable: true
 priority: P0
 ---

@@ -3,9 +3,10 @@ id: NEW5-poem-batch-create
 group: A
 wu: 150
 diff_limit: 每首诗页面≤60行
-sources: [honglou, shiji-kb, three-body]
+sources: [shiji-kb]
 applicable: false
 origin: honglou 对话记录分析，2026-05（好了歌/芦雪广联句批量建页经验）
+scope: literary-fiction
 ---
 
 # A5 poem-batch-create — 批量诗词页面建页
@@ -13,7 +14,7 @@ origin: honglou 对话记录分析，2026-05（好了歌/芦雪广联句批量�
 **定义**：系统性扫描原文，识别所有重要诗词并批量建立专属页面，每页包含诗词**全文**（非摘录）和精确 PN 范围。
 
 > 与 B3 add-poem 的区别：B3 是向**已有页面**追加诗词节；A5 是从 0 创建诗词**专属页面**。
-> ai-history 当前无大量诗词，不适用，收录为迁移参考。
+> 若无大量诗词内容则不适用，收录为迁移参考。
 
 ## 触发条件
 

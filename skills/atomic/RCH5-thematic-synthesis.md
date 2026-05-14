@@ -2,9 +2,10 @@
 id: RCH5-thematic-synthesis
 wu: 120
 diff_limit: 每页≤80行
-sources: [three-body, ai-history]
+sources: [three-body]
 applicable: true
 origin: three-body 对话记录分析，2026-05（纪元生活指南/跨册婚恋制度变迁综合页建设经验）
+scope: general
 ---
 
 # RCH5 thematic-synthesis — 跨章主题综合页

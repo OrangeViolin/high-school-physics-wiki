@@ -3,7 +3,8 @@ id: HKP48-evaluation-dedup-cache
 group: HKP
 wu: 30
 diff_limit: 基础设施层，不直接修改页面内容
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: false
 origin: three-body 多实例Butler中评估同一页面时产生重复 API 调用（5个实例各自对同一页面调用评估），通过共享缓存避免浪费；2026-04 实践
 ---

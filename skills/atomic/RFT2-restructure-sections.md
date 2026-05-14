@@ -2,9 +2,10 @@
 id: RFT2-restructure-sections
 wu: 40
 diff_limit: 全页重写（结构例外）
-sources: [honglou, tongjian]
+sources: [honglou]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # RFT2 restructure-sections — 章节重组

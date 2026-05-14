@@ -2,7 +2,8 @@
 id: CHK1-person-page-checklist
 wu: 20
 diff_limit: 15行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 ---
 

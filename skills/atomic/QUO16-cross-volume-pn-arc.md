@@ -3,7 +3,8 @@ id: QUO16-cross-volume-pn-arc
 group: QUO
 wu: 35
 diff_limit: 每轮≤5个人物的PN弧线规划
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: three-body wiki中跨三卷本的人物（如罗辑、云天明）在选取引文时需要形成叙事弧线而非随机散点；单卷引文无法体现人物成长；2026-04 实践
 ---

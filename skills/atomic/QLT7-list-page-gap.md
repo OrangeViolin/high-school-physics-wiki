@@ -2,7 +2,8 @@
 id: QLT7-list-page-gap
 wu: 20
 diff_limit: 每轮≤5个列表页审计
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: three-body 发现 type=list 页面中收录成员与实际已存在词条不同步（词条新建后未更新列表页）；2026-04 实践
 ---

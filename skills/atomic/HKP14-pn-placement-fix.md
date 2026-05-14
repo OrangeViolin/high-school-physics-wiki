@@ -3,7 +3,8 @@ id: HKP14-pn-placement-fix
 group: H
 wu: 15
 diff_limit: 5行
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P1
 ---

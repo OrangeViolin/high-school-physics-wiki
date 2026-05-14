@@ -4,6 +4,7 @@ group: G
 wu: 3
 diff_limit: 1-2行 frontmatter + 1行日志
 sources: [shiji-kb]
+scope: general
 applicable: partial
 ---
 

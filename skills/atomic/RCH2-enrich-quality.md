@@ -2,8 +2,9 @@
 id: RCH2-enrich-quality
 wu: 30
 diff_limit: 40行（升幅大时可放宽至60行）
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # RCH2 enrich-quality — 质量升档

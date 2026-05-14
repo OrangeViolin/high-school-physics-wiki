@@ -3,6 +3,7 @@ id: CRR5-entity-taxonomy-audit
 wu: 20
 diff_limit: 审计报告最多 30 行
 sources: [shiji-kb]
+scope: general
 applicable: true
 priority: R-P1
 ---

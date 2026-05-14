@@ -3,7 +3,8 @@ id: NEW12-character-taxonomy
 group: NEW
 wu: 100
 diff_limit: 每轮完成一个维度的分类
-sources: [honglou]
+sources: [three-body]
+scope: literary-fiction
 applicable: true
 origin: honglou 丫鬟体系精细分类实践；当单 tag 涵盖人物过多（>20）且内部差异显著时触发
 ---

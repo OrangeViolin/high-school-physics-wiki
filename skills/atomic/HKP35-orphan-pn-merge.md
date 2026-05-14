@@ -3,7 +3,8 @@ id: HKP35-orphan-pn-merge
 group: H
 wu: 15
 diff_limit: 每轮≤60处
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（批量修复227处独占行PN引注的经验）
 ---

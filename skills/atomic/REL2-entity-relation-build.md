@@ -3,6 +3,7 @@ name: REL2-entity-relation-build
 description: 实体关系构建——构建非人物实体之间的关系（地点/制度/事物间的关联），含SPO三元组。
 wu: 50
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # REL2: 实体关系构建

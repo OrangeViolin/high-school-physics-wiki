@@ -4,6 +4,7 @@ group: E
 wu: 200
 diff_limit: 每页≤80行；单次 ≤50页（超则分批）
 sources: [shiji-kb]
+scope: general
 applicable: false
 origin: shiji-kb 对话记录分析，2026-05（侯国页355页批量建页经验）
 ---

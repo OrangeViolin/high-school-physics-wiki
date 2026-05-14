@@ -3,9 +3,10 @@ id: LNK4-disambig-link-fix
 group: C
 wu: 15
 diff_limit: 每页≤5行
-sources: [shiji-kb, honglou, ai-history, tongjian]
+sources: [shiji-kb]
 applicable: true
 origin: shiji-kb 对话记录分析，2026-05
+scope: general
 ---
 
 # C4 disambig-link-fix — 消歧义驱动的断链修复

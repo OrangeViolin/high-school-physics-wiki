@@ -3,7 +3,8 @@ id: AFF2-reference-affiliation-infer
 group: AFF
 wu: 80
 diff_limit: 每轮≤50篇推断
-sources: [ai-history]
+sources: [shiji-kb]
+scope: academic-text
 applicable: true
 origin: ai-history wiki 为521篇参考文献推断affiliation字段；五层优先级推断策略含时间线感知；affiliation_infer.py；affiliation_log.md；2026-05 实践
 ---

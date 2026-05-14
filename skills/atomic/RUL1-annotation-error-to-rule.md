@@ -4,6 +4,7 @@ group: U
 wu: 15
 diff_limit: 每轮≤5 条规则
 sources: [shiji-kb]
+scope: general
 applicable: true
 priority: U-P1
 ---
@@ -27,7 +28,7 @@ RUL1 是标注体系的"自愈"机制：每次修正错误都转化为预防同�
 1. **记录错误详情**：记录标注错误的类型、位置、错误描述
    ```
    错误类型: [边界错误/类型误标/遗漏/过度标注]
-   位置: corpus/shiji-kb/<章节>/tagged.md 第N行
+   位置: corpus/<project>/<chapter>/tagged.md 第N行
    错误描述: [详细说明]
    修正方式: [如何修正的]
    ```

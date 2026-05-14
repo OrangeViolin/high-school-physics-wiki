@@ -4,6 +4,7 @@ group: PRE
 wu: 50
 diff_limit: 输出文件≤1个
 sources: [shiji-kb]
+scope: classical-chinese
 applicable: true
 origin: shiji-kb docs/reports/year_disambiguation_final_20260402.md + skills/SKILL_03g_时间实体消歧.md，2026-05（覆盖率从22.5%→76.87%的五层消歧经验）
 ---

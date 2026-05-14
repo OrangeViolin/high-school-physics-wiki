@@ -2,9 +2,10 @@
 id: RFT9-narrative-restructure
 wu: 50
 diff_limit: 全页重写（重组例外）
-sources: [honglou, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P1
+scope: general
 ---
 
 # RFT9 narrative-restructure — 段落/叙事逻辑深度重组

@@ -3,6 +3,7 @@ name: ONT2-bottom-up-taxonomy
 description: Bottom-Up概念分类树构建——从实例统计出发，归纳分类层次，动态调整颗粒度，生成分类树。
 wu: 80
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # ONT2: Bottom-Up概念分类树构建

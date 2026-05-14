@@ -3,7 +3,8 @@ id: QUO19-genre-deep-annotation
 group: Q
 wu: 25
 diff_limit: 每轮≤20篇
-sources: [honglou]
+sources: [three-body]
+scope: literary-fiction
 applicable: true
 priority: Q-P1
 ---

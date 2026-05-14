@@ -3,7 +3,8 @@ id: NEW15-dream-round-proposal
 group: NEW
 wu: 60
 diff_limit: 每次提案≤5个新原子动作
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: three-body Butler设计中的"梦境轮次"机制——每3次W5反思后，Butler回顾反思日志，发现重复困难并提案新原子动作；是Butler自我进化的核心路径；2026-04 实践
 ---

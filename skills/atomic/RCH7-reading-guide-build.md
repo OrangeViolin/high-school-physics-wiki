@@ -2,7 +2,8 @@
 id: RCH7-reading-guide-build
 wu: 80
 diff_limit: 每次创建1个导读体系
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 为《人工智能简史》构建"进阶阅读指南"子页体系，含主题方向页+枢纽索引页；2026-05 实践
 ---

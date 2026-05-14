@@ -3,6 +3,7 @@ name: KLG4-accuracy-evaluate
 description: 正确性评估——设计评估指标和抽样方法，系统验证知识库中实体/事件/关系等数据的准确性。
 wu: 50
 scope: general
+sources: [shiji-kb]
 ---
 
 # KLG4: 正确性评估

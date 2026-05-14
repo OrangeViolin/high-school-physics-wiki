@@ -3,9 +3,10 @@ id: NEW30-field-batch-populate
 group: A
 wu: 30
 diff_limit: 每轮≤50 页修改
-sources: [honglou, three-body]
+sources: [three-body]
 applicable: true
 priority: A-P1
+scope: general
 ---
 
 # A16 field-batch-populate — 实体字段批量参数化回填

@@ -3,9 +3,10 @@ id: CHK4-exhaustive-coverage-verify
 group: C
 wu: 20
 diff_limit: 审计报告最多 30 行
-sources: [tongjian, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: C-P1
+scope: general
 ---
 
 # CHK4 exhaustive-coverage-verify — 穷举覆盖验证

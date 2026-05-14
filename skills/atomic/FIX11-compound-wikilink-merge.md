@@ -3,7 +3,8 @@ id: FIX11-compound-wikilink-merge
 group: FIX
 wu: 40
 diff_limit: 每轮≤500处修复
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki H23修复[[地名]][[官名]]→[[地名官名]]（1341处），H24修复分裂复合词wikilink（2376处）；fix_compound_wikilinks.py；2026-05 实践
 ---

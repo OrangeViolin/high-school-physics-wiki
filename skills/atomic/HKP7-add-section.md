@@ -3,9 +3,10 @@ id: HKP7-add-section
 group: H
 wu: 20
 diff_limit: 15行
-sources: [three-body, honglou, tongjian]
+sources: [three-body]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # HKP7 add-section — 补必要节

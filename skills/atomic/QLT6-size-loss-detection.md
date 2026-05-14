@@ -2,7 +2,8 @@
 id: QLT6-size-loss-detection
 wu: 3
 diff_limit: 每次edit后必须执行（非可选）
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou SKILL_W4_Butler评估与检验.md 步骤0.5；enrich_quality 批量操作导致13页原文引文节丢失后固化为铁律
 ---
@@ -103,10 +104,7 @@ fi
 ```yaml
 # wiki/config/quality-gates.yaml
 critical_sections:
-  - 原文引文      # honglou
-  - 原文         # shiji
-  - 主要贡献     # ai-history person pages
-  - 主要著作     # ai-history person pages
+  - 原文引文      # 各项目按自身关键节名配置
 ```
 
 ## 已知陷阱

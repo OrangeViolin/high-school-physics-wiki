@@ -3,6 +3,7 @@ id: QLT5-scene-discover
 wu: 150
 diff_limit: 只写 queue.md
 sources: [three-body]
+scope: literary-fiction
 applicable: false
 ---
 

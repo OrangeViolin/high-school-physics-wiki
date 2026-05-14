@@ -2,9 +2,10 @@
 id: QLT3-coverage-scan
 wu: 200
 diff_limit: 只写 queue.md
-sources: [three-body, honglou, tongjian]
+sources: [three-body]
 applicable: true
 priority: H-P3（每37轮）
+scope: general
 ---
 
 # QLT3 coverage-scan — 语料覆盖扫描

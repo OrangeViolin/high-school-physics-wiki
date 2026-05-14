@@ -3,8 +3,9 @@ id: LNK3-add-alias
 group: C
 wu: 5
 diff_limit: 1行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # C3 add-alias — 加别名

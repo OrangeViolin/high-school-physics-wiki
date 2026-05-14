@@ -3,7 +3,8 @@ id: SCN10-category-exhaustive-discover
 group: D
 wu: 80
 diff_limit: queue.md ≤ 40行新增
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（穷举酒令/偈语/节日/灯谜等零命中类目的发现经验）
 ---
@@ -24,7 +25,7 @@ origin: honglou 对话记录全量分析，2026-05（穷举酒令/偈语/节日/
 
 - wiki 建设中期，主要词条已有，但感觉"某类内容完全没有"
 - 用户知道某一类型的词条（如"格言"、"名言"）在 wiki 中完全缺失
-- 专项类目普查（如：ai-history 中"里程碑事件"类是否全面？"失败实验"类是否有词条？）
+- 专项类目普查（如：某项目中"里程碑事件"类是否全面？"失败实验"类是否有词条？）
 
 ## 执行步骤
 
@@ -33,12 +34,12 @@ origin: honglou 对话记录全量分析，2026-05（穷举酒令/偈语/节日/
 与用户协作，先列出所有**可能的页面类别**，包括现有和缺失的：
 
 ```markdown
-ai-history 可能的类别：
+可能的类别（以学术/科技百科为例）：
 现有：person, concept, event, system, theory, chapter, organization, overview, list
 潜在缺失：
-- landmark (里程碑事件：ImageNet比赛、AlphaGo胜局等)
-- failure (著名失败案例：AI冬天、专家系统衰落等)
-- benchmark (基准测试：MNIST、GLUE、SQuAD等)
+- landmark (里程碑事件：重要比赛、突破性成果等)
+- failure (著名失败案例：行业冬天、技术衰落等)
+- benchmark (基准测试、评估标准等)
 - dataset (重要数据集)
 - quote (名言金句：Turing test定义、"数据胜过算法"等)
 - controversy (争议事件：AI伦理、偏见、Clippy等)

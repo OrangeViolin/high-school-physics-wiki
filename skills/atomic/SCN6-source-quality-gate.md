@@ -3,9 +3,10 @@ id: SCN6-source-quality-gate
 group: D
 wu: 5
 diff_limit: 仅写 skip 黑名单，不写 wiki 页面
-sources: [ai-history, honglou, shiji-kb, tongjian]
+sources: [shiji-kb]
 applicable: true
 origin: shiji-kb 对话记录分析，2026-05
+scope: general
 ---
 
 # D6 source-quality-gate — 入队前数据源质量门

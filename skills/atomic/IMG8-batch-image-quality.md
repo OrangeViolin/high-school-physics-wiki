@@ -4,6 +4,7 @@ group: I
 wu: 15
 diff_limit: 每轮≤20 图
 sources: [shiji-kb]
+scope: general
 applicable: true
 priority: I-P2
 ---

@@ -4,6 +4,7 @@ group: R
 wu: 30
 diff_limit: 每章标注≤30 处
 sources: [shiji-kb]
+scope: classical-chinese
 applicable: true
 priority: R-P1
 ---
@@ -32,7 +33,7 @@ priority: R-P1
 1. **扫描**：逐章扫描原文 tagged.md，识别成语、典故、修辞手法
    ```bash
    # 扫描目标章节
-   grep -n "成语\|典故\|比喻\|借代\|排比\|对仗" corpus/shiji-kb/<章节>/tagged.md
+   grep -n "成语\|典故\|比喻\|借代\|排比\|对仗" corpus/<project>/<chapter>/tagged.md
    ```
 2. **消歧义**：对古文与现代说法不一致的成语，统一为现代通行说法
    - "同归而殊涂" → "殊途同归"

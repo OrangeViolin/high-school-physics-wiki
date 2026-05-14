@@ -3,7 +3,8 @@ id: FIX16-wikilink-false-positive-purge
 group: FIX
 wu: 30
 diff_limit: 每轮≤3000处清除
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki bulk_wikilink.py产生2100+处误链（常见词/字母碎片/子串误配），批量清除+脚本黑名单修复；2026-05 实践
 ---

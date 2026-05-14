@@ -2,7 +2,8 @@
 id: FLD7-domain-field-backfill
 wu: 30
 diff_limit: 每轮≤100页回填
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki 批量为词条回填 cat/event_type/dynasty 等领域语义字段；解决早期词条缺失分类字段导致过滤/统计失效的问题；2026-05 实践
 ---

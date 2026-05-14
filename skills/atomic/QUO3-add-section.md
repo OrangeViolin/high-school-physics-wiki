@@ -3,8 +3,9 @@ id: QUO3-add-section
 group: B
 wu: 30
 diff_limit: 20行
-sources: [tongjian, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # B3 add-section — 补主题节

@@ -2,9 +2,10 @@
 id: RFT1-deduplicate
 wu: 50
 diff_limit: 合并后页面行数不定
-sources: [three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P1
+scope: general
 ---
 
 # RFT1 deduplicate — 去重合并

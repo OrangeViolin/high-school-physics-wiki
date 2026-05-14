@@ -3,6 +3,7 @@ name: KLG3-token-cost-optimize
 description: Token成本优化——分析LLM成本结构，优化提示词设计、减少冗余调用、实施缓存策略。
 wu: 30
 scope: general
+sources: [shiji-kb]
 ---
 
 # KLG3: Token成本优化

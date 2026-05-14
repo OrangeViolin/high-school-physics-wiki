@@ -3,7 +3,8 @@ id: PRE8-chapter-semantic-sectioning
 group: P
 wu: 50
 diff_limit: 每章≤30行新增
-sources: [tongjian]
+sources: [shiji-kb]
+scope: classical-chinese
 applicable: true
 priority: P-P1
 ---

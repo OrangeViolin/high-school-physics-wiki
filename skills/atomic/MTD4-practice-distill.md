@@ -3,9 +3,10 @@ id: MTD4-practice-distill
 group: M
 wu: 20
 diff_limit: 每轮≤5 个 memory/skill 更新
-sources: [three-body, shiji-kb, honglou]
+sources: [shiji-kb]
 applicable: true
 priority: M-P1
+scope: general
 ---
 
 # MTD4 practice-distill — 实践知识持续沉淀

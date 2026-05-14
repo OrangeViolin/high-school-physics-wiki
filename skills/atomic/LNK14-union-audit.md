@@ -3,6 +3,7 @@ id: LNK14-union-audit
 wu: 30
 diff_limit: 每轮≤10页
 sources: [shiji-kb]
+scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（发现23处REDIRECT前未完成内容并入的经验）
 ---

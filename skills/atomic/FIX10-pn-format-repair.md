@@ -3,7 +3,8 @@ id: FIX10-pn-format-repair
 group: FIX
 wu: 30
 diff_limit: 每轮≤200页扫描，修复≤100处
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki 发现83个文件中92处PN引注格式错误（顿号合并/斜线连接多个引注），批量修复为独立引注格式；fix_bad_pn.py；2026-05 实践
 ---

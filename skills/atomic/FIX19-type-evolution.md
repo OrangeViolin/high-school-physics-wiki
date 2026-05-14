@@ -3,9 +3,10 @@ id: FIX19-type-evolution
 group: F
 wu: 20
 diff_limit: 页面 type 字段批量修改
-sources: [three-body, tongjian, honglou]
+sources: [three-body]
 applicable: true
 priority: F-P1
+scope: general
 ---
 
 # FIX19 type-evolution — 类型体系演进式治理

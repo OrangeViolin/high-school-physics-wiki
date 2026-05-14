@@ -3,8 +3,9 @@ id: QUO1-add-quote
 group: B
 wu: 20
 diff_limit: 10行
-sources: [honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # B1 add-quote — 补原文引文块

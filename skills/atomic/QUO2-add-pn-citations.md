@@ -3,8 +3,9 @@ id: QUO2-add-pn-citations
 group: B
 wu: 15
 diff_limit: 8行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # B2 add-pn-citations — 补 PN 行内引注

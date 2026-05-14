@@ -3,8 +3,9 @@ id: SCN1-discover
 group: D
 wu: 50
 diff_limit: queue.md 10行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # D1 discover — 发现词条

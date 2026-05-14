@@ -3,6 +3,7 @@ name: KLG6-confidence-calibrate
 description: 置信度函数标定——设计通用的置信度评估函数，为知识库中的每条事实分配可信度分数。
 wu: 30
 scope: general
+sources: [shiji-kb]
 ---
 
 # KLG6: 置信度函数标定

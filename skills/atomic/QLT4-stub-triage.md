@@ -2,9 +2,10 @@
 id: QLT4-stub-triage
 wu: 30
 diff_limit: 只写 queue.md / housekeeping_queue.md
-sources: [ai-history, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P3（每37轮偏移）
+scope: general
 ---
 
 # QLT4 stub-triage — 存根优先级排序

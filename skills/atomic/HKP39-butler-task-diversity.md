@@ -4,6 +4,7 @@ group: H
 wu: 15
 diff_limit: butler配置≤30行
 sources: [shiji-kb]
+scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（butler任务类型连续占满执行槽的多样性修复经验）
 ---

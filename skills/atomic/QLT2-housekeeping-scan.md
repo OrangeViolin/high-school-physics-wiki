@@ -2,9 +2,10 @@
 id: QLT2-housekeeping-scan
 wu: 60
 diff_limit: 只写 housekeeping_queue.md
-sources: [ai-history, three-body, shiji-kb, honglou, tongjian]
+sources: [shiji-kb]
 applicable: true
 priority: H-P3（每11轮）
+scope: general
 ---
 
 # QLT2 housekeeping-scan — 全库健康扫描

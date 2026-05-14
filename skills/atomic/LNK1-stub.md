@@ -3,8 +3,9 @@ id: LNK1-stub
 group: C
 wu: 40
 diff_limit: 12行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # C1 stub — 建存根

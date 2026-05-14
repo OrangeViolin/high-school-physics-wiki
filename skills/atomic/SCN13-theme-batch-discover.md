@@ -3,7 +3,8 @@ id: SCN13-theme-batch-discover
 group: SCN
 wu: 100
 diff_limit: 每轮≤1个主题域（8-10个候选）
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki 以主题域（动植物/天文历法/经济/成语/器物）为单位穷举式扫描语料，批量发现并建立词条；系统性覆盖 discover 频率扫描无法触及的"领域完整性"；2026-05 实践
 ---

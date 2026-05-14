@@ -4,6 +4,7 @@ group: G
 wu: 5
 diff_limit: 3-4行 frontmatter
 sources: [shiji-kb]
+scope: general
 applicable: partial
 ---
 

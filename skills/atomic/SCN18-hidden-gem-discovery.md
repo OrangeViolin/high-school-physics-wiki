@@ -4,6 +4,7 @@ group: D
 wu: 20
 diff_limit: queue.md 10行
 sources: [three-body]
+scope: literary-fiction
 applicable: true
 priority: D-P2
 ---

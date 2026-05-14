@@ -2,7 +2,8 @@
 id: QLT9-editorial-quality-gate
 wu: 15
 diff_limit: 每页 5 行
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P2
 ---

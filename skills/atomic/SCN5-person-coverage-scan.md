@@ -5,6 +5,8 @@ wu: 30
 diff_limit: none
 sources: all
 applicable: true
+scope: general
+sources: [shiji-kb]
 ---
 
 # SCN5 person-coverage-scan — 人物未收录内容普查

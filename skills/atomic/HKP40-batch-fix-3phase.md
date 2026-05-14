@@ -4,6 +4,7 @@ group: H
 wu: 20
 diff_limit: 每轮≤100处自动修复
 sources: [shiji-kb]
+scope: general
 applicable: true
 origin: shiji-kb logs/reflection/entity_boundary_fix_log.md + SKILL_03f_实体边界错误综合反思.md，2026-05（75处边界错误从2处暴增到37.5倍的三阶段修复经验）
 ---

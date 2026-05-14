@@ -3,7 +3,8 @@ id: FIX6-cot-text-repair
 group: F
 wu: 40
 diff_limit: 每页≤30行
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（早期 butler 链式推理文字污染100+页经验）
 ---

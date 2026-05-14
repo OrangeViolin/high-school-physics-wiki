@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-在《人工智能简史》章节页面中搜索关键词，返回包含该词的段落（含 PN）。
+corpus_search.py — 在章节页面中搜索关键词，返回含该词的段落及 PN。
 
-PN 来自章节页面中已定义的 [NNN-PPP] 标记，不自行计算。
-
-章节文件：wiki/public/pages/第*.md
-PN 定义：[NNN-PPP] 段落文本（NNN=章节号，PPP=段号）
+数据依赖:
+  reads: wiki/public/pages/ 下的章节页面文件 (*.md)
+  reads: 页面中的 [NNN-PPP] PN 标记（由 PRE7 建立）
+  writes: stdout（搜索结果），不修改文件
 
 用法:
     python3 corpus_search.py "图灵" --max 10

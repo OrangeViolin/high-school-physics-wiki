@@ -4,6 +4,7 @@ group: E
 wu: 500
 diff_limit: 批量章节文件
 sources: [three-body]
+scope: sci-fi
 applicable: false
 ---
 

@@ -4,6 +4,7 @@ group: A
 wu: 25
 diff_limit: 每页+15行
 sources: [three-body]
+scope: sci-fi
 applicable: true
 priority: A-P2
 ---

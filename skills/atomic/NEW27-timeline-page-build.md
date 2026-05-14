@@ -3,7 +3,8 @@ id: NEW27-timeline-page-build
 group: NEW
 wu: 30
 diff_limit: 每轮≤3条时间线
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki type=timeline的技术领域发展时间线页；bullet+PN格式；已建28条技术领域时间线（神经网络/NLP/强化学习等）；2026-05 实践
 ---

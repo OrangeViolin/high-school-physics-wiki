@@ -3,9 +3,10 @@ id: BLK7-ext-person-import
 group: E
 wu: 60
 diff_limit: 每页≤50行
-sources: [honglou, ai-history]
+sources: [honglou]
 applicable: true
 origin: honglou 对话记录分析，2026-05（历史诗人/外延人物建页经验）
+scope: general
 ---
 
 # E7 ext-person-import — 外延引用人物建页

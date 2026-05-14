@@ -3,6 +3,7 @@ name: RSN2-surname-reason
 description: 姓氏推理——先秦人物姓/氏区分推理，"同姓"语义澄清，基于血缘和政治关系的姓氏考证。
 wu: 50
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # RSN2: 姓氏推理

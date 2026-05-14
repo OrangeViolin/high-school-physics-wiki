@@ -5,6 +5,8 @@ wu: 3
 diff_limit: none
 sources: chapter
 applicable: true
+scope: general
+sources: [shiji-kb]
 ---
 
 # PRE2 split-long-paragraph — 超长段落语义拆分

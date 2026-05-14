@@ -5,6 +5,8 @@ wu: 5
 diff_limit: none
 sources: all
 applicable: true
+scope: general
+sources: [shiji-kb]
 ---
 
 # PRE1 build-sentence-index — 句子库构建

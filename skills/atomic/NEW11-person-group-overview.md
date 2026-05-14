@@ -3,7 +3,8 @@ id: NEW11-person-group-overview
 group: NEW
 wu: 80
 diff_limit: 每轮≤2个群体页
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou 丫鬟体系、门客体系、金陵十二钗等人物群体总结页实践；当同类型人物页达到阈值时自动触发
 ---

@@ -3,7 +3,8 @@ id: AFF1-person-affiliation-backfill
 group: AFF
 wu: 200
 diff_limit: 每轮≤50人回填
-sources: [ai-history]
+sources: [shiji-kb]
+scope: academic-text
 applicable: true
 origin: ai-history wiki 批量为597个人物词条推断并回填affiliation字段；通过正文wikilink提取+职业语境过滤+外部搜索三路合并；affiliation_log.md追踪推断过程；2026-05 实践
 ---

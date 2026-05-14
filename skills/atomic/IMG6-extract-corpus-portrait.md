@@ -3,7 +3,8 @@ id: IMG6-extract-corpus-portrait
 group: IMG
 wu: 20
 diff_limit: 每轮≤10张图片
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 从corpus/人工智能简史3版定.md提取内嵌人物肖像（OCR后图片路径），注入对应person词条frontmatter；2026-05 实践
 ---
@@ -86,7 +87,7 @@ def extract_person_from_caption(caption: str) -> str | None:
 def inject_portrait_to_pages(
     portraits: list[dict],
     pages_json: dict,
-    image_base_url: str = '/ai-history/images/',
+    image_base_url: str = '/<project>/images/',  # 按项目配置覆盖
     dry_run: bool = True
 ) -> dict:
     """将识别的肖像注入对应 person 词条"""

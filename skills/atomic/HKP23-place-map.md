@@ -4,6 +4,7 @@ group: H
 wu: 10
 diff_limit: 3-4行 frontmatter + 1图
 sources: [shiji-kb]
+scope: classical-chinese
 applicable: false
 ---
 

@@ -2,8 +2,9 @@
 id: RCH1-enrich-page
 wu: 50
 diff_limit: 25行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # RCH1 enrich-page — 丰富页面内容

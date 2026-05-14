@@ -3,6 +3,7 @@ name: EVT3-event-date-review
 description: 事件年代审查——Agent驱动的年代正确性审查，发现事件年代推断中的错误并修正。
 wu: 40
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # EVT3: 事件年代审查

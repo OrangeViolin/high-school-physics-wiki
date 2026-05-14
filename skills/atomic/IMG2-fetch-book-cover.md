@@ -3,8 +3,9 @@ id: IMG2-fetch-book-cover
 group: G
 wu: 2
 diff_limit: 1-2行 frontmatter
-sources: [Open Library API, Google Books, Amazon]
+sources: [shiji-kb]
 applicable: full
+scope: general
 ---
 
 # G2 fetch-book-cover — 获取书籍封面

@@ -3,7 +3,8 @@ id: PRE6-corpus-linebreak-repair
 group: PRE
 wu: 15
 diff_limit: 每轮≤1章修复
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki corpus/人工智能简史3版定.md每章存在PDF排版换行产生的伪段落分割，需合并为正确自然段；wiki章节页同步修复；每章约10-19处；2026-05 实践
 ---

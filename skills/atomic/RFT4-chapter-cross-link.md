@@ -2,16 +2,17 @@
 id: RFT4-chapter-cross-link
 wu: 30
 diff_limit: 每章节页面追加≤15行
-sources: [honglou, shiji-kb, tongjian]
+sources: [shiji-kb]
 applicable: false
 origin: honglou 对话记录分析，2026-05（红楼梦120回互见法增强经验）
+scope: general
 ---
 
 # RFT4 chapter-cross-link — 章节互见法增强
 
 **定义**：在章节页面底部追加 `## 互见` 节，列出 4-5 条跨章节叙事关联，帮助读者串联情节脉络。灵感来自司马迁《史记》的"互见法"——同一人物或事件在不同篇章中分散出现，需要跨篇才能获得完整图景。
 
-> ai-history 当前无原文章节页面，不适用，收录为迁移参考。
+> 若无原文章节页面则不适用，收录为迁移参考。
 
 ## 与 HKP25-see-also 的区别
 

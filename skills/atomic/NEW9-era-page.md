@@ -4,6 +4,7 @@ group: NEW
 wu: 40
 diff_limit: 每轮≤3个纪元页
 sources: [three-body]
+scope: sci-fi
 applicable: false
 origin: three-body wiki 虚构宇宙时代体系（前三体纪元/危机纪元/威慑纪元/掩体纪元/广播纪元），需要独立页面承载纪元边界、重要事件、人物活跃期等信息；2026-04 实践
 ---

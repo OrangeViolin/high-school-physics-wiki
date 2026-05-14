@@ -3,7 +3,8 @@ id: SCN2-chapter-scan
 group: D
 wu: 120
 diff_limit: queue.md 若干行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 ---
 

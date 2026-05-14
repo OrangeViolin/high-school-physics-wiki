@@ -5,6 +5,7 @@ diff_limit: 每次计算当前快照
 sources: [ai-history, general]
 applicable: true
 origin: ai-history wiki K值（知识量）= 总词条数×平均质量得分×词条深度系数，用于跨版本比较wiki成熟度；2026-05 实践
+scope: general
 ---
 
 # QLT8 knowledge-k-metric — Wiki 知识量 K 值快照计算
@@ -106,7 +107,7 @@ def save_k_snapshot(k_data: dict, snapshots_file: str = 'docs/k-metric-history.j
     p.write_text(json.dumps(snapshots, ensure_ascii=False, indent=2))
 ```
 
-## 典型 K 值参考（ai-history wiki）
+## 典型 K 值参考
 
 | 时间 | N | Q̄ | D | K |
 |------|---|---|---|---|

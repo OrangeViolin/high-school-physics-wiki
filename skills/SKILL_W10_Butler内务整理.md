@@ -1,6 +1,6 @@
 ---
 name: skill-butler-10
-description: 人工智能简史 Wiki 内务整理调度框架——内务任务优先级、触发条件、健康度指标、队列格式；具体动作定义在 skills/atomic/ 目录（HKP 保留动作 + LNK/QLT/FLD/RFT 重分类动作）
+description: Wiki 内务整理调度框架——内务任务优先级、触发条件、健康度指标、队列格式；具体动作定义在 skills/atomic/ 目录（HKP 保留动作 + 各前缀重分类动作），新增原子动作自动纳入
 ---
 
 # SKILL W10: Butler 内务整理
@@ -34,7 +34,7 @@ cat skills/atomic/LNK2-fix-links.md
 cat skills/atomic/local/QLT2-housekeeping-scan.md 2>/dev/null
 ```
 
-当前内务动作覆盖 HKP13/HKP14/HKP20/HKP22/HKP31/HKP35/HKP40 等，按功能分类如下（完整定义见各动作文件）：
+当前内务动作覆盖 HKP13/HKP14/HKP20/HKP22/HKP31/HKP35/HKP40 + RCH8 等，按功能分类如下（完整定义见各动作文件，新增原子动作自动纳入）：
 
 ### 🔧 格式与结构
 
@@ -60,6 +60,7 @@ cat skills/atomic/local/QLT2-housekeeping-scan.md 2>/dev/null
 | HKP7-add-section | P2 | 补类型必要节（如 person 的"生平"节） |
 | LNK11-see-also | P2 | 详细参见增补 |
 | RCH1-enrich-page | P2 | stub 补内容，提升到 basic+ |
+| RCH8-chapter-overview | P2 | 章节概览表建设（scope: classical-chinese） |
 
 ### 🔗 链接与导航
 
@@ -102,7 +103,7 @@ cat skills/atomic/local/QLT2-housekeeping-scan.md 2>/dev/null
 | 层级 | 包含动作 |
 |------|---------|
 | **P1**（立即） | LNK2, HKP13, HKP14, RFT1, HKP22 |
-| **P2**（常规） | RCH1, HKP3, LNK3, LNK8, HKP7, LNK9, FLD1, FLD2, FLD3, LNK10, HKP20, RFT2, LNK11, LNK12 |
+| **P2**（常规） | RCH1, HKP3, LNK3, LNK8, HKP7, LNK9, FLD1, FLD2, FLD3, LNK10, HKP20, RFT2, LNK11, LNK12, RCH8 |
 | **P3**（周期） | QLT1, QLT2, QLT3, QLT4, HKP27 |
 
 ---

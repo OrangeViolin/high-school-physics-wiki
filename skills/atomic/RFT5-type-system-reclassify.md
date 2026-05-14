@@ -2,7 +2,8 @@
 id: RFT5-type-system-reclassify
 wu: 50
 diff_limit: 每轮≤5个新类型定义，≤50页迁移
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki reclassify_concepts.py将concept类型词条重分类为theory/system/method等细分类型；解决早期建库时类型体系不完整导致的粗分类问题；2026-05 实践
 ---
@@ -131,13 +132,15 @@ def validate_migration(pages_dir: str, pages_json: dict, migrated_slugs: list):
         assert slug in query_result, f'{slug} 迁移后未被 type={new_type} 查询命中'
 ```
 
-## ai-history 中的典型迁移
+## 典型迁移示例
+
+以学术/科技百科为例（各项目按自身分类体系调整）：
 
 ```
-concept → theory: 图灵完备性, 计算复杂度, P vs NP
-concept → system:  LISP解释器, GPS通用问题求解器, MYCIN
-concept → method:  反向传播算法, 蒙特卡洛树搜索, 梯度下降
-concept → movement: 联结主义, 符号主义, 神经网络热潮
+concept → theory: 完备性概念, 复杂度概念, 等价类概念
+concept → system:  解释器, 通用求解器, 专家系统
+concept → method:  学习算法, 搜索算法, 优化方法
+concept → movement: 学术思潮, 理论流派, 技术热潮
 ```
 
 ## WU 说明

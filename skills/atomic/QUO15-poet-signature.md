@@ -3,7 +3,8 @@ id: QUO15-poet-signature
 group: QUO
 wu: 25
 diff_limit: 每轮≤5位人物
-sources: [honglou]
+sources: [three-body]
+scope: literary-fiction
 applicable: false
 origin: honglou SKILL_W8_精品页建设方法论.md "跨回目互见搜索"；林黛玉、薛宝钗、贾探春等人物页面诗词风格分析实践
 ---

@@ -2,9 +2,10 @@
 id: FLD2-reclassify
 wu: 5
 diff_limit: 1行
-sources: [three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: H-P2
+scope: general
 ---
 
 # FLD2 reclassify — 修正类型

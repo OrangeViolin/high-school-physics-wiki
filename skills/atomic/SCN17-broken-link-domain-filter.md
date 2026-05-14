@@ -3,7 +3,8 @@ id: SCN17-broken-link-domain-filter
 group: D
 wu: 15
 diff_limit: queue.md 10行
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: D-P1
 ---

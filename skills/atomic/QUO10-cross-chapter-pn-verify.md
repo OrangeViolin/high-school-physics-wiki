@@ -3,7 +3,8 @@ id: QUO10-cross-chapter-pn-verify
 group: QUO
 wu: 20
 diff_limit: 每轮≤100条PN核验
-sources: [honglou]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: honglou SKILL_W10l_引文PN一致性.md + SKILL_W7_引文真实性核验.md 两层分工，跨章PN错对应问题频发
 ---
@@ -104,13 +105,13 @@ page    pn      quote_snippet   error_type  suggested_fix
 - `FABRICATED_QUOTE` → 用 LLM 替换引文为原文内容
 - `NEAR_MATCH` → 人工逐一判断
 
-## 与 W10l / W7 的分工（honglou 经验）
+## 与 QUO6/QUO7 / W7 的分工（honglou 经验）
 
 ```
-发现层（W10l）：页面中所有 PN 引注格式检查 → 产出 TSV 候选列表
-              ↓
+发现层（QUO6/QUO7）：页面中所有 PN 引注格式检查 → 产出 TSV 候选列表
+                  ↓
 核验层（QUO10）：对每条 PN-引文对做语义一致性检查 → 分类错误类型
-              ↓
+                  ↓
 修复层（W7）：WRONG_PN 改编号，FABRICATED 改引文内容
 ```
 

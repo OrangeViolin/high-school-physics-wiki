@@ -3,7 +3,8 @@ id: LNK7-book-title-wikilink
 group: LNK
 wu: 20
 diff_limit: 每轮≤30个词条
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 在词条正文中为书名/论文名添加wikilink（不嵌套已有人名链接），仅链接type=reference页面存在的标题；2026-05 实践
 ---

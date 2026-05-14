@@ -2,7 +2,8 @@
 id: RFT8-group-by-query-refactor
 wu: 20
 diff_limit: 每轮≤20个统计页
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 将统计页（type=overview/list）中的静态列表改造为::: query块+group_by模式，实现动态自更新；2026-05 实践
 ---

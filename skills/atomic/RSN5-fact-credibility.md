@@ -3,6 +3,7 @@ name: RSN5-fact-credibility
 description: 事实可信度评估——运用七大推理方法（医学/法律/动机/逻辑/沉默证据等）进行历史记载的可信度评估。
 wu: 80
 scope: classical-chinese
+sources: [shiji-kb]
 ---
 
 # RSN5: 事实可信度评估

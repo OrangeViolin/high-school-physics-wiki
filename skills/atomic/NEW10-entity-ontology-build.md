@@ -4,6 +4,7 @@ group: NEW
 wu: 100
 diff_limit: 每轮≤1个类型
 sources: [shiji-kb]
+scope: general
 applicable: true
 origin: shiji-kb skills/SKILL_06a_实体到本体.md，2026-05（人物本体10轮反思迭代经验，帝王类从437人→90人的准确率提升）
 ---

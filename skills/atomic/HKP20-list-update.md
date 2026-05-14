@@ -3,7 +3,8 @@ id: HKP20-list-update
 group: H
 wu: 30
 diff_limit: 5-10行
-sources: [three-body]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P2
 ---

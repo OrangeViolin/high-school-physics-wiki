@@ -3,7 +3,8 @@ id: MTD3-page-schema-template
 group: MTD
 wu: 45
 diff_limit: 每次反思≤3个新图式模板
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: tongjian wiki W9反思轮发现页面质量问题的系统性根因是图式模板缺失；建立细分类型图式积累机制，将高质量词条解构为可复用模板；2026-05 实践
 ---

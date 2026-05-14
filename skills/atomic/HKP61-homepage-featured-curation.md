@@ -3,7 +3,8 @@ id: HKP61-homepage-featured-curation
 group: H
 wu: 10
 diff_limit: 每轮 ≤10 页 frontmatter 修改
-sources: [tongjian]
+sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P2
 ---

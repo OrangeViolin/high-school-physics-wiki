@@ -3,9 +3,10 @@ id: FIX18-citation-content-audit
 group: F
 wu: 30
 diff_limit: 审计报告最多 20 行
-sources: [ai-history, shiji-kb, tongjian]
+sources: [shiji-kb]
 applicable: true
 priority: F-P0
+scope: general
 ---
 
 # FIX18 citation-content-audit — 引文语义级精确审计

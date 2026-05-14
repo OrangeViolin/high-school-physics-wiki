@@ -3,9 +3,10 @@ id: CHK3-content-boundary-audit
 group: C
 wu: 25
 diff_limit: 审计报告每页 5 行
-sources: [ai-history, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: C-P1
+scope: general
 ---
 
 # CHK3 content-boundary-audit — 内容边界/原创范围审计

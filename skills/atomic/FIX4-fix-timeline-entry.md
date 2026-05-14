@@ -4,6 +4,7 @@ group: R
 wu: 2
 diff_limit: 1-5行
 sources: [shiji-kb]
+scope: classical-chinese
 applicable: false
 ---
 

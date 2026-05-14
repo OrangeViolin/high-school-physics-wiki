@@ -3,9 +3,10 @@ id: FIX20-systematic-fix-loop
 group: F
 wu: 40
 diff_limit: 全页重建（修复场景例外）
-sources: [ai-history, honglou, shiji-kb]
+sources: [shiji-kb]
 applicable: true
 priority: F-P0
+scope: general
 ---
 
 # FIX20 systematic-fix-loop — 批量系统性修复闭环

@@ -3,6 +3,7 @@ id: LNK11-see-also
 wu: 5
 diff_limit: 5行
 sources: [shiji-kb]
+scope: general
 applicable: true
 priority: H-P2
 ---

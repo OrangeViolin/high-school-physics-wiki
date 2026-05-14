@@ -4,6 +4,7 @@ group: H
 wu: 10
 diff_limit: 每轮≤1个清单文件
 sources: [shiji-kb]
+scope: general
 applicable: true
 origin: shiji-kb logs/reflection/entity_boundary_reflection_2026-03-19.md §5"待进一步分析的模式"→entity_boundary_reflection_round3_2026-03-20.md §一"反思背景"，2026-05（第一轮的待审查清单驱动了第三轮的反思内容）
 ---

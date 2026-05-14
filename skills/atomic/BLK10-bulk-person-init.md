@@ -3,7 +3,8 @@ id: BLK10-bulk-person-init
 group: BLK
 wu: 100
 diff_limit: 每轮≤50个人物页
-sources: [ai-history]
+sources: [shiji-kb]
+scope: general
 applicable: true
 origin: ai-history wiki 从人名对照表批量初始化type=person词条（仅stub级，避免大量空白重复页），中英文名/生卒年/国籍/领域基础字段；2026-05 实践
 ---

@@ -3,8 +3,9 @@ id: NEW1-create-page
 group: A
 wu: 100
 diff_limit: 60行
-sources: [ai-history, honglou, tongjian, three-body, shiji-kb]
+sources: [shiji-kb]
 applicable: true
+scope: general
 ---
 
 # A1 create-page — 新建页面
