@@ -60,6 +60,7 @@ function setupReadingProgress() {
 // ── 前后章导航 ────────────────────────────────────────────────────────────────
 
 function injectChapterNav(core, pid, meta, defaultBookLabel) {
+  const t = k => core.t?.(k) ?? k;
   const pages = core.registry.pages;
   const book = meta.book;
   const siblings = Object.entries(pages)
@@ -74,10 +75,10 @@ function injectChapterNav(core, pid, meta, defaultBookLabel) {
 
   const prevHtml = prev
     ? `<a class="chapnav-prev" href="#${encodeURIComponent(prev[0])}">← ${escapeHtml(prev[1].label)}</a>`
-    : `<span class="chapnav-prev chapnav-disabled">← 已是第一章</span>`;
+    : `<span class="chapnav-prev chapnav-disabled">← ${t('chap_first')}</span>`;
   const nextHtml = next
     ? `<a class="chapnav-next" href="#${encodeURIComponent(next[0])}">${escapeHtml(next[1].label)} →</a>`
-    : `<span class="chapnav-next chapnav-disabled">已是最后一章 →</span>`;
+    : `<span class="chapnav-next chapnav-disabled">${t('chap_last')} →</span>`;
   const tocHtml = `<a class="chapnav-toc" href="#目录">↑ ${escapeHtml(bookLabel)}目录</a>`;
 
   const nav = document.createElement('nav');

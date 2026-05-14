@@ -121,6 +121,7 @@ function makeFTSSnippet(text, query, radius = 32) {
 // ── 绑定 ──────────────────────────────────────────────────────────────────────
 
 function bindHomeSearch(core) {
+  const t = k => core.t?.(k) ?? k;
   const input     = document.getElementById('wiki-search');
   if (!input) return;
   const resultsEl = document.getElementById('search-results');
@@ -144,11 +145,13 @@ function bindHomeSearch(core) {
         const hits = searchFTS(q, index);
         resultsEl.hidden = false;
         if (!hits.length) {
-          resultsEl.innerHTML = `<li class="search-empty">原文中没有匹配: "${escapeHtml(q)}"</li>`;
+          resultsEl.innerHTML = `<li class="search-empty">${t('search_no_fts_match')}: "${escapeHtml(q)}"</li>`;
           return;
         }
         resultsEl.innerHTML = hits.slice(0, 30).map(h => {
-          const chapLabel = h.chapterN <= 0 ? '前言' : '第' + h.chapterN + '章';
+          const chapLabel = h.chapterN <= 0
+            ? t('chap_preface')
+            : (core.lang === 'en' ? `Ch.${h.chapterN}` : `第${h.chapterN}章`);
           return `<li class="search-result-item fts-item">
             <a href="#${encodeURIComponent(h.chapterId)}?pn=${h.paraId}">
               <span class="fts-chap">${chapLabel}</span>
@@ -158,7 +161,7 @@ function bindHomeSearch(core) {
             </a>
           </li>`;
         }).join('') + (hits.length > 30
-          ? `<li class="search-result-item fts-all"><a href="search.html?q=${encodeURIComponent(q)}">查看全部 ${hits.length} 个结果 →</a></li>`
+          ? `<li class="search-result-item fts-all"><a href="search.html?q=${encodeURIComponent(q)}">${t('search_view_all')} (${hits.length})</a></li>`
           : '');
       });
       return;
@@ -167,13 +170,16 @@ function bindHomeSearch(core) {
     const matches = searchPages(q, core.registry);
     resultsEl.hidden = false;
     if (!matches.length) {
-      resultsEl.innerHTML = `<li class="search-empty">没有匹配: "${escapeHtml(q)}"</li>`;
+      resultsEl.innerHTML = `<li class="search-empty">${t('search_no_match')}: "${escapeHtml(q)}"</li>`;
       return;
     }
     resultsEl.innerHTML = matches.map(m => {
       const altHtml  = m.matched !== m.entry.label ? `<span class="match-alt">[${escapeHtml(m.matched)}]</span>` : '';
       const metaHtml = m.entry.total_refs != null
-        ? `<span class="match-meta">${m.entry.total_refs} 次 / ${m.entry.total_chapters ?? '-'} 篇</span>` : '';
+        ? `<span class="match-meta">${core.lang === 'en'
+            ? `${m.entry.total_refs}× / ${m.entry.total_chapters ?? '-'} ch`
+            : `${m.entry.total_refs} 次 / ${m.entry.total_chapters ?? '-'} 篇`
+          }</span>` : '';
       return `<li class="search-result-item">
         <a href="#${encodeURIComponent(m.pid)}">
           <span class="match-label">${escapeHtml(m.entry.label)}</span>${altHtml}${metaHtml}

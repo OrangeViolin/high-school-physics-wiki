@@ -168,9 +168,9 @@ export async function renderSpecialStatistics(core) {
   const premium = qc.premium ?? (latest ? latest.featured_count : '—');
 
   // SVG 折线图
-  const chartHtml = buildKChart(timeline);
-  const premiumChartHtml = buildPremiumChart(timeline);
-  const qualityStackHtml = buildQualityStackChart(timeline);
+  const chartHtml = buildKChart(timeline, t);
+  const premiumChartHtml = buildPremiumChart(timeline, t);
+  const qualityStackHtml = buildQualityStackChart(timeline, t);
 
   // 质量分布表格
   const QUALITY_TIERS = [
@@ -296,8 +296,8 @@ function _buildSvgBase(timeline, vals, color, yLabel, maxTickCount = 8) {
   return { W, H, PAD, cw, ch, xScale, yScale, points, areaClose, yTickHtml, xTickHtml, color };
 }
 
-function buildKChart(timeline) {
-  if (!timeline.length) return '<p class="muted">（暂无历史数据）</p>';
+function buildKChart(timeline, t) {
+  if (!timeline.length) return `<p class="muted">${t('stat_no_data')}</p>`;
 
   const vals = timeline.map(d => d.K);
   const { W, H, PAD, cw, ch, xScale, yScale, points, areaClose, yTickHtml, xTickHtml } = _buildSvgBase(timeline, vals, 'var(--accent)');
@@ -318,14 +318,14 @@ function buildKChart(timeline) {
   </div>`;
 }
 
-function buildPremiumChart(timeline) {
+function buildPremiumChart(timeline, t) {
   if (!timeline.length) return '';
 
   // 兼容旧快照（featured_count）和新快照（quality_counts.premium）
   const vals = timeline.map(d =>
     d.quality_counts ? (d.quality_counts.premium || 0) : (d.featured_count || 0)
   );
-  if (Math.max(...vals) === 0) return '<p class="muted">（暂无旗舰页历史数据）</p>';
+  if (Math.max(...vals) === 0) return `<p class="muted">${t('stat_no_premium_data')}</p>`;
 
   const color = 'rgba(159,122,234,1)';
   const { W, H, PAD, cw, ch, xScale, yScale, points, areaClose, yTickHtml, xTickHtml } = _buildSvgBase(timeline, vals, color);
@@ -354,19 +354,19 @@ function buildPremiumChart(timeline) {
 }
 
 /* 质量分布堆叠面积图 */
-function buildQualityStackChart(timeline) {
+function buildQualityStackChart(timeline, t) {
   // 只用有 quality_counts 的快照
   const data = timeline.filter(d => d.quality_counts);
   if (data.length < 2) {
-    return `<p class="muted">（质量分布历史数据积累中，目前 ${data.length} 条，至少需要 2 条）</p>`;
+    return `<p class="muted">${t('stat_no_data')} (${data.length}/2)</p>`;
   }
 
   const TIERS = [
-    { key: 'stub',     color: 'rgba(252,129,129,0.85)',  label: '存根' },
-    { key: 'basic',    color: 'rgba(251,211,141,0.85)',  label: '基础' },
-    { key: 'standard', color: 'rgba(104,211,145,0.85)', label: '标准' },
-    { key: 'featured', color: 'rgba(79,156,249,0.85)',  label: '精品' },
-    { key: 'premium',  color: 'rgba(159,122,234,1)',     label: '旗舰' },
+    { key: 'stub',     color: 'rgba(252,129,129,0.85)',  label: t('quality_stub') },
+    { key: 'basic',    color: 'rgba(251,211,141,0.85)',  label: t('quality_basic') },
+    { key: 'standard', color: 'rgba(104,211,145,0.85)', label: t('quality_standard') },
+    { key: 'featured', color: 'rgba(79,156,249,0.85)',  label: t('quality_featured') },
+    { key: 'premium',  color: 'rgba(159,122,234,1)',     label: t('quality_premium') },
   ];
 
   const W = 900, H = 320, PAD = { top: 28, right: 120, bottom: 48, left: 68 };

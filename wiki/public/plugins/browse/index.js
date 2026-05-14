@@ -22,23 +22,22 @@
 
 import { escapeHtml, TYPE_LABELS as GLOBAL_TYPE_LABELS, QUALITY_BADGE, hideSidebar } from '../../js/util.js';
 
-const DEFAULT_FACETS = [
-  { id: 'type',    title: '类型',    open: true  },
-  { id: 'tag',     title: '标签',    open: true,  minCount: 3, maxCount: 30 },
-  { id: 'quality', title: '内容质量', open: false },
-];
-
-const DEFAULT_QUALITY_LEVELS = [
-  ['premium',  '旗舰'],
-  ['featured', '精品'],
-  ['standard', '标准'],
-  ['basic',    '基础'],
-  ['stub',     '存根'],
-];
-
 export default {
   async init(core, cfg = {}) {
-    const TITLE          = cfg.TITLE          ?? (core.t?.('all_pages') ?? '全部页面');
+    const t = k => core.t?.(k) ?? k;
+    const DEFAULT_FACETS = [
+      { id: 'type',    title: t('type'),          open: true  },
+      { id: 'tag',     title: t('tags'),           open: true, minCount: 3, maxCount: 30 },
+      { id: 'quality', title: t('browse_quality'), open: false },
+    ];
+    const DEFAULT_QUALITY_LEVELS = [
+      ['premium',  t('quality_premium')],
+      ['featured', t('quality_featured')],
+      ['standard', t('quality_standard')],
+      ['basic',    t('quality_basic')],
+      ['stub',     t('quality_stub')],
+    ];
+    const TITLE          = cfg.TITLE          ?? t('all_pages');
     const PAGE_SIZE      = cfg.PAGE_SIZE      ?? 50;
     const FACETS         = cfg.FACETS         ?? DEFAULT_FACETS;
     const QUALITY_LEVELS = cfg.QUALITY_LEVELS ?? DEFAULT_QUALITY_LEVELS;
@@ -64,6 +63,7 @@ export default {
 // ── 分面浏览器主渲染 ─────────────────────────────────────────────────────────
 
 function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORDER, TYPE_LABELS }) {
+  const t = k => core.t?.(k) ?? k;
   const pages = core.registry.pages;
 
   const allEntries = Object.entries(pages)
@@ -269,18 +269,18 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     return `<div class="res-header">
         <span class="res-count">共 <strong>${total}</strong> 个页面${activeFilters ? ' · ' + activeFilters : ''}</span>
       </div>
-      <ul class="res-list">${items || '<li class="res-empty">无匹配结果</li>'}</ul>
+      <ul class="res-list">${items || `<li class="res-empty">${t('no_results')}</li>`}</ul>
       ${pagerHtml}`;
   }
 
   // ── 移动端过滤栏 ─────────────────────────────────────────────────
   function renderMobileFilters(s) {
-    const typeOptions = [`<option value="">全部类型</option>`]
+    const typeOptions = [`<option value="">${t('browse_all_types')}</option>`]
       .concat(orderedTypes.map(t =>
         `<option value="${escapeHtml(t)}"${s.types[0] === t ? ' selected' : ''}>${escapeHtml(TYPE_LABELS[t] || t)} (${typeCounts[t]})</option>`
       )).join('');
     const bookOptions = orderedBooks.length
-      ? [`<option value="">全部书册</option>`]
+      ? [`<option value="">${t('browse_all_volumes')}</option>`]
           .concat(orderedBooks.map(b =>
             `<option value="${escapeHtml(b)}"${s.books[0] === b ? ' selected' : ''}>${escapeHtml(b)} (${bookCounts[b]})</option>`
           )).join('')
@@ -329,7 +329,9 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     hideSidebar();
     document.getElementById('crumb').textContent = TITLE;
     document.title = `${TITLE} · ${document.title.split('·').pop().trim()}`;
-    document.getElementById('src-info').textContent = `共 ${allEntries.length} 页`;
+    document.getElementById('src-info').textContent = core.lang === 'en'
+      ? `${allEntries.length} pages`
+      : `共 ${allEntries.length} 页`;
     document.getElementById('broken-info').textContent = '';
     window.scrollTo(0, 0);
 

@@ -13,14 +13,14 @@ const DEFAULT_TYPE_LABELS = {
   concept: '概念', chapter: '章节', overview: '综述', list: '列表',
 };
 
-function renderBacklinks(backlinks, pid, TYPE_LABELS) {
+function renderBacklinks(backlinks, pid, TYPE_LABELS, t) {
   const entries = backlinks[pid];
   if (!entries || entries.length === 0) return '';
 
   // 按 type 分组
   const groups = {};
   for (const e of entries) {
-    const g = TYPE_LABELS[e.type] || e.type || '其他';
+    const g = TYPE_LABELS[e.type] || e.type || (t?.('bl_other') ?? '其他');
     (groups[g] || (groups[g] = [])).push(e);
   }
 
@@ -36,13 +36,14 @@ function renderBacklinks(backlinks, pid, TYPE_LABELS) {
 
   return `
 <section class="backlinks" id="backlinks">
-  <h2 class="bl-heading">被以下页面引用</h2>
+  <h2 class="bl-heading">${t?.('referenced_by') ?? '被以下页面引用'}</h2>
   <div class="bl-body">${groupHtml}</div>
 </section>`;
 }
 
 export default {
   async init(core, { TYPE_LABELS = DEFAULT_TYPE_LABELS } = {}) {
+    const t = k => core.t?.(k) ?? k;
     // ── onBoot: 加载 backlinks.json ──
     core.hooks.onBoot.add(async (c) => {
       try {
@@ -60,7 +61,7 @@ export default {
     // ── onAfterRender: 注入反向引用区块 ──
     core.hooks.onAfterRender.add((html, { pid }) => {
       if (!core.backlinks) return html;
-      const section = renderBacklinks(core.backlinks, pid, TYPE_LABELS);
+      const section = renderBacklinks(core.backlinks, pid, TYPE_LABELS, t);
       if (!section) return html;
       // 插入到文章末尾（historyLink 之前，如有的话）
       const historyMarker = '<p class="page-history-link">';

@@ -281,7 +281,7 @@ async function renderBodyRedirect(core, pid, meta, mdText, target) {
     : `<span class="broken-link">${escapeHtml(target)}</span>`;
   const notice = document.createElement('div');
   notice.className = 'redirect-notice';
-  notice.innerHTML = `<span class="redirect-arrow">⇒</span> 重定向至 ${targetLink}`;
+  notice.innerHTML = `<span class="redirect-arrow">⇒</span> ${core.t?.('redirect_to') ?? 'Redirect to'} ${targetLink}`;
   const article = document.getElementById('article');
   const h1 = article.querySelector('h1');
   if (h1) h1.after(notice); else article.prepend(notice);

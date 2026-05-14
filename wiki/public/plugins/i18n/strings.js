@@ -172,6 +172,48 @@ export const STRINGS = {
     diff_first_version:   '首个版本（无上版），全部显示为新增',
     diff_no_summary:      '（无）',
 
+    // ── browse ────────────────────────────────────────────────────────────────
+    browse_all_types:       '全部类型',
+    browse_all_volumes:     '全部书册',
+    browse_quality:         '内容质量',
+
+    // ── search ────────────────────────────────────────────────────────────────
+    search_no_match:        '没有匹配',
+    search_no_fts_match:    '原文中没有匹配',
+    search_view_all:        '查看全部结果 →',
+    chap_preface:           '前言',
+    chap_first:             '已是第一章',
+    chap_last:              '已是最后一章',
+
+    // ── semantic-history ─────────────────────────────────────────────────────
+    sh_major:               '重大',
+    sh_minor:               '轻微',
+    sh_no_results:          '无匹配修订。',
+    sh_prev_page:           '← 上页',
+    sh_next_page:           '下页 →',
+    sh_all_types:           '所有类型',
+    sh_all_authors:         '所有作者',
+    sh_all_changes:         '所有变更类型',
+    sh_any_scale:           '任意规模',
+    sh_filter:              '过滤',
+    sh_reset:               '重置',
+    sh_col_page:            '页面',
+    sh_col_change:          '变更类型',
+    sh_col_delta:           '大小变化',
+
+    // ── statistics empty states ───────────────────────────────────────────────
+    stat_no_data:           '（暂无历史数据）',
+    stat_no_premium_data:   '（暂无旗舰页历史数据）',
+
+    // ── backlinks / misc ──────────────────────────────────────────────────────
+    bl_other:               '其他',
+    bool_yes:               '是',
+    bool_no:                '否',
+    seealso_see:            '📖 详细参见',
+    collapse:               '折叠',
+    expand:                 '展开',
+    map_missing_coords:     '坐标缺失',
+
     // ── 目录 / 首字过滤 ───────────────────────────────────────────────────────
     toc_title:            '章节目录',
     firstchar_all:        '全',
@@ -351,6 +393,48 @@ export const STRINGS = {
     diff_prev_rev:        'Parent',
     diff_first_version:   'First version (no parent), all shown as added',
     diff_no_summary:      '(none)',
+
+    // ── browse ────────────────────────────────────────────────────────────────
+    browse_all_types:       'All types',
+    browse_all_volumes:     'All volumes',
+    browse_quality:         'Quality',
+
+    // ── search ────────────────────────────────────────────────────────────────
+    search_no_match:        'No match',
+    search_no_fts_match:    'No match in source',
+    search_view_all:        'View all results →',
+    chap_preface:           'Preface',
+    chap_first:             'First chapter',
+    chap_last:              'Last chapter',
+
+    // ── semantic-history ─────────────────────────────────────────────────────
+    sh_major:               'Major',
+    sh_minor:               'Minor',
+    sh_no_results:          'No matching revisions.',
+    sh_prev_page:           '← Prev',
+    sh_next_page:           'Next →',
+    sh_all_types:           'All types',
+    sh_all_authors:         'All authors',
+    sh_all_changes:         'All change types',
+    sh_any_scale:           'Any scale',
+    sh_filter:              'Filter',
+    sh_reset:               'Reset',
+    sh_col_page:            'Page',
+    sh_col_change:          'Change Type',
+    sh_col_delta:           'Size Change',
+
+    // ── statistics empty states ───────────────────────────────────────────────
+    stat_no_data:           'No historical data yet',
+    stat_no_premium_data:   'No premium page history yet',
+
+    // ── backlinks / misc ──────────────────────────────────────────────────────
+    bl_other:               'Other',
+    bool_yes:               'Yes',
+    bool_no:                'No',
+    seealso_see:            '📖 See also',
+    collapse:               'Collapse',
+    expand:                 'Expand',
+    map_missing_coords:     'Missing coordinates',
 
     // ── TOC / first-char filter ───────────────────────────────────────────────
     toc_title:            'Contents',

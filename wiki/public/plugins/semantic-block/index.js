@@ -69,7 +69,7 @@ function esc(s) {
 function fmtValue(key, v) {
   if (v == null) return '';
   if (Array.isArray(v)) return v.map(String).join(' · ');
-  if (typeof v === 'boolean') return v ? '是' : '否';
+  if (typeof v === 'boolean') return v ? (window._sbLang === 'en' ? 'Yes' : '是') : (window._sbLang === 'en' ? 'No' : '否');
   if (key === 'type') return TYPE_VALUE_MAP[v] || String(v);
   if (DATE_KEYS.has(key) && typeof v === 'number')
     return v < 0 ? `前 ${-v}` : String(v);
@@ -177,11 +177,12 @@ function renderSeeAlso(rawContent, resolve) {
     return result;
   }
 
+  const seeLabel = window._sbT?.('seealso_see') ?? '📖 详细参见';
   if (lines.length === 1) {
-    return `<p class="seealso-block"><span class="seealso-label">📖 详细参见</span>${expandLine(lines[0])}</p>`;
+    return `<p class="seealso-block"><span class="seealso-label">${seeLabel}</span>${expandLine(lines[0])}</p>`;
   }
   const items = lines.map(l => `<li>${expandLine(l.trim())}</li>`).join('');
-  return `<div class="seealso-block"><p class="seealso-label">📖 详细参见</p><ul>${items}</ul></div>`;
+  return `<div class="seealso-block"><p class="seealso-label">${seeLabel}</p><ul>${items}</ul></div>`;
 }
 
 // ---------- table 块渲染 ----------
@@ -384,12 +385,12 @@ function initCollapseButtons() {
     const btn = document.createElement('button');
     btn.className = 'infobox-toggle';
     btn.textContent = '▲';
-    btn.setAttribute('aria-label', '折叠');
+    btn.setAttribute('aria-label', window._sbT?.('collapse') ?? '折叠');
     h2.appendChild(btn);
     btn.addEventListener('click', () => {
       const c = aside.classList.toggle('collapsed');
       btn.textContent = c ? '▼' : '▲';
-      btn.setAttribute('aria-label', c ? '展开' : '折叠');
+      btn.setAttribute('aria-label', c ? (window._sbT?.('expand') ?? '展开') : (window._sbT?.('collapse') ?? '折叠'));
     });
   });
 }
@@ -402,6 +403,8 @@ export default {
   description: '语义块：::: infobox 和 ::: meta 解析渲染；暴露 core.semanticBlock 供其他插件读取',
 
   async init(core, localConfig = {}) {
+    window._sbT = k => core.t?.(k) ?? k;
+    window._sbLang = core.lang;
     if (localConfig.INFOBOX_FIELD_MAP) {
       INFOBOX_FIELD_MAP = localConfig.INFOBOX_FIELD_MAP;
       FIELD_MAP_KEYS = new Set([...INFOBOX_FIELD_MAP.map(([k]) => k), 'label']);
@@ -424,6 +427,7 @@ export default {
 
     // 2. onAfterRender：展开 infobox/meta 占位符；query 占位符原样保留
     core.hooks.onAfterRender.add(async (html, ctx) => {
+      window._sbLang = core.lang;
       const pid = ctx?.pid ?? '__last__';
       const blocks = _cache.get(pid) || _cache.get('__last__') || [];
       if (!blocks.length) return html;

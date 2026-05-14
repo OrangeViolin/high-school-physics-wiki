@@ -51,8 +51,9 @@ function mountPageMeta(core, articleEl, front, meta, pid) {
   // 面包屑
   const quality = front.quality || meta.quality;
   const qScore  = front.quality_score ?? meta.quality_score;
-  const qBadge  = QUALITY_BADGE[quality]
-    ? `<span class="page-quality page-quality-${quality}">${QUALITY_BADGE[quality]}</span>` : '';
+  const QUALITY_KEY = { premium: 'quality_premium', featured: 'quality_featured', standard: 'quality_standard' };
+  const qLabel = QUALITY_KEY[quality] ? (core.t?.(QUALITY_KEY[quality]) ?? QUALITY_BADGE[quality]) : null;
+  const qBadge = qLabel ? `<span class="page-quality page-quality-${quality}">${qLabel}</span>` : '';
   const qScoreHtml = qScore != null
     ? `<span class="page-quality-score">Q=${qScore}</span>` : '';
   document.getElementById('crumb').innerHTML =

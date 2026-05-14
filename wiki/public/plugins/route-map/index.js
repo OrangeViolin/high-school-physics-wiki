@@ -135,12 +135,14 @@ function renderRouteMap(containerId, places, title) {
     if (missing.length) {
       const legendEl = document.getElementById(containerId + '-missing');
       if (legendEl) {
-        legendEl.textContent = '坐标缺失：' + missing.map(p => `${p.idx}.${p.name}`).join('、');
+        const missingLabel = window._routeMapT?.('map_missing_coords') ?? '坐标缺失';
+        legendEl.textContent = missingLabel + '：' + missing.map(p => `${p.idx}.${p.name}`).join('、');
       }
     }
 
     if (withCoords.length < 1) {
-      el.innerHTML = '<p style="color:#999;padding:8px">无可用坐标数据</p>';
+      const noCoordLabel = window._routeMapT?.('no_coord') ?? '无可用坐标数据';
+      el.innerHTML = `<p style="color:#999;padding:8px">${noCoordLabel}</p>`;
       return;
     }
 
@@ -198,6 +200,7 @@ export default {
   description: '::: route 块渲染为带箭头的 Leaflet 路线地图',
 
   async init(core, { COORDS_URL = DEFAULT_COORDS_URL } = {}) {
+    window._routeMapT = k => core.t?.(k) ?? k;
     // 预加载坐标数据
     fetch(COORDS_URL)
       .then(r => r.json())

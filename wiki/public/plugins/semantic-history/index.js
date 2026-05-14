@@ -52,13 +52,14 @@ async function loadEnriched(core) {
 // ── Special:SemanticHistory ──────────────────────────────────────────────────
 
 async function renderSemanticHistory(core, params) {
-  setPage(core, '语义历史', '载入中…');
+  const t = k => core.t?.(k) ?? k;
+  setPage(core, t('sp_sem_hist'), t('loading'));
 
   let all;
   try {
     all = await loadEnriched(core);
   } catch (e) {
-    setPage(core, '语义历史', `<p class="error">数据加载失败：${e.message}</p>`);
+    setPage(core, t('sp_sem_hist'), `<p class="error">${t('error')}：${e.message}</p>`);
     return;
   }
 
@@ -91,15 +92,16 @@ async function renderSemanticHistory(core, params) {
   const authors     = [...new Set(all.map(e => e.author).filter(Boolean))].sort();
   const changeTypes = Object.keys(CHANGE_TYPE_LABELS);
 
+  const title = t('sp_sem_hist');
   const html = `
-    <h1>语义历史 <small style="font-size:.6em;font-weight:normal">Special:SemanticHistory</small></h1>
-    ${buildStatsBar(all, filtered)}
-    ${buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude, types, authors, changeTypes)}
+    <h1>${title} <small style="font-size:.6em;font-weight:normal">Special:SemanticHistory</small></h1>
+    ${buildStatsBar(all, filtered, t)}
+    ${buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude, types, authors, changeTypes, t)}
     <p style="color:#666;margin:.5em 0">${total} 条修订${total !== all.length ? `（共 ${all.length} 条）` : ''}</p>
-    ${buildTable(slice)}
-    ${buildPager(page, totalPg, p)}`;
+    ${buildTable(slice, t, core.lang)}
+    ${buildPager(page, totalPg, p, t)}`;
 
-  setPage(core, '语义历史', html);
+  setPage(core, title, html);
 
   // hash 路由下，form method=get 会把 params 写到页面路径而非 hash。
   // 拦截提交，手动构造正确的 hash URL。
@@ -111,53 +113,54 @@ async function renderSemanticHistory(core, params) {
   });
 }
 
-function buildStatsBar(all, filtered) {
+function buildStatsBar(all, filtered, t) {
   const uniquePages   = new Set(filtered.map(e => e.page)).size;
   const uniqueAuthors = new Set(filtered.map(e => e.author)).size;
   const majorCount    = filtered.filter(e => e.magnitude === 'major').length;
   return `<div class="sh-stats">
-    <span>📄 ${filtered.length} 次修订</span>
-    <span>📑 ${uniquePages} 个页面</span>
-    <span>✍️ ${uniqueAuthors} 位作者</span>
-    <span>⬆️ ${majorCount} 次重大变更</span>
+    <span>📄 ${filtered.length}</span>
+    <span>📑 ${uniquePages}</span>
+    <span>✍️ ${uniqueAuthors}</span>
+    <span>⬆️ ${majorCount} ${t('sh_major').toLowerCase()}</span>
   </div>`;
 }
 
-function buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude, types, authors, changeTypes) {
+function buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude, types, authors, changeTypes, t) {
   const opt = (val, label, cur) =>
     `<option value="${esc(val)}"${val === cur ? ' selected' : ''}>${esc(label)}</option>`;
 
   return `<form class="sh-filter">
     <select name="type">
-      <option value="">所有类型</option>
-      ${types.map(t => opt(t, t, fType)).join('')}
+      <option value="">${t('sh_all_types')}</option>
+      ${types.map(tp => opt(tp, tp, fType)).join('')}
     </select>
     <select name="author">
-      <option value="">所有作者</option>
+      <option value="">${t('sh_all_authors')}</option>
       ${authors.map(a => opt(a, a, fAuthor)).join('')}
     </select>
     <select name="changeType">
-      <option value="">所有变更类型</option>
+      <option value="">${t('sh_all_changes')}</option>
       ${changeTypes.map(ct => opt(ct, CHANGE_TYPE_LABELS[ct].zh, fChangeType)).join('')}
     </select>
     <select name="magnitude">
-      <option value="">任意规模</option>
-      ${opt('major', '重大', fMagnitude)}
-      ${opt('minor', '轻微', fMagnitude)}
+      <option value="">${t('sh_any_scale')}</option>
+      ${opt('major', t('sh_major'), fMagnitude)}
+      ${opt('minor', t('sh_minor'), fMagnitude)}
     </select>
     <input type="date" name="since" value="${esc(fSince)}" title="起始日期">
     <input type="date" name="until" value="${esc(fUntil)}" title="截止日期">
-    <button type="submit">过滤</button>
-    <a href="#${encodeURIComponent('Special:SemanticHistory')}" class="sh-reset">重置</a>
+    <button type="submit">${t('sh_filter')}</button>
+    <a href="#${encodeURIComponent('Special:SemanticHistory')}" class="sh-reset">${t('sh_reset')}</a>
   </form>`;
 }
 
-function buildTable(entries) {
-  if (!entries.length) return '<p>无匹配修订。</p>';
+function buildTable(entries, t, lang) {
+  if (!entries.length) return `<p>${t('sh_no_results')}</p>`;
   const rows = entries.map(e => {
     const ctInfo  = CHANGE_TYPE_LABELS[e.changeType] || CHANGE_TYPE_LABELS.other;
-    const ctBadge  = `<span class="sh-badge" style="background:${ctInfo.color}">${ctInfo.zh}</span>`;
-    const magBadge = e.magnitude === 'major' ? `<span class="sh-badge sh-badge-major">重大</span>` : '';
+    const ctLabel = lang === 'en' ? (ctInfo.en || ctInfo.zh) : ctInfo.zh;
+    const ctBadge  = `<span class="sh-badge" style="background:${ctInfo.color}">${ctLabel}</span>`;
+    const magBadge = e.magnitude === 'major' ? `<span class="sh-badge sh-badge-major">${t('sh_major')}</span>` : '';
     const delta    = e.sizeDelta >= 0 ? `+${e.sizeDelta}` : `${e.sizeDelta}`;
     const deltaCls = e.sizeDelta >= 0 ? 'sh-delta-pos' : 'sh-delta-neg';
     const ts       = e.timestamp.slice(0, 16).replace('T', ' ');
@@ -176,13 +179,13 @@ function buildTable(entries) {
 
   return `<table class="wikitable sh-table">
     <thead><tr>
-      <th>页面</th><th>变更类型</th><th>作者</th><th>大小变化</th><th>摘要</th><th>时间</th>
+      <th>${t('sh_col_page')}</th><th>${t('sh_col_change')}</th><th>${t('rc_col_author')}</th><th>${t('sh_col_delta')}</th><th>${t('rc_col_summary')}</th><th>${t('rc_col_time')}</th>
     </tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
 }
 
-function buildPager(page, total, params) {
+function buildPager(page, total, params, t) {
   if (total <= 1) return '';
   const base = encodeURIComponent('Special:SemanticHistory');
   const qs = new URLSearchParams(params);
@@ -193,10 +196,10 @@ function buildPager(page, total, params) {
       : `<a class="pager-link" href="#${base}?${qs}">${n}</a>`;
   };
   const parts = [];
-  if (page > 1) { qs.set('page', page - 1); parts.push(`<a class="pager-link" href="#${base}?${qs}">← 上页</a>`); }
+  if (page > 1) { qs.set('page', page - 1); parts.push(`<a class="pager-link" href="#${base}?${qs}">${t('sh_prev_page')}</a>`); }
   const lo = Math.max(1, page - 2), hi = Math.min(total, page + 2);
   for (let i = lo; i <= hi; i++) parts.push(mk(i));
-  if (page < total) { qs.set('page', page + 1); parts.push(`<a class="pager-link" href="#${base}?${qs}">下页 →</a>`); }
+  if (page < total) { qs.set('page', page + 1); parts.push(`<a class="pager-link" href="#${base}?${qs}">${t('sh_next_page')}</a>`); }
   return `<div class="pager">${parts.join(' ')}</div>`;
 }
 

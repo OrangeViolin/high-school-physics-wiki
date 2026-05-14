@@ -103,12 +103,15 @@ function renderGeomap(containerId, pins, title) {
 
     if (missing.length) {
       const legendEl = document.getElementById(containerId + '-missing');
-      if (legendEl)
-        legendEl.textContent = '坐标缺失：' + missing.map(p => p.label ? `${p.label}(${p.place})` : p.place).join('、');
+      if (legendEl) {
+        const missingLabel = window._geomapT?.('map_missing_coords') ?? '坐标缺失';
+        legendEl.textContent = missingLabel + '：' + missing.map(p => p.label ? `${p.label}(${p.place})` : p.place).join('、');
+      }
     }
 
     if (!withCoords.length) {
-      el.innerHTML = '<p style="color:#999;padding:8px">无可用坐标数据</p>';
+      const noCoordLabel = window._geomapT?.('no_coord') ?? '无可用坐标数据';
+      el.innerHTML = `<p style="color:#999;padding:8px">${noCoordLabel}</p>`;
       return;
     }
 
@@ -136,6 +139,7 @@ export default {
   description: '::: geomap 块：多地点图钉地图，无路线连线，适合分封/郡国/战场分布等地理概览',
 
   async init(core, { COORDS_URL = DEFAULT_COORDS_URL } = {}) {
+    window._geomapT = k => core.t?.(k) ?? k;
     fetch(COORDS_URL)
       .then(r => r.json())
       .then(data => { _placeCoords = data; })
