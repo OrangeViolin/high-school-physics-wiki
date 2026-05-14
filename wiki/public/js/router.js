@@ -79,7 +79,7 @@ async function _route(core, signal) {
     }
   }
 
-  setStatus('载入…');
+  setStatus(core.t?.('loading') ?? '载入…');
 
   // 特殊页: #?type= · #?tag= · #?recent · #?history= · #?diff= · #?revision= · #?source=
   if (rawHash.startsWith('?')) {

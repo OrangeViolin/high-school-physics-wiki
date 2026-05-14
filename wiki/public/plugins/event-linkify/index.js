@@ -16,12 +16,12 @@ export default {
     if (!fields.size) return;
 
     document.addEventListener('wiki:pageRendered', ({ detail }) => {
-      linkifyEventFields(detail.articleEl, core.registry, fields);
+      linkifyEventFields(detail.articleEl, core.registry, fields, core);
     });
   },
 };
 
-function linkifyEventFields(articleEl, registry, fields) {
+function linkifyEventFields(articleEl, registry, fields, core) {
   articleEl.querySelectorAll('strong').forEach(strong => {
     const label = strong.textContent.trim();
     if (!fields.has(label)) return;
@@ -48,7 +48,7 @@ function linkifyEventFields(articleEl, registry, fields) {
       const a = document.createElement('a');
       a.href = `#${encodeURIComponent(resolved ? resolved[0] : name)}`;
       a.className = resolved ? 'wikilink resolved' : 'wikilink broken';
-      if (!resolved) a.title = `未解析: ${name}`;
+      if (!resolved) a.title = `${core?.t?.('not_found') ?? '未解析'}: ${name}`;
       a.textContent = name;
       fragment.appendChild(a);
     }

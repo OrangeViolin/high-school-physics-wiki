@@ -9,7 +9,7 @@
 export default {
   init(core) {
     if (!isLocalhost()) return;
-    core.injectWantButton = injectWantButton;
+    core.injectWantButton = (pid) => injectWantButton(core, pid);
   },
 };
 
@@ -17,26 +17,27 @@ function isLocalhost() {
   return location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 }
 
-function injectWantButton(pid) {
+function injectWantButton(core, pid) {
+  const t = k => core.t?.(k) ?? k;
   const btn = document.createElement('button');
   btn.className = 'want-btn';
-  btn.textContent = '⭐ 想要此页面';
-  btn.title = '标记此页面待改进';
+  btn.textContent = t('want_button');
+  btn.title = t('want_title');
   btn.addEventListener('click', async () => {
     btn.disabled = true;
-    btn.textContent = '提交中…';
+    btn.textContent = t('want_submitting');
     try {
       const res = await fetch('/api/want?page=' + encodeURIComponent(pid));
       const data = await res.json();
       if (data.added) {
-        btn.textContent = '✅ 已加入队列';
+        btn.textContent = t('want_queued');
         btn.classList.add('want-btn--done');
       } else {
-        btn.textContent = '已在队列中';
+        btn.textContent = t('want_exists');
         btn.classList.add('want-btn--exists');
       }
     } catch {
-      btn.textContent = '❌ 提交失败';
+      btn.textContent = t('want_failed');
       btn.disabled = false;
     }
   });

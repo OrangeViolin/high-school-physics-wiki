@@ -37,40 +37,38 @@ export default {
 };
 
 function renderSpecialVariables(core) {
+  const t = k => core.t?.(k) ?? k;
   const PAGE_VARS = new Set(['PAGENAME', 'PAGELABEL', 'PAGETYPE']);
 
   function rows(source, sourceLabel) {
     return Object.entries(source).map(([name, fn]) => {
       let value;
       if (PAGE_VARS.has(name)) {
-        value = '<em>（页面级，取决于当前页）</em>';
+        value = `<em>${t('var_page_level')}</em>`;
       } else {
-        try { value = escapeHtml(String(fn(core, null))); } catch { value = '<em>（求值失败）</em>'; }
+        try { value = escapeHtml(String(fn(core, null))); } catch { value = `<em>${t('var_eval_failed')}</em>`; }
       }
       return `<tr><td><code>{{${escapeHtml(name)}}}</code></td><td>${value}</td><td>${escapeHtml(sourceLabel)}</td></tr>`;
     }).join('');
   }
 
+  const title = t('sp_variables');
   const html = `
-    <h1>模板变量 <small style="font-size:.6em;font-weight:normal">Special:Variables</small></h1>
-    <p>在页面 Markdown 中使用 <code>{{变量名}}</code> 语法引用以下变量，渲染时自动替换为实际值。</p>
+    <h1>${title} <small style="font-size:.6em;font-weight:normal">Special:Variables</small></h1>
     <table class="wikitable" style="width:100%">
-      <thead><tr><th>变量名</th><th>当前值</th><th>来源</th></tr></thead>
+      <thead><tr><th>${t('var_col_name')}</th><th>${t('var_col_value')}</th><th>${t('var_col_source')}</th></tr></thead>
       <tbody>
         ${rows(DEFAULT_VARIABLES, 'defaults.js')}
         ${rows(VARIABLES, 'local/config/variables.js')}
       </tbody>
-    </table>
-    <p style="margin-top:1em;color:#888;font-size:.9em">
-      页面级变量（PAGENAME 等）在普通页面渲染时求值，此处无上下文，故不显示具体值。
-    </p>`;
+    </table>`;
 
   document.body.classList.remove('is-home');
   document.getElementById('article').innerHTML = html;
   const ib = document.getElementById('infobox');
   if (ib) { ib.innerHTML = ''; ib.hidden = true; }
-  document.getElementById('crumb').textContent = 'Special / 模板变量';
-  document.title = '模板变量 · ' + core.siteName;
+  document.getElementById('crumb').textContent = `Special / ${title}`;
+  document.title = title + ' · ' + core.siteName;
   document.getElementById('src-info').innerHTML = '';
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);

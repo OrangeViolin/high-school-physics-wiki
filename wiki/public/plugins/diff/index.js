@@ -25,6 +25,7 @@ export default {
 // ── renderDiff ────────────────────────────────────────────────────────────────
 
 async function renderDiff(core, page, revId) {
+  const t = k => core.t?.(k) ?? k;
   let chunks  = null;
   let curMeta = null;
   let source  = `recent.diff.jsonl`;
@@ -73,34 +74,34 @@ async function renderDiff(core, page, revId) {
   const header = `<nav class="category-crumb">
     <a href="#${encodeURIComponent(page)}">← ${escapeHtml(page)}</a>
     <span class="sep">·</span>
-    <a href="#?history=${encodeURIComponent(page)}">所有修订</a>
+    <a href="#?history=${encodeURIComponent(page)}">${t('diff_all_revisions')}</a>
     <span class="sep">·</span>
-    <a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">查看该版</a>
+    <a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">${t('diff_view_rev')}</a>
   </nav>`;
 
   const parentInfo = curMeta.parent_rev
-    ? `<div><strong>上版:</strong> <code>${escapeHtml(curMeta.parent_rev)}</code></div>`
-    : '<div><em>首个版本 (无上版), 全部显示为新增</em></div>';
+    ? `<div><strong>${t('diff_prev_rev')}:</strong> <code>${escapeHtml(curMeta.parent_rev)}</code></div>`
+    : `<div><em>${t('diff_first_version')}</em></div>`;
 
   const meta = `<div class="diff-meta">
-    <div><strong>本版:</strong> <code>${escapeHtml(revId)}</code> · ${escapeHtml(fmtTimestamp(curMeta.timestamp))} · ${escapeHtml(curMeta.author)}</div>
+    <div><strong>${t('diff_cur_rev')}:</strong> <code>${escapeHtml(revId)}</code> · ${escapeHtml(fmtTimestamp(curMeta.timestamp))} · ${escapeHtml(curMeta.author)}</div>
     ${parentInfo}
     <div class="diff-summary">
       <span class="diff-added">+${chunks.filter(c => c.type === 'add').length}</span>
       ·
       <span class="diff-removed">-${chunks.filter(c => c.type === 'del').length}</span>
-      行 · 摘要: <em>${escapeHtml(curMeta.summary || '(无)')}</em>
+      · ${t('rc_col_summary')}: <em>${escapeHtml(curMeta.summary || t('diff_no_summary'))}</em>
     </div>
   </div>`;
 
   document.getElementById('article').innerHTML = header +
-    `<h1>版本差异 <small class="muted">${escapeHtml(page)}</small></h1>` +
+    `<h1>${t('diff_title')} <small class="muted">${escapeHtml(page)}</small></h1>` +
     meta + `<div class="diff-body">${diffHtml}</div>`;
 
   hideSidebar();
   document.body.classList.add('is-home');
   document.getElementById('crumb').textContent = `${page} diff ${revId}`;
-  document.title = `${page} diff · 人工智能简史 Wiki`;
+  document.title = `${page} diff · ${core.siteName}`;
   document.getElementById('src-info').textContent = `${source} (diff ${revId} vs ${curMeta.parent_rev || 'null'})`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
@@ -110,10 +111,10 @@ async function renderDiff(core, page, revId) {
 
 function fmtTimestamp(iso) {
   try {
-    return new Date(iso).toLocaleString('zh-CN', {
-      year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit',
-    });
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ` +
+           `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   } catch (_) { return iso || ''; }
 }
 

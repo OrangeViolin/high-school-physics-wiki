@@ -37,19 +37,25 @@ function renderCategory(core, kind, value, pinyinInitial) {
     return a.pid.localeCompare(b.pid, 'zh');
   });
 
-  const titleKind = kind === 'type' ? '类型' : '标签';
+  const t = k => core.t?.(k) ?? k;
+  const titleKind = kind === 'type' ? t('type_filter') : t('tag_filter');
   const displayValue = kind === 'type' ? (TYPE_LABELS[value] || value) : value;
 
   const itemsHtml = matches.map((p) => {
     const life = p.lifespan;
     let lifeS = '';
     if (life && life.birth != null && life.death != null) {
-      const b = life.birth < 0 ? `前 ${-life.birth}` : String(life.birth);
-      const d = life.death < 0 ? `前 ${-life.death}` : String(life.death);
+      const fmtYr = (yr, c) => yr < 0
+        ? (c.lang === 'en' ? `${-yr} BCE` : `前 ${-yr}`)
+        : String(yr);
+      const b = fmtYr(life.birth, core);
+      const d = fmtYr(life.death, core);
       lifeS = `<span class="cat-life">${b}—${d}</span>`;
     }
-    const meta = p.total_refs != null
-      ? `<span class="cat-meta">${p.total_refs} 次 / ${p.total_chapters} 篇</span>` : '';
+    const refLabel = core.lang === 'en'
+      ? `${p.total_refs}× / ${p.total_chapters} ch`
+      : `${p.total_refs} 次 / ${p.total_chapters} 篇`;
+    const meta = p.total_refs != null ? `<span class="cat-meta">${refLabel}</span>` : '';
     return `<li data-alpha="${getPinyinInitial(p.label, pinyinInitial)}">
       <a href="#${encodeURIComponent(p.pid)}" class="cat-link">${escapeHtml(p.label)}</a>
       ${lifeS}${meta}
@@ -57,15 +63,18 @@ function renderCategory(core, kind, value, pinyinInitial) {
   }).join('');
 
   const filterBar = matches.length > 100
-    ? buildFirstCharBarHtml(matches.map(p => p.label || p.pid), pinyinInitial) : '';
+    ? buildFirstCharBarHtml(matches.map(p => p.label || p.pid), pinyinInitial, t) : '';
+  const nPagesLabel = core.lang === 'en'
+    ? `${matches.length} page${matches.length !== 1 ? 's' : ''}`
+    : `共 ${matches.length} 个页面`;
   const body = matches.length > 0
     ? `<div class="category-filterable">${filterBar}<ol class="category-list">${itemsHtml}</ol></div>`
-    : '<p class="category-empty">此分类下暂无页面。</p>';
+    : `<p class="category-empty">${t('no_pages_in_cat')}</p>`;
 
   document.getElementById('article').innerHTML =
-    `<nav class="category-crumb"><a href="#">← 首页</a></nav>
+    `<nav class="category-crumb"><a href="#">${t('rc_back_home')}</a></nav>
      <h1>${escapeHtml(titleKind)}：${escapeHtml(displayValue)}</h1>
-     <p class="category-summary">共 <strong>${matches.length}</strong> 个页面</p>
+     <p class="category-summary"><strong>${nPagesLabel}</strong></p>
      ${body}`;
 
   const filterable = document.querySelector('.category-filterable');
@@ -74,8 +83,8 @@ function renderCategory(core, kind, value, pinyinInitial) {
   document.body.classList.add('is-home');
   hideSidebar();
   document.getElementById('crumb').textContent = `${titleKind}：${displayValue}`;
-  document.title = `${titleKind} ${displayValue} · 人工智能简史 Wiki`;
-  document.getElementById('src-info').textContent = `pages.json (筛选: ${kind}=${value})`;
+  document.title = `${titleKind} ${displayValue} · ${core.siteName}`;
+  document.getElementById('src-info').textContent = `pages.json (${kind}=${value})`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
 }
@@ -97,13 +106,18 @@ function renderAllPagesList(core, pinyinInitial) {
   ).join('');
 
   const filterBar = entries.length > 100
-    ? buildFirstCharBarHtml(entries.map(e => e.label), pinyinInitial) : '';
+    ? buildFirstCharBarHtml(entries.map(e => e.label), pinyinInitial, t2) : '';
   const body = `<div class="category-filterable">${filterBar}<ol class="category-list">${itemsHtml}</ol></div>`;
 
+  const t2 = k => core.t?.(k) ?? k;
+  const nAllLabel = core.lang === 'en'
+    ? `${entries.length} page${entries.length !== 1 ? 's' : ''}`
+    : `共 ${entries.length} 个页面`;
+
   document.getElementById('article').innerHTML =
-    `<nav class="category-crumb"><a href="#">← 首页</a></nav>
-     <h1>全部页面</h1>
-     <p class="category-summary">共 <strong>${entries.length}</strong> 个页面</p>
+    `<nav class="category-crumb"><a href="#">${t2('rc_back_home')}</a></nav>
+     <h1>${t2('all_pages')}</h1>
+     <p class="category-summary"><strong>${nAllLabel}</strong></p>
      ${body}`;
 
   const filterable = document.querySelector('.category-filterable');
@@ -111,9 +125,9 @@ function renderAllPagesList(core, pinyinInitial) {
 
   document.body.classList.add('is-home');
   hideSidebar();
-  document.getElementById('crumb').textContent = '全部页面';
-  document.title = '全部页面 · 人工智能简史 Wiki';
-  document.getElementById('src-info').textContent = `共 ${entries.length} 页`;
+  document.getElementById('crumb').textContent = t2('all_pages');
+  document.title = t2('all_pages') + ' · ' + core.siteName;
+  document.getElementById('src-info').textContent = `pages.json (${entries.length})`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
 }
@@ -129,14 +143,16 @@ function getPinyinInitial(label, pinyinInitial) {
   return '#';
 }
 
-function buildFirstCharBarHtml(labels, pinyinInitial) {
+function buildFirstCharBarHtml(labels, pinyinInitial, t) {
   const used = new Set(labels.map(l => getPinyinInitial(l, pinyinInitial)).filter(c => c !== '#'));
   const ordered = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(l => used.has(l));
   if (ordered.length <= 2) return '';
-  const btns = ['全', ...ordered].map((c, i) =>
-    `<button class="firstchar-btn${i === 0 ? ' active' : ''}" data-char="${c}">${c}</button>`
+  const allLabel = t?.('firstchar_all') ?? '全';
+  const ariaLabel = t?.('filter_initial') ?? '按拼音首字母过滤';
+  const btns = [{ char: '*', label: allLabel }, ...ordered.map(c => ({ char: c, label: c }))].map(({ char, label }, i) =>
+    `<button class="firstchar-btn${i === 0 ? ' active' : ''}" data-char="${char}">${label}</button>`
   ).join('');
-  return `<div class="firstchar-bar" role="group" aria-label="按拼音首字母过滤">${btns}</div>`;
+  return `<div class="firstchar-bar" role="group" aria-label="${ariaLabel}">${btns}</div>`;
 }
 
 function setupFirstCharFilter(container) {
@@ -148,7 +164,7 @@ function setupFirstCharFilter(container) {
     const ch = btn.dataset.char;
     bar.querySelectorAll('.firstchar-btn').forEach(b => b.classList.toggle('active', b === btn));
     container.querySelectorAll('li[data-alpha]').forEach(li => {
-      li.hidden = ch !== '全' && li.dataset.alpha !== ch;
+      li.hidden = ch !== '*' && li.dataset.alpha !== ch;
     });
   });
 }

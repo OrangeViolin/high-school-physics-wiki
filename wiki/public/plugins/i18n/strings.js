@@ -159,6 +159,34 @@ export const STRINGS = {
     ib_canonical_name:    '规范名',
     ib_birth_ce:          '生',
     ib_death_ce:          '卒',
+
+    // ── 源码查看 ──────────────────────────────────────────────────────────────
+    source_badge:         '源码',
+
+    // ── diff 视图 ─────────────────────────────────────────────────────────────
+    diff_title:           '版本差异',
+    diff_all_revisions:   '全部修订',
+    diff_view_rev:        '查看该版',
+    diff_cur_rev:         '本版',
+    diff_prev_rev:        '上版',
+    diff_first_version:   '首个版本（无上版），全部显示为新增',
+    diff_no_summary:      '（无）',
+
+    // ── 目录 / 首字过滤 ───────────────────────────────────────────────────────
+    toc_title:            '章节目录',
+    firstchar_all:        '全',
+
+    // ── want-button ───────────────────────────────────────────────────────────
+    want_submitting:      '提交中…',
+    want_exists:          '已在队列中',
+    want_title:           '标记此页面待改进',
+
+    // ── 模板变量页 ────────────────────────────────────────────────────────────
+    var_col_name:         '变量名',
+    var_col_value:        '当前值',
+    var_col_source:       '来源',
+    var_page_level:       '（页面级）',
+    var_eval_failed:      '（求值失败）',
   },
 
   en: {
@@ -311,5 +339,33 @@ export const STRINGS = {
     ib_canonical_name:    'Canonical Name',
     ib_birth_ce:          'Born',
     ib_death_ce:          'Died',
+
+    // ── Source view ───────────────────────────────────────────────────────────
+    source_badge:         'Source',
+
+    // ── diff view ─────────────────────────────────────────────────────────────
+    diff_title:           'Diff',
+    diff_all_revisions:   'All revisions',
+    diff_view_rev:        'View revision',
+    diff_cur_rev:         'Current',
+    diff_prev_rev:        'Parent',
+    diff_first_version:   'First version (no parent), all shown as added',
+    diff_no_summary:      '(none)',
+
+    // ── TOC / first-char filter ───────────────────────────────────────────────
+    toc_title:            'Contents',
+    firstchar_all:        'All',
+
+    // ── want-button ───────────────────────────────────────────────────────────
+    want_submitting:      'Submitting…',
+    want_exists:          'Already queued',
+    want_title:           'Mark for improvement',
+
+    // ── template variables page ───────────────────────────────────────────────
+    var_col_name:         'Variable',
+    var_col_value:        'Value',
+    var_col_source:       'Source',
+    var_page_level:       '(page-level)',
+    var_eval_failed:      '(failed)',
   },
 };

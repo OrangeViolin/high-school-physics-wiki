@@ -27,7 +27,7 @@ function esc(s) {
  * 将 seealso 条目数组渲染为 HTML 列表。
  * 每个条目可以是页面 ID 或 "ID|显示文字" 格式。
  */
-function renderSeeAlsoList(items, resolve) {
+function renderSeeAlsoList(items, resolve, t) {
   const links = items.map((item) => {
     const str = String(item).trim();
     if (!str) return null;
@@ -47,15 +47,16 @@ function renderSeeAlsoList(items, resolve) {
     const pid = resolved ? resolved[0] : target;
     const label = display || (resolved?.[1]?.label) || target;
     const cls = resolved ? 'wikilink resolved' : 'wikilink broken';
-    const title = resolved ? '' : ` title="未解析: ${esc(target)}"`;
+    const title = resolved ? '' : ` title="${t?.('not_found') ?? '未解析'}: ${esc(target)}"`;
 
     return `<li><a class="${cls}" href="#${encodeURIComponent(pid)}"${title}>${esc(label)}</a></li>`;
   }).filter(Boolean);
 
   if (!links.length) return '';
 
-  return `<section class="sealso-section" aria-label="参见">
-    <h2>参见</h2>
+  const heading = t?.('see_also') ?? '参见';
+  return `<section class="sealso-section" aria-label="${esc(heading)}">
+    <h2>${esc(heading)}</h2>
     <ul>${links.join('')}</ul>
   </section>`;
 }
@@ -128,7 +129,8 @@ export default {
       if (rawList.length === 0) return html;
 
       const resolve = (target) => resolvePageId(target, core.registry);
-      const seeAlsoHtml = renderSeeAlsoList(rawList, resolve);
+      const t = k => core.t?.(k) ?? k;
+      const seeAlsoHtml = renderSeeAlsoList(rawList, resolve, t);
       if (!seeAlsoHtml) return html;
 
       return html + seeAlsoHtml;

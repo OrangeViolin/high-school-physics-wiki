@@ -38,7 +38,7 @@ const DEFAULT_QUALITY_LEVELS = [
 
 export default {
   async init(core, cfg = {}) {
-    const TITLE          = cfg.TITLE          ?? '全部页面';
+    const TITLE          = cfg.TITLE          ?? (core.t?.('all_pages') ?? '全部页面');
     const PAGE_SIZE      = cfg.PAGE_SIZE      ?? 50;
     const FACETS         = cfg.FACETS         ?? DEFAULT_FACETS;
     const QUALITY_LEVELS = cfg.QUALITY_LEVELS ?? DEFAULT_QUALITY_LEVELS;

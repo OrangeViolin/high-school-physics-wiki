@@ -27,7 +27,7 @@ export default {
 
     core.startHeroAnimation = () => startAnim(_ref => { _stop = _ref; });
     core.stopHeroAnimation  = () => { if (_stop) { _stop(); _stop = null; } };
-    core.buildHeroHtml      = (entityCount, totalPages, personCount) => buildHeroHtml(entityCount, totalPages, personCount, buildBg);
+    core.buildHeroHtml      = (entityCount, totalPages, personCount) => buildHeroHtml(entityCount, totalPages, personCount, buildBg, core);
     core.heroDocTitle       = DOC_TITLE;
 
     core.renderHeroShell = () => {
@@ -40,14 +40,14 @@ export default {
             <div class="hero-eyebrow">${EYEBROW}</div>
             <h1 class="hero-title">${TITLE}</h1>
             <div class="hero-tagline">${TAGLINE} · <span class="hero-count"></span></div>
-            ${buildSearchBoxHtml()}
+            ${buildSearchBoxHtml(core)}
           </div>
         </div>
         <div class="home-body"></div>
       </div>`;
       document.body.classList.add('is-home');
       hideSidebar();
-      document.getElementById('crumb').textContent = '首页';
+      document.getElementById('crumb').textContent = core.t?.('home') ?? '首页';
       document.title = DOC_TITLE;
       core.startHeroAnimation();
     };
@@ -56,28 +56,32 @@ export default {
 
 // ── HTML 构建 ─────────────────────────────────────────────────────────────────
 
-function buildSearchBoxHtml() {
+function buildSearchBoxHtml(core) {
+  const ftsLabel = core?.t?.('fts_toggle') ?? '全文检索';
   return `<div class="hero-search">
     <input id="wiki-search" type="search"
       placeholder="${SEARCH_PLACEHOLDER}"
       autocomplete="off" autofocus>
     <div class="search-mode-toggle">
       <label class="mode-opt">
-        <input type="checkbox" id="fts-toggle"> 全文检索
+        <input type="checkbox" id="fts-toggle"> ${ftsLabel}
       </label>
     </div>
     <ul id="search-results" hidden></ul>
   </div>`;
 }
 
-function buildHeroHtml(entityCount, totalPages, personCount, buildBg) {
+function buildHeroHtml(entityCount, totalPages, personCount, buildBg, core) {
+  const countText = core?.lang === 'en'
+    ? `${totalPages} pages · ${entityCount} entries · ${personCount} people`
+    : `共收录 ${totalPages} 页 · ${entityCount} 个词条 · ${personCount} 位人物`;
   return `<div class="home-hero">
     ${buildBg()}
     <div class="hero-overlay">
       <div class="hero-eyebrow">${EYEBROW}</div>
       <h1 class="hero-title">${TITLE}</h1>
-      <div class="hero-tagline">${TAGLINE} · <span class="hero-count">共收录 ${totalPages} 页 · ${entityCount} 个词条 · ${personCount} 位人物</span></div>
-      ${buildSearchBoxHtml()}
+      <div class="hero-tagline">${TAGLINE} · <span class="hero-count">${countText}</span></div>
+      ${buildSearchBoxHtml(core)}
     </div>
   </div>`;
 }

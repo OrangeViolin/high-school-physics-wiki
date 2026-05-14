@@ -12,11 +12,11 @@ import { escapeHtml } from '../../js/util.js';
 
 export default {
   async init(core) {
-    document.addEventListener('wiki:pageRendered', () => buildPageToc());
+    document.addEventListener('wiki:pageRendered', () => buildPageToc(core));
   },
 };
 
-function buildPageToc() {
+function buildPageToc(core) {
   const article = document.getElementById('article');
   if (!article) return;
   const toc = document.getElementById('toc-sidebar');
@@ -86,7 +86,7 @@ function buildPageToc() {
   if (!toggle && h1) {
     toggle = document.createElement('span');
     toggle.className = 'toc-toggle';
-    toggle.title = '章节目录';
+    toggle.title = core?.t?.('toc_title') ?? '章节目录';
     toggle.role = 'button';
     toggle.tabIndex = 0;
     toggle.textContent = '☰';

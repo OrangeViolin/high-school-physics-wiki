@@ -40,9 +40,10 @@ async function renderSource(core, pid, meta) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const mdText = await r.text();
 
+  const t = k => core.t?.(k) ?? k;
   const label = meta.label || pid;
-  document.getElementById('crumb').textContent = '源码 / ' + label;
-  document.title = label + ' 源码 · 人工智能简史 Wiki';
+  document.getElementById('crumb').textContent = t('source_badge') + ' / ' + label;
+  document.title = label + ' ' + t('source_badge') + ' · ' + core.siteName;
 
   // frontmatter 拆分：独立 YAML 块 + Markdown 正文块
   const fmMatch = mdText.match(FM_RE);
@@ -58,8 +59,8 @@ async function renderSource(core, pid, meta) {
   }
 
   document.getElementById('article').innerHTML = `
-    <h1 class="src-view-title">${escapeHtml(label)} <span class="src-view-badge">源码</span></h1>
-    <p class="muted"><a href="#${encodeURIComponent(pid)}">← 返回阅读页</a></p>
+    <h1 class="src-view-title">${escapeHtml(label)} <span class="src-view-badge">${t('source_badge')}</span></h1>
+    <p class="muted"><a href="#${encodeURIComponent(pid)}">${t('rc_back_to_page')}</a></p>
     ${srcHtml}
   `;
   hideSidebar();
