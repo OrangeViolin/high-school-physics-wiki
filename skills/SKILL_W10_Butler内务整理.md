@@ -1,6 +1,6 @@
 ---
 name: skill-butler-10
-description: 人工智能简史 Wiki 内务整理调度框架——HKP任务优先级、触发条件、健康度指标、队列格式；具体HKP动作定义在 skills/atomic/HKP*.md
+description: 人工智能简史 Wiki 内务整理调度框架——内务任务优先级、触发条件、健康度指标、队列格式；具体动作定义在 skills/atomic/ 目录（HKP 保留动作 + LNK/QLT/FLD/RFT 重分类动作）
 ---
 
 # SKILL W10: Butler 内务整理
@@ -12,29 +12,29 @@ description: 人工智能简史 Wiki 内务整理调度框架——HKP任务优�
 
 ## 一、定位与职责
 
-**W10 是调度层，不包含各 HKP 任务的执行细节。**
+**W10 是调度层，不包含各内务任务的执行细节。**
 
 - W10 负责：读取队列 → 选取任务 → 调用对应规范 → 记录结果
-- 各 HKP 任务规范负责：具体的扫描、判断、修改操作
+- 各内务任务规范负责：具体的扫描、判断、修改操作
 
 ---
 
-## 二、HKP 任务目录（运行时查找）
+## 二、内务任务目录（运行时查找）
 
-**执行内务任务前，读取 `skills/atomic/HKP*.md` 获取可用任务列表。**
+**执行内务任务前，读取 `skills/atomic/` 目录下 HKP、LNK、QLT、FLD、RFT 等前缀文件获取可用任务列表。**
 
 ```bash
-# 查看所有内务动作
-ls skills/atomic/HKP*.md | sort -V
+# 查看所有内务动作（HKP 保留动作 + 已重分类动作）
+ls skills/atomic/HKP*.md 2>/dev/null | sort -V
 
 # 查看某任务的完整定义
-cat skills/atomic/HKP1-fix-links.md
+cat skills/atomic/LNK2-fix-links.md
 
 # 查看本项目专属设定
-cat skills/atomic/local/HKP10-housekeeping-scan.md 2>/dev/null
+cat skills/atomic/local/QLT2-housekeeping-scan.md 2>/dev/null
 ```
 
-当前内务动作覆盖 HKP1–HKP28，按功能分类如下（完整定义见各动作文件）：
+当前内务动作覆盖 HKP13/HKP14/HKP20/HKP22/HKP31/HKP35/HKP40 等，按功能分类如下（完整定义见各动作文件）：
 
 ### 🔧 格式与结构
 
@@ -44,9 +44,9 @@ cat skills/atomic/local/HKP10-housekeeping-scan.md 2>/dev/null
 |------|--------|------|
 | HKP13-format-check | P1 | 修复基础格式问题（错配括号、未闭合标记等） |
 | HKP14-pn-placement-fix | P1 | 将行内 PN 移入 blockquote |
-| HKP21-restructure-sections | P2 | 章节重组（标题层级、节顺序、冗余合并） |
 | HKP22-page-format-check | P1/11轮 | 全库格式巡检（frontmatter 完整性、wikilink 规范性） |
-| HKP28-wikilink-integrity | P2 | 单词内部 wikilink 检测与修复 |
+| LNK12-wikilink-integrity | P2 | 单词内部 wikilink 检测与修复 |
+| RFT2-restructure-sections | P2 | 章节重组（标题层级、节顺序、冗余合并） |
 
 ### 📖 内容品质
 
@@ -54,12 +54,12 @@ cat skills/atomic/local/HKP10-housekeeping-scan.md 2>/dev/null
 
 | 动作 | 优先级 | 说明 |
 |------|--------|------|
-| HKP2-enrich-stub | P2 | stub 补内容，提升到 basic+ |
+| FLD1-update-description | P2 | 填 description 字段 |
+| HKP20-list-update | P2 | 更新列表页（人物列表、时间线等） |
 | HKP3-add-quote | P2 | 补 blockquote 引文 |
 | HKP7-add-section | P2 | 补类型必要节（如 person 的"生平"节） |
-| HKP9-update-description | P2 | 填 description 字段 |
-| HKP20-list-update | P2 | 更新列表页（人物列表、时间线等） |
-| HKP25-see-also | P2 | 详细参见增补 |
+| LNK11-see-also | P2 | 详细参见增补 |
+| RCH1-enrich-page | P2 | stub 补内容，提升到 basic+ |
 
 ### 🔗 链接与导航
 
@@ -67,13 +67,13 @@ cat skills/atomic/local/HKP10-housekeeping-scan.md 2>/dev/null
 
 | 动作 | 优先级 | 说明 |
 |------|--------|------|
-| HKP1-fix-links | P1 | 修复高引用 broken link（≥3次） |
-| HKP4-add-alias | P2 | 补别名（中英文、简称全称） |
-| HKP5-add-related | P2 | 补相关词条节 |
-| HKP8-cross-link | P2 | 互链关联页面 |
-| HKP11-reclassify | P2 | 修正 type 字段（人物/概念/系统等） |
-| HKP12-add-tags | P2 | 补 tags 标签 |
-| HKP16-add-redirect | P2 | 建 REDIRECT 页（别名重定向） |
+| FLD2-reclassify | P2 | 修正 type 字段（人物/概念/系统等） |
+| FLD3-add-tags | P2 | 补 tags 标签 |
+| LNK10-add-redirect | P2 | 建 REDIRECT 页（别名重定向） |
+| LNK2-fix-links | P1 | 修复高引用 broken link（≥3次） |
+| LNK3-add-alias | P2 | 补别名（中英文、简称全称） |
+| LNK8-add-related | P2 | 补相关词条节 |
+| LNK9-cross-link | P2 | 互链关联页面 |
 
 ### 📊 扫描与审计
 
@@ -81,11 +81,11 @@ cat skills/atomic/local/HKP10-housekeeping-scan.md 2>/dev/null
 
 | 动作 | 优先级/周期 | 说明 |
 |------|------------|------|
-| HKP6-quality-audit | P3/随机 | 随机抽查页面质量 |
-| HKP10-housekeeping-scan | P3/每11轮 | 全库健康扫描（完整指标评估） |
-| HKP15-deduplicate | P1 | 去重合并重复页面 |
-| HKP17-coverage-scan | P3/每37轮 | 语料覆盖扫描（发现遗漏词条） |
-| HKP18-stub-triage | P3/每37轮偏移 | 存根优先级排序 |
+| QLT1-quality-audit | P3/随机 | 随机抽查页面质量 |
+| QLT2-housekeeping-scan | P3/每11轮 | 全库健康扫描（完整指标评估） |
+| QLT3-coverage-scan | P3/每37轮 | 语料覆盖扫描（发现遗漏词条） |
+| QLT4-stub-triage | P3/每37轮偏移 | 存根优先级排序 |
+| RFT1-deduplicate | P1 | 去重合并重复页面 |
 
 ### 🚀 发布流程
 
@@ -101,15 +101,15 @@ cat skills/atomic/local/HKP10-housekeeping-scan.md 2>/dev/null
 
 | 层级 | 包含动作 |
 |------|---------|
-| **P1**（立即） | HKP1, HKP13, HKP14, HKP15, HKP22 |
-| **P2**（常规） | HKP2, HKP3, HKP4, HKP5, HKP7, HKP8, HKP9, HKP11, HKP12, HKP16, HKP20, HKP21, HKP25, HKP28 |
-| **P3**（周期） | HKP6, HKP10, HKP17, HKP18, HKP27 |
+| **P1**（立即） | LNK2, HKP13, HKP14, RFT1, HKP22 |
+| **P2**（常规） | RCH1, HKP3, LNK3, LNK8, HKP7, LNK9, FLD1, FLD2, FLD3, LNK10, HKP20, RFT2, LNK11, LNK12 |
+| **P3**（周期） | QLT1, QLT2, QLT3, QLT4, HKP27 |
 
 ---
 
 ## 三、Wiki 健康度指标
 
-每次 HKP10 housekeeping-scan 评估：
+每次 QLT2 housekeeping-scan 评估：
 
 | 指标 | 计算方式 | 目标值 |
 |------|----------|--------|
@@ -147,19 +147,19 @@ echo "待处理housekeeping: $(grep -c '^\- \[ \]' wiki/logs/butler/housekeeping
 
 最后更新: 2026-05-09
 
-## HKP-P1（立即处理）
+## P1（立即处理）
 
-- [ ] HKP1 fix-links | [[马文·明斯基]] | 被5个页面引用，需新建
+- [ ] LNK2 fix-links | [[马文·明斯基]] | 被5个页面引用，需新建
   发现: 2026-05-08 discover_wanted.py
 
-## HKP-P2（常规内务）
+## P2（常规内务）
 
-- [ ] HKP2 enrich-stub | [[DENDRAL]] | stub页，corpus命中6处
+- [ ] RCH1 enrich-page | [[DENDRAL]] | stub页，corpus命中6处
 - [ ] HKP3 add-quote | [[反向传播]] | 无blockquote，corpus有可引原文
 
-## HKP-P3（周期任务）
+## P3（周期任务）
 
-- [ ] HKP10 housekeeping-scan | all | R29周期全库扫描
+- [ ] QLT2 housekeeping-scan | all | R29周期全库扫描
 ```
 
 ---
@@ -167,26 +167,26 @@ echo "待处理housekeeping: $(grep -c '^\- \[ \]' wiki/logs/butler/housekeeping
 ## 五、调度规则
 
 ```
-round % 3 == 0 → 取一条 HKP-P2 任务插入执行（内务优先）
+round % 3 == 0 → 取一条 P2 任务插入执行（内务优先）
 其余轮次      → 执行内容任务（W1/W2）
-HKP-P1 存在   → 无论当前轮次，立即处理（覆盖内容任务）
-round % 11 == 0 → 执行 HKP10-housekeeping-scan
+P1 存在       → 无论当前轮次，立即处理（覆盖内容任务）
+round % 11 == 0 → 执行 QLT2-housekeeping-scan
 round % 17 == 0 → 执行 HKP27-publish
-round % 37 == 19 → 执行 HKP18-stub-triage
+round % 37 == 19 → 执行 QLT4-stub-triage
 ```
 
 ---
 
 ## 六、队列为空时的兜底策略
 
-当 HKP-P1 和 HKP-P2 队列均为空时，按顺序触发扫描：
+当 P1 和 P2 队列均为空时，按顺序触发扫描：
 
 ```
-1. HKP28 扫描 → lint_partial_wikilinks.py（单词内部 wikilink 检查）
-2. HKP1 扫描 → discover_wanted.py --top 60（找 broken link）
+1. LNK12 扫描 → lint_partial_wikilinks.py（单词内部 wikilink 检查）
+2. LNK2 扫描 → discover_wanted.py --top 60（找 broken link）
 3. HKP3 扫描 → 找无 blockquote 的 standard+ 页面
-4. HKP9 扫描 → 找 description 为空的页面
-5. HKP10 housekeeping-scan（若距上次 > 5 轮）
+4. FLD1 扫描 → 找 description 为空的页面
+5. QLT2 housekeeping-scan（若距上次 > 5 轮）
 6. 仍无任务 → 切换为内容任务（W1 queue.md 探索）
 ```
 
@@ -218,5 +218,5 @@ round % 37 == 19 → 执行 HKP18-stub-triage
 - [W1 探索与队列](SKILL_W1_Butler探索与队列.md) — 内容任务选取
 - [W6 原文标注规范](SKILL_W6_Butler原文标注规范.md) — PN 引注和 blockquote 格式
 - [W7 引文真实性核验](SKILL_W7_引文真实性核验.md) — 引文核验细节
-- [atomic/README.md](atomic/README.md) — 完整动作索引（含 H 组）
-- [atomic/local/HKP10-housekeeping-scan.md](atomic/local/H10-housekeeping-scan.md) — 本项目扫描脚本
+- [atomic/README.md](atomic/README.md) — 完整动作索引（含 HKP 及重分类动作）
+- [atomic/local/QLT2-housekeeping-scan.md](atomic/local/QLT2-housekeeping-scan.md) — 本项目扫描脚本

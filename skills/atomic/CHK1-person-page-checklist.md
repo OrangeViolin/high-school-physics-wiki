@@ -1,6 +1,5 @@
 ---
 id: CHK1-person-page-checklist
-group: C
 wu: 20
 diff_limit: 15行
 sources: [ai-history]

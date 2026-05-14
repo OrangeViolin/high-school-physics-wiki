@@ -35,8 +35,8 @@ EOF
 **执行动作前，读取 `skills/atomic/` 目录获取可用动作列表。**
 
 ```bash
-# 查看所有内容动作（NEW/QUO/LNK/SCN/BLK/IMG/FIX/MTD）
-ls skills/atomic/{NEW,QUO,LNK,SCN,BLK,IMG,FIX,MTD}*.md 2>/dev/null | sort
+# 查看所有内容动作（全部内容类前缀，scope 字段区分适用项目）
+ls skills/atomic/{AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
 
 # 查看某动作的完整定义
 cat skills/atomic/NEW1-create-page.md
@@ -49,16 +49,35 @@ cat skills/atomic/local/NEW1-create-page.md 2>/dev/null
 
 | 前缀 | 性质 | 说明 |
 |------|------|------|
-| `NEW` | 新建内容 | 创建或扩充页面 |
-| `QUO` | 引文标注 | 添加 blockquote 和 PN 引注 |
-| `LNK` | 链接管理 | 存根、断链、别名 |
-| `SCN` | 扫描发现 | 发现缺失词条 |
+| `AFF` | 关联归属 | 人物归属推断、组织语义注入 |
 | `BLK` | 批量操作 | 批量链接化、外部导入 |
-| `IMG` | 配图 | 图片获取与生成 |
+| `CHK` | 检查核验 | 清单检查、边界审计、覆盖率验证 |
+| `COR` | 语料校勘 | 古籍文本校正、句读、翻译等 |
+| `CRR` | 纠正校正 | 实体边界修复、跨类型迁移 |
+| `EVT` | 事件提取 | 事件识别、年代审查、动词谓词标注 |
 | `FIX` | 错误修复 | 恢复丢失内容（P0 最高优先级） |
+| `FLD` | 字段/域 | description/tags/type 等 frontmatter 字段管理 |
+| `IMG` | 配图 | 图片获取与生成 |
+| `KLG` | 知识管理 | 粒度标准化、覆盖差距分析、准确性评估 |
+| `LNK` | 链接管理 | 存根、断链、别名、互链（部分含内务） |
+| `NER` | 实体消歧 | 人名消歧、时间/地名/官职/邦国分类 |
 | `MTD` | 方法论 | 方法论页（honglou 专用，本项目不适用）|
+| `NEW` | 新建内容 | 创建或扩充页面 |
+| `ONT` | 本体构造 | 分类树、OWL/RDF本体升格 |
+| `PRE` | 预处理 | 句子索引构建、实体标注流水线 |
+| `PRJ` | 项目管理 | issue 跟踪、版本控制、changelog、成本跟踪 |
+| `QLT` | 质量评估 | 页面质量审计、覆盖率扫描（部分含内务） |
+| `QUO` | 引文标注 | 添加 blockquote 和 PN 引注 |
+| `RCH` | 内容丰富 | 补充深度、多角度、主题归纳 |
+| `REL` | 关系构建 | 事件/人物/实体关系、SPO三元组 |
+| `RFT` | 重构重组 | 章节重组、去重合并、段落拆分（部分含内务） |
+| `RHT` | 修辞标注 | 成语典故标注 |
+| `RSN` | 逻辑推理 | 生卒年推断、矛盾检测、可信度评估 |
+| `RUL` | 规则积累 | 标注错误→规则反向积累 |
+| `SCN` | 扫描发现 | 发现缺失词条、覆盖率扫描 |
+| `STC` | 结构分析 | 篇章关系、词法标注、指代消解 |
 
-**内务动作（H 组）见 W10。**
+**内务动作（HKP 保留组 + 重分类后纳入 LNK/QLT/FLD/RFT 的内务子集）见 W10。**
 
 ---
 
@@ -70,19 +89,46 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 
 | 动作 | WU |
 |------|----|
-| NEW1-create-page | 100 |
-| NEW2-enrich-page | 50 |
-| NEW3-enrich-quality | 30 |
-| QUO1-add-quote | 20 |
-| QUO2-add-pn-citations | 15 |
-| QUO3-add-section | 30 |
+| AFF1-person-affiliation-backfill | 200 |
+| BLK3-wikilink-pass | 50 |
+| CHK1-person-page-checklist | 20 |
+| COR1-text-integrity-lint | 30 |
+| CRR1~CRR5 | 20–60 |
+| EVT1-event-extract | 80 |
+| FIX1~FIX3 | 2–3 |
+| FLD1-update-description | 5 |
+| IMG1-fetch-image | 30 |
+| KLG1-granularity-standardize | 80 |
+| KLG2-coverage-gap-analysis | 60 |
 | LNK1-stub | 40 |
 | LNK2-fix-links | 10 |
 | LNK3-add-alias | 5 |
+| NER1-person-disambig | 80 |
+| NEW1-create-page | 100 |
+| NEW2-enrich-page | 50 |
+| NEW3-enrich-quality | 30 |
+| ONT1-entity-to-class | 60 |
+| PRE1-build-sentence-index | 5 |
+| PRE2-entity-annotation-pipeline | 200 |
+| PRJ1-issue-track | 20 |
+| PRJ2-git-version-control | 10 |
+| QLT1-quality-audit | 100 |
+| QLT2-housekeeping-scan | 60 |
+| QUO1-add-quote | 20 |
+| QUO2-add-pn-citations | 15 |
+| QUO3-add-section | 30 |
+| RCH1-enrich-page | 50 |
+| RCH2-enrich-quality | 30 |
+| RCH5-thematic-synthesis | 120 |
+| REL1-event-relation-discover | 60 |
+| RFT1-deduplicate | 50 |
+| RFT2-restructure-sections | 40 |
+| RHT1-idiom-annotation | 30 |
+| RSN1-birth-death-infer | 60 |
+| RUL1-annotation-error-to-rule | 15 |
 | SCN1-discover | 50 |
 | SCN2-chapter-scan | 120 |
-| BLK3-wikilink-pass | 50 |
-| FIX1~FIX3 | 2–3 |
+| STC1-verse-block-detect | 40 |
 
 ---
 
