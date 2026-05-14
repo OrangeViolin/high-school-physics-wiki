@@ -45,7 +45,7 @@ git remote add origin https://github.com/USER/my-wiki.git
 
 ### 0.3 填写配置占位符
 
-按 `docs/FRAMEWORK.md §5` 的配置清单，逐一填写：
+按 `ref/spec/framework.md §5` 的配置清单，逐一填写：
 
 | 文件 | 必填内容 |
 |------|---------|
