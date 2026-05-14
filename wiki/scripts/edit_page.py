@@ -44,8 +44,20 @@ def _has_citation(text: str) -> bool:
 
 
 def _fix_em_dashes(text: str) -> str:
-    """自动修复：——这 → 。这 （安全替换，不影响合法用法）。"""
-    return re.sub(r"——([于是但这又而那])", r"。\1", text)
+    """自动修复：——这 → 。这 （跳过引文/代码块）。"""
+    lines = text.splitlines(keepends=True)
+    out = []
+    skip_prefixes = (">", "```", "|---", "|")
+    in_code = False
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith("```"):
+            in_code = not in_code
+        if in_code or any(stripped.startswith(p) for p in skip_prefixes):
+            out.append(line)
+        else:
+            out.append(re.sub(r"——([于是但这又而那])", r"。\1", line))
+    return "".join(out)
 
 
 def _check_emdash_density(text: str) -> None:
