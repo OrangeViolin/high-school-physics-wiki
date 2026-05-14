@@ -82,7 +82,7 @@ H-P1（内务紧急） > P1（内容高优） > H-P2（内务常规，每 3 轮�
 5. 否则若 len(p2_pending) < 5 → 主动补货：
    a. 运行 discover_wanted.py --top 60
    b. 去重后写入 queue.md 对应优先级
-   c. 运行 HKP10 housekeeping-scan，写入 housekeeping_queue
+   c. 运行 QLT2 housekeeping-scan，写入 housekeeping_queue
    d. 若有新条目 → 回到步骤 0
    e. 若均无 → empty_fallback（W0 第六节）
 ```

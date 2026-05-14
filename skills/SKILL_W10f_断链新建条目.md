@@ -1,10 +1,10 @@
 ---
 name: SKILL_W10f_断链新建条目
-title: Wiki 内务整理 HKP5：断链新建条目
+title: Wiki 内务整理 LNK8：断链新建条目
 description: 统计被多页引用但目标页不存在的断链（红链），优先为高频断链建立最小可用 stub 页面。
 ---
 
-# SKILL W10f: 断链新建条目（HKP5）
+# SKILL W10f: 断链新建条目（LNK8）
 
 > "红链是未来的蓝链。高频红链说明知识库缺少一块重要拼图。"
 
@@ -15,7 +15,7 @@ description: 统计被多页引用但目标页不存在的断链（红链），�
 | 触发场景 | 优先级 |
 |---|---|
 | 同一链接目标在 ≥ 3 个页面中出现，但目标页不存在 | P1 |
-| HKP2（词汇链接化）发现词汇无对应页 | P1 |
+| RCH1（词汇链接化）发现词汇无对应页 | P1 |
 | 1–2 个页面的引用红链 | P2 |
 
 ---
@@ -87,5 +87,5 @@ python3 wiki/scripts/add_page.py "页面名" /tmp/stub.md \
 
 ## 相关路径
 
-- `wiki/logs/butler/housekeeping_queue.md` — HKP5 任务队列
-- [W10c 词汇链接化](SKILL_W10c_词汇链接化.md) — HKP2，发现词汇无页面时触发 HKP5
+- `wiki/logs/butler/housekeeping_queue.md` — LNK8 任务队列
+- [W10c 词汇链接化](SKILL_W10c_词汇链接化.md) — RCH1，发现词汇无页面时触发 LNK8

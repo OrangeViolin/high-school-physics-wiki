@@ -1,10 +1,10 @@
 ---
 name: SKILL_W10e_原文溯源增补
-title: Wiki 内务整理 HKP4：原文溯源增补
+title: Wiki 内务整理 LNK3：原文溯源增补
 description: 为有内容但缺乏 PN 引注的页面补充溯源，确保每个断言都有语料出处。
 ---
 
-# SKILL W10e: 原文溯源增补（HKP4）
+# SKILL W10e: 原文溯源增补（LNK3）
 
 > "无源之水不长久。每个关于 AI 历史的断言，都应该能追溯到语料库中的具体段落。"
 
@@ -19,7 +19,7 @@ description: 为有内容但缺乏 PN 引注的页面补充溯源，确保每个
 | standard+ 页面但无任何 PN | P2 |
 
 **不处理的情形**：
-- 页面只有 stub 一行描述（等 HKP18 扩展后再溯源）
+- 页面只有 stub 一行描述（等 QLT4 扩展后再溯源）
 - 页面已有充足 PN 引注（≥ 5 处）
 
 ---
@@ -95,5 +95,5 @@ python3 wiki/scripts/edit_page.py 页面名 - --summary "w10e: 补充PN溯源引
 
 ## 相关路径
 
-- `wiki/logs/butler/housekeeping_queue.md` — HKP4 任务队列
+- `wiki/logs/butler/housekeeping_queue.md` — LNK3 任务队列
 - [W10l 引文PN一致性](SKILL_W10l_引文PN一致性.md) — 已有 PN 但内容不符时走此流程

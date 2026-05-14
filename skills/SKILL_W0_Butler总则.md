@@ -130,9 +130,9 @@ NNN-PPP
   ├─Step 3  周期任务检查
   │           round % 29 == 0 → W5 强制反思
   │           round % 17 == 0 → /wiki 发布（commit + push）
-  │           round % 11 == 0 → D1 discover + HKP10 housekeeping-scan
-  │           round % 37 == 0 → HKP17 coverage-scan（16章覆盖扫描）
-  │           round % 37 == 19 → HKP18 stub-triage（存根优先排序）
+  │           round % 11 == 0 → D1 discover + QLT2 housekeeping-scan
+  │           round % 37 == 0 → QLT3 coverage-scan（16章覆盖扫描）
+  │           round % 37 == 19 → QLT4 stub-triage（存根优先排序）
   │
   ├─Step 4  三队列选取（W1）
   │           housekeeping_queue.md H-P1 → 立即处理
@@ -176,11 +176,11 @@ NNN-PPP
 
 ```markdown
 ## H-P1 — 立即内务
-- [ ] HKP1 fix-links | 神经网络 | 3处 broken link
+- [ ] LNK8 fix-links | 神经网络 | 3处 broken link
 
 ## H-P2 — 常规内务
-- [ ] HKP2 enrich-stub | 感知机 | stub页，corpus有更多内容
-- [ ] HKP5 add-pn | 反向传播 | 正文有3条事实未加PN
+- [ ] RCH1 enrich-page | 感知机 | stub页，corpus有更多内容
+- [ ] LNK8 add-related | 反向传播 | 正文有3条事实未加PN
 
 ## H-P3 — 扫描类（每11轮）
 - [ ] H-P3 housekeeping-scan | all | 全库健康扫描
@@ -202,11 +202,11 @@ NNN-PPP
 
 | 周期 | 条件 | 任务 | WU |
 |------|------|------|----|
-| 每 11 轮 | `round % 11 == 0` | D1 discover + HKP10 housekeeping-scan | 70 |
+| 每 11 轮 | `round % 11 == 0` | D1 discover + QLT2 housekeeping-scan | 70 |
 | 每 17 轮 | `round % 17 == 0` | `/wiki` 发布（commit + push） | 20 |
-| 每 29 轮 | `round % 29 == 0` | W5 强制反思（含 D1 + HKP10） | 120 |
-| 每 37 轮 | `round % 37 == 0` | HKP17 coverage-scan（16章覆盖扫描） | 100 |
-| 每 37 轮偏 | `round % 37 == 19` | HKP18 stub-triage（存根优先排序） | 50 |
+| 每 29 轮 | `round % 29 == 0` | W5 强制反思（含 D1 + QLT2） | 120 |
+| 每 37 轮 | `round % 37 == 0` | QLT3 coverage-scan（16章覆盖扫描） | 100 |
+| 每 37 轮偏 | `round % 37 == 19` | QLT4 stub-triage（存根优先排序） | 50 |
 
 ---
 

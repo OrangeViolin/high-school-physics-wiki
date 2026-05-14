@@ -16,7 +16,7 @@ description: 人工智能简史 Wiki 引文真实性核验——核验流程、c
 |------|--------|
 | 新建/富化页面含 blockquote 时，本轮必须执行引文核验 | P0（强制） |
 | H-P1 任务中发现引文疑问 | P0 |
-| housekeeping-scan（HKP10）发现未核验页面 | P1 |
+| housekeeping-scan（QLT2）发现未核验页面 | P1 |
 | 每 11 轮对近期修改页面做批量扫描 | P2 |
 
 **强制规则**：Butler 写入 blockquote 后，在同一轮次（或下一轮次）必须完成该 blockquote 的核验，不得跳过。
@@ -137,7 +137,7 @@ python3 wiki/scripts/butler/ln2pn.py --line L
 
 **特征**：引文内容与页面主题关联性弱（"借题发挥"式引文）
 
-**处理规则**：即使内容真实，也在 housekeeping_queue 中标记 HKP2 enrich 任务，建议替换为更相关的引文。不自动删除。
+**处理规则**：即使内容真实，也在 housekeeping_queue 中标记 RCH1 enrich 任务，建议替换为更相关的引文。不自动删除。
 
 ### Q5 — 无法定位的引文
 
@@ -155,7 +155,7 @@ python3 wiki/scripts/butler/ln2pn.py --line L
 | WRONG_PN（PN偏移） | 更新 PN | 否 | **是** |
 | WRONG_CHAPTER（章号错误） | 重新定位，更新 PN | 否 | **是** |
 | FABRICATED（无法验证） | 改为"（待考证）" | **是**（删除 blockquote） | 删除 |
-| UNRELATED（不相关） | 写 HKP2 任务，不自动删除 | 否 | 否 |
+| UNRELATED（不相关） | 写 RCH1 任务，不自动删除 | 否 | 否 |
 
 ---
 
@@ -218,7 +218,7 @@ W7 运行后写入：
 | corpus_search.py 执行失败 | 标记 UNVERIFIED（warning），写入 failures.jsonl，继续下一条 |
 | 页面文件不存在 | 写 failures.jsonl，跳过 |
 | ln2pn.py 不存在 | 只做内容核验（步骤1-2），PN 核验标注"（待精确化）" |
-| 引文超过 80 字 | 先核验内容，在 housekeeping_queue 加 HKP2 任务建议截短 |
+| 引文超过 80 字 | 先核验内容，在 housekeeping_queue 加 RCH1 任务建议截短 |
 
 ---
 

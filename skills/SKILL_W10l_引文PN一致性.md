@@ -1,10 +1,10 @@
 ---
 name: SKILL_W10l_引文PN一致性
-title: Wiki 内务整理 HKP11：引文 PN 一致性核查
+title: Wiki 内务整理 FLD2：引文 PN 一致性核查
 description: 发现页面引文与原文不符、或 PN 编号指向错误段落的问题，写入核验队列交由 W7 修复。W10l 只负责发现，不执行引文修改。
 ---
 
-# SKILL W10l: 引文 PN 一致性（HKP11）
+# SKILL W10l: 引文 PN 一致性（FLD2）
 
 > "引文是知识库的信用。一个错误的引文比没有引文危害更大——它以权威的姿态传播错误。"
 
@@ -14,12 +14,12 @@ description: 发现页面引文与原文不符、或 PN 编号指向错误段落
 
 | 触发场景 | 优先级 |
 |---|---|
-| W6 `check_citations.py` 质检报告 issues 后，汇总到 HKP11 | P1 |
+| W6 `check_citations.py` 质检报告 issues 后，汇总到 FLD2 | P1 |
 | 用户报告某页引文与原文不符 | P0 |
 | 精品页建设（enrich）前的前置检查 | P1 |
 | 每 30 轮迭代周期做一次全量扫描 | P2 |
 
-**重要**：HKP11 只负责**发现候选**并写入核验队列，**修复由 W7 执行**。
+**重要**：FLD2 只负责**发现候选**并写入核验队列，**修复由 W7 执行**。
 
 ---
 
@@ -72,7 +72,7 @@ echo '{"page": "页面名", "pn": "005-023", "issue": "引文内容与原文不�
 在 `housekeeping_queue.md` 追加：
 
 ```markdown
-- [ ] HKP11 | P1 | [[页面名]] | 引文PN(005-023)疑似不准确，待W7核验
+- [ ] FLD2 | P1 | [[页面名]] | 引文PN(005-023)疑似不准确，待W7核验
 ```
 
 ---
@@ -87,12 +87,12 @@ echo '{"page": "页面名", "pn": "005-023", "issue": "引文内容与原文不�
 
 ---
 
-## 五、与 HKP4 和 W7 的区分
+## 五、与 LNK3 和 W7 的区分
 
 | 场景 | 归属 |
 |---|---|
-| 页面有断言但完全没有 PN 引注 | HKP4（W10e）：溯源增补 |
-| 页面有 PN 引注但引文内容与原文不符 | **HKP11（本文）**：发现 → W7 核验修复 |
+| 页面有断言但完全没有 PN 引注 | LNK3（W10e）：溯源增补 |
+| 页面有 PN 引注但引文内容与原文不符 | **FLD2（本文）**：发现 → W7 核验修复 |
 | W7 执行核验和修复 | W7（`SKILL_W7_引文真实性核验.md`）|
 
 ---
@@ -100,6 +100,6 @@ echo '{"page": "页面名", "pn": "005-023", "issue": "引文内容与原文不�
 ## 相关路径
 
 - `wiki/logs/butler/citation_issues.jsonl` — issues 存储
-- `wiki/logs/butler/housekeeping_queue.md` — HKP11 任务队列
+- `wiki/logs/butler/housekeeping_queue.md` — FLD2 任务队列
 - [W7 引文真实性核验](SKILL_W7_引文真实性核验.md) — 执行引文核验和修复
-- [W10e 原文溯源增补](SKILL_W10e_原文溯源增补.md) — HKP4，缺 PN 时走此流程
+- [W10e 原文溯源增补](SKILL_W10e_原文溯源增补.md) — LNK3，缺 PN 时走此流程

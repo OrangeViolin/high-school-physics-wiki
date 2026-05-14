@@ -1,10 +1,10 @@
 ---
 name: SKILL_W10c_词汇链接化
-title: Wiki 内务整理 HKP2：词汇链接化
+title: Wiki 内务整理 RCH1：词汇链接化
 description: 扫描页面正文中未加 [[]] 的人名/机构名/概念词，为首次出现的词补充 wikilink，每轮最多补 5 个链接。
 ---
 
-# SKILL W10c: 词汇链接化（HKP2）
+# SKILL W10c: 词汇链接化（RCH1）
 
 > "链接是知识图谱的血脉。每补一条链接，就多一条知识流动的通道。"
 
@@ -81,5 +81,5 @@ python3 wiki/scripts/butler/bulk_wikilink.py --since HEAD
 
 ## 相关路径
 
-- `wiki/logs/butler/housekeeping_queue.md` — HKP2 任务队列
-- [W10f 断链新建条目](SKILL_W10f_断链新建条目.md) — 目标页不存在时转 HKP5
+- `wiki/logs/butler/housekeeping_queue.md` — RCH1 任务队列
+- [W10f 断链新建条目](SKILL_W10f_断链新建条目.md) — 目标页不存在时转 LNK8
