@@ -36,7 +36,7 @@ EOF
 
 ```bash
 # 查看所有内容动作（全部内容类前缀，scope 字段区分适用项目）
-ls skills/atomic/{AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
+ls skills/atomic/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
 
 # 查看某动作的完整定义
 cat skills/atomic/NEW1-create-page.md
@@ -49,6 +49,7 @@ cat skills/atomic/local/NEW1-create-page.md 2>/dev/null
 
 | 前缀 | 性质 | 说明 |
 |------|------|------|
+| `ADM` | 管理决策 | RFC 评审、权限管理、跨 wiki 治理（仅 memex-admin 执行）|
 | `AFF` | 关联归属 | 人物归属推断、组织语义注入 |
 | `BLK` | 批量操作 | 批量链接化、外部导入 |
 | `CHK` | 检查核验 | 清单检查、边界审计、覆盖率验证 |
