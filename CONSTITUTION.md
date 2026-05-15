@@ -594,7 +594,7 @@ git push
 
 ## 十二、插件 i18n 规范
 
-详见 **[ref/spec/i18n.md](ref/spec/i18n.md)**。
+详见 **[ref/spec/content-i18n.md](ref/spec/content-i18n.md)**。
 
 核心原则：所有共享引擎插件（`wiki/public/plugins/` 及 `wiki/public/js/`）不得硬编码任何语言的 UI 字符串，一律通过 `core.t(key)` 获取，确保英文 wiki 不出现中文界面字符串。
 
