@@ -2,7 +2,7 @@
 """
 从 git 历史回填 recent.lite.jsonl / recent.diff.jsonl 和 history/<page>.jsonl。
 
-扫描 site/wiki/pages/*.md 的所有 git 提交（时序正序），
+扫描 docs/wiki/pages/*.md 的所有 git 提交（时序正序），
 对每个 (commit, page) 对生成一条修订记录，写入：
   wiki/public/history/<page>.jsonl  (per-page)
   wiki/public/recent.lite.jsonl     (轻量全局日志，滚动窗口)
@@ -22,8 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT   = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / "site/wiki"           # canonical: git-tracked, served in prod
-PAGES  = PUBLIC / "pages"             # same as wiki/public/pages (hardlinked)
+PUBLIC = ROOT / "docs/wiki"               # canonical: git-tracked, served in prod
+PAGES  = PUBLIC / "pages"                 # same as wiki/public/pages (hardlinked)
 HIST   = PUBLIC / "history"
 RECENT_LITE = PUBLIC / "recent.lite.jsonl"
 RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
@@ -159,7 +159,7 @@ def main() -> int:
     if args.public:
         _public_dir = ROOT / args.public
     else:
-        _public_dir = ROOT / "site/wiki"
+        _public_dir = ROOT / "docs/wiki"
     public_path = str(_public_dir.relative_to(ROOT))
 
     raw = git("log", "--reverse", "--format=%H||%ai||%an||%s",
