@@ -1,6 +1,6 @@
 ---
 name: rfc
-description: 读取一个 wiki 的 RFC 文档（ref/rfc/NNNN-*.md），提取关键信息，在 github.com/baojie/memex 创建对应的 GitHub issue，并将 issue URL 写回 RFC 文件的 Issue 字段。入参为 RFC 文件路径（相对或绝对均可）。
+description: 读取当前 wiki 的 RFC 文档（ref/rfc/rfc-<wiki>-NNNN-slug.md），提取关键信息，在 github.com/baojie/memex 创建对应的 GitHub issue，并将 issue URL 写回 RFC 文件的 Issue 字段。入参为 RFC 文件路径（相对或绝对均可）。
 ---
 
 # /rfc — 提交 RFC 到 memex GitHub

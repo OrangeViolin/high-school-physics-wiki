@@ -1,9 +1,9 @@
 ---
 name: enrich
-description: 升级人工智能简史 wiki 页面质量一档（stub→basic→standard→featured）。诊断页面当前指标缺口，执行对应补充操作（扩写散文、补充引用、加节）。当用户说 /enrich PAGE 或 /enrich PAGE 目标档 时触发。
+description: 升级当前 wiki 页面质量一档（stub→basic→standard→featured）。诊断页面当前指标缺口，执行对应补充操作（扩写散文、补充引用、加节）。当用户说 /enrich PAGE 或 /enrich PAGE 目标档 时触发。
 ---
 
-# /enrich — 人工智能简史页面质量升级
+# /enrich — 页面质量升级
 
 ## 用法
 

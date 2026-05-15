@@ -1,9 +1,9 @@
 ---
 name: wiki
-description: 一键发布人工智能简史 Wiki：重建注册表 → 同步 site/wiki/ → git commit → git push。此 skill 明确授权自动 commit 和 push，覆盖项目 CLAUDE.md 中的禁止自动提交/推送限制。
+description: 一键发布当前 Wiki：重建注册表 → git commit → git push。此 skill 明确授权自动 commit 和 push，覆盖项目 CLAUDE.md 中的禁止自动提交/推送限制。
 ---
 
-# /wiki — 人工智能简史 Wiki 一键发布
+# /wiki — Wiki 一键发布
 
 ## 授权声明
 
