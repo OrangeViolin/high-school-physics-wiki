@@ -562,6 +562,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - [ ] 编写（或调用）批量更新脚本，按 `ref/chapter-order.md` 的 NNN 映射逐页更新 frontmatter
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
 - [ ] commit 更新后的章节页面
+- [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`（pn-citation 插件相对 wiki 根目录加载，路径必须在此处）
 
 ### 4-C PN 前文本质检
 

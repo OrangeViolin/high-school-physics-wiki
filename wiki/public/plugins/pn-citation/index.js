@@ -3,7 +3,7 @@
  *
  * PN 格式：NNN-PPP
  *   NNN = 卷号 (001–294)
- *   PPP = 段落号 (001–999)
+ *   PPP = 段落号 (001–9999，支持超大章节)
  *
  * 功能：
  *   1. 段落锚点：将 <p>[001-006] 文字</p> → <p id="pn-001-006">文字</p>
@@ -15,13 +15,13 @@
 const PLUGIN_NAME = 'pn-citation';
 
 // 匹配段落开头的 PN 标签，如 [001-006] 或 [P03-002]
-const RE_PN_TAG = /<p>\[((?:P0[1-9]|\d{3})-\d{3})\]\s*/g;
+const RE_PN_TAG = /<p>\[((?:P0[1-9]|\d{3})-\d{3,4})\]\s*/g;
 
 // 匹配引文写法 （001-006）或（P03-002）（全角括号）
-const RE_CITATION_PLAIN = /（((?:P0[1-9]|\d{3}))-(\d{3})）/g;
+const RE_CITATION_PLAIN = /（((?:P0[1-9]|\d{3}))-(\d{3,4})）/g;
 
 // 匹配 wikilink 已展开形式：（<a ...>001-006</a>）
-const RE_CITATION_WIKILINK = /（<a\s[^>]*class="wikilink[^"]*"[^>]*>((?:P0[1-9]|\d{3}))-(\d{3})<\/a>）/g;
+const RE_CITATION_WIKILINK = /（<a\s[^>]*class="wikilink[^"]*"[^>]*>((?:P0[1-9]|\d{3}))-(\d{3,4})<\/a>）/g;
 
 function expandAnchors(html) {
   return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span> ');
