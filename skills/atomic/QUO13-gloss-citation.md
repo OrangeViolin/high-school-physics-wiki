@@ -3,9 +3,9 @@ id: QUO13-gloss-citation
 group: QUO
 wu: 20
 diff_limit: 每轮≤15页
-sources: [three-body]
+sources: [honglou, shiji-kb]
 scope: literary-fiction
-applicable: false
+applicable: true
 origin: honglou 晴雯判词.md、葬花吟.md 脂批引注实践；脂砚斋评注是红楼梦研究的核心一手文献
 ---
 

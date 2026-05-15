@@ -3,9 +3,9 @@ id: QUO11-poem-prophecy
 group: QUO
 wu: 25
 diff_limit: 每轮≤10首诗词
-sources: [three-body]
+sources: [honglou]
 scope: literary-fiction
-applicable: false
+applicable: true
 origin: honglou 晴雯判词.md、灯谜诗.md、薄命司对联.md 等页面，诗词谶语标注实践总结
 ---
 

@@ -3,9 +3,9 @@ id: QUO12-poly-genres-annotate
 group: QUO
 wu: 30
 diff_limit: 每轮≤8首
-sources: [three-body]
+sources: [honglou]
 scope: literary-fiction
-applicable: false
+applicable: true
 origin: honglou 灯谜诗.md、凹晶馆联句.md、红楼梦曲 等多类韵文格式差异化注析实践
 ---
 
