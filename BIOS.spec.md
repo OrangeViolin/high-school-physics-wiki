@@ -567,28 +567,75 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 > 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
-- [ ] **PRE9**（corpus-ocr-qa）：扫描 OCR 识别错误、英文单词拆分、公式/符号错误；对照原始 PDF/数字版核实后修正
-- [ ] **PRE6**（corpus-linebreak-repair）：扫描 PDF 排版换行产生的伪段落（上行末尾断词、下行小写/括号开头等），合并为正确自然段
+> 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
+> `$MEMEX_ROOT/skills/atomic/<PRENN>-<slug>.md`，执行前先读该文件。
+
+- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/atomic/PRE9-corpus-ocr-qa.md)）：扫描 OCR 识别错误、英文单词拆分、公式/符号错误；对照原始 PDF/数字版核实后修正
+- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/atomic/PRE6-corpus-linebreak-repair.md)）：扫描 PDF 排版换行产生的伪段落（上行末尾断词、下行小写/括号开头等），合并为正确自然段
 - [ ] 修复完成后 commit，再进入 4-D
 
 ### 4-D PN 前 lint 检查
 
-> 待定义。在文本质检（4-C）通过后、PN 赋号（4-E）之前，对章节内容执行一组结构性 lint 操作，确保段落格式满足 PN 标注前置条件。
-
-- [ ] （lint 动作待补充）
+- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
 
 ### 4-E 按次序逐章赋号
 
+> 流程：**先跑试验章 → 人工评估 → 有问题提 RFC → 通过后全量推进**。
+> 评估环节目前由人完成；待评估标准稳定后可迁移为 agent 自动评估。
+
+#### 4-E-1 试验章（pilot）
+
+从 `ref/chapter-order.md` 中选一章作为试验对象——优先选**正文结构典型、有图表、有脚注**的章节，不选最短或最简单的章节。
+
+- [ ] 对试验章单独执行 PN 标注（[PRE7-chapter-pn-assign]($MEMEX_ROOT/skills/atomic/PRE7-chapter-pn-assign.md)）
+- [ ] 本地渲染验证：`./wiki-daemon.sh start`，在浏览器打开该章节页面，检查：
+  - PN 编号正确显示在段落末尾，无重复、无跳号
+  - 图片块（`:::image`）的 `pn=` 属性正确
+  - 表格块（`:::table`）的 PN 注释正确
+  - 脚注区与正文 PN 不混淆
+
+#### 4-E-2 评估
+
+> 当前由**人工**完成以下评估清单；未来迁移为 agent 时，此清单即为评估 prompt 的骨架。
+
+逐项检查并记录结果（通过 / 问题描述）：
+
+| 检查项 | 标准 | 结果 |
+|--------|------|------|
+| 编号连续性 | 无跳号，PPP 从 001 起严格递增 | |
+| 段落边界正确 | PN 锚定在作者原段末，无锚定在标题/图注/脚注上 | |
+| 特殊块处理 | 图片、表格、代码块按规则赋号，不占用正文 PPP 序列 | |
+| 脚注隔离 | 脚注区段落未被赋 PN | |
+| 渲染无副作用 | `[NNN-PPP]` 标记不破坏正文 Markdown 渲染 | |
+| PN 引用可跳转 | 点击 PN 编号可定位到对应段落（如插件支持） | |
+
+#### 4-E-3 发现问题 → RFC
+
+评估若发现任何系统性问题（规则缺失、脚本 bug、PRE7 定义不完整等），**在继续全量赋号之前**提交 RFC：
+
+```bash
+# 1. 在本 wiki ref/rfc/ 下创建 RFC 文件
+#    命名：rfc-<wiki>-NNNN-slug.md，status: proposed
+# 2. 用 skill 提交为 memex GitHub issue
+/rfc ref/rfc/rfc-<wiki>-NNNN-slug.md
+```
+
+RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
+
+#### 4-E-4 全量赋号
+
+试验章评估通过、RFC 已处理后：
+
 - [ ] 严格按 `ref/chapter-order.md` 的 NNN 次序，逐章执行 PN 标注
-- [ ] 参考 atomic 动作 `PRE7-chapter-pn-assign`，按本 wiki 规则适配
-- [ ] 每章完成后验证连续性（无跳号），再推进下一章
+- [ ] 每章完成后验证编号连续性（无跳号），再推进下一章
 - [ ] 非正文章节（前言、附录、参考文献等）同样赋号，不得跳过
+- [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
 
 ### 4-F PN 后超长段落拆分
 
 > 目标：提升阅读体验。此步骤在 PN 赋号**之后**执行，PN 已锚定作者原段落，拆分时首段保留 PN，子段不新增编号。
 
-- [ ] **PRE2**（split-long-paragraph）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
+- [ ] **PRE2**（[split-long-paragraph]($MEMEX_ROOT/skills/atomic/PRE2-split-long-paragraph.md)）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
 - [ ] 不增删任何字符，不新增 PN 编号
 - [ ] 参考各项目本地实现 `local/PRE2-split-long-paragraph.md`
 
