@@ -23,7 +23,7 @@
 | CHK | **Ch**ec**k**list | 4 | 质检清单 |
 | COR | **Cor**pus | 8 | 语料校勘（古籍文本校正、句读、翻译等） |
 | EVT | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
-| FIX | **Fix** | 22 | 错误修复（FIX1-22） |
+| FIX | **Fix** | 21 | 错误修复（FIX1-21） |
 | FLD | **F**ie**ld** | 8 | 字段/标签维护 |
 | HKP | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
 | IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
@@ -33,7 +33,7 @@
 | MEA | **Mea**sure | 2 | 度量统计（覆盖度、内容深度） |
 | MTD | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | NER | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
-| NEW | **N**ew/**E**nrich/**W**rite | 34 | 新建页面（不含 enrich 类）|
+| NEW | **N**ew/**E**nrich/**W**rite | 27 | 新建页面（不含 enrich 类）|
 | ONT | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | PRJ | **Pr**o**j**ect | 6 | 项目管理（Issue、Git、CHANGELOG、成本统计） |
 | PRE | **Pre**processing | 14 | 数据库构建等原子预处理步骤（PRE1-14） |
