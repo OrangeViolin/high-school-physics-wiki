@@ -196,15 +196,11 @@ def main() -> int:
     ap.add_argument("--author", default="butler")
     ap.add_argument("--action", default="edit", choices=["edit", "delete"])
     ap.add_argument("--timestamp", default=None, help="ISO 时间（默认现在）")
-    ap.add_argument("--format", default="v0", choices=["v0", "v2"],
-                    help="history 写入格式（默认 v0）")
-    ap.add_argument("--line-index-dir", default=None,
-                    help="line_index 目录路径（--format v2 时必填）")
+    ap.add_argument("--format", default="v2", choices=["v0", "v2"],
+                    help="history 写入格式（默认 v2 line-hash）")
+    ap.add_argument("--line-index-dir", default=str(PUBLIC / "line_index"),
+                    help="line_index 目录路径（默认 wiki/public/line_index）")
     args = ap.parse_args()
-
-    if args.format == "v2" and not args.line_index_dir:
-        print("✗ --format v2 需要 --line-index-dir", file=sys.stderr)
-        return 1
 
     page = args.page
     src  = PAGES / f"{page}.md"
