@@ -52,6 +52,7 @@ normalize_pandoc_spans.py       # ← 本动作（第一步）
 normalize_fig_blocks.py         # {.fig-num} → ::: image
 normalize_table_blocks.py       # 表格 → ::: table
 lint_list_spacing.py            # 列表标记空格
+normalize_xhtml_links.py        # epub 跨章节 xhtml 链接 → wiki 内链
 ```
 
 ## 幂等性

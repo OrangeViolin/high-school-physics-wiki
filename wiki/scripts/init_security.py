@@ -29,14 +29,24 @@ DEFAULT_DENY = [
     "Bash(git add --all*)",
 
     # --- Memex 写入保护（子 wiki 禁止操作 memex 仓库）---
-    # 宽泛拦截：任何引用 memex 路径的 Bash 命令均被阻止
-    # 通过 $MEMEX_ROOT 环境变量引用（大多数情况）
-    "Bash(*$MEMEX_ROOT*)",
+    # 精确拦截写入操作，不拦截只读命令（find/ls/grep/cat 等）
+    # 通过 $MEMEX_ROOT 环境变量引用
+    "Bash(*$MEMEX_ROOT* > *)",
+    "Bash(*$MEMEX_ROOT* >> *)",
     # 通过 ~/memex symlink 引用
-    "Bash(*~/memex*)",
-    # 通过绝对路径引用
-    "Bash(*/home/baojie/work/knowledge/memex*)",
-    # 注：合法只读操作（共享脚本调用等）在 allow 列表中明确放行
+    "Bash(*~/memex* > *)",
+    "Bash(*~/memex* >> *)",
+    # 写入命令
+    "Bash(cp * *memex*)",
+    "Bash(mv * *memex*)",
+    "Bash(rm *memex*)",
+    "Bash(mkdir *memex*)",
+    "Bash(touch *memex*)",
+    "Bash(chmod *memex*)",
+    # 破坏性 git 操作
+    "Bash(git -C *memex* commit*)",
+    "Bash(git -C *memex* push*)",
+    "Bash(git -C *memex* reset*)",
 ]
 
 # 默认 allow 规则（通用操作，各 wiki 按需扩展）
@@ -106,7 +116,7 @@ def print_report(settings_file: Path):
         config = json.load(f)
     deny = config.get("permissions", {}).get("deny", [])
     memex_denies = [d for d in deny if any(
-        kw in d for kw in ["MEMEX_ROOT", "memex", "~/memex"]
+        kw in d for kw in ["MEMEX_ROOT", "memex", "~/memex", "rm *memex", "cp * *memex"]
     )]
     print(f"📋 Memex 保护规则: {len(memex_denies)} 条")
     for d in memex_denies:

@@ -417,6 +417,8 @@ description: One-line description
 - [ ] `normalize_fig_blocks.py` — `{.fig-num}` 图注 → `:::image fig="N.M" caption="..."` 语义块
 - [ ] `normalize_table_blocks.py` — grid table → pipe table，并用 `:::table` 包装；含 spanning cell 的表格需人工复查
 - [ ] `lint_list_spacing.py` — 补全列表标记后缺失的空格（`1.Item` → `1. Item`）
+- [ ] `normalize_xhtml_links.py` — epub 跨章节 xhtml 链接 → wiki 内链
+  （`[Chapter 15](#Chapter15-00.xhtml)` → `[[Chapter-15]]`；裸数字、复数、加粗标题均正确处理；节/图/页码 anchor 保持不变）
 
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 

@@ -67,6 +67,56 @@ export default {
     const t = k => core.t?.(k) ?? k;
     let chapterMap = null;
 
+    // 注入默认 CSS（使插件开箱即用，各 wiki local/style.css 只保留个性化覆盖）
+    const style = document.createElement('style');
+    style.textContent = `
+      p[id^="pn-"] { scroll-margin-top: 56px; }
+
+      .pn-label {
+        color: var(--fg-muted);
+        font-size: .75em;
+        font-family: var(--mono, monospace);
+        user-select: none;
+        margin-right: .3em;
+        white-space: nowrap;
+      }
+
+      a.pn-citation {
+        color: var(--fg-muted);
+        font-size: .82em;
+        text-decoration: none;
+        font-family: var(--mono, monospace);
+        border-bottom: 1px dotted var(--fg-muted);
+        scroll-margin-top: 60px;
+      }
+      a.pn-citation:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+      @keyframes pn-flash {
+        0%   { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+        100% { background: transparent; }
+      }
+      .pn-highlight { animation: pn-flash 2s ease-out forwards; border-radius: 3px; }
+
+      @media (min-width: 1200px) {
+        article[data-type="chapter"] { padding-left: 6.5em; }
+        article[data-type="chapter"] .pn-label {
+          float: left;
+          margin-left: -6.8em;
+          width: 6.2em;
+          text-align: right;
+          clear: both;
+          font-size: 0.72em;
+        }
+        article[data-type="chapter"] blockquote .pn-label {
+          margin-left: calc(-6.8em - (1em / 0.72) - 3px);
+        }
+      }
+
+      .wiki-figure .pn-label,
+      .wiki-table  .pn-label { display: block; margin-bottom: .3em; }
+    `;
+    document.head.appendChild(style);
+
     core.hooks.onBoot.add(async () => {
       try {
         const r = await fetch(CHAPTER_MAP_URL);
