@@ -125,7 +125,7 @@ def convert_footnotes(content: str) -> str:
 
 ## 操作规范文档
 
-详见 `docs/PN编号操作规范.md`，含各章起止 PPP 范围、特殊处理记录、历史修订日志。
+详见 `ref/spec/pn-operation.md`，含各章起止 PPP 范围、特殊处理记录、历史修订日志。
 
 ## WU 说明
 

@@ -82,7 +82,7 @@ for SLUG in <全部候选>:
 ⚠️ 禁止直接 Write/Edit wiki/public/pages/ 下的词条文件
    必须通过 add_page.py / edit_page.py 脚本
 ⚠️ 只读参考页（见 local/config.md）不得修改
-⚠️ **散文质量强制规范**：所有内容生成必须遵守 `ref/散文质量强制规范.md`
+⚠️ **散文质量强制规范**：所有内容生成必须遵守 `ref/spec/prose-quality.md`
    — 每段 prose 最多 1 个 `——` 且不超过 200 字，违规会被 edit_page.py 硬拦截（退出码 7/8）
 
 for each SLUG:

@@ -37,7 +37,7 @@ List the valid `type` values for this project:
 - Record action: `python3 wiki/scripts/butler/record_action.py ROUND ACTION SLUG SCORE "NOTE"`
 
 ## Queue Files
-- Content queue: `queue.md`
+- Content queue: `logs/butler/queue.md`
 - Butler log: `wiki/logs/butler/`
 
 ## Publish Flow

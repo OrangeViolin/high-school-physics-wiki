@@ -38,7 +38,7 @@ butler 多实例并行运行时（或在多个会话间切换后），queue.md �
 python3 -c "
 import re, pathlib
 
-queue_text = pathlib.Path('wiki/local/queue.md').read_text()
+queue_text = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 # 找所有未完成条目
 pattern = r'- \[ \] (P[123]) \w+ \| (\S+) \|'
 items = re.findall(pattern, queue_text)
@@ -57,7 +57,7 @@ for priority, slug in items[:20]:
 python3 << 'EOF'
 import re, pathlib
 
-queue_path = pathlib.Path('wiki/local/queue.md')
+queue_path = pathlib.Path('wiki/logs/butler/queue.md')
 text = queue_path.read_text()
 lines = text.split('\n')
 changed = 0
@@ -99,7 +99,7 @@ python3 -c "
 import json, re, pathlib
 
 pages = json.load(open('wiki/public/pages.json'))['pages']
-queue = pathlib.Path('wiki/local/queue.md').read_text()
+queue = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 
 for line in queue.split('\n'):
     if '- [ ]' not in line or 'enrich' not in line.lower():
@@ -126,13 +126,13 @@ for line in queue.split('\n'):
 
 ```bash
 # 确认有效未完成条目减少
-grep -c '- \[ \]' wiki/local/queue.md
+grep -c '- \[ \]' wiki/logs/butler/queue.md
 
 # 确认无误标记（已存在页面被标记完成）
 python3 -c "
 import json, re, pathlib
 pages = json.load(open('wiki/public/pages.json'))['pages']
-queue = pathlib.Path('wiki/local/queue.md').read_text()
+queue = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 # 检查被标记为完成的条目对应页面是否真的存在
 completed = re.findall(r'- \[x\] \S+ \S+ \| (\S+) \|', queue)
 missing = [s for s in completed if s not in pages]
