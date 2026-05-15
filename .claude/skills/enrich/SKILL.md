@@ -1,6 +1,6 @@
 ---
 name: enrich
-description: 升级当前 wiki 页面质量一档（stub→basic→standard→featured）。诊断页面当前指标缺口，执行对应补充操作（扩写散文、补充引用、加节）。当用户说 /enrich PAGE 或 /enrich PAGE 目标档 时触发。
+description: 升级当前 wiki 页面质量一档（stub→basic→standard→featured→premium）。诊断页面当前指标缺口，执行对应补充操作（扩写散文、补充引用、加节）。当用户说 /enrich PAGE 或 /enrich PAGE 目标档 时触发。
 ---
 
 # /enrich — 页面质量升级
@@ -21,19 +21,22 @@ description: 升级当前 wiki 页面质量一档（stub→basic→standard→fe
 
 违反上述禁令会被 `edit_page.py` 代码级硬拦截（退出码 7/8），不可绕过。
 
-## 质量档位门槛（无PN版）
+## 质量档位门槛
 
-| 档位 | 关键指标 |
-|------|---------|
-| **stub** | 内容 < 100 字，或无正文节 |
-| **basic** | 内容 < 400 字，或节数 < 2 |
-| **standard** | ≥ 400 字 + ≥ 2 节 + 有 wikilink + 至少 1 段原文引用 |
-| **featured** | ≥ 800 字 + ≥ 3 节 + 交叉链接完整 + 参考文献 |
+| 档位 | 散文字数 | h2 节 | PN 引注 | blockquote | wikilink | 图/公式 |
+|------|---------|-------|---------|-----------|---------|---------|
+| **stub** | < 100 | 0 | 0 | 0 | 任意 | 否 |
+| **basic** | 100–299 | ≥ 1 | ≤ 1 | 0 | 任意 | 否 |
+| **standard** | ≥ 300 | ≥ 2 | ≥ 2 | 0 | ≥ 3 | 否 |
+| **featured** | ≥ 600 | ≥ 3 | ≥ 5 | ≥ 1 | ≥ 5 | 否 |
+| **premium** | ≥ 1200 | ≥ 5 | ≥ 10 | ≥ 3 | ≥ 10 | 是 |
 
 指标定义：
-- **节**：正文 `## ` 数量
-- **原文引用**：来自 corpus_search.py 的上下文片段（blockquote 格式）
-- **散文**：≥50字、非列表/标题/表格的段落总字数
+- **散文**：≥ 50 字、非列表/标题/表格的段落总字数
+- **h2 节**：正文 `## ` 数量
+- **PN 引注**：带段落编号的原文引用条数
+- **blockquote**：来自 corpus_search.py 的 `>` 格式原文引用段数
+- **图/公式**：frontmatter `image:` 字段或正文含 KaTeX `$...$`
 
 ## 执行步骤
 

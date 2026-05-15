@@ -9,7 +9,7 @@ scope: general
 
 # RCH2 enrich-quality — 质量升档
 
-**定义**：专项提升质量等级（stub→basic→standard→featured），针对明确质量缺口补写。
+**定义**：专项提升质量等级（stub→basic→standard→featured→premium），针对明确质量缺口补写。
 
 ## ⚠️ 铁律：禁止纯标签升级
 
@@ -20,7 +20,7 @@ RCH2 **绝对禁止**只修改 frontmatter 的 `quality:` 字段而不添加实�
 
 ## 前置条件
 
-- 页面质量 < featured
+- 页面质量 < premium
 - 明确知道缺口（字数/节/PN 不足）
 
 ## 执行步骤

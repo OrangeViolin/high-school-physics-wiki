@@ -114,7 +114,7 @@ for action, s in sorted(stats.items(), key=lambda x: x[1]['fail'], reverse=True)
 ### 模式 C：阈值失调
 
 检查执行参数是否需要调整：
-- 质量升档（stub→basic→standard→featured）的判断标准是否过松/过严？
+- 质量升档（stub→basic→standard→featured→premium）的判断标准是否过松/过严？
 - 断链修复、内容扩写等行动的执行频率是否合适？
 - 是否有任务因阈值设置反复进出队列（队列震荡）？
 
