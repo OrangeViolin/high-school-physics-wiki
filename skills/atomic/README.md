@@ -1,6 +1,6 @@
 # atomic/ — 原子任务定义库
 
-> 共 280 个原子动作（统计于 2026-05-14 · general: 185, classical-chinese: 64, literary-fiction: 16, academic-text: 11, sci-fi: 4）
+> 共 287 个原子动作（统计于 2026-05-16 · general: 189, classical-chinese: 64, literary-fiction: 16, academic-text: 11, sci-fi: 4, memex-admin: 3）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化原子动作定义。
 
@@ -16,6 +16,7 @@
 
 | 前缀 | 全称 | 文件数 | 说明 |
 |------|------|--------|------|
+| ADM | **Adm**in | 3 | memex 治理（RFC 评审/实施/review） |
 | AFF | **Aff**iliation | 4 | 机构关联管理 |
 | APP | **App**lication | 4 | 应用构造（渲染、游戏化、语义搜索） |
 | BLK | **B**u**lk** | 10 | 批量操作（BLK1-10） |
@@ -62,6 +63,14 @@
 | `academic-text` | 学术/教科书类 | ai-history |
 
 ## 动作索引
+
+### ADM · memex 治理
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| ADM1-rfc-evaluate | 20 | RFC 五维评分与接受/拒绝决策，回复 issue | memex-admin | [aima] |
+| ADM2-rfc-implement | 30 | 忠实实施已接受 RFC（脚本+原子动作），调用 ADM3 pre-commit review | memex-admin | [aima] |
+| ADM3-rfc-review | 20 | RFC 实施 review（pre-commit 输出结论/post-commit 写 Implementation 节+关闭 issue） | memex-admin | [aima] |
 
 ### AFF · 机构关联管理
 
