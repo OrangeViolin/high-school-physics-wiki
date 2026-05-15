@@ -413,6 +413,16 @@
       "description_zh": "按类型/作者/变更类型/日期查询修订历史；Special:SemanticHistory。",
       "name_ja": "セマンティック履歴",
       "description_ja": "種類・編集者・変更種別・日付で編集履歴を検索；Special:SemanticHistory。"
+    },
+    {
+      "id": "page-marker",
+      "entry": "plugins/page-marker/index.js",
+      "name": "印刷页码",
+      "name_en": "Page Marker",
+      "version": "1.0.0",
+      "localConfig": "no",
+      "description_en": "Renders [p:N] page-boundary markers as navigable anchor spans; enables #page-N and #PageId#page-N links",
+      "description_zh": "将 [p:N] 印刷页边界标注渲染为可导航锚点；支持 #page-N 和 #PageId#page-N 格式链接。"
     }
   ]
 }
