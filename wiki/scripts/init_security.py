@@ -7,10 +7,12 @@
 功能:
   1. 在 <wiki_root>/.claude/settings.json 中写入 allow/deny 规则
   2. deny 规则包含 memex 路径保护，防止子 wiki 误写 memex 目录
-  3. 如果已有 settings.json，合并新增规则（不覆盖已有配置）
+  3. 生成 PreToolUse hook，拦截 Edit/Write 操作越界到项目目录之外
+  4. 如果已有 settings.json，合并新增规则（不覆盖已有配置）
 """
 
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -81,7 +83,44 @@ def merge_list(existing: list, defaults: list) -> list:
     return result
 
 
-def init_settings(wiki_root: Path, template_path: Path | None = None):
+SCRIPT_DIR = Path(__file__).resolve().parent
+HOOK_SOURCE = SCRIPT_DIR / "hook_restrict_to_project.py"
+
+# PreToolUse hook 注册配置
+HOOK_REGISTRATION = {
+    "matcher": "Edit|Write|NotebookEdit",
+    "hooks": [
+        {
+            "type": "command",
+            "command": "python3 .claude/hooks/restrict_to_project.py",
+        }
+    ],
+}
+
+
+def install_hook_script(wiki_root: Path) -> Path | None:
+    """将 hook 脚本安装到 <wiki_root>/.claude/hooks/restrict_to_project.py。"""
+    if not HOOK_SOURCE.exists():
+        print(f"⚠️ hook 源脚本不存在: {HOOK_SOURCE}，跳过 hook 安装", file=sys.stderr)
+        return None
+
+    hook_dir = wiki_root / ".claude" / "hooks"
+    hook_dir.mkdir(parents=True, exist_ok=True)
+    dest = hook_dir / "restrict_to_project.py"
+
+    if dest.exists():
+        # 内容相同则跳过，有差异则覆盖
+        if dest.read_bytes() == HOOK_SOURCE.read_bytes():
+            return dest
+
+    shutil.copy2(HOOK_SOURCE, dest)
+    # 确保可执行
+    dest.chmod(0o755)
+    return dest
+
+
+def init_settings(wiki_root: Path, template_path: Path | None = None,
+                  no_hook: bool = False):
     """初始化或更新 wiki 的 .claude/settings.json。"""
     settings_file = wiki_root / ".claude" / "settings.json"
     settings_file.parent.mkdir(parents=True, exist_ok=True)
@@ -101,6 +140,20 @@ def init_settings(wiki_root: Path, template_path: Path | None = None):
     perms["deny"] = merge_list(perms.get("deny", []), DEFAULT_DENY)
     perms["allow"] = merge_list(perms.get("allow", []), DEFAULT_ALLOW)
 
+    # 注册 PreToolUse hook（拦截 Edit/Write 越界）
+    if not no_hook:
+        hooks = config.setdefault("hooks", {})
+        pre_tool = hooks.setdefault("PreToolUse", [])
+
+        # 检查是否已注册相同 hook
+        already_registered = any(
+            entry.get("hooks") == HOOK_REGISTRATION["hooks"]
+            and HOOK_REGISTRATION["matcher"] in entry.get("matcher", "")
+            for entry in pre_tool
+        )
+        if not already_registered:
+            pre_tool.append(HOOK_REGISTRATION)
+
     with open(settings_file, "w") as f:
         json.dump(config, f, indent=2, ensure_ascii=False)
         f.write("\n")
@@ -108,7 +161,7 @@ def init_settings(wiki_root: Path, template_path: Path | None = None):
     return settings_file
 
 
-def print_report(settings_file: Path):
+def print_report(settings_file: Path, hook_dest: Path | None = None):
     """输出初始化报告。"""
     print(f"✅ 安全配置已写入: {settings_file}")
     print()
@@ -123,14 +176,20 @@ def print_report(settings_file: Path):
         print(f"   🔒 {d}")
     print(f"\n📋 总计 deny: {len(deny)} 条, allow: {len(config.get('permissions', {}).get('allow', []))} 条")
 
+    if hook_dest:
+        hooks = config.get("hooks", {})
+        hook_count = len(hooks.get("PreToolUse", []))
+        print(f"\n🔌 PreToolUse hook: {hook_count} 条已注册 ({hook_dest})")
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("用法: python3 init_security.py <wiki_root> [--template <path>]")
+        print("用法: python3 init_security.py <wiki_root> [--template <path>] [--no-hook]")
         sys.exit(1)
 
     wiki_root = Path(sys.argv[1]).resolve()
     template_path = None
+    no_hook = "--no-hook" in sys.argv
     if "--template" in sys.argv:
         idx = sys.argv.index("--template")
         if idx + 1 < len(sys.argv):
@@ -140,5 +199,10 @@ if __name__ == "__main__":
         print(f"❌ 目录不存在: {wiki_root}")
         sys.exit(1)
 
-    settings_file = init_settings(wiki_root, template_path)
-    print_report(settings_file)
+    settings_file = init_settings(wiki_root, template_path, no_hook=no_hook)
+
+    hook_dest = None
+    if not no_hook:
+        hook_dest = install_hook_script(wiki_root)
+
+    print_report(settings_file, hook_dest)
