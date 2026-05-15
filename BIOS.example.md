@@ -5,6 +5,10 @@
 > 2. `LAW.md` — 本地法律
 > 3. 本文档 — 启动引导
 
+> **写作原则**：具体 wiki 的 BIOS.md **做一步写一步**。
+> 未开始的步骤不预写——直到真正启动该 Phase 时，才从本模板复制对应内容并按实际参数填写。
+> 本文档是模板参考，不是执行清单。
+
 ---
 
 ## Phase 0：前置决策与基础文件
@@ -371,12 +375,77 @@ description: One-line description
 
 ---
 
-## Phase 3：语料导入
+## Phase 3：章节导入与目录
 
-- [ ] 原文语料放入 `corpus/raw/`
-- [ ] 运行导入脚本生成章节页面
+> **目标**：所有章节（含前言、附录、参考文献）以 `type: chapter` 页面形式进入 Wiki，
+> 首页出现书籍结构导航，读者可按部分/章节入口阅读。
+> **本 Phase 不做 PN**（段落编号）——内容原文导入即可，PN 留 Phase 4。
 
-## Phase 4：首批页面
+### 3-A 确认语料结构
+
+- [ ] 查看 `corpus/raw/` 下的文件组织方式（单文件 or 按章拆分目录）
+- [ ] 确认导入范围：原文有内容的文件全部导入，无例外。
+  - 正文章节（type=chapter，带 `chapter:` 编号）
+  - 前言 / 序言、封面、目录、索引（type=chapter，无章节编号）
+  - 附录、参考文献（type=chapter）
+  - **原则**：宁多勿少，保留原书完整结构
+- [ ] 确认页面 ID 命名规则（如 `ch01-introduction`、`Preface`、`Appendix-A`、`Bibliography`）
+
+### 3-B 编写章节导入脚本
+
+- [ ] 创建 `wiki/scripts/build_chapter_pages.py`，参考 `$MEMEX_ROOT/wiki/scripts/build_chapter_pages.py` 的模式：
+  - 读取语料文件，按章切分内容
+  - 写入 `docs/wiki/pages/` 下对应 `.md` 文件，frontmatter 格式：
+    ```yaml
+    ---
+    id: ch01-introduction
+    type: chapter
+    label: "Chapter 1: Introduction"
+    description: "One-sentence description"
+    chapter: 1          # 附录/前言可省略或用 0/null
+    tags: [chapter]
+    ---
+    ```
+  - **不插入 PN**，保留原文结构
+  - 运行后更新 `docs/wiki/pages.json` + `pages.lite.json`
+- [ ] 执行脚本，确认所有章节页面生成
+
+### 3-C 创建 Contents 目录页
+
+- [ ] 创建 `docs/wiki/pages/Contents.md`（type=overview）：
+  - 按 Part 分组，每条目为 `[[ch01-introduction|Chapter 1: Introduction]]` 形式的 wikilink
+  - 包含前言、所有正文章节、附录、参考文献
+  - 作为全书导航的入口页
+
+### 3-D 更新 home.js 接入章节导航
+
+- [ ] 补充 `docs/wiki/local/config/home.js` 中的空数组：
+  ```js
+  export const PREFACE_IDS  = ['Preface'];           // 前言页 ID
+  export const APPENDIX_IDS = ['Appendix-A', 'Appendix-B', 'Bibliography'];
+  ```
+- [ ] 如需在首页展示章节卡片，可在 `HOME_SECTIONS` 中加入 chapter 类型分区
+- [ ] 确认 hero.js 的 `BOOK_META` 部分覆盖正确（min/max 与实际章节编号一致）
+
+### 3-E 验证与提交
+
+- [ ] 验证 `pages.json` 中章节条目含 `chapter` 字段（否则 book card chip 不显示）：
+  ```bash
+  python3 -c "
+  import json; d=json.load(open('docs/wiki/pages.json'))
+  ch = next((v for v in d['pages'].values() if v.get('type')=='chapter' and v.get('chapter')), None)
+  print('chapter field OK:', ch['chapter'] if ch else 'MISSING — 检查 build_chapter_pages.py 是否写入 chapter 字段')
+  "
+  ```
+- [ ] `./wiki-daemon.sh start`，访问首页，确认 book card 中章节 chip（Ch.1、Ch.2…）正常显示
+- [ ] `./wiki-daemon.sh restart` 后章节 chip 仍然显示（daemon 重建注册表不应丢失 chapter 字段）
+- [ ] 访问 `#Contents`，确认目录页所有 wikilink 可点击跳转
+- [ ] 确认章节页面正文渲染无乱码
+- [ ] commit `docs/wiki/pages/`、`pages.json`、`pages.lite.json`、`local/config/home.js`、`docs/wiki/images/`
+
+---
+
+## Phase 4：首批词条
 
 - [ ] 运行 discover 扫描语料，生成 wanted list
 - [ ] 创建首批 stub 页面

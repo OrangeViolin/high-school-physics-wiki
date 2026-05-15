@@ -143,8 +143,8 @@ def build_registry(pages_root: Path) -> dict:
             if front.get(field):
                 entry[field] = front[field]
 
-        # 章节专有字段
-        for field in ("chapter_num", "book_seq", "book"):
+        # 章节专有字段（chapter 供 home 插件过滤 book card chip，必须导出）
+        for field in ("chapter", "chapter_num", "book_seq", "book"):
             if front.get(field) is not None:
                 entry[field] = front[field]
 
