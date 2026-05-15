@@ -1,228 +1,160 @@
-# Memex Wiki Framework
+# Memex Wiki 框架
 
-## 1. Framework Overview
-
-Memex is a portable, self-contained wiki framework built on a pure static SPA (Single-Page Application) frontend. It is designed to host any knowledge base — a book annotation wiki, a research index, a project knowledge graph — without requiring a database or backend service.
-
-Key design properties:
-
-- **Content-addressable pages**: Each wiki page is a Markdown file with YAML frontmatter in `wiki/public/pages/`.
-- **Zero-dependency frontend**: The SPA runs entirely in the browser; all plugins are loaded dynamically.
-- **Butler automation**: An AI-driven butler system continuously enriches pages through a two-queue workflow (content / housekeeping).
-- **Atomic skill library**: Every butler action corresponds to a single-responsibility atomic skill file in `skills/atomic/`.
-- **Git-native**: All content is plain text committed to git; publishing is a `git push`.
+> Memex 是一个可移植、自包含的 Wiki 框架，基于纯静态 SPA 前端构建。适用于任何知识库——书籍注解 Wiki、研究索引、项目知识图谱——无需数据库或后端服务。
 
 ---
 
-## 2. Directory Structure
+## 1. 设计原则
+
+| 原则 | 说明 |
+|------|------|
+| **内容即文件** | 每个 Wiki 页面是 `wiki/public/pages/` 下的 Markdown 文件，带 YAML frontmatter |
+| **零依赖前端** | SPA 纯浏览器运行，插件动态加载 |
+| **Butler 自动化** | AI 驱动的管家持续通过双队列（内容 / 内务）丰富页面 |
+| **原子 Skill 库** | 每个 butler 动作对应 `skills/atomic/` 中的一个单职责原子文件 |
+| **Git 原生** | 所有内容为纯文本提交到 git，发布即 `git push` |
+
+---
+
+## 2. 目录结构
+
+### 2.1 引擎层（$MEMEX_ROOT）
 
 ```
-memex/
-├── CLAUDE.md                    # Project-specific Claude rules (fill in template)
-├── CONSTITUTION.md              # Universal wiki project constitution (don't modify)
-├── CHANGELOG.md                 # Project changelog
-├── README.md                    # Project README
-├── queue.md                     # Butler task queue (P1/P2/P3)
-├── rules.md                     # Accumulated rules from W5 reflection cycles
-├── .gitignore
-│
-├── .claude/
-│   ├── settings.json            # Claude Code permission allowlist/denylist
-│   └── skills/
-│       ├── butler/              # Butler slash-command skill definition
-│       └── wiki/                # Wiki publish slash-command skill definition
-│
-├── corpus/
-│   └── raw/                     # Source texts (txt/pdf, usually gitignored)
-│       └── .gitkeep
-│
-├── docs/
-│   └── FRAMEWORK.md             # This file
-│
-├── skills/
-│   ├── README.md                # Skills index
-│   ├── SKILL_W0_Butler总则.md   # Butler master rules
-│   ├── SKILL_W1_Butler探索与队列.md
-│   ├── SKILL_W2_Butler原子行动.md
-│   ├── SKILL_W3_Butler质量标准.md
-│   ├── SKILL_W4_Butler评估与检验.md
-│   ├── SKILL_W5_Butler反思与自改.md
-│   ├── SKILL_W6_Butler原文标注规范.md
-│   ├── SKILL_W9_Butler页面图式反思.md
-│   ├── SKILL_W10_Butler内务整理.md
-│   ├── atomic/
-│   │   ├── README.md            # Atomic task catalog
-│   │   ├── *.md                 # Generic atomic task definitions (180+)
-│   │   └── local/
-│   │       ├── README.md        # Local override instructions
-│   │       └── _context.md      # REQUIRED: butler execution context (fill in)
-│   └── butler/
-│       ├── SKILL.md             # Butler skill entry point
-│       └── local/
-│           ├── README.md
-│           └── config.md        # Butler instance configuration (fill in)
-│
-└── wiki/
-    ├── wiki.sh                  # Start local dev server (port 1453)
-    ├── wiki-daemon.sh           # Background daemon variant
-    │
-    ├── logs/
-    │   ├── butler/              # Per-round butler logs (.gitkeep)
-    │   └── recent/              # Recent activity logs (.gitkeep)
-    │
-    ├── public/                  # Web root (served by Node.js / GitHub Pages)
-    │   ├── index.html           # SPA entry point
-    │   ├── search.html          # Full-text search page
-    │   ├── pages.json           # Page registry (generated, gitignored)
-    │   ├── pages.lite.json      # Lightweight registry (generated, gitignored)
-    │   ├── backlinks.json       # Backlink index (generated, gitignored)
-    │   ├── plugins.json         # Plugin manifest
-    │   ├── pages/               # Wiki page Markdown files (one per entry)
-    │   │   └── .gitkeep
-    │   ├── history/             # Page revision history (generated)
-    │   ├── images/              # Page images
-    │   ├── local/               # Project-specific CSS/asset overrides
-    │   │   └── local.css        # Project CSS customizations
-    │   ├── css/
-    │   │   └── main.css         # Core stylesheet
-    │   ├── js/                  # SPA JavaScript core
-    │   │   ├── main.js          # App bootstrap
-    │   │   ├── router.js        # Hash-based router
-    │   │   ├── renderer.js      # Markdown→HTML renderer
-    │   │   ├── registry.js      # Page registry access
-    │   │   ├── parser.js        # Frontmatter + wikilink parser
-    │   │   ├── wikilink.js      # Wikilink resolution
-    │   │   ├── frontmatter.js   # YAML frontmatter parser
-    │   │   ├── hooks.js         # Plugin hook system
-    │   │   ├── special.js       # Special page handlers
-    │   │   ├── core.js          # Shared utilities
-    │   │   └── util.js          # Low-level helpers
-    │   └── plugins/             # Feature plugins (each in its own directory)
-    │       ├── autolink/        # Automatic wikilink detection
-    │       ├── backlinks/       # "What links here" panel
-    │       ├── bold-terms/      # Bold term highlighting
-    │       ├── browse/          # Browse/category index
-    │       ├── category/        # Category pages
-    │       ├── chapter/         # Chapter navigation
-    │       ├── diff/            # Page diff viewer
-    │       ├── event-linkify/   # Event link generation
-    │       ├── footnote/        # Footnote rendering
-    │       ├── geomap/          # Geographic map widget
-    │       ├── hero/            # Hero image header
-    │       ├── home/            # Homepage widget
-    │       ├── infobox/         # Infobox sidebar
-    │       ├── math/            # LaTeX math rendering
-    │       ├── page-footer/     # Page footer
-    │       ├── pn-citation/     # Paragraph-number citation
-    │       ├── recent/          # Recent changes
-    │       ├── route-map/       # Route/path map
-    │       └── sealso/          # "See also" section
-    │
-    ├── server/
-    │   └── serve.js             # Node.js local dev server
-    │
-    ├── templates/
-    │   └── page.md              # New page template
-    │
-    └── scripts/
-        ├── publish.sh           # Rebuild registry + sync local assets
-        ├── add_page.py          # Create a new wiki page (IRON LAW: always use this)
-        ├── edit_page.py         # Edit an existing wiki page (IRON LAW: always use this)
-        ├── build_registry.py    # Build pages.json + pages.lite.json
-        ├── build_backlinks.py   # Build backlinks.json
-        ├── build_fts_index.py   # Build full-text search index
-        ├── compute_quality.py   # Compute quality tier for pages
-        ├── record_revision.py   # Record page revision to history
-        ├── hooks/
-        │   └── auto_record_revision.py   # Git hook: auto-record on commit
-        └── butler/              # Butler automation scripts
-            ├── claim_round.py       # Claim a butler round (locking)
-            ├── release_round.py     # Release a butler round
-            ├── increment_round.py   # Advance round counter
-            ├── lock_manager.py      # Distributed lock primitives
-            ├── record_action.py     # Log a butler action
-            ├── complete_task.py     # Mark a task done in queue
-            ├── cleanup_queue.py     # Prune completed tasks
-            ├── discover_wanted.py   # Find entities missing pages
-            ├── corpus_search.py     # Search corpus for a query
-            ├── check_citations.py   # Verify PN citations exist
-            ├── build_wanted_pages.py  # Build wanted-pages list
-            └── find_unlinked_entities.py  # Find unlinked entity mentions
+$MEMEX_ROOT/
+├── CONSTITUTION.md / CLAUDE.md / BIOS.spec.md / TODO.md
+├── ref/
+│   ├── spec/        # 技术规范文档
+│   ├── rfc/         # RFC 文档
+│   └── summary/     # 架构演化、设计决策记录
+├── wiki/            # 共享引擎
+│   ├── public/      #   SPA 前端（含 plugins/、js/、css/）
+│   ├── scripts/     #   引擎脚本（butler/、build_*.py、add_page.py 等）
+│   ├── server/      #   开发服务器
+│   └── wiki.sh      #   本地预览
+├── skills/          # Skill 文档
+│   ├── atomic/      #   原子动作
+│   └── SKILL_*.md   #   复合 SKILL
+├── logs/            # 运行日志
+├── local/           # 本地配置
+├── data/            # 数据资产
+├── .claude/         
+└── .gitignore
 ```
 
----
+### 2.2 子 Wiki 层
 
-## 3. Component Descriptions
-
-### 3.1 Frontend SPA
-
-The frontend is a hash-based SPA that requires no build step. Pages are fetched as raw Markdown and rendered in the browser using `renderer.js` (backed by markdown-it + Shiki syntax highlighting). Plugins are loaded dynamically via `plugins.json`.
-
-Key contracts:
-- `:::` semantic blocks (`::: infobox`, `::: query`, `::: image`) **must** be preceded by a blank line or they will not render.
-- Wikilinks use the `[[Slug]]` or `[[Slug|Display]]` syntax.
-- The router uses URL hash fragments: `#/page/SLUG`.
-
-### 3.2 Page Registry
-
-`build_registry.py` scans `wiki/public/pages/*.md`, reads frontmatter, and produces:
-- `pages.json` — full registry with all fields
-- `pages.lite.json` — lightweight version (id, label, type, aliases) for fast autocomplete
-
-Both files are gitignored and must be rebuilt before serving.
-
-### 3.3 Script Iron Law
-
-**Never use Edit/Write tools directly on `wiki/public/pages/*.md`.**
-
-Always use:
-- `python3 wiki/scripts/add_page.py SLUG - --summary "MESSAGE" << 'EOF' ... EOF` to create
-- `python3 wiki/scripts/edit_page.py SLUG - --summary "MESSAGE" << 'EOF' ... EOF` to update
-
-These scripts handle revision recording, history, and registry invalidation.
-
-### 3.4 Butler System
-
-The butler is an AI agent that runs in a continuous loop, picking tasks from `queue.md` and executing atomic skill files from `skills/atomic/`. The loop has two sub-queues:
-
-- **Content queue**: create stubs, enrich pages, add citations
-- **Housekeeping queue**: fix formatting, repair wikilinks, audit citations
-
-Periodic events (every N rounds):
-- Every 11 rounds: `discover_wanted.py` + housekeeping scan
-- Every 17 rounds: `/wiki` publish
-- Every 29 rounds: W5 reflection (update `rules.md`)
-- Every 37 rounds: H17 coverage scan
-
-### 3.5 Quality Tiers
-
-Pages progress through quality tiers tracked in frontmatter (`quality:` field):
-
-| Tier | Criteria |
-|------|---------|
-| stub | Body < 100 words |
-| basic | Body ≥ 100 words |
-| standard | Body ≥ 200 words + ≥ 2 sections |
-| featured | Body ≥ 200 words + ≥ 3 sections + ≥ 3 PN citations |
-| premium | Body ≥ 1000 words + image + ≥ 5 sections + ≥ 8 PN citations |
-
-### 3.6 Atomic Skills
-
-`skills/atomic/` contains 180+ single-responsibility task files. Each atomic file defines:
-- Task ID (e.g. `HKP29`, `FIX6`, `BLK5`)
-- Preconditions
-- Step-by-step execution
-- Expected output / verification
-
-Project-specific overrides go in `skills/atomic/local/`. The `_context.md` file there is **required** for the butler to know project paths.
+以宪法 `CONSTITUTION.md §0.2` 为准，详见 `ref/spec/directory-structure.md`。
 
 ---
 
-## 4. Starting a New Wiki (Week 0 Setup)
+## 3. 组件说明
 
-Follow these steps to bootstrap a new wiki project from this framework:
+### 3.1 前端 SPA
 
-### Step 1: Initialize git
+基于 hash 路由的 SPA，无需构建步骤。页面以原始 Markdown 获取，在浏览器中由 `renderer.js`（markdown-it + Shiki 语法高亮）渲染。插件通过 `plugins.json` 动态加载。
+
+关键约定：
+- `:::` 语义块（`::: infobox`、`::: query`、`::: image`）**必须**前接空行，否则不渲染
+- Wiki 链接使用 `[[Slug]]` 或 `[[Slug|显示名]]` 语法
+- 路由使用 URL hash 片段：`#/page/SLUG`
+
+### 3.2 页面注册表
+
+`build_registry.py` 扫描 `wiki/public/pages/*.md`，读取 frontmatter，生成：
+- `pages.json` — 完整注册表（含所有字段）
+- `pages.lite.json` — 轻量版（id / label / type / aliases），用于快速自动补全
+
+两个文件均被 gitignore，构建后使用。
+
+### 3.3 脚本铁律
+
+**禁止直接用 Write/Edit 工具操作 `wiki/public/pages/*.md`。**
+
+必须使用：
+- `python3 wiki/scripts/add_page.py SLUG - --summary "MESSAGE" << 'EOF' ... EOF` — 创建
+- `python3 wiki/scripts/edit_page.py SLUG - --summary "MESSAGE" << 'EOF' ... EOF` — 更新
+
+这些脚本自动处理修订记录、历史和注册表失效。
+
+### 3.4 Butler 系统
+
+Butler 是一个 AI agent，在永续循环中运行：从队列选任务 → 执行原子动作 → 自评质量 → 记账。双队列：
+
+| 队列 | 职责 |
+|------|------|
+| **内容队列**（`logs/butler/queue.md`） | 创建 stub、富化页面、补充引文 |
+| **内务队列**（`logs/butler/housekeeping_queue.md`） | 修复格式、修理 wikilink、审计引文 |
+
+#### 周期调度
+
+| 轮次条件 | 任务 |
+|----------|------|
+| round % 11 == 0 | discover_wanted + housekeeping scan |
+| round % 13 == 0 | H20 wikilink-pass |
+| round % 17 == 0 | `/wiki` 发布 |
+| round % 29 == 0 | W5 反思，更新 rules.md |
+| round % 37 == 0 | H17 覆盖率扫描 |
+| round % 37 == 19 | H18 stub-triage |
+
+#### 批次模式
+
+Butler 每轮以 **1000 WU** 为目标批量处理，非逐页单做。batch_n = ceil(1000 / 单动作 WU)。
+
+#### 多实例并发锁架构
+
+多个 Butler 实例可完全并发运行（如 create / enrich / housekeeping 各跑一个 agent），通过两层锁保证安全：
+
+**轮次锁** — `claim_round.py` 保证每个轮次编号全局唯一。底层用 `O_CREAT|O_EXCL` 自旋创建 `round_counter.lock`（极短持有），原子递增 `round_counter.txt`，创建 `round_<N>.lock`。
+
+**页面锁** — `lock_manager.py` 在候选准备完成后为每个页面注册并检测冲突。冲突页从候选移除、从缓冲池补充，**不重新搜索**。
+
+```
+claim_round     → 创建 round_N.lock（pages=[]）
+set-page        → pages 追加候选 slug
+check-page      → 每个候选写前检测（冲突则跳过）
+add/edit_page   → 实际写入页面
+record_action   → 写 actions.jsonl（验证锁仍有效）
+release_round   → 删除 round_N.lock（即使失败也必须释放）
+```
+
+**命名实例**：实例名通过 `--instance` 传入，职责通过 `--focus` 限定（create / enrich / housekeeping / publish / discover / all）。同名实例重复启动由 `claim_round.py --check-only` 拦截。
+
+**周期任务豁免**：`/wiki` 发布、W5 反思等周期任务不走 claim_round → release 流程，使用 `--skip-lock-check` 跳过锁验证。
+
+### 3.5 质量等级
+
+页面通过 frontmatter 的 `quality:` 字段追踪质量等级：
+
+| 等级 | 标准 |
+|------|------|
+| stub | 正文 < 100 字 |
+| basic | 正文 ≥ 100 字 |
+| standard | 正文 ≥ 200 字 + ≥ 2 节 |
+| featured | 正文 ≥ 200 字 + ≥ 3 节 + ≥ 3 个 PN 引注 |
+| premium | 正文 ≥ 1000 字 + 图片 + ≥ 5 节 + ≥ 8 个 PN 引注 |
+
+详细标准见 `ref/spec/prose-quality.md`。
+
+### 3.6 原子 Skill
+
+`skills/atomic/` 包含 180+ 单职责原子任务文件，每个定义：
+- 任务 ID（如 `HKP29`、`FIX6`、`BLK5`）
+- 前置条件
+- 分步执行
+- 预期输出 / 验证
+
+项目专用覆盖放在 `skills/atomic/local/`。`_context.md` 是 Butler 必须读取的执行上下文文件。
+
+详细标准见 `ref/spec/skill-standards.md`。
+
+---
+
+## 4. 新 Wiki 初始化
+
+按以下步骤从框架引导新 Wiki：
+
+### 4.1 初始化 git
 
 ```bash
 cd /path/to/my-wiki
@@ -230,27 +162,27 @@ git init
 git remote add origin https://github.com/USER/REPO.git
 ```
 
-### Step 2: Fill in configuration placeholders
+### 4.2 填写配置占位符
 
-1. **`CLAUDE.md`** — Replace `{{Project Name}}` and `{{Brief description}}`, add project-specific page types and PN ranges.
+| 文件 | 填写内容 |
+|------|---------|
+| `CLAUDE.md` | 项目名、描述、PN 范围、页面类型 |
+| `skills/atomic/local/_context.md` | 项目根路径、PN 格式、页面类型、质量等级 |
+| `skills/butler/local/config.md` | 项目根目录、语料文件位置 |
+| `wiki/public/index.html` | 页面标题、项目名 meta |
+| `wiki/public/local/local.css` | 项目颜色、字体等 CSS 覆盖 |
 
-2. **`skills/atomic/local/_context.md`** — Set the absolute project root path, PN format, and valid page types.
-
-3. **`skills/butler/local/config.md`** — Set the project root and corpus file location.
-
-4. **`wiki/public/index.html`** — Update the `<title>` and any project-specific meta tags.
-
-### Step 3: Add your corpus
+### 4.3 添加语料
 
 ```bash
-# Copy source text(s) into corpus/raw/
+# 将源文本复制到 corpus/raw/
 cp /path/to/source.txt corpus/raw/
 
-# Build sentence index if using PN citations
-python3 wiki/scripts/build_sentence_index.py  # if available
+# 如有需要，构建句子索引
+python3 wiki/scripts/build_sentence_index.py
 ```
 
-### Step 4: Create your first pages
+### 4.4 创建首批页面
 
 ```bash
 python3 wiki/scripts/add_page.py my-first-page - --summary "add: my-first-page" << 'EOF'
@@ -270,52 +202,54 @@ Content goes here.
 EOF
 ```
 
-### Step 5: Start the local server
+### 4.5 启动本地预览
 
 ```bash
 bash wiki/wiki.sh
-# Open http://localhost:1453
+# 打开 http://localhost:1453
 ```
 
-### Step 6: Publish to GitHub Pages
+### 4.6 发布到 GitHub Pages
 
 ```bash
-# Configure GitHub Pages to serve from /docs or root of main branch
-# Then:
+# 配置 GitHub Pages 从 main 分支 /docs 或 / 发布
 bash wiki/scripts/publish.sh
 git add wiki/public
 git commit -m "wiki: initial publish"
 git push
 ```
 
-### Step 7: Start the butler
+### 4.7 启动 Butler
 
-Once you have ~10 pages and a corpus, activate the butler:
+拥有约 10 个页面和语料后，激活 Butler：
 
 ```bash
-# In Claude Code:
+# 在 Claude Code 中：
 /butler
 ```
 
 ---
 
-## 5. Project-Specific Configuration Checklist
+## 5. 配置清单
 
-The following files contain `{{placeholder}}` values that **must** be filled in before the wiki is operational:
+以下文件含 `{{placeholder}}` 值，**必须在 Wiki 运行前填写**：
 
-| File | What to fill in |
-|------|----------------|
-| `CLAUDE.md` | Project name, description, PN ranges, page types |
-| `skills/atomic/local/_context.md` | Project root path, PN format, page types, quality tiers |
-| `skills/butler/local/config.md` | Project root, corpus file, butler instance configuration |
-| `wiki/public/index.html` | Page title, project name in meta tags |
-| `wiki/public/local/local.css` | Project-specific CSS overrides (fonts, colors, etc.) |
+| 文件 | 必填内容 |
+|------|---------|
+| `CLAUDE.md` | 项目名、描述、PN 范围、页面类型 |
+| `skills/atomic/local/_context.md` | 项目根路径、PN 格式、页面类型、质量等级 |
+| `skills/butler/local/config.md` | 项目根目录、语料文件、Butler 实例配置 |
+| `wiki/public/index.html` | 页面标题、项目名 |
+| `wiki/public/local/local.css` | CSS 覆盖（字体、颜色等） |
 
-Files that are **ready to use** without modification:
-- All `wiki/scripts/*.py` — generic, path-agnostic
-- All `wiki/scripts/butler/*.py` — generic, path-agnostic
-- `wiki/server/serve.js` — generic Node.js server
-- `wiki/wiki.sh` and `wiki/scripts/publish.sh` — use relative paths
-- `skills/atomic/*.md` — generic atomic task library (adapt as needed)
-- `CONSTITUTION.md` — universal project constitution (do not modify)
-- `.claude/settings.json` — safe default permission policy
+以下文件**开箱即用**，无需修改：
+
+- `wiki/scripts/*.py` — 通用、路径无关
+- `wiki/scripts/butler/*.py` — 通用、路径无关
+- `wiki/server/serve.js` — 通用 Node.js 服务器
+- `wiki/wiki.sh`、`wiki/scripts/publish.sh` — 使用相对路径
+- `skills/atomic/*.md` — 通用原子任务库（按需适配）
+- `CONSTITUTION.md` — 通用宪法（勿修改）
+- `.claude/settings.json` — 安全默认权限策略
+
+> 详细初始化流程见 `ref/spec/workflow-book-to-wiki.md`。

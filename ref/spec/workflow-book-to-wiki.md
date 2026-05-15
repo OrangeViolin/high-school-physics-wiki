@@ -109,7 +109,7 @@ python3 wiki/scripts/build_sentence_index.py
 # 输出：wiki/data/sentence_index/NNN.jsonl（每章一个文件）
 ```
 
-PN 分配规则（详见 `docs/PN编号操作规范.md`）：
+PN 分配规则（详见 `ref/spec/pn-operation.md`）：
 - 独立文本段落：每段一个 PN
 - `:::image` 图片块：每张一个 PN
 - `:::table` 表格块：每个一个 PN

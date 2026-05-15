@@ -84,6 +84,8 @@ $MEMEX_ROOT/
 │   │   └── common-ports.md   #   端口分配
 │   └── rfc/                  #   RFC 文档
 │
+├── summary/                 # 架构演化、设计决策记录
+│
 ├── wiki/                     # 共享引擎
 │   ├── public/               #   SPA 前端
 │   │   ├── plugins/          #     引擎插件
