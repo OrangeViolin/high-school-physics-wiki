@@ -21,3 +21,28 @@
 **理由**: 文档可发现性问题，修复代价极低（纯 Markdown 编辑），对所有 wiki agent 执行 Phase 4 有直接帮助。
 **GitHub issue**: https://github.com/baojie/memex/issues/7
 
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIOS.spec.md Phase 4-C 添加 callout note + PRE9/PRE6 inline links | ✅ | 行 570-574 |
+| 2 | BIOS.spec.md Phase 4-E-1 PRE7 inline link | ✅ | 行 590 |
+| 3 | BIOS.spec.md Phase 4-F PRE2 inline link | ✅ | 行 638 |
+| 4 | workflow-pre-pn-lint.md 顶部添加技能定义 callout | ✅ | 行 9-10 |
+
+**Commits**:
+- `390e502121cebb67926e1a2429bb9f0a0c69fedc`: docs: 实施 RFC-aima-0007
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无——4 处变更全部按 RFC Proposed change 逐字实施
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
+
