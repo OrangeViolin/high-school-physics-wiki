@@ -421,10 +421,18 @@ description: One-line description
 
 - [ ] 补充 `docs/wiki/local/config/home.js` 中的空数组：
   ```js
-  export const PREFACE_IDS  = ['Preface'];           // 前言页 ID
-  export const APPENDIX_IDS = ['Appendix-A', 'Appendix-B', 'Bibliography'];
+  export const PREFACE_IDS  = [...];  // 书前置页，按阅读次序列出
+  export const APPENDIX_IDS = [...];  // 书后置页，按阅读次序列出
   ```
-- [ ] 如需在首页展示章节卡片，可在 `HOME_SECTIONS` 中加入 chapter 类型分区
+
+  **原则：book card 应展示书的完整入口，所有导入的章节页（含封面、目录等结构页）都应出现在 PREFACE_IDS 或 APPENDIX_IDS 中，按原书阅读次序排列。** 不要遗漏任何已导入的非正文页。
+
+  示例（正文有封面、目录、前言，后置有附录、参考文献、索引的书）：
+  ```js
+  export const PREFACE_IDS  = ['Front-Matter', 'TOC', 'Preface'];
+  export const APPENDIX_IDS = ['Appendix-A', 'Appendix-B', 'Bibliography', 'Index'];
+  ```
+
 - [ ] 确认 hero.js 的 `BOOK_META` 部分覆盖正确（min/max 与实际章节编号一致）
 
 ### 3-E 验证与提交
