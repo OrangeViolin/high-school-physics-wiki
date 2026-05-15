@@ -28,14 +28,14 @@
 | IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | KLG | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | LNK | **L**i**n**K | 18 | 链接管理 |
-| LNT | **L**i**n**t** | 5 | 格式检查（段落/标点/frontmatter/HTML/表格） |
+| LNT | **L**i**n**t** | 6 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记） |
 | MEA | **Mea**sure | 2 | 度量统计（覆盖度、内容深度） |
 | MTD | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | NER | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
 | NEW | **N**ew/**E**nrich/**W**rite | 34 | 新建页面（不含 enrich 类）|
 | ONT | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | PRJ | **Pr**o**j**ect | 6 | 项目管理（Issue、Git、CHANGELOG、成本统计） |
-| PRE | **Pre**processing | 11 | 数据库构建等原子预处理步骤（PRE1-11） |
+| PRE | **Pre**processing | 14 | 数据库构建等原子预处理步骤（PRE1-14） |
 | QLT | **Qua****l**i**t**y | 11 | 质量审计 |
 | QUO | **Quo**tation | 20 | 引文标注（QUO1-20） |
 | RCH | **e**n**R**i**ch** | 8 | 深化丰富（从 NEW 迁出） |
@@ -261,6 +261,7 @@
 | LNT3-frontmatter-integrity | 10 | Frontmatter 结构完整性检查（技能/原子动作定义文件） | general | [shiji-kb] |
 | LNT4-html-quality-lint | 8 | HTML 质量检查（结构/编码/标题/资源引用） | general | [shiji-kb] |
 | LNT5-table-format-lint | 5 | Markdown 表格格式检查（CJK 宽字符感知对齐） | general | [shiji-kb] |
+| LNT6-lint-list-spacing | 5 | epub→Pandoc 列表标记后缺失空格修复（数字序号/节号/实心点） | general | [aima] |
 
 ### MTD · 方法论
 
@@ -347,6 +348,9 @@
 | PRE9-corpus-ocr-qa | 40 | 语料 OCR 质量保证 | general | [shiji-kb] |
 | PRE10-dialogue-visual-format | 20 | 对话/引文视觉格式标准化 | literary-fiction | [three-body] |
 | PRE11-entity-annotation-pipeline | 200 | 实体标注五阶段流水线（含 18 类 Token 标注） | classical-chinese | [shiji-kb] |
+| PRE12-normalize-pandoc-spans | 10 | epub→Pandoc {.class} span 语法转 CommonMark（11 种转换规则） | general | [aima] |
+| PRE13-normalize-fig-blocks | 8 | {.fig-num} 图注转 :::image 语义块（含图号/标题结构化） | general | [aima] |
+| PRE14-normalize-table-blocks | 10 | grid/pipe table 转 :::table 语义块（含 caption 检测） | general | [aima] |
 
 ### QLT · 质量审计
 
