@@ -137,8 +137,8 @@ def _read_jsonl(path: Path) -> list[dict]:
     return entries
 
 
-def _rotate_history(page: str, entries: list[dict], file_size: int
-                    ) -> tuple[list[dict], bool]:
+def _rotate_history(page: str, entries: list[dict], file_size: int,
+                    hist_dir: Path) -> tuple[list[dict], bool]:
     """Size-based rotation: archive oldest entries when file exceeds HIST_MAX_BYTES."""
     if not entries or file_size <= HIST_MAX_BYTES:
         return entries, False
@@ -151,10 +151,10 @@ def _rotate_history(page: str, entries: list[dict], file_size: int
         batch   = entries[:batch_size]
         entries = entries[batch_size:]
         nums = [int(p.stem.rsplit(".", 1)[1])
-                for p in HIST.glob(f"{page}.*.jsonl")
+                for p in hist_dir.glob(f"{page}.*.jsonl")
                 if p.stem.rsplit(".", 1)[1].isdigit()]
         n = max(nums) + 1 if nums else 1
-        (HIST / f"{page}.{n}.jsonl").write_text(
+        (hist_dir / f"{page}.{n}.jsonl").write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in batch) + "\n",
             encoding="utf-8")
         print(f"  [hist-archive] {len(batch)} entries → history/{page}.{n}.jsonl")
@@ -163,8 +163,8 @@ def _rotate_history(page: str, entries: list[dict], file_size: int
     return entries, did_rotate
 
 
-def _rotate_all(lite_entries: list[dict], diff_entries: list[dict]
-                ) -> tuple[list[dict], list[dict]]:
+def _rotate_all(lite_entries: list[dict], diff_entries: list[dict],
+                log_dir: Path) -> tuple[list[dict], list[dict]]:
     """超出窗口大小则归档最旧的一批，返回修剪后的列表。"""
     if len(lite_entries) <= WINDOW_SIZE:
         return lite_entries, diff_entries
@@ -174,15 +174,15 @@ def _rotate_all(lite_entries: list[dict], diff_entries: list[dict]
     lite_entries = lite_entries[ARCHIVE_BATCH:]
     diff_entries = diff_entries[ARCHIVE_BATCH:]
 
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    log_dir.mkdir(parents=True, exist_ok=True)
     nums = [int(p.stem.rsplit(".", 1)[1])
-            for p in LOG_DIR.glob("recent.*.jsonl")
+            for p in log_dir.glob("recent.*.jsonl")
             if p.stem.rsplit(".", 1)[1].isdigit()]
     n = max(nums) + 1 if nums else 1
 
     for filename, batch in [(f"recent.lite.{n}.jsonl", batch_lite),
                              (f"recent.diff.{n}.jsonl", batch_diff)]:
-        (LOG_DIR / filename).write_text(
+        (log_dir / filename).write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in batch) + "\n",
             encoding="utf-8")
     print(f"  [archive] {len(batch_lite)} entries → logs/recent/recent.*.{n}.jsonl")
@@ -198,12 +198,24 @@ def main() -> int:
     ap.add_argument("--timestamp", default=None, help="ISO 时间（默认现在）")
     ap.add_argument("--format", default="v2", choices=["v0", "v2"],
                     help="history 写入格式（默认 v2 line-hash）")
-    ap.add_argument("--line-index-dir", default=str(PUBLIC / "line_index"),
-                    help="line_index 目录路径（默认 wiki/public/line_index）")
+    ap.add_argument("--public", default=None,
+                    help="wiki/public 目录（默认本 wiki 的 wiki/public）")
+    ap.add_argument("--line-index-dir", default=None,
+                    help="line_index 目录（默认 <public>/line_index）")
     args = ap.parse_args()
 
+    # 路径解析：--public 覆盖默认 PUBLIC，其他路径随之联动
+    public      = Path(args.public) if args.public else PUBLIC
+    pages_dir   = public / "pages"
+    hist_dir    = public / "history"
+    recent_lite = public / "recent.lite.jsonl"
+    recent_diff = public / "recent.diff.jsonl"
+    log_dir     = public.parent.parent / "wiki/logs/recent"
+    lock_file   = log_dir / "recent.lock"
+    line_index  = Path(args.line_index_dir) if args.line_index_dir else public / "line_index"
+
     page = args.page
-    src  = PAGES / f"{page}.md"
+    src  = pages_dir / f"{page}.md"
     if not src.exists():
         print(f"✗ {src} 不存在", file=sys.stderr)
         return 1
@@ -223,8 +235,8 @@ def main() -> int:
     ts_iso = _iso(now)
 
     # ── per-page history（flock 排他锁，防并发覆写）────────────────────────────
-    HIST.mkdir(exist_ok=True)
-    page_jsonl = HIST / f"{page}.jsonl"
+    hist_dir.mkdir(exist_ok=True)
+    page_jsonl = hist_dir / f"{page}.jsonl"
 
     file_size = page_jsonl.stat().st_size if page_jsonl.exists() else 0
     with page_jsonl.open("a+", encoding="utf-8") as fh:
@@ -251,14 +263,14 @@ def main() -> int:
                 print(f"= {page} 内容与 latest 相同，跳过")
                 return 0
 
-        entries, did_rotate = _rotate_history(page, entries, file_size)
+        entries, did_rotate = _rotate_history(page, entries, file_size, hist_dir)
         last = entries[-1] if entries else None
 
         size_after    = len(content.encode("utf-8"))
         content_lines = content.splitlines()
 
         if is_v2:
-            line_index_dir = Path(args.line_index_dir)
+            line_index_dir = line_index
             line_index_dir.mkdir(parents=True, exist_ok=True)
             regs = _load_registries(line_index_dir)
 
@@ -377,21 +389,21 @@ def main() -> int:
         }
     recent_diff_entry = {"page": page, "rev_id": rev_id, "diff": diff_chunks}
 
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
-    with open(LOCK, "w") as lk:
+    log_dir.mkdir(parents=True, exist_ok=True)
+    with open(lock_file, "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
 
-        lite_entries = _read_jsonl(RECENT_LITE)
-        diff_entries = _read_jsonl(RECENT_DIFF)
+        lite_entries = _read_jsonl(recent_lite)
+        diff_entries = _read_jsonl(recent_diff)
         lite_entries.append(recent_lite_entry)
         diff_entries.append(recent_diff_entry)
 
-        lite_entries, diff_entries = _rotate_all(lite_entries, diff_entries)
+        lite_entries, diff_entries = _rotate_all(lite_entries, diff_entries, log_dir)
 
-        RECENT_LITE.write_text(
+        recent_lite.write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in lite_entries) + "\n",
             encoding="utf-8")
-        RECENT_DIFF.write_text(
+        recent_diff.write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in diff_entries) + "\n",
             encoding="utf-8")
 
