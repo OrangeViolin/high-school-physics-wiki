@@ -20,3 +20,26 @@
 **决策**: accept
 **理由**: 修复明确简单，对新建 wiki 流程有实际意义。
 **GitHub issue**: https://github.com/baojie/memex/issues/16
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | backfill_recent.py --public 参数 | ✅ | 默认 site/wiki，AIMA 用 docs/wiki；git log 路径过滤与写入路径均跟随 |
+| 2 | BIOS.spec.md Phase 3-E 补充步骤 | ✅ | commit 步骤后追加 backfill_recent.py 指引 |
+
+**Commits**:
+- `d0ccfd5`: implement RFC-aima-0015 (backfill_recent.py --public + BIOS Phase 3 补充步骤)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
