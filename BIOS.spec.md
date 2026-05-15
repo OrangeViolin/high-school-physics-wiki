@@ -614,8 +614,8 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 在任何 Phase 中，如果发现 memex 模板、脚本或规范有缺陷，按以下流程提交 RFC：
 
-1. 在本 wiki 的 `ref/rfc/` 下创建 `NNNN-slug.md`（status: proposed）
-2. 在 [github.com/baojie/memex](https://github.com/baojie/memex) 建 issue，标题格式：`[<wiki>] RFC-NNNN: <标题>`
+1. 在本 wiki 的 `ref/rfc/` 下创建 `rfc-<wiki>-NNNN-slug.md`（status: proposed）
+2. 用 `/rfc <文件路径>` skill 自动提交为 memex GitHub issue
 3. memex 维护者审阅后决定是否合并；合并后更新 RFC status 为 implemented
 
 完整规范见 `$MEMEX_ROOT/ref/spec/rfc-process.md`。
