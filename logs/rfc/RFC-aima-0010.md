@@ -21,3 +21,27 @@
 **理由**: 两个 bug 均阻断渲染验证，修复代价极低，向下兼容。
 **GitHub issue**: https://github.com/baojie/memex/issues/10
 
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | pn-citation/index.js `\d{3}→\d{3,4}`（3处正则 + docstring） | ✅ | source + dist 共同修改 |
+| 2 | BIOS.spec.md Phase 4-B 加 chapter_map.json 部署步骤 | ✅ | 行 565 |
+| 3 | data-pn.md PPP 格式说明更新（支持4位） | ✅ | 概述段 |
+
+**Commits**:
+- `65acf8a...`（memex）: fix: 实施 RFC-aima-0010
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
+
