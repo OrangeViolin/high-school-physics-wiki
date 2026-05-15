@@ -81,9 +81,20 @@ sources: [memex]
 
 ---
 
-### 5. Commit
+### 5. 提交前调用 ADM3 review
 
-按逻辑分组 commit（一个 RFC 可拆多个 commit，但不与无关变更混提）：
+**在 git commit 之前**，调用 ADM3 对当前未提交的改动做 pre-commit review：
+
+- ADM3 此时读取 `git diff`（staged + unstaged），逐项对照 RFC Proposed change
+- ADM3 输出 `faithful` / `partial` / `diverged`
+- **`partial` 或 `diverged`**：ADM2 根据 ADM3 指出的遗漏/偏差补做修改，再次请求 ADM3 review，直到通过
+- **`faithful`**：进入步骤 6 commit
+
+---
+
+### 6. Commit
+
+ADM3 review 通过后，按逻辑分组 commit：
 
 ```bash
 git commit -m "implement RFC-<wiki>-<NNNN>: <简短描述>
@@ -93,16 +104,17 @@ git commit -m "implement RFC-<wiki>-<NNNN>: <简短描述>
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ```
 
-记录所有 commit SHA，移交 ADM3。
+commit 完成后，将 SHA 传给 ADM3 用于 issue 回复与关闭。
 
 ---
 
-### 6. 向用户汇报
+### 7. 向用户汇报
 
 输出实施摘要：
-- 已实施：每项改动 + 对应 commit SHA
+- 已实施：每项改动
 - 已跳过：原因
-- 移交 ADM3：待 review 后关闭 issue
+- ADM3 review：faithful/partial/diverged 及迭代次数
+- commit SHA（由 ADM3 写入 issue 并关闭）
 
 ---
 
@@ -110,5 +122,6 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 
 - [ ] 实施清单每项均已处理（实施或有据跳过）
 - [ ] 新产物按 memex 规范命名
-- [ ] 所有 commit 已记录 SHA
+- [ ] ADM3 pre-commit review 结果为 faithful
+- [ ] commit 已完成，SHA 已移交 ADM3
 - [ ] 未引入 RFC 未要求的额外变更

@@ -13,7 +13,9 @@ sources: [memex]
 ## 适用范围
 
 - **scope: memex-admin** — 仅在 memex 主仓库中执行
-- 输入：RFC 文件路径 + ADM2 产出的 commit SHA 列表
+- 两种调用模式：
+  - **pre-commit**（ADM2 在 commit 前调用）：读取 `git diff`，输出 faithful/partial/diverged，不写 issue，不关闭 issue
+  - **post-commit**（ADM2 commit 后调用）：读取 commit SHA，写 RFC 文件 Implementation 节，回复 issue，关闭 issue
 
 ---
 
@@ -25,7 +27,12 @@ sources: [memex]
 
 ---
 
-### 2. 逐项 review
+### 2. 确定检查对象
+
+- **pre-commit 模式**：`git diff HEAD`（含 staged 和 unstaged 改动）
+- **post-commit 模式**：`git show <sha1> <sha2> ...`
+
+### 3. 逐项 review
 
 对 RFC Proposed change 的每一项要求，检查 ADM2 的实施：
 
@@ -44,7 +51,26 @@ Review 清单：
 
 ---
 
-### 3. 构造 GitHub issue 评论
+### 4. Pre-commit 模式输出
+
+仅在屏幕输出 review 结论，**不写任何文件，不操作 GitHub**：
+
+```
+ADM3 pre-commit review: RFC-<wiki>-<NNNN>
+─────────────────────────────────────────
+✅ 1. <要求> — 已实施
+⚠️ 2. <要求> — 简化，缺少 <具体内容>
+❌ 3. <要求> — 未实施
+
+结论: faithful | partial | diverged
+[若非 faithful] 需补做: <列出每项遗漏>
+```
+
+返回结论给 ADM2；ADM2 在 `faithful` 前不得 commit。
+
+---
+
+### 5. 构造 GitHub issue 评论（post-commit 模式）
 
 **commit 链接格式**（GitHub 自动点击规范）：
 
@@ -80,7 +106,7 @@ baojie/memex@<full-sha>
 
 ---
 
-### 4. 更新 RFC 文件
+### 6. 更新 RFC 文件（post-commit 模式）
 
 在 RFC 文件末尾追加（或更新已有的 `## Implementation` 节）：
 
@@ -103,7 +129,7 @@ baojie/memex@<full-sha>
 
 ---
 
-### 5. 关闭 issue
+### 7. 关闭 issue（post-commit 模式）
 
 仅当 review 结果为 `faithful` 或次要 `partial` 时关闭：
 
