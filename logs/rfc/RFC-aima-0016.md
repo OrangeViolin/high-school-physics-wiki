@@ -22,3 +22,26 @@
 **规范预检**: OK
 **安全预检**: OK（修复安全漏洞）
 **GitHub issue**: https://github.com/baojie/memex/issues/17
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 hook 脚本模板 | ✅ | wiki/scripts/hook_restrict_to_project.py |
+| 2 | init_security.py 写入 hook + PreToolUse 注册 | ✅ | shutil.copy2, 幂等合并, --no-hook |
+
+**Commits**:
+- `c73820e`: implement RFC-aima-0016 (PreToolUse hook 拦截 Edit/Write 越界)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
