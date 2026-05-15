@@ -462,6 +462,11 @@ description: One-line description
 - [ ] 访问 `#Contents`，确认目录页所有 wikilink 可点击跳转
 - [ ] 确认章节页面正文渲染无乱码
 - [ ] commit `docs/wiki/pages/`、`pages.json`、`pages.lite.json`、`local/config/home.js`、`docs/wiki/images/`
+- [ ] 回填修订历史：运行 `backfill_recent.py --public docs/wiki`
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
+  ```
+  确认输出显示所有章节页面均有 1 条初始修订记录（`共 N 个页面，N 条修订记录`）。
 
 ---
 

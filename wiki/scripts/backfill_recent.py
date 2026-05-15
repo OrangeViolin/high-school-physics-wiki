@@ -27,6 +27,9 @@ PAGES  = PUBLIC / "pages"             # same as wiki/public/pages (hardlinked)
 HIST   = PUBLIC / "history"
 RECENT_LITE = PUBLIC / "recent.lite.jsonl"
 RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
+
+# 可由 --public 覆盖
+_public_dir = PUBLIC
 LOG_DIR = ROOT / "wiki/logs/recent"
 LOCK    = LOG_DIR / "recent.lock"
 
@@ -148,10 +151,19 @@ def _rotate_all(lite_entries: list[dict], diff_entries: list[dict]
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--public", default=None,
+                    help="wiki public 目录（含 pages/、history/）；默认 site/wiki")
     args = ap.parse_args()
 
+    global _public_dir
+    if args.public:
+        _public_dir = ROOT / args.public
+    else:
+        _public_dir = ROOT / "site/wiki"
+    public_path = str(_public_dir.relative_to(ROOT))
+
     raw = git("log", "--reverse", "--format=%H||%ai||%an||%s",
-              "--", "site/wiki/pages/")
+              "--", f"{public_path}/pages/")
     commits = []
     for line in raw.splitlines():
         if "||" not in line:
@@ -177,7 +189,7 @@ def main() -> int:
         names = git("show", "--name-only", "--diff-filter=AMR",
                     "--format=", c["hash"]).splitlines()
         page_files = [n for n in names
-                      if n.startswith("site/wiki/pages/") and n.endswith(".md")]
+                      if n.startswith(f"{public_path}/pages/") and n.endswith(".md")]
 
         for rel in page_files:
             page = Path(rel).stem
@@ -248,29 +260,32 @@ def main() -> int:
         return 0
 
     # 写 history/<page>.jsonl（追加）
-    HIST.mkdir(exist_ok=True)
+    hist_dir = _public_dir / "history"
+    hist_dir.mkdir(exist_ok=True)
     for page, lines in hist_append.items():
-        p = HIST / f"{page}.jsonl"
+        p = hist_dir / f"{page}.jsonl"
         with p.open("a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
 
     # 写 recent.lite.jsonl + recent.diff.jsonl（flock 保护，含滚动窗口）
-    PUBLIC.mkdir(exist_ok=True)
+    recent_lite = _public_dir / "recent.lite.jsonl"
+    recent_diff = _public_dir / "recent.diff.jsonl"
+    _public_dir.mkdir(exist_ok=True)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     with open(LOCK, "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
 
-        lite_entries = _read_jsonl(RECENT_LITE)
-        diff_entries = _read_jsonl(RECENT_DIFF)
+        lite_entries = _read_jsonl(recent_lite)
+        diff_entries = _read_jsonl(recent_diff)
         lite_entries.extend(new_lite_entries)
         diff_entries.extend(new_diff_entries)
 
         lite_entries, diff_entries = _rotate_all(lite_entries, diff_entries)
 
-        RECENT_LITE.write_text(
+        recent_lite.write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in lite_entries) + "\n",
             encoding="utf-8")
-        RECENT_DIFF.write_text(
+        recent_diff.write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in diff_entries) + "\n",
             encoding="utf-8")
 
