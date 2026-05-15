@@ -3,7 +3,7 @@ id: PRE9-corpus-ocr-qa
 group: P
 wu: 40
 diff_limit: 每章≤20行
-sources: [shiji-kb]
+sources: []
 scope: general
 applicable: true
 priority: P-P1
@@ -145,11 +145,11 @@ class OCRQAChecker:
 ### 步骤五：输出 QA 报告
 
 ```markdown
-## OCR QA 报告：第XX章
+## OCR QA 报告：<chapter-slug>
 
 检查日期：YYYY-MM-DD
-原始 PDF：corpus/raw/第XX章.pdf
-当前 MD：corpus/第XX章.md
+原始 PDF：corpus/raw/<chapter-slug>.pdf
+当前 MD：corpus/<chapter-slug>.md
 
 ### 问题统计
 
@@ -182,6 +182,6 @@ class OCRQAChecker:
 
 ## WU 说明
 
-40 WU / 章（PDF 参照获取 3 WU + 文字逐句比对 18 WU + 英文/公式检查 8 WU + 格式修复 6 WU + QA 报告 5 WU）。全书 16 章共 640 WU。
+40 WU / 章（PDF 参照获取 3 WU + 文字逐句比对 18 WU + 英文/公式检查 8 WU + 格式修复 6 WU + QA 报告 5 WU）。各 wiki 章节数不同，总 WU 按实际章节数计算。
 
-仅适用于 ai-history 来源。其他来源如需执行需根据其语料特点调整检查规则。
+> 语料类型适配：epub 来源通常无 OCR 错字，重点转为格式/公式/标注错误；数字版 PDF 比扫描版错误率低，可酌情减少比对深度。各 wiki 按语料特点调整检查维度。

@@ -3,10 +3,10 @@ id: PRE7-chapter-pn-assign
 group: PRE
 wu: 40
 diff_limit: 每轮≤1章标注
-sources: [shiji-kb]
+sources: []
 scope: general
 applicable: true
-origin: ai-history wiki 为corpus各章节首次分配[NNN-PPP]段落编号体系；含图片块/代码块/对话块特殊处理；连续性验证；docs/PN编号操作规范.md；2026-05 实践
+origin: memex 通用 PN 段落编号标注规范；含图片块/代码块/对话块特殊处理；连续性验证；2026-05 实践
 ---
 
 # PRE7 chapter-pn-assign — 章节页 PN 段落编号全量标注
@@ -16,10 +16,10 @@ origin: ai-history wiki 为corpus各章节首次分配[NNN-PPP]段落编号体�
 ## 编号规则
 
 ```
-普通文本段落：    段落末尾追加 [NNN-PPP]
+普通文本段落：    段落首部前置 [NNN-PPP]（紧靠正文，无空格）
 图片块：         ::: image pn=NNN-PPP（内嵌 pn 属性）
 代码块/表格：    块末追加 <!-- pn=NNN-PPP -->（注释形式）
-多行对话块：     合并为单 blockquote，整体分配一个 PN
+多行对话块：     合并为单 blockquote，整体分配一个 PN，PN 前置于 blockquote 首行
 blockquote引用：::: 块内第一个 PN 即为该引用的 PN
 ```
 
@@ -30,7 +30,7 @@ def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> t
     """
     为章节内容分配 PN 编号
     返回 (标注后内容, 最后使用的 PPP 序号)
-    chapter_num: 001-016
+    chapter_num: 001-NNN（与章节 NNN 对应）
     start_pn: 起始段号（默认001）
     """
     lines = content.split('\n\n')
@@ -73,14 +73,14 @@ def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> t
         if is_dialog_block(para):
             dialog_content, consumed = merge_dialog_block(lines, i)
             pn_str = f'{chapter_num:03d}-{pn_counter:03d}'
-            result.append(f'> {dialog_content}\n>\n> （{pn_str}）')
+            result.append(f'[{pn_str}]\n> {dialog_content}')
             pn_counter += 1
             i += consumed
             continue
         
-        # 普通文本段落
+        # 普通文本段落：PN 前置，紧靠正文
         pn_str = f'{chapter_num:03d}-{pn_counter:03d}'
-        result.append(para + f'（{pn_str}）')
+        result.append(f'[{pn_str}]' + para)
         pn_counter += 1
         i += 1
     
@@ -89,7 +89,11 @@ def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> t
 def is_dialog_block(para: str) -> bool:
     """识别对话块（Q:/A: 或 Human:/Computer: 格式的连续行）"""
     lines = para.split('\n')
-    dialog_prefixes = ['Q:', 'A:', 'Human:', 'Computer:', '人：', '机：', 'User:', 'System:']
+    # 通用前缀（英文）
+    generic_prefixes = ['Q:', 'A:', 'Human:', 'Computer:', 'User:', 'System:']
+    # CJK 前缀（按具体 wiki 按需扩展）
+    cjk_prefixes = ['人：', '机：']
+    dialog_prefixes = generic_prefixes + cjk_prefixes
     return sum(1 for line in lines if any(line.startswith(p) for p in dialog_prefixes)) >= 2
 ```
 
@@ -98,7 +102,8 @@ def is_dialog_block(para: str) -> bool:
 ```python
 def verify_pn_sequence(content: str, chapter_num: int) -> list:
     """检验 PN 序号连续无跳号"""
-    pns = re.findall(rf'（{chapter_num:03d}-(\d{{3}})）', content)
+    # 匹配段落 PN 标签（段首方括号格式）
+    pns = re.findall(rf'\[{chapter_num:03d}-(\d{{3}})\]', content)
     pns += re.findall(rf'pn={chapter_num:03d}-(\d{{3}})', content)
     
     nums = sorted(set(int(p) for p in pns))
@@ -125,8 +130,8 @@ def convert_footnotes(content: str) -> str:
 
 ## 操作规范文档
 
-详见 `ref/spec/pn-operation.md`，含各章起止 PPP 范围、特殊处理记录、历史修订日志。
+详见 `ref/spec/data-pn.md`，含 PN 格式规范、哪些元素分配 PN、连续性检查方法。
 
 ## WU 说明
 
-40 WU / 章（PRE6断行修复完成后：段落扫描赋号 20 WU + 特殊块处理 10 WU + 连续性验证 5 WU + wiki写入 5 WU）。全书16章共 640 WU。
+40 WU / 章（PRE6断行修复完成后：段落扫描赋号 20 WU + 特殊块处理 10 WU + 连续性验证 5 WU + wiki写入 5 WU）。各 wiki 章节数不同，总 WU 按实际章节数计算。
