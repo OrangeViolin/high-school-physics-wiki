@@ -36,8 +36,8 @@
 
 ### 0-B 基础文件
 
-- [ ] 从 `$MEMEX_ROOT/README.example.md` 复制并编辑 `README.md`
-- [ ] 从 `$MEMEX_ROOT/CHANGELOG.example.md` 复制并编辑 `CHANGELOG.md`
+- [ ] 从 `$MEMEX_ROOT/README.spec.md` 复制并编辑 `README.md`
+- [ ] 从 `$MEMEX_ROOT/CHANGELOG.spec.md` 复制并编辑 `CHANGELOG.md`
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）

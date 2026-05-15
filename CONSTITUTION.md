@@ -164,7 +164,7 @@ Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wi
 
 血泪教训：ai-history wiki 的 enrich 操作曾试图直接写入 `$MEMEX_ROOT/wiki/public/js/` 修改引擎代码以适配中文标点渲染，实际上引擎修改应在 memex 项目目录下进行，子 wiki 只应调整本地配置。
 
-**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的**宽泛拦截规则**（`Bash(*$MEMEX_ROOT*)` 等），任何引用 memex 路径的 Bash 命令均被阻止，仅在 allow 列表中明确放行的只读操作可以执行。详见 `BIOS.example.md §0-C`。
+**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的**宽泛拦截规则**（`Bash(*$MEMEX_ROOT*)` 等），任何引用 memex 路径的 Bash 命令均被阻止，仅在 allow 列表中明确放行的只读操作可以执行。详见 `BIOS.spec.md §0-C`。
 
 ### 1.4 原文只读
 

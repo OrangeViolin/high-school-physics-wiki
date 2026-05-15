@@ -22,7 +22,7 @@ export MEMEX_ROOT
 
 ## 启动
 
-BIOS.md 不存在时，从 `$MEMEX_ROOT/BIOS.example.md` 复制并适配为本 wiki 的 BIOS，然后执行 `/boot`。
+BIOS.md 不存在时，从 `$MEMEX_ROOT/BIOS.spec.md` 复制并适配为本 wiki 的 BIOS，然后执行 `/boot`。
 
 ## 初始化
 
@@ -30,9 +30,9 @@ BIOS.md 不存在时，从 `$MEMEX_ROOT/BIOS.example.md` 复制并适配为本 w
 
 ```bash
 # 1. 创建基础文件（从 memex example 复制）
-cp "$MEMEX_ROOT/README.example.md"     README.md
-cp "$MEMEX_ROOT/CHANGELOG.example.md"  CHANGELOG.md
-cp "$MEMEX_ROOT/BIOS.example.md"       BIOS.md
+cp "$MEMEX_ROOT/README.spec.md"     README.md
+cp "$MEMEX_ROOT/CHANGELOG.spec.md"  CHANGELOG.md
+cp "$MEMEX_ROOT/BIOS.spec.md"       BIOS.md
 cp "$MEMEX_ROOT/.gitignore.example"    .gitignore
 
 # 2. 编辑 README.md 填入 wiki 名称和描述

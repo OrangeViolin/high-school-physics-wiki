@@ -102,7 +102,7 @@ memex/
 │   └── LocalSettings.js     # Config template for new wikis
 ├── ref/                     # Reference docs: workflows, specs, architecture history
 ├── CONSTITUTION.md          # Cross-wiki iron laws (append-only, git safety, PN format…)
-├── BIOS.example.md          # New wiki setup guide (Phase 0–5)
+├── BIOS.spec.md          # New wiki setup guide (Phase 0–5)
 ├── wiki-daemon.sh.example   # Dev server template for each wiki
 └── .claude/
     ├── settings.json        # Harness: deny list + PreToolUse/PostToolUse hooks
@@ -277,10 +277,10 @@ Dangerous operations blocked at harness level:
 
 ### Setup (BIOS Phase 0–2)
 
-See `BIOS.example.md` for the full checklist. In short:
+See `BIOS.spec.md` for the full checklist. In short:
 
 1. Clone or create a new wiki repo
-2. Copy base files from memex templates (`README.example.md`, `CHANGELOG.example.md`, `.gitignore.example`)
+2. Copy base files from memex templates (`README.spec.md`, `CHANGELOG.spec.md`, `.gitignore.example`)
 3. Create `LAW.md` — your wiki's local rules (PN mapping, page types, corpus declaration)
 4. Symlink shared skills from `$MEMEX_ROOT/.claude/skills/`
 5. Set up `docs/wiki/` and `wiki-daemon.sh` (Phase 1-A through 1-F)
@@ -298,7 +298,7 @@ See `BIOS.example.md` for the full checklist. In short:
 
 ## Starting a New Wiki
 
-Follow `BIOS.example.md` — it guides you through Phase 0–5:
+Follow `BIOS.spec.md` — it guides you through Phase 0–5:
 
 - **Phase 0** — copy base files, create `LAW.md`, link shared skills
 - **Phase 1** — set up `docs/` structure, adapt `wiki-daemon.sh`, create local config files, About page
