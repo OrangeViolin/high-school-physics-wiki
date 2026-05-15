@@ -20,3 +20,12 @@
 **决策**: accept
 **理由**: deny 规则过宽已实际影响开发效率，方案一平衡安全与可用性。
 **GitHub issue**: https://github.com/baojie/memex/issues/15
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

@@ -20,3 +20,12 @@
 **决策**: accept
 **理由**: pn-citation 是 memex 共享插件，其 CSS 应自包含而非分散在各 wiki local 样式中。
 **GitHub issue**: https://github.com/baojie/memex/issues/13
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
