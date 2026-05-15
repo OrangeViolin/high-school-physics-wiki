@@ -118,8 +118,18 @@ def verify_pn_sequence(content: str, chapter_num: int) -> list:
 
 ## 特殊情况处理
 
+### 脚注定义段落
+
+章末 `<sup>N</sup>text` 形式的脚注定义段落**应正常赋 PN**，不得跳过。
+
+- 学术 wiki（如 AIMA）的脚注包含实质性内容，读者有引用需求
+- 跳过脚注赋号只适用于纯编辑注释型脚注；如需豁免，在 wiki 本地 LAW.md 中明确说明
+
+> 与 `data-pn.md §2` 一致：脚注定义段落 → **是**，与正文段落相同处理。
+
 ```python
 # 脚注转换（PDF 脚注符号 → HTML sup）
+# 注意：此函数将引用符号（①②③…）转为 <sup>，与章末脚注定义段落无关
 FOOTNOTE_PATTERN = re.compile(r'\\?\(\^\{([①②③④⑤])\}\\\)')
 def convert_footnotes(content: str) -> str:
     return FOOTNOTE_PATTERN.sub(lambda m: f'<sup>{m.group(1)}</sup>', content)
