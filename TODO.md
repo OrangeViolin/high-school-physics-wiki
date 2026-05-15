@@ -32,12 +32,17 @@
 **参考来源**：
 - `https://claude.ai/chat/279c18ec-1684-4012-bd74-33b6c86359ca` — 方案规划灵感
 
+**当前探索**：tongjian 在实验 line hash 压缩方法——对每行 revision 记录做 hash，重复行仅存 hash 引用，消除冗余。但即使压缩后，海量小文件依然占用大量磁盘 inode 和元数据空间。
+
+**长远方向**：history 数据最终应迁移到数据库（SQLite 或嵌入式 KV），数据库文件本身不进 git。这样既能解决小文件爆炸问题，又能获得查询效率提升。届时 wiki/public/ 目录下只保留 pages（内容页）供 git 版本管理，history 脱离 git 体系。
+
 **任务**：
 - [ ] 读取参考来源中的方案规划，形成设计文档
 - [ ] 分析各 wiki history 当前体积和增长趋势
-- [ ] 设计方案（压缩/归档/截断/差分存储等）
-- [ ] 评估方案对 `record_revision.py`、前端历史渲染、`check_size_loss.py` 等组件的影响
-- [ ] 设计迁移路径（向后兼容）
+- [ ] 短期方案：line hash 压缩（消除冗余行）
+- [ ] 长期方案：迁移到数据库（SQLite / 嵌入式 KV），数据库不进 git
+- [ ] 评估方案对 `record_revision.py`、前端历史渲染、`check_size_loss.py`、`rotate_history_migrate.py` 等组件的影响
+- [ ] 设计迁移路径（双向兼容：旧 JSONL 可读，新查询走 DB）
 
 ## 3. Droplet 部署方式优化
 
@@ -47,3 +52,13 @@
 - [ ] 设计 git 之外的部署方案（rsync / scp / Droplet 直接 pull 特定目录 / 部署脚本绕过 git 历史等）
 - [ ] 评估方案对现有 `publish.sh` / `/wiki` skill 的影响
 - [ ] 确定各 wiki 的统一部署命令规范
+
+## 4. Dist 版本管理
+
+**背景**：不同 wiki 在演进过程中可能依赖不同版本的 core 或插件（如 `wiki/scripts/`、`wiki/plugins/`、`wiki/public/` 下的共享组件）。当某个 wiki 为了新功能升级了 dist 中的共享脚本，其他仍在旧流程上的 wiki 可能被意外破坏。目前没有机制记录「哪个 wiki 在哪个版本下工作正常」。
+
+**任务**：
+- [ ] 设计 dist 版本标注机制（给 dist 构建产物打版本号，或在 registry 中记录兼容版本）
+- [ ] 确定版本切换策略（各 wiki 是否应锁定自己的 dist 版本？通过 git submodule / 独立分支 / 构建时选择 tag？）
+- [ ] 评估对现有 `build_registry.py`、`publish.sh`、`wiki/wiki.sh` 等共享脚本的影响
+- [ ] 设计兼容性测试或版本声明机制，避免升级时静默破坏

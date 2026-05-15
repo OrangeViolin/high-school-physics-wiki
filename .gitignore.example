@@ -37,9 +37,6 @@ logs/butler/*.lock
 *.log
 logs/butler/*.log
 
-# 中间数据
-data/
-
 # 私有内容（草稿、本地笔记等）
 private/
 

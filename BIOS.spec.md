@@ -41,7 +41,7 @@
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
-- [ ] 共享 skills 链接（butler, enrich, wiki）
+- [ ] 共享 skills 链接（butler, enrich, wiki, msg, rfc）
 - [ ] docs submodule 初始化
 
 ### 0-C 安全初始化（必做）
@@ -475,49 +475,98 @@ pn-citation 插件正则只接受两种 NNN：
 
 **第二步：对照原书目录逐页分配 NNN**
 
-决策原则：
-- 无可引用正文内容的结构页（封面、版权页、纯目录页）→ **不分配 NNN，不赋 PN**
-- 有正文内容的所有页面（前言、序言、正文章节、附录、参考文献、索引）→ **必须分配 NNN**
-- 正文章节 NNN 尽量与章节编号对齐（ch01 → `001`，ch02 → `002`…），方便引用时直觉对应
-- 前置内容（前言等）使用 `P01`–`P09`，不占用正文编号段
+> **铁则：所有已导入页面统统分配 NNN，不得自行判断某页"无正文"而跳过。**
 
-**第三步：创建 `ref/chapter-order.md`**
+根据书籍结构选择合适模式（参考现有 wiki 实践）：
+
+| 结构类型 | 代表 wiki | NNN 模式 |
+|---------|---------|---------|
+| 单书线性，全正文 | honglou（120回）、shiji-kb（130篇）、tongjian（294卷）| `001`–`NNN` 顺序分配 |
+| 单书线性，含前置页 | ai-history（3版前言 + 16章）、aima（封面/目录/前言 + 29章）| `P01`–`P0N` 前置页，`001`–`NNN` 正文 |
+| 多书/多卷系列 | three-body（三部曲 137章）| `B-CC`（书号-章号）复合 NNN |
+
+分配原则：
+- 书前置内容（封面、目录、前言、序言等）：按出现次序依次使用 `P01`–`P09`
+- 正文章节 NNN 尽量与章节编号对齐（ch01 → `001`，ch02 → `002`），方便引用时直觉对应
+- 附录、参考文献、索引等书后置内容：紧接正文章节顺延编号
+- 多书系列：在 wiki BIOS.md 中确定书号位数和章号位数，并记录进 LAW.md
+
+**第三步：创建并展示 `ref/chapter-order.md`**
 
 ```markdown
 # 章节次序表（PN NNN 对照）
 
-| NNN   | page-id      | 说明             | 赋 PN |
-|-------|--------------|------------------|-------|
-| —     | Front-Matter | 封面/版权（无正文）| 否    |
-| —     | TOC          | 目录页（无正文）  | 否    |
-| P01   | Preface      | 前言             | 是    |
-| 001   | ch01-xxx     | Chapter 1: …    | 是    |
-| …     | …            | …               | …     |
-| 029   | ch29-xxx     | Chapter 29: …   | 是    |
-| 030   | Appendix-A   | 附录 A           | 是    |
-| 031   | Appendix-B   | 附录 B           | 是    |
-| 032   | Bibliography | 参考文献         | 是    |
-| 033   | Index        | 索引             | 是    |
+| NNN   | page-id      | 说明             |
+|-------|--------------|------------------|
+| P01   | Front-Matter | 封面/版权页       |
+| P02   | TOC          | 目录页            |
+| P03   | Preface      | 前言              |
+| 001   | ch01-xxx     | Chapter 1: …     |
+| …     | …            | …                |
+| 029   | ch29-xxx     | Chapter 29: …    |
+| 030   | Appendix-A   | 附录 A            |
+| 031   | Appendix-B   | 附录 B            |
+| 032   | Bibliography | 参考文献           |
+| 033   | Index        | 索引              |
 ```
 
 - [ ] 确认 `LAW.md` 中 NNN 方案与插件格式一致（无 `PRE`/`APP`/`REF`/`IDX` 等非法格式）
 - [ ] 创建 `ref/chapter-order.md`，完整列出所有页面及其 NNN
-- [ ] **用户确认**次序表与原书一致后方可进入下一步
+- [ ] **将完整表格打印到屏幕**，让用户逐行核对原书目录次序
+- [ ] **等待用户明确确认**次序表与原书一致后，方可进入 4-B
 
-### 4-B 长段落前处理
+### 4-B 更新章节 frontmatter（用户确认后执行）
+
+> 执行条件：用户已确认 `ref/chapter-order.md` 次序正确。
+> 本步骤由 `/boot` 在具体 wiki 工作区执行；**BIOS.spec.md 只定义规范**，不写死具体字段值。
+
+**必选属性：`pn_prefix`**
+
+所有 `type: chapter` 且赋 PN 的页面，frontmatter 中必须加入 `pn_prefix`：
+
+```yaml
+pn_prefix: "001"    # 对应 NNN，字符串形式
+```
+
+- 值为 NNN 字符串（`"001"`、`"P01"` 等），与 `ref/chapter-order.md` 中的 NNN 列一致
+- 所有已导入页面均加此字段，无例外
+
+**可选属性（按书籍结构决定，/boot 执行时在 wiki BIOS.md 中记录本书选择）：**
+
+| 属性 | 类型 | 说明 | 适用场景 |
+|------|------|------|---------|
+| `vol_num` | string | 卷编号，格式 `"001"` | 有卷划分的书（多卷本、分部本） |
+| `vol_title` | string | 卷标题，如 `"第一部分：基础"` | 同上 |
+| `part_num` | int | 部/编编号 | 全书分多个 Part 时 |
+| `part_title` | string | 部/编标题 | 同上 |
+
+> **判断原则**：原书目录有明确卷/部/编划分 → 加对应属性；纯单卷线性结构 → 只加 `pn_prefix`，可选属性留空。
+
+**具体 wiki 的 BIOS.md 应在此记录：**
+- 本书选用了哪些可选属性
+- 各属性的值域范围（如 vol_num 的范围是 001–003）
+- 分配脚本的调用方式
+
+**执行步骤：**
+- [ ] 在 wiki BIOS.md Phase 4-B 中确认本书选用的可选属性
+- [ ] 编写（或调用）批量更新脚本，按 `ref/chapter-order.md` 的 NNN 映射逐页更新 frontmatter
+- [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
+- [ ] commit 更新后的章节页面
+
+### 4-C 长段落前处理
 
 - [ ] 统计各章节页面段落长度分布，识别需要切分的超长段落
 - [ ] 按语义边界切分（不增删任何字符，不新增 PN）
 - [ ] 参考 atomic 动作 `HKP29-segment-paragraphs`（需按本 wiki 语言适配）
 
-### 4-C 按次序逐章赋号
+### 4-D 按次序逐章赋号
 
 - [ ] 严格按 `ref/chapter-order.md` 的 NNN 次序，逐章执行 PN 标注
 - [ ] 参考 atomic 动作 `PRE7-chapter-pn-assign`，按本 wiki 规则适配
 - [ ] 每章完成后验证连续性（无跳号），再推进下一章
 - [ ] 非正文章节（前言、附录、参考文献等）同样赋号，不得跳过
 
-### 4-D 验证与提交
+### 4-E 验证与提交
 
 - [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
 - [ ] commit 所有章节页面
@@ -532,6 +581,18 @@ pn-citation 插件正则只接受两种 NNN：
 /butler --instance enricher  --focus enrich
 /butler --instance publisher --focus publish
 ```
+
+---
+
+## RFC：向 memex 反馈问题
+
+在任何 Phase 中，如果发现 memex 模板、脚本或规范有缺陷，按以下流程提交 RFC：
+
+1. 在本 wiki 的 `ref/rfc/` 下创建 `NNNN-slug.md`（status: proposed）
+2. 在 [github.com/baojie/memex](https://github.com/baojie/memex) 建 issue，标题格式：`[<wiki>] RFC-NNNN: <标题>`
+3. memex 维护者审阅后决定是否合并；合并后更新 RFC status 为 implemented
+
+完整规范见 `$MEMEX_ROOT/ref/spec/rfc-process.md`。
 
 ---
 
