@@ -29,6 +29,78 @@ ARCHIVE_BATCH  = 500    # 超出后一次归档最旧的条数
 HIST_MAX_BYTES     = 20 * 1024 * 1024   # history 文件超过 20 MB 触发归档
 HIST_ARCHIVE_BATCH = 50                  # 每次归档最旧的 50 条
 
+# ── v2 line-hash 常量 ─────────────────────────────────────────────────────────
+_BASE62    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+MIN_HASH_LEN  = 6
+SNAP_INTERVAL = 26   # 每 26 个 delta 插入一个 snap
+
+
+def _hash_bucket(h: str) -> str:
+    return h[0] + format(_BASE62.index(h[1]) % 16, 'x')
+
+
+def _hex_to_base62(hex_str: str) -> str:
+    n = int(hex_str, 16)
+    chars = []
+    while n:
+        chars.append(_BASE62[n % 62])
+        n //= 62
+    return ''.join(reversed(chars))
+
+
+def _base62_id(sha256_hex: str) -> str:
+    return _hex_to_base62(sha256_hex)[:6]
+
+
+def _load_registries(line_index_dir: Path) -> dict[str, dict[str, str]]:
+    regs: dict[str, dict[str, str]] = {}
+    for f in sorted(line_index_dir.glob("*.json")):
+        regs[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    return regs
+
+
+def _resolve_line(h: str, regs: dict[str, dict[str, str]]) -> str:
+    return regs.get(_hash_bucket(h), {}).get(h, "")
+
+
+def _line_hash(line: str, regs: dict[str, dict[str, str]]) -> str:
+    full   = hashlib.sha256(line.encode("utf-8")).hexdigest()
+    b62    = _hex_to_base62(full)
+    bucket = _hash_bucket(b62)
+    reg    = regs.setdefault(bucket, {})
+    for length in range(MIN_HASH_LEN, 17):
+        h = b62[:length]
+        if h not in reg or reg[h] == line:
+            reg[h] = line
+            return h
+    raise RuntimeError(f"16位仍有碰撞: {line[:60]}")
+
+
+def _compute_delta(parent_ln: list[str], current_ln: list[str]) -> list[list]:
+    import difflib as _dl
+    sm = _dl.SequenceMatcher(None, parent_ln, current_ln)
+    ops = []
+    for tag, i1, i2, j1, j2 in reversed(sm.get_opcodes()):
+        if tag == "equal":
+            continue
+        if tag in ("delete", "replace"):
+            for k in reversed(range(i1, i2)):
+                ops.append(["del", k])
+        if tag in ("insert", "replace"):
+            for k in reversed(range(j1, j2)):
+                ops.append(["ins", i1, current_ln[k]])
+    return ops
+
+
+def _apply_delta(ln: list[str], dl: list[list]) -> list[str]:
+    result = list(ln)
+    for op in dl:
+        if op[0] == "del":
+            del result[op[1]]
+        elif op[0] == "ins":
+            result.insert(op[1], op[2])
+    return result
+
 
 def _diff(old: str, new: str, context: int = 2) -> list[list[str]]:
     """行级 unified diff，返回 [["+"/"-"/" ", line], ...] 去掉 @@/---/+++ 头。"""
@@ -124,7 +196,15 @@ def main() -> int:
     ap.add_argument("--author", default="butler")
     ap.add_argument("--action", default="edit", choices=["edit", "delete"])
     ap.add_argument("--timestamp", default=None, help="ISO 时间（默认现在）")
+    ap.add_argument("--format", default="v0", choices=["v0", "v2"],
+                    help="history 写入格式（默认 v0）")
+    ap.add_argument("--line-index-dir", default=None,
+                    help="line_index 目录路径（--format v2 时必填）")
     args = ap.parse_args()
+
+    if args.format == "v2" and not args.line_index_dir:
+        print("✗ --format v2 需要 --line-index-dir", file=sys.stderr)
+        return 1
 
     page = args.page
     src  = PAGES / f"{page}.md"
@@ -162,33 +242,108 @@ def main() -> int:
             except json.JSONDecodeError:
                 pass
 
-        if entries and entries[-1].get("content_hash") == f"sha256:{sha}":
-            print(f"= {page} 内容与 latest 相同，跳过")
-            return 0
+        is_v2 = args.format == "v2"
+        last  = entries[-1] if entries else None
+
+        # dedup check
+        if is_v2:
+            if last and last.get("id") == _base62_id(sha):
+                print(f"= {page} 内容与 latest 相同，跳过")
+                return 0
+        else:
+            if last and last.get("content_hash") == f"sha256:{sha}":
+                print(f"= {page} 内容与 latest 相同，跳过")
+                return 0
 
         entries, did_rotate = _rotate_history(page, entries, file_size)
-
         last = entries[-1] if entries else None
-        parent_content = last["content"] if last else ""
-        size_before    = last["size"] if last else 0
-        parent_rev     = last["rev_id"] if last else None
 
-        size_after  = len(content.encode("utf-8"))
-        diff_chunks = _diff(parent_content, content)
-        entry = {
-            "rev_id":       rev_id,
-            "timestamp":    ts_iso,
-            "author":       args.author,
-            "summary":      args.summary or f"{args.author} {args.action}",
-            "parent_rev":   parent_rev,
-            "content_hash": f"sha256:{sha}",
-            "size_before":  size_before,
-            "size":         size_after,
-            "content":      content,
-            "diff":         diff_chunks,
-        }
-        if args.action == "delete":
-            entry["action"] = "delete"
+        size_after    = len(content.encode("utf-8"))
+        content_lines = content.splitlines()
+
+        if is_v2:
+            line_index_dir = Path(args.line_index_dir)
+            line_index_dir.mkdir(parents=True, exist_ok=True)
+            regs = _load_registries(line_index_dir)
+
+            rev_id      = _base62_id(sha)
+            ts_int      = int(now.timestamp())
+            summary_txt = args.summary or f"{args.author} {args.action}"
+            su_hash     = _line_hash(summary_txt, regs)
+
+            current_ln = [_line_hash(l, regs) for l in content_lines]
+
+            since_snap = 0
+            for e in reversed(entries):
+                if e.get("t") == "snap":
+                    break
+                since_snap += 1
+            is_snap = (not entries) or (since_snap >= SNAP_INTERVAL)
+
+            if is_snap:
+                entry = {
+                    "v": 2, "t": "snap", "id": rev_id, "ts": ts_int,
+                    "au": args.author, "su": su_hash,
+                    "sz": size_after, "lc": len(current_ln),
+                    "ln": " ".join(current_ln),
+                }
+                diff_chunks = []
+                size_before = last.get("sz", 0) if last else 0
+            else:
+                snap_idx = len(entries) - 1
+                while snap_idx >= 0 and entries[snap_idx].get("t") != "snap":
+                    snap_idx -= 1
+                parent_ln = (entries[snap_idx]["ln"].split()
+                             if snap_idx >= 0 else [])
+                for j in range(snap_idx + 1, len(entries)):
+                    parent_ln = _apply_delta(parent_ln, entries[j]["dl"])
+
+                dl   = _compute_delta(parent_ln, current_ln)
+                la   = sum(1 for op in dl if op[0] == "ins")
+                lr   = sum(1 for op in dl if op[0] == "del")
+                lc   = len(parent_ln) + la - lr
+                size_before = last.get("sz", 0) if last else 0
+                entry = {
+                    "v": 2, "t": "delta", "id": rev_id, "ts": ts_int,
+                    "au": args.author, "su": su_hash,
+                    "sz": size_after, "lc": lc,
+                    "parent": last["id"] if last else None,
+                    "szb": size_before, "la": la, "lr": lr,
+                    "dl": dl,
+                }
+                parent_lines = [_resolve_line(h, regs) for h in parent_ln]
+                parent_content = "\n".join(parent_lines) + "\n" if parent_lines else ""
+                diff_chunks = _diff(parent_content, content)
+
+            if args.action == "delete":
+                entry["action"] = "delete"
+
+            # flush modified line_index buckets
+            for bucket, reg in regs.items():
+                path = line_index_dir / f"{bucket}.json"
+                new_text = json.dumps(reg, ensure_ascii=False, sort_keys=True)
+                if not path.exists() or path.read_text(encoding="utf-8") != new_text:
+                    path.write_text(new_text, encoding="utf-8")
+        else:
+            parent_content = last["content"] if last else ""
+            size_before    = last["size"] if last else 0
+            parent_rev     = last["rev_id"] if last else None
+
+            diff_chunks = _diff(parent_content, content)
+            entry = {
+                "rev_id":       rev_id,
+                "timestamp":    ts_iso,
+                "author":       args.author,
+                "summary":      args.summary or f"{args.author} {args.action}",
+                "parent_rev":   parent_rev,
+                "content_hash": f"sha256:{sha}",
+                "size_before":  size_before,
+                "size":         size_after,
+                "content":      content,
+                "diff":         diff_chunks,
+            }
+            if args.action == "delete":
+                entry["action"] = "delete"
 
         if did_rotate:
             fh.seek(0)
@@ -203,12 +358,27 @@ def main() -> int:
     diff_add  = sum(1 for d in diff_chunks if d[0] == "+")
     diff_del  = sum(1 for d in diff_chunks if d[0] == "-")
 
-    recent_lite_entry = {
-        "page": page,
-        **{k: v for k, v in entry.items() if k not in ("content", "diff")},
-        "diff_add": diff_add,
-        "diff_del": diff_del,
-    }
+    # recent.lite 始终使用 v0 风格字段（rev_id/timestamp/author/summary），
+    # 使 semantic-history 等插件无需感知 history 格式版本。
+    if is_v2:
+        recent_lite_entry = {
+            "page":       page,
+            "rev_id":     rev_id,
+            "timestamp":  ts_iso,
+            "author":     args.author,
+            "summary":    summary_txt,
+            "size_before": size_before,
+            "size":        size_after,
+            "diff_add":   diff_add,
+            "diff_del":   diff_del,
+        }
+    else:
+        recent_lite_entry = {
+            "page": page,
+            **{k: v for k, v in entry.items() if k not in ("content", "diff")},
+            "diff_add": diff_add,
+            "diff_del": diff_del,
+        }
     recent_diff_entry = {"page": page, "rev_id": rev_id, "diff": diff_chunks}
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)

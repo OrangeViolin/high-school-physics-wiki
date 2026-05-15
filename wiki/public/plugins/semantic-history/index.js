@@ -14,7 +14,7 @@
  *   Rationale       : summary, tag（从 summary 前缀提取）
  */
 
-import { enrichAll, CHANGE_TYPE_LABELS } from './enrich.js';
+import { enrichAll, parseChangeType, CHANGE_TYPE_LABELS } from './enrich.js';
 
 const PAGE_SIZE = 50;
 
@@ -210,7 +210,6 @@ function injectSemanticBadges(core) {
   if (!table) return;
   table.querySelectorAll('tr[data-rev]').forEach(row => {
     const summary = row.dataset.summary || '';
-    const { parseChangeType } = import('./enrich.js'); // dynamic — noop if already imported
     const ct = parseChangeType(summary);
     const info = CHANGE_TYPE_LABELS[ct] || CHANGE_TYPE_LABELS.other;
     const badge = document.createElement('span');

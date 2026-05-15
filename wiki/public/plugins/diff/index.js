@@ -15,6 +15,7 @@
  */
 
 import { escapeHtml, hideSidebar, historyAll } from '../../js/util.js';
+import { reconstructContentV2 } from '../recent/line-resolver.js';
 
 export default {
   async init(core) {
@@ -55,18 +56,39 @@ async function renderDiff(core, page, revId) {
 
   if (!chunks || needMeta) {
     source = `history/${page}.jsonl`;
-    const allRevs = await historyAll(page);
-    const cur = allRevs.find(x => x.rev_id === revId);
+    const allRevs = await historyAll(page);  // ascending (oldest first)
+    const matchId = x => (x.rev_id || x.id) === revId;
+    const cur = allRevs.find(matchId);
     if (!cur) throw new Error(`rev not found: ${revId}`);
     curMeta = cur;
     if (!chunks) {
-      let prevContent = '';
-      if (cur.parent_rev) {
-        const prevRev = allRevs.find(x => x.rev_id === cur.parent_rev);
-        if (prevRev) prevContent = prevRev.content || '';
+      if (cur.v === 2) {
+        const parentId = cur.parent;
+        const curContent    = await reconstructContentV2(allRevs, revId);
+        const prevContent   = parentId ? await reconstructContentV2(allRevs, parentId) : '';
+        chunks = computeLineDiff(prevContent, curContent);
+      } else {
+        let prevContent = '';
+        const parentId = cur.parent_rev;
+        if (parentId) {
+          const prevRev = allRevs.find(x => (x.rev_id || x.id) === parentId);
+          if (prevRev) prevContent = prevRev.content || '';
+        }
+        chunks = computeLineDiff(prevContent, cur.content || '');
       }
-      chunks = computeLineDiff(prevContent, cur.content || '');
     }
+  }
+
+  // Normalize v2 field names for display
+  if (curMeta.v === 2) {
+    curMeta = {
+      ...curMeta,
+      rev_id:     curMeta.id,
+      timestamp:  new Date(curMeta.ts * 1000).toISOString(),
+      author:     curMeta.au,
+      summary:    curMeta.summary || '',  // resolved or empty; full resolve not done here
+      parent_rev: curMeta.parent,
+    };
   }
 
   const diffHtml = renderDiffChunks(chunks);

@@ -17,6 +17,7 @@
 
 import { escapeHtml, hideSidebar, historyAll } from '../../js/util.js';
 import { parseMarkdown } from '../../js/parser.js';
+import { resolveLineHash, reconstructContentV2 } from './line-resolver.js';
 
 export default {
   async init(core, cfg = {}) {
@@ -177,24 +178,50 @@ async function renderHistory(core, page) {
     throw new Error('HTTP ' + probe.status);
   }
 
-  const revs = (await historyAll(page)).reverse();
-  const latestRevId   = revs.length ? revs[0].rev_id : '';
+  const allRevsAsc = await historyAll(page);
+  const revs       = allRevsAsc.slice().reverse();
+  const v2         = revs.length > 0 && revs[0].v === 2;
+
+  // Pre-resolve v2 summary hashes → plaintext (needed for display + semantic-history badges)
+  const summaryMap = {};
+  if (v2) {
+    await Promise.all(revs.map(async rev => {
+      summaryMap[rev.id] = rev.su ? await resolveLineHash(rev.su) : '';
+    }));
+  }
+
+  const latestRevId   = revs.length ? (revs[0].id || revs[0].rev_id) : '';
   const revisionCount = revs.length;
 
   const rows = revs.map(rev => {
-    const isLatest = rev.rev_id === latestRevId;
+    const revId   = rev.id || rev.rev_id;
+    const author  = rev.au  || rev.author  || '';
+    const summary = v2 ? (summaryMap[rev.id] || '') : (rev.summary || '');
+    const ts      = v2 ? new Date(rev.ts * 1000).toISOString() : rev.timestamp;
+    const parentId = rev.parent || rev.parent_rev;
+
+    const isLatest = revId === latestRevId;
     const tag      = isLatest ? ` <span class="rev-badge">${t('latest_badge')}</span>` : '';
-    const revLink  = `<a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(rev.rev_id)}">${escapeHtml(rev.rev_id)}</a>`;
-    const diffLink = rev.parent_rev
-      ? `<a href="#?diff=${encodeURIComponent(page)}&rev=${encodeURIComponent(rev.rev_id)}">diff</a>`
+    const revLink  = `<a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">${escapeHtml(revId)}</a>`;
+    const diffLink = parentId
+      ? `<a href="#?diff=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">diff</a>`
       : '<span class="muted">diff</span>';
-    const hLines = rev.content ? rev.content.split('\n').length : '—';
-    const hadd   = rev.diff ? rev.diff.filter(d => d[0] === '+').length : null;
-    const hrem   = rev.diff ? rev.diff.filter(d => d[0] === '-').length : null;
-    return `<tr>
-      <td class="rc-time">${escapeHtml(fmtTimestamp(rev.timestamp))}${tag}</td>
-      <td class="rc-author">${escapeHtml(rev.author)}</td>
-      <td class="rc-summary">${escapeHtml(rev.summary || '')}</td>
+
+    let hLines, hadd, hrem;
+    if (v2) {
+      hLines = rev.lc ?? '—';
+      hadd   = rev.la ?? null;
+      hrem   = rev.lr ?? null;
+    } else {
+      hLines = rev.content ? rev.content.split('\n').length : '—';
+      hadd   = rev.diff ? rev.diff.filter(d => d[0] === '+').length : null;
+      hrem   = rev.diff ? rev.diff.filter(d => d[0] === '-').length : null;
+    }
+
+    return `<tr data-rev="${escapeHtml(revId)}" data-summary="${escapeHtml(summary)}">
+      <td class="rc-time">${escapeHtml(fmtTimestamp(ts))}${tag}</td>
+      <td class="rc-author">${escapeHtml(author)}</td>
+      <td class="rc-summary">${escapeHtml(summary)}</td>
       <td class="rc-size">${hLines}</td>
       ${sizeCell(hadd, hrem)}
       <td class="rc-diff">${diffLink}</td>
@@ -222,6 +249,7 @@ async function renderHistory(core, page) {
   document.getElementById('src-info').textContent = `history/${page}.jsonl`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
+  document.dispatchEvent(new CustomEvent('wiki:historyRendered'));
 }
 
 // ── renderRevision ────────────────────────────────────────────────────────────
@@ -244,16 +272,23 @@ async function renderRevision(core, page, revId) {
 
   const mainText = await probe.text();
   const mainRevs = mainText.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
-  let rev = mainRevs.find(x => x.rev_id === revId);
-  if (!rev) {
-    const all = await historyAll(page);
-    rev = all.find(x => x.rev_id === revId);
-  }
+  const matchId = x => (x.rev_id || x.id) === revId;
+  let rev = mainRevs.find(matchId);
+  const allRevsAsc = rev ? null : await historyAll(page);
+  if (!rev) rev = allRevsAsc.find(matchId);
   if (!rev) throw new Error(`rev not found: ${revId}`);
-  if (rev.content == null) throw new Error(`rev missing content: ${revId}`);
+
+  let content;
+  if (rev.v === 2) {
+    const entries = allRevsAsc || await historyAll(page);
+    content = await reconstructContentV2(entries, revId);
+  } else {
+    if (rev.content == null) throw new Error(`rev missing content: ${revId}`);
+    content = rev.content;
+  }
 
   const meta = core.registry.pages[page] || { type: 'meta', label: page, path: '' };
-  const { html } = await parseMarkdown(core, rev.content, { pid: page, meta });
+  const { html } = await parseMarkdown(core, content, { pid: page, meta });
 
   const banner = `<div class="rev-banner">
     <strong>${t('rv_hist_version')}</strong> · ${t('rc_col_revision')} <code>${escapeHtml(revId)}</code> ·
