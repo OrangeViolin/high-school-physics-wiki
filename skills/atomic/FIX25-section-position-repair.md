@@ -37,10 +37,10 @@ origin: shiji-kb lint_section_position.py 检测出的分节位置错误，需�
 
 ```bash
 # 全库检测
-python3 scripts/lint_section_position.py
+python3 wiki/scripts/lint_section_position.py
 
 # 检测单个文件
-python3 scripts/lint_section_position.py chapter_md/001_五帝本纪.tagged.md
+python3 wiki/scripts/lint_section_position.py --file 章节文件.md
 ```
 
 算法：
@@ -102,7 +102,7 @@ def detect_errors(lines):
 
 - **只移动标题行**，不修改段落内容和编号
 - **不得删减内容**——修复只是行序调整，零删减
-- 修复后重新运行 `lint_section_position.py` 验证
+- 修复后重新运行 `wiki/scripts/lint_section_position.py` 验证
 - 常见的误报：标题本身就是段落内的副标题时，需要人工判断是否保留
 
 ## WU 说明

@@ -54,7 +54,7 @@ for chapter in chapters:
 **方法 A：基于 AI 提取（精度高）**
 ```bash
 # 对书籍章节逐章提取可识别实体
-python3 scripts/extract_candidates.py --source corpus/chapters/ --output candidates.json
+python3 wiki/scripts/extract_candidates.py --source corpus/chapters/ --output candidates.json
 ```
 
 **方法 B：基于频率词表（快速）**

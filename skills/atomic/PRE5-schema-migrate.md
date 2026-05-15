@@ -73,7 +73,7 @@ MIGRATION_RULES = [
 
 ```bash
 # 先 dry-run，看到底会修改哪些内容
-python3 scripts/migrate_schema.py --dry-run --rule type-rename
+python3 wiki/scripts/migrate_schema.py --dry-run --rule type-rename
 
 # 输出示例：
 # 会修改 23 个文件
@@ -90,7 +90,7 @@ python3 scripts/migrate_schema.py --dry-run --rule type-rename
 git add -A && git commit -m "PRE5: 迁移前快照，schema v2.x→v3.x"
 
 # 分批执行（每批 50 页，避免单次改动太大）
-python3 scripts/migrate_schema.py --apply --rule type-rename --batch-size 50
+python3 wiki/scripts/migrate_schema.py --apply --rule type-rename --batch-size 50
 
 # 每批完成后验证
 python3 wiki/scripts/validate_pages.py --check-schema
