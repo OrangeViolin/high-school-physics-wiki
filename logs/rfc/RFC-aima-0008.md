@@ -21,3 +21,31 @@
 **理由**: PRE7 格式 bug 阻断所有 wiki 的 PN 赋号流程，修复紧迫；其余泛化是长期维护需求。
 **GitHub issue**: https://github.com/baojie/memex/issues/8
 
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | PRE7 格式 bug 修复（段首 `[NNN-PPP]`） | ✅ | verify regex 同步修正 |
+| 2 | PRE7/PRE6/PRE9 泛化 sources/路径/WU | ✅ | `sources: []`，路径参数化 |
+| 3 | PRE6 CJK 规则分离，`chapter_slug` 参数化 | ✅ | `lang` 参数，6处 `chapter_slug` |
+| 4 | PRE9 移除 ai-history disclaimer，添加适配说明 | ✅ | |
+| 5 | data-pn.md 泛化标题/路径/§6，移除 §§8-13 | ✅ | 488→255 行 |
+| 6 | 创建 ai-history/ref/pn-chapter-logs.md | ✅ | §§8-13 内容迁移 |
+
+**Commits**:
+- memex `9359007a0ef4ef9d9303e8f075f22a95f03ced8c`: 主实施
+- ai-history `a4c66c60`: pn-chapter-logs.md
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无——6 项全部按 RFC Proposed change 实施
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
+
