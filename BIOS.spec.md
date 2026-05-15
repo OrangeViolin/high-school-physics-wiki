@@ -410,6 +410,16 @@ description: One-line description
   - 运行后更新 `docs/wiki/pages.json` + `pages.lite.json`
 - [ ] 执行脚本，确认所有章节页面生成
 
+**epub 来源 wiki 的 post-import 规范化流水线（顺序固定）：**
+
+- [ ] `normalize_pandoc_spans.py` — Pandoc 扩展 span 语法 → CommonMark
+  （`{.italic}` → `*text*`，`{.bold}` → `**text**`，`{.superscript}` → `<sup>`，等；`{.fig-num}` 留给下一步）
+- [ ] `normalize_fig_blocks.py` — `{.fig-num}` 图注 → `:::image fig="N.M" caption="..."` 语义块
+- [ ] `normalize_table_blocks.py` — grid table → pipe table，并用 `:::table` 包装；含 spanning cell 的表格需人工复查
+- [ ] `lint_list_spacing.py` — 补全列表标记后缺失的空格（`1.Item` → `1. Item`）
+
+> 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
+
 ### 3-C 创建 Contents 目录页
 
 - [ ] 创建 `docs/wiki/pages/Contents.md`（type=overview）：
@@ -553,20 +563,36 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
 - [ ] commit 更新后的章节页面
 
-### 4-C 长段落前处理
+### 4-C PN 前文本质检
 
-- [ ] 统计各章节页面段落长度分布，识别需要切分的超长段落
-- [ ] 按语义边界切分（不增删任何字符，不新增 PN）
-- [ ] 参考 atomic 动作 `HKP29-segment-paragraphs`（需按本 wiki 语言适配）
+> 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
-### 4-D 按次序逐章赋号
+- [ ] **PRE9**（corpus-ocr-qa）：扫描 OCR 识别错误、英文单词拆分、公式/符号错误；对照原始 PDF/数字版核实后修正
+- [ ] **PRE6**（corpus-linebreak-repair）：扫描 PDF 排版换行产生的伪段落（上行末尾断词、下行小写/括号开头等），合并为正确自然段
+- [ ] 修复完成后 commit，再进入 4-D
+
+### 4-D PN 前 lint 检查
+
+> 待定义。在文本质检（4-C）通过后、PN 赋号（4-E）之前，对章节内容执行一组结构性 lint 操作，确保段落格式满足 PN 标注前置条件。
+
+- [ ] （lint 动作待补充）
+
+### 4-E 按次序逐章赋号
 
 - [ ] 严格按 `ref/chapter-order.md` 的 NNN 次序，逐章执行 PN 标注
 - [ ] 参考 atomic 动作 `PRE7-chapter-pn-assign`，按本 wiki 规则适配
 - [ ] 每章完成后验证连续性（无跳号），再推进下一章
 - [ ] 非正文章节（前言、附录、参考文献等）同样赋号，不得跳过
 
-### 4-E 验证与提交
+### 4-F PN 后超长段落拆分
+
+> 目标：提升阅读体验。此步骤在 PN 赋号**之后**执行，PN 已锚定作者原段落，拆分时首段保留 PN，子段不新增编号。
+
+- [ ] **PRE2**（split-long-paragraph）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
+- [ ] 不增删任何字符，不新增 PN 编号
+- [ ] 参考各项目本地实现 `local/PRE2-split-long-paragraph.md`
+
+### 4-G 验证与提交
 
 - [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
 - [ ] commit 所有章节页面
