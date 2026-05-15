@@ -29,7 +29,7 @@
 | IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | KLG | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | LNK | **L**i**n**K | 18 | 链接管理 |
-| LNT | **L**i**n**t** | 6 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记） |
+| LNT | **L**i**n**t** | 10 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注） |
 | MEA | **Mea**sure | 2 | 度量统计（覆盖度、内容深度） |
 | MTD | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | NER | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
@@ -271,6 +271,10 @@
 | LNT4-html-quality-lint | 8 | HTML 质量检查（结构/编码/标题/资源引用） | general | [shiji-kb] |
 | LNT5-table-format-lint | 5 | Markdown 表格格式检查（CJK 宽字符感知对齐） | general | [shiji-kb] |
 | LNT6-lint-list-spacing | 5 | epub→Pandoc 列表标记后缺失空格修复（数字序号/节号/实心点） | general | [aima] |
+| LNT7-quote-break-repair | 10 | 段首引号碎片修复（」/』开头段落合并回上一段） | general | [honglou] |
+| LNT8-classical-format-lint | 25 | 古籍格式专项检查（赞文/标题编号/分节位置/段落编号完整性） | classical-chinese | [shiji-kb] |
+| LNT9-partial-wikilink-lint | 10 | 英文单词内部 wikilink 检查（GR[[OSS]]BERG 类问题） | general | [ai-history] |
+| LNT10-footnote-position-lint | 12 | 脚注位置与配对检查（epub散落脚注→章末；[^N]配对验证） | general | [aima, shiji-kb] |
 
 ### MTD · 方法论
 

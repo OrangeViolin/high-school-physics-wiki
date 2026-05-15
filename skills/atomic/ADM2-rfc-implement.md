@@ -125,3 +125,24 @@ commit 完成后，将 SHA 传给 ADM3 用于 issue 回复与关闭。
 - [ ] ADM3 pre-commit review 结果为 faithful
 - [ ] commit 已完成，SHA 已移交 ADM3
 - [ ] 未引入 RFC 未要求的额外变更
+
+---
+
+## 日志输出
+
+实施完成后，向 `$MEMEX_ROOT/logs/rfc/RFC-<wiki>-NNNN.md` 追加 ADM2 段落：
+
+```markdown
+## ADM2 实施（YYYY-MM-DD）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | ... | ✅ / ⚠️ / ❌ | ... |
+
+**Commits**:
+- `<sha>`: <commit 描述>
+```
+
+完整格式见 `$MEMEX_ROOT/ref/spec/workflow-rfc-cycle.md`。

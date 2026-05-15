@@ -149,3 +149,20 @@ gh issue close <N> --repo baojie/memex \
 - [ ] RFC 文件已追加 `## Implementation` 节
 - [ ] RFC Status 已更新
 - [ ] faithful/partial 的 issue 已关闭（附 commit 链接）
+
+---
+
+## 日志输出
+
+review 完成后，向 `$MEMEX_ROOT/logs/rfc/RFC-<wiki>-NNNN.md` 追加 ADM3 段落：
+
+```markdown
+## ADM3 Review（YYYY-MM-DD）
+
+**结论**: faithful / partial / diverged
+**差异说明**: <若有遗漏或偏差，否则"无">
+**Issue 关闭**: 是 / 否（原因）
+**RFC Status 更新**: implemented / partial-implemented
+```
+
+完整格式见 `$MEMEX_ROOT/ref/spec/workflow-rfc-cycle.md`。

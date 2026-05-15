@@ -131,3 +131,29 @@ X 变更风险:     N/2  <理由>
 - [ ] 每个 issue 已有评审评论
 - [ ] reject/defer 的 issue 已关闭（附原因）
 - [ ] accept 的 issue 保持 open，等待 ADM2
+
+---
+
+## 日志输出
+
+每次评审完成后，向 `$MEMEX_ROOT/logs/rfc/RFC-<wiki>-NNNN.md` 写入 ADM1 段落：
+
+```markdown
+## ADM1 评审（YYYY-MM-DD）
+
+| 维度 | 得分 | 说明 |
+|------|------|------|
+| P 问题真实性 | N/2 | ... |
+| R 根因准确性 | N/2 | ... |
+| S 方案正确性 | N/2 | ... |
+| I 影响范围   | N/2 | ... |
+| X 变更风险   | N/2 | ... |
+| **总分**     | **N/10** | |
+
+**决策**: accept / defer / reject
+**理由**: <1-3 句话>
+**GitHub issue**: https://github.com/baojie/memex/issues/N
+```
+
+若日志文件不存在，先写文件头（RFC ID、标题、来源 wiki、创建日期），再追加本节。
+完整格式见 `$MEMEX_ROOT/ref/spec/workflow-rfc-cycle.md`。
