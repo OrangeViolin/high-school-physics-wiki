@@ -36,7 +36,7 @@ EOF
 
 ```bash
 # 查看所有内容动作（全部内容类前缀，scope 字段区分适用项目）
-ls skills/atomic/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
+ls skills/atomic/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
 
 # 查看某动作的完整定义
 cat skills/atomic/NEW1-create-page.md
@@ -49,7 +49,7 @@ cat skills/atomic/local/NEW1-create-page.md 2>/dev/null
 
 | 前缀 | 性质 | 说明 |
 |------|------|------|
-| `ADM` | 管理决策 | RFC 评审、权限管理、跨 wiki 治理（仅 memex-admin 执行）|
+| `ADM` | 管理决策 | RFC 评审（ADM1）、RFC 实施（ADM2）、RFC review（ADM3）；仅 memex-admin 执行 |
 | `AFF` | 关联归属 | 人物归属推断、组织语义注入 |
 | `BLK` | 批量操作 | 批量链接化、外部导入 |
 | `CHK` | 检查核验 | 清单检查、边界审计、覆盖率验证 |
@@ -61,6 +61,7 @@ cat skills/atomic/local/NEW1-create-page.md 2>/dev/null
 | `IMG` | 配图 | 图片获取与生成 |
 | `KLG` | 知识管理 | 粒度标准化、覆盖差距分析、准确性评估 |
 | `LNK` | 链接管理 | 存根、断链、别名、互链（部分含内务） |
+| `LNT` | 格式 lint | 段落格式、标点、列表标记、HTML 质量等源文本规范化修复 |
 | `NER` | 实体消歧 | 人名消歧、时间/地名/官职/邦国分类 |
 | `MTD` | 方法论 | 方法论页（honglou 专用，本项目不适用）|
 | `NEW` | 新建内容 | 创建或扩充页面 |
