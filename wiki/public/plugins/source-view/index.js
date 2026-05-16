@@ -9,7 +9,7 @@
  *   3. Prism 也失败 → 纯文本
  */
 
-import { escapeHtml, hideSidebar } from '../../js/util.js';
+import { escapeHtml, hideSidebar, _pageFile } from '../../js/util.js';
 
 const SHIKI_CDN  = 'https://esm.sh/shiki@^1';
 const SHIKI_THEME = 'github-dark';
@@ -36,7 +36,7 @@ export default {
 
 async function renderSource(core, pid, meta) {
   document.body.classList.remove('is-home');
-  const r = await fetch(`pages/${pid}.md`);
+  const r = await fetch(`pages/${_pageFile(pid, meta)}`);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const mdText = await r.text();
 

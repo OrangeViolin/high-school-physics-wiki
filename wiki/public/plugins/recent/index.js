@@ -15,7 +15,7 @@
  *   PAGE_SIZE       每页显示条数，默认 50
  */
 
-import { escapeHtml, hideSidebar, historyAll } from '../../js/util.js';
+import { escapeHtml, hideSidebar, historyAll, _historyBucket } from '../../js/util.js';
 import { parseMarkdown } from '../../js/parser.js';
 import { resolveLineHash, reconstructContentV2 } from './line-resolver.js';
 
@@ -160,7 +160,12 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
 
 async function renderHistory(core, page) {
   const t = k => core.t?.(k) ?? k;
-  const probe = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  const _bucket = _historyBucket(page, core.registry);
+  const probe = await fetch(
+    _bucket
+      ? `history/${_bucket}/${encodeURIComponent(page)}.jsonl`
+      : `history/${encodeURIComponent(page)}.jsonl`
+  );
   if (!probe.ok) {
     if (probe.status === 404) {
       const meta  = core.registry.pages[page];
@@ -178,7 +183,7 @@ async function renderHistory(core, page) {
     throw new Error('HTTP ' + probe.status);
   }
 
-  const allRevsAsc = await historyAll(page);
+  const allRevsAsc = await historyAll(page, core.registry);
   const revs       = allRevsAsc.slice().reverse();
   const v2         = revs.length > 0 && revs[0].v === 2;
 
@@ -246,7 +251,7 @@ async function renderHistory(core, page) {
   hideSidebar();
   document.getElementById('crumb').textContent = `${t('rc_hist_badge')} / ${page}`;
   document.title = `${page} ${t('rc_hist_badge')} · ${core.siteName}`;
-  document.getElementById('src-info').textContent = `history/${page}.jsonl`;
+  document.getElementById('src-info').textContent = _bucket ? `history/${_bucket}/${page}.jsonl` : `history/${page}.jsonl`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
   document.dispatchEvent(new CustomEvent('wiki:historyRendered'));
@@ -256,7 +261,12 @@ async function renderHistory(core, page) {
 
 async function renderRevision(core, page, revId) {
   const t = k => core.t?.(k) ?? k;
-  const probe = await fetch(`history/${encodeURIComponent(page)}.jsonl`);
+  const _bucket = _historyBucket(page, core.registry);
+  const probe = await fetch(
+    _bucket
+      ? `history/${_bucket}/${encodeURIComponent(page)}.jsonl`
+      : `history/${encodeURIComponent(page)}.jsonl`
+  );
   if (!probe.ok) {
     if (probe.status === 404) {
       const meta  = core.registry.pages[page];
@@ -274,13 +284,13 @@ async function renderRevision(core, page, revId) {
   const mainRevs = mainText.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
   const matchId = x => (x.rev_id || x.id) === revId;
   let rev = mainRevs.find(matchId);
-  const allRevsAsc = rev ? null : await historyAll(page);
+  const allRevsAsc = rev ? null : await historyAll(page, core.registry);
   if (!rev) rev = allRevsAsc.find(matchId);
   if (!rev) throw new Error(`rev not found: ${revId}`);
 
   let content;
   if (rev.v === 2) {
-    const entries = allRevsAsc || await historyAll(page);
+    const entries = allRevsAsc || await historyAll(page, core.registry);
     content = await reconstructContentV2(entries, revId);
   } else {
     if (rev.content == null) throw new Error(`rev missing content: ${revId}`);
@@ -302,7 +312,7 @@ async function renderRevision(core, page, revId) {
   document.body.classList.add('is-home');
   document.getElementById('crumb').textContent = `${page} @ ${revId}`;
   document.title = `${page} @ ${revId} · ${core.siteName}`;
-  document.getElementById('src-info').textContent = `history/${page}/${revId}.md`;
+  document.getElementById('src-info').textContent = _bucket ? `history/${_bucket}/${page}/${revId}.md` : `history/${page}/${revId}.md`;
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
 }

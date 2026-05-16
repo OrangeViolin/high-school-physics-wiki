@@ -5,7 +5,7 @@ import {
   renderPage, renderHome, renderNotFound, injectH1Tabs,
 } from './renderer.js';
 import { renderSpecialSettings, renderSpecialPlugins, renderSpecialAll, renderSpecialStatistics } from './special.js';
-import { setStatus, showFatal, escapeHtml, _pageFile } from './util.js';
+import { setStatus, showFatal, escapeHtml, _pageFile, _historyBucket } from './util.js';
 
 // 取消上一次飞行中的导航，防止竞态覆盖
 let currentController = null;
@@ -198,8 +198,10 @@ async function handleQueryRoute(core, params) {
   if (params.has('history')) {
     const page = params.get('history');
     if (core.renderHistory) {
+      const _bkt = _historyBucket(page, core.registry);
+      const _hp = _bkt ? `history/${_bkt}/${page}.jsonl` : `history/${page}.jsonl`;
       try { await core.renderHistory(core, page); }
-      catch (e) { showFatal(`history/${page}.jsonl 加载失败：${e.message}`); }
+      catch (e) { showFatal(`${_hp} 加载失败：${e.message}`); }
     }
     return;
   }
@@ -216,8 +218,10 @@ async function handleQueryRoute(core, params) {
     const page = params.get('revision');
     const rev = params.get('rev');
     if (core.renderRevision) {
+      const _bkt = _historyBucket(page, core.registry);
+      const _hp = _bkt ? `history/${_bkt}/${page}.jsonl` : `history/${page}.jsonl`;
       try { await core.renderRevision(core, page, rev); }
-      catch (e) { showFatal(`history/${page}.jsonl#${rev} 加载失败：${e.message}`); }
+      catch (e) { showFatal(`${_hp}#${rev} 加载失败：${e.message}`); }
     }
     return;
   }

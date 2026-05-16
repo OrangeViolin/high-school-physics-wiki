@@ -755,9 +755,9 @@ def resolve_page_file(root: Path, slug: str) -> Path | None:
 - `build_registry.py` 对所有页面自动输出 `path` 字段
 - `pages.lite.json` 同样包含 `path` 字段
 
-### 15.3 前端路径统一通过 `_pageFile()`
+### 15.3 前端路径统一通过工具函数
 
-禁止在前端 JS 中硬编码 `pages/${pid}.md`，统一使用 `util.js` 提供的工具函数：
+**禁止在前端 JS 中直接拼接 `pages/${pid}.md` 或 `history/${page}.jsonl`**，必须使用 `util.js` 提供的工具函数：
 
 ```javascript
 // util.js 导出
@@ -771,9 +771,17 @@ export function _historyBucket(page, registry) {
   const idx = p.indexOf('/');
   return idx > 0 ? p.slice(0, idx) : null;
 }
+
+export async function historyAll(page, registry) { /* ... */ }
 ```
 
-`_pageFile()` 在 `meta.path` 缺失时自动 fallback 到平铺路径，保证向前兼容。
+| 场景 | 必须使用 |
+|------|---------|
+| 读取页面文件 | `_pageFile(pid, meta)` |
+| 构造 history 路径 | `_historyBucket(page, registry)` |
+| 读取全部修订 | `historyAll(page, registry)` |
+
+`_pageFile()` 在 `meta.path` 缺失时自动 fallback 到平铺路径，保证向前兼容。每次分桶迁移后，grep `'pages/\${'` 和 `'history/\${'` 确认无残留硬编码。
 
 ### 15.4 History 文件路径约定
 

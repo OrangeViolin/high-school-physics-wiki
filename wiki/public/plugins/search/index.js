@@ -10,7 +10,7 @@
  *
  * 全文检索索引构建（构建期，非运行时）：
  *   python3 wiki/scripts/build_fts_index.py
- *   输入：site/wiki/pages/ 下的章节 Markdown
+ *   输入：wiki/public/pages/ 下的章节 Markdown（分桶结构：pages/<bucket>/<page>.md）
  *   输出：site/wiki/data/fts-index.json
  *   何时重跑：章节正文有变动后
  */

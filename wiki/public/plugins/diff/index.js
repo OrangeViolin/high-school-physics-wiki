@@ -9,12 +9,12 @@
  *
  * 数据依赖：
  *   recent.diff.jsonl          快速路径（page + rev_id + diff chunks）
- *   history/<page>.jsonl       完整路径（元数据 + content，用于降级计算）
+ *   history/<bucket>/<page>.jsonl   完整路径（元数据 + content，用于降级计算）
  *
  * CSS 定义在 css/main.css（.diff-* 系列选择器）。
  */
 
-import { escapeHtml, hideSidebar, historyAll } from '../../js/util.js';
+import { escapeHtml, hideSidebar, historyAll, _historyBucket } from '../../js/util.js';
 import { reconstructContentV2 } from '../recent/line-resolver.js';
 
 export default {
@@ -55,8 +55,9 @@ async function renderDiff(core, page, revId) {
   const needMeta = !curMeta || !curMeta.timestamp || !curMeta.author;
 
   if (!chunks || needMeta) {
-    source = `history/${page}.jsonl`;
-    const allRevs = await historyAll(page);  // ascending (oldest first)
+    const _bkt = _historyBucket(page, core.registry);
+    source = _bkt ? `history/${_bkt}/${page}.jsonl` : `history/${page}.jsonl`;
+    const allRevs = await historyAll(page, core.registry);  // ascending (oldest first)
     const matchId = x => (x.rev_id || x.id) === revId;
     const cur = allRevs.find(matchId);
     if (!cur) throw new Error(`rev not found: ${revId}`);
