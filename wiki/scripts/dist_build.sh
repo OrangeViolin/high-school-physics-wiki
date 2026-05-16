@@ -35,8 +35,11 @@ npx esbuild "$PUBLIC_DIR/js/core.js" \
   --minify \
   --sourcemap 2>&1
 
-echo "→ 复制 css/main.css ..."
-cp "$PUBLIC_DIR/css/main.css" "$DIST_DIR/css/main.css"
+echo "→ 构建 css/main.css ..."
+npx esbuild "$PUBLIC_DIR/css/main.css" \
+  --bundle \
+  --minify \
+  --outfile="$DIST_DIR/css/main.css" 2>&1
 
 echo "→ 构建 plugins/ ..."
 rm -rf "$DIST_DIR/plugins"

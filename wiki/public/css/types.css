@@ -1,0 +1,21 @@
+/* Type accent palette — AI history */
+.card-t-person       { --card-accent: #4fc3f7; }
+.card-t-concept      { --card-accent: #29b6f6; }
+.card-t-event        { --card-accent: #26c6da; }
+.card-t-system       { --card-accent: #42a5f5; }
+.card-t-theory       { --card-accent: #5c6bc0; }
+.card-t-chapter      { --card-accent: #26a69a; }
+.card-t-organization { --card-accent: #7e57c2; }
+.card-t-overview     { --card-accent: #26c6da; }
+.card-t-list         { --card-accent: #455a64; }
+
+/* Article left-border accent per type */
+article[data-type="person"]       { border-left: 3px solid #4fc3f7; padding-left: 1em; }
+article[data-type="concept"]      { border-left: 3px solid #29b6f6; padding-left: 1em; }
+article[data-type="event"]        { border-left: 3px solid #26c6da; padding-left: 1em; }
+article[data-type="system"]       { border-left: 3px solid #42a5f5; padding-left: 1em; }
+article[data-type="theory"]       { border-left: 3px solid #5c6bc0; padding-left: 1em; }
+article[data-type="chapter"]      { padding-left: 1em; }
+article[data-type="organization"] { border-left: 3px solid #7e57c2; padding-left: 1em; }
+article[data-type="overview"]     { padding-left: 1em; }
+article[data-type="list"]         { border-left: 3px solid #455a64; padding-left: 1em; }
