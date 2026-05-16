@@ -22,3 +22,29 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/45
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 SRH1-build-fts-index 原子动作 | ✅ | skills/atomic/SRH1-build-fts-index.md |
+| 2 | 重写 build_fts_index.py 为通用脚本 | ✅ | wiki/scripts/build_fts_index.py，config-driven |
+| 3 | 创建 local 覆盖模板 | ✅ | skills/atomic/local/SRH1-build-fts-index.md |
+| 4 | 更新 README.md 前缀注册表 + 动作索引 | ✅ | 新增 SRH 前缀，1 个动作 |
+| 5 | publish.sh 接入 | ⚠️ | 已记录到 local 模板，各 Wiki 自行启用 |
+
+**Commits**:
+- d182825752a59f1ac53cb44930c3ebfd3c00c82d: implement RFC-memex-0010
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无偏差。config 使用 JSON 而非 JS（与 Python 构建脚本更匹配），输出格式完全兼容。
+**Issue 关闭**: 是
+**RFC Status 更新**: proposed → accepted → implemented

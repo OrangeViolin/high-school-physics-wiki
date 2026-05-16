@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `skills/atomic/SRH1-build-fts-index.md`（新建）、`wiki/scripts/build_fts_index.py`（重写为通用脚本）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/45
 
@@ -121,3 +121,10 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
 
 **方案 C：不接入 publish.sh，保持手动运行**
 历史经验证明手动运行很快被遗忘（memex 即为实例），导致索引过时。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- baojie/memex@d182825752a59f1ac53cb44930c3ebfd3c00c82d: implement RFC-memex-0010: 新增 SRH1-build-fts-index 原子动作 — FTS 全文索引统一构建
