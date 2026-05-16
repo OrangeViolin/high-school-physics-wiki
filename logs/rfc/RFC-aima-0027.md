@@ -22,3 +22,32 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/28
 
 ---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 文件命名标准（en/zh/ja + fallback） | ✅ | `generate_toc.py` 内置 `LANG_DEFAULTS` 覆盖三语言 |
+| 2 | Frontmatter 模板（type:overview, pn_prefix, aliases, quality:stub） | ✅ | 脚本生成完整符合规范的 frontmatter |
+| 3 | 层级缩进（Part 0tab / Chapter 1tab / Section 2tab） | ✅ | 实现；Part 层级依赖 `--parts-config` 可选传入 |
+| 4 | PN 前缀编号（流水 NNN，001 起步） | ✅ | `next_pn()` 实现，dry-run 验证正常 |
+| 5 | 链接格式（Section 锚点 `a-secN-M`，Chapter 直链） | ✅ | anchor_id 加 `a-` 前缀处理正确 |
+| 6 | PREFACE_IDS 注册说明 | ✅ | BIOS.spec.md Phase 3-C 已加示例 |
+| 7 | 原子动作 `generate_toc.py`（CLI 入参、dry-run） | ✅ | 脚本已创建，语法验证通过 |
+| 8 | BIOS.spec.md Phase 3-C 更新引用 generate_toc.py | ✅ | 已替换原手动创建说明 |
+| 9 | 兼容性：已有 wiki 不强制迁移 | ✅ | 仅供新 wiki 初始化，现有 TOC.md 未改动 |
+
+**Commits**:
+- `d1dc03e` (aima): implement RFC-aima-0027: 新增 generate_toc.py 原子动作，标准化 TOC 页面生成
+- `7b6ef2d` (memex): implement RFC-aima-0027: 更新 BIOS.spec.md Phase 3-C，新增 RFC-aima-0027 处理日志
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: RFC 提到可在 CLAUDE.md 添加参考，实际判断为可选项，不影响 faithful 判定。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
