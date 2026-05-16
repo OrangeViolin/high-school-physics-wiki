@@ -54,6 +54,9 @@ export async function renderHome(core) {
   // src-info 由 renderer.js/mountStatusBar 管理
   document.getElementById('broken-info').textContent = '';
   core.bindHomeSearch?.(core);
+
+  // 首页底部插入知识量面板（异步，不阻塞首屏）
+  injectKPanel(core);
 }
 
 // ── 首页数据构建 ───────────────────────────────────────────────────────────────
@@ -146,6 +149,78 @@ function renderBookCard({ label, subtitle, min, max }, pages) {
       <div class="bc-chapters">${prefaceHtml}${chapListHtml}${appendixHtml}</div>
     </div>
   </div>`;
+}
+
+// ── 知识量面板（k-panel）────────────────────────────────────────────────────────
+
+async function injectKPanel(core) {
+  try {
+    const [latestResp, timelineResp] = await Promise.all([
+      fetch('data/knowledge_latest.json'),
+      fetch('data/knowledge_timeline.jsonl'),
+    ]);
+    if (!latestResp.ok) return;
+    const latest = await latestResp.json();
+
+    // timeline → sparkline (last 30)
+    let timeline = [];
+    if (timelineResp.ok) {
+      const text = await timelineResp.text();
+      timeline = text.trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
+    }
+    const entries = timeline.slice(-30);
+    const kValues = entries.map(e => e.K);
+    const maxK = Math.max(...kValues);
+    const minK = Math.min(...kValues);
+    const range = maxK - minK || 1;
+    const W = 120, H = 28, pad = 2;
+    const points = kValues.map((k, i) => {
+      const x = pad + (i / (kValues.length - 1 || 1)) * (W - 2 * pad);
+      const y = H - pad - ((k - minK) / range) * (H - 2 * pad);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    const sparkline = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" points="${points}"/></svg>`;
+
+    // top-5 by quality_score
+    const pages = core.registry.pages;
+    const top5 = Object.entries(pages)
+      .filter(([, p]) => p.type !== 'chapter' && (p.quality_score || 0) > 0)
+      .sort(([, a], [, b]) => (b.quality_score || 0) - (a.quality_score || 0))
+      .slice(0, 5)
+      .map(([id, p]) => `<a href="#${encodeURIComponent(id)}">${escapeHtml(p.label || id)}</a>`)
+      .join(' ');
+
+    const kb = latest.total_bytes ? (latest.total_bytes / 1024).toFixed(1) : '?';
+    const pct = latest.link_hit_rate != null ? (latest.link_hit_rate * 100).toFixed(1) : '?';
+    const premium = latest.quality_counts?.premium ?? '?';
+
+    const t = k => core.t?.(k) ?? k;
+    const title = t('sp_statistics') === 'sp_statistics' ? '知识量' : t('sp_statistics');
+
+    const panel = document.createElement('div');
+    panel.id = 'k-panel';
+    panel.className = 'k-panel';
+    panel.innerHTML = `
+      <h3>
+        <a href="#Special:Statistics" class="k-title-link">${escapeHtml(title)}</a>
+        <span class="k-value">${(latest.K ?? '?').toLocaleString()}</span>
+        ${sparkline}
+      </h3>
+      <div class="k-row">
+        <span>${latest.page_count ?? '?'} 页</span>
+        <span>${premium} 旗舰</span>
+        <span>链接命中 ${pct}%</span>
+        <span>${kb} KB</span>
+      </div>
+      <div class="k-row k-top">TOP: ${top5}</div>
+      <div class="k-row muted">快照: ${latest.generated ?? ''}</div>
+    `;
+
+    const homeBody = document.querySelector('.home-body');
+    if (homeBody) homeBody.appendChild(panel);
+  } catch (_e) {
+    // k-panel 非关键组件，静默失败
+  }
 }
 
 function renderFeaturedCard(p) {

@@ -342,3 +342,55 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
   gap: 1em;
   margin: 1em 0 1.8em;
 }
+
+/* Knowledge panel (k-panel) — homepage knowledge stats @used-by: plugins/home/index.js */
+.k-panel {
+  margin: 2em 0 1.5em;
+  padding: 1em 1.2em;
+  background: var(--bg-box);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.k-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  margin: 0 0 .5em;
+  border: none;
+  font-size: .92em;
+  font-weight: 600;
+}
+.k-title-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.k-title-link:hover { text-decoration: underline; }
+.k-value {
+  font-family: var(--mono);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.k-panel svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.k-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.2em;
+  font-size: .82em;
+  color: var(--fg);
+  font-family: var(--sans);
+  margin-top: .3em;
+}
+.k-row.muted {
+  color: var(--fg-muted);
+  font-size: .75em;
+  margin-top: .4em;
+}
+.k-row a {
+  color: var(--link);
+  text-decoration: none;
+}
+.k-row a:hover { text-decoration: underline; }

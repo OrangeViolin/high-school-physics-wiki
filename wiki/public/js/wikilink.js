@@ -54,11 +54,13 @@ export function expandWikilinks(html, tokens, opts) {
     if (!relation && text == null && target.includes('/')) {
       display = target.split('/', 2)[1];
     }
-    // 支持 [[PageId#anchor|display]] — 分离页面 ID 与页内锚点
-    const hashIdx = target.indexOf('#');
-    const pageTarget  = hashIdx > 0 ? target.slice(0, hashIdx) : target;
-    const anchorFrag  = hashIdx > 0 ? target.slice(hashIdx + 1) : '';
-    const anchorSuffix = anchorFrag ? '#' + encodeURIComponent(anchorFrag) : '';
+    // 支持 [[PageId$anchor|display]] 和 [[PageId#anchor|display]]（向后兼容）
+    // $ 优先 (RFC-memex-0006)
+    let sepIdx = target.indexOf('$');
+    if (sepIdx <= 0) sepIdx = target.indexOf('#');
+    const pageTarget  = sepIdx > 0 ? target.slice(0, sepIdx) : target;
+    const anchorFrag  = sepIdx > 0 ? target.slice(sepIdx + 1) : '';
+    const anchorSuffix = anchorFrag ? '$' + encodeURIComponent(anchorFrag) : '';
 
     const resolved = resolve(pageTarget);
     const relAttr = relation ? ` data-rel="${escape(relation)}"` : '';

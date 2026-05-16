@@ -55,6 +55,9 @@ def compute_snapshot(registry: dict) -> dict:
         else:
             quality_counts["stub"] += 1
 
+    # total bytes of all page files
+    total_bytes = sum(f.stat().st_size for f in PAGES_DIR.glob("*.md"))
+
     # link hit rate: scan all page files for [[links]]
     registry_ids = set(pages.keys())
     total_links = hit_links = 0
@@ -71,6 +74,7 @@ def compute_snapshot(registry: dict) -> dict:
     return {
         "K": total_score,
         "page_count": entity_count,
+        "total_bytes": total_bytes,
         "link_hit_rate": round(hit_rate, 4),
         "quality_counts": quality_counts,
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

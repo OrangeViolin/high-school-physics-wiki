@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `local/config/category.js`（新建）、`wiki/public/plugins/category/index.js`（扩展）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/41
 
@@ -107,3 +107,10 @@ function getPinyinInitial(label, pinyinInitial) {
 - 不引入完整拼音库（pypinyin、pinyin.js 等）
 - 不实现日文假名按行段（あ行/か行）排序——日文条目极少，归 `#` 即可
 - 中文映射表手工维护，按需追加新字
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- baojie/memex@fb0ca75857e40e0c8a250ca25f5f079e05b7fbe3: implement RFC-memex-0007: 多语言首字过滤 — category 插件语言感知配置

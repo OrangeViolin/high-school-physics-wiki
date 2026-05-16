@@ -16,4 +16,7 @@ if [ -d "$LOCAL_SRC" ]; then
   cp -r "$LOCAL_SRC"/. "$LOCAL_DST/"
 fi
 
+echo "[publish] Computing knowledge snapshot..."
+python3 "$SCRIPT_DIR/compute_knowledge.py"
+
 echo "[publish] Done. Please git add and commit."

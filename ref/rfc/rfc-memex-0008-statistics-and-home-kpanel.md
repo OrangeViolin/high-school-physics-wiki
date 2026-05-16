@@ -2,9 +2,9 @@
 
 - **Source wiki**: memex
 - **Target**: `wiki/scripts/publish.sh`、`wiki/public/plugins/home/index.js`（新增 k-panel）
-- **Status**: proposed
+- **Status**: implemented
 - **Date**: 2026-05-17
-- **Issue**:
+- **Issue**: https://github.com/baojie/memex/issues/42
 
 ---
 
@@ -97,6 +97,13 @@ sparkline 为 120×28 SVG 折线图，取 `knowledge_timeline.jsonl` 最近 30 �
 4. 本地运行 `python3 wiki/scripts/compute_knowledge.py` 生成初始数据
 5. 验证 `Special:Statistics` 页面正常显示图表
 6. 验证首页 k-panel 正常显示
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- （待提交）
 
 ## Non-Goals
 

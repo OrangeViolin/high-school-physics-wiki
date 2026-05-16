@@ -22,3 +22,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/41
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | local/config/category.js 新建（PINYIN_INITIAL 映射表） | ✅ | 29 字母 74 汉字 |
+| 2 | getPinyinInitial 升级（英文/数字/日文/中文语言感知） | ✅ | 与 RFC 代码一致 |
+| 3 | # 桶按钮置于筛选条末尾 | ✅ | 末尾追加 # 按钮 |
+
+**Commits**:
+- fb0ca75: implement RFC-memex-0007: 多语言首字过滤 — category 插件语言感知配置
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
