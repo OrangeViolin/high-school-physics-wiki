@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `wiki/public/plugins/export/index.js`（新建）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/38
 
@@ -63,3 +63,10 @@ wiki 页面积累了丰富的结构化信息（frontmatter、PN 区块、语义�
 
 选择 RDF/Turtle 格式，导出文件包含 `@prefix wiki: <https://memium.com/rdf/> .` 声明
 及页面实体三元组。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- baojie/memex@ab470114a190e2599120ae8c7f0f0e8fcc15dd5f: implement RFC-memex-0005: 新增 export 插件 — 页面及区块元数据多格式导出

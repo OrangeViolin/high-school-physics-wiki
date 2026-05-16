@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `$MEMEX_ROOT/wiki/public/plugins/` 全部插件
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/40
 
@@ -66,6 +66,15 @@ RFC-aima-0032 和 RFC-aima-0033 确立了 `#page$anchor` 作为页内锚点链�
 - 对 `sealso` / `backlinks` 插件生成的链接格式做抽样检查
 - 对批量替换脚本做 dry-run 验证（不误伤非链接 `#`）
 - 手动验证替换后：`#Chapter-1$section` 可导航、`#Chapter-1#section` 仍可导航
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- baojie/memex@7d836813bf722b35584b54bd94a989d6e119c1e9: implement RFC-memex-0006
+
+**Note**: anchor/page-marker/toc 已在 RFC-0032/0033 完成。sealso/backlinks/autolink 审计确认只生成纯页链接，无需改动。
 
 ## Rationale
 

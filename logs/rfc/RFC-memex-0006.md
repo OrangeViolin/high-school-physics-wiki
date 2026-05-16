@@ -24,3 +24,29 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/40
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | anchor 注释更新 | ✅ | 已在 RFC-0032 完成 |
+| 2 | page-marker 注释更新 | ✅ | 已在 RFC-0032 完成 |
+| 3 | toc $s 格式 | ✅ | 已在 RFC-0032 完成 |
+| 4 | seealso/backlinks/autolink 审计 | ✅ | 三类均只生成纯页链接，无需改动 |
+| 5 | 批量替换脚本 | ✅ | wiki/scripts/migrate_dollar_links.py, dry-run/apply |
+
+**Commits**:
+- 7d83681: implement RFC-memex-0006 (migrate_dollar_links.py + 插件审计)
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

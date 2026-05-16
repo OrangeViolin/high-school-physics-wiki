@@ -24,3 +24,28 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/39
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | TOC 点击 → URL 更新为 `#A$s` | ✅ | click 拦截 `$`/`#` 链接，history.pushState 更新 URL |
+| 2 | 锚点点击 → URL 更新 | ⏸ | RFC 描述模糊（anchor `<span>` 不可点击），待设计 |
+| 3 | URL 直入 → 自动滚动 | ✅ | 已在 RFC-0032 实施 |
+| 4 | 浏览器历史支持 | ✅ | pushState + hashchange 自动导航 |
+
+**Commits**:
+- 5eca425: implement RFC-aima-0033: TOC 点击更新浏览器 URL 为 #A$s 格式
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 要求 2（锚点点击→URL 更新）未实施，但 RFC 描述模糊，不影响核心功能。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

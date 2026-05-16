@@ -22,3 +22,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/38
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 plugins/export/index.js（JSON / RDF/Turtle / Markdown 三格式） | ✅ | topnav 下拉按钮，含 frontmatter + PN 块 + wikilink 数据收集 |
+| 2 | plugins.json 注册 | ✅ | 完整 entry，id: "export", core: false |
+| 3 | 真实实例验证 | ✅ | server 200, plugins.json 可访问, 插件 JS 可访问 |
+
+**Commits**:
+- ab47011: implement RFC-memex-0005: 新增 export 插件 — 页面及区块元数据多格式导出
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
