@@ -36,10 +36,19 @@ npx esbuild "$PUBLIC_DIR/js/core.js" \
   --sourcemap 2>&1
 
 echo "→ 构建 css/main.css ..."
+# 先 bundle 到临时文件，计算内容哈希后再写入
+TMP_CSS=$(mktemp)
 npx esbuild "$PUBLIC_DIR/css/main.css" \
   --bundle \
   --minify \
-  --outfile="$DIST_DIR/css/main.css" 2>&1
+  --outfile="$TMP_CSS" 2>&1
+CSS_HASH=$(md5sum "$TMP_CSS" | cut -c1-10)
+cp "$TMP_CSS" "$DIST_DIR/css/main.$CSS_HASH.css"
+# 保留无版本名用于本地 fallback
+cp "$TMP_CSS" "$DIST_DIR/css/main.css"
+rm "$TMP_CSS"
+# 写入版本清单（供 index.html CDN fallback 读取）
+echo "{\"css\":\"main.$CSS_HASH.css\"}" > "$DIST_DIR/dist-version.json"
 
 echo "→ 构建 plugins/ ..."
 rm -rf "$DIST_DIR/plugins"
