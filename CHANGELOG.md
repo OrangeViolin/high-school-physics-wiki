@@ -7,33 +7,93 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-17
+
+- `feat` CSS 模块化重构：main.css 拆为 13 个模块文件，dist 构建改用 esbuild bundle；CSS 内容哈希版本化 + CDN fallback（RFC-memex-0001/0002/0003）
+- `feat` math-array Phase 2：裸 LaTeX 环境块自动包裹 `$$...$$`（RFC-aima-0025）
+- `feat` math 插件：LaTeX 含 `&` 的占位符保护方案（RFC-aima-0029）；onBeforeRender 先保护代码 span/block 再提取数学（RFC-aima-0030）；字号归入 math.css（RFC-aima-0028）
+- `feat` parser.js 制表符替换为 `&emsp;`，TOC 缩进可见（RFC-aima-0026）
+- `feat` 页内锚点改用 `$` 符号区分跨页链接与页内链接，TOC 同步更新（RFC-aima-0032）
+- `feat` BIOS.spec.md Phase 3-C/4-E-4 更新，新增 workflow-post-pn-lint.md（RFC-aima-0027 / RFC-memex-0004）
+- `feat` PRE2 超长段落拆分改为可选步骤、默认跳过（RFC-aima-0031）
+- `fix` pn-citation 正则 `\s` 匹配 Unicode 空白吞噬 emsp 导致缩进丢失
+- `fix` 代码 span/block 保护时剥离标准 Markdown 转义反斜杠
+
 ## 2026-05-16
 
-- `feat` line-hash v2 history 引入 memex 插件系统（RFC-tongjian-0001）：新建 `plugins/recent/line-resolver.js`，提供 hashBucket / resolveLineHash / applyDelta / reconstructContentV2
-- `feat` plugins/recent、plugins/diff 支持 v0/v2 双格式自动检测；renderHistory 新增 `data-rev`/`data-summary` 属性及 `wiki:historyRendered` 事件 dispatch
-- `fix` plugins/semantic-history：修复 `parseChangeType` 错误动态 import bug，badge 注入现在正常工作
-- `feat` record_revision.py 默认格式改为 v2 line-hash；新增 `--public` 参数支持外部 wiki；`--line-index-dir` 默认为 `<public>/line_index`
-- `feat` 新建 `wiki/scripts/build_line_index.py`：全量重建 992 桶 line_index（从 tongjian 移植）
+- `feat` line-hash v2 history 引入 memex 插件系统（RFC-tongjian-0001）：line-resolver.js、v0/v2 双格式、双格式 renderHistory、`wiki:historyRendered` 事件
+- `feat` record_revision.py 默认 v2 line-hash + `--public` 参数 + build_line_index.py（992 桶）
 - `feat` aima wiki 启用 v2 history：38 页初始快照 + 966 桶 line_index
-- `docs` RFC 规范新增插件测试用例要求：插件 RFC 必填 `## Test case`，ADM2 须真实实例验证，ADM3 须核实
-- `docs` plugins/recent README 补充 v2 格式说明；plugins/diff 新建 README；plugins/semantic-history README 更新数据源说明
+- `feat` RFC 处理体系全面运行：实施 RFC-aima-0007~0024，涵盖 BIOS 规范显式化、PN 赋号规范化、pn-citation 4 位支持、脚注 PN、page-marker 插件、math-backslash/array 插件、anchor 插件、PRE12 epub 链接转换、chapter _TOC_ 配置、init_security.py PreToolUse hook、Journal/Log 区分规范、wikilink 跨页锚点、backfill_recent.py --public 等
+- `feat` ADM1/ADM2 流程完善：加入规范预检、安全检查、pre-commit review 步骤（RFC-aima-0016/0017）
+- `feat` 泛化三体绑定原子动作，新增纪元年表/成语发现/实体扫描管线；移植 5 个原子动作引用脚本到 memex
+- `docs` RFC 规范新增插件测试用例要求
+- `docs` plugins/README.md — 33 个插件分类总览
+- `docs` 各插件 README 补充 v2 格式说明；spec 规范命名重组，新增 GUIDE.md 导航
+- `fix` 替换 memex 模板中残留的 aima 品牌文字
+
+## 2026-05-15
+
+- `refactor` BIOS 全面重构：Phase 4 所有页强制分配 NNN，Phase 4-A 编号规则和章节次序确定流程，新增 RFC 反馈机制；启动流程分阶段设计 + 安全初始化步骤
+- `feat` 散文质量三层强制体系：共享规范 + edit_page 拦截 + skill 入口警示
+- `feat` engine：章节过滤改用 chapter 字段，支持英文 ID；build_registry 白名单加入 chapter 字段
+- `feat` RFC 流程规范建立：ADM 三段式流程设计、ADM2 pre-commit review 强制机制、/rfc skill 定义移入 memex repo
+- `feat` 实施 RFC-aima-0002~0006：epub 导入后处理流水线（scripts + atomic）
+- `refactor` ref/ 目录重组：新增共享规范文档、多领域适配指南、引文核验、K-Value 评估、写作原则与反思规范
+- `refactor` 规范文档 .example.md → .spec.md 重命名
+- `skill` /rfc skill 定义移入 memex，清理 wiki 专名使描述通用化，质量档位统一为 5 档（+premium）
+- `fix` _fix_em_dashes 跳过引文/代码块/表格行
+- `fix` 移除 .gitignore.example 中 data/ 整目录忽略规则
+- `bios` 配置 init_security.py + TODO 页面分桶/部署优化/History 缩减
 
 ## 2026-05-14
 
-- `feat` i18n 引擎完整国际化：strings.js 重构为 key-first 格式，支持中文/英文/日文三语切换
-- `feat` DEFAULT_LANG 改为 `en`，新增日语 (`ja`) 为第三支持语言，SUPPORTED_LANGS = `['zh','en','ja']`
-- `feat` plugins.json 所有插件添加 `name_en`、`name_ja`、`description_zh`、`description_en`、`description_ja` 字段
-- `feat` special.js 添加 `desc_en`/`desc_ja` 字段 + `pickDesc()` 通用语言回退辅助函数
-- `fix` i18n 插件 `onBoot.tap` → `onBoot.add`，修复语言选择器无法注入设置面板的 bug
-- `refactor` QUERY_FIELD_LABELS / QUERY_TYPE_LABELS / META_FIELD_LABELS / CHANGE_TYPE_LABELS 全部转为 `{ zh, en }` 双语格式
-- `refactor` sidebar 插件传入 `core` 以支持 `t()` 翻译；wikilink 断链 tooltip 通过 `t('wl_unresolved')` 翻译
-- `refactor` chapter 插件 TOC 页 ID 从硬编码 `#目录` 改为 `localConfig.TOC_PAGE_ID` 可配置
-- `fix` 全面消除 `wiki/public/js/` 和 `plugins/` 中所有硬编码 UI 字符串（28 个文件）
-- `docs` CONSTITUTION.md 补充：pn/event_ids 独立规则（1.5）、`:::` 块空行规则（3.3）、单字禁链+消歧义后缀表（4.5）、五类链接禁忌（4.6）、历史人物必链（4.7）、frontmatter 页面类型总表/YAML 引号规则/项目特定字段（5.1-5.5）
-- `feat` 新增原子动作 IMG9-historical-map（历史地图裁切）+ QUO20-entity-citation-search（实体标注引文检索），移植对应脚本到 scripts/atomic/
+- `i18n` 全面重构引擎 UI 字符串走 core.t()，支持运行时语言切换（中文/英文/日文三语）；引擎接管设置面板 toggle
+- `i18n` 消除 engine + plugins（infobox/home/recent/browse/search/semantic-history/chapter/backlinks/special 等）全部硬编码 UI 字符串（28 个文件）
+- `i18n` Special:All/Plugins 双语描述；CONSTITUTION 新增插件 i18n 规范
+- `atomic` 全面重构原子动作体系：管线分解、HKP 重分类、frontmatter 统一、scope/sources 字段标准化、README 重构
+- `atomic` 新增 IMG9 历史地图裁切 + QUO20 实体引文检索；统计 278→280
+- `scripts` 提交标准化工具 + 4 个 lint 工具 + 5 个覆盖度分析 + 6 个维护修复工具
+- `refactor` 参考文档重组：通用技术参考移至 ref/spec/
+- `refactor` 更新 HKP/NEW/REF 旧引用为新前缀
+- `fix` 消除页面底部双 footer（page-footer DOM 注入 + 首页 DISCLAIMER 移除）
+- `fix` category t2 先用后声明 bug，sort locale 改为语言感知
 - `feat` 创建 templates/settings.json 作为新 wiki 权限模板
-- `feat` 记忆系统：汇总各 wiki memory 文件 → memex memory（multi_wiki_architecture + memory_sources）
-- `fix` 原子动作统计从 278 → 280，classical-chinese 从 62 → 64
+- `feat` 记忆系统：汇总各 wiki memory 文件 → memex memory
+- `data` FTS 全文索引、本地配置目录占位、缺口分析日志
+- `build` engine rebuild dist bundle
+
+## 2026-05-13
+
+- `feat` i18n 插件：core.t() / core.lang / core.setLang() + topnav 语言选择器
+- `feat` plugins.json 加入 localConfig 字段（required/optional/no）；wgDisabledPlugins 可选项
+- `feat` import map 方案：统一解决引擎 CDN 跨域相对路径问题
+- `feat` history 归档轮转 + 跨归档记录加载
+- `feat` Phase 1 模板化：serve.js fallback + 端口参考 + BIOS 流程
+- `feat` memex wiki-daemon.sh（端口 8000）用于引擎本地开发
+- `refactor` 多 Wiki 共享架构落地：MEMEX_ROOT symlink 方式、目录约定、CDN 分发、模板文件
+- `refactor` BIOS 引导流程分阶段重构 + wiki-daemon.sh.example 模板
+- `refactor` docs/ 拆分为 docs/（GitHub Pages）和 ref/（项目文档）
+- `refactor` 统一 wiki 项目目录约定 site/ → docs/
+- `refactor` dist 目录迁移 + 重命名构建脚本 + docs/dist GitHub Pages 分发
+- `build` plugins 逐个 esbuild minify，多文件插件已 bundle
+- `fix` 破折号修复体系升级：废弃 FIX6，合并入 HKP31
+- `fix` plugins.json fetch 加 CDN fallback，生产环境从 cdn-base 加载
+- `fix` serve.js 去掉 hardcode ai-history 品牌名
+- `fix` import 前缀 wiki: → @wiki/，修复 CORS 错误
+- `fix` renderer.js 补上 hideSidebar import，修复 404 页面崩溃
+- `docs` README 全面更新（共享引擎架构、CDN 地址、所有 wiki 访问地址）
+- `docs` 本地/线上双兼容设计文档；架构演化史深化
+- `docs` BIOS 模板改为运行时 import map 检测
+
+## 2026-05-12
+
+- `feat` 迁入通用 wiki 脚本层（21 个 Python/Shell 脚本）
+- `feat` 迁入 Butler 技能体系（200 个 SKILL 和原子任务文件）
+- `feat` 迁入前端 SPA（75 个文件，含核心 JS、CSS、29 个插件）
+- `feat` 迁入项目宪法、规范模板与框架文档
+- `feat` 迁入 wiki 基础设施（服务器、模板、占位符目录）
+- `feat` 第二批迁移（76 个文件）+ local.css 框架骨架
 
 ## 2026-05-06
 
