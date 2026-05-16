@@ -22,3 +22,27 @@
 **规范预检**: 需注意 — RFC 写 core.js，实际目标文件是 parser.js，ADM2 按实际修正
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/32
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | math 插件 onBeforeRender 占位符提取 | ✅ | 4 种格式，Map<pid,store[]> 隔离 |
+| 2 | math 插件 onAfterRender 还原占位符 | ✅ | 替换后清理 store |
+| 3 | 移除 parser.js 旧数学 HTML 转换 | ✅ | 4 行已移除（RFC 写 core.js，实际 parser.js） |
+
+**Commits**:
+- `3cf87ed`: implement RFC-aima-0029: math 插件占位符保护方案，修复含 & 的 LaTeX 环境
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: RFC 写 core.js，实际在 parser.js；ADM2 按实际修正，无功能影响。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
