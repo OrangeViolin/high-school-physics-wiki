@@ -7,6 +7,17 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-16
+
+- `feat` line-hash v2 history 引入 memex 插件系统（RFC-tongjian-0001）：新建 `plugins/recent/line-resolver.js`，提供 hashBucket / resolveLineHash / applyDelta / reconstructContentV2
+- `feat` plugins/recent、plugins/diff 支持 v0/v2 双格式自动检测；renderHistory 新增 `data-rev`/`data-summary` 属性及 `wiki:historyRendered` 事件 dispatch
+- `fix` plugins/semantic-history：修复 `parseChangeType` 错误动态 import bug，badge 注入现在正常工作
+- `feat` record_revision.py 默认格式改为 v2 line-hash；新增 `--public` 参数支持外部 wiki；`--line-index-dir` 默认为 `<public>/line_index`
+- `feat` 新建 `wiki/scripts/build_line_index.py`：全量重建 992 桶 line_index（从 tongjian 移植）
+- `feat` aima wiki 启用 v2 history：38 页初始快照 + 966 桶 line_index
+- `docs` RFC 规范新增插件测试用例要求：插件 RFC 必填 `## Test case`，ADM2 须真实实例验证，ADM3 须核实
+- `docs` plugins/recent README 补充 v2 格式说明；plugins/diff 新建 README；plugins/semantic-history README 更新数据源说明
+
 ## 2026-05-14
 
 - `feat` i18n 引擎完整国际化：strings.js 重构为 key-first 格式，支持中文/英文/日文三语切换

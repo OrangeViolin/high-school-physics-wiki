@@ -18,7 +18,11 @@
 
 ### 页面历史增强
 
-在 `?history=<page>` 视图的每条修订上注入语义标签（变更类型彩色徽章）。
+在 `?history=<page>` 视图的每条修订行上注入变更类型彩色徽章。
+
+依赖 recent 插件：
+- `wiki:historyRendered` 事件触发注入
+- 读取每行 `<tr data-summary="...">` 属性获取摘要文本（v0 和 v2 格式均由 recent 插件归一化为明文）
 
 ## 语义模型（对应论文）
 
@@ -44,8 +48,8 @@
 
 ## 数据源
 
-- `recent.lite.jsonl` — 全库修订流水（最新 N 条，由 build 脚本维护）
-- `history/<pid>.jsonl` — 单页完整修订历史（含 diff 和 content）
+- `recent.lite.jsonl` — Special:SemanticHistory 数据源；始终为 v0 风格字段（`rev_id` / `timestamp` / `author` / `summary` 明文），与 history 文件格式版本无关
+- `history/<pid>.jsonl` — 不直接读取；通过监听 recent 插件的 `wiki:historyRendered` 事件间接获取渲染后的 DOM
 
 ## 扩展 changeType
 
