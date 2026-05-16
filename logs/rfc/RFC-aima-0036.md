@@ -36,13 +36,14 @@
 | 5 | Part C: init_security.py DEFAULT_DENY 模板更新 | ✅ | 新 wiki 自动获得 Python open write 防护 |
 
 **Commits**:
-- 见下方 ADM3 节
+- `80916ea`: memex — CONSTITUTION.md §1.3 + hook 模板 + init_security.py
+- `af28d0c`: aima — restrict_to_project.py + settings.json + RFC 文件 Status
 
 ---
 
 ## ADM3 Review（2026-05-17）
 
 **结论**: faithful
-**差异说明**: 无重大偏差
+**差异说明**: 无偏差；Part C denylist 规则中 `open(` 改为 `open`（去括号）以通过 settings.json 校验，实际效果等价
 **Issue 关闭**: 是
 **RFC Status 更新**: implemented
