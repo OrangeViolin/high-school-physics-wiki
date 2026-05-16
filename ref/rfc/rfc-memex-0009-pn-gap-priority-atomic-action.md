@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `skills/atomic/MEA3-pn-gap-priority.md`（新建）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/44
 
@@ -78,6 +78,15 @@ MEA3  →  PN 缺口分配（未引用 PN 归属哪个页面）← 本 RFC
 ```
 
 MEA3 以 MEA2 为前置，两者合并构成完整的"PN 覆盖诊断 + 缺口指派"流水线。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- baojie/memex@9713a9a0804dd732299cbaad13ab555a579ee378: implement RFC-memex-0009
+
+---
 
 ## Alternatives considered
 

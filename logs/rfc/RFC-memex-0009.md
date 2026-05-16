@@ -22,3 +22,31 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/44
+
+---
+
+## ADM2 实施（2026-05-17）
+
+实施清单：
+- ✅ 新建 `skills/atomic/MEA3-pn-gap-priority.md`（124 行）
+
+规范检查：OK（路径、命名、frontmatter 字段均符合规范）
+安全检查：OK（纯本地计算，无外部依赖）
+
+**Commit**: baojie/memex@9713a9a0804dd732299cbaad13ab555a579ee378
+
+---
+
+## ADM3 Review（2026-05-17）
+
+| # | RFC 要求 | 实施结果 |
+|---|---------|---------|
+| ✅ 1 | 新建 `skills/atomic/MEA3-pn-gap-priority.md` | 已创建 |
+| ✅ 1a | frontmatter 字段完整 | 与 RFC 一致 |
+| ✅ 1b | 算法：关键词重叠得分 + 三层置信度 | 完整实现 |
+| ✅ 1c | 输入/输出 CSV 定义 | 明确标注 |
+| ✅ 1d | MEA 系列关系与 butler 衔接说明 | 有专节 |
+
+**结论**: faithful
+**RFC Status**: implemented
+**Issue**: closed
