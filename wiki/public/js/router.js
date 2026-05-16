@@ -166,7 +166,9 @@ async function _route(core, signal) {
   if (pendingPN) {
     waitForElement(pendingPN, el => highlightAndScroll(el, 300));
   } else if (pendingPageAnchor) {
-    waitForElement(decodeURIComponent(pendingPageAnchor), el => highlightAndScroll(el, 300));
+    const anchorId = decodeURIComponent(pendingPageAnchor);
+    const resolvedId = /^(?:P0[1-9]|\d{3})-\d{3,4}$/.test(anchorId) ? 'pn-' + anchorId : anchorId;
+    waitForElement(resolvedId, el => highlightAndScroll(el, 300));
   }
 }
 
