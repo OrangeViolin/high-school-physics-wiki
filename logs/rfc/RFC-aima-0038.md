@@ -22,3 +22,33 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/52
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | A1: source-view/index.js 导入 _pageFile 替换硬编码路径 | ✅ | 行 12/39 已修改 |
+| 2 | B1: router.js:202 错误消息路径修正 | ✅ | 导入 _historyBucket，计算 _hp |
+| 3 | B2: router.js:220 错误消息路径修正 | ✅ | 同 B1 |
+| 4 | B3: diff/index.js:58 src-info 显示路径修正 | ✅ | _historyBucket 计算 source |
+| 5 | B4: recent/index.js:254 src-info 显示路径修正 | ✅ | _bucket 已有，直接使用 |
+| 6 | B5: recent/index.js:315 src-info 显示路径修正 | ✅ | _bucket 已有，直接使用 |
+| 7 | C1: diff/index.js 注释更新 | ✅ | 含桶前缀说明 |
+| 8 | C2: search/index.js 注释更新 | ✅ | 路径改为分桶结构说明 |
+| 9 | CONSTITUTION.md §15.3 补充编码规范 | ✅ | 禁止直拼 history/${}，工具函数对照表 |
+
+**Commits**:
+- `8f2a813561737b230089d828cb6bd3663ffc724d`: implement RFC-aima-0038: 修复 JS 插件中硬编码的 pages/history 路径
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
