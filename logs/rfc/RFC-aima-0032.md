@@ -28,3 +28,30 @@
 - 注意 page-marker 和 anchor 两个插件的 `$`/`#` 双格式兼容
 
 **GitHub issue**: https://github.com/baojie/memex/issues/36
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | router.js 支持 `#PageId$anchor` 新格式 | ✅ | dollarSep 分支，正确提取 anchor |
+| 2 | 向后兼容 `#PageId#anchor` 旧格式 | ✅ | hashSep 分支保留 |
+| 3 | `#$anchor` 同页锚点路由 | ✅ | dollarSep===0 分支处理 |
+| 4 | anchor / page-marker 插件文档更新 | ✅ | 注释更新为 `$` 格式，标注向后兼容 |
+| 5 | Test case（ADM1 补充要求） | ✅ | router.test.js 新增 3 个测试 |
+| 6 | vitest.config.js 路径修正 | ✅ | site/wiki → wiki/public |
+
+**Commits**:
+- 3693ba9: implement RFC-aima-0032: 页内锚点改用 $ 符号区分页链接与页内链接
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无偏差；ADM1 要求的 Test case 已在 ADM2 补充
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
