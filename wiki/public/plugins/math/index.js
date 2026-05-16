@@ -1,15 +1,14 @@
 /**
- * math.js — KaTeX 数学公式渲染插件
+ * math.js — KaTeX 数学公式渲染插件 v3.0.0
  *
- * 支持:
- *   - 行内: \(...\)
- *   - 块级: \[...\]
+ * 占位符方案：onBeforeRender 把所有 LaTeX 内容提取为 \x02MATH_N\x03 占位符，
+ * markdown-it 完全不接触数学内容；onAfterRender 还原并交给 KaTeX。
  *
- * parser.js 已将这两种形式包裹为：
- *   <span class="math-inline">\(...\)</span>
- *   <div class="math-block">\[...\]</div>
- * 本插件在 onAfterRender hook 里直接对 HTML 字符串调用
- * katex.renderToString，无 DOM 时序问题。
+ * 支持格式：
+ *   - 块级: $$...$$ 和 \[...\]
+ *   - 行内: $...$ 和 \(...\)
+ *
+ * RFC: RFC-aima-0029
  */
 
 const PLUGIN_NAME = 'math';
@@ -38,39 +37,57 @@ function renderTeX(tex, display) {
   }
 }
 
+// 每次渲染用 pid 键隔离 store，避免并发污染
+const _mathStores = new Map();
+
 export default {
   name: PLUGIN_NAME,
-  version: '2.1.0',
-  description: 'KaTeX 数学公式渲染（\\(...\\) 行内，\\[...\\] 块级）',
+  version: '3.0.0',
+  description: 'KaTeX 数学公式渲染（占位符保护方案，支持含 & 的 LaTeX 环境）',
 
   async init(core) {
     await loadKaTeX();
 
-    // onBeforeRender: 将非行首 $...$ 内的 \\ 翻倍为 \\\\，
-    // 避免 markdown-it 将生成的 inline HTML 中 \\ 转义为 \
-    core.hooks.onBeforeRender.add((body) => {
-      return body.replace(/(?<![\\$])\$(?!\$)([\s\S]*?)(?<!\\)\$/g, (match, tex, offset) => {
-        if (!/\\\\/.test(tex)) return match;
-        if (offset === 0 || body[offset - 1] === '\n') return match;
-        return '$' + tex.replace(/\\\\/g, '\\\\\\\\') + '$';
-      });
+    core.hooks.onBeforeRender.add((body, ctx) => {
+      const store = [];
+      const pid = ctx?.pid ?? '__default__';
+
+      const placeholder = (tex, display) => {
+        // 同时移除 math 内部的 PN 标记 [NNN-PPP]（有时因段落分割被误插入）
+        store.push({ tex: tex.trim().replace(/\[\w+-\d+\]/g, ''), display });
+        return `\x02MATH${store.length - 1}\x03`;
+      };
+
+      // 块级 $$...$$ （先处理，避免与行内 $ 冲突）
+      body = body.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => placeholder(tex, true));
+
+      // 行内 $...$ （排除 $$ 已处理的）
+      body = body.replace(/(?<!\$)\$(?!\$)([\s\S]*?)(?<!\$)\$(?!\$)/g, (_, tex) => placeholder(tex, false));
+
+      // 块级 \[...\]
+      body = body.replace(/\\\[([\s\S]*?)\\\]/g, (_, tex) => placeholder(tex, true));
+
+      // 行内 \(...\)
+      body = body.replace(/\\\(([\s\S]*?)\\\)/g, (_, tex) => placeholder(tex, false));
+
+      _mathStores.set(pid, store);
+      return body;
     });
 
-    core.hooks.onAfterRender.add((html) => {
+    core.hooks.onAfterRender.add((html, ctx) => {
       if (!window.katex) return html;
+      const pid = ctx?.pid ?? '__default__';
+      const store = _mathStores.get(pid);
+      if (!store || store.length === 0) return html;
 
-      // 块级：<div class="math-block">TeX内容</div>
-      html = html.replace(
-        /<div class="math-block">([\s\S]*?)<\/div>/g,
-        (_, inner) => `<div class="math-block">${renderTeX(inner.trim(), true)}</div>`
-      );
+      html = html.replace(/\x02MATH(\d+)\x03/g, (_, i) => {
+        const { tex, display } = store[+i];
+        return display
+          ? `<div class="math-block">${renderTeX(tex, true)}</div>`
+          : `<span class="math-inline">${renderTeX(tex, false)}</span>`;
+      });
 
-      // 行内：<span class="math-inline">TeX内容</span>
-      html = html.replace(
-        /<span class="math-inline">([\s\S]*?)<\/span>/g,
-        (_, inner) => `<span class="math-inline">${renderTeX(inner.trim(), false)}</span>`
-      );
-
+      _mathStores.delete(pid);
       return html;
     });
   },

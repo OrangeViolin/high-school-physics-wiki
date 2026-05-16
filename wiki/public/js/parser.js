@@ -54,14 +54,8 @@ export async function parseMarkdown(core, mdText, ctx = {}) {
 
   // autoWikilink 已移至 plugins/autolink/index.js（默认关闭）
 
-  // 保护 LaTeX 数学块，防止 markdown-it 将 \[ \( 解析为转义括号
-  // 提前剥除定界符，只存裸 TeX，避免 markdown-it 把 \( \) 转义为字面括号
-  // $..$ / $$..$$ LaTeX 定界符（必须放在 \\[ \\( 之前，防止嵌套冲突）
-  // 同时移除 math 内部的 PN 标记 [NNN-PPP]（有时因段落分割被误插入 math 块内）
-  body = body.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => `<div class="math-block">${tex.trim().replace(/\[\w+-\d+\]/g, '')}</div>`);
-  body = body.replace(/\$([\s\S]*?)\$/g, (_, tex) => `<span class="math-inline">${tex.trim().replace(/\[\w+-\d+\]/g, '')}</span>`);
-  body = body.replace(/\\\[([\s\S]*?)\\\]/g, (_, tex) => `<div class="math-block">${tex.trim()}</div>`);
-  body = body.replace(/\\\(([\s\S]*?)\\\)/g, (_, tex) => `<span class="math-inline">${tex.trim()}</span>`);
+  // LaTeX 数学内容由 math 插件的 onBeforeRender 提取为占位符（RFC-aima-0029）
+  // 不在此处处理，防止 markdown-it 转义 & 等特殊字符
 
   // 占位符保护 wikilink
   let { protectedText, tokens } = protectWikilinks(body);
