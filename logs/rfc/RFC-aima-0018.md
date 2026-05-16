@@ -22,3 +22,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/22
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | wiki/scripts/build_page_map.py | ✅ | 从 aima 移植，语法验证通过 |
+| 2 | wiki/scripts/normalize_page_links.py | ✅ | 从 aima 移植，语法验证通过 |
+| 3 | BIOS.spec.md 更新 PRE12-C/D | ✅ | 已追加至 normalize_xhtml_links 之后 |
+
+**Commits**:
+- `4ab4e77`: implement RFC-aima-0018 (PRE12 流水线增加 epub 页码链接转换步骤)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
