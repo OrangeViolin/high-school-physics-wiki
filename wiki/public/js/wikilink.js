@@ -54,17 +54,23 @@ export function expandWikilinks(html, tokens, opts) {
     if (!relation && text == null && target.includes('/')) {
       display = target.split('/', 2)[1];
     }
-    const resolved = resolve(target);
+    // 支持 [[PageId#anchor|display]] — 分离页面 ID 与页内锚点
+    const hashIdx = target.indexOf('#');
+    const pageTarget  = hashIdx > 0 ? target.slice(0, hashIdx) : target;
+    const anchorFrag  = hashIdx > 0 ? target.slice(hashIdx + 1) : '';
+    const anchorSuffix = anchorFrag ? '#' + encodeURIComponent(anchorFrag) : '';
+
+    const resolved = resolve(pageTarget);
     const relAttr = relation ? ` data-rel="${escape(relation)}"` : '';
     if (!resolved) {
-      onBroken(target);
-      return `<a class="wikilink broken" href="#${encodeURIComponent(target)}"` +
-        ` data-target="${escape(target)}"${relAttr}` +
-        ` title="${t?.('wl_unresolved') ?? 'Unresolved'}: ${escape(target)}">${escape(display)}</a>`;
+      onBroken(pageTarget);
+      return `<a class="wikilink broken" href="#${encodeURIComponent(pageTarget)}${anchorSuffix}"` +
+        ` data-target="${escape(pageTarget)}"${relAttr}` +
+        ` title="${t?.('wl_unresolved') ?? 'Unresolved'}: ${escape(pageTarget)}">${escape(display)}</a>`;
     }
     const [pid] = resolved;
     let cls = pid === selfId ? 'wikilink self' : 'wikilink resolved';
     if (relation) cls += ' semantic';
-    return `<a class="${cls}" href="#${encodeURIComponent(pid)}"${relAttr}>${escape(display)}</a>`;
+    return `<a class="${cls}" href="#${encodeURIComponent(pid)}${anchorSuffix}"${relAttr}>${escape(display)}</a>`;
   });
 }
