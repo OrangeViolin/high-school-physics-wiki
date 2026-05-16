@@ -7,7 +7,7 @@ Chronological order: shiji-kb < three-body < honglou < tongjian < ai-history < a
 import re
 from pathlib import Path
 
-ATOMIC_DIR = Path("/home/baojie/work/knowledge/memex/skills/atomic")
+ATOMIC_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "atomic"
 
 PRIORITY = {
     "shiji-kb": 1,

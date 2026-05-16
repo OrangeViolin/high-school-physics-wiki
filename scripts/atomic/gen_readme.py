@@ -3,7 +3,7 @@
 import re, os
 from pathlib import Path
 
-ATOMIC_DIR = Path("/home/baojie/work/knowledge/memex/skills/atomic")
+ATOMIC_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "atomic"
 README_PATH = ATOMIC_DIR / "README.md"
 
 # ── 1. Read all atomic files to extract scope ──
