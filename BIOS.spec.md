@@ -686,6 +686,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 每章完成后验证编号连续性（无跳号），再推进下一章
 - [ ] 非正文章节（前言、附录、参考文献等）同样赋号，不得跳过
 - [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
+- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的完整 post-PN lint 流程（PN 完整性、wikilink 有效性、frontmatter、渲染质量）
 
 ### 4-F PN 后超长段落拆分
 
