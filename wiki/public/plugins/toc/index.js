@@ -6,17 +6,22 @@
  *   - 为标题注入 §前缀 id（供页内锚点定位）
  *   - 在 h1 内注入折叠按钮（☰）
  *   - 绑定 Scrollspy，滚动时高亮当前小节
+ *   - TOC 链接点击 → history.pushState 更新 URL 为 #A$s 格式
  */
 
 import { escapeHtml } from '../../js/util.js';
 
 export default {
   async init(core) {
-    document.addEventListener('wiki:pageRendered', () => buildPageToc(core));
+    let currentPageId = null;
+    document.addEventListener('wiki:pageRendered', ({ detail }) => {
+      currentPageId = detail.pid;
+      buildPageToc(core, currentPageId);
+    });
   },
 };
 
-function buildPageToc(core) {
+function buildPageToc(core, currentPageId) {
   const article = document.getElementById('article');
   if (!article) return;
   const toc = document.getElementById('toc-sidebar');
@@ -96,22 +101,46 @@ function buildPageToc(core) {
     toggle.onclick = e => { e.preventDefault(); document.body.classList.toggle('toc-collapsed'); };
   }
 
-  // 点击目录链接平滑滚动到锚点
+  // 点击目录链接 → 滚动锚点并更新 URL 为 #A$s 格式（RFC-aima-0033）
   if (toc._tocClick) toc.removeEventListener('click', toc._tocClick);
   toc._tocClick = e => {
-    const link = e.target.closest('a[href^="#"]');
+    const link = e.target.closest('a[href]');
     if (!link) return;
+    const href = link.getAttribute('href');
+
+    // 提取锚点 ID：支持 $ 前缀（新格式）和 # 前缀（向后兼容）
+    let anchorEncoded;
+    if (href.startsWith('$')) {
+      anchorEncoded = href.slice(1);
+    } else if (href.startsWith('#')) {
+      anchorEncoded = href.slice(1);
+    } else {
+      return; // 外部链接，不拦截
+    }
+
     e.preventDefault();
-    const el = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+
+    const anchorId = decodeURIComponent(anchorEncoded);
+    const el = document.getElementById(anchorId);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // 用 pushState 更新 URL 为 #A$s，产生浏览器历史条目
+    if (currentPageId && anchorEncoded) {
+      const pageEncoded = encodeURIComponent(currentPageId);
+      history.pushState(null, '', '#' + pageEncoded + '$' + anchorEncoded);
+    }
   };
   toc.addEventListener('click', toc._tocClick);
 
   // Scrollspy：滚动时高亮当前小节
   if (toc._scrollSpy) window.removeEventListener('scroll', toc._scrollSpy);
-  const spyLinks = [...toc.querySelectorAll('a[href^="#"]')];
+  const spyLinks = [...toc.querySelectorAll('a[href^="$"], a[href^="#"]')];
   if (spyLinks.length > 0) {
-    const idToA = new Map(spyLinks.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+    const idToA = new Map(spyLinks.map(a => {
+      const h = a.getAttribute('href');
+      const raw = h.startsWith('$') ? h.slice(1) : h.slice(1);
+      return [decodeURIComponent(raw), a];
+    }));
     const ids = [...idToA.keys()];
     let raf = null;
     const spy = () => {
