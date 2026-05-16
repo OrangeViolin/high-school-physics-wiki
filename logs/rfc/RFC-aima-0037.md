@@ -22,3 +22,31 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/48
+
+---
+
+## ADM2 实施（2026-05-17）
+
+实施清单：
+- ✅ `build_page_map.py:64` — glob→rglob
+- ✅ `normalize_page_links.py:136` — glob→rglob
+- ✅ `normalize_xhtml_links.py:111` — glob→rglob
+- ✅ 全面审查：另发现 25 个脚本 35 处同类问题，全部修复
+- （跳过：lint_frontmatter.py 扫描 skills/atomic/，fix_quote_breaks.py/lint_footnote_position.py 已递归）
+
+总计：28 个文件，38 处替换，全部语法验证通过
+
+**Commit**: baojie/memex@90ff468
+
+---
+
+## ADM3 Review（2026-05-17）
+
+| # | RFC 要求 | 实施结果 |
+|---|---------|---------|
+| ✅ 1-3 | RFC 明点 3 处 glob→rglob | 已改 |
+| ✅ 4 | 全面审查要求 | 完成，额外修复 35 处 |
+
+**结论**: faithful
+**RFC Status**: implemented
+**Issue**: closed
