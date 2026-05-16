@@ -434,6 +434,17 @@
       "localConfig": "no",
       "description_en": "Promote $...$ to $$...$$ when LaTeX contains \\\\ to fix array/matrix line breaks",
       "description_zh": "将含 \\\\ 换行的 $...$ 行内公式自动提升为 $$...$$ 块级公式，修复 array 环境中 \\\\ 不渲染问题"
+    },
+    {
+      "id": "anchor",
+      "entry": "plugins/anchor/index.js",
+      "name": "页内锚点",
+      "name_en": "In-Page Anchor",
+      "version": "1.0.0",
+      "core": true,
+      "localConfig": "no",
+      "description_en": "Renders [a:id] syntax as invisible anchor spans (id=\"a-{id}\"); enables stable in-page links independent of heading text.",
+      "description_zh": "将 [a:id] 语法渲染为不可见锚点 span（id=\"a-{id}\"）；提供独立于标题文字的稳定页内链接。"
     }
   ]
 }

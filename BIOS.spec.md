@@ -439,6 +439,10 @@ description: One-line description
   （扫描 epub 提取 `<a id="page_N"/>` 锚点，与 wiki PN 索引匹配输出 `page_map.json`；无对应 epub 时可跳过）
 - [ ] `normalize_page_links.py` — wiki 页码链接 → pn-NNN-PPP 锚点
   （同章：`[text](#pn-NNN-PPP)`，跨章：`[text](#PageId#pn-NNN-PPP)`，无映射降级为纯文本）
+- [ ] `build_section_anchor_map.py` — epub section → anchor 映射
+  （从英文 epub xhtml 提取 `<section id="secN-M">` 与 heading 文字，匹配 chapter_map 输出 `section_anchor_map.json`）
+- [ ] `inject_section_anchors.py` — 注入 [a:id] 锚点到 wiki 章节页 heading 前
+  （幂等：已有 `[a:id]` 的 heading 跳过；仅处理 h2 级小节）
 
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 
