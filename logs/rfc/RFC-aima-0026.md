@@ -22,3 +22,25 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/27
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | parser.js parseMarkdown() 插入 tab→`&emsp;` 替换 | ✅ | protectWikilinks() 后、core.md.render() 前 |
+
+**Commits**:
+- 7532122: implement RFC-aima-0026: markdown-it 渲染前将制表符替换为 &emsp;
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
