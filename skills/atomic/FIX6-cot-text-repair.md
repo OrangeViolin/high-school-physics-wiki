@@ -77,12 +77,17 @@ grep -n "→" wiki/public/pages/页面名.md | head -20
 
 ```python
 # scripts/cot_batch_fix.py 逻辑框架
-import pathlib, json
+import sys, pathlib, json
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+
 pages = pathlib.Path('wiki/public/pages')
 cot_pages = load_cot_list('wiki/memory/cot-text-repair.md')
 
 for slug in cot_pages:
-    f = pages / f'{slug}.md'
+    f = find_page_file(slug, pages)
+    if f is None:
+        continue
     content = f.read_text()
     # 调用 LLM 改写 COT 段落（保留 PN 位置）
     fixed = rewrite_cot_paragraphs(content)

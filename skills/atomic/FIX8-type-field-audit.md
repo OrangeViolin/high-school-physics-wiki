@@ -105,12 +105,17 @@ target_type = 'person'  # 审计对象
 foreign_words = FOREIGN_FEATURES[target_type]
 
 suspect_pages = []
+import sys
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+
+pages_root = pathlib.Path('wiki/public/pages')
 for slug, info in pages_data['pages'].items():
     if info.get('type') != target_type:
         continue
     # 读取页面内容
-    page_file = pathlib.Path(f'wiki/public/pages/{slug}.md')
-    if not page_file.exists():
+    page_file = find_page_file(slug, pages_root)
+    if page_file is None:
         continue
     content = page_file.read_text()
     

@@ -67,7 +67,7 @@
   - git status / log / diff / show
   - registry 构建、publish
   - butler 相关命令
-  - memex 共享脚本调用（add_page / edit_page / wiki.sh）
+  - memex 共享脚本调用（add_page / edit_page / wiki.sh / page_utils）
 
   如有额外脚本需要调用，在此步骤补充到 `allow` 列表。**原则：尽量细化，只加真正需要的。**
 
@@ -121,6 +121,23 @@
   - 添加 `ENGINE_DIR="$MEMEX_ROOT/wiki/public"`
   - 启动命令改为 `node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$ENGINE_DIR"`
 - [ ] 更新 `README.md` 加入端口信息和启动方式
+
+### 1-D 确认共享脚本可用
+
+- [ ] 确认 `$MEMEX_ROOT/wiki/scripts/page_utils.py` 存在（RFC-memex-0012 引入）
+  - `page_utils.py` 是页面路径解析的标准工具，兼容平铺和分桶两种 `pages/` 结构
+  - **子 wiki 的脚本和 butler spec 代码必须通过 `find_page_file(slug, pages_root)` 查找单个页面，不得自行拼接 `pages/{slug}.md` 路径**
+  - 用法示例：
+    ```python
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path('wiki/scripts').resolve()))
+    from page_utils import find_page_file, iter_pages
+
+    pages_root = pathlib.Path('wiki/public/pages')
+    path = find_page_file('some-slug', pages_root)   # 返回 Path 或 None
+    for p in iter_pages(pages_root):                 # 遍历全部页面
+        ...
+    ```
 
 ---
 

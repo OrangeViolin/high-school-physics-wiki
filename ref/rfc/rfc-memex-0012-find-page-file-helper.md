@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `wiki/scripts/page_utils.py`（新建）；`skills/atomic/` 相关 spec 更新
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/51
 

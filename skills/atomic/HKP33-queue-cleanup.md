@@ -38,13 +38,18 @@ butler 多实例并行运行时（或在多个会话间切换后），queue.md �
 python3 -c "
 import re, pathlib
 
+import sys
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+
+pages_root = pathlib.Path('wiki/public/pages')
 queue_text = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 # 找所有未完成条目
 pattern = r'- \[ \] (P[123]) \w+ \| (\S+) \|'
 items = re.findall(pattern, queue_text)
 print(f'待处理条目: {len(items)} 个')
 for priority, slug in items[:20]:
-    exists = pathlib.Path(f'wiki/public/pages/{slug}.md').exists()
+    exists = find_page_file(slug, pages_root) is not None
     print(f'  [{priority}] {slug}: {\"✓已存在\" if exists else \"✗缺页\"}')
 "
 ```
@@ -70,7 +75,7 @@ for i, line in enumerate(lines):
     if not match:
         continue
     slug = match.group(1)
-    if pathlib.Path(f'wiki/public/pages/{slug}.md').exists():
+    if find_page_file(slug, pages_root) is not None:
         lines[i] = line.replace('- [ ]', '- [x]', 1)
         changed += 1
 

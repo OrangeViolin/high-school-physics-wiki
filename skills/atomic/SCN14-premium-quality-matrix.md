@@ -76,11 +76,17 @@ def score_page(slug: str, content: str, page_type: str) -> dict:
     total = sum(scores.values())
     return {'slug': slug, 'total': total, 'scores': scores, 'is_featured': total >= 5}
 
+import sys
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+
+pages_root = pathlib.Path('wiki/public/pages')
+
 def scan_all_pages(pages_json: dict) -> list:
     results = []
     for slug, info in pages_json.items():
-        content_path = pathlib.Path(f'wiki/public/pages/{slug}.md')
-        if not content_path.exists():
+        content_path = find_page_file(slug, pages_root)
+        if content_path is None:
             continue
         content = content_path.read_text()
         result = score_page(slug, content, info.get('type', ''))

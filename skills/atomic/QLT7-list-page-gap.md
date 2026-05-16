@@ -28,6 +28,12 @@ wiki 有两类覆盖机制：
 ```python
 import json, re, pathlib
 
+import sys
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+
+pages_root = pathlib.Path('wiki/public/pages')
+
 def audit_list_pages(pages_json: str = 'wiki/public/pages.json') -> dict:
     pages = json.load(open(pages_json))['pages']
     
@@ -39,8 +45,8 @@ def audit_list_pages(pages_json: str = 'wiki/public/pages.json') -> dict:
     
     for list_slug, list_info in list_pages.items():
         # 从列表页正文提取 wikilink（[[XXX]]）
-        content_path = pathlib.Path(f'wiki/public/pages/{list_slug}.md')
-        if not content_path.exists():
+        content_path = find_page_file(list_slug, pages_root)
+        if content_path is None:
             continue
         
         content = content_path.read_text()

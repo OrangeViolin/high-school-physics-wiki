@@ -53,11 +53,15 @@ for f in pages_dir.rglob('*.md'):
 
 # 排序取 top-N
 sorted_pages = sorted(citation_count.items(), key=lambda x: -x[1])
+import sys
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+
 top_n = [p for p in sorted_pages[:30] if p[0] in pages_dir]
 print(f'top-30 高引用页面:')
 for slug, count in top_n:
-    f = pages_dir / f'{slug}.md'
-    size = f.stat().st_size if f.exists() else 0
+    f = find_page_file(slug, pages_dir)
+    size = f.stat().st_size if f is not None else 0
     print(f'  {count:3d}次  {size:6d}B  {slug}')
 ```
 
@@ -102,9 +106,11 @@ Agent 3：处理高引用页面 G、H、I
 # 汇报各页面深化前后字节数
 for slug in 页面A 页面B 页面C; do
   python3 -c "
-import pathlib
-f = pathlib.Path(f'wiki/public/pages/$slug.md')
-print(f'$slug: {f.stat().st_size} 字节')
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
+from page_utils import find_page_file
+f = find_page_file('$slug', pathlib.Path('wiki/public/pages'))
+print(f'$slug: {f.stat().st_size if f else 0} 字节')
   "
 done
 ```

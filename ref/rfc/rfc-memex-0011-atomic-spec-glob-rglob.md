@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `skills/atomic/*.md`（25 个文件，约 40 处）
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/50
 
