@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `ref/spec/workflow-post-pn-lint.md`（新建）; `BIOS.spec.md` Phase 4-E-4 后引用
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/37
 

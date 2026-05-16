@@ -480,4 +480,36 @@ describe('router.js', () => {
       expect(renderPage).toHaveBeenCalledWith(core, '页面', meta, '# 页面\n## 章节A');
     });
   });
+
+  describe('#pageId$section $锚点解析（RFC-aima-0032）', () => {
+    it('新格式 #PageId$anchor 提取 anchor，页面 id 仍正确', async () => {
+      const meta = { label: '页面', path: 'pages/页面.md' };
+      resolvePageId.mockReturnValue(['页面', meta]);
+      mockFetch('# 页面\n## 章节A');
+
+      await navigate(encodeURIComponent('页面') + '$' + encodeURIComponent('章节A'));
+
+      expect(renderPage).toHaveBeenCalledWith(core, '页面', meta, '# 页面\n## 章节A');
+    });
+
+    it('旧格式 #PageId#anchor 仍向后兼容', async () => {
+      const meta = { label: '页面', path: 'pages/页面.md' };
+      resolvePageId.mockReturnValue(['页面', meta]);
+      mockFetch('# 页面\n## 章节A');
+
+      await navigate(encodeURIComponent('页面') + '%23' + encodeURIComponent('章节A'));
+
+      expect(renderPage).toHaveBeenCalledWith(core, '页面', meta, '# 页面\n## 章节A');
+    });
+
+    it('#$anchor 同页锚点路由到页面', async () => {
+      const meta = { label: '页面', path: 'pages/页面.md' };
+      resolvePageId.mockReturnValue(['页面', meta]);
+      mockFetch('# 页面');
+
+      await navigate('$' + encodeURIComponent('some-anchor'));
+
+      expect(renderPage).toHaveBeenCalledWith(core, '页面', meta, '# 页面');
+    });
+  });
 });

@@ -22,3 +22,25 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/35
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIOS.spec.md Phase 4-F 标注"可选步骤，默认跳过" | ✅ | 标题 + blockquote + checkbox 同步更新 |
+
+**Commits**:
+- 30fa2c1: implement RFC-aima-0031: PRE2 超长段落拆分改为可选步骤，默认跳过
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

@@ -4,7 +4,7 @@
  * Syntax: [p:N]  — marks where print page N begins
  *
  * Renders [p:N] as <span id="page-N" class="page-marker">, enabling
- * anchor links of the form #page-N or #PageId#page-N to navigate correctly.
+ * anchor links of the form #page-N or #PageId$page-N to navigate correctly.
  *
  * Hook: onAfterRender
  */

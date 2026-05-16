@@ -46,13 +46,25 @@ async function _route(core, signal) {
     }
   }
 
-  // 处理 #pageId#anchorId 格式（如 #大观园#主要景点）
+  // 处理 #pageId$anchorId（新格式）和 #pageId#anchorId（向后兼容）
   let pendingPageAnchor = null;
   if (cleanHash && !cleanHash.startsWith('?')) {
-    const hashSep = cleanHash.indexOf('#');
-    if (hashSep > 0) {
-      pendingPageAnchor = cleanHash.slice(hashSep + 1);
-      cleanHash = cleanHash.slice(0, hashSep);
+    // 优先尝试 $ 格式（用 $ 区分页链接与页内锚点）
+    const dollarSep = cleanHash.indexOf('$');
+    if (dollarSep > 0) {
+      // #PageId$anchorId — 跨页锚点
+      pendingPageAnchor = cleanHash.slice(dollarSep + 1);
+      cleanHash = cleanHash.slice(0, dollarSep);
+    } else if (dollarSep === 0) {
+      // #$anchorId — 同页锚点，去掉 $ 前缀进入页内锚点处理
+      cleanHash = cleanHash.slice(1);
+    } else {
+      // 向后兼容：#pageId#anchorId（旧格式）
+      const hashSep = cleanHash.indexOf('#');
+      if (hashSep > 0) {
+        pendingPageAnchor = cleanHash.slice(hashSep + 1);
+        cleanHash = cleanHash.slice(0, hashSep);
+      }
     }
   }
 

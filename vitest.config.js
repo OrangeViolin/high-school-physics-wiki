@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    include: ['site/wiki/js/test/**/*.test.js', 'site/wiki/plugins/**/*.test.js'],
+    include: ['wiki/public/js/test/**/*.test.js', 'wiki/public/plugins/**/*.test.js'],
     globals: false,
   },
 });

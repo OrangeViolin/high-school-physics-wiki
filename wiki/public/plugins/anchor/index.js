@@ -5,7 +5,8 @@
  * 渲染：<span id="a-{id}" class="wiki-anchor" aria-hidden="true"></span>
  *
  * 与 page-marker 插件的 [p:N] 风格一致，提供独立于 heading 文字的稳定锚点。
- * 链接格式：[[PageId#a-id|display]] 或同页内 [display](#a-id)
+ * 链接格式：[[PageId$a-id|display]]（跨页）或同页内 [display](#a-id)
+ * 向后兼容：[[PageId#a-id|display]] 旧格式仍受 router 支持
  */
 
 const RE_ANCHOR = /\[a:([a-zA-Z0-9_-]+)\]/g;
