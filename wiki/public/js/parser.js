@@ -57,8 +57,9 @@ export async function parseMarkdown(core, mdText, ctx = {}) {
   // 保护 LaTeX 数学块，防止 markdown-it 将 \[ \( 解析为转义括号
   // 提前剥除定界符，只存裸 TeX，避免 markdown-it 把 \( \) 转义为字面括号
   // $..$ / $$..$$ LaTeX 定界符（必须放在 \\[ \\( 之前，防止嵌套冲突）
-  body = body.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => `<div class="math-block">${tex.trim()}</div>`);
-  body = body.replace(/\$([\s\S]*?)\$/g, (_, tex) => `<span class="math-inline">${tex.trim()}</span>`);
+  // 同时移除 math 内部的 PN 标记 [NNN-PPP]（有时因段落分割被误插入 math 块内）
+  body = body.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => `<div class="math-block">${tex.trim().replace(/\[\w+-\d+\]/g, '')}</div>`);
+  body = body.replace(/\$([\s\S]*?)\$/g, (_, tex) => `<span class="math-inline">${tex.trim().replace(/\[\w+-\d+\]/g, '')}</span>`);
   body = body.replace(/\\\[([\s\S]*?)\\\]/g, (_, tex) => `<div class="math-block">${tex.trim()}</div>`);
   body = body.replace(/\\\(([\s\S]*?)\\\)/g, (_, tex) => `<span class="math-inline">${tex.trim()}</span>`);
 

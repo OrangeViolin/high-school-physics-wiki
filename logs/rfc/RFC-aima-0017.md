@@ -22,3 +22,25 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/18
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | CONSTITUTION.md 末尾追加 §十四 | ✅ | 已追加 14.1–14.4，标题格式符合现有约定 |
+
+**Commits**:
+- `b839c2a`: implement RFC-aima-0017 (CONSTITUTION.md 补充 Journal 与 Log 区分规范)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

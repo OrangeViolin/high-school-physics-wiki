@@ -22,3 +22,26 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/19
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 page-marker 插件 | ✅ | wiki/public/plugins/page-marker/index.js |
+| 2 | 注册到 plugins.json | ✅ | 更新了 wiki/public/plugins.json 和 docs/dist/plugins.json |
+
+**Commits**:
+- `b08be26`: implement RFC-aima-0019 (page-marker 插件 — 印刷书页码标注与锚点导航)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

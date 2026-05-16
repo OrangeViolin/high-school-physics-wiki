@@ -22,3 +22,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/20
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | math 插件 onBeforeRender 增加 \\ 翻倍逻辑 | ✅ | wiki/public/plugins/math/index.js v2.0.0 → v2.1.0 |
+| 2 | 测试用例 | ✅ | test-backslash.mjs，8 用例基于 aima corpus 真实公式 |
+| 3 | regex 修复 | ✅ | 添加 `(?<!\$)` 负向后顾，避免原始 regex 误匹配 `$$` 的第二个 `$` |
+
+**Commits**:
+- `5617323`: implement RFC-aima-0020 (math-backslash 融合进 math 插件)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: RFC 原始 regex 有小缺陷（`$$` 的第二个 `$` 被误匹配），实施时修复
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

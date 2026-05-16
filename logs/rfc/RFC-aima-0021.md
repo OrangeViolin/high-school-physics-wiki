@@ -22,3 +22,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/21
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 plugins/math-array/index.js | ✅ | 从 aima 移植，regex 增加 `(?<!\$)` 修复 |
+| 2 | 创建 README.md | ✅ | 问题描述、工作原理、依赖关系 |
+| 3 | 创建 tests.js | ✅ | 9 用例（4 个来自 aima Chapter-9 真实公式 + 5 个边界测试） |
+| 4 | 注册到 plugins.json | ✅ | 更新了源和 dist |
+
+**Commits**:
+- `424cabb`: implement RFC-aima-0021 (math-array 插件提交到 memex 插件库)
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
