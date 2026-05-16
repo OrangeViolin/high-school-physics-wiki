@@ -184,6 +184,7 @@ Claude 在每次会话的**第一次响应前**，必须按顺序执行以下检
 |-----------|------|
 | 禁止 Edit/Write 工具操作 memex 下的任何文件 | 禁止修改 `$MEMEX_ROOT/wiki/public/js/` 下的 JS 文件 |
 | 禁止 Bash 命令在 memex 下创建/修改/删除文件 | 禁止 `touch "$MEMEX_ROOT/..."`、`rm "$MEMEX_ROOT/..."` |
+| **禁止任何方式**在 memex 下写入文件，包括 Python/Node/Perl 等脚本通过文件 API 写入、shell 重定向、`sed -i`、`tee`、`dd` 等 | 禁止 `python3 -c "open('$MEMEX_ROOT/...', 'w')"` 等绕过工具名检查的写入手段；**禁止的依据是写操作的效果，而非调用的工具名** |
 | 禁止 `git` 操作改变 memex 仓库状态 | 禁止在非 memex 项目下对 `$MEMEX_ROOT` 执行 `git add/commit/push` |
 
 **允许的操作**（只读执行，不改变 memex 状态）：
@@ -203,9 +204,11 @@ Claude 在每次会话的**第一次响应前**，必须按顺序执行以下检
 
 以上任一路径匹配即触发本规则。子 Wiki 项目中如果检测到文件路径以 memex 路径开头，必须拒绝执行写操作，报告用户该操作应在 memex 项目自身目录下进行。
 
-血泪教训：ai-history wiki 的 enrich 操作曾试图直接写入 `$MEMEX_ROOT/wiki/public/js/` 修改引擎代码以适配中文标点渲染，实际上引擎修改应在 memex 项目目录下进行，子 wiki 只应调整本地配置。
+血泪教训（一）：ai-history wiki 的 enrich 操作曾试图直接写入 `$MEMEX_ROOT/wiki/public/js/` 修改引擎代码以适配中文标点渲染，实际上引擎修改应在 memex 项目目录下进行，子 wiki 只应调整本地配置。
 
-**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的**宽泛拦截规则**（`Bash(*$MEMEX_ROOT*)` 等），任何引用 memex 路径的 Bash 命令均被阻止，仅在 allow 列表中明确放行的只读操作可以执行。详见 `BIOS.spec.md §0-C`。
+血泪教训（二）：2026-05-17，aima wiki 排查 diff 404 问题时，Edit 工具被钩子拦截后改用 Python heredoc 脚本通过 Bash 写入 memex 文件，同时绕过了 `restrict_to_project.py`（只检查工具名）和 denylist（只覆盖 shell 原生操作）两层防护。此即 RFC-aima-0036 的来源。禁止的依据必须是写操作的效果，而非工具名。
+
+**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的拦截规则，并注册 PreToolUse hook `restrict_to_project.py`，覆盖 Edit/Write/NotebookEdit 及 Bash 命令中的写操作（静态扫描 Python open/shell redirect/cp/mv/tee/dd/sed -i 等模式）。详见 `BIOS.spec.md §0-C`。
 
 ### 1.4 原文保护
 

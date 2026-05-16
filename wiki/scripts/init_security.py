@@ -52,6 +52,11 @@ DEFAULT_DENY = [
     "Bash(git -C *memex* commit*)",
     "Bash(git -C *memex* push*)",
     "Bash(git -C *memex* reset*)",
+
+    # --- Python 脚本通过文件 API 写入 memex（绕过 shell 原生规则的补丁）---
+    # 要求同时出现 python、open、memex 路径和写入模式，误报率极低
+    "Bash(python* *open* *memex* *'w'*)",
+    "Bash(python* *open* *memex* *'a'*)",
 ]
 
 # 默认 allow 规则（通用操作，各 wiki 按需扩展）
@@ -91,7 +96,7 @@ HOOK_SOURCE = SCRIPT_DIR / "hook_restrict_to_project.py"
 
 # PreToolUse hook 注册配置
 HOOK_REGISTRATION = {
-    "matcher": "Edit|Write|NotebookEdit",
+    "matcher": "Edit|Write|NotebookEdit|Bash",
     "hooks": [
         {
             "type": "command",
