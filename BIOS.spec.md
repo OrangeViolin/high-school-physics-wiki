@@ -151,6 +151,22 @@
   export const defaultLang = 'en';
   ```
 
+- [ ] `docs/wiki/local/config/chapter.config.js` — ↑ Contents 按钮的目录页 ID（按语言设置）
+
+  ```js
+  // WIKI_LANG = zh
+  export const TOC_PAGE_ID = '目录';
+  ```
+  ```js
+  // WIKI_LANG = en
+  export const TOC_PAGE_ID = 'TOC';
+  ```
+  ```js
+  // WIKI_LANG = ja
+  export const TOC_PAGE_ID = '目次';
+  ```
+  > 若文件不存在，插件 fallback 到 `'_TOC_'`（语言无关通用约定）。
+
 - [ ] `docs/wiki/local/config/types.js` — 词条类型显示标签（根据 LAW.md 中实际使用的类型调整）
 
   ```js

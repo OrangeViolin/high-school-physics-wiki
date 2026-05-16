@@ -148,7 +148,8 @@
       "core": true,
       "localConfig": "optional",
       "localConfigKeys": [
-        "DEFAULT_BOOK_LABEL"
+        "DEFAULT_BOOK_LABEL",
+        "TOC_PAGE_ID"
       ],
       "description_en": "Chapter dialogue highlighting, poem detection, prev/next chapter navigation; full-page reading progress bar",
       "description_zh": "章节页对话高亮、诗词检测、对话续段缩进、前后章导航；全页面阅读进度条。",

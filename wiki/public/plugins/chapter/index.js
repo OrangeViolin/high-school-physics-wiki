@@ -12,7 +12,7 @@ import { escapeHtml } from '../../js/util.js';
 export default {
   init(core, localConfig) {
     const defaultBookLabel = localConfig.DEFAULT_BOOK_LABEL ?? '';
-    const tocPageId = localConfig.TOC_PAGE_ID ?? '目录';
+    const tocPageId = localConfig.TOC_PAGE_ID ?? '_TOC_';
 
     document.addEventListener('wiki:pageRendered', ({ detail }) => {
       const { pid, meta, articleEl } = detail;
