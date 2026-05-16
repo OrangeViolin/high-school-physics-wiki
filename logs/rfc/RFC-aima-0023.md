@@ -22,3 +22,30 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/24
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | plugins/anchor/index.js | ✅ | [a:id] → `<span id="a-{id}">`，onBeforeRender 实现 |
+| 2 | plugins.json 注册 anchor 条目 | ✅ | source + dist 同步更新 |
+| 3 | build_section_anchor_map.py | ✅ | aima wiki/scripts/，语法验证通过 |
+| 4 | inject_section_anchors.py | ✅ | aima wiki/scripts/，幂等，dry-run 支持 |
+| 5 | BIOS.spec.md PRE12 更新 | ✅ | 新增两步于 normalize_page_links 之后 |
+
+**Commits**:
+- `4e1c4ba`: anchor 插件 — 页内精确锚点
+- `cad2a1e` (aima): section anchor map builder + injector
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
