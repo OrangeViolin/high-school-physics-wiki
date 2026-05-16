@@ -713,4 +713,76 @@ Butler（编辑自动化系统）在中文语境中一律称**管家**，禁止�
 
 ---
 
+## 十五、页面分片规范
+
+> RFC-tongjian-0002 引入。适用于所有 wiki，在 `pages/` 文件数超过 5,000 后强制执行。
+
+### 15.1 共享模块：`page_bucket.py`
+
+`$MEMEX_ROOT/wiki/scripts/page_bucket.py` 是所有 wiki 的**页面路由共享模块**。
+
+核心接口：
+
+```python
+def page_bucket(name: str) -> str:
+    """页面名 → 桶名（如 '刘备' → 'li'，'About' → 'ab'）"""
+
+def page_path(slug: str) -> str:
+    """页面名 → pages/ 下相对路径（如 '刘备' → 'li/刘备.md'）"""
+
+def resolve_page_file(root: Path, slug: str) -> Path | None:
+    """按 slug 在 pages_root 下查找文件（先查桶子目录，再 fallback 根目录）"""
+```
+
+**算法原则**：「拉丁化后的两字母」——中文用拼音前 2 字母、ASCII 直取前 2 字母数字、
+其他 Unicode 字符用 NFD 正规化后取 alpha 字符、无法拉丁化时 fallback 到 UTF-8 前 2 字节 hex。
+
+### 15.2 Registry `path` 字段
+
+`pages.json` 中每个条目**必须**包含 `path` 字段，表示页面文件在 `pages/` 目录下的相对路径：
+
+```json
+{
+  "刘备": { "type": "person", "label": "刘备", "path": "li/刘备.md" },
+  "About": { "type": "concept", "label": "About", "path": "ab/About.md" }
+}
+```
+
+- 未分桶 wiki（平铺目录）：`path` 等于 `"{slug}.md"`
+- `build_registry.py` 对所有页面自动输出 `path` 字段
+- `pages.lite.json` 同样包含 `path` 字段
+
+### 15.3 前端路径统一通过 `_pageFile()`
+
+禁止在前端 JS 中硬编码 `pages/${pid}.md`，统一使用 `util.js` 提供的工具函数：
+
+```javascript
+// util.js 导出
+export function _pageFile(pid, meta) {
+  return (meta && meta.path) || pid + '.md';
+}
+
+export function _historyBucket(page, registry) {
+  const p = registry?.pages?.[page]?.path;
+  if (!p) return null;
+  const idx = p.indexOf('/');
+  return idx > 0 ? p.slice(0, idx) : null;
+}
+```
+
+`_pageFile()` 在 `meta.path` 缺失时自动 fallback 到平铺路径，保证向前兼容。
+
+### 15.4 History 文件路径约定
+
+`history/<page>.jsonl` 的实际路径由 `page_bucket(page)` 决定：
+
+```
+写入：history/{bucket}/{page}.jsonl
+读取：从 registry path 提取 bucket，拼入路径
+```
+
+平铺 wiki（未分桶）：保持 `history/{page}.jsonl`，无需迁移。
+
+---
+
 *本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*
