@@ -22,3 +22,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/51
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+1. ✅ 新建 `wiki/scripts/page_utils.py`，含 `find_page_file()` 和 `iter_pages()` 两个函数
+2. ✅ accept-modified 落地：`page_utils.py` 头部加 `sys.path.insert` 使用说明；6 个 spec 均含 `sys.path.insert` 示例
+3. ✅ 更新 6 个 spec 文件（FIX6/FIX8/HKP33/HKP34/SCN14/QLT7），替换为 `find_page_file()` 调用，含 None 检查
+4. ✅ BIOS.spec.md Phase 1 新增 1-D 节，说明 `page_utils.py` 为标准工具，禁止直接拼接路径
+
+**Commit**: 1488254  
+**文件数**: 12 files changed, 154 insertions(+), 18 deletions(-)
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful（含 accept-modified 调整）
+
+对照 RFC Proposed change 全部 4 项实施完整：`page_utils.py` 创建、6 个 spec 更新、BIOS 更新均到位，accept-modified 调整方向（sys.path 说明）完全落实。
+
+**Issue #51**: 已关闭  
+**Status**: implemented
