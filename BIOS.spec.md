@@ -448,10 +448,19 @@ description: One-line description
 
 ### 3-C 创建 Contents 目录页
 
-- [ ] 创建 `docs/wiki/pages/Contents.md`（type=overview）：
-  - 按 Part 分组，每条目为 `[[ch01-introduction|Chapter 1: Introduction]]` 形式的 wikilink
-  - 包含前言、所有正文章节、附录、参考文献
-  - 作为全书导航的入口页
+TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`），type=overview，tab 层级缩进，PN 前缀编号，锚点链接。详见 RFC-aima-0027。
+
+- [ ] 执行 `generate_toc.py` 生成 TOC 页（需先完成 3-B 构建 section_anchor_map）：
+  ```bash
+  python3 wiki/scripts/generate_toc.py --pn-prefix <PN> --lang <lang>
+  # 可选：--parts-config parts.json 定义 Part 分组
+  # dry-run 预览：加 --dry-run
+  ```
+- [ ] 将 TOC id 加入 `local/config/home.js` PREFACE_IDS：
+  ```js
+  export const PREFACE_IDS = ['Front-Matter', 'TOC', 'Preface'];
+  ```
+- [ ] 访问 `#TOC`（或 `#目录` / `#目次`）确认目录页可渲染，所有链接可跳转
 
 ### 3-D 更新 home.js 接入章节导航
 
