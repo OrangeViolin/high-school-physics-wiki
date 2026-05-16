@@ -1,11 +1,28 @@
-# PRE1 Build Sentence Index — Local Override
-
-This file overrides `../PRE1-build-sentence-index.md` for this project.
+# PRE1 Build Sentence Index — memex Local Override
 
 ## Project-Specific Configuration
 
-{{adapt for your project: fill in paths, field names, and project-specific parameters}}
+memex 的章节文件位于 `wiki/public/pages/`（而非 ai-history 的 `site/wiki/pages/`）。
 
 ## Script Paths
 
-{{adapt for your project}}
+```bash
+# 全量构建
+python3 wiki/scripts/build_sentence_index.py \
+  --pages-dir wiki/public/pages \
+  --out-dir wiki/data/sentence_index
+
+# 单章调试（如 003 章）
+python3 wiki/scripts/build_sentence_index.py 003 \
+  --pages-dir wiki/public/pages \
+  --out-dir wiki/data/sentence_index
+```
+
+## 输出
+
+```text
+wiki/data/sentence_index/
+├── 001.jsonl
+├── 002.jsonl
+└── ...
+```
