@@ -12,8 +12,9 @@ build_sentence_index.py — ai-history 句子索引构建脚本（预处理原�
 表格行：{"sid": "014-013-r2", "pn": "014-013", "seq": 2, "type": "row", "text": "col1 | col2 | col3", "len": N}
 
 用法：
-  python3 wiki/scripts/build_sentence_index.py           # 全量
-  python3 wiki/scripts/build_sentence_index.py 003       # 只处理第3章
+  python3 wiki/scripts/build_sentence_index.py                      # 全量
+  python3 wiki/scripts/build_sentence_index.py 003                   # 只处理第3章
+  python3 wiki/scripts/build_sentence_index.py --pages-dir wiki/public/pages  # 自定义目录
 """
 
 import re
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHAPTER_DIR = ROOT / "site/wiki/pages"
+CHAPTER_DIR = ROOT / "site/wiki/pages"     # ai-history 默认值
 OUT_DIR = ROOT / "wiki/data/sentence_index"
 
 # [NNN-PPP] 段落标记
@@ -214,11 +215,24 @@ def parse_chapter(md_path: Path) -> list[dict]:
 
 
 def main():
-    specific = sys.argv[1] if len(sys.argv) > 1 else None
+    import argparse
+    parser = argparse.ArgumentParser(description="句子索引构建")
+    parser.add_argument("specific", nargs="?", help="指定章号（如 003）")
+    parser.add_argument("--pages-dir", help="章节文件目录（相对于 ROOT），默认 site/wiki/pages")
+    parser.add_argument("--out-dir", help="输出目录（相对于 ROOT），默认 wiki/data/sentence_index")
+    args = parser.parse_args()
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    specific = args.specific
+    pages_dir = (ROOT / args.pages_dir) if args.pages_dir else CHAPTER_DIR
+    out_dir = (ROOT / args.out_dir) if args.out_dir else OUT_DIR
 
-    chapters = sorted(CHAPTER_DIR.glob("第*章.md"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    chapters = sorted(pages_dir.glob("第*章.md"))
+    if not chapters:
+        print(f"❌ 未找到章节文件（{pages_dir} 下无 第*章.md）")
+        sys.exit(1)
+
     if specific:
         chapters = [p for p in chapters if specific in p.stem]
         if not chapters:
@@ -232,7 +246,7 @@ def main():
         if not m:
             continue
         n = int(m.group(1))
-        out = OUT_DIR / f"{n:03d}.jsonl"
+        out = out_dir / f"{n:03d}.jsonl"
         with open(out, 'w', encoding='utf-8') as f:
             for u in units:
                 f.write(json.dumps(u, ensure_ascii=False) + '\n')
@@ -240,7 +254,7 @@ def main():
         total += len(units)
 
     print(f"\n✅ 共 {len(chapters)} 章，{total} 个句子单元")
-    print(f"   输出：{OUT_DIR}/")
+    print(f"   输出：{out_dir}/")
 
 
 if __name__ == '__main__':
