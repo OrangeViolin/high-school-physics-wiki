@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `skills/atomic/PRJ7-build-dist.md`（新建）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/33
 
@@ -62,3 +62,12 @@ JS core.js 和插件版本化落地后，在此原子动作中补充对应验证
 2. 构建成功，无错误
 3. 验证检查全部通过
 4. 产物符合 `ref/spec/sys-asset-versioning.md` 规范
+
+---
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-17
+**Commits**:
+- baojie/memex@3fcdb3e34d0f32b62c22f00f3de8efafee9ead79: implement RFC-memex-0003

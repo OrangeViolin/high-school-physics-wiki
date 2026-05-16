@@ -22,3 +22,25 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/33
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 `skills/atomic/PRJ7-build-dist.md` | ✅ | frontmatter 完整，步骤与 RFC 一致 |
+
+**Commits**:
+- 3fcdb3e: implement RFC-memex-0003: 新增 PRJ7-build-dist 原子动作
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
