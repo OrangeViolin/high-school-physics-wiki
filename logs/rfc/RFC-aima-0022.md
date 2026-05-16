@@ -22,3 +22,30 @@
 **规范预检**: OK（Fix A 无需规范变更）
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/23
+
+---
+
+## ADM2 实施（2026-05-16）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| A1 | chapter/index.js 默认值 `'目录'` → `'_TOC_'` | ✅ | 语言无关通用约定 |
+| A2 | plugins.json 补充 TOC_PAGE_ID 声明 | ✅ | source + dist 同步更新 |
+| A3 | BIOS.spec.md 新增 chapter.config.js 步骤 | ✅ | 接 i18n.config.js 之后，按语言设值 |
+| A4 | aima wiki chapter.config.js | ✅ | TOC_PAGE_ID = 'TOC' |
+| B1-B4 | TOC.md 链接转换 | ⏳ | 待 RFC-0023 实现 |
+
+**Commits**:
+- `2124d0d`: implement RFC-aima-0022 Fix A (chapter 插件默认目录页 ID 改为 _TOC_)
+- `ba26533` (aima-docs): add chapter.config.js with TOC_PAGE_ID
+
+---
+
+## ADM3 Review（2026-05-16）
+
+**结论**: partial
+**差异说明**: Fix B 依 ADM1 决策延至 RFC-0023 后。
+**Issue 关闭**: 是
+**RFC Status 更新**: partial-implemented
