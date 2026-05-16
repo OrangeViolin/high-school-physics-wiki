@@ -1,4 +1,5 @@
-/* Category / type badges */
+/* Category / type badges — entity type badges on home/search/article pages
+   @used-by: js/core.js */
 .type-badge {
   display: inline-block;
   padding: .15em .5em;

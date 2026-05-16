@@ -1,4 +1,5 @@
-/* Special:AllPages */
+/* AllPages — page listing & filter layout
+   @used-by: js/core.js (renderAllPages) */
 .allpages-layout {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -27,6 +28,7 @@
 }
 .ap-type-select:focus { outline: none; border-color: var(--accent); }
 
+/* Facet filter sidebar — AllPages left filter panel */
 .facet-panel {
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -91,6 +93,7 @@
 .facet-label { flex: 1; }
 .facet-count { font-size: .8em; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
 
+/* Search & results — AllPages search box & results list */
 .allpages-search-row { margin-bottom: .8em; }
 .allpages-search {
   width: 100%;
@@ -137,6 +140,7 @@
 .res-tag { background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; }
 .res-empty { color: var(--fg-muted); padding: 1.5em 0; font-style: italic; list-style: none; }
 
+/* Pagination — pagination buttons */
 .pager { display: flex; gap: .3em; margin-top: 1em; flex-wrap: wrap; align-items: center; }
 .pager-btn {
   display: inline-block;

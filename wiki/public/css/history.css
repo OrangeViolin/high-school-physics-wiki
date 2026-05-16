@@ -1,8 +1,8 @@
-/* History */
+/* History — Special:History revision history @used-by: js/core.js */
 .history-list { list-style: none; padding: 0; }
 .history-list li { padding: .4em 0; border-bottom: 1px solid var(--border); font-family: var(--sans); font-size: .9em; }
 
-/* Stats */
+/* Stats — Special:Stats statistics panel @used-by: js/core.js */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -19,7 +19,7 @@
 .stat-box .stat-num { font-size: 2em; font-weight: 700; color: var(--accent); display: block; }
 .stat-box .stat-label { font-size: .82em; color: var(--fg-muted); font-family: var(--sans); }
 
-/* Backlinks */
+/* Backlinks — backlinks list at article bottom @used-by: js/core.js */
 .backlinks {
   margin-top: 2em; padding-top: .8em;
   border-top: 1px solid var(--border);

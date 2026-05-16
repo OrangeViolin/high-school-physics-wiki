@@ -1,4 +1,4 @@
-/* Entity cards */
+/* Featured entity cards — featured cards on home/category pages @used-by: js/core.js */
 .featured-card {
   background: #050d1a;
   border: 1px solid rgba(79,195,247,.3);

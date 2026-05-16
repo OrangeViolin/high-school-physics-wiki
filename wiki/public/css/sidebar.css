@@ -1,4 +1,4 @@
-/* Sidebar */
+/* Sidebar (right) — right sidebar infobox @used-by: js/core.js */
 .sidebar {
   font-family: var(--sans);
   font-size: .93em;
@@ -38,7 +38,7 @@
 .sidebar-portrait img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
 .sidebar-portrait figcaption { font-size: .8em; color: var(--fg-muted); text-align: center; margin-top: .3em; }
 
-/* Left TOC sidebar */
+/* Left TOC sidebar — left TOC sidebar @used-by: js/core.js */
 .toc-sidebar {
   font-family: var(--sans);
   font-size: 1em;
@@ -112,7 +112,7 @@
   font-style: italic;
 }
 
-/* TOC toggle button */
+/* TOC toggle button — TOC collapse toggle @used-by: js/core.js */
 .toc-toggle {
   display: inline-flex;
   align-items: center;

@@ -1,4 +1,4 @@
-/* Source view */
+/* Source view — Special:Source view @used-by: js/core.js */
 .src-pre {
   white-space: pre-wrap !important;
   word-break: break-word !important;
@@ -16,12 +16,12 @@
   word-break: break-word !important;
   word-wrap: break-word !important;
 }
-/* frontmatter 块：顶部边框加色区分 */
+/* Frontmatter border — frontmatter block top border color @used-by: js/core.js */
 .src-pre.src-fm {
   border-top: 3px solid #6e9ef5;
   margin-bottom: .25em;
 }
-/* ::: 容器语法行高亮 */
+/* Container syntax — ::: container syntax highlighting @used-by: js/core.js */
 .src-container-fence {
   color: #e3b341;
   font-weight: 600;

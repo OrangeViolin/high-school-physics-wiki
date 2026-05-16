@@ -1,4 +1,4 @@
-/* Home page */
+/* Home page hero — homepage hero banner & title @used-by: js/core.js */
 body.is-home .page { padding: 0; margin-top: 0; }
 body.is-home .wiki-home { max-width: none; margin: 0; }
 
@@ -97,13 +97,16 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
   backdrop-filter: blur(8px);
 }
 
+/* Home page body — homepage body layout @used-by: js/core.js */
 .home-body {
   max-width: none;
   margin: 0;
   padding: 1.8em clamp(1.2em, 7vw, 7em) 0;
 }
 
-/* Home page wrapper */
+/* Search results dropdown — search suggestions dropdown @used-by: js/core.js */
+
+/* Home page wrapper @used-by: js/core.js */
 .wiki-home {
   max-width: 960px;
   margin: 0 auto;
@@ -175,6 +178,7 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
 .fts-hl   { background: rgba(0,255,65,.2); color: #00ff41; padding: 0 2px; border-radius: 2px; }
 .fts-all a { display: block; padding: .5em .9em; font-size: .85em; color: rgba(0,255,65,.7); text-decoration: none; border-top: 1px solid rgba(0,255,65,.1); }
 .fts-all a:hover { background: rgba(0,255,65,.06); }
+/* Recent changes — homepage recent changes list @used-by: js/core.js */
 .home-recent {
   margin: 1.5em 0 1em;
   padding: 1em 1.2em;
@@ -237,7 +241,7 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
   opacity: .6;
 }
 
-/* Books section */
+/* Books section — homepage book cards @used-by: js/core.js */
 .home-books {
   margin: 1.4em 0 .8em;
 }
@@ -306,7 +310,7 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
 .bc-chap--pre, .bc-chap--app { color: #8a9a70; }
 .bc-chap--pre:hover, .bc-chap--app:hover { color: #c0d090; }
 
-/* 首页精选分节标题 */
+/* Home section header & featured grid — homepage featured section @used-by: js/core.js */
 .home-section-header {
   display: flex;
   align-items: baseline;
@@ -331,7 +335,7 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
   letter-spacing: .02em;
 }
 
-/* Featured grid */
+/* Featured grid — featured card grid @used-by: js/core.js */
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

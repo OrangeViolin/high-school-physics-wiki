@@ -1,4 +1,6 @@
 :root {
+  /* Design tokens — global design tokens (dark theme)
+     @used-by: global design tokens (dark theme) */
   --fg: #f0f6ff;
   --fg-muted: #b8cce0;
   --bg: #050d1a;
@@ -16,6 +18,7 @@
   --bg-stripe: #070e1c;
 }
 
+/* Reset & body — global reset & base typography */
 * { box-sizing: border-box; }
 
 body {
@@ -27,6 +30,7 @@ body {
   font-size: 16px;
 }
 
+/* Top navigation bar — top nav bar @used-by: js/core.js */
 .topnav {
   background: var(--bg-nav);
   border-bottom: 1px solid var(--border);
@@ -49,6 +53,7 @@ body {
 .topnav .spacer { flex: 1; }
 .topnav-btn { background: none; border: none; cursor: pointer; font-size: inherit; font-family: inherit; padding: 0; color: inherit; }
 .topnav-btn.active { color: var(--accent); }
+/* Settings panel — reading settings panel @used-by: index.html + js/core.js */
 .settings-wrap { position: relative; }
 .settings-panel { position: absolute; top: calc(100% + 6px); right: 0; background: var(--bg-nav); border: 1px solid var(--border); border-radius: 4px; padding: .6em .9em; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.4); z-index: 100; min-width: 160px; }
 .setting-item { display: flex; align-items: center; gap: .5em; font-family: var(--sans); font-size: .88em; color: var(--fg); cursor: pointer; padding: .25em 0; user-select: none; }
@@ -70,6 +75,7 @@ body.is-home .topnav-search { display: none; }
 .topnav-link { color: var(--fg-muted); text-decoration: none; white-space: nowrap; }
 .topnav-link:hover { color: var(--accent); }
 
+/* Page layout — 3-column article page layout @used-by: js/core.js */
 .page {
   max-width: 1440px;
   margin: 2em auto;
@@ -101,6 +107,7 @@ article {
   padding-left: 0;
 }
 
+/* Article headings — h1-h4 heading hierarchy & colors @used-by: js/core.js */
 article h1 {
   font-size: 2em;
   margin-top: 0;
@@ -158,11 +165,13 @@ article p { margin: .75em 0; }
 article ul, article ol { padding-left: 1.8em; margin: .5em 0; }
 article li { margin: .25em 0; }
 
+/* Wikilinks — wikilink styles @used-by: js/core.js */
 article a { color: var(--link); text-decoration: none; }
 article a:hover { text-decoration: underline; }
 article a.wikilink.broken { color: var(--link-broken); }
 article a.wikilink.self { color: var(--fg-muted); cursor: default; pointer-events: none; }
 
+/* Tags — entity tags @used-by: js/core.js */
 .entity-tags { text-align: left; margin-top: .5em; }
 footer .entity-tags { text-align: center; }
 .tag-label { font-weight: 700; color: var(--fg-muted); font-size: .85em; font-family: var(--sans); }
@@ -171,6 +180,7 @@ footer .entity-tags { text-align: center; }
 .infobox a:hover { text-decoration: underline; }
 .infobox a.wikilink.broken { color: var(--link-broken); }
 
+/* Blockquote — blockquote @used-by: js/core.js */
 article blockquote {
   margin: 1em 0;
   padding: .5em 1em;
@@ -181,6 +191,7 @@ article blockquote {
 }
 article blockquote p { margin: .3em 0; }
 
+/* Code & pre — inline code & code blocks @used-by: js/core.js */
 article code {
   background: var(--bg-code);
   border: 1px solid var(--border);
@@ -197,6 +208,7 @@ article pre code {
   line-height: 1.5;
 }
 
+/* Tables — article tables @used-by: js/core.js */
 article table {
   border-collapse: collapse;
   width: 100%;
@@ -215,6 +227,7 @@ article hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
 
 article img { max-width: 100%; border-radius: 4px; }
 
+/* See also — see-also section at article bottom @used-by: js/core.js */
 .seealso-block {
   margin: .8em 0;
   padding: .4em .8em;

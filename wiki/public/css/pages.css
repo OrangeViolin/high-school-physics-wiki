@@ -1,10 +1,10 @@
-/* Special pages */
+/* Special pages — special pages general @used-by: js/core.js */
 .special-page h1 { color: var(--accent); }
 .page-list { list-style: none; padding: 0; columns: 2; }
 .page-list li { padding: .2em 0; }
 @media (max-width: 700px) { .page-list { columns: 1; } }
 
-/* Category page */
+/* Category page — category page card grid @used-by: js/core.js */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -21,7 +21,7 @@
 .category-card a:hover { text-decoration: underline; }
 .category-card .card-type { font-size: .75em; color: var(--fg-muted); }
 
-/* Recent */
+/* Recent changes table — Special:Recent changes table @used-by: js/core.js */
 .recent-list { list-style: none; padding: 0; }
 .recent-list li { padding: .4em 0; border-bottom: 1px solid var(--border); font-family: var(--sans); font-size: .92em; }
 .recent-ts { color: var(--fg-muted); font-size: .82em; }
@@ -42,7 +42,7 @@ table.recent-changes td { padding: .45em .6em; border-bottom: 1px solid var(--bo
 .rc-summary { max-width: 28em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-muted); font-size: .85em; }
 .rc-rev    { white-space: nowrap; font-size: .82em; color: var(--fg-muted); }
 
-/* Redirect notice */
+/* Redirect notice — redirect notice bar @used-by: js/core.js */
 .redirect-notice {
   background: var(--bg-box);
   border: 1px solid var(--border);
@@ -56,11 +56,11 @@ table.recent-changes td { padding: .45em .6em; border-bottom: 1px solid var(--bo
 .redirect-notice a { color: var(--link); }
 .redirect-arrow { margin-right: .4em; color: var(--accent); }
 
-/* Error */
+/* Error & loading — status indicators @used-by: js/core.js */
 .error { color: var(--link-broken); }
 .loading { color: var(--fg-muted); font-style: italic; }
 
-/* Footer */
+/* Footer — page footer @used-by: js/core.js */
 footer {
   max-width: 1440px;
   margin: 3em auto 1.5em;

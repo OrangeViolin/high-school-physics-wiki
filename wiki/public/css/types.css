@@ -1,4 +1,4 @@
-/* Type accent palette — AI history */
+/* Card type accent palette — card type accent colors @used-by: js/core.js */
 .card-t-person       { --card-accent: #4fc3f7; }
 .card-t-concept      { --card-accent: #29b6f6; }
 .card-t-event        { --card-accent: #26c6da; }
@@ -9,7 +9,7 @@
 .card-t-overview     { --card-accent: #26c6da; }
 .card-t-list         { --card-accent: #455a64; }
 
-/* Article left-border accent per type */
+/* Article left-border accent per type — article type left-border colors @used-by: js/core.js */
 article[data-type="person"]       { border-left: 3px solid #4fc3f7; padding-left: 1em; }
 article[data-type="concept"]      { border-left: 3px solid #29b6f6; padding-left: 1em; }
 article[data-type="event"]        { border-left: 3px solid #26c6da; padding-left: 1em; }

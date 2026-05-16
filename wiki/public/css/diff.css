@@ -1,4 +1,4 @@
-/* Diff view */
+/* Diff view — Special:Diff diff comparison @used-by: js/core.js */
 .diff-meta {
   background: var(--bg-box);
   padding: .8em 1em;
@@ -43,7 +43,7 @@
 .diff-del .diff-char  { background: #5c1c1c; color: #c98b8b; border-radius: 2px; padding: 0 1px; }
 .sep { color: var(--border); margin: 0 .4em; }
 
-/* ── year-nav ───────────────────────────────────────────────────── */
+/* Year nav — timeline year navigation @used-by: js/core.js */
 .year-nav {
   margin-top: 2em;
   padding-top: 1em;

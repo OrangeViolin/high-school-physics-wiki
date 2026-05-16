@@ -1,4 +1,4 @@
-/* Chapter prev/next nav */
+/* Chapter prev/next nav — chapter prev/next nav @used-by: js/core.js */
 .chapnav {
   display: flex;
   align-items: center;
@@ -19,7 +19,7 @@
 .chapnav-toc { color: var(--fg-muted) !important; font-size: .85em; border: 1px solid var(--border); }
 .chapnav-toc:hover { background: var(--bg-box); color: var(--fg) !important; }
 
-/* Reading progress bar */
+/* Reading progress bar — article reading progress bar @used-by: js/core.js */
 .reading-progress {
   position: fixed;
   top: 0;
