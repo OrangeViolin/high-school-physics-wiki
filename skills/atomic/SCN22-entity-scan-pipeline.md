@@ -72,7 +72,7 @@ def scan_existing_links(pages_root):
 def scan_chapter_frequency(pages_root, existing, min_freq=3):
     """从章节页面提取高频词作为候选补充"""
     freq = Counter()
-    for f in sorted(pages_root.glob('*.md')):
+    for f in sorted(pages_root.rglob('*.md')):
         if not is_chapter_file(f):  # 只扫章节页
             continue
         text = f.read_text(encoding='utf-8')

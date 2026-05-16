@@ -32,10 +32,10 @@ origin: ai-history PN分配前预处理工作记录第四轮；2026-05 实践（
 
 ```bash
 # 检查 MD 文件中的脚注引用标记
-grep -c '<sup>' docs/wiki/pages/*.md | grep -v ':0'
-grep -c '①\|②\|③' docs/wiki/pages/*.md | grep -v ':0'
+find docs/wiki/pages -name '*.md' | xargs grep -c '<sup>' | grep -v ':0'
+find docs/wiki/pages -name '*.md' | xargs grep -c '①\|②\|③' | grep -v ':0'
 # Markdown 标准脚注
-grep -c '\[\^' docs/wiki/pages/*.md | grep -v ':0'
+find docs/wiki/pages -name '*.md' | xargs grep -c '\[\^' | grep -v ':0'
 ```
 
 若无任何引用标记，书中无脚注，跳过本步骤。
@@ -57,7 +57,7 @@ def count_footnote_defs(pages_dir: str) -> dict:
         r'^——+$',                    # 分隔线（脚注区开始标志）
     ]
     combined = '|'.join(f'({p})' for p in patterns)
-    for md_file in Path(pages_dir).glob('*.md'):
+    for md_file in Path(pages_dir).rglob('*.md'):
         text = md_file.read_text()
         defs = len(re.findall(combined, text, re.MULTILINE))
         refs = len(re.findall(r'<sup>\d+</sup>|①|②|③|\[\^\d+\]', text))
@@ -116,7 +116,7 @@ def find_missing_footnotes(md_counts: dict, txt_counts: dict) -> list:
 # 再次统计，确认脚注引用数与定义数一致
 python3 -c "
 import re; from pathlib import Path
-for f in Path('docs/wiki/pages').glob('*.md'):
+for f in Path('docs/wiki/pages').rglob('*.md'):
     t = f.read_text()
     refs = len(re.findall(r'<sup>\d+</sup>|①|②|③', t))
     defs = t.count('> ①') + t.count('> ②') + t.count('[^')

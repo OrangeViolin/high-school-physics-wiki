@@ -44,7 +44,7 @@ def count_long_paragraphs(path, threshold=300):
 # 扫描所有章节页面
 chapter_dir = pathlib.Path('wiki/public/pages')
 results = []
-for f in sorted(chapter_dir.glob('第???.md')):
+for f in sorted(chapter_dir.rglob('第???.md')):
     lp = count_long_paragraphs(f, 300)
     if lp:
         results.append((f.name, len(lp)))

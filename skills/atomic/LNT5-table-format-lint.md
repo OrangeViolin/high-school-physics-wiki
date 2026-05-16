@@ -89,7 +89,7 @@ python3 wiki/scripts/fmt_md_tables.py file.md
 python3 wiki/scripts/fmt_md_tables.py file.md --dry-run
 
 # 批量格式化整个页面目录
-python3 wiki/scripts/fmt_md_tables.py docs/wiki/pages/*.md
+find docs/wiki/pages -name "*.md" | xargs python3 wiki/scripts/fmt_md_tables.py
 ```
 
 ## WU 说明

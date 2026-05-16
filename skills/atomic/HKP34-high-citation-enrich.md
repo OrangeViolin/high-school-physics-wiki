@@ -46,7 +46,7 @@ citation_count = {slug: len(links) for slug, links in backlinks.items()}
 # 方法二：扫描所有页面中的 [[wikilink]] 统计
 pages_dir = pathlib.Path('wiki/public/pages')
 link_count = {}
-for f in pages_dir.glob('*.md'):
+for f in pages_dir.rglob('*.md'):
     for match in re.finditer(r'\[\[([^\]|]+)', f.read_text()):
         target = match.group(1)
         link_count[target] = link_count.get(target, 0) + 1

@@ -91,7 +91,7 @@ import re, pathlib
 
 def scan_violations(pages_dir='wiki/public/pages'):
     results = []
-    for f in pathlib.Path(pages_dir).glob('*.md'):
+    for f in pathlib.Path(pages_dir).rglob('*.md'):
         text = f.read_text()
         dash_count = 0
         long_paras = 0

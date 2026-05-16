@@ -42,7 +42,7 @@ import pathlib, re
 pages = pathlib.Path('wiki/public/pages')
 pattern = re.compile(r'^>\s*（\d{3}-\d{3}(?:/\d{3})?）\s*$', re.MULTILINE)
 orphan_pages = []
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     text = f.read_text()
     matches = pattern.findall(text)
     if matches:
@@ -66,7 +66,7 @@ fix_pattern = re.compile(
     re.MULTILINE
 )
 
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     text = f.read_text()
     if not fix_pattern.search(text):
         continue
@@ -87,7 +87,7 @@ for f in pages.glob('*.md'):
 python3 -c "
 import pathlib, re
 p = re.compile(r'^> *（\d{3}', re.MULTILINE)
-for f in pathlib.Path('wiki/public/pages').glob('*.md'):
+for f in pathlib.Path('wiki/public/pages').rglob('*.md'):
     m = p.search(f.read_text())
     if m: print(f.name, m.group())
 " | head -20

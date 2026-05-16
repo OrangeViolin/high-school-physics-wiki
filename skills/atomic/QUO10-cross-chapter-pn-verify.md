@@ -50,7 +50,7 @@ pn_pattern = re.compile(r'（(\d{3}-\d{3})）')  # 按项目PN格式调整
 quote_pattern = re.compile(r'^> (.+)$', re.MULTILINE)
 
 records = []
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     text = f.read_text()
     # 找每个blockquote块及其紧跟的PN
     blocks = re.split(r'\n(?!> )', text)

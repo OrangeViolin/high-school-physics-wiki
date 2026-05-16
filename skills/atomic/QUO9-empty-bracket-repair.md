@@ -46,7 +46,7 @@ empty_bracket_patterns = [
 ]
 
 hits = {}
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     text = f.read_text()
     found = []
     for pat in empty_bracket_patterns:
@@ -85,7 +85,7 @@ python3 -c "
 import pathlib, re
 pages = pathlib.Path('wiki/public/pages')
 pats = [re.compile(p) for p in ['《》','「」','『』']]
-total = sum(len(p.findall(f.read_text())) for f in pages.glob('*.md') for p in pats)
+total = sum(len(p.findall(f.read_text())) for f in pages.rglob('*.md') for p in pats)
 print(f'残留空括号: {total} 处')
 "
 ```

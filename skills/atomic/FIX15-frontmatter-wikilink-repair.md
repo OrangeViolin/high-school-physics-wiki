@@ -74,7 +74,7 @@ def fix_frontmatter_wikilinks(content: str) -> tuple[str, int]:
 def scan_all_pages(pages_dir: str, dry_run: bool = True) -> dict:
     report = {'total': 0, 'contaminated': 0, 'fixed': 0}
     
-    for page_file in pathlib.Path(pages_dir).glob('*.md'):
+    for page_file in pathlib.Path(pages_dir).rglob('*.md'):
         content = page_file.read_text()
         report['total'] += 1
         

@@ -46,7 +46,7 @@ import pathlib, re
 pages = pathlib.Path('wiki/public/pages')
 pattern = re.compile(r'(?:[^\n→]{0,30}→[^\n→]{0,30}){2,}|(?:——[^\n—]{5,30}){3,}')
 found = []
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     text = f.read_text()
     if pattern.search(text):
         found.append(f.name)

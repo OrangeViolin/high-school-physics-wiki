@@ -107,7 +107,7 @@ grep -r '\]\(\.\.\/entities\/' wiki/public/pages/ | wc -l  # 应为 0
 python3 -c "
 import re, pathlib
 count = sum(len(re.findall(r'\[\[', p.read_text())) 
-            for p in pathlib.Path('wiki/public/pages').glob('*.md'))
+            for p in pathlib.Path('wiki/public/pages').rglob('*.md'))
 print(f'wikilink 总数: {count}')
 "
 

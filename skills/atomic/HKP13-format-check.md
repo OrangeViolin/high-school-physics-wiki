@@ -27,7 +27,7 @@ scope: general
 ```python
 from pathlib import Path
 PAGES = Path("wiki/public/pages")
-for f in sorted(PAGES.glob("*.md")):
+for f in sorted(PAGES.rglob("*.md")):
     text = f.read_text(encoding="utf-8")
     has_fm = text.startswith("---")
     if not has_fm:

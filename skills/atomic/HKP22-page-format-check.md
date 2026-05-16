@@ -24,7 +24,7 @@ priority: H-P1（每11轮）
 from pathlib import Path
 PAGES = Path("wiki/public/pages")
 no_fm, no_h1 = [], []
-for f in sorted(PAGES.glob("*.md")):
+for f in sorted(PAGES.rglob("*.md")):
     text = f.read_text(encoding="utf-8")
     has_fm = text.startswith("---")
     body = text[text.find("---", 3)+3:] if has_fm else text

@@ -52,7 +52,7 @@ for slug, info in pages_data['pages'].items():
 # 扫描：[[X]]后跟Y，检查 X+Y 或 X+Y前缀 是否是已有词条
 link_pattern = re.compile(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\](\w+)')
 candidates = []
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     for m in link_pattern.finditer(f.read_text()):
         link_text = m.group(1)
         suffix = m.group(2)

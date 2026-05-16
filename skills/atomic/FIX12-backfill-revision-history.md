@@ -88,7 +88,7 @@ def backfill_all(pages_dir: str, history_dir: str, recent_dir: str,
                  dry_run: bool = False) -> dict:
     report = {'total_pages': 0, 'backfilled': 0, 'total_entries': 0}
     
-    for page_file in pathlib.Path(pages_dir).glob('*.md'):
+    for page_file in pathlib.Path(pages_dir).rglob('*.md'):
         slug = page_file.stem
         report['total_pages'] += 1
         

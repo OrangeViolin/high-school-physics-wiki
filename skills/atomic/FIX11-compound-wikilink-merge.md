@@ -95,7 +95,7 @@ def detect_place_office_pattern(content: str, pages_set: set) -> list:
 
 def scan_all_compound_errors(pages_dir: str, pages_set: set) -> dict:
     report = {'total': 0, 'files': []}
-    for f in pathlib.Path(pages_dir).glob('*.md'):
+    for f in pathlib.Path(pages_dir).rglob('*.md'):
         content = f.read_text()
         _, count = merge_compound_wikilinks(content, pages_set)
         if count > 0:

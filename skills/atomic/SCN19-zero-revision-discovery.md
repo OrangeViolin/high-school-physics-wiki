@@ -21,7 +21,7 @@ priority: D-P2
 
 1. **扫描页面文件**：列出 `wiki/public/pages/` 下所有页面
    ```bash
-   ls wiki/public/pages/*.md | xargs -I{} basename {} .md | sort > /tmp/all_pages.txt
+   find wiki/public/pages -name "*.md" | xargs -I{} basename {} .md | sort > /tmp/all_pages.txt
    ```
 2. **检查 revision 记录**：检查 revision 目录和 recent 日志
    ```bash

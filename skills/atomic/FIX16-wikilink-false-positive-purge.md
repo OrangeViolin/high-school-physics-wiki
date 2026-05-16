@@ -70,7 +70,7 @@ def purge_false_positives(pages_dir: str, pages_json: dict,
             r'\[\[' + re.escape(pattern) + r'(?:\|[^\]]*)?\]\]'
         )
         
-        for page_file in pathlib.Path(pages_dir).glob('*.md'):
+        for page_file in pathlib.Path(pages_dir).rglob('*.md'):
             content = page_file.read_text()
             
             new_content, count = EXACT_LINK.subn(

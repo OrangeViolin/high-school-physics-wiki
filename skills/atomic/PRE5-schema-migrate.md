@@ -35,7 +35,7 @@ import pathlib, re
 pages = pathlib.Path('wiki/public/pages')
 old_pattern = re.compile(r'OLD_FORMAT_REGEX')
 hits = {}
-for f in pages.glob('*.md'):
+for f in pages.rglob('*.md'):
     text = f.read_text()
     matches = old_pattern.findall(text)
     if matches:
@@ -105,7 +105,7 @@ import pathlib, re
 pages = pathlib.Path('wiki/public/pages')
 old_pattern = re.compile(r'OLD_FORMAT_REGEX')
 remaining = [(f.stem, old_pattern.findall(f.read_text())) 
-             for f in pages.glob('*.md') 
+             for f in pages.rglob('*.md') 
              if old_pattern.search(f.read_text())]
 print(f'残留旧格式: {sum(len(m) for _, m in remaining)} 处')
 for slug, matches in remaining[:10]:

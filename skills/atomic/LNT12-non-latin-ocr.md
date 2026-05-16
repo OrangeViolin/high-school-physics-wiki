@@ -30,7 +30,7 @@ origin: ai-history PN分配前预处理工作记录第十轮（俄文OCR校对29
 # 扫描 MD 文件中的非 ASCII 非中文字符
 python3 -c "
 import re, pathlib
-files = list(pathlib.Path('docs/wiki/pages').glob('*.md'))
+files = list(pathlib.Path('docs/wiki/pages').rglob('*.md'))
 for f in files:
     text = f.read_text()
     # 俄文 Cyrillic (U+0400–U+04FF)
@@ -50,7 +50,7 @@ for f in files:
 
 ```bash
 # 找出包含俄文的段落（以页码或章节文件名输出）
-grep -n $'[Ѐ-ӿ]' docs/wiki/pages/*.md
+find docs/wiki/pages -name '*.md' | xargs grep -n $'[Ѐ-ӿ]'
 ```
 
 记录每处的：文件名、行号、内容类型（标题/正文段落/引注/参考文献条目）。

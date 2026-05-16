@@ -34,7 +34,7 @@ from pathlib import Path
 def list_image_refs(pages_dir: str) -> list[dict]:
     """列出所有 :::image 块及对应图片路径"""
     refs = []
-    for md_file in Path(pages_dir).glob('*.md'):
+    for md_file in Path(pages_dir).rglob('*.md'):
         text = md_file.read_text()
         for m in re.finditer(r':::image[^\n]*fig="([^"]+)"[^\n]*', text):
             refs.append({

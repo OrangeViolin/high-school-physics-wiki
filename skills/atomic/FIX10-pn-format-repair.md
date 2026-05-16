@@ -70,7 +70,7 @@ def fix_pn_formats(content: str) -> tuple[str, int]:
 
 def scan_and_fix_all(pages_dir: str = 'wiki/public/pages') -> dict:
     report = {'total_files': 0, 'fixed_files': 0, 'total_fixes': 0}
-    for page_file in pathlib.Path(pages_dir).glob('*.md'):
+    for page_file in pathlib.Path(pages_dir).rglob('*.md'):
         content = page_file.read_text()
         fixed, count = fix_pn_formats(content)
         if count > 0:
