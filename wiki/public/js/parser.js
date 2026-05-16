@@ -66,6 +66,9 @@ export async function parseMarkdown(core, mdText, ctx = {}) {
   // 占位符保护 wikilink
   const { protectedText, tokens } = protectWikilinks(body);
 
+  // 制表符 → &emsp;（TOC 缩进、源格式保留等场景）
+  protectedText = protectedText.replace(/\t/g, '&emsp;');
+
   // MD → HTML
   let html = core.md.render(protectedText);
 
