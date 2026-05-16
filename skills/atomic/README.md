@@ -48,6 +48,7 @@
 | RUL | **R**u**l**e | 1 | 规则积累 |
 | SAF | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
 | SCN | **Sc**a**n** | 20 | 扫描发现（SCN1-20） |
+| SRH | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | STC | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 
 ## scope 字段
@@ -481,6 +482,12 @@
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | SAF1-project-safety-settings | 5 | 新项目安全配置（deny 列表 / Git 安全 / 文件保护） | general | [shiji-kb] |
+
+### SRH · 搜索索引构建
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| SRH1-build-fts-index | 5 | 全文索引构建（章节页面 → fts-index.json） | general | [honglou, tongjian, shiji-kb] |
 
 ### SCN · 扫描发现
 
