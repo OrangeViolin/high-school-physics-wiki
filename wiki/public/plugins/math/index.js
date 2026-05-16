@@ -40,11 +40,21 @@ function renderTeX(tex, display) {
 
 export default {
   name: PLUGIN_NAME,
-  version: '2.0.0',
+  version: '2.1.0',
   description: 'KaTeX 数学公式渲染（\\(...\\) 行内，\\[...\\] 块级）',
 
   async init(core) {
     await loadKaTeX();
+
+    // onBeforeRender: 将非行首 $...$ 内的 \\ 翻倍为 \\\\，
+    // 避免 markdown-it 将生成的 inline HTML 中 \\ 转义为 \
+    core.hooks.onBeforeRender.add((body) => {
+      return body.replace(/(?<![\\$])\$(?!\$)([\s\S]*?)(?<!\\)\$/g, (match, tex, offset) => {
+        if (!/\\\\/.test(tex)) return match;
+        if (offset === 0 || body[offset - 1] === '\n') return match;
+        return '$' + tex.replace(/\\\\/g, '\\\\\\\\') + '$';
+      });
+    });
 
     core.hooks.onAfterRender.add((html) => {
       if (!window.katex) return html;
