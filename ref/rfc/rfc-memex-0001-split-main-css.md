@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex
 - **Target**: `wiki/public/css/main.css` → 多模块文件; `wiki/scripts/dist_build.sh`
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/29
 
@@ -92,3 +92,9 @@ npx esbuild "$PUBLIC_DIR/css/main.css" \
 | index.html | 零改动 |
 | dist_build.sh | `cp` 替换为 esbuild bundle 命令 |
 | 所有子 wiki | 通过 CDN dist 使用，不受拆分影响 |
+
+## Implementation
+
+- **日期**: 2026-05-17
+- **commit**: `82ad6f9` — 拆分 main.css 为 13 个模块文件，dist 构建改用 esbuild bundle
+- **ADM3 结论**: faithful

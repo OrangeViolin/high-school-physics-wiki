@@ -22,3 +22,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/29
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | main.css 改为 @import 入口 | ✅ | 13 行 @import，原内容清空 |
+| 2 | 13 个模块文件拆分 | ✅ | base/sidebar/badges/pages/home/source/history/nav/quality/entity/types/allpages/diff.css |
+| 3 | index.html 零改动 | ✅ | 未触碰 |
+| 4 | dist_build.sh: cp → esbuild bundle + minify | ✅ | `--bundle --minify` |
+
+**Commits**:
+- `82ad6f9`: implement RFC-memex-0001: 拆分 main.css 为 13 个模块文件，dist 构建改用 esbuild bundle
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无偏差，全部 4 项 RFC 要求完整落地。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
