@@ -65,7 +65,14 @@ export default {
         return `\x02CODE${codeStore.length - 1}\x03`;
       });
 
-      // 3. 数学提取（原有逻辑，现在不会碰到代码内容）
+      // 2.5 保护 wikilink [[...]]，防止内部 $ 被误认为公式（RFC-0032 $ 格式引入）
+      const wikiStore = [];
+      body = body.replace(/\[\[[^\]]*\]\]/g, (m) => {
+        wikiStore.push(m);
+        return `\x02WIKI${wikiStore.length - 1}\x03`;
+      });
+
+      // 3. 数学提取（现在不会碰到代码和 wikilink 内容）
       const placeholder = (tex, display) => {
         // 同时移除 math 内部的 PN 标记 [NNN-PPP]（有时因段落分割被误插入）
         store.push({ tex: tex.trim().replace(/\[\w+-\d+\]/g, ''), display });
@@ -84,7 +91,10 @@ export default {
       // 行内 \(...\)
       body = body.replace(/\\\(([\s\S]*?)\\\)/g, (_, tex) => placeholder(tex, false));
 
-      // 4. 还原代码占位符（数学占位符保留，供 onAfterRender 处理）
+      // 4. 先还原 wikilink 占位符（避免 CODE 还原时误处理）
+      body = body.replace(/\x02WIKI(\d+)\x03/g, (_, i) => wikiStore[+i]);
+
+      // 5. 还原代码占位符（数学占位符保留，供 onAfterRender 处理）
       body = body.replace(/\x02CODE(\d+)\x03/g, (_, i) => codeStore[+i]);
 
       _mathStores.set(pid, store);
