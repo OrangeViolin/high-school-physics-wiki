@@ -55,13 +55,13 @@ export default {
 
       // 1. 保护 fenced code block（先处理，防止 inline 正则分片吃掉）
       body = body.replace(/`{3,}[\s\S]*?`{3,}/g, (m) => {
-        codeStore.push(m);
+        codeStore.push(m.replace(/\\([\\`*_\[\]()#+\-.!|{}])/g, '$1'));
         return `\x02CODE${codeStore.length - 1}\x03`;
       });
 
       // 2. 保护 inline code span（支持多重反引号）
       body = body.replace(/`+[^`]*`+/g, (m) => {
-        codeStore.push(m);
+        codeStore.push(m.replace(/\\([\\`*_\[\]()#+\-.!|{}])/g, '$1'));
         return `\x02CODE${codeStore.length - 1}\x03`;
       });
 
