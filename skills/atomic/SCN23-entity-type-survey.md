@@ -26,11 +26,11 @@ priority: R-P0
 对全部章节按以下策略采样，累计覆盖 ≥30% 的页面数：
 
 ```bash
-# 列出所有 chapter 页面
-ls wiki/public/pages/*.md | xargs grep -l "^type: chapter" | wc -l
+# 列出所有 chapter 页面（find 支持分桶子目录）
+find wiki/public/pages -name "*.md" | xargs grep -l "^type: chapter" | wc -l
 
 # 按章节顺序抽取头/中/尾各 ~10%
-ls wiki/public/pages/*.md | xargs grep -l "^type: chapter" | sort | \
+find wiki/public/pages -name "*.md" | xargs grep -l "^type: chapter" | sort | \
   awk 'NR==1,NR==int(NR*0.1) || NR==int(NR*0.45),NR==int(NR*0.55) || NR>=int(NR*0.9)'
 ```
 
