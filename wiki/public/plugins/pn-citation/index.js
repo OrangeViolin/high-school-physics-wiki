@@ -15,7 +15,7 @@
 const PLUGIN_NAME = 'pn-citation';
 
 // 匹配段落开头的 PN 标签，如 [001-006] 或 [P03-002]
-const RE_PN_TAG = /<p>\[((?:P0[1-9]|\d{3})-\d{3,4})\]\s*/g;
+const RE_PN_TAG = /<p>\[((?:P0[1-9]|\d{3})-\d{3,4})\]([ \t\r\n\f]*)/g;
 
 // 匹配引文写法 （001-006）或（P03-002）（全角括号）
 const RE_CITATION_PLAIN = /（((?:P0[1-9]|\d{3}))-(\d{3,4})）/g;
@@ -24,7 +24,7 @@ const RE_CITATION_PLAIN = /（((?:P0[1-9]|\d{3}))-(\d{3,4})）/g;
 const RE_CITATION_WIKILINK = /（<a\s[^>]*class="wikilink[^"]*"[^>]*>((?:P0[1-9]|\d{3}))-(\d{3,4})<\/a>）/g;
 
 function expandAnchors(html) {
-  return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span> ');
+  return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span>$2');
 }
 
 function expandCitations(html, chapterMap, core) {

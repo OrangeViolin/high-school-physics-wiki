@@ -64,7 +64,7 @@ export async function parseMarkdown(core, mdText, ctx = {}) {
   body = body.replace(/\\\(([\s\S]*?)\\\)/g, (_, tex) => `<span class="math-inline">${tex.trim()}</span>`);
 
   // 占位符保护 wikilink
-  const { protectedText, tokens } = protectWikilinks(body);
+  let { protectedText, tokens } = protectWikilinks(body);
 
   // 制表符 → &emsp;（TOC 缩进、源格式保留等场景）
   protectedText = protectedText.replace(/\t/g, '&emsp;');
