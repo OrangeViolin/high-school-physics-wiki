@@ -419,6 +419,10 @@ description: One-line description
 - [ ] `lint_list_spacing.py` — 补全列表标记后缺失的空格（`1.Item` → `1. Item`）
 - [ ] `normalize_xhtml_links.py` — epub 跨章节 xhtml 链接 → wiki 内链
   （`[Chapter 15](#Chapter15-00.xhtml)` → `[[Chapter-15]]`；裸数字、复数、加粗标题均正确处理；节/图/页码 anchor 保持不变）
+- [ ] `build_page_map.py` — epub page_N → wiki PN 映射（依赖英文 epub）
+  （扫描 epub 提取 `<a id="page_N"/>` 锚点，与 wiki PN 索引匹配输出 `page_map.json`；无对应 epub 时可跳过）
+- [ ] `normalize_page_links.py` — wiki 页码链接 → pn-NNN-PPP 锚点
+  （同章：`[text](#pn-NNN-PPP)`，跨章：`[text](#PageId#pn-NNN-PPP)`，无映射降级为纯文本）
 
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 
