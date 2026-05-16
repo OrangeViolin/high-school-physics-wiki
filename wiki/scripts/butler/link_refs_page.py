@@ -60,7 +60,7 @@ def load_english_titles() -> dict[str, str]:
     仅保留长度 ≥ 8 的纯英文标题。
     """
     result: dict[str, str] = {}
-    for f in sorted(PAGES_DIR.glob("*.md")):
+    for f in sorted(PAGES_DIR.rglob("*.md")):
         content = f.read_text(encoding="utf-8")
         m_type = re.search(r'^type:\s*(.+)', content, re.MULTILINE)
         if not (m_type and m_type.group(1).strip() == "reference"):

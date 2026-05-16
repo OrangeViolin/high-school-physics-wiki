@@ -180,7 +180,7 @@ def main() -> int:
     ]
 
     host_pages = []
-    for md_file in sorted(PAGES_DIR.glob("*.md")):
+    for md_file in sorted(PAGES_DIR.rglob("*.md")):
         name = md_file.stem
         info = pages_data["pages"].get(name, {})
         ptype = info.get("type", "")

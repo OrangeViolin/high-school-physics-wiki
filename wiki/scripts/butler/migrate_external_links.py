@@ -210,7 +210,7 @@ def main():
     if not alias_map:
         print("警告: 别名索引为空，所有链接将保留为红链", file=sys.stderr)
 
-    files = sorted(PAGES_DIR.glob("*.md"))
+    files = sorted(PAGES_DIR.rglob("*.md"))
     all_changes: list[dict] = []
 
     for batch_start in range(0, len(files), args.batch_size):

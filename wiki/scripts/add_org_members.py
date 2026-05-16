@@ -93,7 +93,7 @@ title: {org_name}的成员
 
 def main():
     modified = []
-    for md_file in sorted(PAGES_DIR.glob("*.md")):
+    for md_file in sorted(PAGES_DIR.rglob("*.md")):
         text = md_file.read_text(encoding="utf-8")
         ptype = get_frontmatter_field(text, "type")
         if ptype != "organization":

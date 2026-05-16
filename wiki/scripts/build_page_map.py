@@ -61,7 +61,7 @@ def build_wiki_index(wiki_pages_dir: Path) -> dict[str, dict]:
     chapter_num_str is zero-padded like '001', '002', ..., '030' (Appendix-A), '031' (Appendix-B).
     """
     index: dict[str, list[tuple[str, str]]] = {}
-    for md_file in sorted(wiki_pages_dir.glob("*.md")):
+    for md_file in sorted(wiki_pages_dir.rglob("*.md")):
         text = md_file.read_text(encoding='utf-8')
         for m in RE_PN_LINE.finditer(text):
             pn = m.group(1)      # e.g. '001-039'

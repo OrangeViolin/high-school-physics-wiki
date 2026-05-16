@@ -317,7 +317,7 @@ def main():
     if args.pages:
         md_files = [pages_dir / f"{slug}.md" for slug in args.pages]
     else:
-        md_files = sorted(pages_dir.glob("*.md"))
+        md_files = sorted(pages_dir.rglob("*.md"))
 
     all_issues = []
     health_reports = []

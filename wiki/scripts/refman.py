@@ -613,7 +613,7 @@ def build_alias_map(pages_dir: Path = PAGES_DIR) -> dict[str, str]:
     """扫描现有 wiki 页面，构建 {英文姓氏: 页面slug} 映射。"""
     import yaml  # lazy import to avoid dependency for basic parsing
     mapping = {}
-    for f in pages_dir.glob('*.md'):
+    for f in pages_dir.rglob('*.md'):
         content = f.read_text(encoding='utf-8')
         m = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
         if not m:
@@ -937,7 +937,7 @@ def cmd_build(args):
     print(f"发现 {len(entries)} 条参考文献条目")
 
     # 过滤已存在的页面
-    existing_ids = {f.stem for f in PAGES_DIR.glob("*.md")}
+    existing_ids = {f.stem for f in PAGES_DIR.rglob("*.md")}
 
     # 载入别名映射（用于 wikilink）
     alias_map = build_alias_map() if args.link_existing else None

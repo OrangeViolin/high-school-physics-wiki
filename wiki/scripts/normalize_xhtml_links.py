@@ -108,7 +108,7 @@ def main():
     if args.apply:
         args.dry_run = False
 
-    files = sorted(PAGES_DIR.glob("*.md"))
+    files = sorted(PAGES_DIR.rglob("*.md"))
     total_files = total_lines = 0
 
     for f in files:

@@ -82,13 +82,13 @@ def main():
 
     print("扫描页面文本完整性...")
     all_issues = []
-    for md_file in sorted(PAGES.glob("*.md")):
+    for md_file in sorted(PAGES.rglob("*.md")):
         issues = check_page(md_file)
         if issues:
             all_issues.append((md_file.stem, issues))
 
     if not all_issues:
-        print(f"✓ 所有页面无文本损坏问题（共扫描 {len(list(PAGES.glob('*.md')))} 页）")
+        print(f"✓ 所有页面无文本损坏问题（共扫描 {len(list(PAGES.rglob('*.md')))} 页）")
         return
 
     total = sum(len(i[1]) for i in all_issues)

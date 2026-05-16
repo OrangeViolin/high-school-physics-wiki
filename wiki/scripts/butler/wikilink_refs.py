@@ -42,7 +42,7 @@ def load_page_names() -> dict[str, str]:
     # name -> set of (page_id, is_disambig)
     raw: dict[str, set[tuple[str, bool]]] = {}
 
-    for f in sorted(PAGES_DIR.glob("*.md")):
+    for f in sorted(PAGES_DIR.rglob("*.md")):
         content = f.read_text(encoding="utf-8")
         m_id = re.search(r'^id:\s*(.+)', content, re.MULTILINE)
         m_type = re.search(r'^type:\s*(.+)', content, re.MULTILINE)

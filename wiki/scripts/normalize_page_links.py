@@ -133,7 +133,7 @@ def main():
     if args.files:
         targets = [Path(f) for f in args.files]
     else:
-        targets = sorted(WIKI_PAGES_DIR.glob('*.md'))
+        targets = sorted(WIKI_PAGES_DIR.rglob('*.md'))
 
     grand_total = grand_resolved = grand_unresolved = 0
     changed_files = 0

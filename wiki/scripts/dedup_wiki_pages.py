@@ -99,7 +99,7 @@ def auto_detect_groups(pages_dir: Path) -> list[tuple[str, list[Path]]]:
     """自动检测潜在的重复组（基于文件名相似度）"""
     import difflib
 
-    files = sorted(pages_dir.glob("*.md"))
+    files = sorted(pages_dir.rglob("*.md"))
     groups = []
     used = set()
 

@@ -115,7 +115,7 @@ TIME_AWARE_AUTHORS: list[tuple[re.Pattern, int, str, str]] = [
 def load_person_affiliations() -> dict[str, str]:
     """从 person pages 加载人名→所属机构映射"""
     mapping: dict[str, str] = {}
-    for md_file in PAGES_DIR.glob("*.md"):
+    for md_file in PAGES_DIR.rglob("*.md"):
         text = md_file.read_text(encoding="utf-8")
         m = re.search(r"^type:\s*(.*)", text, re.MULTILINE)
         if not m or m.group(1).strip() != "person":
@@ -260,7 +260,7 @@ def main():
 
     results: list[tuple[str, str | None, str]] = []
 
-    for md_file in sorted(PAGES_DIR.glob("*.md")):
+    for md_file in sorted(PAGES_DIR.rglob("*.md")):
         text = md_file.read_text(encoding="utf-8")
         m = re.search(r"^type:\s*(.*)", text, re.MULTILINE)
         if not m or m.group(1).strip() != "reference":
@@ -307,7 +307,7 @@ def main():
     if apply:
         print(f"\n--- 写入 frontmatter ---")
         count = 0
-        for md_file in sorted(PAGES_DIR.glob("*.md")):
+        for md_file in sorted(PAGES_DIR.rglob("*.md")):
             text = md_file.read_text(encoding="utf-8")
             m = re.search(r"^type:\s*(.*)", text, re.MULTILINE)
             if not m or m.group(1).strip() != "reference":

@@ -23,7 +23,7 @@ EMPTY_WIKILINK_RE = re.compile(r'\[\[\]\]')
 
 def scan_pages(pages_dir: Path) -> list[tuple[str, list[str]]]:
     results = []
-    for md_file in sorted(pages_dir.glob("*.md")):
+    for md_file in sorted(pages_dir.rglob("*.md")):
         slug = md_file.stem
         text = md_file.read_text(encoding="utf-8")
         issues = []
@@ -62,7 +62,7 @@ def fix_page(pages_dir: Path, slug: str) -> bool:
 
 def auto_fix_all(pages_dir: Path) -> list[str]:
     fixed = []
-    for md_file in sorted(pages_dir.glob("*.md")):
+    for md_file in sorted(pages_dir.rglob("*.md")):
         slug = md_file.stem
         if fix_page(pages_dir, slug):
             fixed.append(slug)

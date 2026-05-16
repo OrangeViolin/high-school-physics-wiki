@@ -263,7 +263,7 @@ def scan_all(fix: bool = False, dry_run: bool = False) -> int:
     """扫描所有页面"""
     total_issues = 0
     total_fixed = 0
-    for md in sorted(PAGES_DIR.glob("*.md")):
+    for md in sorted(PAGES_DIR.rglob("*.md")):
         content = md.read_text(encoding="utf-8")
         cites = parse_citations(content)
         if not cites:

@@ -261,7 +261,7 @@ def fix_page(md_file: Path, issues: list) -> tuple[int, list[str]]:
 
 def scan_all(pages_dir: Path) -> dict[str, list]:
     results = {}
-    for md_file in sorted(pages_dir.glob("*.md")):
+    for md_file in sorted(pages_dir.rglob("*.md")):
         issues = check_page(md_file)
         if issues:
             results[md_file.stem] = issues

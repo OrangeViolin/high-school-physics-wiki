@@ -85,7 +85,7 @@ def main():
     if args.file:
         files = [PAGES_DIR / args.file]
     else:
-        files = sorted(PAGES_DIR.glob("*.md"))
+        files = sorted(PAGES_DIR.rglob("*.md"))
 
     all_errors: dict[str, list[dict]] = {}
 

@@ -85,7 +85,7 @@ def fix_page(pages_dir: Path, slug: str) -> bool:
 def scan_pages(pages_dir: Path) -> list[tuple[str, list]]:
     """扫描所有有问题页面"""
     results = []
-    for md_file in sorted(pages_dir.glob("*.md")):
+    for md_file in sorted(pages_dir.rglob("*.md")):
         slug = md_file.stem
         # 检查前先读原始内容缓存，防止重复读
         issues = check_page(md_file)
@@ -98,7 +98,7 @@ def auto_fix_all(pages_dir: Path) -> tuple[list[str], int]:
     """批量修复，返回 (修复列表, 修复处总数)"""
     fixed = []
     total_count = 0
-    for md_file in sorted(pages_dir.glob("*.md")):
+    for md_file in sorted(pages_dir.rglob("*.md")):
         slug = md_file.stem
         before = check_page(md_file)
         count_before = len(before)
@@ -153,7 +153,7 @@ def main():
     results = scan_pages(PAGES)
 
     if not results:
-        print(f"✓ 所有页面无单词内部 wikilink（共扫描 {len(list(PAGES.glob('*.md')))} 页）")
+        print(f"✓ 所有页面无单词内部 wikilink（共扫描 {len(list(PAGES.rglob('*.md')))} 页）")
         return
 
     total = sum(len(i[1]) for i in results)

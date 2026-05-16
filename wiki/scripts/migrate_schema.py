@@ -173,7 +173,7 @@ def main():
         args.dry_run = False
 
     rules = MIGRATION_RULES[args.rule]
-    files = sorted(PAGES_DIR.glob("*.md"))
+    files = sorted(PAGES_DIR.rglob("*.md"))
 
     # 分批处理
     total_files = len(files)
