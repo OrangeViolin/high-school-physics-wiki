@@ -43,6 +43,8 @@ def page_bucket(name: str) -> str:
     raw = LEADING_PUNCT_RE.sub("", name)
     if not raw:
         raw = name
+    if not raw:
+        return "xx"
 
     first = raw[0]
 
