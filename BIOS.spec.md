@@ -606,18 +606,33 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 ### 4-C PN 前文本质检
 
-> 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
+> 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
 > 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/atomic/<PRENN>-<slug>.md`，执行前先读该文件。
 
-- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/atomic/PRE9-corpus-ocr-qa.md)）：扫描 OCR 识别错误、英文单词拆分、公式/符号错误；对照原始 PDF/数字版核实后修正
-- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/atomic/PRE6-corpus-linebreak-repair.md)）：扫描 PDF 排版换行产生的伪段落（上行末尾断词、下行小写/括号开头等），合并为正确自然段
+> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIOS.md 的 4-C 节，
+> 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
+
+**图像处理（仅 PDF 来源）：**
+
+- [ ] **PRE15**（[corpus-image-qa]($MEMEX_ROOT/skills/atomic/PRE15-image-qa.md)）：检查图片旋转方向、分辨率（< 600px 标记）、内容截断；用 ImageMagick / pdftoppm 修复；epub 来源可跳过
+- [ ] **PRE16**（[image-table-transcription]($MEMEX_ROOT/skills/atomic/PRE16-image-table-transcription.md)）：扫描 `:::image` 块，识别图片内容实为表格数据者，转录为 Markdown 表格附在图片后；含跨列合并的表格标记人工复查；epub 来源可跳过
+
+**文字质检：**
+
+- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/atomic/PRE9-corpus-ocr-qa.md)）：按语料来源类型分层执行
+  - 扫描版 PDF：PDF 工具残留物扫描 + 中文形近字检查 + 英文单词/公式/标题层级
+  - 数字版 PDF / epub：公式配对 + 标题层级 + 格式问题；跳过形近字和残留物扫描
+- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/atomic/PRE6-corpus-linebreak-repair.md)）：扫描三类错误分段（括号内英文名跨段、行尾逗号分段、跨页假分段），批量脚本修复 + 合并后英文边界检查；epub 来源通常跳过
+
 - [ ] 修复完成后 commit，再进入 4-D
 
 ### 4-D PN 前 lint 检查
 
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
+- [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/atomic/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
+- [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/atomic/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
 
 ### 4-E 按次序逐章赋号
 
@@ -703,15 +718,70 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
 - [ ] commit 所有章节页面
 
-## Phase 5：持续建设
+## Phase 5：基础数据建设
 
-进入 butler 循环：
+> **目标**：建立句子库（Sentence Index）和全文索引（FTS Index），作为内容分析（butler SCN5、QUO20 等）和前端搜索的基础数据。
+> 本 Phase 两个任务各自独立，可并行执行。
+>
+> 注意：具体 Wiki 的 BIOS.md **做一步写一步**——BIOS.spec.md 定义完整步骤，具体 Wiki 执行时按需勾选。
+
+### 5-A 句子库（Sentence Index）
+
+**前置条件**：Phase 4 PN 赋号完成（需要 `[NNN-PPP]` 段落编号作为句子的父级引用）。
+
+利用 **PRE1-build-sentence-index** 原子动作，将章节原文按自然句子边界切分，生成 `wiki/data/sentence_index/` 下的 JSONL 文件。
+
+- [ ] 在 `skills/atomic/local/PRE1-build-sentence-index.md` 中配置项目特定的 `CHAPTER_DIR` 和 `OUT_DIR`
+- [ ] 执行 PRE1 全量构建：
+  ```bash
+  python3 wiki/scripts/build_sentence_index.py \
+    --pages-dir wiki/public/pages \
+    --out-dir wiki/data/sentence_index
+  ```
+- [ ] 验证输出：`wiki/data/sentence_index/` 下每章一个 `NNN.jsonl`，格式见 `$MEMEX_ROOT/ref/spec/data-sentence-index.md`
+- [ ] 确认识别总数合理（如 honglou 120 回约 5 万句，shiji-kb 130 篇约 4 万句）
+
+**产出验证**：`find wiki/data/sentence_index/ -name '*.jsonl' | wc -l` 应与已赋 PN 的章节数一致。
+
+### 5-B 全文索引（FTS Index）
+
+利用 **SRH1-build-fts-index** 原子动作，将章节页面构建为浏览器端搜索插件可消费的 `fts-index.json`。
+
+- [ ] 在 `local/config/srh1.config.json` 中配置项目级参数（`pagesDir`、`pageType`、`chapterNumField` 等）
+- [ ] 执行 SRH1 构建：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
+  ```
+- [ ] 验证输出：`wiki/public/data/fts-index.json` 结构正确（`{chapters, entries}`），entries 数 > 0
+- [ ] 接入发布流水线：在 `publish.sh` 的 build_registry 之后、git add 之前插入：
+  ```bash
+  echo "→ build FTS index"
+  python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
+  ```
+- [ ] 本地启动 Wiki，在搜索框中切换"全文检索"模式，确认能搜索到章节内容
+
+**产出验证**：`python3 -c "import json; d=json.load(open('wiki/public/data/fts-index.json')); print(f'章节 {len(d[\"chapters\"])}, 段落 {len(d[\"entries\"])}')"`
+
+### 5-C 新 Wiki 注意事项
+
+- **句子库依赖 PN**：Phase 4 完成前不可构建句子库（SID 格式为 `NNN-PPP-sN`，需要 PN）
+- **FTS 不依赖 PN**：即使 PN 未完成亦可构建 FTS（仅依赖 `type: chapter` 页面和段落文本）
+- **管家集成**：句子库建成后，butler 的 W13 步骤自动包含 PRE1，W17/SCN5 依赖句子索引
+
+### 5-D 接入管家循环
+
+句子库和全文索引就绪后，进入 butler 日常建设循环：
 
 ```
 /butler --instance explorer  --focus discover
 /butler --instance creator   --focus create
 /butler --instance enricher  --focus enrich
 /butler --instance publisher --focus publish
+```
+
+---
+
+## 启动后维护
 ```
 
 ---
