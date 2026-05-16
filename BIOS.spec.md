@@ -688,13 +688,15 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的完整 post-PN lint 流程（PN 完整性、wikilink 有效性、frontmatter、渲染质量）
 
-### 4-F PN 后超长段落拆分
+### 4-F PN 后超长段落拆分（可选步骤，默认跳过）
 
-> 目标：提升阅读体验。此步骤在 PN 赋号**之后**执行，PN 已锚定作者原段落，拆分时首段保留 PN，子段不新增编号。
+> 目标：提升阅读体验（**可选步骤，默认跳过**）。此步骤在 PN 赋号**之后**执行，PN 已锚定作者原段落，拆分时首段保留 PN，子段不新增编号。
+>
+> `/boot` 执行到此处时，应询问用户："是否执行 PRE2 超长段落拆分？（默认：否）"。若用户回答否或无回应，直接跳至 4-G。
 
-- [ ] **PRE2**（[split-long-paragraph]($MEMEX_ROOT/skills/atomic/PRE2-split-long-paragraph.md)）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
-- [ ] 不增删任何字符，不新增 PN 编号
-- [ ] 参考各项目本地实现 `local/PRE2-split-long-paragraph.md`
+- [ ] **（可选）** 若用户确认执行：**PRE2**（[split-long-paragraph]($MEMEX_ROOT/skills/atomic/PRE2-split-long-paragraph.md)）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
+- [ ] **（可选）** 不增删任何字符，不新增 PN 编号
+- [ ] **（可选）** 参考各项目本地实现 `local/PRE2-split-long-paragraph.md`
 
 ### 4-G 验证与提交
 
