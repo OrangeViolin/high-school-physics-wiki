@@ -50,6 +50,18 @@ W29: ADM1 — 扫描所有 open RFC issue，完成评审 → 触发 ADM2/ADM3
 
 ---
 
+## 插件 RFC 的额外验收门槛
+
+当 RFC 修改或新建 `wiki/public/plugins/` 下的文件时，ADM2 实施**必须**同时完成：
+
+1. **真实实例测试**：在至少一个 wiki 实例（非 mock）中验证改动功能正常
+2. **测试记录随 commit 提交**：在 ADM2 实施清单中注明"已在 `<wiki>/<page-slug>` 验证"
+3. **ADM3 review 核实**：ADM3 须确认测试记录存在，未验证的插件 RFC 不得标记为 `faithful`
+
+如 RFC 本身缺少 `## Test case` 节，ADM1 评审时在 **S（方案正确性）** 扣 1 分，并在评审意见中要求提案方补充。
+
+---
+
 ## 日志要求
 
 **每次 RFC 处理必须在 `$MEMEX_ROOT/logs/rfc/` 留下日志。**

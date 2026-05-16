@@ -37,7 +37,32 @@ RFC（Request For Change）是子 wiki 向 memex 主系统反馈问题或建议�
 1. `## Problem` — 问题描述 + 触发场景（Incident）
 2. `## Root cause` — 根本原因
 3. `## Proposed change` — 具体修改建议（含 diff）
-4. `## Alternatives considered`（可选）— 已排除的其他方案
+4. `## Test case`（插件相关 RFC 必填）— 来自真实 wiki 实例的测试用例（见下节）
+5. `## Alternatives considered`（可选）— 已排除的其他方案
+
+---
+
+## 插件 RFC 的附加要求
+
+凡 RFC 的 `Target` 涉及 `wiki/public/plugins/` 下任何文件（新建插件、修改现有插件、修复插件 bug），**必须**在 Proposed change 旁同步提交来自真实 wiki 实例的测试用例。
+
+**`## Test case` 节格式**：
+
+```markdown
+## Test case
+
+**Wiki 实例**: <wiki 名>（如 aima、tongjian）
+**测试页面**: <page-slug>（如 Chapter-1）
+**测试场景**: <1-2 句话描述触发路径，如"Chapter-1 有 v2 history，打开 ?history=Chapter-1 验证行数显示"）
+**预期结果**: <列举 1-3 条可观测的正确行为>
+**实测结果**: <commit 或截图引用，证明预期结果已在真实 wiki 中验证>
+```
+
+**要求**：
+- 测试必须在真实 wiki 实例（非 mock）中运行，引用具体页面 slug
+- 新增插件：提交至少一个完整功能路径的测试
+- 修改插件：提交覆盖被修改代码路径的测试
+- 如果功能无法在本地实例验证（如仅在 CI 环境可用），须在 `## Test case` 说明原因，并由 ADM3 人工确认
 
 ---
 
