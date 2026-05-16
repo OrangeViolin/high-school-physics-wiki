@@ -95,34 +95,75 @@ Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wi
 
 本地配置从 `local/config/` 编译后发布到 `docs/wiki/js/local/*.min.js`，每个 wiki 独立。
 
+### 0.7 本地预览端口约定
+
+各 wiki 本地预览服务的端口号**建议使用与项目相关的历史年份**（成书年、奠基年等），避免 8080/3000 等通用端口冲突：
+
+| wiki | 端口 | 含义 |
+|------|------|------|
+| ai-history | 1956 | 达特茅斯会议年 |
+| honglou | 1763 | 曹雪芹逝世年 |
+| tongjian | 1084 | 《资治通鉴》完成年 |
+
+新建 wiki 时在 `wiki.sh` 中选定一个项目专属端口并在 `LAW.md` 中记录。
+
+### 0.8 会话启动强制检查
+
+Claude 在每次会话的**第一次响应前**，必须按顺序执行以下检查：
+
+1. 读取本项目 `CLAUDE.md`（了解项目规则与禁止行为）
+2. 读取本项目 `LAW.md`（了解本 wiki 特有规则与约束）
+3. 执行 `git status`（了解当前工作状态）
+
+跳过任一步骤均可能导致违规操作或破坏已有工作。
+
 ---
 
 ## 一、核心铁律（绝对禁止，无一例外）
 
-### 1.1 Append-Only 原则
+### 1.1 内容保护原则
 
-**编辑已有页面时，严禁删除或覆盖已有内容，只能追加。**
+**禁止整节或整页的无差别替换。** 以内容量级区分允许的操作范围：
 
-细则：
-- 目标节不存在 → 可新建追加
-- 目标字段为空 → 可填入新值
-- 目标节已存在 → 必须保留原有内容，禁止覆盖
-- 用"更完整"的新数据"替换"旧数据 → 绝对禁止
+| 操作范围 | 规则 |
+|---------|------|
+| 目标节不存在 | ✅ 可新建追加 |
+| 目标字段为空 | ✅ 可填入新值 |
+| 对已有行/段落进行措辞润色、信息补充、质量提升 | ✅ 允许，属于正常编辑 |
+| 原子动作（如 enrich、重组）对整页进行结构化升级 | ✅ 允许，但必须保留所有已有节标题 |
+| 用新内容整段替换现有节，不保留旧内容 | ❌ 禁止 |
+| 以"更完整"为由整页覆盖 | ❌ 禁止 |
+
+**核心禁忌**：不得悄悄丢掉已有内容。enrich 操作必须在新版中保留旧版的全部 `##` 节（节内内容可提升，节标题不得消失）。
 
 血泪教训：史记 wiki（2026-04-24）用新内容替换 136 个页面的原文引文节，丢失全部精心编写的内容；红楼梦 wiki（2026-04-28）enrich 操作覆盖 13 个页面的已有章节。
 
 ### 1.2 Git 安全操作铁律
 
-以下命令**不得以任何理由执行**：
+以下命令**不得以任何理由执行**，且已在所有 wiki 的 `.claude/settings.json` deny 列表中强制拦截：
 
 ```bash
-❌ git commit（除非用户明确要求）
+❌ git commit*              — 直接提交须走 wiki/scripts/wiki_commit.sh（/wiki、/rfc 等已授权的 skill 除外）
 ❌ git add -A / git add . / git add --all
 ❌ git push --force / git push -f
 ❌ git reset --hard
-❌ git checkout -- <file> / git restore <file>（会覆盖工作区）
-❌ git checkout <commit> -- <file>（会覆盖工作区文件）
+❌ git checkout -- <file> / git restore <file>   — 会覆盖工作区
+❌ git checkout <commit> -- <file>               — 同样会覆盖工作区文件
 ```
+
+**deny 规则对应**（`init_security.py` DEFAULT_DENY 维护，`init_security.py <wiki>` 可同步到新 wiki）：
+
+| deny 规则 | 拦截目标 |
+|-----------|---------|
+| `Bash(git commit*)` | 所有 `git commit` 变体 |
+| `Bash(git push --force*)` / `Bash(git push -f*)` | 强制推送 |
+| `Bash(git reset --hard*)` | 硬重置 |
+| `Bash(git checkout --*)` | `git checkout -- <file>` |
+| `Bash(git checkout * -- *)` | `git checkout <commit> -- <file>` |
+| `Bash(git restore*)` | restore 覆盖 |
+| `Bash(git add -A*)` / `Bash(git add .)` / `Bash(git add --all*)` | 批量暂存 |
+
+**授权提交路径**：`bash wiki/scripts/wiki_commit.sh "<msg>"` 在 allow 列表，供 `/wiki`、`/rfc` 等已授权的 skill 调用。
 
 恢复旧版内容的正确替代方案：
 ```bash
@@ -166,25 +207,16 @@ Wiki 引擎 JS 代码在发布时合并为两个文件，上传 CDN 供所有 wi
 
 **技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的**宽泛拦截规则**（`Bash(*$MEMEX_ROOT*)` 等），任何引用 memex 路径的 Bash 命令均被阻止，仅在 allow 列表中明确放行的只读操作可以执行。详见 `BIOS.spec.md §0-C`。
 
-### 1.4 原文只读
+### 1.4 原文保护
 
-- `corpus/` 下的原文文本禁止任何修改
-- 由导入脚本生成的章节页面（如 `第???章.md`）禁止手工编辑
+- `corpus/` 下的原文文本：**自动化脚本和 Claude 自主操作禁止修改**；用户明确指令下可修改（如勘误、版本替换）
+- 由导入脚本生成的章节页面（如 `第???章.md`）禁止手工编辑；修改格式需重跑导入脚本
 
-### 1.4 禁止捏造
+### 1.5 禁止捏造
 
 - 所有事实陈述必须有原文依据
 - 每条引文必须标注 PN 编号
 - 不确定时写「（待考证）」，禁止伪造 PN
-
-### 1.5 pn 与 event_ids 互相独立
-
-`pn`（段落引用号）与 `event_ids`（事件结构化编号）是两个完全独立的体系，修改一个时**不得联动修改**另一个：
-
-- `pn`：原文段落引用号，格式 `（CCC-PPP）`，用于定位原文
-- `event_ids`：事件结构化编号，格式 `[CCC-PPP]`，用于关联事件
-
-血泪教训：史记 wiki（2026-04-24）将 pn `(097-3.1)` 改为 `(097-6)` 时错误地将 event_ids `097-003` 改成了 `097-006`，导致事件关联失准。
 
 ---
 
@@ -222,6 +254,26 @@ EOF
 ## 生平年表        ← 新增节，追加在最后
 （新写内容）
 ```
+
+### 2.1 `:::` 语义块空行规则
+
+`::: query`、`::: infobox`、`::: image` 等语义块前**必须空行**，否则 markdown-it 会将其与前文渲染到同一个 `<p>` 中，导致占位符正则无法匹配、块内容不渲染：
+
+```markdown
+✓ 正确：
+前文内容。
+
+::: infobox
+块内容
+:::
+
+✗ 错误：
+前文内容。
+::: infobox
+块内容
+```
+
+`:::` 块后建议空行（非强制），保持源文件可读性。
 
 ---
 
@@ -289,26 +341,6 @@ EOF
 ✗ 错误：（[[第一章]]）
 ✓ 正确：（001-PPP）
 ```
-
-### 3.3 `:::` 语义块空行规则
-
-`::: query`、`::: infobox`、`::: image` 等语义块前**必须空行**，否则 markdown-it 会将其与前文渲染到同一个 `<p>` 中，导致占位符正则无法匹配、块内容不渲染：
-
-```markdown
-✓ 正确：
-前文内容。
-
-::: infobox
-块内容
-:::
-
-✗ 错误：
-前文内容。
-::: infobox
-块内容
-```
-
-`:::` 块后建议空行（非强制），保持源文件可读性。
 
 ---
 
@@ -381,6 +413,8 @@ EOF
 
 ### 4.7 历史人物必链
 
+> **适用范围**：honglou、tongjian、shiji-kb（含历史人物的 wiki）；ai-history、three-body 不适用。
+
 **正文中出现的非虚构历史人物名（帝王、后妃、名将、文人等），一律添加 wikilink**，即使目标页面尚未创建（保持红链以待后续补页）。
 
 示例：
@@ -392,7 +426,9 @@ EOF
 
 ## 五、Frontmatter 规范
 
-### 5.1 通用字段模板
+### 5.1 Frontmatter 字段模板
+
+**基础字段**（所有词条类型适用）：
 
 ```yaml
 ---
@@ -402,14 +438,19 @@ label: 显示名
 aliases: [别名1, 别名2]
 tags: [标签]
 description: 一句话描述
+featured: true     # 可选，首页精选
+---
+```
+
+**人物扩展字段**（type: person 时可选）：
+
+```yaml
 era: 年代（如 1950s）
 field: 领域
 affiliation: 所属机构
 nationality: 国籍
 born: 出生年
 died: 逝世年
-featured: true
----
 ```
 
 ### 5.2 页面类型
@@ -441,34 +482,26 @@ featured: true
 
 各项目可在 `LAW.md` 或 `CLAUDE.md` 中补充项目特定的页面类型。
 
-### 5.3 description 字段引号规则
+### 5.3 YAML 特殊字符处理
 
-description 值内含引号（`"` 或 `'`）时，必须用另一种引号包裹整个值：
+自由文本字段（description、label 等）值**含冒号或引号时，必须用单引号包裹整个值**，否则 `build_registry.py` 的 YAML 解析失败，整个 frontmatter 被丢弃（type 变成 `"unknown"`、aliases 变成 `[]`）：
 
 ```yaml
-✓ 正确：description: '达特茅斯会议组织者，"人工智能"命名推广者'
-✗ 错误：description: "达特茅斯会议组织者，"人工智能"命名推广者"
+# ❌ 错误：含冒号
+description: A knowledge base from "AI: A Modern Approach" by Russell.
+# ❌ 错误：外层双引号内含双引号
+description: "达特茅斯会议组织者，"人工智能"命名推广者"
+
+# ✅ 正确：一律用单引号包裹
+description: 'A knowledge base from "AI: A Modern Approach" by Russell.'
+description: '达特茅斯会议组织者，"人工智能"命名推广者'
 ```
 
 血泪教训：麦卡锡词条（2026-05-10）description 外层双引号内含 `"人工智能"`，YAML 解析失败，整个 frontmatter 无法读取，infobox 不显示。
 
-### 5.4 YAML 特殊字符处理
-
-description、label 等自由文本字段值**含冒号或引号时，必须用单引号包裹**，否则 `build_registry.py` 的 YAML 解析失败，整个 frontmatter 被丢弃（type 变成 `"unknown"`、aliases 变成 `[]`）：
-
-```yaml
-# ❌ 错误：值含冒号，YAML 解析报错
-description: A knowledge base from "AI: A Modern Approach" by Russell.
-
-# ✅ 正确：用单引号包裹
-description: 'A knowledge base from "AI: A Modern Approach" by Russell.'
-```
-
-### 5.5 项目特定可选字段
+### 5.4 项目特定可选字段
 
 各项目可根据需要添加以下字段（均在 `LAW.md` 中声明）：
-
-**`cat`**（人物分类，tongjian 必填）：帝王 / 宗室 / 将相 / 将领 / 谋臣 / 谏臣 / 权臣 / 忠臣 / 外戚宦官 / 学者文士 / 刺客游侠
 
 **`dynasty`**（所属朝代，tongjian 推荐）：周 / 春秋 / 战国 / 秦 / 西汉 / 东汉 / 三国 / 隋 / 唐 / 宋 等
 
@@ -480,15 +513,17 @@ description: 'A knowledge base from "AI: A Modern Approach" by Russell.'
 
 ## 六、Git Commit 规范
 
-- **禁止自动 commit**：只在用户明确要求，或使用 `/wiki` skill 时执行（`/wiki` skill 已获授权可自动 commit + push）
+安全禁止见 §1.2。格式规范如下：
+
 - **只显式暂存**：`git add <具体路径>`，禁止 `git add -A`
-- **消息格式**：首行 ≤50 字，说明做了什么
+- **消息格式**：首行 ≤50 字，说明做了什么；正文用 `Wiki:` 小标题分组列出各词条变更
 
 ```
-wiki: 更新词条「图灵」「达特茅斯会议」
+wiki: 新增词条「图灵」「达特茅斯会议」
 
-- 图灵：补充原文引用（001-017）
-- 达特茅斯会议：新增 event 词条
+Wiki:
+- 新增 图灵（英国数学家，图灵测试提出者）
+- 新增 达特茅斯会议（1956，AI 命名会议）
 ```
 
 ---
@@ -498,7 +533,8 @@ wiki: 更新词条「图灵」「达特茅斯会议」
 每次修改 JS 文件后必须执行语法检查：
 
 ```bash
-MEMEX_ROOT="$MEMEX_ROOT"  # 或设为 ../memex
+# MEMEX_ROOT 已由各 wiki 的环境配置设定，或手动指定：
+# export MEMEX_ROOT=~/memex
 node --check "$MEMEX_ROOT/wiki/public/js/renderer.js"
 node --check "$MEMEX_ROOT/wiki/public/js/router.js"
 ```
@@ -514,19 +550,23 @@ node --check "$MEMEX_ROOT/wiki/public/js/router.js"
 
 ### 8.1 禁止滥用破折号 / 禁止链式文风
 
-**严禁以 `——` 作为万能句间连接符。** 使用规则：
+**严禁以 `——` 作为万能句间连接符。** 替代规则：
 
-- **遇到"说明/结果/转折"→ 优先用句号**
-- **遇到"引出冒号内容"→ 用 `：`**
-- **遇到"并列关系"→ 用逗号或分号**
-- **遇到"补充修饰"→ 用逗号**
-- **prose 层不允许任何 `——`**，包括修辞性插入：一律改为冒号或括号
+- **说明/结果/转折** → 用句号
+- **引出冒号内容** → 用 `：`
+- **并列关系** → 用逗号或分号
+- **补充修饰** → 用逗号
+
+**仅以下三种用法允许破折号**：
+1. 强调插入语：`这是全书最关键的物件——通灵宝玉——也是全书叙事的起点。`
+2. 表示声音延长：`宝玉喊道：「黛玉——」`
+3. 话题突转：`宝玉正要说话——忽听门外有人喊道。`
 
 **❌ 严禁万能破折号链式文风（AI 生成腔）**：
 
 > X 是一种重要技术——它能够处理大规模数据——同时保持高效运算——并在多个领域广泛应用——对AI发展产生了深远影响。
 
-这种"A——B——C——D"无限串联必须拆为独立句子。enrich 操作生成的散文须逐段检查此问题。
+这种"A——B——C——D"无限串联必须拆为独立句子。判断原则：一处 `——` 若可替换为逗号/句号/冒号且语义不变，则必须替换。enrich 操作生成的散文须逐段检查此问题。
 
 血泪教训：红楼梦 wiki（2026-05-08）批量修复 11 个页面，每页 5–12 处 `——` 被滥用为句读。
 
@@ -583,12 +623,10 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" docs/wiki/pages \
 
 # 发布到 docs/wiki/
 bash publish.sh
-git add site
-git commit -m "wiki: 发布"
+git add docs
+bash wiki/scripts/wiki_commit.sh "wiki: 发布"
 git push
 ```
-
----
 
 ---
 
@@ -607,8 +645,6 @@ git push
 Butler（编辑自动化系统）在中文语境中一律称**管家**，禁止使用"但丁"。所有中文文档、日志、对话中引用时用"管家"。
 
 英文语境或代码标识符中保留 `butler`（如 `logs/butler/`、`SKILL_W*` 文件、`--author butler`）。
-
-*本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*
 
 ---
 
@@ -674,3 +710,7 @@ Butler（编辑自动化系统）在中文语境中一律称**管家**，禁止�
 - **Journal**：对内——记录「我如何调查并临时解决了这个问题」，留在 wiki 项目的 `ref/journal/`
 
 同一个问题可以同时产生 RFC（推动 memex 修复）和 Journal（记录本地 workaround 过程）。
+
+---
+
+*本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*

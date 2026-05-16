@@ -19,12 +19,15 @@ from pathlib import Path
 # 默认 deny 规则（所有 wiki 通用安全基线）
 DEFAULT_DENY = [
     # --- Git 安全操作（禁止破坏性 git 命令）---
-    "Bash(git commit --amend*)",
-    "Bash(git commit --no-verify*)",
+    # 禁止所有直接 git commit（授权提交须走 wiki/scripts/wiki_commit.sh）
+    "Bash(git commit*)",
     "Bash(git push --force*)",
     "Bash(git push -f*)",
     "Bash(git reset --hard*)",
+    # git checkout -- <file>：会覆盖工作区文件
     "Bash(git checkout --*)",
+    # git checkout <commit> -- <file>：同样会覆盖工作区文件
+    "Bash(git checkout * -- *)",
     "Bash(git restore*)",
     "Bash(git add -A*)",
     "Bash(git add .)",

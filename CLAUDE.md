@@ -48,12 +48,28 @@ python3 wiki/scripts/add_page.py SLUG - --summary "add: SLUG" << 'EOF'
 [frontmatter + content]
 EOF
 
-# Local preview
-bash wiki/wiki.sh   # http://localhost:1453
+# Local preview（端口建议用项目成书/奠基年份，避免通用端口冲突）
+bash wiki/wiki.sh   # http://localhost:YYYY
 
 # Publish
 bash wiki/scripts/publish.sh
 git add wiki/public
-git commit -m "wiki: update entries"
+git commit -m "$(cat <<'EOF'
+wiki: 新增词条「A」「B」
+
+Wiki:
+- 新增 A（一句话描述）
+- 新增 B（一句话描述）
+EOF
+)"
 git push
 ```
+
+### 命名约定
+
+| 术语 | 说明 |
+|------|------|
+| butler | 代码/路径/标识符中用英文 `butler`（如 `logs/butler/`）|
+| 管家 | 中文语境中一律称"管家"，禁止使用"但丁"、"但尔"等 |
+
+详见 CONSTITUTION.md §13.1。

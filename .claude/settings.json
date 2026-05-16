@@ -11,7 +11,11 @@
       "Bash(python3 wiki/scripts/butler/discover_wanted.py*)",
       "Bash(python3 wiki/scripts/butler/corpus_search.py*)",
       "Bash(python3 wiki/scripts/butler/record_action.py*)",
-      "Bash(cat wiki/logs/butler/*)"
+      "Bash(cat wiki/logs/butler/*)",
+      "Bash(bash wiki/scripts/wiki_commit.sh*)",
+      "Bash(python3 \"$MEMEX_ROOT/wiki/scripts/add_page.py\"*)",
+      "Bash(python3 \"$MEMEX_ROOT/wiki/scripts/edit_page.py\"*)",
+      "Bash(bash \"$MEMEX_ROOT/wiki/wiki.sh\"*)"
     ],
     "deny": [
       "Bash(git commit --amend*)",
@@ -23,7 +27,22 @@
       "Bash(git restore*)",
       "Bash(git add -A*)",
       "Bash(git add .)",
-      "Bash(git add --all*)"
+      "Bash(git add --all*)",
+      "Bash(git commit*)",
+      "Bash(git checkout * -- *)",
+      "Bash(*$MEMEX_ROOT* > *)",
+      "Bash(*$MEMEX_ROOT* >> *)",
+      "Bash(*~/memex* > *)",
+      "Bash(*~/memex* >> *)",
+      "Bash(cp * *memex*)",
+      "Bash(mv * *memex*)",
+      "Bash(rm *memex*)",
+      "Bash(mkdir *memex*)",
+      "Bash(touch *memex*)",
+      "Bash(chmod *memex*)",
+      "Bash(git -C *memex* commit*)",
+      "Bash(git -C *memex* push*)",
+      "Bash(git -C *memex* reset*)"
     ]
   }
 }
