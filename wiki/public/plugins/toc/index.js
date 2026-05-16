@@ -61,7 +61,7 @@ function buildPageToc(core) {
   }
 
   const html = tree.map(entry => {
-    const href = `#${encodeURIComponent(entry.id)}`;
+    const href = `$${encodeURIComponent(entry.id)}`;
     const link = `<a href="${href}">${escapeHtml(entry.text)}</a>`;
     if (entry.children.length === 0) {
       return `<div class="toc-h2">${link}</div>`;
@@ -70,7 +70,7 @@ function buildPageToc(core) {
       <summary>${link}</summary>
       <div class="toc-children">
         ${entry.children.map(c => {
-          const ch = `#${encodeURIComponent(c.id)}`;
+          const ch = `$${encodeURIComponent(c.id)}`;
           return `<div class="toc-h3"><a href="${ch}">${escapeHtml(c.text)}</a></div>`;
         }).join('')}
       </div>
