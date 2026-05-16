@@ -5,7 +5,7 @@ import {
   renderPage, renderHome, renderNotFound, injectH1Tabs,
 } from './renderer.js';
 import { renderSpecialSettings, renderSpecialPlugins, renderSpecialAll, renderSpecialStatistics } from './special.js';
-import { setStatus, showFatal, escapeHtml } from './util.js';
+import { setStatus, showFatal, escapeHtml, _pageFile } from './util.js';
 
 // 取消上一次飞行中的导航，防止竞态覆盖
 let currentController = null;
@@ -134,7 +134,7 @@ async function _route(core, signal) {
   article.dataset.type = '';
   document.body.classList.remove('is-home');
 
-  const r = await fetch(`pages/${pid}.md`, { signal });
+  const r = await fetch(`pages/${_pageFile(pid, meta)}`, { signal });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   if (signal.aborted) return;
   const mdText = await r.text();

@@ -97,7 +97,7 @@ def build_registry(pages_root: Path) -> dict:
 
     for md_file in sorted(pages_root.rglob("*.md")):
         rel = md_file.relative_to(pages_root)
-        pid = str(rel.with_suffix("")).replace("[[", "").replace("]]", "")
+        pid = md_file.stem.replace("[[", "").replace("]]", "")
         text = md_file.read_text(encoding="utf-8")
         front = parse_frontmatter(text)
 
@@ -124,6 +124,7 @@ def build_registry(pages_root: Path) -> dict:
             "label":   raw_label,
             "aliases": front.get("aliases", []),
             "tags":    front.get("tags", []),
+            "path":    str(rel),
         }
         if front.get("description"):
             entry["description"] = front["description"]
@@ -174,8 +175,7 @@ def build_registry(pages_root: Path) -> dict:
     total_refs: dict[str, int] = collections.defaultdict(int)
 
     for md_file in sorted(pages_root.rglob("*.md")):
-        rel = md_file.relative_to(pages_root)
-        src_pid = str(rel.with_suffix(""))
+        src_pid = md_file.stem
 
         text = md_file.read_text(encoding="utf-8")
         m_fm = FRONTMATTER_RE.match(text)
@@ -206,8 +206,8 @@ def build_registry(pages_root: Path) -> dict:
 
 
 def strip_lite(entry: dict) -> dict:
-    """lite 版本仅保留 wikilink 解析所需字段。"""
-    return {k: entry[k] for k in ("type", "label", "aliases") if k in entry}
+    """lite 版本仅保留 wikilink 解析和页面加载所需字段。"""
+    return {k: entry[k] for k in ("type", "label", "aliases", "path") if k in entry}
 
 
 def write_json(path: Path, data) -> None:
@@ -229,7 +229,7 @@ def main():
         from lint_partial_wikilinks import check_page as check_partial_wikilinks
         lint_root = Path(args.pages_root)
         all_issues = []
-        for md_file in sorted(lint_root.glob("*.md")):
+        for md_file in sorted(lint_root.rglob("*.md")):
             issues = check_partial_wikilinks(md_file)
             if issues:
                 all_issues.append((md_file.stem, issues))
