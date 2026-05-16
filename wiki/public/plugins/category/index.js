@@ -140,19 +140,40 @@ function renderAllPagesList(core, pinyinInitial) {
 function getPinyinInitial(label, pinyinInitial) {
   const ch = label && label[0];
   if (!ch) return '#';
+
+  // 英文/ASCII：直接取首字母大写
+  if (/[A-Za-z]/.test(ch)) return ch.toUpperCase();
+
+  // 数字：归入 '0-9' 桶（显示为 '#'）
+  if (/\d/.test(ch)) return '#';
+
+  // 日文假名（平假名 U+3040–U+309F，片假名 U+30A0–U+30FF）：归入 '#'
+  // 若未来需要按行段（あ行=A、か行=K 等）排序，可在此扩展
+  if (/[぀-ヿ]/.test(ch)) return '#';
+
+  // 中文：查 PINYIN_INITIAL 表
   for (const [letter, chars] of Object.entries(pinyinInitial)) {
     if (chars.includes(ch)) return letter;
   }
+
   return '#';
 }
 
 function buildFirstCharBarHtml(labels, pinyinInitial, t) {
-  const used = new Set(labels.map(l => getPinyinInitial(l, pinyinInitial)).filter(c => c !== '#'));
-  const ordered = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(l => used.has(l));
-  if (ordered.length <= 2) return '';
+  const counts = {};
+  labels.forEach(l => {
+    const c = getPinyinInitial(l, pinyinInitial);
+    counts[c] = (counts[c] || 0) + 1;
+  });
+  const hasAlpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(l => counts[l]);
+  const hasHash = counts['#'] > 0;
+  if (hasAlpha.length <= 2 && !hasHash) return '';
   const allLabel = t?.('firstchar_all') ?? 'All';
   const ariaLabel = t?.('filter_initial') ?? 'Filter by initial';
-  const btns = [{ char: '*', label: allLabel }, ...ordered.map(c => ({ char: c, label: c }))].map(({ char, label }, i) =>
+  const items = [{ char: '*', label: allLabel }];
+  hasAlpha.forEach(c => items.push({ char: c, label: c }));
+  if (hasHash) items.push({ char: '#', label: '#' });
+  const btns = items.map(({ char, label }, i) =>
     `<button class="firstchar-btn${i === 0 ? ' active' : ''}" data-char="${char}">${label}</button>`
   ).join('');
   return `<div class="firstchar-bar" role="group" aria-label="${ariaLabel}">${btns}</div>`;

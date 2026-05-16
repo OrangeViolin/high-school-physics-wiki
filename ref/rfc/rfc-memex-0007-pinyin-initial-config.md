@@ -1,10 +1,10 @@
-# RFC-memex-0007: 拼音首字过滤 — 补充 PINYIN_INITIAL 配置
+# RFC-memex-0007: 多语言首字过滤 — 补充 category 插件语言感知配置
 
 - **Source wiki**: memex
-- **Target**: `local/config/category.js`（新建）
-- **Status**: proposed
+- **Target**: `local/config/category.js`（新建）、`wiki/public/plugins/category/index.js`（扩展）
+- **Status**: accepted
 - **Date**: 2026-05-17
-- **Issue**:
+- **Issue**: https://github.com/baojie/memex/issues/41
 
 ---
 
@@ -16,40 +16,30 @@
 - `getPinyinInitial(label, pinyinInitial)` 查表返回首字母，查不到则归入 `#`
 - 映射表从 `local/config/category.js` 的具名导出 `PINYIN_INITIAL` 读取
 
-但 memex 目前没有 `local/config/` 目录，因此 `pinyinInitial` 始终为 `{}`，
-所有条目都归入 `#`，筛选条不显示，功能形同虚设。
+但 memex 目前没有 `local/config/category.js`，因此 `pinyinInitial` 始终为 `{}`，筛选条永远不触发。
 
-## Root Cause
+更深层问题：**memex 是多语言 wiki**，条目 label 同时包含中文、英文、日文。
+当前实现假设所有条目都是汉字，英文/日文条目无法通过拼音表归类，行为不一致：
 
-memex 是从 ai-history 模板克隆的新 wiki，`local/config/category.js` 尚未创建。
-shiji-kb 的 `PINYIN_INITIAL` 面向历史人名（姓氏字表），与 memex（AI 领域概念+人名）有所不同，不能直接复用。
+| label 类型 | 当前行为 | 期望行为 |
+|-----------|----------|---------|
+| 英文（如 "AlexNet"） | `label[0].toUpperCase()` → `A`（已正确） | 同左，无需改动 |
+| 中文（如「神经网络」） | 查 `PINYIN_INITIAL`，缺失归 `#` | 查表得 `S` |
+| 日文假名（如「ディープ」） | 查不到，归 `#` | 需单独处理或归入 `#` |
+| 日文汉字（如「東京」） | 查不到，归 `#` | 按日语读音处理，或保留 `#` |
 
 ## Proposed Change
 
-新建 `local/config/category.js`，导出面向 memex 内容的汉字→拼音首字母映射表。
-
-### memex 内容特征
-
-memex wiki 以 AI、计算机、数学领域为主，条目类型包括：
-- **人物**（person）：华人姓氏为主，兼有少量日韩人名
-- **概念**（concept）：中文术语，如「神经网络」「强化学习」「注意力机制」
-- **组织**（organization）：如「谷歌」「百度」「微软」「阿里」
-- **事件**（event）：如「深度学习寒冬」「ImageNet 竞赛」
-
-### 实施步骤
-
-1. 创建 `local/config/` 目录
-2. 新建 `local/config/category.js`，内容如下：
+### Part A：新建 `local/config/category.js`（中文映射表）
 
 ```js
 // 汉字→拼音首字母映射，供 category 插件拼音过滤使用。
 // 只需收录 wiki 中实际出现的汉字首字，缺失字自动归入 '#' 桶。
 export const PINYIN_INITIAL = {
-  A: '安埃奥',
-  B: '百贝比布',
+  A: '安埃奥阿',
+  B: '百贝比布伯',
   C: '层超程',
   D: '大对低导',
-  E: '鄂',
   F: '反分复冯',
   G: '高感谷规格',
   H: '核互混合汉',
@@ -58,7 +48,6 @@ export const PINYIN_INITIAL = {
   L: '联量类',
   M: '模目马',
   N: '脑内逆',
-  O: '欧',
   P: '苹评',
   Q: '强全迁',
   R: '人认',
@@ -71,15 +60,50 @@ export const PINYIN_INITIAL = {
 };
 ```
 
-3. 在后续内容增长过程中，遇到新的未覆盖首字，按需追加到对应字母桶。
+### Part B：扩展 `getPinyinInitial` 支持多语言
 
-### 验证方法
+在 `category/index.js` 中，将 `getPinyinInitial` 升级为语言感知版本：
 
-- 本地运行 `bash wiki/wiki.sh`，打开任一有 10+ 条目的分类页（如 `type:concept`）
-- 顶部应出现 A–Z 筛选条，点击字母可过滤
+```js
+function getPinyinInitial(label, pinyinInitial) {
+  const ch = label && label[0];
+  if (!ch) return '#';
+
+  // 英文/ASCII：直接取首字母大写
+  if (/[A-Za-z]/.test(ch)) return ch.toUpperCase();
+
+  // 数字：归入 '0-9' 桶（显示为 '#'）
+  if (/\d/.test(ch)) return '#';
+
+  // 日文假名（平假名 U+3040–U+309F，片假名 U+30A0–U+30FF）：归入 '#'
+  // 若未来需要按行段（あ行=A、か行=K 等）排序，可在此扩展
+  if (/[぀-ヿ]/.test(ch)) return '#';
+
+  // 中文：查 PINYIN_INITIAL 表
+  for (const [letter, chars] of Object.entries(pinyinInitial)) {
+    if (chars.includes(ch)) return letter;
+  }
+
+  return '#';
+}
+```
+
+### Part C：筛选条显示逻辑
+
+- `#` 桶（数字/日文/未知）：统一显示为 `#` 按钮，放在末尾
+- 英文首字母直接显示（已有）
+- 中文按拼音首字母显示（依赖 Part A 映射表）
+- 中英文条目混合时，筛选条自然合并，无需特殊处理
+
+### 实施步骤
+
+1. 创建 `local/config/` 目录，新建 `local/config/category.js`（Part A）
+2. 更新 `category/index.js` 中的 `getPinyinInitial`（Part B）
+3. 在 `buildFirstCharBarHtml` 中，将 `#` 桶按钮置于末尾
+4. 本地验证：打开 `type:concept` / `type:person` 分类页，测试中英文混合过滤
 
 ## Non-Goals
 
-- 不引入完整拼音库（pinyin.js 等），映射表保持手工维护
-- 不修改 category 插件本身（代码已完善）
-- 不处理非汉字条目（英文首字母由 `label[0].toUpperCase()` 直接处理）
+- 不引入完整拼音库（pypinyin、pinyin.js 等）
+- 不实现日文假名按行段（あ行/か行）排序——日文条目极少，归 `#` 即可
+- 中文映射表手工维护，按需追加新字
