@@ -423,6 +423,16 @@
       "localConfig": "no",
       "description_en": "Renders [p:N] page-boundary markers as navigable anchor spans; enables #page-N and #PageId#page-N links",
       "description_zh": "将 [p:N] 印刷页边界标注渲染为可导航锚点；支持 #page-N 和 #PageId#page-N 格式链接。"
+    },
+    {
+      "id": "math-array",
+      "entry": "plugins/math-array/index.js",
+      "name": "行内公式 array 修复",
+      "name_en": "Math Array",
+      "version": "1.0.0",
+      "localConfig": "no",
+      "description_en": "Promote $...$ to $$...$$ when LaTeX contains \\\\ to fix array/matrix line breaks",
+      "description_zh": "将含 \\\\ 换行的 $...$ 行内公式自动提升为 $$...$$ 块级公式，修复 array 环境中 \\\\ 不渲染问题"
     }
   ]
 }
