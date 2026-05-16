@@ -103,7 +103,7 @@ sparkline 为 120×28 SVG 折线图，取 `knowledge_timeline.jsonl` 最近 30 �
 **Review**: faithful
 **Date**: 2026-05-17
 **Commits**:
-- （待提交）
+- baojie/memex@d78116ddb3d66aeb7164dea1ead447dbc665d557: implement RFC-memex-0008: Special:Statistics 数据接入 + 首页知识量面板
 
 ## Non-Goals
 

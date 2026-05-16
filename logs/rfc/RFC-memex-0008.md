@@ -40,7 +40,7 @@
 **真实实例测试**: memex 为共享框架仓库，不含页面内容。k-panel 和 Special:Statistics 的完整功能需在有页面数据的 wiki 实例（如 aima）上部署后验证。错误处理通路已覆盖（fetch 失败时静默降级）。
 
 **Commits**:
-- （待提交）
+- baojie/memex@d78116ddb3d66aeb7164dea1ead447dbc665d557: implement RFC-memex-0008: Special:Statistics 数据接入 + 首页知识量面板
 
 ---
 
