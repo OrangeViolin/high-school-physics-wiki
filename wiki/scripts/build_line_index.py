@@ -12,10 +12,11 @@ v2 格式中每个唯一行以 base62 hash 存储；本脚本扫描所有页面�
 from __future__ import annotations
 import argparse, hashlib, json, os, sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_public
 
 _MEMEX = Path(__file__).resolve().parents[2]
-WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
-PUBLIC = WIKI_ROOT / "docs/wiki"
+WIKI_ROOT = get_wiki_root()
+PUBLIC = get_public(WIKI_ROOT)
 
 _BASE62    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 MIN_HASH_LEN = 6

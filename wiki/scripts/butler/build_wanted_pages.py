@@ -21,12 +21,14 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_public
 
 _MEMEX = Path(__file__).resolve().parents[3]
-WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
-PAGES_DIR = WIKI_ROOT / "docs/wiki/pages"
-PAGES_JSON = WIKI_ROOT / "docs/wiki/pages.json"
-OUT_JSON = WIKI_ROOT / "docs/wiki/data/wanted_pages.json"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
+PAGES_JSON = get_public(WIKI_ROOT) / "pages.json"
+OUT_JSON = get_public(WIKI_ROOT) / "data/wanted_pages.json"
 SPECIAL_PAGE = PAGES_DIR / "WantedPages.md"
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|#][^\]|#]*)(?:\|[^\]]+)?\]\]")

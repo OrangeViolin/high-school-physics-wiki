@@ -24,11 +24,13 @@ bulk_wikilink.py — 为所有非章节页面自动添加 [[wikilink]]。
 
 import json, os, re, sys, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_public
 
 _MEMEX = Path(__file__).resolve().parents[3]
-WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
-PAGES = WIKI_ROOT / "docs/wiki/pages"
-REG_PATH = WIKI_ROOT / "docs/wiki/pages.json"
+WIKI_ROOT = get_wiki_root()
+PAGES = get_pages(WIKI_ROOT)
+REG_PATH = get_public(WIKI_ROOT) / "pages.json"
 
 
 # ── 1. 加载注册表 ──────────────────────────────────────────────────

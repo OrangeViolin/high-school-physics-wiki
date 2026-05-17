@@ -11,6 +11,8 @@ hook 读取对应 slug 的文件并消费，避免多实例并发时相互覆盖
 """
 import json, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_pages
 
 
 def _find_root(file_path: str) -> Path | None:
@@ -63,7 +65,7 @@ def main():
     ROOT = _find_root(file_path)
     if ROOT is None:
         sys.exit(0)
-    PAGES       = ROOT / "docs/wiki/pages"
+    PAGES       = get_pages(ROOT)
     REC         = ROOT / "wiki/scripts/record_revision.py"
     PENDING_DIR = ROOT / "wiki/logs/butler"
 

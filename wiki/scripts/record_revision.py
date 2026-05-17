@@ -13,12 +13,13 @@ from __future__ import annotations
 import argparse, difflib, fcntl, hashlib, json, os, sys
 from datetime import datetime, timezone
 from pathlib import Path
+from page_utils import get_wiki_root, get_public, get_pages, get_history
 
 _MEMEX  = Path(__file__).resolve().parents[2]
-WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
-PUBLIC  = WIKI_ROOT / "docs/wiki"
-PAGES   = PUBLIC / "pages"
-HIST    = PUBLIC / "history"
+WIKI_ROOT = get_wiki_root()
+PUBLIC  = get_public(WIKI_ROOT)
+PAGES   = get_pages(WIKI_ROOT)
+HIST    = get_history(WIKI_ROOT)
 RECENT_LITE = PUBLIC / "recent.lite.jsonl"
 RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
 LOG_DIR = WIKI_ROOT / "wiki/logs/recent"

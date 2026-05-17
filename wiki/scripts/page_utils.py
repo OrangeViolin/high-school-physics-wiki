@@ -1,18 +1,51 @@
 #!/usr/bin/env python3
-"""page_utils — 页面路径解析工具，兼容平铺和分桶两种 pages/ 结构。
+"""page_utils — wiki 路径解析工具。
 
-使用方式（在 wiki 根目录运行脚本时）：
-    import sys, pathlib
-    sys.path.insert(0, str(pathlib.Path(__file__).parent))
-    from page_utils import find_page_file, iter_pages
+提供两类函数：
+  1. wiki 根目录及标准子目录解析（get_wiki_root / get_public / get_pages / get_history）
+  2. pages/ 目录内页面文件查找（find_page_file / iter_pages），兼容平铺和分桶结构
 
-或者从同级脚本直接 import：
-    from page_utils import find_page_file, iter_pages
+使用方式：
+    # 同级脚本
+    from page_utils import get_wiki_root, get_pages, get_history
 
-测试：wiki/tests/test_page_utils.py（find_page_file/iter_pages 单元测试）
-      wiki/tests/test_crud_python.py（CRUD 集成场景）
+    # butler/ 或 hooks/ 子目录脚本
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from page_utils import get_wiki_root, get_pages, get_history
+
+测试：wiki/tests/test_page_utils.py
 """
+import os
 from pathlib import Path
+
+
+def get_wiki_root(default: str | None = None) -> Path:
+    """返回目标 wiki 的根目录。
+
+    优先级：$WIKI_ROOT 环境变量 > default 参数 > 当前工作目录。
+    """
+    if "WIKI_ROOT" in os.environ:
+        return Path(os.environ["WIKI_ROOT"])
+    if default is not None:
+        return Path(default)
+    return Path.cwd()
+
+
+def get_public(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki 目录（wiki 公共内容根）。"""
+    return (wiki_root if wiki_root is not None else get_wiki_root()) / "docs/wiki"
+
+
+def get_pages(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/pages 目录。"""
+    return get_public(wiki_root) / "pages"
+
+
+def get_history(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/history 目录。"""
+    return get_public(wiki_root) / "history"
 
 
 def find_page_file(slug: str, pages_root: Path) -> Path | None:

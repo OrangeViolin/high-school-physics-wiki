@@ -17,10 +17,11 @@
 from __future__ import annotations
 import argparse, os, re, subprocess, sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
 _MEMEX = Path(__file__).resolve().parents[2]
-WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
-PAGES  = WIKI_ROOT / "docs/wiki/pages"
+WIKI_ROOT = get_wiki_root()
+PAGES  = get_pages(WIKI_ROOT)
 REC    = _MEMEX / "wiki/scripts/record_revision.py"
 REG    = _MEMEX / "wiki/scripts/build_registry.py"
 
