@@ -16,9 +16,16 @@ export async function resolveLineHash(hash) {
   if (!hash) return '';
   const bucket = hashBucket(hash);
   if (!_cache[bucket]) {
-    const r = await fetch(`line_index/${bucket}.json`);
+    const r = await fetch(`line_index/${bucket}.jsonl`);
     if (!r.ok) return '';
-    _cache[bucket] = await r.json();
+    const text = await r.text();
+    const map = {};
+    for (const raw of text.split('\n')) {
+      const s = raw.trim();
+      if (!s) continue;
+      try { const e = JSON.parse(s); map[e.h] = e.l; } catch (_) {}
+    }
+    _cache[bucket] = map;
   }
   return _cache[bucket][hash] || '';
 }

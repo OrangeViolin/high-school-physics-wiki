@@ -125,9 +125,12 @@ def main() -> int:
 
     print(f"写入 {len(buckets)} 个桶文件 → {index_dir}")
     for bucket, reg in sorted(buckets.items()):
-        path = index_dir / f"{bucket}.json"
-        path.write_text(json.dumps(reg, ensure_ascii=False, sort_keys=True),
-                        encoding="utf-8")
+        path = index_dir / f"{bucket}.jsonl"
+        lines = "\n".join(
+            json.dumps({"h": h, "l": line}, ensure_ascii=False)
+            for h, line in sorted(reg.items())
+        ) + "\n"
+        path.write_text(lines, encoding="utf-8")
 
     total = sum(len(v) for v in buckets.values())
     print(f"✓ 完成：{total} 条唯一行，{len(buckets)} 个桶")

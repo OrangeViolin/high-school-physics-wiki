@@ -56,8 +56,14 @@ def _base62_id(sha256_hex: str) -> str:
 
 def _load_registries(line_index_dir: Path) -> dict[str, dict[str, str]]:
     regs: dict[str, dict[str, str]] = {}
-    for f in sorted(line_index_dir.glob("*.json")):
-        regs[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    for f in sorted(line_index_dir.glob("*.jsonl")):
+        bucket: dict[str, str] = {}
+        for raw in f.read_text(encoding="utf-8").splitlines():
+            raw = raw.strip()
+            if raw:
+                entry = json.loads(raw)
+                bucket[entry["h"]] = entry["l"]
+        regs[f.stem] = bucket
     return regs
 
 
@@ -342,12 +348,23 @@ def main() -> int:
             if args.action == "delete":
                 entry["action"] = "delete"
 
-            # flush modified line_index buckets
+            # flush modified line_index buckets (append-only)
             for bucket, reg in regs.items():
-                path = line_index_dir / f"{bucket}.json"
-                new_text = json.dumps(reg, ensure_ascii=False, sort_keys=True)
-                if not path.exists() or path.read_text(encoding="utf-8") != new_text:
-                    path.write_text(new_text, encoding="utf-8")
+                path = line_index_dir / f"{bucket}.jsonl"
+                existing: set[str] = set()
+                if path.exists():
+                    for raw in path.read_text(encoding="utf-8").splitlines():
+                        raw = raw.strip()
+                        if raw:
+                            existing.add(json.loads(raw)["h"])
+                new_lines = [
+                    json.dumps({"h": h, "l": l}, ensure_ascii=False)
+                    for h, l in sorted(reg.items())
+                    if h not in existing
+                ]
+                if new_lines:
+                    with path.open("a", encoding="utf-8") as _f:
+                        _f.write("\n".join(new_lines) + "\n")
         else:
             parent_content = last["content"] if last else ""
             size_before    = last["size"] if last else 0
