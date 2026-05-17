@@ -22,3 +22,25 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/55
 
 ---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | `snippet()` 先 esc 再高亮，移除捕获组 | ✅ | 完整落地 |
+| 2 | `chapLabel()` 处理 n<0 + lang 切换 | ✅ | 完整落地，增加 n=0 处理 |
+| 3 (modified) | lang 从 `<html lang>` 读取，非新配置文件 | ✅ | 按 accept-modified 简化 |
+
+**Commits**:
+- `568a796`: fix(search): 修复 search.html — HTML 转义漏洞 + 章节标签国际化（RFC-aima-0041）
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful（对 accept-modified 范围）
+**差异说明**: item 3 按决策简化为 `<html lang>` 读取，未引入新配置文件；符合 accept-modified 范围
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
