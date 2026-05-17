@@ -27,6 +27,7 @@ ln -s /home/baojie/memex/.claude/skills/evolve \
 | `enrich` | `/enrich PAGE` | 升级页面质量一档（stub→basic→standard→featured→premium） |
 | `evolve` | `/evolve` | 读取 memex 变更通知，在子 wiki 中自动应用同步变更 |
 | `msg` | `/msg [X]` | 根据 staged 内容生成中文 commit 消息草稿，不执行 commit |
+| `norm-check` | `/norm-check <文件路径>` | 对任意文档执行规范合规检查（PN格式/wikilink/frontmatter/label唯一性/YAML特殊字符），输出结构化报告，只报告不修改 |
 | `rfc` | `/rfc PATH` | 读取 RFC 文档，在 github.com/baojie/memex 创建对应 issue |
 | `rfc-process` | `/rfc-process [N]` | memex 专属：处理单个 RFC issue（ADM1→ADM2→ADM3）|
 | `serendipity` | `/serendipity` | 随机抽页面作灵感种子，网络搜索后发现并补齐真实缺口 |
