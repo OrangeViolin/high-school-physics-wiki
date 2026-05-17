@@ -22,3 +22,25 @@
 **规范预检**: OK — PRJ8 编号无冲突，路径 skills/atomic/PRJ8-law-update.md 符合约定。
 **安全预检**: OK — 无权限配置、无密钥处理，不引入安全风险。
 **GitHub issue**: https://github.com/baojie/memex/issues/53
+
+---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 `skills/atomic/PRJ8-law-update.md` | ✅ | 按 RFC 提案忠实落地 |
+
+**Commits**:
+- `964542e0966be2fb47390f9ed32ad05ef48d94c2`: implement RFC-aima-0039: 新增原子动作 PRJ8-law-update
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
