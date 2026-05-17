@@ -1,5 +1,5 @@
 ---
-id: QLT5-scene-discover
+id: SCN25-scene-discover
 wu: 150
 diff_limit: 只写 queue.md
 sources: [three-body]
@@ -7,7 +7,7 @@ scope: literary-fiction
 applicable: true
 ---
 
-# QLT5 scene-discover — 名场面事件发现
+# SCN25 scene-discover — 名场面事件发现
 
 **定义**：扫描角色弧线与情节节点，发现未建立词条的名场面/关键事件页。适用于任何叙事类作品 wiki。
 

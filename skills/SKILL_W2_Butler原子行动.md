@@ -115,7 +115,7 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 | PRJ1-issue-track | 20 |
 | PRJ2-git-version-control | 10 |
 | QLT1-quality-audit | 100 |
-| QLT2-housekeeping-scan | 60 |
+| HKP62-housekeeping-scan | 60 |
 | QUO1-add-quote | 20 |
 | QUO2-add-pn-citations | 15 |
 | QUO3-add-section | 30 |

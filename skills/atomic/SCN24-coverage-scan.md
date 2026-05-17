@@ -1,5 +1,5 @@
 ---
-id: QLT3-coverage-scan
+id: SCN24-coverage-scan
 wu: 200
 diff_limit: 只写 queue.md
 sources: [three-body]
@@ -8,14 +8,14 @@ priority: H-P3（每37轮）
 scope: general
 ---
 
-# QLT3 coverage-scan — 语料覆盖扫描
+# SCN24 coverage-scan — 语料覆盖扫描
 
 **定义**：扫描全部语料章节，检查每章节关键词条是否已建立页面，缺失词条写入 queue.md。
 
 ## 与 D2 chapter-scan 的区别
 
 - D2 chapter-scan：精读某单章，发现章内所有未建页实体（单次任务）
-- QLT3 coverage-scan：周期性全库扫描，重点检查"已有一定页面数但仍有缺口"的章节
+- SCN24 coverage-scan：周期性全库扫描，重点检查"已有一定页面数但仍有缺口"的章节
 
 ## 前置条件
 

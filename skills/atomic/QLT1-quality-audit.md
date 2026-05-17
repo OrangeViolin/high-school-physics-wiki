@@ -12,9 +12,9 @@ priority: H-P3（每11轮）
 
 **定义**：随机抽取 5 个页面，逐项运行 Q-check，记录问题到 housekeeping_queue.md。
 
-## 与 QLT2 的区别
+## 与 HKP62 的区别
 
-- QLT2 housekeeping-scan：全库扫描，脚本驱动，找系统性问题
+- HKP62 housekeeping-scan：全库扫描，脚本驱动，找系统性问题
 - QLT1 quality-audit：随机抽样，人工阅读，发现工具漏检的问题
 
 ## 执行步骤

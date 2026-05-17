@@ -1,5 +1,5 @@
 ---
-id: QLT2-housekeeping-scan
+id: HKP62-housekeeping-scan
 wu: 60
 diff_limit: 只写 housekeeping_queue.md
 sources: [shiji-kb]
@@ -8,7 +8,7 @@ priority: H-P3（每11轮）
 scope: general
 ---
 
-# QLT2 housekeeping-scan — 全库健康扫描
+# HKP62 housekeeping-scan — 全库健康扫描
 
 **定义**：全库健康检查，发现质量问题并写入 housekeeping_queue.md。不修改任何页面。
 

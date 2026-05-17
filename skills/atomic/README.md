@@ -25,19 +25,19 @@
 | EVT | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | FIX | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | FLD | **F**ie**ld** | 8 | 字段/标签维护 |
-| HKP | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
+| HKP | **H**ouse**K**ee**P**ing | 25 | 内务运维 |
 | IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | KLG | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | LNK | **L**i**n**K | 18 | 链接管理 |
 | LNT | **L**i**n**t** | 12 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
-| MEA | **Mea**sure | 3 | 度量统计（覆盖度、内容深度、PN 缺口优先级） |
+| MEA | **Mea**sure | 4 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | MTD | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | NER | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
 | NEW | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | ONT | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | PRJ | **Pr**o**j**ect | 7 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
 | PRE | **Pre**processing | 16 | 数据库构建等原子预处理步骤（PRE1-16） |
-| QLT | **Qua****l**i**t**y | 11 | 质量审计 |
+| QLT | **Qua****l**i**t**y | 7 | 质量审计 |
 | QUO | **Quo**tation | 20 | 引文标注（QUO1-20） |
 | RCH | **e**n**R**i**ch** | 8 | 深化丰富（从 NEW 迁出） |
 | RSN | **Rea**so**n**ing | 5 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
@@ -47,7 +47,7 @@
 | RHT | **R**he**t**oric | 1 | 修辞标注 |
 | RUL | **R**u**l**e | 1 | 规则积累 |
 | SAF | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
-| SCN | **Sc**a**n** | 23 | 扫描发现（SCN1-23） |
+| SCN | **Sc**a**n** | 25 | 扫描发现（SCN1-25） |
 | SRH | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | STC | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 
@@ -139,6 +139,8 @@
 
 ### FIX · 错误修复（P0 最高优先级）
 
+FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现问题后立即触发。按阶段分三类：**内容恢复**（FIX1–3 恢复丢失节/引文/expand 损失；FIX12 回填修订历史；FIX22 Git lost-found 救援）优先级最高，须在发现后当轮处理；**结构与格式修复**（FIX4/10/13/14/15/23/25 格式类错误；FIX11/16 wikilink 边界问题；FIX21 公式排版）通常批量处理；**语义与分类修复**（FIX5/8/9/17/18 类型字段/引文/归因审计；FIX19/20 类型体系演进与批量闭环；FIX6 链式推理文字检测）需要较高 LLM 推理代价，排在语义迭代阶段执行。FIX5 是扫描入口，负责发现并填充 repair 队列，供其余 FIX 消费。
+
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | FIX1-restore-lost-section | 2 | 从历史版本恢复丢失节 | general | [shiji-kb] |
@@ -180,6 +182,8 @@
 
 ### HKP · 内务运维
 
+HKP 是贯穿 wiki 全生命周期的日常运维动作，覆盖五个阶段：**探测与调度**（HKP62 全库健康扫描在每轮开始执行；HKP39 任务多样性冷却防止队列单一化；HKP41 跨轮待审追踪）；**格式与字段修复**（HKP13/22 格式巡检；HKP14/31/35 PN 位置/破折号/孤立 PN 合并；HKP47 frontmatter 校验；HKP40 批量三阶段修复）在内容写入后立即运行；**内容深化**（HKP2/3 补内容/引文；HKP7 补必要节；HKP20 列表同步；HKP23/24 地图截图；HKP34 高引用页面并发深化；HKP61 首页精选管理）按优先级排入队列；**系统治理**（HKP33 队列过期清理；HKP38 软删除；HKP44/45 多实例锁；HKP48 评估结果去重缓存；HKP49 孤立文件清理）保障多实例并行稳定；**发布**（HKP27 Wiki 发布）在里程碑节点执行。
+
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | HKP2-enrich-stub | 40 | 存根补内容（内务版） | general | [shiji-kb] |
@@ -206,6 +210,7 @@
 | HKP48-evaluation-dedup-cache | 30 | 评估结果跨实例去重缓存 | general | [shiji-kb] |
 | HKP49-cleanup-orphan-files | 8 | 孤立文件清理（文件名 vs frontmatter id 不一致检测） | general | [shiji-kb] |
 | HKP61-homepage-featured-curation | 10 | 首页精选卡片管理 | general | [shiji-kb] |
+| HKP62-housekeeping-scan | 60 | 全库健康扫描（死链/孤立文件/frontmatter 合规/分桶一致性） | general | [shiji-kb] |
 
 ### IMG · 配图
 
@@ -241,6 +246,7 @@
 | MEA1-coverage-statistics | 15 | 内容覆盖度统计（页面/质量/字段填充率/内容深度） | general | [shiji-kb] |
 | MEA2-pn-coverage-mapping | 8 | PN 全覆盖映射表（pn_coverage/pn_uncovered/page_pn_stats） | general | [three-body] |
 | MEA3-pn-gap-priority | 20 | PN 缺口优先级分析（关键词指纹匹配，assign/create_new 两类建议） | general | [three-body] |
+| MEA4-knowledge-k-metric | 5 | Wiki 知识量 K 值快照（N×Q̄×D，跨版本成熟度比较） | general | [ai-history, general] |
 
 ### LNK · 链接管理
 
@@ -303,6 +309,8 @@
 | NER7-state-classify | 20 | 邦国二级分类——诸侯国/王国/帝国等11类 | classical-chinese | [shiji-kb] |
 
 ### NEW · 新建内容
+
+NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。按内容类型分四类：**通用词条建页**（NEW1 基本页；NEW14 分类索引；NEW26 年份索引；NEW27 技术时间线；NEW28 国家索引；NEW34 静态分类；NEW30 字段批量回填）适用于所有 wiki，在 SCN 发现后排队执行；**古籍专项建页**（NEW16 官职历任；NEW17 君主列表；NEW18/21 年份/年号；NEW19 同名消歧；NEW20 成语典故；NEW22 历史名句；NEW33 政权）配合 NER/COR/RSN 系列输出，在实体分类完成后触发；**文学虚构建页**（NEW5 诗词；NEW8 金句；NEW9 纪元；NEW12 人物分类树；NEW13 虚构科技；NEW31/32/35 科学桥接/社会风貌/虚构年表）为 honglou 和 three-body 专用；**学术类建页**（NEW24 机构；NEW25 概念）为 ai-history 专用。NEW10/11 本体与人物群体建页是 NER 完成后的升格步骤；NEW15 自提案是 Butler W5 反思阶段的自演进机制。
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
@@ -377,19 +385,12 @@
 
 ### QLT · 质量审计
 
-> ⚠️ 历史遗留：QLT2/QLT3/QLT5/QLT8 的实际功能分别属于 HKP/SCN-KLG/SCN/MEA，因早期归类时边界模糊而放入 QLT。
-> 重命名会破坏现有引用，暂保留原编号，待统一治理时再迁移。
-
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | QLT1-quality-audit | 100 | 随机质量抽查 | general | [shiji-kb] |
-| QLT2-housekeeping-scan | 60 | 全库健康扫描 | general | [shiji-kb] |
-| QLT3-coverage-scan | 200 | 语料覆盖扫描 | general | [three-body] |
 | QLT4-stub-triage | 30 | 存根优先级排序 | general | [shiji-kb] |
-| QLT5-scene-discover | 150 | 名场面事件发现 | literary-fiction | [three-body] |
 | QLT6-size-loss-detection | 3 | 字数损失危机检测（每次 edit 后强制执行，三级阈值） | general | [shiji-kb] |
 | QLT7-list-page-gap | 20 | 列表页成员缺口检测 | general | [shiji-kb] |
-| QLT8-knowledge-k-metric | 5 | Wiki 知识量 K 值快照（N×Q̄×D，跨版本成熟度比较） | general | [ai-history, general] |
 | QLT9-editorial-quality-gate | 15 | 编辑质量治理/废话检测 | general | [shiji-kb] |
 | QLT10-quality-assessment-7d | 7 | 7 维质量评分（完整/引用/多角度/叙事/互联/分析/数据） | general | [three-body] |
 | QLT11-editorial-fluff-detection | 5 | 废话三类检测（T1复读/T2评价语/T3阐释性提升） | general | [three-body] |
@@ -503,6 +504,8 @@
 
 ### SCN · 扫描发现
 
+SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler 调度的探索阶段（W1/W5）最先执行，产出队列后再由 NEW/RCH/FIX 消费。按功能分五类：**系统性词条发现**（SCN1 通用发现入口；SCN2/12/22 从章节/卷册/全量维度的语料扫描；SCN10 按分类穷举；SCN13 主题域批量发现；SCN21 成语系统发现）产出待建词条队列；**覆盖度量化**（SCN5 人物覆盖普查；SCN7 红链频率排行；SCN9 外部 wiki 对比缺口；SCN11 语料覆盖率量化；SCN24 整体覆盖扫描）衡量 wiki 完整度；**质量门控**（SCN6 入队前数据源过滤；SCN14 旗舰页七维评分矩阵；SCN15 PN 准确性审计；SCN17 断链领域分类过滤；SCN19 零修订页面检测）在发现→建页流程中把关；**叙事场景发现**（SCN3 叙事记忆场景扫描；SCN8 主题分组语义扫描；SCN18 隐藏宝藏发现；SCN20 逐章进度追踪；SCN25 名场面事件发现）专用于文学虚构类 wiki；**战略分析**（SCN4 方法论发现；SCN16 跨项目差异分析；SCN23 新 wiki 实体类型勘探）用于规划和新项目启动。
+
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | SCN1-discover | 50 | 运行发现工具，填充 queue | general | [shiji-kb] |
@@ -528,6 +531,8 @@
 | SCN21-idiom-discover | 120 | 语料成语系统性发现（二字/四字/典故三层扫描） | general | [shiji-kb] |
 | SCN22-entity-scan-pipeline | 200 | 多类型实体全量扫描管线（批量 Agent 并发，覆盖率追踪） | general | [shiji-kb] |
 | SCN23-entity-type-survey | 90 | 知识结构摸底：实体类型勘探（新 wiki 类型体系首次推导，输出 type-survey.md） | general | [aima] |
+| SCN24-coverage-scan | 200 | 全量语料覆盖扫描（系统对比语料实体与 wiki 页面缺口） | general | [three-body] |
+| SCN25-scene-discover | 150 | 名场面事件发现（叙事高密度段落结构化提取） | literary-fiction | [three-body] |
 
 ### STC · 结构分析
 

@@ -16,7 +16,7 @@ description: 人工智能简史 Wiki 引文真实性核验——核验流程、c
 |------|--------|
 | 新建/富化页面含 blockquote 时，本轮必须执行引文核验 | P0（强制） |
 | H-P1 任务中发现引文疑问 | P0 |
-| housekeeping-scan（QLT2）发现未核验页面 | P1 |
+| housekeeping-scan（HKP62）发现未核验页面 | P1 |
 | 每 11 轮对近期修改页面做批量扫描 | P2 |
 
 **强制规则**：Butler 写入 blockquote 后，在同一轮次（或下一轮次）必须完成该 blockquote 的核验，不得跳过。

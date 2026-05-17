@@ -1,5 +1,5 @@
 ---
-id: QLT8-knowledge-k-metric
+id: MEA4-knowledge-k-metric
 wu: 5
 diff_limit: 每次计算当前快照
 sources: [ai-history, general]
@@ -8,7 +8,7 @@ origin: ai-history wiki K值（知识量）= 总词条数×平均质量得分×�
 scope: general
 ---
 
-# QLT8 knowledge-k-metric — Wiki 知识量 K 值快照计算
+# MEA4 knowledge-k-metric — Wiki 知识量 K 值快照计算
 
 **定义**：计算 Wiki 当前时刻的知识量综合指标 K 值，基于词条数量、质量分布、内容深度的加权积，用于不同时期横向比较。
 
