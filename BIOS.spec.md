@@ -832,6 +832,28 @@ SCN23-entity-type-survey
 
 > 此阶段仅在新 wiki 首次启动时执行一次；后续类型扩充通过 FIX8/FIX19 按需处理。
 
+### 6-C 类型图式模板设计（MTD3）
+
+类型确定后，为每个主要 type 设计基础组织结构和 metadata schema：
+
+```
+MTD3-page-schema-template（对每个主要 type 执行一次）
+```
+
+**每种 type 需要确定**：
+
+1. **页面结构**：H2 节的顺序与必填节（如 person 页必须有"生平"、"主要贡献"）
+2. **frontmatter 字段**：除通用字段（id / type / label / aliases / tags / description）外，该类型的专属字段（如 person 的 birth / death / affiliation）
+3. **引文规范**：blockquote 使用习惯、PN 密度期望值
+4. **质量阈值**：basic / standard / featured 各档的最低要求
+
+**输出**：`skills/templates/<type>-schema.md`（每个主要 type 一份）
+
+**完成条件**：
+- [ ] 所有占比 ≥ 5% 的 type 均有对应模板文件
+- [ ] 模板中的 frontmatter 字段已同步到 `CLAUDE.md §Frontmatter Fields`
+- [ ] `wiki/local/config/types.js` 中的 label 与模板文件的 type 值一一对应
+
 ---
 
 ## 启动后维护
