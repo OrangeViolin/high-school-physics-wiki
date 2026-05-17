@@ -30,7 +30,7 @@
 | # | RFC 要求 | 状态 | 说明 |
 |---|---------|------|------|
 | 1 | 创建 `wiki/scripts/normalize_table_blocks.py` | ✅ | grid→pipe 转换，`:::table` 包装，caption 模式匹配 |
-| 2 | 创建原子动作 `PRE14-normalize-table-blocks.md` | ✅ | 含算法、注意事项（spanning cell）、流水线位置 |
+| 2 | 创建基因 `PRE14-normalize-table-blocks.md` | ✅ | 含算法、注意事项（spanning cell）、流水线位置 |
 | 3 | 在 BIOS.spec.md Phase 3-B 添加检查项 | ✅ | 在 PRE13 后、LNT6 前 |
 
 **Commits**:

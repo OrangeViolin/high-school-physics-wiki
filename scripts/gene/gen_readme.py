@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate updated atomic README.md with scope columns."""
+"""Generate updated gene README.md with scope columns."""
 import re, os
 from pathlib import Path
 
-ATOMIC_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "atomic"
-README_PATH = ATOMIC_DIR / "README.md"
+GENE_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "gene"
+README_PATH = GENE_DIR / "README.md"
 
-# ── 1. Read all atomic files to extract scope ──
+# ── 1. Read all gene files to extract scope ──
 scope_map = {}
-for f in sorted(ATOMIC_DIR.glob("*.md")):
+for f in sorted(GENE_DIR.glob("*.md")):
     if f.name in ("README.md",):
         continue
     content = f.read_text(encoding="utf-8")
@@ -39,7 +39,7 @@ for line in lines:
             wu = cols[1].strip()
             desc = cols[2].strip()
             status = cols[3].strip()
-            # Only process known atomic action slugs
+            # Only process known gene slugs
             if slug in scope_map:
                 table_rows[slug] = (wu, desc, status)
                 slug_order.append(slug)
@@ -82,7 +82,7 @@ prefixes = [
 
 def gen_table(prefix, use_scope_col=True):
     """Generate markdown table for a prefix section."""
-    action_files = [f.stem for f in sorted(ATOMIC_DIR.glob(f"{prefix}*.md"))]
+    action_files = [f.stem for f in sorted(GENE_DIR.glob(f"{prefix}*.md"))]
 
     if use_scope_col:
         result = "| 文件 | WU | 说明 | scope |\n|------|-----|------|-------|\n"
@@ -114,9 +114,9 @@ table_header_lines = 0
 # We'll construct the whole file
 
 # Part 1: File header (lines 1-3)
-output.append("# atomic/ — 原子任务定义库")
+output.append("# gene/ — 基因库")
 output.append("")
-output.append("原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化原子动作定义。")
+output.append("原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。")
 output.append("")
 output.append("## 设计原则")
 output.append("")
@@ -173,7 +173,7 @@ output.append("")
 # Scope table
 output.append("## scope 字段")
 output.append("")
-output.append("每个原子动作的 `scope` 字段声明该动作适用的文档类型：")
+output.append("每个基因的 `scope` 字段声明该动作适用的文档类型：")
 output.append("")
 output.append("| 值 | 说明 | 适用项目 |")
 output.append("|------|------|---------|")

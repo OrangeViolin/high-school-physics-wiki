@@ -1,11 +1,11 @@
 ---
 name: skill-butler-2
-description: 人工智能简史 Wiki Butler 原子行动执行框架——WU计费、执行模板、fail条件；具体动作定义在 skills/atomic/ 目录
+description: 人工智能简史 Wiki Butler 基因执行框架——WU计费、执行模板、fail条件；具体动作定义在 skills/gene/ 目录
 ---
 
-# SKILL W2: 原子行动执行框架
+# SKILL W2: 基因执行框架
 
-> 每轮只做一个原子动作。本 skill 定义执行规范（WU、输出格式、fail 条件）；可用动作的完整列表在 `skills/atomic/` 目录中动态查找。
+> 每轮只做一个基因。本 skill 定义执行规范（WU、输出格式、fail 条件）；可用动作的完整列表在 `skills/gene/` 目录中动态查找。
 
 ---
 
@@ -32,17 +32,17 @@ EOF
 
 ## 动作目录（运行时查找）
 
-**执行动作前，读取 `skills/atomic/` 目录获取可用动作列表。**
+**执行动作前，读取 `skills/gene/` 目录获取可用动作列表。**
 
 ```bash
 # 查看所有内容动作（全部内容类前缀，scope 字段区分适用项目）
-ls skills/atomic/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
+ls skills/gene/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
 
 # 查看某动作的完整定义
-cat skills/atomic/NEW1-create-page.md
+cat skills/gene/NEW1-create-page.md
 
 # 查看本项目的专属设定覆盖
-cat skills/atomic/local/NEW1-create-page.md 2>/dev/null
+cat skills/gene/local/NEW1-create-page.md 2>/dev/null
 ```
 
 **前缀含义**：
@@ -181,5 +181,5 @@ WU: 0 | skip reason: 目标页面已存在
 - [W1 探索与队列](SKILL_W1_Butler探索与队列.md)
 - [W3 质量标准](SKILL_W3_Butler质量标准.md)
 - [W10 内务整理](SKILL_W10_Butler内务整理.md)
-- [atomic/README.md](atomic/README.md) — 完整动作索引
-- [atomic/local/_context.md](atomic/local/_context.md) — 本项目全局上下文
+- [gene/README.md](gene/README.md) — 完整动作索引
+- [gene/local/_context.md](gene/local/_context.md) — 本项目全局上下文

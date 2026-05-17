@@ -1,4 +1,4 @@
-# RFC-memex-0011: skills/atomic/ 代码示例 glob → rglob 适配分桶结构
+# RFC-memex-0011: skills/gene/ 代码示例 glob → rglob 适配分桶结构
 
 - **Source wiki**: memex
 - **Created**: 2026-05-17

@@ -1,6 +1,6 @@
 # RFC-aima-0007 处理日志
 
-**RFC 标题**: BIOS.spec.md — add explicit `skills/atomic/` path for PRE/LNT skill codes
+**RFC 标题**: BIOS.spec.md — add explicit `skills/gene/` path for PRE/LNT skill codes
 **Source wiki**: aima
 **创建日期**: 2026-05-16
 

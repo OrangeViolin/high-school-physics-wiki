@@ -92,7 +92,7 @@ RFC-<wiki>-NNNN 当前状态为 <status>，跳过。
 
 ### Step 1 — ADM1：评审
 
-按 `skills/atomic/ADM1-rfc-evaluate.md` 执行：
+按 `skills/gene/ADM1-rfc-evaluate.md` 执行：
 
 1. 读取 RFC 的 Problem / Root cause / Proposed change / Alternatives
 2. 对五维（P/R/S/I/X）各打 0-2 分，输出得分和理由
@@ -112,11 +112,11 @@ RFC-<wiki>-NNNN 当前状态为 <status>，跳过。
 
 ### Step 2 — ADM2：实施
 
-按 `skills/atomic/ADM2-rfc-implement.md` 执行：
+按 `skills/gene/ADM2-rfc-implement.md` 执行：
 
 1. 从 RFC Proposed change 建立实施清单
 2. 逐项检查：是否已存在 / 是否在范围内 / accept-modified 的调整方向
-3. 按 memex 规范落地（脚本、原子动作文件、BIOS.spec.md、ref/spec/ 等）
+3. 按 memex 规范落地（脚本、基因文件、BIOS.spec.md、ref/spec/ 等）
 4. 每项完成后语法验证（Python 脚本 `python3 -m py_compile`）
 5. **commit 前**调用 ADM3 pre-commit review，不通过则补做，直到 faithful
 6. Git commit
@@ -127,7 +127,7 @@ RFC-<wiki>-NNNN 当前状态为 <status>，跳过。
 
 ### Step 3 — ADM3：Review + 关闭
 
-按 `skills/atomic/ADM3-rfc-review.md` post-commit 模式执行：
+按 `skills/gene/ADM3-rfc-review.md` post-commit 模式执行：
 
 1. 对照 RFC Proposed change 逐项 review commit 内容
 2. 输出 faithful / partial / diverged
@@ -155,8 +155,8 @@ RFC-<wiki>-NNNN 当前状态为 <status>，跳过。
 
 | 文档 | 用途 |
 |------|------|
-| `skills/atomic/ADM1-rfc-evaluate.md` | 评审规则与评分表 |
-| `skills/atomic/ADM2-rfc-implement.md` | 实施规范 |
-| `skills/atomic/ADM3-rfc-review.md` | Review 格式与关闭规则 |
+| `skills/gene/ADM1-rfc-evaluate.md` | 评审规则与评分表 |
+| `skills/gene/ADM2-rfc-implement.md` | 实施规范 |
+| `skills/gene/ADM3-rfc-review.md` | Review 格式与关闭规则 |
 | `ref/spec/workflow-rfc-cycle.md` | 日志格式 |
 | `logs/rfc/` | 日志存放目录 |

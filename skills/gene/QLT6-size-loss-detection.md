@@ -117,4 +117,4 @@ critical_sections:
 
 ## WU 说明
 
-3 WU（含配置关键节白名单 1 WU + 每次执行检测 1 WU + 处理 Warning/Critical 1 WU）。此动作是每次编辑的必要附加步骤，不计入原子动作的独立 WU。
+3 WU（含配置关键节白名单 1 WU + 每次执行检测 1 WU + 处理 Warning/Critical 1 WU）。此动作是每次编辑的必要附加步骤，不计入基因的独立 WU。

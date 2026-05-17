@@ -24,10 +24,10 @@ applicable: true
 
 ```bash
 # 查找并输出候选引文
-python3 "$MEMEX_ROOT/scripts/atomic/quote_page.py" PAGE_ID
+python3 "$MEMEX_ROOT/scripts/gene/quote_page.py" PAGE_ID
 
 # 限制输出条数（高频词可能有几十条）
-python3 "$MEMEX_ROOT/scripts/atomic/quote_page.py" PAGE_ID --max 30
+python3 "$MEMEX_ROOT/scripts/gene/quote_page.py" PAGE_ID --max 30
 ```
 
 脚本逻辑：
@@ -72,7 +72,7 @@ python3 wiki/scripts/record_revision.py PAGE_ID \
 
 ## Local 配置
 
-各项目在 `skills/atomic/local/config.md` 中配置：
+各项目在 `skills/gene/local/config.md` 中配置：
 
 ```yaml
 # 实体引文搜索配置

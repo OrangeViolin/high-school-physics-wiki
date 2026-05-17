@@ -18,7 +18,7 @@
 | 输出格式 | JSONL（每行一条句子） | JSON（章节数组 + 段落数组） |
 | 输出位置 | `wiki/data/sentence_index/` | `wiki/public/data/fts-index.json` |
 | 消费方 | butler 分析脚本、LLM 预处理 | 浏览器端搜索插件 |
-| 原子动作 | PRE1-build-sentence-index | SRH1-build-fts-index |
+| 基因 | PRE1-build-sentence-index | SRH1-build-fts-index |
 
 ---
 
@@ -126,7 +126,7 @@ wiki/data/sentence_index/
 
 ## 配置
 
-在 `skills/atomic/local/PRE1-build-sentence-index.md` 中配置本章的项目特定参数：
+在 `skills/gene/local/PRE1-build-sentence-index.md` 中配置本章的项目特定参数：
 
 | 参数 | 说明 |
 |------|------|

@@ -1,14 +1,14 @@
 # RFC-memex-0012: 新增 find_page_file() 辅助函数支持分桶单页查找
 
 - **Source wiki**: memex
-- **Target**: `wiki/scripts/page_utils.py`（新建）；`skills/atomic/` 相关 spec 更新
+- **Target**: `wiki/scripts/page_utils.py`（新建）；`skills/gene/` 相关 spec 更新
 - **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/51
 
 ## Problem
 
-当前 `skills/atomic/` 的多个 spec 和 `wiki/scripts/` 的脚本用直接路径拼接来查找单个 wiki 页面：
+当前 `skills/gene/` 的多个 spec 和 `wiki/scripts/` 的脚本用直接路径拼接来查找单个 wiki 页面：
 
 ```python
 # 常见模式 — 在分桶后失效
@@ -84,12 +84,12 @@ if page_path is None:
 ### 3. 受影响的 spec 文件（代码示例更新）
 
 ```
-skills/atomic/FIX6-cot-text-repair.md
-skills/atomic/FIX8-type-field-audit.md
-skills/atomic/HKP33-queue-cleanup.md
-skills/atomic/HKP34-high-citation-enrich.md
-skills/atomic/SCN14-premium-quality-matrix.md
-skills/atomic/QLT7-list-page-gap.md
+skills/gene/FIX6-cot-text-repair.md
+skills/gene/FIX8-type-field-audit.md
+skills/gene/HKP33-queue-cleanup.md
+skills/gene/HKP34-high-citation-enrich.md
+skills/gene/SCN14-premium-quality-matrix.md
+skills/gene/QLT7-list-page-gap.md
 ```
 
 ### 4. 将 `page_utils.py` 加入 BIOS.spec.md Phase 1 说明

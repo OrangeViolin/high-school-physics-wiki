@@ -30,7 +30,7 @@
 | # | RFC 要求 | 状态 | 说明 |
 |---|---------|------|------|
 | 1 | 创建 `wiki/scripts/normalize_pandoc_spans.py` | ✅ | 平衡括号扫描，递归规范化，跳过 `{.fig-num}` |
-| 2 | 创建原子动作 `PRE12-normalize-pandoc-spans.md` | ✅ | 转换表、算法特性、流水线位置 |
+| 2 | 创建基因 `PRE12-normalize-pandoc-spans.md` | ✅ | 转换表、算法特性、流水线位置 |
 | 3 | 在 BIOS.spec.md Phase 3-B 添加检查项 | ✅ | 作为 epub 流水线第一步 |
 
 **Commits**:

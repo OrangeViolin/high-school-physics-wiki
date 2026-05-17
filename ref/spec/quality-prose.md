@@ -51,8 +51,8 @@ _check_para_length(body)        # 铁律5：超 200 字 → 退出码 8
 
 辅助工具：
 ```bash
-python3 scripts/atomic/scan_dash_density.py              # 扫描全库
-python3 scripts/atomic/scan_dash_density.py PAGE_ID       # 检查单页
+python3 scripts/gene/scan_dash_density.py              # 扫描全库
+python3 scripts/gene/scan_dash_density.py PAGE_ID       # 检查单页
 ```
 
 ## 禁令三：正确去除 `【】` 括号
@@ -93,5 +93,5 @@ python3 wiki/scripts/lint_missing_chars.py --fix
 
 - 血泪教训：红楼梦 wiki（2026-05-08）批量修复 11 页，每页 5–12 处 `——` 被滥用为句读
 - 实现：`wiki/scripts/edit_page.py` 中的 `_fix_em_dashes()`、`_check_emdash_density()`、`_check_para_length()`
-- 检测：`scripts/atomic/scan_dash_density.py`
-- 原子动作：`skills/atomic/HKP31-fix-dash-density.md`
+- 检测：`scripts/gene/scan_dash_density.py`
+- 基因：`skills/gene/HKP31-fix-dash-density.md`

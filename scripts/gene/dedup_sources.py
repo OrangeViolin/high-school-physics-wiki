@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deduplicate and set `sources:` in all atomic file frontmatters.
+"""Deduplicate and set `sources:` in all gene file frontmatters.
 
 Rule: if multiple projects, keep earliest chronologically.
 Chronological order: shiji-kb < three-body < honglou < tongjian < ai-history < aima
@@ -7,7 +7,7 @@ Chronological order: shiji-kb < three-body < honglou < tongjian < ai-history < a
 import re
 from pathlib import Path
 
-ATOMIC_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "atomic"
+GENE_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "gene"
 
 PRIORITY = {
     "shiji-kb": 1,
@@ -38,7 +38,7 @@ def pick_earliest(projects):
 
 results = {"reduced": 0, "inferred": 0, "unchanged": 0, "weird": []}
 
-for f in sorted(ATOMIC_DIR.glob("*.md")):
+for f in sorted(GENE_DIR.glob("*.md")):
     if f.name == "README.md":
         continue
     content = f.read_text(encoding="utf-8")

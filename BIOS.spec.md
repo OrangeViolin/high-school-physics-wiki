@@ -626,36 +626,36 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 > 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
 > 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
-> `$MEMEX_ROOT/skills/atomic/<PRENN>-<slug>.md`，执行前先读该文件。
+> `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
 
 > **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIOS.md 的 4-C 节，
 > 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
 
 **图像处理（仅 PDF 来源）：**
 
-- [ ] **PRE15**（[corpus-image-qa]($MEMEX_ROOT/skills/atomic/PRE15-image-qa.md)）：检查图片旋转方向、分辨率（< 600px 标记）、内容截断；用 ImageMagick / pdftoppm 修复；epub 来源可跳过
-- [ ] **PRE16**（[image-table-transcription]($MEMEX_ROOT/skills/atomic/PRE16-image-table-transcription.md)）：扫描 `:::image` 块，识别图片内容实为表格数据者，转录为 Markdown 表格附在图片后；含跨列合并的表格标记人工复查；epub 来源可跳过
+- [ ] **PRE15**（[corpus-image-qa]($MEMEX_ROOT/skills/gene/PRE15-image-qa.md)）：检查图片旋转方向、分辨率（< 600px 标记）、内容截断；用 ImageMagick / pdftoppm 修复；epub 来源可跳过
+- [ ] **PRE16**（[image-table-transcription]($MEMEX_ROOT/skills/gene/PRE16-image-table-transcription.md)）：扫描 `:::image` 块，识别图片内容实为表格数据者，转录为 Markdown 表格附在图片后；含跨列合并的表格标记人工复查；epub 来源可跳过
 
 **文字质检：**
 
-- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/atomic/PRE9-corpus-ocr-qa.md)）：按语料来源类型分层执行
+- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/gene/PRE9-corpus-ocr-qa.md)）：按语料来源类型分层执行
   - 扫描版 PDF：PDF 工具残留物扫描 + 中文形近字检查 + 英文单词/公式/标题层级
   - 数字版 PDF / epub：公式配对 + 标题层级 + 格式问题；跳过形近字和残留物扫描
-- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/atomic/PRE6-corpus-linebreak-repair.md)）：扫描三类错误分段（括号内英文名跨段、行尾逗号分段、跨页假分段），批量脚本修复 + 合并后英文边界检查；epub 来源通常跳过
+- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/gene/PRE6-corpus-linebreak-repair.md)）：扫描三类错误分段（括号内英文名跨段、行尾逗号分段、跨页假分段），批量脚本修复 + 合并后英文边界检查；epub 来源通常跳过
 
 - [ ] 修复完成后 commit，再进入 4-D
 
 ### 4-D PN 前 lint 检查
 
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
-- [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/atomic/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
-- [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/atomic/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
+- [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
+- [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
 
 ### 4-E 按次序逐章赋号
 
 > **前置阅读（执行前必读）：**
 > - PN 格式规范：`$MEMEX_ROOT/ref/spec/data-pn.md`（哪些元素分配 PN、格式示例）
-> - 原子动作：`$MEMEX_ROOT/skills/atomic/PRE7-chapter-pn-assign.md`
+> - 基因：`$MEMEX_ROOT/skills/gene/PRE7-chapter-pn-assign.md`
 >
 > **Wiki 专属适配**（在 wiki 本地 BIOS.md 4-E-0 中记录）：
 > - 本 wiki 有哪些额外跳过元素（超出通用 PRE7 规则的部分）
@@ -675,7 +675,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 从 `ref/chapter-order.md` 中选一章作为试验对象——优先选**正文结构典型、有图表、有脚注**的章节，不选最短或最简单的章节。
 
-- [ ] 对试验章单独执行 PN 标注（[PRE7-chapter-pn-assign]($MEMEX_ROOT/skills/atomic/PRE7-chapter-pn-assign.md)）
+- [ ] 对试验章单独执行 PN 标注（[PRE7-chapter-pn-assign]($MEMEX_ROOT/skills/gene/PRE7-chapter-pn-assign.md)）
 - [ ] 本地渲染验证：`./wiki-daemon.sh start`，在浏览器打开该章节页面，检查：
   - PN 编号正确显示在段落首部，无重复、无跳号
   - 图片块（`:::image`）的 `pn=` 属性正确
@@ -726,7 +726,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 >
 > `/boot` 执行到此处时，应询问用户："是否执行 PRE2 超长段落拆分？（默认：否）"。若用户回答否或无回应，直接跳至 4-G。
 
-- [ ] **（可选）** 若用户确认执行：**PRE2**（[split-long-paragraph]($MEMEX_ROOT/skills/atomic/PRE2-split-long-paragraph.md)）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
+- [ ] **（可选）** 若用户确认执行：**PRE2**（[split-long-paragraph]($MEMEX_ROOT/skills/gene/PRE2-split-long-paragraph.md)）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
 - [ ] **（可选）** 不增删任何字符，不新增 PN 编号
 - [ ] **（可选）** 参考各项目本地实现 `local/PRE2-split-long-paragraph.md`
 
@@ -746,9 +746,9 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 **前置条件**：Phase 4 PN 赋号完成（需要 `[NNN-PPP]` 段落编号作为句子的父级引用）。
 
-利用 **PRE1-build-sentence-index** 原子动作，将章节原文按自然句子边界切分，生成 `wiki/data/sentence_index/` 下的 JSONL 文件。
+利用 **PRE1-build-sentence-index** 基因，将章节原文按自然句子边界切分，生成 `wiki/data/sentence_index/` 下的 JSONL 文件。
 
-- [ ] 在 `skills/atomic/local/PRE1-build-sentence-index.md` 中配置项目特定的 `CHAPTER_DIR` 和 `OUT_DIR`
+- [ ] 在 `skills/gene/local/PRE1-build-sentence-index.md` 中配置项目特定的 `CHAPTER_DIR` 和 `OUT_DIR`
 - [ ] 执行 PRE1 全量构建：
   ```bash
   python3 wiki/scripts/build_sentence_index.py \
@@ -762,7 +762,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 ### 5-B 全文索引（FTS Index）
 
-利用 **SRH1-build-fts-index** 原子动作，将章节页面构建为浏览器端搜索插件可消费的 `fts-index.json`。
+利用 **SRH1-build-fts-index** 基因，将章节页面构建为浏览器端搜索插件可消费的 `fts-index.json`。
 
 - [ ] 在 `local/config/srh1.config.json` 中配置项目级参数（`pagesDir`、`pageType`、`chapterNumField` 等）
 - [ ] 执行 SRH1 构建：

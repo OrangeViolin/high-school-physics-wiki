@@ -107,7 +107,7 @@ NNN-PPP
 
 ## 三、六个不变量（绝对不可违背）
 
-1. **小步**：每轮只做一件原子动作，单页 diff ≤ 60 行；每轮目标 ≤ 150 WU
+1. **小步**：每轮只做一件基因，单页 diff ≤ 60 行；每轮目标 ≤ 150 WU
 2. **有源**：所有写入内容必须来自 `corpus_search.py` 可检索到的段落，并标注 PN 或章节
 3. **留痕**：每轮结束必须调用 `record_action.py` 写 `actions.jsonl`
 4. **追加**：对已有页面只追加新节/新内容，不覆盖已有文字
@@ -145,7 +145,7 @@ NNN-PPP
   │
   ├─Step 6  领取轮次锁 + 页面注册（claim_round.py）
   │
-  ├─Step 7  执行原子行动（W2）
+  ├─Step 7  执行基因（W2）
   │
   ├─Step 8  自评（W3）→ accept / fail / skip
   │
@@ -295,5 +295,5 @@ print(f'enrich 候选: {chosen.stem}  ({chosen.stat().st_size} bytes)')
 ## 相关 Skill
 
 - [W1 探索与队列](SKILL_W1_Butler探索与队列.md)
-- [W2 原子行动](SKILL_W2_Butler原子行动.md)
+- [W2 基因](SKILL_W2_Butler基因.md)
 - [W3 质量标准](SKILL_W3_Butler质量标准.md)

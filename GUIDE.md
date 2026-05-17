@@ -54,9 +54,9 @@
 | `/chapter-scan` | `skills/chapter-scan/` | 逐章扫描缺失词条 |
 | `/rfc RFC路径` | `skills/rfc/` | RFC 转 GitHub Issue |
 
-### 原子动作库
+### 基因库
 
-→ **[skills/atomic/README.md](skills/atomic/README.md)**（287 个原子动作，更新于 2026-05-16）
+→ **[skills/gene/README.md](skills/gene/README.md)**（287 个基因，更新于 2026-05-16）
 
 | 类别 | 数量 |
 |------|------|

@@ -5,7 +5,7 @@ build_fts_index.py — 通用全文索引构建脚本（SRH1）
 从章节页面提取 PN 段落文本，生成前端搜索插件可消费的 fts-index.json。
 通过 Wiki 根目录下 local/config/srh1.config.json 进行项目级配置。
 
-参见: skills/atomic/SRH1-build-fts-index.md
+参见: skills/gene/SRH1-build-fts-index.md
 来源: RFC-memex-0010
 
 用法:

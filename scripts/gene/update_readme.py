@@ -3,12 +3,12 @@
 import re
 from pathlib import Path
 
-ATOMIC_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "atomic"
-README_PATH = ATOMIC_DIR / "README.md"
+GENE_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "gene"
+README_PATH = GENE_DIR / "README.md"
 
-# ── 1. Build scope_map from all atomic files ──
+# ── 1. Build scope_map from all gene files ──
 scope_map = {}
-for f in sorted(ATOMIC_DIR.glob("*.md")):
+for f in sorted(GENE_DIR.glob("*.md")):
     if f.name == "README.md":
         continue
     content = f.read_text(encoding="utf-8")

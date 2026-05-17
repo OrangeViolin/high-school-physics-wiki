@@ -34,6 +34,7 @@ MEA2 与最终 enrich 动作之间缺乏桥梁，导致 butler 每轮 enrich 选
 
 ```yaml
 ---
+> **命名备注**：本 RFC 写作时使用旧术语「原子动作」，2026-05-17 起统一更名为「基因」，见 RFC-memex-0013。
 id: MEA3-pn-gap-priority
 group: MEA
 wu: 20

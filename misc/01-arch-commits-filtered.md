@@ -129,9 +129,9 @@ pages:
 
 
 ## 62e0a448242a (2026-05-09 03:52)
-**更新 Butler 原子行动目录：新增 audit-completeness 与 refactor 动作**
+**更新 Butler 基因目录：新增 audit-completeness 与 refactor 动作**
 
-更新 Butler 原子行动目录：新增 audit-completeness 与 refactor 动作
+更新 Butler 基因目录：新增 audit-completeness 与 refactor 动作
 
 skills:
 - 新增 `audit-completeness` 动作（2 WU）：扫描页面信息完整性
@@ -4275,7 +4275,7 @@ skills/:
 - 更新 SKILL_W0_Butler总则.md：
   · 新增 invocation 启动强制检查（W5 间隔 >50 轮时优先补做反思）
   · 周期任务步骤8强制不得跳过；删除已迁移的 reflections/ 目录引用
-- 更新 SKILL_W2_Butler原子行动目录.md：
+- 更新 SKILL_W2_Butler基因目录.md：
   · WU 目标 200 → 500；commit 频率 17 轮 → 23 轮
   · 新增 `enrich-biography` 动作（WU=15，质量升 featured）
   · 新增 `add-war-map` 动作（WU=5，优先调用 /map skill）
@@ -4537,7 +4537,7 @@ skills:
 - 更新 SKILL_W5_Butler反思与自改.md：废弃"≥20条"触发，改为 mod 29 强制周期；新增模式 F（扫描对话日志编辑错误）
 - 更新 SKILL_W4_Butler评估与检验.md：新增步骤 0.5"字数损失审查"，所有 edit 类动作后强制运行 check_size_loss.py
 - 更新 SKILL_W0_Butler总则.md：术语统一 featured→premium；多路反馈循环图更新
-- 更新 SKILL_W2_Butler原子行动目录.md：premium-upgrade 改为"以事实收集为主，降低分析比重"
+- 更新 SKILL_W2_Butler基因目录.md：premium-upgrade 改为"以事实收集为主，降低分析比重"
 - 更新 SKILL_W9_Butler页面图式反思.md：扫描命令改为从 pages.json quality 字段读取
 
 
@@ -4913,21 +4913,21 @@ On main: autostash
 
 
 ## 0ff89b9b96fa (2026-04-25 20:00)
-**index on main: a1aa2e8be 新增 H21首页精品页升级 Skill + W2原子行动目录重构（WU批量模式）**
+**index on main: a1aa2e8be 新增 H21首页精品页升级 Skill + W2基因目录重构（WU批量模式）**
 
-index on main: a1aa2e8be 新增 H21首页精品页升级 Skill + W2原子行动目录重构（WU批量模式）
+index on main: a1aa2e8be 新增 H21首页精品页升级 Skill + W2基因目录重构（WU批量模式）
 
 
 ## a1aa2e8be02e (2026-04-25 19:59)
-**新增 H21首页精品页升级 Skill + W2原子行动目录重构（WU批量模式）**
+**新增 H21首页精品页升级 Skill + W2基因目录重构（WU批量模式）**
 
-新增 H21首页精品页升级 Skill + W2原子行动目录重构（WU批量模式）
+新增 H21首页精品页升级 Skill + W2基因目录重构（WU批量模式）
 
 skills:
 - 新增 SKILL_W10u_首页精品页升级.md（H21任务：扫描首页页面、逐页质量核查、补图/补pn/去重、加「首页精品」tag）
 - 更新 SKILL_W10_Butler内务整理.md：注册 H21 任务入目录，每10轮触发 discover_homepage_new.py 扫描
 - 更新 SKILL_W10i_标签分类增补.md：新增「严禁在正文插入tags行」规范节（含验证脚本）
-- 更新 SKILL_W2_Butler原子行动目录.md：重构为 WU 批量模式（100WU/轮），新增 expand-content/premium-upgrade/fix-citation 动作，重组动作分组
+- 更新 SKILL_W2_Butler基因目录.md：重构为 WU 批量模式（100WU/轮），新增 expand-content/premium-upgrade/fix-citation 动作，重组动作分组
 - 更新 SKILL_W5_Butler反思与自改.md：新增"E.队列候选健康"检查步骤（expand/upgrade 候选池扫描脚本，确保队列≥30+10候选）
 
 
@@ -6442,7 +6442,7 @@ skills:
   含误判情形（系列页/人物子页）、每轮限制、REDIRECT 格式、脚本工具
 - 更新 SKILL_W10_Butler内务整理.md：新增 H4 溯源增补任务类型；
   H1 详细步骤迁移至 W10a；每 10 轮触发行动升级为3项
-- 更新 SKILL_W2_Butler原子行动目录.md：新增 source-with-pn 原子动作
+- 更新 SKILL_W2_Butler基因目录.md：新增 source-with-pn 基因
 - 更新 SKILL_W3_Butler质量标准.md：v0.3 新增 source_match_rules
   （min_name_chars: 3）及2条溯源红旗
 - 更新 SKILL_W8_精品页建设方法论.md：新增 find_pn_for_quote /
@@ -6844,7 +6844,7 @@ wiki/scripts/butler/record_revision.py:
 - delete 模式：在 per-page JSON 根节点加 deleted:true / deleted_at 字段
 - 调用方须在 git rm 之前调用，保留页面最终快照
 
-skills/SKILL_W2_Butler原子行动目录.md:
+skills/SKILL_W2_Butler基因目录.md:
 - 新增 reclassify 动作（W11审计候选的分类修正）
 - 新增 delete-page 动作：先 record_revision --action delete，再 git rm，history JSON 保留
 
@@ -6857,7 +6857,7 @@ wiki/scripts/butler/PROMPT.md:
 
 W2+PROMPT 更新：accept 后只暂存，每5轮批量 commit
 
-skills/SKILL_W2_Butler原子行动目录.md:
+skills/SKILL_W2_Butler基因目录.md:
 - 删除 每动作↔1个commit 规则
 - 新增 accept→git add暂存，/wiki每5轮批量commit
 - 新增 observe类动作（update-wanted-pages等）仍需立即commit的例外说明
@@ -7135,7 +7135,7 @@ scripts:
 
 skills:
 - 新增 SKILL_W6b_引文真实性核验.md：触发时机、持久化文件、butler 集成规范
-- 更新 SKILL_W2_Butler原子行动目录.md：D 组新增 verify-citations 动作
+- 更新 SKILL_W2_Butler基因目录.md：D 组新增 verify-citations 动作
 
 wiki/scripts/butler:
 - 更新 PROMPT.md：新增 W6b 触发条件（每 10 次 trail/explore 或 queue 为空时）
@@ -7971,7 +7971,7 @@ Butler 进化框架 SKILL_W0-W5 + W5 反思驱动首轮自改：stub 模板 59�
 skills:
 - 新增 SKILL_W0_Butler总则：进化闭环 + 六不变量 (小步/可逆/留痕/自改/禁编造/消化不生产)
 - 新增 SKILL_W1_Butler探索与食物收集：食材发现与聚合
-- 新增 SKILL_W2_Butler原子行动目录：原子动作定义
+- 新增 SKILL_W2_Butler基因目录：基因定义
 - 新增 SKILL_W3_Butler质量标准：打分与红线
 - 新增 SKILL_W4_Butler评估与检验：行动前后评估流程
 - 新增 SKILL_W5_Butler反思与自改：skill 自我迭代机制
@@ -22477,7 +22477,7 @@ skills:
   详述 lock 文件格式、锁生命周期、claim/release/check-page 操作规范
 - 更新 SKILL_W0_Butler总则：同步多实例架构调整
 - 更新 SKILL_W1_Butler探索与队列：扩充探索算法与候选穷尽规则
-- 更新 SKILL_W2_Butler原子行动：新增名场面专用写作规范（简版/详版模板）
+- 更新 SKILL_W2_Butler基因：新增名场面专用写作规范（简版/详版模板）
 - 更新 .claude/skills/butler/SKILL.md：同步 claim/release 步骤
 - 新增 SKILL_W9_Butler页面图式反思：页面结构与内容图式的反思框架
 
@@ -23387,7 +23387,7 @@ Wiki:
 - 修复 recent.json 不自动更新（W2记账加 record_revision.py，publish.sh检测逻辑）
 - 补录7个缺history记录的页面（猜疑链/面壁计划/广播纪元等）
 - 修复 empty_fallback：P2空时主动discover，原文corpus扫描，按文件大小选enrich候选
-- 新增 W5 Dream Round：每3次W5触发，从reflect日志归纳新原子动作候选
+- 新增 W5 Dream Round：每3次W5触发，从reflect日志归纳新基因候选
 - W5 加入跨项目借鉴检查（E类），每轮反思比对shiji-kb skills
 
 Skills:
@@ -23614,8 +23614,8 @@ skills/SKILL_W0_Butler总则.md:
 skills/SKILL_W1_Butler探索与队列.md:
 - 更新队列选取逻辑
 
-skills/SKILL_W2_Butler原子行动.md:
-- 扩充原子行动定义
+skills/SKILL_W2_Butler基因.md:
+- 扩充基因定义
 
 skills/SKILL_W3_Butler质量标准.md:
 - 补充一处细节
@@ -23752,8 +23752,8 @@ skills/SKILL_W0_Butler总则.md:
 skills/SKILL_W1_Butler探索与队列.md:
 - 更新探索与队列逻辑
 
-skills/SKILL_W2_Butler原子行动.md:
-- 扩充原子行动定义
+skills/SKILL_W2_Butler基因.md:
+- 扩充基因定义
 
 skills/SKILL_W3_Butler质量标准.md（新增）:
 - 定义 stub/basic/standard/featured 四级质量阶梯
@@ -23833,7 +23833,7 @@ wiki/public/css:
 - .claude/skills/butler/SKILL.md 精简为启动器（60行），引用 skills/ 详细文档
 - 新增 skills/SKILL_W0_Butler总则.md（角色/不变量/闭环/暂停条件）
 - 新增 skills/SKILL_W1_Butler探索与队列.md（两源/三级队列/trail-explore配比）
-- 新增 skills/SKILL_W2_Butler原子行动.md（8种动作：create/enrich/stub/fix等）
+- 新增 skills/SKILL_W2_Butler基因.md（8种动作：create/enrich/stub/fix等）
 
 安装：
 - 复制启动器到 ~/.claude/skills/butler/SKILL.md，/butler 命令现可被全局识别
@@ -25845,9 +25845,9 @@ wiki: 更新构建产物 + 修订记录 + enrich 补充
 
 
 ## 32bd2762543e (2026-04-30 02:19)
-**butler: 新增 B4 poem-annotate 原子行动 + enrich-person 指南增强 + 人物页 enrich**
+**butler: 新增 B4 poem-annotate 基因 + enrich-person 指南增强 + 人物页 enrich**
 
-butler: 新增 B4 poem-annotate 原子行动 + enrich-person 指南增强 + 人物页 enrich
+butler: 新增 B4 poem-annotate 基因 + enrich-person 指南增强 + 人物页 enrich
 
 skills:
 - 新增 B4 poem-annotate（诗词注析，25 WU）— 每句分行 + 典故注析格式规范
@@ -27246,7 +27246,7 @@ butler: 添加红楼梦Wiki管家系统
 三队列系统，WU批量作业，PN引文验证，29/11/17/37轮周期任务。
 
 - .claude/skills/butler/SKILL.md：主入口，五实例，永续循环流程
-- skills/SKILL_W0~W5：总则、队列算法、原子行动、质量标准、反思规范
+- skills/SKILL_W0~W5：总则、队列算法、基因、质量标准、反思规范
 - wiki/scripts/butler/：claim_round/release_round/lock_manager等9个脚本
 - wiki/scripts/edit_page.py：页面编辑脚本
 - wiki/logs/butler/：初始队列（27条任务）、空日志、轮次计数器
@@ -31148,13 +31148,13 @@ skills/enrich/SKILL.md:
 - 新增"写作文风禁令"节：说明链式破折号问题、修改方法
 - 禁止事项补充"禁止万能破折号链式文风"
 
-skills/atomic/HKP31-fix-dash-density.md:
+skills/gene/HKP31-fix-dash-density.md:
 - 合并 FIX6 的语义精准替换逻辑
 - 新增单页模式（HKP31 PAGE）
 - 扫描条件扩展：段落>150字也触发修复（不仅密度）
 - 目标：处理后 prose 层 —— 数量 = 0
 
-skills/atomic/FIX6-fix-emdash.md:
+skills/gene/FIX6-fix-emdash.md:
 - 标记为 deprecated，指向 HKP31
 
 
@@ -31172,7 +31172,7 @@ docs: 迁移 affiliation_log.md 至 logs/ 并补充批次4及错误修复记录
 affiliation_log.md → logs/affiliation_log.md:
 - 迁移文件至 logs/ 目录
 - 更新统计：已标注 414 篇（新增批次4：fix_affiliations.py 修复 71 篇）
-- 新增"原子动作"定义与验证方法
+- 新增"基因"定义与验证方法
 - 新增反思过程（2026-05-12）：
   - 第一类 Intel 误配（23篇）：根因为 ORG_ALIASES 子串误匹配，列出逐篇修复方案
   - 第二类 CSV 格式问题（45篇）：修复为 YAML 数组格式
@@ -31195,11 +31195,11 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 
 ## 5fa636bedf28 (2026-05-12 05:36)
-**feat: 新增原子动作库全量文件（114个文件，多项目提炼）**
+**feat: 新增基因库全量文件（114个文件，多项目提炼）**
 
-feat: 新增原子动作库全量文件（114个文件，多项目提炼）
+feat: 新增基因库全量文件（114个文件，多项目提炼）
 
-涵盖跨项目累积的所有原子动作定义：
+涵盖跨项目累积的所有基因定义：
 - PRE 组（PRE2-7）：实体标注流水线、PN标注、伪换行修复
 - NEW 组（NEW4-29）：人物/概念/机构/年份/时间线等各类词条建页
 - QUO 组（QUO8-17）：引文标注、PN验证、多文体处理
@@ -31213,15 +31213,15 @@ feat: 新增原子动作库全量文件（114个文件，多项目提炼）
 - CHK 组（CHK2）：参考文献质检清单
 - MTD/NEW 扩展：方法论、本体构建等
 
-库规模最终达到 146 个原子动作（含本次提交前的 REF 组）
+库规模最终达到 146 个基因（含本次提交前的 REF 组）
 
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 
 ## 544dda940040 (2026-05-12 05:35)
-**docs: 新增各项目原子动作发现报告（2026-05）**
+**docs: 新增各项目基因发现报告（2026-05）**
 
-docs: 新增各项目原子动作发现报告（2026-05）
+docs: 新增各项目基因发现报告（2026-05）
 
 六份分析报告，覆盖五个 wiki 项目：
 - REPORT-ai-history-atomic-discovery-2026-05.md（+29动作，113→142）
@@ -31235,9 +31235,9 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 
 ## 57072bb51470 (2026-05-12 05:35)
-**feat: 新增 REF 前缀组（4个原子动作），提炼自 shiji-kb 实体反思规则**
+**feat: 新增 REF 前缀组（4个基因），提炼自 shiji-kb 实体反思规则**
 
-feat: 新增 REF 前缀组（4个原子动作），提炼自 shiji-kb 实体反思规则
+feat: 新增 REF 前缀组（4个基因），提炼自 shiji-kb 实体反思规则
 
 从 SKILL_03c/03e/03f 三个文件提炼出实体标注反思闭环：
 - REF1-chapter-entity-reflection (50 WU)：按章五步审查协议+134条规律库激活
@@ -31452,11 +31452,11 @@ SemanticHistory/Variables 各出现两条，第二条 label=undefined。
 
 
 ## da60c01a2235 (2026-05-12 01:30)
-**feat: 创建 IMG4 原子动作（SVG 配图）+ 进阶阅读指南 SVG**
+**feat: 创建 IMG4 基因（SVG 配图）+ 进阶阅读指南 SVG**
 
-feat: 创建 IMG4 原子动作（SVG 配图）+ 进阶阅读指南 SVG
+feat: 创建 IMG4 基因（SVG 配图）+ 进阶阅读指南 SVG
 
-新增 IMG4-design-svg 原子动作，定义 SVG 配图设计规范。
+新增 IMG4-design-svg 基因，定义 SVG 配图设计规范。
 为进阶阅读指南页设计 SVG 插画（书本+辐射网络），
 修复透明背景在深色侧边栏不可见的问题。
 
@@ -31918,9 +31918,9 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 
 ## e81f26b06a29 (2026-05-11 20:30)
-**feat: 新增 HKP28 单词内部 wikilink 检测原子动作**
+**feat: 新增 HKP28 单词内部 wikilink 检测基因**
 
-feat: 新增 HKP28 单词内部 wikilink 检测原子动作
+feat: 新增 HKP28 单词内部 wikilink 检测基因
 
 - 新增 lint_partial_wikilinks.py 扫描+修复脚本
 - 集成到 build_registry.py 作为自动 lint 步骤
@@ -32032,7 +32032,7 @@ refactor: 首页渲染拆分至 plugins/home 插件系统
 feat: 新增butler skill入口和长段落拆分本地规则
 
 - .claude/skills/butler/SKILL.md: butler skill 入口定义
-- skills/atomic/local/PRE2-split-long-paragraph.md: 本地拆分阈值及例外规则
+- skills/gene/local/PRE2-split-long-paragraph.md: 本地拆分阈值及例外规则
 
 
 ## a1a1c3557d72 (2026-05-11 17:08)
@@ -32246,7 +32246,7 @@ skills: butler迁移到项目skills/目录，新增PRE2原子步骤
 - 删除.claude/skills/butler/（旧入口）
 - skills/butler/SKILL.md：精简为通用模板，实例配置移入local/config.md
 - skills/butler/local/config.md：补充五位命名管家配置与PN无引注说明
-- skills/atomic/PRE2-split-long-paragraph.md：新增长段落拆分原子步骤
+- skills/gene/PRE2-split-long-paragraph.md：新增长段落拆分原子步骤
 
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
@@ -32665,7 +32665,7 @@ docs/人物词条建设工作流.md:
 - 新增第五步（附加）：PN引用格式规范（三种违规格式及检测脚本）
 - 新增第五步（附加）：段落长度规范（≤250字硬限/≤150字理想）
 
-skills/atomic/CHK1-person-page-checklist.md:
+skills/gene/CHK1-person-page-checklist.md:
 - 新增C10 PN引用格式检查项
 - 新增C11 段落长度检查项
 - 执行顺序和输出格式同步更新
@@ -32726,9 +32726,9 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 
 ## f548bd2f2269 (2026-05-11 02:08)
-**修复5个词条prose层破折号违规，新增FIX6原子动作**
+**修复5个词条prose层破折号违规，新增FIX6基因**
 
-修复5个词条prose层破折号违规，新增FIX6原子动作
+修复5个词条prose层破折号违规，新增FIX6基因
 
 wiki（破折号修复）:
 - 辛顿、霍普菲尔德、塞尔、冯诺伊曼、霍兰德：
@@ -32738,7 +32738,7 @@ wiki（破折号修复）:
   · blockquote原文引用层保持不变
 
 skills:
-- 新增 skills/atomic/FIX6-fix-emdash.md：破折号修复原子动作
+- 新增 skills/gene/FIX6-fix-emdash.md：破折号修复基因
   · 含修复规则表、检测脚本、允许/禁止用法说明
 - 更新 CHK1 checklist：新增 C9（prose层破折号检查）
 - 更新 NEW1 local：含学术思想质量规范（上次提交遗漏）
@@ -33575,12 +33575,12 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 
 ## 3784c47a1fd1 (2026-05-10 01:47)
-**重构: 原子动作定义拆分为独立文件**
+**重构: 基因定义拆分为独立文件**
 
-重构: 原子动作定义拆分为独立文件
+重构: 基因定义拆分为独立文件
 
-- skills/atomic/: 新增 67 个原子动作定义文件（BLK/FIX/HKP/IMG/LNK/MTD/NEW/QUO/SCN 系列）
-- skills/SKILL_W2_Butler原子行动.md: 重构为引用 atomic/ 目录，删除 427 行内联定义
+- skills/gene/: 新增 67 个基因定义文件（BLK/FIX/HKP/IMG/LNK/MTD/NEW/QUO/SCN 系列）
+- skills/SKILL_W2_Butler基因.md: 重构为引用 atomic/ 目录，删除 427 行内联定义
 
 
 ## ce42d83d5b7f (2026-05-10 01:46)
@@ -34094,9 +34094,9 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
 
 
 ## 8ac3e4467412 (2026-05-08 23:18)
-**更新 Butler 技能规范：H0 移植清单、W2 原子行动、W6 标注规范、why skill**
+**更新 Butler 技能规范：H0 移植清单、W2 基因、W6 标注规范、why skill**
 
-更新 Butler 技能规范：H0 移植清单、W2 原子行动、W6 标注规范、why skill
+更新 Butler 技能规范：H0 移植清单、W2 基因、W6 标注规范、why skill
 
 Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
 

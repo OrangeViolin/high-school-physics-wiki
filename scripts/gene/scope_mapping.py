@@ -1,4 +1,4 @@
-# Scope and sources expansion mapping for single-project atomic actions
+# Scope and sources expansion mapping for single-project genes
 # Format: 'action-id': ('new-scope', ['project1', 'project2', ...], 'reason')
 # Scope values: general, academic-text, classical-chinese, literary-fiction, sci-fi
 

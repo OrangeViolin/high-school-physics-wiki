@@ -1,25 +1,46 @@
 #!/usr/bin/env python3
-"""page_utils — wiki 路径解析工具。
+"""page_utils — wiki 路径解析工具（目录约定的唯一权威来源）。
 
-提供两类函数：
-  1. wiki 根目录及标准子目录解析（get_wiki_root / get_public / get_pages / get_history）
-  2. pages/ 目录内页面文件查找（find_page_file / iter_pages），兼容平铺和分桶结构
+所有脚本必须通过本模块获取路径，不得在脚本内硬编码目录约定。
+目录结构以 CONSTITUTION.md §0.2 为最终权威。
 
-使用方式：
-    # 同级脚本
-    from page_utils import get_wiki_root, get_pages, get_history
+## 目录约定速查
+
+    wiki-root/
+    ├── corpus/               get_corpus()
+    ├── docs/wiki/            get_public()
+    │   ├── pages/            get_pages()
+    │   ├── history/          get_history()
+    │   ├── line_index/       get_line_index()
+    │   ├── data/             get_wiki_data()
+    │   ├── pages.json        get_registry()
+    │   ├── pages.lite.json   get_registry_lite()
+    │   ├── recent.lite.jsonl get_recent_lite()
+    │   └── recent.diff.jsonl get_recent_diff()
+    ├── logs/                 get_logs()
+    │   ├── butler/           get_logs_butler()
+    │   └── recent/           get_logs_recent()
+    ├── data/                 get_data_dir()
+    └── local/config/         get_local_config()
+
+## 使用方式
+
+    # 同级脚本（wiki/scripts/）
+    from page_utils import get_wiki_root, get_pages, get_registry
 
     # butler/ 或 hooks/ 子目录脚本
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from page_utils import get_wiki_root, get_pages, get_history
+    from page_utils import get_wiki_root, get_pages, get_registry
 
 测试：wiki/tests/test_page_utils.py
 """
 import os
 from pathlib import Path
 
+
+# ── wiki 根目录 ───────────────────────────────────────────────────────────────
 
 def get_wiki_root(default: str | None = None) -> Path:
     """返回目标 wiki 的根目录。
@@ -32,6 +53,8 @@ def get_wiki_root(default: str | None = None) -> Path:
         return Path(default)
     return Path.cwd()
 
+
+# ── docs/wiki/ 公共内容树（对应 GitHub Pages 发布目录）────────────────────────
 
 def get_public(wiki_root: Path | None = None) -> Path:
     """返回 <wiki_root>/docs/wiki 目录（wiki 公共内容根）。"""
@@ -47,6 +70,70 @@ def get_history(wiki_root: Path | None = None) -> Path:
     """返回 <wiki_root>/docs/wiki/history 目录。"""
     return get_public(wiki_root) / "history"
 
+
+def get_line_index(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/line_index 目录（行哈希去重索引）。"""
+    return get_public(wiki_root) / "line_index"
+
+
+def get_wiki_data(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/data 目录（构建产物：fts-index、page_map 等）。"""
+    return get_public(wiki_root) / "data"
+
+
+def get_registry(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/pages.json（完整注册表）。"""
+    return get_public(wiki_root) / "pages.json"
+
+
+def get_registry_lite(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/pages.lite.json（精简注册表）。"""
+    return get_public(wiki_root) / "pages.lite.json"
+
+
+def get_recent_lite(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/recent.lite.jsonl（轻量全局修订日志）。"""
+    return get_public(wiki_root) / "recent.lite.jsonl"
+
+
+def get_recent_diff(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/docs/wiki/recent.diff.jsonl（差异修订日志）。"""
+    return get_public(wiki_root) / "recent.diff.jsonl"
+
+
+# ── wiki-root 级目录（宪法 §0.2）────────────────────────────────────────────
+
+def get_corpus(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/corpus 目录（只读原始语料）。"""
+    return (wiki_root if wiki_root is not None else get_wiki_root()) / "corpus"
+
+
+def get_local_config(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/local/config 目录（本地插件配置）。"""
+    return (wiki_root if wiki_root is not None else get_wiki_root()) / "local" / "config"
+
+
+def get_logs(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/logs 目录（运行日志）。"""
+    return (wiki_root if wiki_root is not None else get_wiki_root()) / "logs"
+
+
+def get_logs_butler(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/logs/butler 目录（butler 队列、锁、计数器）。"""
+    return get_logs(wiki_root) / "butler"
+
+
+def get_logs_recent(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/logs/recent 目录（修订日志归档）。"""
+    return get_logs(wiki_root) / "recent"
+
+
+def get_data_dir(wiki_root: Path | None = None) -> Path:
+    """返回 <wiki_root>/data 目录（核心数据资产：句子库、标注数据等）。"""
+    return (wiki_root if wiki_root is not None else get_wiki_root()) / "data"
+
+
+# ── pages/ 目录内页面文件查找 ─────────────────────────────────────────────────
 
 def find_page_file(slug: str, pages_root: Path) -> Path | None:
     """

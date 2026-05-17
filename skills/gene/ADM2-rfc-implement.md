@@ -1,6 +1,6 @@
 ---
 name: ADM2-rfc-implement
-description: 忠实实施一份已 accepted 的 RFC。先做规范检查与安全检查，再逐条落实 Proposed change 的每项要求，按 memex 规范命名新产物（原子动作文件、脚本等），评估是否需要全部改动，commit 后移交 ADM3 review。
+description: 忠实实施一份已 accepted 的 RFC。先做规范检查与安全检查，再逐条落实 Proposed change 的每项要求，按 memex 规范命名新产物（基因文件、脚本等），评估是否需要全部改动，commit 后移交 ADM3 review。
 wu: 50
 scope: memex-admin
 sources: [memex]
@@ -26,7 +26,7 @@ sources: [memex]
 ```
 实施清单：
 □ 1. 创建脚本 wiki/scripts/xxx.py
-□ 2. 创建原子动作定义 skills/atomic/XXX-yyy.md
+□ 2. 创建基因定义 skills/gene/XXX-yyy.md
 □ 3. 更新 BIOS.spec.md Phase N-X
 □ 4. 更新 ref/spec/yyy.md
 □ ...
@@ -46,9 +46,9 @@ sources: [memex]
 |--------|------|
 | **路径约定** | 文件路径/默认值是否违反项目目录规范（BIOS.spec.md 使用 `docs/wiki/`，非 `site/wiki/`） |
 | **命名规范** | 提议的变量名、文件名、frontmatter 字段是否遵守项目约定 |
-| **重复/冲突** | 提议的新产物是否与现有原子动作、脚本、规范文档重复 |
+| **重复/冲突** | 提议的新产物是否与现有基因、脚本、规范文档重复 |
 | **宪法合规** | 提案是否符合 CONSTITUTION.md 的核心原则 |
-| **原子动作规范** | 提议的新原子动作 frontmatter 是否完整（`name`、`description`、`wu`、`scope`、`sources`） |
+| **基因规范** | 提议的新基因 frontmatter 是否完整（`name`、`description`、`wu`、`scope`、`sources`） |
 | **与现有体系一致性** | 提议的 Phase 编号/前缀/编号是否与现有规范冲突 |
 
 #### 安全检查清单
@@ -82,9 +82,9 @@ sources: [memex]
 
 ### 4. 按 memex 规范落地
 
-**新原子动作文件**（RFC 提议新增脚本时，必须同时建原子动作定义）：
+**新基因文件**（RFC 提议新增脚本时，必须同时建基因定义）：
 
-- 文件位置：`skills/atomic/<PREFIX><N>-<slug>.md`
+- 文件位置：`skills/gene/<PREFIX><N>-<slug>.md`
 - 前缀选择（参考 SKILL_W2 前缀表）：
   - 源文本预处理/格式转换 → `PRE`
   - 格式 lint 修复 → `LNT`
@@ -109,7 +109,7 @@ sources: [memex]
 
 每项实施完成后验证：
 - 新脚本：语法检查（`python3 -m py_compile`），空跑确认无 crash
-- 新原子动作文件：frontmatter 完整，描述准确
+- 新基因文件：frontmatter 完整，描述准确
 - BIOS/文档更新：与 RFC Proposed change 逐条对照，无遗漏
 
 ---

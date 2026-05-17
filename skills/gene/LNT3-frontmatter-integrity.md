@@ -11,7 +11,7 @@ origin: shiji-kb SKILL_08f/SKILL_10f 实践——lint_skills.py（Skill 文档�
 
 # LNT3 frontmatter-integrity — Frontmatter 结构完整性检查
 
-**定义**：检查技能/原子动作（skill/atomic）文件的 frontmatter 结构完整性——YAML 格式、必填字段、字段类型、值域合法性。与 HKP47 互补：HKP47 检查 **wiki 页面** frontmatter，本动作检查 **skill/atomic 定义文件** frontmatter。
+**定义**：检查技能/基因（skill/gene）文件的 frontmatter 结构完整性——YAML 格式、必填字段、字段类型、值域合法性。与 HKP47 互补：HKP47 检查 **wiki 页面** frontmatter，本动作检查 **skill/gene 定义文件** frontmatter。
 
 ## 检查维度
 
@@ -26,7 +26,7 @@ LINT_DIMENSIONS = {
 
 ## 字段 Schema
 
-### 原子动作（atomic/）文件
+### 基因（gene/）文件
 
 ```python
 ATOMIC_FIELD_SCHEMA = {
@@ -100,13 +100,13 @@ def validate_frontmatter_format(content: str) -> list[dict]:
 ### 内容完整性检查
 
 ```python
-def check_atomic_integrity(atomic_dir: str) -> dict:
-    """检查所有原子动作文件的 frontmatter 完整性"""
+def check_gene_integrity(gene_dir: str) -> dict:
+    """检查所有基因文件的 frontmatter 完整性"""
     ATTAINABLE_FIELDS = ['id', 'group', 'wu', 'sources', 'scope', 'applicable']
     report = {field: 0 for field in ATTAINABLE_FIELDS}
     report['_total'] = 0
     
-    for md_file in sorted(Path(atomic_dir).glob('*.md')):
+    for md_file in sorted(Path(gene_dir).glob('*.md')):
         if md_file.name == 'README.md':
             continue
         report['_total'] += 1
@@ -128,11 +128,11 @@ def check_atomic_integrity(atomic_dir: str) -> dict:
 ## 脚本
 
 ```bash
-# 检查所有技能/原子动作 frontmatter
+# 检查所有技能/基因 frontmatter
 python scripts/lint_frontmatter.py --dir skills/
 
-# 仅检查原子动作
-python scripts/lint_frontmatter.py --dir skills/atomic/ --type atomic
+# 仅检查基因
+python scripts/lint_frontmatter.py --dir skills/gene/ --type gene
 
 # 仅检查有问题的文件
 python scripts/lint_frontmatter.py --dir skills/ --only-issues
@@ -148,7 +148,7 @@ LNT3 报告：Frontmatter 完整性 — YYYY-MM-DD
 ────────────────────────────────────────
 扫描文件: N
 
-原子动作（N 个）:
+基因（N 个）:
   id 字段: N (XX.X%)
   group 字段: N (XX.X%)
   wu 字段: N (XX.X%)
@@ -172,7 +172,7 @@ LNT3 报告：Frontmatter 完整性 — YYYY-MM-DD
 
 | 维度 | HKP47 | LNT3 |
 |------|-------|------|
-| 检查对象 | wiki 页面（pages/*.md） | skill/atomic 定义文件 |
+| 检查对象 | wiki 页面（pages/*.md） | skill/gene 定义文件 |
 | 字段体系 | type/label/description/born/died | id/group/wu/sources/scope/name |
 | 检查方式 | 基于 pages.json 注册表 | 直接扫描 .md 文件目录 |
 | 输出 | 每页 vs schema 的违规项 | 填写率统计 + 格式错误 |

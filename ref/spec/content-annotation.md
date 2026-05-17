@@ -149,7 +149,7 @@ python scripts/lint_symbol_conflicts.py chapter_md/*.md --report logs/symbol_con
 | **purple-numbers.md** | PN 是段落级编号，实体标注是词级标记，二者正交 |
 | **prose-quality.md** | 散文质量针对 prose 层，标注符号不受散文质量限制 |
 | **writing-principles.md** | 写作原则针对百科正文，实体标注不受写作原则约束 |
-| **COR8-annotation-symbol-lint** | 原子动作：标注符号合规的可执行检查流程 |
+| **COR8-annotation-symbol-lint** | 基因：标注符号合规的可执行检查流程 |
 
 ---
 

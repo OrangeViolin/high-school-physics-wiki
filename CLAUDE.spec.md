@@ -41,7 +41,7 @@ cp "$MEMEX_ROOT/.gitignore.example"    .gitignore
 # 4. 创建目录结构
 mkdir -p corpus docs logs/butler logs/build \
          data private tmp \
-         local/atomic local/config local/script local/skills local/memory
+         local/gene local/config local/script local/skills local/memory
 
 # 5. 链接共享 skills
 ln -s "$MEMEX_ROOT/.claude/skills/butler" .claude/skills/butler

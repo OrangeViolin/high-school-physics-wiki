@@ -10,7 +10,7 @@ origin: three-body→ai-history 技能迁移实践；发现不同项目的"local
 
 # LNK16 cross-project-skill-port — 跨项目技能移植
 
-**定义**：将一个 wiki 项目中成熟的原子动作文件移植到另一个 wiki 项目，通过检查字段名差异、路径差异、命令差异，生成 `skills/atomic/local/` 下的覆盖文件（或确认直接可用），完成技能迁移。
+**定义**：将一个 wiki 项目中成熟的基因文件移植到另一个 wiki 项目，通过检查字段名差异、路径差异、命令差异，生成 `skills/gene/local/` 下的覆盖文件（或确认直接可用），完成技能迁移。
 
 ## 为什么需要此动作
 
@@ -37,7 +37,7 @@ origin: three-body→ai-history 技能迁移实践；发现不同项目的"local
 
 步骤3：决策分支
   → 无差异：直接将源文件纳入目标项目技能库（applicable更新）
-  → 有差异：创建 skills/atomic/local/[原ID].md 覆盖文件
+  → 有差异：创建 skills/gene/local/[原ID].md 覆盖文件
 
 步骤4：创建覆盖文件
   只写需要修改的部分，在文件头注明 "覆盖自 [原ID]"

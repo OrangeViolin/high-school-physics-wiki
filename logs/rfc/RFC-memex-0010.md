@@ -1,6 +1,6 @@
 # RFC-memex-0010 处理日志
 
-**RFC 标题**: 新增 SRH1-build-fts-index 原子动作 — FTS 全文索引统一构建
+**RFC 标题**: 新增 SRH1-build-fts-index 基因 — FTS 全文索引统一构建
 **Source wiki**: memex
 **创建日期**: 2026-05-17
 
@@ -31,9 +31,9 @@
 
 | # | RFC 要求 | 状态 | 说明 |
 |---|---------|------|------|
-| 1 | 新建 SRH1-build-fts-index 原子动作 | ✅ | skills/atomic/SRH1-build-fts-index.md |
+| 1 | 新建 SRH1-build-fts-index 基因 | ✅ | skills/gene/SRH1-build-fts-index.md |
 | 2 | 重写 build_fts_index.py 为通用脚本 | ✅ | wiki/scripts/build_fts_index.py，config-driven |
-| 3 | 创建 local 覆盖模板 | ✅ | skills/atomic/local/SRH1-build-fts-index.md |
+| 3 | 创建 local 覆盖模板 | ✅ | skills/gene/local/SRH1-build-fts-index.md |
 | 4 | 更新 README.md 前缀注册表 + 动作索引 | ✅ | 新增 SRH 前缀，1 个动作 |
 | 5 | publish.sh 接入 | ⚠️ | 已记录到 local 模板，各 Wiki 自行启用 |
 

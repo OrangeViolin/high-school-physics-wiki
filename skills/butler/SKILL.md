@@ -77,7 +77,7 @@ for SLUG in <全部候选>:
     python3 wiki/scripts/butler/lock_manager.py set-page --round $ROUND --page SLUG
     python3 wiki/scripts/butler/lock_manager.py check-page --page SLUG --round $ROUND
 
-步骤 7 · 执行原子行动（W2）
+步骤 7 · 执行基因（W2）
 ──────────────────────────────────
 ⚠️ 禁止直接 Write/Edit wiki/public/pages/ 下的词条文件
    必须通过 add_page.py / edit_page.py 脚本
@@ -86,7 +86,7 @@ for SLUG in <全部候选>:
    — 每段 prose 最多 1 个 `——` 且不超过 200 字，违规会被 edit_page.py 硬拦截（退出码 7/8）
 
 for each SLUG:
-    执行（动作定义见 `skills/atomic/<action>.md`）→ W4 评估 → accept/fail/skip
+    执行（动作定义见 `skills/gene/<action>.md`）→ W4 评估 → accept/fail/skip
     accept → git add site/wiki/pages/SLUG.md
     consec_fail ≥ 3 → 退出循环
     total_wu ≥ 1000 → 退出循环
@@ -134,7 +134,7 @@ python3 wiki/scripts/butler/release_round.py $ROUND
 | discover | 50 | 发现待建实体 |
 | housekeeping-scan | 200 | 全局维护扫描 |
 
-> 自定义原子动作见 `skills/atomic/` 目录。
+> 自定义基因见 `skills/gene/` 目录。
 
 ## 页面质量层级
 

@@ -7,7 +7,7 @@
 ```
 skills/
 ├── README.md               # 本文件
-├── atomic/                 # 原子任务定义库（跨项目通用）
+├── gene/                   # 基因库（跨项目通用）
 │   ├── README.md
 │   ├── A*.md               # A 组：内容创建
 │   ├── B*.md               # B 组：引文与 PN
@@ -24,7 +24,7 @@ skills/
 │       └── *.md            # 各动作的本项目特殊设定
 ├── SKILL_W0_Butler总则.md
 ├── SKILL_W1_Butler探索与队列.md
-├── SKILL_W2_Butler原子行动.md   # 旧版（保留兼容）
+├── SKILL_W2_Butler基因.md   # 旧版（保留兼容）
 ├── SKILL_W3_Butler质量标准.md
 ├── SKILL_W4_Butler评估与检验.md
 ├── SKILL_W5_Butler反思与自改.md
@@ -42,15 +42,15 @@ skills/
 
 ## 新旧关系
 
-- `SKILL_W2_Butler原子行动.md`：旧版原子行动文件，继续有效（优先级较高）
-- `atomic/`：新版分离式原子任务库，包含跨 wiki 汇总的所有动作定义
-- 两者并存期间，执行时以 `SKILL_W2` 为准；`atomic/` 作为参考和扩展来源
+- `SKILL_W2_Butler基因.md`：旧版基因文件，继续有效（优先级较高）
+- `gene/`：基因库，包含跨 wiki 汇总的所有动作定义
+- 两者并存期间，执行时以 `SKILL_W2` 为准；`gene/` 作为参考和扩展来源
 
 ## 读取顺序（Butler 调度时）
 
 1. `SKILL_W0` 总则
 2. `SKILL_W1` 探索与队列
-3. `SKILL_W2` 原子行动（或 `atomic/` 中的对应文件）
+3. `SKILL_W2` 基因（或 `gene/` 中的对应文件）
 4. `SKILL_W3` 质量标准
 5. `SKILL_W4` 评估与检验
-6. `atomic/local/_context.md`（本项目全局上下文）
+6. `gene/local/_context.md`（本项目全局上下文）

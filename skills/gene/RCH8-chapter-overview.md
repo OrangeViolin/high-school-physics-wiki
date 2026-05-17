@@ -40,7 +40,7 @@ RCH1 追加叙述性正文内容；RCH8 只建立结构化概览表格（属性/
 
 ### 项目自定义字段
 
-各项目可在 `skills/atomic/local/RCH8-chapter-overview.md` 中定义专属扩展字段：
+各项目可在 `skills/gene/local/RCH8-chapter-overview.md` 中定义专属扩展字段：
 
 | 项目 | 额外字段 |
 |------|---------|

@@ -6,14 +6,14 @@ quote_page.py — 实体标注引文检索
 搜索实体在原文中的引用段落，与页面已有引文取差集，输出候选。
 
 用法（从仓库根执行）：
-  python3 scripts/atomic/quote_page.py PAGE_ID
-  python3 scripts/atomic/quote_page.py PAGE_ID --max 30
+  python3 scripts/gene/quote_page.py PAGE_ID
+  python3 scripts/gene/quote_page.py PAGE_ID --max 30
 
 依赖：
   - 实体标注文件（chapter_md/*.tagged.md）：含 〖@NAME〗、〖=NAME〗 等标注
   - 句子索引（wiki/logs/butler/sentence_index/*.jsonl）：由 PRE1 步骤构建
 
-本地配置（skills/atomic/local/config.md）：
+本地配置（skills/gene/local/config.md）：
   quote_chapter_dir: chapter_md                 # 标注文件目录
   quote_sentence_index: wiki/logs/butler/sentence_index  # 句子索引目录
   quote_max_para_len: 500                       # 最长段落字数
@@ -38,7 +38,7 @@ PAGES_DIR = REPO_ROOT / "wiki" / "public" / "pages"
 
 # ── Local 配置 ──────────────────────────────────────────────────────────────
 
-LOCAL_CONFIG = REPO_ROOT / "skills" / "atomic" / "local" / "config.md"
+LOCAL_CONFIG = REPO_ROOT / "skills" / "gene" / "local" / "config.md"
 
 def _read_config() -> dict:
     cfg: dict = {}

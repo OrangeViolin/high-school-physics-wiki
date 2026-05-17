@@ -1,6 +1,6 @@
 ---
 name: skill-butler-10
-description: Wiki 内务整理调度框架——内务任务优先级、触发条件、健康度指标、队列格式；具体动作定义在 skills/atomic/ 目录（HKP 保留动作 + 各前缀重分类动作），新增原子动作自动纳入
+description: Wiki 内务整理调度框架——内务任务优先级、触发条件、健康度指标、队列格式；具体动作定义在 skills/gene/ 目录（HKP 保留动作 + 各前缀重分类动作），新增基因自动纳入
 ---
 
 # SKILL W10: Butler 内务整理
@@ -21,20 +21,20 @@ description: Wiki 内务整理调度框架——内务任务优先级、触发�
 
 ## 二、内务任务目录（运行时查找）
 
-**执行内务任务前，读取 `skills/atomic/` 目录下 HKP、LNK、QLT、FLD、RFT 等前缀文件获取可用任务列表。**
+**执行内务任务前，读取 `skills/gene/` 目录下 HKP、LNK、QLT、FLD、RFT 等前缀文件获取可用任务列表。**
 
 ```bash
 # 查看所有内务动作（HKP 保留动作 + 已重分类动作）
-ls skills/atomic/HKP*.md 2>/dev/null | sort -V
+ls skills/gene/HKP*.md 2>/dev/null | sort -V
 
 # 查看某任务的完整定义
-cat skills/atomic/LNK2-fix-links.md
+cat skills/gene/LNK2-fix-links.md
 
 # 查看本项目专属设定
-cat skills/atomic/local/HKP62-housekeeping-scan.md 2>/dev/null
+cat skills/gene/local/HKP62-housekeeping-scan.md 2>/dev/null
 ```
 
-当前内务动作覆盖 HKP13/HKP14/HKP20/HKP22/HKP31/HKP35/HKP40 + RCH8 等，按功能分类如下（完整定义见各动作文件，新增原子动作自动纳入）：
+当前内务动作覆盖 HKP13/HKP14/HKP20/HKP22/HKP31/HKP35/HKP40 + RCH8 等，按功能分类如下（完整定义见各动作文件，新增基因自动纳入）：
 
 ### 🔧 格式与结构
 
@@ -219,5 +219,5 @@ round % 37 == 19 → 执行 QLT4-stub-triage
 - [W1 探索与队列](SKILL_W1_Butler探索与队列.md) — 内容任务选取
 - [W6 原文标注规范](SKILL_W6_Butler原文标注规范.md) — PN 引注和 blockquote 格式
 - [W7 引文真实性核验](SKILL_W7_引文真实性核验.md) — 引文核验细节
-- [atomic/README.md](atomic/README.md) — 完整动作索引（含 HKP 及重分类动作）
-- [atomic/local/HKP62-housekeeping-scan.md](atomic/local/HKP62-housekeeping-scan.md) — 本项目扫描脚本
+- [gene/README.md](gene/README.md) — 完整动作索引（含 HKP 及重分类动作）
+- [gene/local/HKP62-housekeeping-scan.md](gene/local/HKP62-housekeeping-scan.md) — 本项目扫描脚本

@@ -5,10 +5,10 @@ scan_dash_density.py — 扫描 wiki 页面中破折号滥用和过长段落
 从 HKP31-fix-dash-density 的扫描逻辑提取为独立 CLI 工具。
 
 用法：
-  python3 scripts/atomic/scan_dash_density.py                     # 批量扫描全库
-  python3 scripts/atomic/scan_dash_density.py PAGE_ID             # 单页检查
-  python3 scripts/atomic/scan_dash_density.py --min-dashes 3      # 调整阈值
-  python3 scripts/atomic/scan_dash_density.py --json              # JSON 输出
+  python3 scripts/gene/scan_dash_density.py                     # 批量扫描全库
+  python3 scripts/gene/scan_dash_density.py PAGE_ID             # 单页检查
+  python3 scripts/gene/scan_dash_density.py --min-dashes 3      # 调整阈值
+  python3 scripts/gene/scan_dash_density.py --json              # JSON 输出
 """
 
 import argparse

@@ -12,7 +12,7 @@ lint_frontmatter.py — Skill/Atomic 文件 Frontmatter 结构完整性检查
 
 用法：
   python3 wiki/scripts/lint_frontmatter.py                          # 全库扫描
-  python3 wiki/scripts/lint_frontmatter.py --type atomic            # 仅原子动作
+  python3 wiki/scripts/lint_frontmatter.py --type gene            # 仅基因
   python3 wiki/scripts/lint_frontmatter.py --type skill             # 仅 skill
   python3 wiki/scripts/lint_frontmatter.py --only-issues            # 仅显示问题
   python3 wiki/scripts/lint_frontmatter.py --report                 # 填写率报告
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS_DIR = ROOT / "skills"
-ATOMIC_DIR = SKILLS_DIR / "atomic"
+ATOMIC_DIR = SKILLS_DIR / "gene"
 SKILL_DIRS = [SKILLS_DIR, SKILLS_DIR / "butler"]
 
 # ── Schema ──────────────────────────────────────────────────────
@@ -39,7 +39,7 @@ SCOPE_VALUES = {
     "sci-fi", "academic-text",
 }
 
-ATOMIC_FIELD_SCHEMA = {
+GENE_FIELD_SCHEMA = {
     "id":          {"required": True,  "type": str,  "desc": "动作唯一标识"},
     "group":       {"required": True,  "type": str,  "desc": "前缀分组"},
     "wu":          {"required": True,  "type": (int, str), "desc": "工作单元数"},
@@ -222,8 +222,8 @@ def validate_fields(fields: dict | None, schema: dict, filename: str) -> list[di
 # ── 文件收集 ────────────────────────────────────────────────────
 
 
-def collect_atomic_files() -> list[Path]:
-    """收集所有原子动作 markdown 文件"""
+def collect_gene_files() -> list[Path]:
+    """收集所有基因 markdown 文件"""
     files = []
     if ATOMIC_DIR.exists():
         for f in sorted(ATOMIC_DIR.glob("*.md")):
@@ -364,7 +364,7 @@ def generate_report(results: list[dict]) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Skill/Atomic 文件 Frontmatter 结构完整性检查")
-    parser.add_argument("--type", choices=["atomic", "skill", "all"], default="all")
+    parser.add_argument("--type", choices=["gene", "skill", "all"], default="all")
     parser.add_argument("--only-issues", action="store_true", help="仅显示有问题的文件")
     parser.add_argument("--report", action="store_true", help="输出填写率报告")
     parser.add_argument("--format", choices=["text", "json"], default="text")
@@ -378,9 +378,9 @@ def main():
 
     results = []
 
-    if args.type in ("atomic", "all"):
-        atomic_files = collect_atomic_files()
-        result = scan_files(atomic_files, ATOMIC_FIELD_SCHEMA, "原子动作")
+    if args.type in ("gene", "all"):
+        gene_files = collect_gene_files()
+        result = scan_files(gene_files, GENE_FIELD_SCHEMA, "基因")
         results.append(result)
 
     if args.type in ("skill", "all"):

@@ -499,5 +499,5 @@ print(f'PN覆盖率: {has_pn}/{len(pages)} = {has_pn/len(pages)*100:.1f}%')
 ## 相关 Skill
 
 - [W0 总则](SKILL_W0_Butler总则.md)
-- [W2 原子行动](SKILL_W2_Butler原子行动.md)
+- [W2 基因](SKILL_W2_Butler基因.md)
 - [W1 探索与队列](SKILL_W1_Butler探索与队列.md)

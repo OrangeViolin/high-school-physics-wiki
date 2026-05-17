@@ -181,6 +181,6 @@ print(dist)
 ## 相关
 
 - [W0 总则](SKILL_W0_Butler总则.md)
-- [W2 原子行动](SKILL_W2_Butler原子行动.md)
+- [W2 基因](SKILL_W2_Butler基因.md)
 - [W3 质量标准](SKILL_W3_Butler质量标准.md)
 - [W10 内务整理](SKILL_W10_Butler内务整理.md)

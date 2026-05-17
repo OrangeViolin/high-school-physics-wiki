@@ -1,4 +1,4 @@
-# 原子动作: create-reference-page
+# 基因: create-reference-page
 
 创建参考文献 wiki 页面，从 `refman.py` 解析生成。
 

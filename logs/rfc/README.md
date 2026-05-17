@@ -10,7 +10,7 @@
 
 ## 一、预处理流水线（epub/PDF → Markdown）
 
-书稿导入阶段的规范化处理步骤，配合 PRE12/PRE13/PRE14 原子动作。
+书稿导入阶段的规范化处理步骤，配合 PRE12/PRE13/PRE14 基因。
 
 | RFC | 标题摘要 | 状态 |
 |-----|---------|------|
@@ -67,7 +67,7 @@
 | RFC | 标题摘要 | 状态 |
 |-----|---------|------|
 | [RFC-aima-0022](RFC-aima-0022.md) | TOC 导航链接修复 — 默认目录页 ID 与 TOC.md 链接转换 | ⚠️ |
-| [RFC-aima-0027](RFC-aima-0027.md) | TOC 页面设计标准与原子动作 | ✅ |
+| [RFC-aima-0027](RFC-aima-0027.md) | TOC 页面设计标准与基因 | ✅ |
 | [RFC-aima-0032](RFC-aima-0032.md) | 页内锚点链接改用 `$` 符号 — 区分页链接与页内链接 | ✅ |
 | [RFC-aima-0033](RFC-aima-0033.md) | TOC 点击更新浏览器 URL 为 `#A$s` 格式 | ✅ |
 
@@ -81,7 +81,7 @@ pages/ 子目录分桶结构引入后，脚本、插件、规范文档的路径�
 |-----|---------|------|
 | [RFC-aima-0037](RFC-aima-0037.md) | 共享脚本 glob → rglob，适配分桶目录结构 | ✅ |
 | [RFC-aima-0038](RFC-aima-0038.md) | 系统性审计所有 JS/插件中硬编码的 pages/history 路径 | ✅ |
-| [RFC-memex-0011](RFC-memex-0011.md) | skills/atomic/ 代码示例 glob → rglob 适配分桶 | ✅ |
+| [RFC-memex-0011](RFC-memex-0011.md) | skills/gene/ 代码示例 glob → rglob 适配分桶 | ✅ |
 | [RFC-memex-0012](RFC-memex-0012.md) | 新增 find_page_file() 辅助函数，支持分桶单页查找 | ✅ |
 | [RFC-tongjian-0002](RFC-tongjian-0002.md) | 页面拼音分片标准化 — 引入 memex 共享规范 | 🔄 |
 
@@ -93,7 +93,7 @@ pages/ 子目录分桶结构引入后，脚本、插件、规范文档的路径�
 
 | RFC | 标题摘要 | 状态 |
 |-----|---------|------|
-| [RFC-aima-0007](RFC-aima-0007.md) | BIOS.spec.md — 补充 skills/atomic/ 路径及 PRE/LNT 引用 | ✅ |
+| [RFC-aima-0007](RFC-aima-0007.md) | BIOS.spec.md — 补充 skills/gene/ 路径及 PRE/LNT 引用 | ✅ |
 | [RFC-aima-0008](RFC-aima-0008.md) | PN spec/skill 文档通用化，去除 ai-history 残留 | ✅ |
 | [RFC-aima-0009](RFC-aima-0009.md) | BIOS Phase 4-E — 显式添加 PN 规范和 skip 规则入口 | ✅ |
 | [RFC-aima-0015](RFC-aima-0015.md) | BIOS Phase 3 补充 backfill_recent.py 步骤，修复硬编码路径 | ✅ |
@@ -112,15 +112,15 @@ pages/ 子目录分桶结构引入后，脚本、插件、规范文档的路径�
 
 ---
 
-## 八、原子动作库扩充
+## 八、基因库扩充
 
-向 memex 主技能库新增原子动作定义文件。
+向 memex 主技能库新增基因定义文件。
 
 | RFC | 标题摘要 | 状态 |
 |-----|---------|------|
-| [RFC-memex-0003](RFC-memex-0003.md) | 新增 PRJ7-build-dist 原子动作（memex 引擎打包发布） | ✅ |
-| [RFC-memex-0009](RFC-memex-0009.md) | 新增 MEA3-pn-gap-priority 原子动作（PN 缺口优先级分析） | ✅ |
-| [RFC-memex-0010](RFC-memex-0010.md) | 新增 SRH1-build-fts-index 原子动作（FTS 全文索引构建） | ✅ |
+| [RFC-memex-0003](RFC-memex-0003.md) | 新增 PRJ7-build-dist 基因（memex 引擎打包发布） | ✅ |
+| [RFC-memex-0009](RFC-memex-0009.md) | 新增 MEA3-pn-gap-priority 基因（PN 缺口优先级分析） | ✅ |
+| [RFC-memex-0010](RFC-memex-0010.md) | 新增 SRH1-build-fts-index 基因（FTS 全文索引构建） | ✅ |
 
 ---
 

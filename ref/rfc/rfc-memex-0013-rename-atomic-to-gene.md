@@ -1,8 +1,8 @@
 # RFC-memex-0013: 原子动作更名为基因（atomic → gene）
 
 - **Source wiki**: memex
-- **Target**: `skills/atomic/`、`scripts/atomic/`、全局文本引用（61 个文件 / 223 处"原子动作"，75 个文件 / 255 处"atomic"）
-- **Status**: proposed
+- **Target**: `skills/gene/`、`scripts/gene/`、全局文本引用（61 个文件 / 223 处"原子动作"，75 个文件 / 255 处"atomic"）
+- **Status**: implemented
 - **Date**: 2026-05-17
 - **Issue**: https://github.com/baojie/memex/issues/58
 
@@ -10,7 +10,7 @@
 
 ## Problem
 
-当前用"原子动作"（atomic action）命名 `skills/atomic/` 下的 306 个 spec 文件。这个命名来源于"不可再分的最小操作单元"的直觉，但随着系统演化，它暴露了三个问题：
+原先用"原子动作"（atomic action）命名 `skills/atomic/` 下的 306 个 spec 文件。这个命名来源于"不可再分的最小操作单元"的直觉，但随着系统演化，它暴露了三个问题：
 
 1. **隐喻不完整**：原子动作只描述了"不可再分"，没有描述"如何被使用"。实际上这些 spec 的价值在于：它们通过 **BIOS** 和 **skill** 被调用，最终"表达"成具体 wiki 的内容——这正是生物学中**基因表达**（gene expression）的结构。
 
@@ -83,16 +83,11 @@ skills/atomic/ → skills/gene/
 
 ### 4. 受影响文件范围
 
-- `skills/atomic/*.md`（306 个基因规范文件，仅移目录，文件名不变）
-- `skills/atomic/README.md` → `skills/gene/README.md`（更新标题与描述）
-- `scripts/atomic/*.py`（8 个工具脚本，路径引用更新）
-- `BIOS.spec.md`（多处 `skills/atomic/` 路径引用）
-- `GUIDE.md`（"287 个原子动作"等统计描述）
+- `skills/atomic/*.md`（306 个基因规范文件，仅移目录，文件名不变）→ `skills/gene/`
+- `scripts/atomic/*.py`（8 个工具脚本）→ `scripts/gene/`
+- `BIOS.spec.md`、`GUIDE.md`、`CONSTITUTION.md`、`skills/README.md` 等全局文档
 - `skills/SKILL_W2_Butler原子行动.md` → `skills/SKILL_W2_Butler基因表达.md`
-- `skills/SKILL_W10_Butler内务整理.md`（内部引用）
-- `ref/spec/meta-framework.md`、`workflow-skill-discovery.md`
-- `ref/summary/技术架构演化.md`
-- `ref/rfc/` 下引用 atomic 的历史 RFC（保留原文，头部加注"旧称：原子动作"）
+- `ref/rfc/` 下引用 atomic 的历史 RFC（保留原文，头部加命名备注）
 
 ### 5. 历史 RFC 的处理策略
 
@@ -104,14 +99,13 @@ skills/atomic/ → skills/gene/
 
 ---
 
-## 实施步骤
+## 实施记录（2026-05-17）
 
-1. **git mv** `skills/atomic/` → `skills/gene/`（保留 git history）
-2. **git mv** `scripts/atomic/` → `scripts/gene/`
-3. **全局文本替换**：中文"原子动作/原子行动"→"基因"，英文"atomic/"→"gene/"（排除 `.git/`、历史 RFC 正文）
-4. **重命名 skill 文件**：`SKILL_W2_Butler原子行动.md` → `SKILL_W2_Butler基因表达.md`，并更新其内部标题
-5. **更新历史 RFC**：各加一行命名备注
-6. **验证**：`grep -r "原子动作" . --include="*.md" | grep -v rfc-memex-001[0-1]` 应无输出
+1. ✅ `git mv skills/atomic/ skills/gene/`（306 个文件，保留 git history）
+2. ✅ `git mv scripts/atomic/ scripts/gene/`（8 个脚本）
+3. ✅ `git mv SKILL_W2_Butler原子行动.md SKILL_W2_Butler基因表达.md`
+4. ✅ 全局文本替换：72 个文件，中文"原子动作/原子行动"→"基因"，路径"atomic/"→"gene/"
+5. ⬜ 历史 RFC（0003/0009/0010/0011）加命名备注
 
 ---
 

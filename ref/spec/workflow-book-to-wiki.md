@@ -50,7 +50,7 @@ git remote add origin https://github.com/USER/my-wiki.git
 | 文件 | 必填内容 |
 |------|---------|
 | `CLAUDE.md` | 项目名、书名、PN 范围、页面类型列表 |
-| `skills/atomic/local/_context.md` | 项目根路径、PN 格式、质量标准脚本路径 |
+| `skills/gene/local/_context.md` | 项目根路径、PN 格式、质量标准脚本路径 |
 | `skills/butler/local/config.md` | 项目根路径、corpus 文件路径 |
 | `wiki/public/index.html` | `<title>` 和书名 meta |
 | `wiki/public/local/local.css` | 解注释颜色变量，填入主题色 |
@@ -171,7 +171,7 @@ Housekeeper── --focus housekeeping（内务维护）
 Publisher  ── --focus publish（定期 /wiki 发布）
 ```
 
-**DoD 2**：`skills/atomic/local/_context.md` 无 `{{placeholder}}`，butler 能读取项目根路径。
+**DoD 2**：`skills/gene/local/_context.md` 无 `{{placeholder}}`，butler 能读取项目根路径。
 
 ---
 
@@ -257,7 +257,7 @@ Round N:
        N % 29 == 0  → W5 反思（更新 rules.md）
        N % 37 == 0  → H17 覆盖率扫描
   3. 从队列选任务（W1）
-  4. 执行一个原子动作（W2）
+  4. 执行一个基因（W2）
   5. 自评质量（W3）→ 接受 / 失败 / 跳过
   6. 记录到 actions.jsonl
   7. 直接开始下一轮（无需用户确认）
@@ -393,7 +393,7 @@ python3 wiki/scripts/butler/discover_wanted.py
 
 | 频率 | 任务 |
 |------|------|
-| 每轮 | butler 原子动作 + 记录 |
+| 每轮 | butler 基因 + 记录 |
 | 每 11 轮 | discover_wanted + housekeeping scan |
 | 每 17 轮 | /wiki 发布 |
 | 每 29 轮 | W5 反思，更新 rules.md |

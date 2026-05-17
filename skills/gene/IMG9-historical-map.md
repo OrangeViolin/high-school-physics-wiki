@@ -26,16 +26,16 @@ applicable: true
 
 ```bash
 # 裁切所有时代 + 自动写入页面 + 记录修订
-python3 "$MEMEX_ROOT/scripts/atomic/map_page.py" PAGE_ID --write
+python3 "$MEMEX_ROOT/scripts/gene/map_page.py" PAGE_ID --write
 
 # 预览匹配哪些地图
-python3 "$MEMEX_ROOT/scripts/atomic/map_page.py" PAGE_ID --list-maps
+python3 "$MEMEX_ROOT/scripts/gene/map_page.py" PAGE_ID --list-maps
 
 # 指定时代
-python3 "$MEMEX_ROOT/scripts/atomic/map_page.py" PAGE_ID 春秋 --write
+python3 "$MEMEX_ROOT/scripts/gene/map_page.py" PAGE_ID 春秋 --write
 
 # 调整裁切半径
-python3 "$MEMEX_ROOT/scripts/atomic/map_page.py" PAGE_ID --crop-deg 4.0 --write
+python3 "$MEMEX_ROOT/scripts/gene/map_page.py" PAGE_ID --crop-deg 4.0 --write
 ```
 
 脚本逻辑：读取页面的 `coords` → 在地图范围注册表中匹配覆盖该坐标的地图 → 按时代和优先级排序 → 以坐标为中心裁切 → 保存为 `wiki/public/images/{时代}-{page_id}.jpg`
@@ -48,7 +48,7 @@ python3 "$MEMEX_ROOT/scripts/atomic/map_page.py" PAGE_ID --crop-deg 4.0 --write
 
 ## Local 配置
 
-各项目在 `skills/atomic/local/config.md` 中配置：
+各项目在 `skills/gene/local/config.md` 中配置：
 
 ```yaml
 # 历史地图裁切配置

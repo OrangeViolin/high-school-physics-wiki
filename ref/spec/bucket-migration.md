@@ -52,7 +52,7 @@ python3 wiki/scripts/migrate_buckets.py --dry-run --stats
 | R1 | 核心脚本 | `glob("*.md")` → 改 `rglob` |
 | R2 | 全部 wiki/scripts | `f"pages/{slug}.md"` → `resolve_page_file()` |
 | R3 | Skill 文档 | `pages/<page>.md` 引用 |
-| R4 | 原子动作 | 硬编码路径 |
+| R4 | 基因 | 硬编码路径 |
 | R5 | 全库 grep | `grep -r "pages/" --include="*.py"` |
 
 ### 3. 执行迁移

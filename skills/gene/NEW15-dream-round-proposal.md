@@ -2,24 +2,24 @@
 id: NEW15-dream-round-proposal
 group: NEW
 wu: 60
-diff_limit: 每次提案≤5个新原子动作
+diff_limit: 每次提案≤5个新基因
 sources: [shiji-kb]
 scope: general
 applicable: true
-origin: three-body Butler设计中的"梦境轮次"机制——每3次W5反思后，Butler回顾反思日志，发现重复困难并提案新原子动作；是Butler自我进化的核心路径；2026-04 实践
+origin: three-body Butler设计中的"梦境轮次"机制——每3次W5反思后，Butler回顾反思日志，发现重复困难并提案新基因；是Butler自我进化的核心路径；2026-04 实践
 ---
 
-# NEW15 dream-round-proposal — 梦境轮次：原子动作自提案
+# NEW15 dream-round-proposal — 梦境轮次：基因自提案
 
-**定义**：Butler 每完成3次 W5（周五反思）后，自动触发一次"梦境轮次"——回顾反思日志中出现的重复困难、重复解决方案、重复报错，将其形式化为新的原子动作提案，提交人工审核后写入技能库。
+**定义**：Butler 每完成3次 W5（周五反思）后，自动触发一次"梦境轮次"——回顾反思日志中出现的重复困难、重复解决方案、重复报错，将其形式化为新的基因提案，提交人工审核后写入技能库。
 
 ## 为什么需要此动作
 
-原子动作库的持续扩展依赖两个路径：
+基因库的持续扩展依赖两个路径：
 1. **人工发现**：人类观察 Butler 行为后提炼（慢，依赖人力）
 2. **自动提案**（本动作）：Butler 回顾自己的困难并提案（快，低人力成本）
 
-梦境轮次是路径2的实现机制。其核心逻辑：**"凡是你第三次遇到同一个困难，就说明这个困难需要一个原子动作来解决。"**
+梦境轮次是路径2的实现机制。其核心逻辑：**"凡是你第三次遇到同一个困难，就说明这个困难需要一个基因来解决。"**
 
 ## 触发条件
 
@@ -44,7 +44,7 @@ def should_trigger_dream_round() -> bool:
   → 找出出现 ≥ 2 次的错误类型
 
 步骤3：提案生成
-  → 为每个高频模式生成原子动作草稿
+  → 为每个高频模式生成基因草稿
   → 草稿包含：id/group/wu估算/diff_limit/origin
 
 步骤4：人工审核
@@ -52,7 +52,7 @@ def should_trigger_dream_round() -> bool:
   → 等待人工批准/修改/拒绝
 
 步骤5：写入技能库
-  → 对批准的提案，创建正式 skills/atomic/*.md 文件
+  → 对批准的提案，创建正式 skills/gene/*.md 文件
   → 更新 README.md
 ```
 
@@ -115,7 +115,7 @@ def identify_recurring_patterns(log_dir: str = 'wiki/logs/butler') -> dict:
 **建议 group**：HKP / FIX / QUO / NEW
 **建议 WU**：XX
 **核心逻辑**：
-  [2-3句描述这个原子动作应做什么]
+  [2-3句描述这个基因应做什么]
 **draft origin**：
   [具体是哪3次反思中的哪段描述触发了此提案]
 
@@ -123,12 +123,12 @@ def identify_recurring_patterns(log_dir: str = 'wiki/logs/butler') -> dict:
 **拒绝理由**（若拒绝）：___
 ```
 
-## 与现有原子动作的去重
+## 与现有基因的去重
 
 ```python
 def check_proposal_uniqueness(proposal_summary: str, 
                                readme_path: str) -> bool:
-    """检查提案是否与现有原子动作重复"""
+    """检查提案是否与现有基因重复"""
     existing = pathlib.Path(readme_path).read_text()
     # 关键词重叠检测（简单实现）
     proposal_keywords = set(extract_keywords(proposal_summary))

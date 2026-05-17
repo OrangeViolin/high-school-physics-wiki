@@ -1,4 +1,4 @@
-# RFC-memex-0009: 新增 MEA3-pn-gap-priority 原子动作
+# RFC-memex-0009: 新增 MEA3-pn-gap-priority 基因
 
 - **Source wiki**: memex
 - **Created**: 2026-05-17
@@ -28,7 +28,7 @@
 ## ADM2 实施（2026-05-17）
 
 实施清单：
-- ✅ 新建 `skills/atomic/MEA3-pn-gap-priority.md`（124 行）
+- ✅ 新建 `skills/gene/MEA3-pn-gap-priority.md`（124 行）
 
 规范检查：OK（路径、命名、frontmatter 字段均符合规范）
 安全检查：OK（纯本地计算，无外部依赖）
@@ -41,7 +41,7 @@
 
 | # | RFC 要求 | 实施结果 |
 |---|---------|---------|
-| ✅ 1 | 新建 `skills/atomic/MEA3-pn-gap-priority.md` | 已创建 |
+| ✅ 1 | 新建 `skills/gene/MEA3-pn-gap-priority.md` | 已创建 |
 | ✅ 1a | frontmatter 字段完整 | 与 RFC 一致 |
 | ✅ 1b | 算法：关键词重叠得分 + 三层置信度 | 完整实现 |
 | ✅ 1c | 输入/输出 CSV 定义 | 明确标注 |

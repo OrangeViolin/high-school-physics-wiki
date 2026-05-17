@@ -90,9 +90,9 @@ sources: [<project>]          # 可选，来源项目
 
 | 类型 | 位置 |
 |------|------|
-| 通用原子动作 | `skills/atomic/<前缀><编号>-<slug>.md` |
+| 通用基因 | `skills/gene/<前缀><编号>-<slug>.md` |
 | 复合 SKILL | `skills/SKILL_<编号><分类>.md` |
-| 项目专用 | `skills/atomic/local/<前缀><编号>-<slug>.md` |
+| 项目专用 | `skills/gene/local/<前缀><编号>-<slug>.md` |
 | 项目复合 SKILL | `skills/local/SKILL_<编号><分类>.md` |
 
 ### 3.3 编号规则
@@ -145,7 +145,7 @@ python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages
 
 ### 5.1 创建
 
-- 先确认同一功能没有已有 Skill（搜索 `skills/atomic/` 和 `skills/`）
+- 先确认同一功能没有已有 Skill（搜索 `skills/gene/` 和 `skills/`）
 - 使用标准模板创建
 
 ### 5.2 审查
@@ -166,9 +166,9 @@ Skill 不再适用时：
 
 ## 6. 与 Butler 的关联
 
-Butler 在执行原子动作时按以下规则读取 Skill：
+Butler 在执行基因时按以下规则读取 Skill：
 
-1. 项目专属位置优先：`skills/atomic/local/<name>.md` 优先于 `skills/atomic/<name>.md`
+1. 项目专属位置优先：`skills/gene/local/<name>.md` 优先于 `skills/gene/<name>.md`
 2. 但勒 W2 步骤直接引用技能名称（如 `NEW1-create-page`）
 3. Skill 的 `wu`（工作量，分钟）字段影响但勒的调度顺序
 
@@ -191,7 +191,7 @@ Butler 每 N 轮（推荐 29 轮）执行一次 W5 反思，扫描 actions 日�
 | 跨项目借鉴 | **E** | 扫描其他 Wiki 的 Skill 库，评估可移植性 |
 | 编辑错误 | **F** | 检查近期操作的已知错误模式（格式错误、捏造引文、覆盖内容） |
 | 架构检查 | **G** | 评估总页数、质量分布、覆盖率等指标，提案架构调整 |
-| Dream Round | **H** | 每 3 次反思触发一次，从 reflect 语料归纳动作库空白，提案新原子动作 |
+| Dream Round | **H** | 每 3 次反思触发一次，从 reflect 语料归纳动作库空白，提案新基因 |
 
 **保守原则**：
 - 每次反思 ≤3 条规则修订（E/G/H 类另计）
@@ -221,4 +221,4 @@ Butler 每 N 轮（推荐 29 轮）执行一次 W5 反思，扫描 actions 日�
 - shiji-kb `skills/SKILL_10f_Skill的提炼与转化.md`
 - three-body `skills/SKILL_W5_Butler反思与自改.md`
 - three-body `wiki/logs/butler/quality_rules.md`
-- Memex `skills/SKILL_W2_Butler原子行动.md`
+- Memex `skills/SKILL_W2_Butler基因.md`

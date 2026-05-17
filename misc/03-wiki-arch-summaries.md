@@ -54,7 +54,7 @@
 
 Butler 从 shiji 扩展到全部 wiki：
 
-- **通用 butler**：统一队列系统、W 系列原子行动、H 系列维护任务
+- **通用 butler**：统一队列系统、W 系列基因、H 系列维护任务
 - **质量体系**：featured/premium 分层、知识量 K 值追踪、H17 coverage-scan
 - **跨项目共享**：CONSTITUTION.md、CLAUDE.md 共享规则引用、skill 复用
 - **History 系统**：`record_revision.py` 滚动窗口 + 归档轮转，diff 可视化

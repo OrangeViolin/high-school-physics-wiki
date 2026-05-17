@@ -1,7 +1,7 @@
 # Skill 发现与构造工作流
 
-> 本文档描述原子动作和 SKILL 文档从"感知到需求"到"写入技能库"的完整流程，
-> 以及各环节对应的原子动作、触发条件和输入输出关系。
+> 本文档描述基因和 SKILL 文档从"感知到需求"到"写入技能库"的完整流程，
+> 以及各环节对应的基因、触发条件和输入输出关系。
 
 ---
 
@@ -32,7 +32,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 **被动信号**（人类或 Butler 执行过程中观察到）：
 - 同一做法在不同轮次或不同页面重复出现 ≥3 次
 - 某类任务反复卡壳，需要临时发明解决方案
-- 某段流程没有对应的原子动作，只能靠自然语言描述
+- 某段流程没有对应的基因，只能靠自然语言描述
 
 **主动扫描**：
 - W5 反思轮中，Butler 回顾日志发现重复困难（**NEW15** Dream Round，每 3 次 W5 触发一次）
@@ -79,18 +79,18 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 
 ## 阶段三：工程化落地
 
-### 3a. 通用原子动作（PRJ5）
+### 3a. 通用基因（PRJ5）
 
-**适用**：大多数情况——将重复做法写成 `skills/atomic/` 下的原子动作文件。
+**适用**：大多数情况——将重复做法写成 `skills/gene/` 下的基因文件。
 
 执行 **PRJ5-skill-engineering**：
 
-1. **搜索去重**：确认 `skills/atomic/` 和 `skills/` 中无同功能已有动作
+1. **搜索去重**：确认 `skills/gene/` 和 `skills/` 中无同功能已有动作
 2. **分配前缀和编号**：参照 `README.md` 前缀体系，选择语义最贴合的前缀，取当前最大编号 + 1
 3. **写文件**：使用标准模板（见 `meta-skill-standards.md §2`），填写 `wu`、`scope`、`sources`、`applicable` 字段
 4. **关联脚本**：如动作需要脚本支撑，在文件中明确脚本路径和调用方式
 5. **质量标注**：初始标注 `status: draft`，经一次真实验证后升为 `beta`，三次后升为 `stable`
-6. **更新 README**：在 `skills/atomic/README.md` 对应前缀节追加条目，更新统计行和前缀表文件数
+6. **更新 README**：在 `skills/gene/README.md` 对应前缀节追加条目，更新统计行和前缀表文件数
 
 ### 3b. 文学 wiki 方法论页面（MTD1）
 
@@ -112,7 +112,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 2. 选取该类型中已有的高质量词条 1–3 篇
 3. 解构结构（节顺序、字段、引文密度、图表约定）
 4. 写入 `skills/templates/<type>-<variant>.md`
-5. 在对应的 NEW/RCH 原子动作文件中引用新模板
+5. 在对应的 NEW/RCH 基因文件中引用新模板
 
 ### 3d. 跨项目移植（LNK16）
 
@@ -121,7 +121,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 执行 **LNK16-cross-project-skill-port**：
 1. 对比 A/B 两项目的路径约定、脚本参数、frontmatter 字段差异
 2. 若差异小：直接复用，无需操作
-3. 若差异中等：在 B 项目的 `skills/atomic/local/` 下建覆盖文件，仅覆盖差异部分
+3. 若差异中等：在 B 项目的 `skills/gene/local/` 下建覆盖文件，仅覆盖差异部分
 4. 若差异大：在 B 项目单独维护完整副本
 5. 更新 B 项目的本地 `README.md`
 
@@ -131,9 +131,9 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 
 ### 4a. Frontmatter 结构检查（LNT3）
 
-**触发**：批量新增或修改 skill/atomic 文件后执行。
+**触发**：批量新增或修改 skill/gene 文件后执行。
 
-执行 **LNT3-frontmatter-integrity**：检查所有 `skills/atomic/` 文件的 YAML frontmatter 格式、必填字段（`name`/`id`、`wu`、`scope`）、字段类型和值域合法性。与 HKP47 分工：HKP47 查 wiki 页面，LNT3 查 skill 文件。
+执行 **LNT3-frontmatter-integrity**：检查所有 `skills/gene/` 文件的 YAML frontmatter 格式、必填字段（`name`/`id`、`wu`、`scope`）、字段类型和值域合法性。与 HKP47 分工：HKP47 查 wiki 页面，LNT3 查 skill 文件。
 
 ### 4b. 正式演进通道（ADM1→2→3）
 
@@ -145,7 +145,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 3. ADM2 实施 + ADM3 review
 4. 关闭 issue，更新 RFC Status → `implemented`
 
-> 仅修改单个 wiki 的 `skills/atomic/local/` 文件无需走 RFC，直接提交即可。
+> 仅修改单个 wiki 的 `skills/gene/local/` 文件无需走 RFC，直接提交即可。
 
 ---
 
@@ -157,11 +157,11 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 | **NEW15**-dream-round-proposal | 候选发现 | W5 反思日志（≥3次W5触发） | 提案池（待人工确认） |
 | **MTD4**-practice-distill | 知识沉淀 | actions 日志、反思日志 | memory 文件、skill 草稿 |
 | **RUL1**-annotation-error-to-rule | 知识沉淀 | 手动修正的标注错误 | quality_rules.md 条目 |
-| **PRJ5**-skill-engineering | 工程化落地 | 沉淀后的经验描述 | `skills/atomic/` 文件 + README 更新 |
+| **PRJ5**-skill-engineering | 工程化落地 | 沉淀后的经验描述 | `skills/gene/` 文件 + README 更新 |
 | **MTD1**-create-skill | 工程化落地 | SCN4 候选（文学 wiki 专用） | `type: skill` 页面 |
 | **MTD3**-page-schema-template | 工程化落地 | W9 反思发现的图式缺失 | `skills/templates/` 文件 |
 | **LNK16**-cross-project-skill-port | 工程化落地 | 已有成熟动作文件 | 目标项目 `local/` 覆盖文件 |
-| **LNT3**-frontmatter-integrity | 质量维护 | `skills/atomic/` 全量文件 | lint 报告 |
+| **LNT3**-frontmatter-integrity | 质量维护 | `skills/gene/` 全量文件 | lint 报告 |
 | **ADM1/2/3** | 质量维护 | RFC 提案 | 主系统改动 + issue 关闭 |
 
 ---
@@ -185,6 +185,6 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 |------|------|
 | `meta-skill-standards.md` | Skill 文件结构规范、命名约定、质量等级 |
 | `workflow-rfc-cycle.md` | ADM1/2/3 RFC 处理流程 |
-| `skills/atomic/README.md` | 所有原子动作索引与前缀体系 |
-| `skills/atomic/PRJ5-skill-engineering.md` | 工程化执行细节 |
-| `skills/atomic/MTD4-practice-distill.md` | 实践沉淀执行细节 |
+| `skills/gene/README.md` | 所有基因索引与前缀体系 |
+| `skills/gene/PRJ5-skill-engineering.md` | 工程化执行细节 |
+| `skills/gene/MTD4-practice-distill.md` | 实践沉淀执行细节 |

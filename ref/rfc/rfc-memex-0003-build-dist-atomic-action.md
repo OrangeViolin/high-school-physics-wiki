@@ -22,6 +22,7 @@
 
 ```yaml
 ---
+> **命名备注**：本 RFC 写作时使用旧术语「原子动作」，2026-05-17 起统一更名为「基因」，见 RFC-memex-0013。
 name: PRJ7-build-dist
 description: 构建引擎 CDN bundle——运行 dist_build.sh，验证产物完整性、注释剥离、版本清单。
 wu: 10

@@ -6,9 +6,9 @@ map_page.py — 从历史地图集为 wiki 页面裁切地图
 append-only 写入 frontmatter images 字段，调用 record_revision.py。
 
 用法（从仓库根执行）：
-  python3 scripts/atomic/map_page.py PAGE_ID [时代] [--write] [--crop-deg N]
+  python3 scripts/gene/map_page.py PAGE_ID [时代] [--write] [--crop-deg N]
 
-本地配置（skills/atomic/local/config.md）：
+本地配置（skills/gene/local/config.md）：
   map_atlas_dir: corpus/谭图       # 地图集目录
   map_extents: references/map_extents.json  # 范围注册表路径
   map_credit: 谭其骧《中国历史地图集》     # 图片来源署名
@@ -42,7 +42,7 @@ OUT_DIR   = REPO_ROOT / "wiki" / "public" / "images"
 
 # ── Local 配置 ──────────────────────────────────────────────────────────────
 
-LOCAL_CONFIG = REPO_ROOT / "skills" / "atomic" / "local" / "config.md"
+LOCAL_CONFIG = REPO_ROOT / "skills" / "gene" / "local" / "config.md"
 
 def _read_config() -> dict:
     cfg: dict = {}

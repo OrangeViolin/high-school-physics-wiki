@@ -132,7 +132,7 @@ Round N:
        N % 29 == 0  → W5 Reflection (mandatory self-review)
        N % 37 == 0  → Coverage scan
   3. Select work from queues (W1)
-  4. Execute one atomic action (W2)
+  4. Execute one gene (W2)
   5. Self-assess quality (W3) → accept / fail / skip
   6. Record action → actions.jsonl
   7. Loop immediately (no user confirmation needed)

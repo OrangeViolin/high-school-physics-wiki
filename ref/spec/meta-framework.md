@@ -11,7 +11,7 @@
 | **内容即文件** | 每个 Wiki 页面是 `wiki/public/pages/` 下的 Markdown 文件，带 YAML frontmatter |
 | **零依赖前端** | SPA 纯浏览器运行，插件动态加载 |
 | **Butler 自动化** | AI 驱动的管家持续通过双队列（内容 / 内务）丰富页面 |
-| **原子 Skill 库** | 每个 butler 动作对应 `skills/atomic/` 中的一个单职责原子文件 |
+| **原子 Skill 库** | 每个 butler 动作对应 `skills/gene/` 中的一个单职责原子文件 |
 | **Git 原生** | 所有内容为纯文本提交到 git，发布即 `git push` |
 
 ---
@@ -33,7 +33,7 @@ $MEMEX_ROOT/
 │   ├── server/      #   开发服务器
 │   └── wiki.sh      #   本地预览
 ├── skills/          # Skill 文档
-│   ├── atomic/      #   原子动作
+│   ├── gene/      #   基因
 │   └── SKILL_*.md   #   复合 SKILL
 ├── logs/            # 运行日志
 ├── local/           # 本地配置
@@ -79,7 +79,7 @@ $MEMEX_ROOT/
 
 ### 3.4 Butler 系统
 
-Butler 是一个 AI agent，在永续循环中运行：从队列选任务 → 执行原子动作 → 自评质量 → 记账。双队列：
+Butler 是一个 AI agent，在永续循环中运行：从队列选任务 → 执行基因 → 自评质量 → 记账。双队列：
 
 | 队列 | 职责 |
 |------|------|
@@ -138,13 +138,13 @@ release_round   → 删除 round_N.lock（即使失败也必须释放）
 
 ### 3.6 原子 Skill
 
-`skills/atomic/` 包含 180+ 单职责原子任务文件，每个定义：
+`skills/gene/` 包含 180+ 单职责原子任务文件，每个定义：
 - 任务 ID（如 `HKP29`、`FIX6`、`BLK5`）
 - 前置条件
 - 分步执行
 - 预期输出 / 验证
 
-项目专用覆盖放在 `skills/atomic/local/`。`_context.md` 是 Butler 必须读取的执行上下文文件。
+项目专用覆盖放在 `skills/gene/local/`。`_context.md` 是 Butler 必须读取的执行上下文文件。
 
 详细标准见 `ref/spec/skill-standards.md`。
 
@@ -167,7 +167,7 @@ git remote add origin https://github.com/USER/REPO.git
 | 文件 | 填写内容 |
 |------|---------|
 | `CLAUDE.md` | 项目名、描述、PN 范围、页面类型 |
-| `skills/atomic/local/_context.md` | 项目根路径、PN 格式、页面类型、质量等级 |
+| `skills/gene/local/_context.md` | 项目根路径、PN 格式、页面类型、质量等级 |
 | `skills/butler/local/config.md` | 项目根目录、语料文件位置 |
 | `wiki/public/index.html` | 页面标题、项目名 meta |
 | `wiki/public/local/local.css` | 项目颜色、字体等 CSS 覆盖 |
@@ -237,7 +237,7 @@ git push
 | 文件 | 必填内容 |
 |------|---------|
 | `CLAUDE.md` | 项目名、描述、PN 范围、页面类型 |
-| `skills/atomic/local/_context.md` | 项目根路径、PN 格式、页面类型、质量等级 |
+| `skills/gene/local/_context.md` | 项目根路径、PN 格式、页面类型、质量等级 |
 | `skills/butler/local/config.md` | 项目根目录、语料文件、Butler 实例配置 |
 | `wiki/public/index.html` | 页面标题、项目名 |
 | `wiki/public/local/local.css` | CSS 覆盖（字体、颜色等） |
@@ -248,7 +248,7 @@ git push
 - `wiki/scripts/butler/*.py` — 通用、路径无关
 - `wiki/server/serve.js` — 通用 Node.js 服务器
 - `wiki/wiki.sh`、`wiki/scripts/publish.sh` — 使用相对路径
-- `skills/atomic/*.md` — 通用原子任务库（按需适配）
+- `skills/gene/*.md` — 通用原子任务库（按需适配）
 - `CONSTITUTION.md` — 通用宪法（勿修改）
 - `.claude/settings.json` — 安全默认权限策略
 

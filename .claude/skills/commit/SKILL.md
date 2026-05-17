@@ -25,7 +25,7 @@ description: 把项目当前所有变更按内容分组，一组一组地调用 
 
 | 优先级 | 组名 | 功能 | 典型路径 |
 |--------|------|------|----------|
-| 1 | **skills** | Claude skill / 原子动作 | `.claude/skills/`、`local/skills/`、`local/atomic/` |
+| 1 | **skills** | Claude skill / 基因 | `.claude/skills/`、`local/skills/`、`local/gene/` |
 | 2 | **scripts** | 自动化脚本与构建工具 | `local/script/*.py`、`local/script/*.sh` |
 | 3 | **frontend** | 浏览器端渲染（JS + CSS 合并） | `docs/wiki/js/`、`docs/wiki/css/`、`docs/wiki/plugins/` |
 | 4 | **pages** | Wiki 词条内容 | `docs/wiki/pages/` |

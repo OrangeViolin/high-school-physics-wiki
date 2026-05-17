@@ -8,7 +8,7 @@
 | 2026-05-09 | 05c15cca | 更新 Butler 运行日志：行动记录、引用问题、队列与反思 | logs:, - 更新 actions.jsonl（新增 8 条行动记录）, - 新增 citation_issues. |
 | 2026-05-09 | a2ce0f74 | 新增 wikilink 修复与页面维护脚本 | scripts:, - 新增 fix_wikilink_backslash.py：修复 wikilink 中多余反斜杠, |
 | 2026-05-09 | 8d73fe67 | 更新运行日志：Butler 行动记录、每日日志、反思与最近更新 | logs:, - 新增 467 条 Butler 行动记录（actions.jsonl）, - 更新 housekeep |
-| 2026-05-09 | 62e0a448 | 更新 Butler 原子行动目录：新增 audit-completeness 与 refactor 动作 | skills:, - 新增 `audit-completeness` 动作（2 WU）：扫描页面信息完整性, - 新增  |
+| 2026-05-09 | 62e0a448 | 更新 Butler 基因目录：新增 audit-completeness 与 refactor 动作 | skills:, - 新增 `audit-completeness` 动作（2 WU）：扫描页面信息完整性, - 新增  |
 | 2026-05-09 | a06996c6 | 新增实体索引构建脚本 | scripts:, - 新增 build_entity_concordance.py：构建实体同现索引, - 新增 bu |
 | 2026-05-06 | 151a6a1d | 断链修复×65页+30处文内修复 · R12040→12089 | docs/wiki/pages（新建重定向页 ×20）：, - 章节号修正：036→035蔡世家、孙武吴起列传→065、 |
 | 2026-05-06 | 130b5cf7 | 断链修复×50页+40处文内修复 · R11988→12038 | docs/wiki/pages（新建重定向页 ×20）：, - 时间线子项：彭越×3/灌婴×2/韩信井陉之战→各自征战时 |
@@ -117,7 +117,7 @@
 | 2026-04-26 | 3a11e4d4 | R5322→5338：expand×26页 + redirect×16页 + registry重建 | wiki/public/pages:, - expand-content: 颛顼/侯生/陈留/泗/齐孝公/郑襄公/殽/卫 |
 | 2026-04-25 | c242048b | R5254→5270：全库元数据批量完善×万页+孤立overview全覆盖×113页+year相关章节×622+expand×2 | wiki/public:, - 新增/更新 description：taishigongyue×126页、sanwen× |
 | 2026-04-25 | a70fee32 | R5215→5240：君号全库标注×79条+AllPages君号过滤修复+pn补全×5400页+history重算×3578页 | wiki/public/pages:, - 新增 君号条目页×6（type=jun）, - 更新 person/offi |
-| 2026-04-25 | a1aa2e8b | 新增 H21首页精品页升级 Skill + W2原子行动目录重构（WU批量模式） | skills:, - 新增 SKILL_W10u_首页精品页升级.md（H21任务：扫描首页页面、逐页质量核查、补图/补 |
+| 2026-04-25 | a1aa2e8b | 新增 H21首页精品页升级 Skill + W2基因目录重构（WU批量模式） | skills:, - 新增 SKILL_W10u_首页精品页升级.md（H21任务：扫描首页页面、逐页质量核查、补图/补 |
 | 2026-04-25 | 1797c423 | R5042→5049：housekeeping×7轮 + 假阳性标记×11组 + REDIRECT冯唐论将——识将知人之道 | butler:, - R5042-5048 actions.jsonl 追加7条记录, - round_counter. |
 | 2026-04-25 | 3ea8851f | R5016→5041：add-pn-sourcing ×26页，find_unsourced队列清零 | wiki/logs/butler:, - queue.md 简化重置（用户操作）, - R5016-5041：为以下26 |
 | 2026-04-25 | 51e6913f | R4999→5015：add-pn-sourcing ×13页 + 新增 recent.html/sqlite | wiki/logs/butler:, - R4999-5015：为曹丘生/曹伯阳/曹共公/曹叔振铎/李太后/梁共王/梁平 |
@@ -200,7 +200,7 @@
 | 2026-04-23 | b4722123 | R131-135 新增邦国页×2 + stub×3（楚/齐/雍王/刘舜/张楚楚隐王）K=63158 | wiki/public/pages/:, - 新增 楚.md（type=state，邦国，P0用户请求）, - 新增 齐 |
 | 2026-04-23 | 4267fca5 | 建立 Butler KB 目录规范：logs/wiki_butler/kb/ + W5/W7/W9/W11 写入规则 | logs/wiki_butler/kb/:, - 新建 README.md：目录规范（位置/命名/写入规则/读取规范）, |
 | 2026-04-23 | 7cea37e0 | 删除操作留日志：record_revision --action delete + W2 delete-page 动作 | wiki/scripts/butler/record_revision.py:, - 新增 --action 参数（ed |
-| 2026-04-23 | e9c0b06f | W2+PROMPT 更新：accept 后只暂存，每5轮批量 commit | skills/SKILL_W2_Butler原子行动目录.md:, - 删除 每动作↔1个commit 规则, - 新增 |
+| 2026-04-23 | e9c0b06f | W2+PROMPT 更新：accept 后只暂存，每5轮批量 commit | skills/SKILL_W2_Butler基因目录.md:, - 删除 每动作↔1个commit 规则, - 新增 |
 | 2026-04-23 | 9abc3fd5 | 新增综述(overview)类型 + W11概念分类元反思Skill + 152页分类修正 | wiki/public/js/util.js:, - 新增 overview='综述' 类型标签, wiki/publi |
 | 2026-04-23 | 9753ddd0 | 散文全文分段修复 + 想要按钮仅限404页 + stub×37 + 深化×17 K=62705（散文回车→段落，〖{标记清除，已有页面不显示 | wiki/public/pages:, - 修复 129篇散文页全文分段（单换行→空行分段，撤销错误合并）, - 修复  |
 | 2026-04-23 | 8fd0b800 | R110-R114 精品页×9 + stub×9 + 深化×3 K=59692（李陵/李广利/郭解/冯唐/羊胜/邹阳/韩嫣/严助/王恢） | wiki/public/pages:, - 新增精品页 羊胜、邹阳、韩嫣（R112：梁孝王周边 + 武帝幸臣）, - 新 |
@@ -834,7 +834,7 @@
 | 2026-04-30 | 5b2b53d6 | wiki: 全120回段落编号标注 + pn-citation 插件 | Wiki:, - 新增 pn-citation 引用弹窗插件，悬停显示段落原文, - 全120回章节页面 PN 段落编号 |
 | 2026-04-30 | d27b2fa7 | wiki: 新增「关于」页面 + 关系推理脚本 + 索引更新 | docs/wiki/pages:, - 新增 About.md — 关于本 Wiki 页面（收录范围、构建方式、方法论） |
 | 2026-04-30 | 0f3ef1d2 | wiki: 更新构建产物 + 修订记录 + enrich 补充 | 构建产物:, - 更新 kb.json — 合并推理字段后的语义知识库, - 更新 pages.json / pages |
-| 2026-04-30 | 32bd2762 | butler: 新增 B4 poem-annotate 原子行动 + enrich-person 指南增强 + 人物页 enrich | skills:, - 新增 B4 poem-annotate（诗词注析，25 WU）— 每句分行 + 典故注析格式规范, |
+| 2026-04-30 | 32bd2762 | butler: 新增 B4 poem-annotate 基因 + enrich-person 指南增强 + 人物页 enrich | skills:, - 新增 B4 poem-annotate（诗词注析，25 WU）— 每句分行 + 典故注析格式规范, |
 | 2026-04-30 | e13884ae | wiki: 语义推理闭包——[[rel::target]] 标记 → 推理知识库 | wiki/data:, - 新增 semantic-relations.json — 16 种关系本体（丫鬟→僕→主人层 |
 | 2026-04-30 | d03a4132 | wiki: 补齐缺失韵文页面 + 韵文发现脚本 + 上下文注释补充 | 韵文:, - 新增 湘云·咏白海棠、黛玉·琴曲四章、宝玉·悼晴雯词等 8 个作者归位页面, - 新增 钗黛湘云酒令 2  |
 | 2026-04-30 | 17de7338 | wiki: 全实体类型 schema 落地——object/food/concept 数据 + 3 个列表页 | Schema 字段补充（第二轮）：, - object (390 页): object_type(100%), owne |
@@ -971,7 +971,7 @@
 | 2026-05-11 | ba9ea15e | feat: 新增 semantic-history 插件 | 基于论文 Bao, Ding, McGuinness (ISWC 2009) 实现语义修订历史查询。, - Specia |
 | 2026-05-11 | c60648e6 | fix: 修复 AI 系统（type: system）页面中的单词内部 wikilink | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
 | 2026-05-11 | 1b18676f | feat: 新增 variable 插件，支持页面内 {{varName}} 模板变量 | - plugins/variable/defaults.js：通用系统变量（统计/站点/日期/页面级）, - plugi |
-| 2026-05-11 | e81f26b0 | feat: 新增 HKP28 单词内部 wikilink 检测原子动作 | - 新增 lint_partial_wikilinks.py 扫描+修复脚本, - 集成到 build_registry |
+| 2026-05-11 | e81f26b0 | feat: 新增 HKP28 单词内部 wikilink 检测基因 | - 新增 lint_partial_wikilinks.py 扫描+修复脚本, - 集成到 build_registry |
 | 2026-05-11 | d2068d4b | refactor: 将首页渲染插件从 js/ 迁移至 plugins/ 目录 | 将 home 插件从 site/wiki/js/plugins/home/ 迁移到 site/wiki/plugins/ |
 | 2026-05-11 | b37fb48a | docs: 新增build-log构建日志（100+页面）及词条建设工作流 | - docs/build-log/*.md: 为各词条页面生成构建日志，记录质量评估与改进建议, - docs/技术概念 |
 | 2026-05-11 | 120fa0cb | chore: 配置与工具脚本更新（ESM迁移、wiki-daemon、backlinks自动重建） | - serve.js: CommonJS → ES Modules，提取 os 模块导入, - wiki.sh: 新增  |
@@ -994,7 +994,7 @@
 | 2026-05-11 | b5804169 | 新增 renderer.js 测试套件（51个用例） | 测试:, - 新增 site/wiki/js/test/renderer.test.js, - renderNotFou |
 | 2026-05-11 | 49ac7c53 | 补写 build-log：麦卡洛克/皮茨/巴托 | 三个词条于 2026-05-11 升级为 standard，现补充建设日志。, - 麦卡洛克：记录神经元建模/控制论/维 |
 | 2026-05-11 | f352c9dd | 段落拆分+规范文档：麦卡洛克/皮茨/巴托/司马贺/费根鲍姆 | wiki/pages:, - 麦卡洛克：7处段落拆分（传记段412字→3段，§一~§四各1处）, - 皮茨：2处段落拆分 |
-| 2026-05-11 | f548bd2f | 修复5个词条prose层破折号违规，新增FIX6原子动作 | wiki（破折号修复）:, - 辛顿、霍普菲尔德、塞尔、冯诺伊曼、霍兰德：, · 清除prose层所有违规破折号（——） |
+| 2026-05-11 | f548bd2f | 修复5个词条prose层破折号违规，新增FIX6基因 | wiki（破折号修复）:, - 辛顿、霍普菲尔德、塞尔、冯诺伊曼、霍兰德：, · 清除prose层所有违规破折号（——） |
 | 2026-05-11 | e86a4ca1 | 原子脚本: 新增人物词条检查清单，更新新建词条指南 | - CHK1: 人物词条第六步普查的完整检查清单, - NEW1: 补充 build-log 记录与结果输出说明, Co |
 | 2026-05-11 | d5d63a66 | 重构: 插件加载系统与渲染器 | core.js:, - 从 LocalSettings.js 导入 wgSiteName / wgEnabledPlug |
 | 2026-05-11 | 57523050 | 升级5个人物词条：辛顿、霍普菲尔德、塞尔、冯诺伊曼、霍兰德 | wiki:, - 更新 site/wiki/pages/辛顿.md（stub→standard，24条blockquot |
@@ -1020,7 +1020,7 @@
 | 2026-05-10 | ad547594 | 项目宪法：提炼5个wiki项目共性约定，更新CLAUDE.md引用 | CONSTITUTION.md 涵盖：Append-Only铁律、Git安全操作、PN引注, 系统、Wikilink规范 |
 | 2026-05-10 | c5c22c87 | 新增: 脚本工具链与技能文档 | 脚本:, - wiki/scripts/batch_person_rebuild.py: 批量重建人名页面, - wik |
 | 2026-05-10 | 2ad98495 | 重构: Butler 定义拆分至 skills/butler/，精简内联 skill 文件 | - skills/butler/: 新增 SKILL.md + local/config.md, - .claude/s |
-| 2026-05-10 | 3784c47a | 重构: 原子动作定义拆分为独立文件 | - skills/atomic/: 新增 67 个原子动作定义文件（BLK/FIX/HKP/IMG/LNK/MTD/NE |
+| 2026-05-10 | 3784c47a | 重构: 基因定义拆分为独立文件 | - skills/gene/: 新增 67 个基因定义文件（BLK/FIX/HKP/IMG/LNK/MTD/NE |
 | 2026-05-10 | ce42d83d | 记录: 更新 recent 变动日志与 butler 行动历史 | 日志:, - wiki/logs/recent/: 新增 recent.diff/lite 各 3 个日志分段, - w |
 | 2026-05-10 | 9529b765 | fix: 清除 [[name]] 重复页面，修复根因防止复发 | 根因:, - discover_wanted.py 的 load_page_ids() 未规范化 [[name]] PI |
 | 2026-05-09 | dc08f1ea | CHANGELOG: 补充 05-09 插件系统集成与配置本地化记录 | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
@@ -1040,7 +1040,7 @@
 | 2026-05-09 | 63b8d0c9 | 新增 FTS 全文搜索索引构建脚本 | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
 | 2026-05-08 | 6040e89f | 添加修订历史记录、recent 日志和插件更新 | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
 | 2026-05-08 | 9de442e2 | 更新 local 定制样式和脚本 | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
-| 2026-05-08 | 8ac3e446 | 更新 Butler 技能规范：H0 移植清单、W2 原子行动、W6 标注规范、why skill | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
+| 2026-05-08 | 8ac3e446 | 更新 Butler 技能规范：H0 移植清单、W2 基因、W6 标注规范、why skill | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
 | 2026-05-08 | 029de521 | 新增修订记录脚本：record_revision, backfill_recent, auto_record_revision hook | Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com> |
 | 2026-05-08 | 35b9f06e | 将 PN 样式从 main.css 迁移到 local.css，新增 local/local.js，更新前言和 semantic-block | - PN 标签样式从核心 CSS 移至项目专属 local.css, - 新增 local.js 监听 wiki:pag |
 | 2026-05-08 | 3a2d4ceb | 将 PN 标注移至 local 插件，增加 wiki:pageRendered 事件派发 | injectChapterPNLabels 从核心渲染器移到 local.js；renderPage 末尾派发自定义事件 |

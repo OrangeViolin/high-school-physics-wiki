@@ -12,7 +12,7 @@ Memex 项目分为两层：
 
 | 层级 | 位置 | 说明 |
 |------|------|------|
-| **引擎** | `$MEMEX_ROOT`（`~/memex/`）| 共享引擎、全局规范、ref 文档、原子动作 |
+| **引擎** | `$MEMEX_ROOT`（`~/memex/`）| 共享引擎、全局规范、ref 文档、基因 |
 | **子 Wiki** | `~/knowledge/<wiki>/` | 独有内容、本地配置、构建产物 |
 
 各层目录结构不同，下文分别说明。
@@ -47,7 +47,7 @@ wiki-root/
 ├── labs/                     # 实验性工作
 ├── tmp/                      # 临时数据
 ├── local/                    # 本地定制（git 跟踪）
-│   ├── atomic/               #   扩展原子动作
+│   ├── gene/               #   扩展基因
 │   ├── config/               #   插件本地设定
 │   ├── script/               #   本地脚本
 │   ├── skills/               #   扩展 skills
@@ -97,7 +97,7 @@ $MEMEX_ROOT/
 │   └── wiki.sh               #   本地预览
 │
 ├── skills/                   # 全局 Skill 文档
-│   ├── atomic/               #   原子动作
+│   ├── gene/               #   基因
 │   └── SKILL_*.md            #   复合 SKILL
 │
 ├── logs/                     # 引擎运行日志

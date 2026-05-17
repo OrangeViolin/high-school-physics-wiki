@@ -1,8 +1,8 @@
-# atomic/ — 原子任务定义库
+# gene/ — 基因库
 
-> 共 306 个原子动作（统计于 2026-05-17 · general: 203, classical-chinese: 64, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
+> 共 306 个基因（统计于 2026-05-17 · general: 203, classical-chinese: 64, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
 
-原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化原子动作定义。
+原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
 
 ## 设计原则
 
@@ -53,7 +53,7 @@
 
 ## scope 字段
 
-每个原子动作的 `scope` 字段声明该动作适用的文档类型：
+每个基因的 `scope` 字段声明该动作适用的文档类型：
 
 | 值 | 说明 | 适用项目 |
 |------|------|---------|
@@ -70,7 +70,7 @@
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | ADM1-rfc-evaluate | 20 | RFC 五维评分与接受/拒绝决策，回复 issue | memex-admin | [aima] |
-| ADM2-rfc-implement | 30 | 忠实实施已接受 RFC（脚本+原子动作），调用 ADM3 pre-commit review | memex-admin | [aima] |
+| ADM2-rfc-implement | 30 | 忠实实施已接受 RFC（脚本+基因），调用 ADM3 pre-commit review | memex-admin | [aima] |
 | ADM3-rfc-review | 20 | RFC 实施 review（pre-commit 输出结论/post-commit 写 Implementation 节+关闭 issue） | memex-admin | [aima] |
 
 ### AFF · 机构关联管理
@@ -277,7 +277,7 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，覆盖五个阶段：*
 |------|-----|------|-------|---------|
 | LNT1-paragraph-format-lint | 20 | 段落格式质量检查（引号完整性/平行结构/过度分段） | general | [shiji-kb] |
 | LNT2-punctuation-format-lint | 15 | 标点格式质量检查（全角/半角/引号配对/间距） | general | [shiji-kb] |
-| LNT3-frontmatter-integrity | 10 | Frontmatter 结构完整性检查（技能/原子动作定义文件） | general | [shiji-kb] |
+| LNT3-frontmatter-integrity | 10 | Frontmatter 结构完整性检查（技能/基因定义文件） | general | [shiji-kb] |
 | LNT4-html-quality-lint | 8 | HTML 质量检查（结构/编码/标题/资源引用） | general | [shiji-kb] |
 | LNT5-table-format-lint | 5 | Markdown 表格格式检查（CJK 宽字符感知对齐） | general | [shiji-kb] |
 | LNT6-lint-list-spacing | 5 | epub→Pandoc 列表标记后缺失空格修复（数字序号/节号/实心点） | general | [aima] |
@@ -323,7 +323,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | NEW12-character-taxonomy | 100 | 人物多维度精细分类树（粗粒度 tag 精化升级） | literary-fiction | [three-body] |
 | NEW13-fictional-tech-page | 35 | 虚构科技词条三层模板（原理/叙事功能/宇宙学意义） | sci-fi | [three-body] |
 | NEW14-category-index-build | 25 | 分类索引页构建（≥10 词条触发，::: query 动态聚合） | general | [shiji-kb] |
-| NEW15-dream-round-proposal | 60 | 梦境轮次自提案（每 3 次 W5 反思触发，原子动作自发现） | general | [shiji-kb] |
+| NEW15-dream-round-proposal | 60 | 梦境轮次自提案（每 3 次 W5 反思触发，基因自发现） | general | [shiji-kb] |
 | NEW16-office-page-build | 150 | 官职历任者页构建（五正则模式提取 + is_valid_name 六维过滤） | classical-chinese | [shiji-kb] |
 | NEW17-ruler-list-page | 200 | 君主列表综述页（政权完整君主列表 + 传承关系树） | classical-chinese | [shiji-kb] |
 | NEW18-year-page | 80 | 历史年份页（三重纪年干支/年号/西元） | classical-chinese | [shiji-kb] |

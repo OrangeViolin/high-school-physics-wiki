@@ -26,7 +26,7 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `feat` aima wiki 启用 v2 history：38 页初始快照 + 966 桶 line_index
 - `feat` RFC 处理体系全面运行：实施 RFC-aima-0007~0024，涵盖 BIOS 规范显式化、PN 赋号规范化、pn-citation 4 位支持、脚注 PN、page-marker 插件、math-backslash/array 插件、anchor 插件、PRE12 epub 链接转换、chapter _TOC_ 配置、init_security.py PreToolUse hook、Journal/Log 区分规范、wikilink 跨页锚点、backfill_recent.py --public 等
 - `feat` ADM1/ADM2 流程完善：加入规范预检、安全检查、pre-commit review 步骤（RFC-aima-0016/0017）
-- `feat` 泛化三体绑定原子动作，新增纪元年表/成语发现/实体扫描管线；移植 5 个原子动作引用脚本到 memex
+- `feat` 泛化三体绑定基因，新增纪元年表/成语发现/实体扫描管线；移植 5 个基因引用脚本到 memex
 - `docs` RFC 规范新增插件测试用例要求
 - `docs` plugins/README.md — 33 个插件分类总览
 - `docs` 各插件 README 补充 v2 格式说明；spec 规范命名重组，新增 GUIDE.md 导航
@@ -51,7 +51,7 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `i18n` 全面重构引擎 UI 字符串走 core.t()，支持运行时语言切换（中文/英文/日文三语）；引擎接管设置面板 toggle
 - `i18n` 消除 engine + plugins（infobox/home/recent/browse/search/semantic-history/chapter/backlinks/special 等）全部硬编码 UI 字符串（28 个文件）
 - `i18n` Special:All/Plugins 双语描述；CONSTITUTION 新增插件 i18n 规范
-- `atomic` 全面重构原子动作体系：管线分解、HKP 重分类、frontmatter 统一、scope/sources 字段标准化、README 重构
+- `atomic` 全面重构基因体系：管线分解、HKP 重分类、frontmatter 统一、scope/sources 字段标准化、README 重构
 - `atomic` 新增 IMG9 历史地图裁切 + QUO20 实体引文检索；统计 278→280
 - `scripts` 提交标准化工具 + 4 个 lint 工具 + 5 个覆盖度分析 + 6 个维护修复工具
 - `refactor` 参考文档重组：通用技术参考移至 ref/spec/

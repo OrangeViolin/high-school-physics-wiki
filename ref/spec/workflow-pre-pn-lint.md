@@ -7,7 +7,7 @@
 > 本工作流由 BIOS Phase 4-D 引用，具体 wiki 的 BIOS.md 无需复制，直接指向本文件。
 
 > 技能定义：所有 `LNTNN`/`PRENN` 代码对应的完整操作规范在
-> `$MEMEX_ROOT/skills/atomic/<LNTNN>-<slug>.md`，执行前先读该文件。
+> `$MEMEX_ROOT/skills/gene/<LNTNN>-<slug>.md`，执行前先读该文件。
 
 ---
 
@@ -72,7 +72,7 @@ python3 wiki/scripts/lint_footnote_position.py docs/wiki/pages/
 
 ---
 
-## 相关原子动作
+## 相关基因
 
 | 动作 | 用途 |
 |------|------|
