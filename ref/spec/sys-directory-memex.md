@@ -78,7 +78,7 @@ skills/
 ├── gene/                         # 原子基因库
 │   ├── README.md                 #   索引 + 统计（每次新增基因后更新）
 │   ├── {PREFIX}{N}-{slug}.md    #   基因定义文件
-│   └── local/                   #   本项目专属覆盖（不在共享库中）
+│   └── local/                   #   wiki 实例起始模板（含 _context.md、各基因覆盖模板）
 ├── SKILL_W0_Butler总则.md        # 复合 butler skill（W0–W10）
 ├── SKILL_W1_*.md
 └── ...

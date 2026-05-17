@@ -74,7 +74,8 @@ local/
 
 **关键约定**：
 - 页面模板放 `local/template/`，**不放** `local/skills/template/` 或 `skills/templates/`
-- 基因覆盖放 `local/gene/`，执行时优先于 `$MEMEX_ROOT/skills/gene/`（优先级：local/gene/ > $MEMEX_ROOT/skills/gene/local/ > $MEMEX_ROOT/skills/gene/）
+- 基因覆盖放 `local/gene/`，执行优先级：`local/gene/` > `$MEMEX_ROOT/skills/gene/local/`（模板，有占位符）> `$MEMEX_ROOT/skills/gene/`（通用基因）
+- **初始化时**：从 `$MEMEX_ROOT/skills/gene/local/` 复制 `_context.md` 和所需基因模板到本 wiki 的 `local/gene/`，填写 `{{...}}` 占位符
 
 ---
 
