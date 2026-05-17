@@ -82,11 +82,18 @@ gh issue create \
 
 用 Edit 工具修改文件（必须先 Read，本 skill 第 1 步已读过，可直接 Edit）。
 
-### 6. 输出确认
+### 6. 提交 RFC 文件更新
+
+```bash
+git add ref/rfc/<RFC文件名>.md
+bash wiki/scripts/skill_commit.sh -m "docs(rfc): <RFC-ID> 添加 issue 链接"
+```
+
+### 7. 输出确认
 
 告知用户：
 - Issue 已建：`<issue URL>`
-- RFC 文件已更新 Issue 字段
+- RFC 文件已更新 Issue 字段并提交
 - 下一步：等待 memex 维护者审阅
 
 ## 铁律

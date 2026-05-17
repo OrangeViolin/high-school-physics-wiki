@@ -263,7 +263,7 @@ for (旧, 新) in 替换规则:
 
 ```bash
 git add <所有变更文件> logs/evolve/YYYY-MM-DD-<来源slug>.md
-git commit -m "evolve: 同步 memex 变更——<通知标题简述>
+bash wiki/scripts/skill_commit.sh -m "evolve: 同步 memex 变更——<通知标题简述>
 
 来源: <issue URL 或文件路径>
 变更: <1-2 句话描述>
