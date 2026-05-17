@@ -229,7 +229,7 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
   const slice = recent.slice((pageNum - 1) * PAGE_SIZE, pageNum * PAGE_SIZE);
 
   const rows = slice.map(e => {
-    const pageLink = `<a href="#${encodeURIComponent(e.page)}">${escapeHtml(e.page)}</a>`;
+    const pageLink = `<a href="#${encodeURIComponent(e.page)}">${escapeHtml(e.label || e.page)}</a>`;
     const histLink = `<a href="#?history=${encodeURIComponent(e.page)}">${t('rc_hist_badge') || '历史'}</a>`;
     const revLink  = `<a href="#?revision=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">${escapeHtml(e.rev_id)}</a>`;
     const diffLink = `<a href="#?diff=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">diff</a>`;

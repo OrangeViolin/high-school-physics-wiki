@@ -10,7 +10,7 @@
 rev_id 格式: YYYYMMDD-HHMMSS-<sha256[:6]>  (UTC)
 """
 from __future__ import annotations
-import argparse, difflib, fcntl, hashlib, json, os, sys
+import argparse, difflib, fcntl, hashlib, json, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent, find_page_file
@@ -118,6 +118,18 @@ def _diff(old: str, new: str, context: int = 2) -> list[list[str]]:
         text = line[1:].rstrip("\n") if line else ""
         chunks.append([op, text])
     return chunks
+
+
+def _extract_label(content: str) -> str | None:
+    """从页面 frontmatter 中提取 label 字段；无则返回 None。"""
+    if not content.startswith("---"):
+        return None
+    end = content.find("\n---", 3)
+    if end == -1:
+        return None
+    fm = content[3:end]
+    m = re.search(r"^label:\s*['\"]?(.+?)['\"]?\s*$", fm, re.MULTILINE)
+    return m.group(1).strip() if m else None
 
 
 def _iso(dt: datetime) -> str:
@@ -369,12 +381,14 @@ def main() -> int:
     # ── recent.lite.jsonl + recent.diff.jsonl（滚动窗口，flock 保护）─────────
     diff_add  = sum(1 for d in diff_chunks if d[0] == "+")
     diff_del  = sum(1 for d in diff_chunks if d[0] == "-")
+    page_label = _extract_label(content)
 
     # recent.lite 始终使用 v0 风格字段（rev_id/timestamp/author/summary），
     # 使 semantic-history 等插件无需感知 history 格式版本。
     if is_v2:
         recent_lite_entry = {
             "page":       page,
+            **( {"label": page_label} if page_label else {} ),
             "rev_id":     rev_id,
             "timestamp":  ts_iso,
             "author":     args.author,
