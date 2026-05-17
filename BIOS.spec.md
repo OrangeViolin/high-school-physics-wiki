@@ -798,6 +798,42 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 ---
 
+## Phase 6 — 知识结构摸底与类型体系调整
+
+**前置条件**：Phase 5 完成，butler 基础循环已启动，wiki 已有一批初始词条。
+
+**目标**：推导该 wiki 的实体类型体系，调整 `config/types.js` 配置，为后续批量建页和分类查询建立类型先验。
+
+### 6-A 实体类型勘探（SCN23）
+
+```
+SCN23-entity-type-survey
+```
+
+- 从现有章节页面统计实体类型分布
+- 输出 `logs/butler/type-survey.md`，包含各类型估算数量和典型实例
+- 确定该 wiki 的主要 `type` 值集合（person / concept / event / organization 及其权重）
+
+**输出验证**：`logs/butler/type-survey.md` 存在且包含至少 3 种类型及其估算数量。
+
+### 6-B 类型体系配置调整
+
+根据 type-survey.md 的结论：
+
+1. 审查 `wiki/local/config/types.js`，确认当前 `TYPE_LABELS` 覆盖所有主要类型
+2. 对缺失的类型补充 label（中文显示名 + 颜色）
+3. 对占比 < 1% 的边缘类型，决定合并到近似类型还是保留
+4. 更新 `BIOS.spec.md` 中 §Project-Specific Configuration 的类型表
+
+**完成条件**：
+- [ ] type-survey.md 已生成
+- [ ] types.js 中所有 type 均有对应 label
+- [ ] 类型表已同步到 CLAUDE.md / BIOS.spec.md
+
+> 此阶段仅在新 wiki 首次启动时执行一次；后续类型扩充通过 FIX8/FIX19 按需处理。
+
+---
+
 ## 启动后维护
 ```
 
