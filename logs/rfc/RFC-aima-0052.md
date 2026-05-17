@@ -23,3 +23,29 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/70
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**变更文件**：`BIOS.spec.md`
+
+- Phase 8 质量表：将「Wikilink」行拆为「Wikilink 目标」和「Wikilink 形式」两行
+- 「Wikilink 形式」行：WIKI_LANG=en 用 label 形式 `[[Alan Turing]]`，章节页例外用 slug/id；WIKI_LANG=zh 直接用 id 形式
+
+**Commit**: `1ca86381244cd524a179c91e74495af08cac85bd`
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful（memex 范围内）
+
+| 项目 | 状态 |
+|------|------|
+| A/D/E. BIOS.spec.md Phase 8 质量表补行 | ✅ 实施 |
+| C. aliases 不重复 label | ✅ RFC 已记录，无文件改动 |
+| B. AIMA LAW.md label 唯一性 | — aima 范围，待用户补做 |
+| F. pilot 页 wikilink 修正 | — aima 范围，待用户补做 |
+
+**RFC status** → `implemented`
