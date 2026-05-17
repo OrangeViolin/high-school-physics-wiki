@@ -65,6 +65,8 @@ function loadIndex() {
   return promise;
 }
 
+const lang = document.documentElement.lang || 'zh';
+
 function esc(s) {
   const d = document.createElement('div');
   d.appendChild(document.createTextNode(s));
@@ -110,7 +112,7 @@ function searchAll(q) {
 
 function snippet(text, terms) {
   const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const re = new RegExp('(' + escaped.join('|') + ')', 'gi');
+  const re = new RegExp(escaped.join('|'), 'gi');
   const lower = text.toLowerCase();
   let fp = text.length;
   for (const t of terms) {
@@ -122,14 +124,16 @@ function snippet(text, terms) {
   const end = Math.min(text.length, fp + RADIUS);
   let s = '';
   if (start > 0) s += '…';
-  s += text.slice(start, end).replace(re, m => '<mark>' + esc(m) + '</mark>');
+  s += esc(text.slice(start, end)).replace(re, '<mark>$&</mark>');
   if (end < text.length) s += '…';
   return s;
 }
 
 function chapLabel(n) {
-  if (n === 0) return '前言';
-  return '第' + n + '章';
+  const isZh = lang.startsWith('zh');
+  if (n < 0) return isZh ? '前言' : 'Preface';
+  if (n === 0) return isZh ? '序章' : 'Intro';
+  return isZh ? '第' + n + '章' : 'Ch.' + n;
 }
 
 function render() {
