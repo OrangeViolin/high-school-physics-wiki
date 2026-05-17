@@ -9,6 +9,9 @@ RFC-tongjian-0002: memex 共享模块，供所有 wiki 统一调用。
   - 上述均失败          → fallback：UTF-8 编码前 2 字节 hex
 
 用于 pages/ 目录下的文件分布（桶目录名如 "li"、"ab"、"e3"）。
+
+测试：wiki/tests/test_page_bucket.py（算法单元测试）
+      wiki/tests/test_bucket_consistency.py（与真实 wiki 端到端验证）
 """
 
 from __future__ import annotations

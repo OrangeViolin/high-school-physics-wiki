@@ -27,6 +27,7 @@ export const QUALITY_BADGE = { premium: 'quality_premium', featured: 'quality_fe
 /**
  * 从 registry.pages[page].path 提取分桶目录名。
  * 未分桶（path 为 "page.md"）或无 path 字段时返回 null。
+ * 测试：wiki/tests/test_crud_frontend.mjs
  */
 export function _historyBucket(page, registry) {
   const p = registry?.pages?.[page]?.path;
@@ -38,6 +39,7 @@ export function _historyBucket(page, registry) {
 /**
  * 返回 pages/ 下的相对文件路径。
  * 优先使用 registry 中的 meta.path；缺省时 fallback 到 pid + '.md'。
+ * 测试：wiki/tests/test_crud_frontend.mjs
  */
 export function _pageFile(pid, meta) {
   return (meta && meta.path) || pid + '.md';

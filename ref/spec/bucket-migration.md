@@ -80,6 +80,15 @@ python3 wiki/scripts/build_registry.py wiki/public/pages \
 
 参考 `tongjian/wiki/scripts/verify_buckets.py` 实现完整验证脚本。
 
+迁移后可直接运行 memex 测试套件做系统级回归验证：
+
+```bash
+# 对迁移目标 wiki 运行全套分桶正确性测试（Python 52 项 + JS 29 项）
+bash wiki/tests/run_bucket_tests.sh --wiki <目标wiki路径>
+```
+
+详见 `ref/spec/data-page-bucket.md` §7 和 `wiki/tests/` 目录。
+
 ### 5. 降级策略
 
 若某条目 registry 中无 `path` 字段，前端自动 fallback 到 `pages/{pid}.md`（平铺路径），
@@ -89,7 +98,8 @@ python3 wiki/scripts/build_registry.py wiki/public/pages \
 
 ## 参考
 
-- `ref/spec/data-page-bucket.md` — 算法设计与分布分析
+- `ref/spec/data-page-bucket.md` — 算法设计、分布分析、测试套件说明
 - `wiki/scripts/page_bucket.py` — 共享实现
+- `wiki/tests/` — 分桶正确性测试套件（5 层，81 项）
 - `tongjian/ref/BUCKET_MIGRATION_RECORD.md` — 实际迁移全记录（5 轮审计、11 脚本修复）
 - `tongjian/wiki/scripts/verify_buckets.py` — 验证脚本参考实现

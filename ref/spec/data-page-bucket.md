@@ -146,8 +146,37 @@ history/刘备.jsonl    →  history/li/刘备.jsonl
 
 ---
 
+---
+
+## 7. 测试套件
+
+`wiki/tests/` 提供五层自动化测试，覆盖分桶正确性的全链路：
+
+| 层 | 文件 | 覆盖内容 |
+|----|------|---------|
+| L1 | `test_page_bucket.py` | `page_bucket()` / `page_path()` 算法：ASCII、CJK、Unicode、边界 |
+| L2 | `test_page_utils.py` | `find_page_file()` / `iter_pages()`：平铺、分桶、混合、深层嵌套 |
+| L3 | `test_crud_python.py` | Python CRUD：Create→registry path 正确；Read 定位；Update 就地；Delete 返回 None |
+| L4 | `test_crud_frontend.mjs` | 前端 `_pageFile()` / `_historyBucket()` CRUD，附 aima 真实数据验证（38 页） |
+| L5 | `test_bucket_consistency.py` | 端到端一致性：path 存在 / 无孤儿 / 算法对齐 / history 镜像 / lite 同步 / slug 匹配 / count 准确 |
+
+```bash
+# 一键运行全套（默认验证 aima wiki）
+bash wiki/tests/run_bucket_tests.sh
+
+# 指定目标 wiki
+bash wiki/tests/run_bucket_tests.sh --wiki ~/work/knowledge/tongjian
+
+# 单层运行
+python3 -m pytest wiki/tests/test_page_bucket.py -v
+node wiki/tests/test_crud_frontend.mjs
+```
+
+---
+
 ## 参考来源
 
 - tongjian `ref/BUCKET_DESIGN.md`
 - tongjian `ref/BUCKET_MIGRATION_RECORD.md`
 - `ref/spec/directory-structure.md`
+- `wiki/tests/` — 分桶正确性测试套件

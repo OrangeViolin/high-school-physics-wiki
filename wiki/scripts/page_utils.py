@@ -8,6 +8,9 @@
 
 或者从同级脚本直接 import：
     from page_utils import find_page_file, iter_pages
+
+测试：wiki/tests/test_page_utils.py（find_page_file/iter_pages 单元测试）
+      wiki/tests/test_crud_python.py（CRUD 集成场景）
 """
 from pathlib import Path
 
