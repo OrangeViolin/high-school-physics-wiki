@@ -20,17 +20,18 @@ from __future__ import annotations
 import argparse, difflib, fcntl, hashlib, json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
+from page_utils import get_wiki_root, get_public, get_pages, get_history
 
-ROOT   = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / "docs/wiki"               # canonical: git-tracked, served in prod
-PAGES  = PUBLIC / "pages"                 # same as wiki/public/pages (hardlinked)
-HIST   = PUBLIC / "history"
+WIKI_ROOT = get_wiki_root()
+PUBLIC = get_public(WIKI_ROOT)
+PAGES  = get_pages(WIKI_ROOT)
+HIST   = get_history(WIKI_ROOT)
 RECENT_LITE = PUBLIC / "recent.lite.jsonl"
 RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
 
 # 可由 --public 覆盖
 _public_dir = PUBLIC
-LOG_DIR = ROOT / "wiki/logs/recent"
+LOG_DIR = WIKI_ROOT / "wiki/logs/recent"
 LOCK    = LOG_DIR / "recent.lock"
 
 WINDOW_SIZE   = 1000
@@ -157,9 +158,9 @@ def main() -> int:
 
     global _public_dir
     if args.public:
-        _public_dir = ROOT / args.public
+        _public_dir = WIKI_ROOT / args.public
     else:
-        _public_dir = ROOT / "docs/wiki"
+        _public_dir = PUBLIC
     public_path = str(_public_dir.relative_to(ROOT))
 
     raw = git("log", "--reverse", "--format=%H||%ai||%an||%s",

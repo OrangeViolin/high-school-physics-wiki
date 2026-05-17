@@ -23,11 +23,12 @@ import sys
 import zipfile
 from pathlib import Path
 from bs4 import BeautifulSoup
+from page_utils import get_wiki_root, get_pages, get_public
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_EPUB = PROJECT_ROOT / "corpus/archive/aima4-en.epub"
-DEFAULT_WIKI_PAGES = PROJECT_ROOT / "docs/wiki/pages"
-DEFAULT_OUT = PROJECT_ROOT / "docs/wiki/data/page_map.json"
+WIKI_ROOT = get_wiki_root()
+DEFAULT_EPUB = WIKI_ROOT / "corpus/archive/aima4-en.epub"
+DEFAULT_WIKI_PAGES = get_pages(WIKI_ROOT)
+DEFAULT_OUT = get_public(WIKI_ROOT) / "data/page_map.json"
 
 # PN line pattern: [NNN-PPP] text...
 RE_PN_LINE = re.compile(r'^\[([A-Z]?\d{2,3}-\d{3,4})\](.+)', re.MULTILINE)

@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root
 
 
 # ── 默认配置 ────────────────────────────────────────────────────────────────
@@ -146,7 +147,7 @@ def main():
     if len(sys.argv) > 1:
         wiki_root = Path(sys.argv[1]).resolve()
     else:
-        wiki_root = Path.cwd()
+        wiki_root = get_wiki_root()
 
     if not wiki_root.is_dir():
         print(f"❌ 无效的 Wiki 根目录: {wiki_root}")

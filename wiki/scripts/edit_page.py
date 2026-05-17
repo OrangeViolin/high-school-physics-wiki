@@ -23,7 +23,7 @@
 from __future__ import annotations
 import argparse, os, re, subprocess, sys
 from pathlib import Path
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, get_public
 
 _MEMEX = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -103,8 +103,8 @@ def _check_para_length(text: str) -> None:
 def _rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(REG), str(PAGES),
-         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
-         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
+         "--out", str(get_public(WIKI_ROOT) / "pages.json"),
+         "--out-lite", str(get_public(WIKI_ROOT) / "pages.lite.json")],
         capture_output=True, text=True, cwd=WIKI_ROOT
     )
     if r.returncode == 0:

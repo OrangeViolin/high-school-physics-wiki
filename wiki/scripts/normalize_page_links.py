@@ -16,11 +16,12 @@ import json
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_public
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PAGE_MAP_PATH = PROJECT_ROOT / "docs/wiki/data/page_map.json"
-CHAPTER_MAP_PATH = PROJECT_ROOT / "docs/wiki/data/chapter_map.json"
-WIKI_PAGES_DIR = PROJECT_ROOT / "docs/wiki/pages"
+WIKI_ROOT = get_wiki_root()
+PAGE_MAP_PATH = get_public(WIKI_ROOT) / "data/page_map.json"
+CHAPTER_MAP_PATH = get_public(WIKI_ROOT) / "data/chapter_map.json"
+WIKI_PAGES_DIR = get_pages(WIKI_ROOT)
 
 # [display text](#XhtmlStem.xhtml_page_N)  — note: stem may include Appendix-A, Bibliography, etc.
 RE_PAGE_LINK = re.compile(

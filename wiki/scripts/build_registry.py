@@ -217,8 +217,8 @@ def write_json(path: Path, data) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pages_root", help="wiki/public/pages directory")
-    ap.add_argument("--out", default="wiki/public/pages.json")
+    ap.add_argument("pages_root", help="docs/wiki/pages directory")
+    ap.add_argument("--out", default="docs/wiki/pages.json")
     ap.add_argument("--out-lite", default=None,
                     help="lite 输出路径（默认 --out 同目录下的 pages.lite.json）")
     ap.add_argument("--skip-lint", action="store_true",

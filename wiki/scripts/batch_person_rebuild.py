@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse, os, re, subprocess, sys
 from pathlib import Path
 from collections import defaultdict
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, get_public
 
 _MEMEX = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -217,15 +217,15 @@ def record_rev(slug: str, summary: str) -> None:
     subprocess.run(
         [sys.executable, str(RECRV), slug,
          "--summary", summary, "--author", "butler"],
-        capture_output=True, text=True, cwd=ROOT
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
 
 
 def rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(BREG), str(PAGES),
-         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
-         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
+         "--out", str(get_public(WIKI_ROOT) / "pages.json"),
+         "--out-lite", str(get_public(WIKI_ROOT) / "pages.lite.json")],
         capture_output=True, text=True, cwd=WIKI_ROOT
     )
     status = "✓" if r.returncode == 0 else "✗"

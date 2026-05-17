@@ -17,7 +17,7 @@
 from __future__ import annotations
 import argparse, os, re, subprocess, sys
 from pathlib import Path
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, get_public
 
 _MEMEX = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -29,9 +29,9 @@ REG    = _MEMEX / "wiki/scripts/build_registry.py"
 def _rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(REG), str(PAGES),
-         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
-         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
-        capture_output=True, text=True, cwd=ROOT
+         "--out", str(get_public(WIKI_ROOT) / "pages.json"),
+         "--out-lite", str(get_public(WIKI_ROOT) / "pages.lite.json")],
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
     if r.returncode == 0:
         print("✓ pages.json + pages.lite.json 已更新")
