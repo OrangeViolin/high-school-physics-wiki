@@ -80,17 +80,14 @@ git status --short
 3. `git diff --cached` 查看具体内容
 4. `git log --oneline -5` 了解 commit 风格
 5. 撰写中文提交消息草稿
-6. 生成唯一临时文件名：
+6. 用 Bash 写入 `/tmp/`（**禁止用 Write 工具**，防止写入项目目录）：
    ```bash
-   python3 -c "
-   import hashlib, subprocess, datetime
-   diff = subprocess.check_output(['git','diff','--cached'])
-   h = hashlib.sha256(diff).hexdigest()[:6]
-   ts = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
-   print(f'/tmp/gitmsg_{ts}_{h}.txt')
-   "
+   MSGFILE=/tmp/gitmsg_$(date +%Y%m%d_%H%M%S)_$(git diff --cached | sha256sum | cut -c1-6).txt
+   cat > "$MSGFILE" << 'EOF'
+   <消息正文>
+   EOF
+   echo "$MSGFILE"
    ```
-7. 用 Write 工具将消息写入该路径
 
 ### Step 4 — 输出并等待
 
@@ -116,6 +113,7 @@ git status --short
 - ❌ 禁止 `git add -A` / `git add .` / `git add --all`
 - ❌ 禁止自动执行 `git commit`
 - ❌ 禁止一次处理多组（每次调用只处理一组）
+- ❌ 禁止用 Write 工具写消息文件——必须用 Bash 写入 `/tmp/gitmsg_*.txt`，不得写入项目目录
 
 ## 边界情况
 

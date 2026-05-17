@@ -10,6 +10,7 @@ description: 根据 git 缓存区（staged）内容生成中文提交消息草�
 1. **不执行 git commit**：只输出消息草稿，等待用户决定是否提交
 2. **中文**：提交消息全程使用中文
 3. **禁止 `git add -A` / `git add .` / `git add --all`**：只按明确的路径列表添加
+4. **消息文件必须写入 `/tmp/`**：禁止用 Write 工具写入项目目录；必须用 Bash 写入绝对路径 `/tmp/gitmsg_*.txt`
 4. **分支模式**：
    - **无参数 `/msg`**：只分析 `git diff --cached`，完全忽略未缓存的修改，**不执行 git add**
    - **带参数 `/msg X`**：先把与 X 相关的改动加入缓存区，再按无参数流程生成消息
@@ -54,17 +55,28 @@ description: 根据 git 缓存区（staged）内容生成中文提交消息草�
 ## 输出后
 
 1. 展示消息草稿（代码块）
-2. 用 Bash 生成唯一文件名并写入（示例）：
+2. 用 Bash 一步生成文件名并写入（**必须用 Bash，禁止用 Write 工具**）：
    ```bash
-   MSGFILE=$(python3 -c "
-   import hashlib, subprocess, datetime
-   diff = subprocess.check_output(['git','diff','--cached'])
+   python3 - << 'PYEOF'
+   import hashlib, subprocess, datetime, sys
+   diff = subprocess.check_output(['git', 'diff', '--cached'])
    h = hashlib.sha256(diff).hexdigest()[:6]
    ts = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
-   print(f'/tmp/gitmsg_{ts}_{h}.txt')
-   ")
+   path = f'/tmp/gitmsg_{ts}_{h}.txt'
+   with open(path, 'w') as f:
+       f.write(sys.stdin.read())   # 消息内容由 Claude 拼接后传入
+   print(path)
+   PYEOF
    ```
-   然后用 Write 工具把消息写入 `$MSGFILE` 的值（实际路径）
+   实际执行时，将消息正文通过 heredoc 或字符串直接传入，确保路径始终为 `/tmp/gitmsg_*.txt`。
+   最简方式：
+   ```bash
+   MSGFILE=/tmp/gitmsg_$(date +%Y%m%d_%H%M%S)_$(git diff --cached | sha256sum | cut -c1-6).txt
+   cat > "$MSGFILE" << 'EOF'
+   <消息正文>
+   EOF
+   echo "$MSGFILE"
+   ```
 3. 输出提交命令供用户一键复制执行：
 
 ```
