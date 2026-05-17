@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""
+PreToolUse hook: 拒绝 Edit / Write / NotebookEdit 操作项目目录之外的文件，
+以及 Bash 命令中对项目目录之外路径的写操作。
+
+退出码:
+  0  = 放行（路径在项目内或无写操作）
+  2  = 拒绝（路径超出项目目录或检测到外部写操作）
+
+Claude Code 规范: exit code 2 阻止工具执行，错误信息写入 stderr。
+
+安装方式（子 wiki）:
+  ln -sf $MEMEX_ROOT/wiki/hooks/restrict_to_project.py .claude/hooks/restrict_to_project.py
+
+  在 .claude/settings.json 中配置:
+  {
+    "hooks": {
+      "PreToolUse": [{
+        "matcher": "Edit|Write|NotebookEdit|Bash",
+        "hooks": [{"type": "command",
+                   "command": "python3 .claude/hooks/restrict_to_project.py"}]
+      }]
+    }
+  }
+
+白名单扩展（不修改脚本）:
+  在 .claude/settings.json 的 env 中设置:
+    "RESTRICT_HOOK_ALLOWED": "/extra/path1:/extra/path2"
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+
+# hooks 执行时 cwd 为项目根目录——用 getcwd() 而非 __file__，
+# 避免 symlink 后 realpath 解析到 memex 路径。
+PROJECT_ROOT = os.path.realpath(os.getcwd())
+
+# 例外路径白名单（这些路径下的写操作不被拦截）
+_ALLOWED_PREFIXES = [
+    "/tmp/",
+    "/tmp",  # "/tmp" 本身也允许（如 `dd of=/tmp/foo`）
+]
+
+# 通过环境变量扩展白名单（冒号分隔）
+_env_extra = os.environ.get("RESTRICT_HOOK_ALLOWED", "")
+if _env_extra:
+    _ALLOWED_PREFIXES.extend(_env_extra.split(":"))
+
+# Bash 写操作静态检测模式：(正则, 捕获组索引, 说明)
+_WRITE_PATTERNS: list[tuple[re.Pattern, int, str]] = [
+    # Python open() 写/追加模式: open('/path', 'w')  open("/path", 'a')  open('/path', 'wb')
+    (re.compile(r"""open\s*\(\s*["']([^"']+)["']\s*,\s*["'][wa]"""), 1, "Python open() write/append"),
+    # Shell 重定向写入: ... > /abs/path  或  ... >> /abs/path
+    (re.compile(r""">>?\s+(/[^\s;|&'"\n>]+)"""), 1, "shell redirect"),
+    # cp/mv 带绝对目标路径
+    (re.compile(r"""\b(?:cp|mv)\s+(?:-[a-zA-Z]+\s+)*\S+\s+(/[^\s;|&]+)"""), 1, "cp/mv to external"),
+    # tee 带绝对路径
+    (re.compile(r"""\btee\s+(?:-[a-zA-Z]+\s+)*(/[^\s;|&]+)"""), 1, "tee to external"),
+    # dd of=绝对路径
+    (re.compile(r"""\bdd\b[^\n;|&]*\bof=(/[^\s;|&\n]+)"""), 1, "dd of= external"),
+    # install 到绝对路径
+    (re.compile(r"""\binstall\s+(?:-[a-zA-Z0-9]+\s+)*\S+\s+(/[^\s;|&]+)\s*(?:[;&|]|$)"""), 1, "install to external"),
+    # sed -i 操作文件
+    (re.compile(r"""\bsed\s+(?:-[a-zA-Z]*i[a-zA-Z]*\s+|--in-place(?:=\S+)?\s+)(?:\S+\s+)+(/[^\s;|&]+)"""), 1, "sed -i external"),
+]
+
+
+def _is_external(path: str) -> bool:
+    if not path:
+        return False
+    path = os.path.expanduser(path)
+    if not os.path.isabs(path):
+        return False
+    real = os.path.realpath(path)
+    for prefix in _ALLOWED_PREFIXES:
+        allowed_real = os.path.realpath(prefix)
+        if real.startswith(allowed_real + os.sep) or real == allowed_real:
+            return False
+    return not (real.startswith(PROJECT_ROOT + os.sep) or real == PROJECT_ROOT)
+
+
+def _scan_bash_writes(command: str) -> list[str]:
+    violations: list[str] = []
+    for pattern, group, label in _WRITE_PATTERNS:
+        for m in pattern.finditer(command):
+            path = m.group(group)
+            if _is_external(path):
+                violations.append(f"{label}: {path}")
+    return violations
+
+
+def main() -> int:
+    data = json.load(sys.stdin)
+    tool_input = data.get("tool_input", {})
+    tool_name = data.get("tool_name", "")
+
+    if tool_name == "Bash":
+        command = tool_input.get("command", "")
+        violations = _scan_bash_writes(command)
+        if violations:
+            print(
+                "[restrict_to_project] 已拒绝 Bash 命令：检测到对项目外路径的写操作\n"
+                + "\n".join(f"  {v}" for v in violations)
+                + f"\n  项目目录: {PROJECT_ROOT}",
+                file=sys.stderr,
+            )
+            return 2
+        return 0
+
+    # Edit / Write / NotebookEdit：检查文件路径
+    path = tool_input.get("file_path") or tool_input.get("notebook_path", "")
+    if not path:
+        return 0
+
+    if not _is_external(path):
+        return 0
+
+    print(
+        f"[restrict_to_project] 已拒绝 {tool_name}：\n"
+        f"  路径: {os.path.realpath(path)}\n"
+        f"  超出项目目录: {PROJECT_ROOT}",
+        file=sys.stderr,
+    )
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

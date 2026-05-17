@@ -1,0 +1,540 @@
+# gene/ CHANGELOG — 基因库演化史
+
+基因库（gene/）由各子 wiki 的"原子行动"体系提炼汇总而来，历经四个月、跨越五个项目仓库，最终以 RFC-memex-0013 命名为"基因"。命名的隐喻是：基因（spec）通过 butler skill 的表达（expression）转化为具体 wiki 内容；`local/` 目录对应同一基因在不同物种（wiki）中的差异化表达。本文记录从概念诞生到当前形态的完整演化过程。
+
+---
+
+## 第零代：shiji-kb 单文件原型期（2026-04-22 ~ 2026-05-09）
+
+### 2026-04-22 · [shiji-kb] 原子行动概念诞生
+
+Butler 进化框架（W0–W5）首次引入"原子行动"：每个动作是不可再分的最小操作，1 动作 = 1 commit，由 W5 反思流程持续追加。首批 18 种动作全部内嵌于单文件，以 A/B/C/D/H 组分类，尚未独立成文件。
+
+宿主文件：`shiji-kb/skills/SKILL_W2_Butler原子行动目录.md`
+
+首批动作（内嵌于单文件，无独立文件）：
+`add-link`、`enrich-stub`、`add-quote`、`discover`、`housekeeping-scan` 等。
+
+2026-04-22 ~ 2026-05-09 期间，shiji-kb、honglou、three-body 的原子行动均以单文件形式演进，每次迭代为原文件 modify，无独立基因文件产生。
+
+### 2026-04-25 · [shiji-kb] WU 批量模式初版
+
+W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n 页。
+
+### 2026-04-28 · [honglou] 首次跨项目移植
+
+原子行动从 shiji-kb 移植至 honglou（`honglou/skills/SKILL_W2_Butler原子行动.md`），证明了单文件方案的跨项目可迁移性。
+
+### 2026-05-08 · [ai-history] PN 引注体系 + WU 计费成熟
+
+在 ai-history 中完成了两项关键演进：引入完整 WU 计费体系（create-page=100 WU，housekeeping-scan=60 WU），以及将 PN（段落编号）引注规范整合至动作定义。文件扩展至 485 行，动作分组清晰化。此版本是独立文件拆分的直接前驱。
+
+---
+
+## 第一代：ai-history/atomic/ 独立文件期（2026-05-10 ~ 05-12）
+
+### 2026-05-10 · [ai-history] 原子动作首次拆分为独立文件（共 59 个）
+
+重构里程碑：`skills/atomic/` 独立目录诞生，SKILL_W2 改为纯执行框架，不再内嵌动作定义。这是 gene/ 目录结构的直接前驱。首批拆出的动作以 HKP（内务整理）为主干，辅以 BLK/FIX/LNK/NEW/SCN 等基础前缀。值得注意的是，此阶段 HKP 承担了远超其名字的职责——链接管理、字段维护、质量审计、重构整理等后来独立为专属前缀的动作，彼时全都挂在 HKP 下。
+
+```
+BLK1-wiki-import.md
+BLK2-wikify-chapters.md
+BLK3-wikilink-pass.md
+create-reference-page.md
+FIX1-restore-lost-section.md
+FIX2-restore-citation-body.md
+FIX3-revert-expand-loss.md
+FIX4-fix-timeline-entry.md
+FIX5-audit-repair-queue.md
+HKP1-fix-links.md           → 后改名为 LNK2-fix-links.md
+HKP2-enrich-stub.md
+HKP3-add-quote.md
+HKP4-add-alias.md           → 后改名为 LNK3-add-alias.md
+HKP5-add-related.md         → 后改名为 LNK8-add-related.md
+HKP6-quality-audit.md       → 后改名为 QLT1-quality-audit.md
+HKP7-add-section.md
+HKP8-cross-link.md          → 后改名为 LNK9-cross-link.md
+HKP9-update-description.md  → 后改名为 FLD1-update-description.md
+HKP10-housekeeping-scan.md  → 后改名为 HKP62-housekeeping-scan.md
+HKP11-reclassify.md         → 后改名为 FLD2-reclassify.md
+HKP12-add-tags.md           → 后改名为 FLD3-add-tags.md
+HKP13-format-check.md
+HKP14-pn-placement-fix.md
+HKP15-deduplicate.md        → 后改名为 RFT1-deduplicate.md
+HKP16-add-redirect.md       → 后改名为 LNK10-add-redirect.md
+HKP17-coverage-scan.md      → 后改名为 MEA1-coverage-statistics.md
+HKP18-stub-triage.md        → 后改名为 QLT4-stub-triage.md
+HKP19-books-field.md        → 后改名为 FLD4-books-field.md
+HKP20-list-update.md
+HKP21-restructure-sections.md → 后改名为 RFT2-restructure-sections.md
+HKP22-page-format-check.md
+HKP23-place-map.md
+HKP24-war-map.md
+HKP25-see-also.md           → 后改名为 LNK11-see-also.md
+HKP26-scene-discover.md     → 后并入 SCN3-scene-scan.md
+HKP27-publish.md
+IMG1-fetch-image.md
+IMG2-gen-image-prompt.md
+IMG3-add-war-map.md
+LNK1-stub.md
+LNK2-fix-links.md
+LNK3-add-alias.md
+MTD1-create-skill.md
+NEW1-create-page.md
+NEW2-enrich-page.md         → 后改名为 RCH1-enrich-page.md
+NEW3-enrich-quality.md      → 后改名为 RCH2-enrich-quality.md
+PRE1-build-sentence-index.md
+QUO1-add-quote.md
+QUO2-add-pn-citations.md
+QUO3-add-section.md
+QUO4-enrich-original-quote.md
+QUO5-poem-annotate.md
+QUO6-pn-verify.md
+SCN1-discover.md
+SCN2-chapter-scan.md
+SCN3-scene-scan.md
+SCN4-skill-discover.md
+SCN5-person-coverage-scan.md
+```
+
+### 2026-05-11 · [ai-history] 新增 6 个
+
+持续迭代，补入语义 wikilink、质检清单、em-dash 修复等动作。
+
+```
+BLK4-semantic-wikilink-pass.md
+CHK1-person-page-checklist.md
+FIX6-fix-emdash.md
+HKP28-wikilink-integrity.md  → 后改名为 LNK12-wikilink-integrity.md
+PRE2-split-long-paragraph.md
+QUO7-pn-format-lint.md
+```
+
+### 2026-05-12 · [ai-history] 多项目提炼大扩充，新增 115 个
+
+这是第一代最重要的一次扩充：从 shiji-kb / honglou / three-body 三个项目提炼合并，AFF（机构关联）、CHK（质检清单）、QUO（引文标注）、PRE（预处理）、SCN（扫描发现）等前缀大幅扩充。这批动作首次引入了 REF 前缀（实体审查纠错，后改名为 CRR）和大量 HKP 编号（HKP29–58），后者在下一代重构中将被系统性地疏解到专属前缀下。总量达 115 个。
+
+```
+AFF1-person-affiliation-backfill.md
+AFF2-reference-affiliation-infer.md
+AFF3-affiliation-error-repair.md
+AFF4-org-semantic-query-inject.md
+BLK5-batch-from-datasource.md
+BLK6-external-link-migrate.md
+BLK7-ext-person-import.md
+BLK8-reference-batch-create.md
+BLK9-book-paper-tag-classify.md
+BLK10-bulk-person-init.md
+CHK2-reference-page-checklist.md
+FIX6-cot-text-repair.md
+FIX8-type-field-audit.md
+FIX9-quote-attribution-audit.md
+FIX10-pn-format-repair.md
+FIX11-compound-wikilink-merge.md
+FIX12-backfill-revision-history.md
+FIX13-office-table-duplicate-scan.md
+FIX14-bibtex-wikilink-repair.md
+FIX15-frontmatter-wikilink-repair.md
+FIX16-wikilink-false-positive-purge.md
+FIX17-citation-type-audit.md
+HKP29-segment-paragraphs.md    → 后改名为 RFT3-segment-paragraphs.md
+HKP30-chapter-cross-link.md    → 后改名为 RFT4-chapter-cross-link.md
+HKP31-fix-dash-density.md
+HKP32-single-char-disambig.md  → 后改名为 FLD5-single-char-disambig.md
+HKP33-queue-cleanup.md
+HKP34-high-citation-enrich.md
+HKP35-orphan-pn-merge.md
+HKP36-wikilink-bonding.md      → 后改名为 LNK13-wikilink-bonding.md
+HKP37-union-audit.md           → 后改名为 LNK14-union-audit.md
+HKP38-soft-delete.md
+HKP39-butler-task-diversity.md
+HKP40-batch-fix-3phase.md
+HKP41-deferred-items-tracking.md
+HKP42-size-loss-detection.md   → 后改名为 QLT6-size-loss-detection.md
+HKP43-character-relation-standardize.md → 后改名为 FLD6-character-relation-standardize.md
+HKP44-multi-instance-lock.md
+HKP45-stale-lock-cleanup.md
+HKP46-alias-namespace-dedup.md → 后改名为 LNK15-alias-namespace-dedup.md
+HKP47-frontmatter-validation.md
+HKP48-evaluation-dedup-cache.md
+HKP49-list-page-gap.md         → 后改名为 QLT7-list-page-gap.md
+HKP50-cross-project-skill-port.md → 后改名为 LNK16-cross-project-skill-port.md
+HKP51-inline-disambig-note.md  → 后改名为 LNK17-inline-disambig-note.md
+HKP52-domain-field-backfill.md → 后改名为 FLD7-domain-field-backfill.md
+HKP53-type-system-reclassify.md → 后改名为 RFT5-type-system-reclassify.md
+HKP54-office-table-name-audit.md → 后改名为 FLD8-office-table-name-audit.md
+HKP55-concept-taxonomy-decompose.md → 后改名为 RFT6-concept-taxonomy-decompose.md
+HKP56-knowledge-k-metric.md    → 后改名为 MEA4-knowledge-k-metric.md
+HKP57-year-page-dedup.md       → 后改名为 RFT7-year-page-dedup.md
+HKP58-group-by-query-refactor.md → 后改名为 RFT8-group-by-query-refactor.md
+IMG2-fetch-book-cover.md
+IMG4-design-svg.md
+IMG5-fetch-book-cover.md
+IMG6-extract-corpus-portrait.md
+IMG7-batch-fetch-portrait.md
+LNK4-disambig-link-fix.md
+LNK5-high-freq-redirect.md
+LNK6-corpus-volume-wikify.md
+LNK7-book-title-wikilink.md
+MTD3-page-schema-template.md
+NEW4-add-explanation.md         → 后改名为 RCH3-add-explanation.md
+NEW5-poem-batch-create.md
+NEW6-multi-perspective.md       → 后改名为 RCH4-multi-perspective.md
+NEW7-thematic-synthesis.md      → 后改名为 RCH5-thematic-synthesis.md
+NEW8-quote-page.md
+NEW9-era-page.md
+NEW10-entity-ontology-build.md
+NEW11-person-group-overview.md
+NEW12-character-taxonomy.md
+NEW13-fictional-tech-page.md
+NEW14-category-index-build.md
+NEW15-dream-round-proposal.md
+NEW16-office-page-build.md
+NEW17-ruler-list-page.md
+NEW18-year-page.md
+NEW19-homonym-disambig.md
+NEW20-idiom-page.md
+NEW21-reign-era-page.md
+NEW22-historical-quote-page.md
+NEW23-reference-page-enrich.md  → 后改名为 RCH6-reference-page-enrich.md
+NEW24-organization-page-build.md
+NEW25-concept-page-build.md
+NEW26-year-page-build.md
+NEW27-timeline-page-build.md
+NEW28-country-page-build.md
+NEW29-reading-guide-build.md    → 后改名为 RCH7-reading-guide-build.md
+NEW30-field-batch-populate.md   ⚠ ai-history 当日创建，2026-05-14 才迁入 memex
+NEW31-science-reality-bridge.md ⚠ 同上
+NEW32-social-fabric-synthesis.md ⚠ 同上
+NEW33-regime-page-build.md      ⚠ 同上
+NEW34-static-category-build.md  ⚠ 同上
+NEW35-fictional-chronology-build.md ⚠ ai-history 当日创建，2026-05-16 才迁入 memex
+PRE2-entity-annotation-pipeline.md → 后改名为 PRE11-entity-annotation-pipeline.md
+PRE3-entity-count-aggregate.md
+PRE4-temporal-anchor.md
+PRE5-schema-migrate.md
+PRE6-corpus-linebreak-repair.md
+PRE7-chapter-pn-assign.md
+QUO8-citation-relevance-audit.md
+QUO9-empty-bracket-repair.md
+QUO10-cross-chapter-pn-verify.md
+QUO11-poem-prophecy.md
+QUO12-poly-genres-annotate.md
+QUO13-gloss-citation.md
+QUO14-textual-criticism.md
+QUO15-poet-signature.md
+QUO16-cross-volume-pn-arc.md
+QUO17-full-prose-citation.md
+REF1-chapter-entity-reflection.md  → 后改名为 CRR1-chapter-entity-reflection.md
+REF2-cross-type-entity-migration.md → 后改名为 CRR2-cross-type-entity-migration.md
+REF3-entity-boundary-repair.md     → 后改名为 CRR3-entity-boundary-repair.md
+REF4-type-internal-multround-reflection.md → 后改名为 CRR4-type-internal-multround-reflection.md
+SCN6-source-quality-gate.md
+SCN7-wanted-pages-scan.md
+SCN8-thematic-catalog.md
+SCN9-external-wiki-gap.md
+SCN10-category-exhaustive-discover.md
+SCN11-corpus-coverage-quantify.md
+SCN12-volume-scan-discover.md
+SCN13-theme-batch-discover.md
+SCN14-premium-quality-matrix.md
+SCN15-pn-accuracy-audit.md
+```
+
+---
+
+## 第二代：memex/atomic/ 迁入与扩建期（2026-05-12 ~ 05-17）
+
+### 2026-05-12 · [memex] 全量迁入（两批，共 185 个）
+
+两批 commit 将 ai-history 截至当日的全部 atomic/ 内容迁入 memex，同时迁入 `scripts/atomic/` 工具脚本和 `local/` 覆盖文件（项目级差异化表达机制自此确立）。文件列表即第一代 2026-05-10~05-12 全部文件。
+
+### 2026-05-14 · [memex] 全面重构，frontmatter 统一，新增前缀组，新增 144 个
+
+这是迄今最大规模的结构性重构，一天之内完成两件事：其一，将 ai-history 原 HKP/NEW/REF 下职能独立的 42 个动作正式改名为各自专属前缀（FLD/LNK/QLT/RCH/RFT/CRR/PRE），旧名文件同时删除（详见本文末尾"改名记录汇总"）；其二，全面扩充前缀体系，新增 APP（应用构造）、COR（语料校勘）、CRR（实体审查纠错）、EVT（事件提取）、KLG（知识库管驭）、LNT（格式检查）、MEA（度量统计）、NER（实体消歧）、ONT（本体构造）、PRJ（项目管理）、RFT（重构整理）、RSN（逻辑推理）、REL（关系构建）、SAF（安全）、STC（结构分析）等。frontmatter 统一（name/scope/sources/wu 字段规范化），前缀体系从此成形。
+
+**改名落地（42 个，旧名见改名记录汇总）：**
+
+```
+CRR1-chapter-entity-reflection.md      （原 REF1）
+CRR2-cross-type-entity-migration.md    （原 REF2）
+CRR3-entity-boundary-repair.md         （原 REF3）
+CRR4-type-internal-multround-reflection.md （原 REF4）
+FLD1-update-description.md             （原 HKP9）
+FLD2-reclassify.md                      （原 HKP11）
+FLD3-add-tags.md                        （原 HKP12）
+FLD4-books-field.md                     （原 HKP19）
+FLD5-single-char-disambig.md            （原 HKP32）
+FLD6-character-relation-standardize.md  （原 HKP43）
+FLD7-domain-field-backfill.md           （原 HKP52）
+FLD8-office-table-name-audit.md         （原 HKP54）
+LNK8-add-related.md                    （原 HKP5）
+LNK9-cross-link.md                     （原 HKP8）
+LNK10-add-redirect.md                  （原 HKP16）
+LNK11-see-also.md                      （原 HKP25）
+LNK12-wikilink-integrity.md            （原 HKP28）
+LNK13-wikilink-bonding.md              （原 HKP36）
+LNK14-union-audit.md                   （原 HKP37）
+LNK15-alias-namespace-dedup.md         （原 HKP46）
+LNK16-cross-project-skill-port.md      （原 HKP50）
+LNK17-inline-disambig-note.md          （原 HKP51）
+MEA1-coverage-statistics.md            （原 HKP17）
+PRE11-entity-annotation-pipeline.md    （原 PRE2-entity-annotation-pipeline）
+QLT1-quality-audit.md                  （原 HKP6）
+QLT4-stub-triage.md                    （原 HKP18）
+QLT6-size-loss-detection.md            （原 HKP42）
+QLT7-list-page-gap.md                  （原 HKP49）
+RCH1-enrich-page.md                    （原 NEW2）
+RCH2-enrich-quality.md                 （原 NEW3）
+RCH3-add-explanation.md                （原 NEW4）
+RCH4-multi-perspective.md              （原 NEW6）
+RCH5-thematic-synthesis.md             （原 NEW7）
+RCH6-reference-page-enrich.md          （原 NEW23）
+RCH7-reading-guide-build.md            （原 NEW29）
+RFT1-deduplicate.md                    （原 HKP15）
+RFT2-restructure-sections.md           （原 HKP21）
+RFT3-segment-paragraphs.md             （原 HKP29）
+RFT4-chapter-cross-link.md             （原 HKP30）
+RFT5-type-system-reclassify.md         （原 HKP53）
+RFT6-concept-taxonomy-decompose.md     （原 HKP55）
+RFT7-year-page-dedup.md                （原 HKP57）
+RFT8-group-by-query-refactor.md        （原 HKP58）
+```
+
+**全新引入（102 个）：**
+
+```
+APP1-syntax-highlight-render.md
+APP2-kb-gamify.md
+APP3-personalized-reader.md
+APP4-semantic-explorer.md
+CHK3-content-boundary-audit.md
+CHK4-exhaustive-coverage-verify.md
+COR1-text-integrity-lint.md
+COR2-multi-version-collation.md
+COR3-table-collation.md
+COR4-phonetic-annotate.md
+COR5-orthography-convert.md
+COR6-punctuation-collation.md
+COR7-classical-translate.md
+COR8-annotation-symbol-lint.md
+CRR5-entity-taxonomy-audit.md
+EVT1-event-extract.md
+EVT2-table-event-process.md
+EVT3-event-date-review.md
+EVT4-verb-predicate-extract.md
+FIX18-citation-content-audit.md
+FIX19-type-evolution.md
+FIX20-systematic-fix-loop.md
+FIX21-formula-qa.md
+FIX22-git-lost-found-extract.md
+HKP49-cleanup-orphan-files.md
+HKP61-homepage-featured-curation.md
+IMG8-batch-image-quality.md
+IMG9-historical-map.md
+KLG1-granularity-standardize.md
+KLG2-coverage-gap-analysis.md
+KLG3-token-cost-optimize.md
+KLG4-accuracy-evaluate.md
+KLG5-table-reflective-extract.md
+KLG6-confidence-calibrate.md
+KLG7-content-gap-analysis.md
+LNK18-create-missing-redirects.md
+LNT1-paragraph-format-lint.md
+LNT2-punctuation-format-lint.md
+LNT3-frontmatter-integrity.md
+LNT4-html-quality-lint.md
+LNT5-table-format-lint.md
+MEA1-coverage-statistics.md
+MEA2-pn-coverage-mapping.md
+MTD4-practice-distill.md
+NER1-person-disambig.md
+NER2-render-publish.md
+NER3-time-entity-disambig.md
+NER4-place-classify.md
+NER5-official-classify.md
+NER6-person-classify.md
+NER7-state-classify.md
+NEW30-field-batch-populate.md   （ai-history 2026-05-12 创建，此日补充迁入 memex）
+NEW31-science-reality-bridge.md （同上）
+NEW32-social-fabric-synthesis.md （同上）
+NEW33-regime-page-build.md      （同上）
+NEW34-static-category-build.md  （同上）
+ONT1-entity-to-class.md
+ONT2-bottom-up-taxonomy.md
+PRE8-chapter-semantic-sectioning.md
+PRE9-corpus-ocr-qa.md
+PRE10-dialogue-visual-format.md
+PRJ1-issue-track.md
+PRJ2-git-version-control.md
+PRJ3-changelog-maintain.md
+PRJ4-file-org-standardize.md
+PRJ5-skill-engineering.md
+PRJ6-cost-time-track.md
+QLT9-editorial-quality-gate.md
+QLT10-quality-assessment-7d.md
+QLT11-editorial-fluff-detection.md
+QUO18-foreshadowing-track.md
+QUO19-genre-deep-annotation.md
+QUO20-entity-citation-search.md
+RCH8-chapter-overview.md
+REL1-event-relation-discover.md
+REL2-entity-relation-build.md
+REL3-person-relation-build.md
+REL4-spo-triple-extract.md
+REL5-war-event-identify.md
+RFT9-narrative-restructure.md
+RFT10-dedup-wiki-pages.md
+RHT1-idiom-annotation.md
+RSN1-birth-death-infer.md
+RSN2-surname-reason.md
+RSN3-contradiction-detect.md
+RSN4-source-trace.md
+RSN5-fact-credibility.md
+RUL1-annotation-error-to-rule.md
+SAF1-project-safety-settings.md
+SCN16-cross-project-diff.md
+SCN17-broken-link-domain-filter.md
+SCN18-hidden-gem-discovery.md
+SCN19-zero-revision-discovery.md
+SCN20-chapter-scan-progress.md
+STC1-verse-block-detect.md
+STC2-commentary-align.md
+STC3-discourse-relation.md
+STC4-pos-tag.md
+STC5-text-metrics.md
+STC6-table-semantic-analyze.md
+STC7-domain-glossary.md
+STC8-anaphora-resolve.md
+```
+
+### 2026-05-15 · [memex] ADM 三段式 + epub 流水线，新增 7 个
+
+RFC 评审/实施/review 三段式 ADM 前缀正式建立，同时补入 ai-history epub 导入流水线专用的三个 PRE 动作。
+
+```
+ADM1-rfc-evaluate.md
+ADM2-rfc-implement.md
+ADM3-rfc-review.md
+LNT6-lint-list-spacing.md
+PRE12-normalize-pandoc-spans.md
+PRE13-normalize-fig-blocks.md
+PRE14-normalize-table-blocks.md
+```
+
+### 2026-05-16 · [memex] 跨项目泛化，古籍专项扩充，新增 9 个
+
+将 three-body 绑定的动作泛化为通用，补入古籍格式检查（LNT8）、脚注管理（LNT10）、成语发现（SCN21）等 shiji-kb 专项动作，RFC 体系在 memex 内正式确立。
+
+```
+FIX23-bracket-removal-repair.md
+FIX25-section-position-repair.md
+LNT7-quote-break-repair.md
+LNT8-classical-format-lint.md
+LNT9-partial-wikilink-lint.md
+LNT10-footnote-position-lint.md
+NEW35-fictional-chronology-build.md
+SCN21-idiom-discover.md
+SCN22-entity-scan-pipeline.md
+```
+
+### 2026-05-17 · [memex] 收官扩充（更名前），新增 9 个
+
+更名前最后一批新增，补入脚注完整性验证、非拉丁 OCR 核验、PN 缺口分析、图片 QA、全文索引构建等。至此 atomic/ 总量达 306 个。
+
+```
+LNT11-footnote-completeness.md
+LNT12-non-latin-ocr.md
+MEA3-pn-gap-priority.md
+PRE15-image-qa.md
+PRE16-image-table-transcription.md
+PRJ7-build-dist.md
+PRJ8-law-update.md
+SCN23-entity-type-survey.md
+SRH1-build-fts-index.md
+```
+
+---
+
+## 第三代：memex/gene/ 更名期（2026-05-17 至今）
+
+### 2026-05-17 · [memex] `atomic` → `gene` 更名（RFC-0013），同日新增 4 个
+
+RFC-0013 实施：`skills/atomic/` 全量更名为 `skills/gene/`（306 个文件，git rename R100），`scripts/atomic/` 同步更名为 `scripts/gene/`，全库 61 个文件 / 223 处"原子动作"替换为"基因"。**gene/ 目录正式命名。**
+
+更名当日新增 4 个文件（其余改名后的文件均已于 2026-05-14 落地）：
+
+```
+HKP62-housekeeping-scan.md   （原 HKP10）
+MEA4-knowledge-k-metric.md   （原 HKP56）
+SCN24-coverage-scan.md
+SCN25-scene-discover.md
+```
+
+### 2026-05-18 · [memex] butler 通用化 + 新增 2 个
+
+butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专用的两个 PRE 动作。当前总量：**309 个**基因文件（不含 README.md 和 CHANGELOG.md）。
+
+```
+PRE17-pdf-dual-extract.md
+PRE18-heading-structure-rebuild.md
+```
+
+---
+
+## 改名记录汇总
+
+2026-05-14 大重构将 HKP 旗下 30 余个职能独立的动作疏解到专属前缀，是迄今规模最大的改名事件。
+
+| 日期 | 旧名 | 新名 | 说明 |
+|------|------|------|------|
+| 2026-05-14 | HKP1-fix-links.md | LNK2-fix-links.md | LNK 前缀独立 |
+| 2026-05-14 | HKP4-add-alias.md | LNK3-add-alias.md | LNK 前缀独立 |
+| 2026-05-14 | HKP5-add-related.md | LNK8-add-related.md | LNK 前缀独立 |
+| 2026-05-14 | HKP6-quality-audit.md | QLT1-quality-audit.md | QLT 前缀独立 |
+| 2026-05-14 | HKP8-cross-link.md | LNK9-cross-link.md | LNK 前缀独立 |
+| 2026-05-14 | HKP9-update-description.md | FLD1-update-description.md | FLD 前缀独立 |
+| 2026-05-14 | HKP10-housekeeping-scan.md | HKP62-housekeeping-scan.md | 编号重排 |
+| 2026-05-14 | HKP11-reclassify.md | FLD2-reclassify.md | FLD 前缀独立 |
+| 2026-05-14 | HKP12-add-tags.md | FLD3-add-tags.md | FLD 前缀独立 |
+| 2026-05-14 | HKP15-deduplicate.md | RFT1-deduplicate.md | RFT 前缀独立 |
+| 2026-05-14 | HKP16-add-redirect.md | LNK10-add-redirect.md | LNK 前缀独立 |
+| 2026-05-14 | HKP17-coverage-scan.md | MEA1-coverage-statistics.md | MEA 前缀独立 |
+| 2026-05-14 | HKP18-stub-triage.md | QLT4-stub-triage.md | QLT 前缀独立 |
+| 2026-05-14 | HKP19-books-field.md | FLD4-books-field.md | FLD 前缀独立 |
+| 2026-05-14 | HKP21-restructure-sections.md | RFT2-restructure-sections.md | RFT 前缀独立 |
+| 2026-05-14 | HKP25-see-also.md | LNK11-see-also.md | LNK 前缀独立 |
+| 2026-05-14 | HKP26-scene-discover.md | （并入 SCN3-scene-scan.md） | 功能合并 |
+| 2026-05-14 | HKP28-wikilink-integrity.md | LNK12-wikilink-integrity.md | LNK 前缀独立 |
+| 2026-05-14 | HKP29-segment-paragraphs.md | RFT3-segment-paragraphs.md | RFT 前缀独立 |
+| 2026-05-14 | HKP30-chapter-cross-link.md | RFT4-chapter-cross-link.md | RFT 前缀独立 |
+| 2026-05-14 | HKP32-single-char-disambig.md | FLD5-single-char-disambig.md | FLD 前缀独立 |
+| 2026-05-14 | HKP36-wikilink-bonding.md | LNK13-wikilink-bonding.md | LNK 前缀独立 |
+| 2026-05-14 | HKP37-union-audit.md | LNK14-union-audit.md | LNK 前缀独立 |
+| 2026-05-14 | HKP42-size-loss-detection.md | QLT6-size-loss-detection.md | QLT 前缀独立 |
+| 2026-05-14 | HKP43-character-relation-standardize.md | FLD6-character-relation-standardize.md | FLD 前缀独立 |
+| 2026-05-14 | HKP46-alias-namespace-dedup.md | LNK15-alias-namespace-dedup.md | LNK 前缀独立 |
+| 2026-05-14 | HKP49-list-page-gap.md | QLT7-list-page-gap.md | QLT 前缀独立 |
+| 2026-05-14 | HKP50-cross-project-skill-port.md | LNK16-cross-project-skill-port.md | LNK 前缀独立 |
+| 2026-05-14 | HKP51-inline-disambig-note.md | LNK17-inline-disambig-note.md | LNK 前缀独立 |
+| 2026-05-14 | HKP52-domain-field-backfill.md | FLD7-domain-field-backfill.md | FLD 前缀独立 |
+| 2026-05-14 | HKP53-type-system-reclassify.md | RFT5-type-system-reclassify.md | RFT 前缀独立 |
+| 2026-05-14 | HKP54-office-table-name-audit.md | FLD8-office-table-name-audit.md | FLD 前缀独立 |
+| 2026-05-14 | HKP55-concept-taxonomy-decompose.md | RFT6-concept-taxonomy-decompose.md | RFT 前缀独立 |
+| 2026-05-14 | HKP56-knowledge-k-metric.md | MEA4-knowledge-k-metric.md | MEA 前缀独立 |
+| 2026-05-14 | HKP57-year-page-dedup.md | RFT7-year-page-dedup.md | RFT 前缀独立 |
+| 2026-05-14 | HKP58-group-by-query-refactor.md | RFT8-group-by-query-refactor.md | RFT 前缀独立 |
+| 2026-05-14 | NEW2-enrich-page.md | RCH1-enrich-page.md | RCH 前缀独立 |
+| 2026-05-14 | NEW3-enrich-quality.md | RCH2-enrich-quality.md | RCH 前缀独立 |
+| 2026-05-14 | NEW4-add-explanation.md | RCH3-add-explanation.md | RCH 前缀独立 |
+| 2026-05-14 | NEW6-multi-perspective.md | RCH4-multi-perspective.md | RCH 前缀独立 |
+| 2026-05-14 | NEW7-thematic-synthesis.md | RCH5-thematic-synthesis.md | RCH 前缀独立 |
+| 2026-05-14 | NEW23-reference-page-enrich.md | RCH6-reference-page-enrich.md | RCH 前缀独立 |
+| 2026-05-14 | NEW29-reading-guide-build.md | RCH7-reading-guide-build.md | RCH 前缀独立 |
+| 2026-05-14 | REF1-chapter-entity-reflection.md | CRR1-chapter-entity-reflection.md | CRR 前缀独立 |
+| 2026-05-14 | REF2-cross-type-entity-migration.md | CRR2-cross-type-entity-migration.md | CRR 前缀独立 |
+| 2026-05-14 | REF3-entity-boundary-repair.md | CRR3-entity-boundary-repair.md | CRR 前缀独立 |
+| 2026-05-14 | REF4-type-internal-multround-reflection.md | CRR4-type-internal-multround-reflection.md | CRR 前缀独立 |
+| 2026-05-14 | PRE2-entity-annotation-pipeline.md | PRE11-entity-annotation-pipeline.md | 编号重排（与 split-long-paragraph 冲突） |
+| 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
