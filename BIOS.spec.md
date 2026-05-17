@@ -54,14 +54,16 @@
   python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .
   ```
 
-- [ ] **检查生成的保护规则** — 确认 deny 列表中包含三条宽泛 memex 路径拦截：
+- [ ] **检查生成的保护规则** — 确认 deny 列表中包含精确写操作拦截规则：
   ```json
-  "Bash(*$MEMEX_ROOT*)",
-  "Bash(*~/memex*)",
-  "Bash(*/home/baojie/work/knowledge/memex*)",
+  "Bash(*$MEMEX_ROOT* > *)",
+  "Bash(*~/memex* > *)",
+  "Bash(cp * *memex*)",
+  "Bash(mv * *memex*)",
+  "Bash(rm *memex*)"
   ```
-  这三条规则分别通过环境变量、`~/memex` symlink、完整物理路径匹配，
-  **任何**引用 memex 路径的 Bash 命令都会被拒绝（包括 rm、cp、mv、重定向、git 等所有写操作）。
+  这些规则仅拦截写操作（重定向、cp/mv/rm 等），允许合法的只读命令（find/ls/grep/cat/python3 脚本调用等）通过。
+  allow 列表中的 memex 共享脚本调用已展开为绝对路径（由 `init_security.py` 生成时自动计算）。
 
 - [ ] **确认 allow 列表满足需求** — 当前已预置常用命令：
   - git status / log / diff / show
@@ -918,6 +920,261 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 - [ ] 所有占比 ≥ 5% 的 type 均有对应模板文件
 - [ ] 模板中的 frontmatter 字段已同步到 `CLAUDE.md §Frontmatter Fields`
 - [ ] `wiki/local/config/types.js` 中的 label 与模板文件的 type 值一一对应
+
+---
+
+## Phase 7 — Butler 准备期
+
+**前置条件**：Phase 6 完成（类型体系和图式模板就绪）。
+
+**目标**：在首次 `/butler` 启动之前，建立 butler 运行所需的全部文件骨架，确保 Step 1 读状态时不因缺文件而报错。
+
+> **自动创建（无需手动）**：`logs/butler/`、`round_counter.txt`、`actions.jsonl`、`wiki/public/pages.lite.json` 均由脚本首次调用时自动生成。
+>
+> **必须手动创建**：`logs/butler/queue.md`、`logs/butler/housekeeping_queue.md`、`logs/butler/quality_rules.md`、`local/butler/chapter-map.md`，以及 `local/config.md` 中的 `CORPUS_PATH` 字段。
+
+### 7-A 建立 logs/ 子目录结构
+
+`logs/` 顶层目录在 Phase 0-B 已创建，但各子目录需在此处建立（见 `ref/spec/sys-directory.md §6`）：
+
+- [ ] 创建完整 logs 子目录：
+  ```bash
+  mkdir -p logs/butler logs/daily logs/lint logs/build logs/reports/weekly logs/reports/monthly
+  ```
+
+### 7-B 建立队列文件骨架
+
+所有队列文件均位于 `logs/butler/`（由 `get_logs_butler()` 解析）：
+
+- [ ] 创建 `logs/butler/queue.md`：
+
+```markdown
+# 内容任务队列
+
+## P1 — 高优先级
+<!-- 空，butler discover 后自动填入 -->
+
+## P2 — 中优先级
+
+## P3 — 发现型（每11轮触发）
+```
+
+- [ ] 创建 `logs/butler/housekeeping_queue.md`：
+
+```markdown
+# 内务整理任务队列
+
+## H-P1 — 立即内务
+
+## H-P2 — 常规内务
+
+## H-P3 — 扫描类（每11轮）
+```
+
+### 7-C 配置章节映射表
+
+在 `local/butler/chapter-map.md` 中建立人类可读的 NNN↔章节对应表，供 butler 运行时参考。
+**必须运行生成脚本**，禁止从其他 wiki 复制 chapter-map.md。
+
+前提条件：`local/config/butler.json` 已配置 `corpus_file`、`chapter_pattern`、`preface_pattern`、`preface_nnn`（见 7-D）。
+
+- [ ] 创建 `local/butler/` 目录（若不存在）：
+  ```bash
+  mkdir -p local/butler
+  ```
+- [ ] 运行生成脚本，从本 wiki 语料自动生成 `local/butler/chapter-map.md`：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/butler/build_chapter_map.py"
+  ```
+- [ ] 验证输出章节数量与语料一致：
+  ```bash
+  grep -c "^| \`" local/butler/chapter-map.md
+  ```
+
+> `build_chapter_map.py` 读取 `local/config/butler.json` 获取语料路径和正则，
+> 支持 `--dry-run` 预览。附录检测默认识别 `# APPENDIX X` 格式；
+> 如需自定义，在 butler.json 中设置 `appendix_pattern`。
+
+### 7-D 补全 local/config.md
+
+Phase 0-A 已写入 `WIKI_LANG`，本步骤补全 butler 运行所需的其余字段：
+
+- [ ] 确认 `local/config.md` 包含以下字段（按项目实际填写）：
+
+```
+WIKI_LANG=zh
+CORPUS_PATH=corpus/（主语料文件相对路径，如 人工智能简史3版定.md）
+WIKI_NAME=（wiki 显示名称）
+PORT=（本地预览端口）
+```
+
+- [ ] 验证 `CORPUS_PATH` 所指文件确实存在：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "测试" --limit 3
+  ```
+
+### 7-E 建立 quality_rules.md
+
+RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需要此文件存在：
+
+- [ ] 创建 `logs/butler/quality_rules.md`（路径同队列文件，见 `ref/spec/meta-skill-standards.md §7.2`）：
+
+```markdown
+# 质量规则库
+
+本文件由 butler 自动追加，记录从实际操作中沉淀的约束规则。
+
+## 格式规范
+
+## 内容规范
+
+## PN 引注规范
+```
+
+### 7-F 验证核心脚本
+
+- [ ] 验证 `ln2pn.py` 可用（PN 换算）：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/butler/ln2pn.py" --line 1
+  ```
+- [ ] 验证 `wiki/public/pages.json` 存在且为合法 JSON：
+  ```bash
+  python3 -c "import json; json.load(open('wiki/public/pages.json')); print('OK')"
+  ```
+
+### 7-G 首次试跑
+
+- [ ] 启动 butler，确认 Step 1 读状态无报错：
+  ```
+  /butler --instance explorer --focus discover
+  ```
+  预期：输出 `[R1] ...`，无 FileNotFoundError，`logs/butler/actions.jsonl` 自动生成
+
+**完成条件**：
+- [ ] `logs/butler/queue.md` 和 `logs/butler/housekeeping_queue.md` 存在
+- [ ] `logs/butler/quality_rules.md` 存在
+- [ ] `local/butler/chapter-map.md` 存在
+- [ ] `local/config.md` 包含 `WIKI_LANG` 和 `CORPUS_PATH` 字段
+- [ ] `wiki/public/pages.json` 合法
+- [ ] 首轮 butler 输出 `[R1]` 行且 `actions.jsonl` 有记录
+
+---
+
+## Phase 8 — 类型 Pilot
+
+**前置条件**：Phase 7 完成（butler 基础设施就绪、首轮试跑无报错）。
+
+**目标**：在 butler 正式循环启动之前，为每个主要词条类型手建 1 个高质量示范页，以：
+1. 端到端验证每个类型的模板（frontmatter + 节结构 + PN 引注 + wikilink）是否可正常渲染
+2. 发现并修复工作流或模板问题，避免在大规模建页时重复犯错
+3. 为 butler 提供可参照的内容质量基线（butler 的 W4 评估和 enrich 扩充均参考同类已有页面）
+
+**质量目标：每个 pilot 页面须达到 `standard` 档**：
+
+| 要求 | 标准 |
+|------|------|
+| 语言 | 所有用户可见文字（正文、节标题、frontmatter label/description）必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言 |
+| 内容 | 每节有实质内容，无 `{placeholder}` 残留 |
+| PN 引注 | 至少 3 处，指向具体章节段落 |
+| Wikilink | Related 节的链接均指向已存在的页面（章节页或其他 pilot 页） |
+| Frontmatter | 类型专属字段全部填写（按对应 schema 模板） |
+| quality 字段 | `quality: standard` |
+
+**选页原则**：
+- 选该类型中**语料信息最丰富**的实体——被书多次讨论，有完整定义/伪代码/历史叙述等
+- 不选 chapter / list / overview 等元数据类型
+- 每类型仅选 1 页；选页理由在具体 wiki 的 BIOS.md Phase 8-A 表格中记录
+
+### 8-A 选页表
+
+在具体 wiki 的 BIOS.md 中填写以下表格（Phase 8-A 节）：
+
+| 类型 | Slug | 词条名 | 主要 PN 来源（哪些章节） | 选页理由 |
+|------|------|--------|------------------------|---------|
+| (type) | (slug) | (label) | Ch.NN §N.N | (理由) |
+
+> **执行前先读模板**：每个类型对应 `local/template/<type>-schema.md`；
+> 无专属模板的类型（theory / event / dataset / misc 等）使用 `concept-schema.md` 适配，保留 Overview / Applications / Related 节结构并按类型语义调整节名。
+
+### 8-B 逐类型建页
+
+对选页表每行，按以下流程执行：
+
+**Step 1 — 定位语料 PN**
+
+从语料中查找相关段落，记录至少 3 处可引注 PN：
+```bash
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{关键词}" --limit 10
+```
+或直接在 `docs/wiki/pages/` 对应章节文件中搜索 `[NNN-PPP]` 锚点。
+
+**Step 2 — 写内容**
+
+按类型模板节结构写实质内容。每节至少 1–2 段，PN 引注格式：`[NNN-PPP]`（行内）或 `> ... [NNN-PPP]`（块引用）。
+
+**Step 3 — 建页**
+
+```bash
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
+  --summary "pilot: add {type} {label}" << 'EOF'
+---
+id: {slug}
+type: {type}
+label: '{label}'
+quality: standard
+...（类型专属字段）
+---
+
+# {label}
+
+{one-sentence definition}
+
+## Overview
+...
+EOF
+```
+
+**Step 4 — 本地验证**
+
+```bash
+./wiki-daemon.sh restart
+```
+在浏览器打开 `http://localhost:<PORT>#{slug}`，检查：
+- Infobox 字段正确显示（无缺失、无 undefined）
+- PN 引注格式正确，插件可渲染
+- Wikilink 可跳转（已存在页面不报 404）
+- 节结构完整，无渲染异常
+
+**Step 5 — 完成勾选**（在 BIOS.md Phase 8-B 对应 checkbox 打勾）
+
+---
+
+建页顺序建议：**先建无外部依赖的基础词条**（如核心概念/理论），再建引用它们的词条（如 person、system），使建页时 wikilink 指向的页面已存在。
+
+具体类型 checkbox 列表见各 wiki 的 BIOS.md Phase 8-B 节。
+
+### 8-C 交叉链接补全
+
+所有 pilot 页面建完后：
+
+- [ ] 检查每个 pilot 页的 Related 节，将其他已建 pilot 页的 wikilink 补入（建页时对方可能尚未存在）
+- [ ] 对 Related 节中尚未建立的页面，将目标 slug 加入 `logs/butler/queue.md` 的 P2 节，供 butler 后续建页
+
+### 8-D 整体验证与提交
+
+- [ ] 重建注册表：`./wiki-daemon.sh restart`，确认所有 pilot 页出现在首页对应分区
+- [ ] `docs/wiki/pages.json` 和 `pages.lite.json` 中各 pilot 页均有 `quality: standard`
+- [ ] 回填修订历史：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
+  ```
+- [ ] commit: `pilot: add {N} seed pages covering all main types`
+
+**完成条件**：
+- [ ] 每个主要词条类型有至少 1 个 quality ≥ standard 的页面
+- [ ] 首页各分区能展示对应类型的 pilot 词条
+- [ ] 渲染无报错，PN 引注和 wikilink 均正常工作
+- [ ] 发现的模板或工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列（非堵塞）
 
 ---
 
