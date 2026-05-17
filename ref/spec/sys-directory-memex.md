@@ -9,7 +9,7 @@
 ## 1. 顶层结构
 
 ```
-$MEMEX_ROOT/                      # 通常为 ~/memex/ 或 ~/work/knowledge/memex/
+$MEMEX_ROOT/                      # 通常为 ~/work/knowledge/memex/
 ├── CONSTITUTION.md               # 全局宪法（最终权威）
 ├── CLAUDE.md                     # 引擎 Claude 规则
 ├── BIOS.spec.md                  # 子 wiki 启动流程模板
@@ -17,25 +17,36 @@ $MEMEX_ROOT/                      # 通常为 ~/memex/ 或 ~/work/knowledge/meme
 │
 ├── ref/                          # 全局规范与参考文档
 │   ├── spec/                     #   技术规范（见第2节）
-│   └── rfc/                      #   RFC 处理日志
+│   ├── rfc/                      #   旧版 RFC（lowercase 命名，已归档）
+│   └── summary/                  #   技术架构摘要
 │
 ├── skills/                       # 全局 Skill 定义（见第3节）
-│   ├── gene/                     #   原子基因库（306+ 个基因）
+│   ├── gene/                     #   原子基因库（313+ 个基因）
 │   └── SKILL_W*.md               #   复合 butler skill
 │
 ├── wiki/                         # 共享引擎代码
 │   ├── public/                   #   SPA 前端（plugins/、js/）
-│   ├── scripts/                  #   引擎脚本（butler/、gene/等）
+│   ├── scripts/                  #   引擎脚本（butler/、gene/ 等）
 │   ├── server/                   #   开发服务器
+│   ├── templates/                #   页面模板
+│   ├── tests/                    #   引擎测试
 │   └── wiki.sh                   #   本地预览入口
 │
-├── logs/                         # 引擎运行日志（RFC 日志在 logs/rfc/）
-├── data/                         # 引擎数据资产
+├── scripts/                      # 引擎维护脚本（基因管理等）
+│   └── gene/                     #   基因库辅助脚本
+│
+├── docs/                         # 引擎构建产物
+│   └── dist/                     #   编译后的 SPA 前端（JS/CSS/plugins，供各 wiki CDN 引用）
+│
+├── logs/                         # 引擎运行日志
+│   ├── daily/                    #   日志
+│   └── rfc/                      #   当前 RFC 日志（见第4节，uppercase 命名）
+│
 ├── local/                        # 引擎本地配置（进 git）
 ├── private/                      # 私有内容（gitignored）
 │
 └── .claude/
-    └── skills/                   # 全局 skills（子 wiki symlink 来源）
+    └── skills/                   # 全局 skills（子 wiki 单独 symlink 各文件）
 ```
 
 ---
@@ -80,16 +91,23 @@ skills/
 
 ---
 
-## 4. `logs/rfc/` 约定
+## 4. RFC 日志约定
 
-每个 RFC 对应一个日志文件，命名格式：
+有两个 RFC 目录，职责不同：
+
+| 目录 | 命名格式 | 说明 |
+|------|---------|------|
+| `ref/rfc/` | `rfc-{wiki}-{NNNN}-{slug}.md`（lowercase）| 旧版格式，已归档，不新增 |
+| `logs/rfc/` | `RFC-{wiki}-{NNNN}.md`（uppercase）| 当前格式，由 `/rfc-process` skill 维护 |
+
+**当前格式**（`logs/rfc/`）：
 
 ```
 RFC-{wiki}-{NNNN}.md          # 通用（如 RFC-memex-0014.md）
 RFC-{wiki}-{NNNN}-{slug}.md   # 有 slug 时（如 RFC-aima-0021-unify.md）
 ```
 
-日志包含 ADM1（评审）、ADM2（实施）、ADM3（Review）三节，由 `/rfc-process` skill 维护。
+日志包含 ADM1（评审）、ADM2（实施）、ADM3（Review）三节。新建 RFC 一律放 `logs/rfc/`，不放 `ref/rfc/`。
 
 ---
 
@@ -99,5 +117,5 @@ RFC-{wiki}-{NNNN}-{slug}.md   # 有 slug 时（如 RFC-aima-0021-unify.md）
 |---------|---------|
 | workflow 文档放 `skills/workflow/` | 放 `ref/spec/workflow-*.md` |
 | 基因统计不更新 | 新增/删除基因后立即更新 `gene/README.md` 统计行 |
-| RFC 日志放 `ref/rfc/` | 放 `logs/rfc/` |
+| 新 RFC 日志放 `ref/rfc/` | 放 `logs/rfc/`（`ref/rfc/` 是旧格式归档，不新增）|
 | 引擎规范放根目录 | 放 `ref/spec/` |
