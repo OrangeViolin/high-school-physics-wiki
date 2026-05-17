@@ -22,3 +22,26 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/54
 
 ---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | `os.listdir` → `pages_dir.rglob("*.md")` | ✅ | L170，移除 `.endswith(".md")` 判断和 `fpath` 拼接 |
+| 2 | PN 正则扩展支持 P0x/四位编号 | ✅ | L91，`r'^\[((?:P\d{2}|\d{3,4})-\d{3,4})\]\s*(.*)'` |
+| 3 | 新增 `pn_prefix_to_seq()`，`parse_chapter` 兜底 | ✅ | L110-131 |
+| 4 | `strip_wikilinks()` → `clean_text()` | ✅ | L55-62 新增，L207 调用 |
+
+**Commits**:
+- `2260e6e`: fix(fts): 修复 build_fts_index.py — 分桶目录支持 + 文本清理（RFC-aima-0040）
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 无遗漏，四项修改均完整落地；顺带移除了不再使用的 `import os`
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
