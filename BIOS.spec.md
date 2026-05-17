@@ -1076,7 +1076,8 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 | 语言 | 所有用户可见文字（正文、节标题、frontmatter label/description）必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言 |
 | 内容 | 每节有实质内容，无 `{placeholder}` 残留 |
 | PN 引注 | 至少 3 处，指向具体章节段落 |
-| Wikilink | Related 节的链接均指向已存在的页面（章节页或其他 pilot 页） |
+| Wikilink 目标 | Related 节的链接均指向已存在的页面（章节页或其他 pilot 页） |
+| Wikilink 形式 | **WIKI_LANG=en**：用 label 形式 `[[Alan Turing]]`，不用 slug 形式 `[[alan-turing]]`（章节页例外，仍用 slug/id 形式 `[[ch01-introduction]]`）；**WIKI_LANG=zh**：page id 本身已为人类可读，直接用 id 形式 |
 | Frontmatter | 类型专属字段全部填写（按对应 schema 模板） |
 | quality 字段 | `quality: standard` |
 
