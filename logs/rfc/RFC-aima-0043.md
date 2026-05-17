@@ -24,3 +24,34 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/57
 
 ---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | 脚本 | 状态 | 说明 |
+|---|------|------|------|
+| A1 | `edit_page.py` | ✅ | WIKI_ROOT env var + docs/wiki/pages |
+| A2 | `add_page.py` | ✅ | 同上 |
+| A3 | `record_revision.py` | ✅ | PUBLIC/PAGES/HIST/RECENT 全迁移 |
+| A4 | `hooks/auto_record_revision.py` | ✅ | docs/wiki/pages |
+| A5 | `build_line_index.py` | ✅ | PUBLIC = docs/wiki |
+| A6 | `link_name_list.py` | ✅ | PAGES = docs/wiki/pages |
+| A7 | `butler/build_wanted_pages.py` | ✅ | PAGES_DIR/JSON/OUT_JSON 全迁移 |
+| A8 | `butler/bulk_wikilink.py` | ✅ | PAGES + REG_PATH 迁移 |
+| A9 | `batch_person_rebuild.py` | ✅ | 含 rebuild_registry cwd 修正 |
+| A10 | `create_person_pages.py` | ✅ | 含 rebuild_registry + record_revision |
+| A11 | `build_fts_index.py` | ✅ | DEFAULT_CONFIG pagesDir/outputPath |
+| + | `build_sentence_index.py` | ✅ | 顺带修正默认页面目录 |
+
+**Commits**:
+- `d993fbb`: fix(scripts): 迁移脚本路径 wiki/public → docs/wiki（RFC-aima-0043）
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful
+**差异说明**: 12 个脚本（含 build_sentence_index.py 顺带修正）均完整迁移；B 类 docstring/注释按 RFC 优先级留待后续
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
