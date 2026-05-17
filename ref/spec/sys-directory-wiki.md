@@ -10,12 +10,14 @@ Memex 引擎自身的目录结构见 [`sys-directory-memex.md`](sys-directory-me
 
 ## 1. 顶层结构
 
+以下结构以 `CONSTITUTION.md §0.2` 为准：
+
 ```
 wiki-root/
-├── CONSTITUTION.md → $MEMEX_ROOT/CONSTITUTION.md  # symlink，只读
-├── CLAUDE.md                     # 本 wiki 的 Claude 规则（覆盖/补充引擎规则）
-├── LAW.md                        # 本 wiki 本地法律
-├── README.md / CHANGELOG.md
+├── publish.sh                    # 发布脚本：打包资源 → docs/wiki/
+├── CLAUDE.md                     # 入口文件，说明如何载入所有内容
+├── LAW.md                        # 宪法之下的本地法律
+├── README.md / CHANGELOG.md / .gitignore
 │
 ├── corpus/                       # 原文语料（只读，不可修改）
 ├── docs/                         # 发布网站（git submodule，对应 GitHub Pages 仓库）
@@ -23,25 +25,28 @@ wiki-root/
 │       ├── pages/                #   构建好的页面（.md 文件）
 │       ├── history/              #   页面修订历史
 │       ├── pages.json / pages.lite.json
-│       └── js/
-│           └── local/            #   local/config/ 编译产物
-│
-├── wiki/                         # 本 wiki 专属工具（非引擎代码）
-│   ├── logs/                     #   构建日志
-│   └── scripts/                  #   本 wiki 特有脚本
+│       ├── js/
+│       │   └── local/            #   local/config/ 编译产物
+│       └── index.html            #   引用 CDN memex.min.js
 │
 ├── ref/                          # 本 wiki 参考文档
-├── logs/                         # 运行日志（见第3节）
+│   └── journal/                  #   调查记录（非 butler 日志）
+├── logs/                         # 运行日志
+│   ├── butler/                   #   butler 日志、队列
+│   └── build/                    #   页面建立过程记录
 ├── data/                         # 核心数据资产
-├── local/                        # 本地定制（进 git，见第4节）
+├── local/                        # 本地定制（进 git，见第3节）
 ├── private/                      # 私有内容（gitignored）
 ├── labs/                         # 实验性工作
 ├── tmp/                          # 临时数据（gitignored）
 │
 └── .claude/
     ├── settings.json
+    ├── commands/                 # 斜杠命令（symlink 或本地）
     └── skills/                   # 目录；各 skill 文件单独 symlink → $MEMEX_ROOT/.claude/skills/
 ```
+
+> **注**：部分 wiki 在根目录下还有 `wiki/scripts/`（本地脚本）和 `wiki/logs/`，这是实践中自然形成的，宪法 §0.2 未列入。
 
 ---
 
@@ -50,9 +55,9 @@ wiki-root/
 | 本 wiki 路径 | 来源 | 重用方式 |
 |-------------|------|---------|
 | `.claude/skills/<name>` | `$MEMEX_ROOT/.claude/skills/<name>` | 各 skill 文件单独 symlink（目录本身不是 symlink）|
-| `CONSTITUTION.md` | `$MEMEX_ROOT/CONSTITUTION.md` | symlink |
 | `skills/gene/` | `$MEMEX_ROOT/skills/gene/` | 读取（不复制）；本地扩展放 `local/gene/` |
 | 引擎脚本 | `$MEMEX_ROOT/wiki/scripts/` | 直接调用（`python3 "$MEMEX_ROOT/wiki/scripts/add_page.py"`）|
+| `CONSTITUTION.md` | `$MEMEX_ROOT/CONSTITUTION.md` | 不复制、不 symlink；CLAUDE.md 直接引用路径 |
 
 **本 wiki 只覆盖，不复制**：需要调整引擎行为时，在 `local/` 下放覆盖文件，而非复制引擎文件到本 wiki。
 
@@ -64,12 +69,14 @@ wiki-root/
 
 ```
 local/
-├── config.md                     # 核心配置（WIKI_LANG、WIKI_ROOT、chapter-map 等）
+├── config.md                     # 核心配置（WIKI_LANG、PORT、WIKI_NAME、MEMEX_ROOT 等）
+├── butler/                       # butler 专属扩展（chapter-map.md、自定义规则等）
 ├── gene/                         # 扩展基因（覆盖或补充 $MEMEX_ROOT/skills/gene/）
-├── template/                     # 页面类型模板（不是 skills/template/ 或 templates/）
-├── script/                       # 本地脚本（覆盖引擎脚本）
-├── skills/                       # 扩展 butler skill（覆盖引擎 SKILL_W*.md）
-└── memory/                       # butler 积累的本地知识
+├── config/                       # 插件本地设定（→ publish → docs/wiki/js/local/*.min.js）
+├── template/                     # 页面图式模板（由 MTD3 生成，<type>-schema.md）
+├── script/                       # 本 wiki 特有脚本
+├── skills/                       # 本 wiki 扩展的 skills
+└── memory/                       # 本 wiki 积累的知识（Claude memory）
 ```
 
 **关键约定**：
@@ -81,20 +88,19 @@ local/
 
 ## 4. `logs/` 内部结构
 
+宪法 §0.2 定义的基线：
+
 ```
 logs/
-├── daily/                        # 每日工作日志（YYYY-MM-DD.md）
 ├── butler/                       # Butler 队列与运行日志
 │   ├── queue.md                  #   内容任务队列
-│   ├── housekeeping_queue.md     #   内务任务队列
-│   ├── round_counter.txt         #   轮次计数器
-│   ├── actions.jsonl             #   动作记录
-│   ├── failures.jsonl            #   失败记录
-│   └── citation_issues.jsonl    #   引文问题记录
-├── rfc/                          # 本 wiki RFC 日志（若有）
-├── lint/                         # Lint 工具输出
+│   └── housekeeping_queue.md     #   内务任务队列
 └── build/                        # 页面建立过程记录
 ```
+
+实践中常见扩展（非宪法强制）：`daily/`（工作日志）、`lint/`（lint 输出）、`evolve/` 等。
+
+**注**：RFC 处理日志在 `$MEMEX_ROOT/logs/rfc/`，不在各 wiki 实例的 `logs/` 下。
 
 ---
 
@@ -168,7 +174,7 @@ corpus/
 BIOS Phase 0-B（参见 `$MEMEX_ROOT/BIOS.spec.md`）：
 
 - [ ] 按宪法 §0.2 创建目录结构
-- [ ] 建立 `CONSTITUTION.md` symlink
+- [ ] 在 CLAUDE.md 中引用 `$MEMEX_ROOT/CONSTITUTION.md`（不 symlink）
 - [ ] 为每个需要的 skill 在 `.claude/skills/` 下建立单独 symlink
 - [ ] 运行 `init_security.py` 生成 `.claude/settings.json`
 - [ ] 确认 `.gitignore` 已排除 `private/`、`tmp/`
