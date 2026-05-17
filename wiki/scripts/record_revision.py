@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse, difflib, fcntl, hashlib, json, os, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent
+from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent, find_page_file
 
 _MEMEX  = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -217,9 +217,9 @@ def main() -> int:
     line_index  = Path(args.line_index_dir) if args.line_index_dir else public / "line_index"
 
     page = args.page
-    src  = pages_dir / f"{page}.md"
-    if not src.exists():
-        print(f"✗ {src} 不存在", file=sys.stderr)
+    src  = find_page_file(page, pages_dir)
+    if src is None:
+        print(f"✗ 页面不存在: {page}", file=sys.stderr)
         return 1
 
     content = src.read_text(encoding="utf-8")

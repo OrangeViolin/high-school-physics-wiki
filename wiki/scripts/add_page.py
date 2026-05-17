@@ -17,7 +17,7 @@
 from __future__ import annotations
 import argparse, os, re, subprocess, sys
 from pathlib import Path
-from page_utils import get_wiki_root, get_pages, get_public
+from page_utils import get_wiki_root, get_pages, get_public, find_page_file
 
 _MEMEX = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -55,10 +55,15 @@ def main() -> None:
     args = ap.parse_args()
     args.slug = _sanitize_slug(args.slug)
 
-    target = PAGES / f"{args.slug}.md"
-    if target.exists():
-        print(f"✗ 页面已存在: {target}（请用 edit_page.py）", file=sys.stderr)
+    existing = find_page_file(args.slug, PAGES)
+    if existing is not None:
+        print(f"✗ 页面已存在: {existing}（请用 edit_page.py）", file=sys.stderr)
         sys.exit(1)
+
+    bucket = args.slug[:2].lower()
+    target_dir = PAGES / bucket
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / f"{args.slug}.md"
 
     if args.content_file == "-":
         content = sys.stdin.read()
@@ -76,7 +81,7 @@ def main() -> None:
         [sys.executable, str(REC), args.slug,
          "--summary", args.summary or f"新增: {args.slug}",
          "--author", args.author],
-        capture_output=True, text=True, cwd=ROOT
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
     print(r.stdout, end="")
     if r.returncode != 0:

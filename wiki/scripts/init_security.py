@@ -16,6 +16,8 @@ import shutil
 import sys
 from pathlib import Path
 
+_MEMEX = Path(__file__).resolve().parents[2]
+
 # 默认 deny 规则（所有 wiki 通用安全基线）
 DEFAULT_DENY = [
     # --- Git 安全操作（禁止破坏性 git 命令）---
@@ -73,10 +75,10 @@ DEFAULT_ALLOW = [
     "Bash(python3 wiki/scripts/butler/corpus_search.py*)",
     "Bash(python3 wiki/scripts/butler/record_action.py*)",
     "Bash(cat wiki/logs/butler/*)",
-    # memex 共享脚本调用（只读执行，不写入 memex）
-    'Bash(python3 "$MEMEX_ROOT/wiki/scripts/add_page.py"*)',
-    'Bash(python3 "$MEMEX_ROOT/wiki/scripts/edit_page.py"*)',
-    'Bash(bash "$MEMEX_ROOT/wiki/wiki.sh"*)',
+    # memex 共享脚本调用（只读执行，不写入 memex；路径在生成时展开为绝对路径）
+    f'Bash(python3 "{_MEMEX}/wiki/scripts/add_page.py"*)',
+    f'Bash(python3 "{_MEMEX}/wiki/scripts/edit_page.py"*)',
+    f'Bash(bash "{_MEMEX}/wiki/wiki.sh"*)',
 ]
 
 
