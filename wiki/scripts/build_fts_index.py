@@ -14,7 +14,6 @@ build_fts_index.py — 通用全文索引构建脚本（SRH1）
 """
 
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -53,9 +52,14 @@ def load_config(wiki_root: Path) -> dict:
 
 # ── 文本处理 ────────────────────────────────────────────────────────────────
 
-def strip_wikilinks(text: str) -> str:
-    """[[页面|显示]] → 显示，[[页面]] → 页面"""
-    return re.sub(r'\[\[([^\]|]+)(?:\|[^\]|]+)?\]\]', r'\1', text)
+def clean_text(text: str) -> str:
+    """清理 wikilinks、HTML 注释及各类标记噪声。"""
+    text = re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]', r'\1', text)
+    text = re.sub(r'<!--.*?-->', '', text, flags=re.DOTALL)
+    text = re.sub(r'\[p:\d+\]', '', text)
+    text = re.sub(r'\[a:[^\]]+\]', '', text)
+    text = re.sub(r'<sup>\d+</sup>', '', text)
+    return text.strip()
 
 
 def parse_frontmatter(content: str) -> dict:
@@ -84,7 +88,7 @@ def parse_paragraphs(content: str, join_with: str = " ") -> list[tuple[str, str]
     for line in rest.split("\n"):
         if line.startswith("#"):
             continue
-        pn_match = re.match(r'^\[(\d{3}-\d{3})\]\s*(.*)', line)
+        pn_match = re.match(r'^\[((?:P\d{2}|\d{3,4})-\d{3,4})\]\s*(.*)', line)
         if pn_match:
             if current_pn is not None and current_lines:
                 text = join_with.join(current_lines).strip()
@@ -103,13 +107,29 @@ def parse_paragraphs(content: str, join_with: str = " ") -> list[tuple[str, str]
     return paragraphs
 
 
+def pn_prefix_to_seq(pn_prefix: str) -> int:
+    """从 pn_prefix 字段推导排序序号：'030' → 30，'P03' → -3。"""
+    if re.match(r'^\d{3,4}$', pn_prefix):
+        return int(pn_prefix)
+    m = re.match(r'^P(\d+)$', pn_prefix)
+    if m:
+        return -int(m.group(1))
+    return 0
+
+
 def parse_chapter(content: str, config: dict) -> tuple[dict, list[tuple[str, str]]]:
     """解析单章 frontmatter + 段落，返回 (章信息, 段落列表)。"""
     fm = parse_frontmatter(content)
 
-    # 排序编号：chapter_num → book_seq → chapter → 0
-    seq = int(fm.get(config["chapterNumField"],
-             fm.get("book_seq", fm.get("chapter", 0))))
+    # 排序编号：chapter_num → book_seq → chapter → pn_prefix → 0
+    raw_seq = fm.get(config["chapterNumField"],
+              fm.get("book_seq", fm.get("chapter")))
+    if raw_seq is not None:
+        seq = int(raw_seq)
+    else:
+        pn_prefix = fm.get("pn_prefix", "")
+        seq = pn_prefix_to_seq(pn_prefix) if pn_prefix else 0
+
     title = fm.get(config["chapterTitleField"], fm.get("label", "")).strip("\"'")
     cid = fm.get(config["idField"], "").strip("\"'")
 
@@ -147,15 +167,11 @@ def main():
     raw_chapters: list[tuple[dict, list[tuple[str, str]]]] = []
     seen: set[int] = set()
 
-    for fname in sorted(os.listdir(pages_dir)):
-        if not fname.endswith(".md"):
-            continue
-
-        fpath = pages_dir / fname
+    for fpath in sorted(pages_dir.rglob("*.md")):
         try:
             content = fpath.read_text(encoding="utf-8")
         except OSError as e:
-            print(f"  ⚠️  无法读取 {fname}: {e}")
+            print(f"  ⚠️  无法读取 {fpath.name}: {e}")
             continue
 
         fm = parse_frontmatter(content)
@@ -165,7 +181,7 @@ def main():
         try:
             chap_info, paragraphs = parse_chapter(content, config)
         except Exception as e:
-            print(f"  ⚠️  解析失败 {fname}: {e}")
+            print(f"  ⚠️  解析失败 {fpath.name}: {e}")
             continue
 
         if chap_info["n"] in seen:
@@ -188,7 +204,7 @@ def main():
     for idx, (chap_info, paragraphs) in enumerate(raw_chapters):
         chapters.append(chap_info)
         for pn, raw_text in paragraphs:
-            clean = strip_wikilinks(raw_text).strip()
+            clean = clean_text(raw_text)
             if clean:
                 all_entries.append({"c": idx, "p": pn, "x": clean})
 
