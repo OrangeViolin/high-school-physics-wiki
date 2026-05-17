@@ -24,3 +24,31 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/69
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**文件**: `wiki/public/plugins/pn-citation/index.js`
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 |
+|---|---------|------|
+| 1 | RE_CITATION_PLAIN 支持全角+半角，捕获括号 | ✅ |
+| 2 | buildCitationLink 加 openBracket 参数（默认 '（'） | ✅ |
+| 3 | BRACKET_PAIRS 映射，对称性校验 | ✅ |
+| 4 | RE_CITATION_WIKILINK 同步更新 | ✅ |
+
+**Commits**:
+- `44b866c`: implement RFC-aima-0051 (memex: pn-citation plugin)
+- `9792446`: docs(rfc): RFC-aima-0051 status → implemented (aima)
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 额外增加 BRACKET_PAIRS 对称性校验（ADM1 建议项），无实质偏差
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
