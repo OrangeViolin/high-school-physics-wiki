@@ -24,3 +24,25 @@
 **规范预检**: OK
 **安全预检**: OK（RFC 本身是修复安全配置漏洞）
 **GitHub issue**: https://github.com/baojie/memex/issues/65
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIOS.spec.md Phase 0-C 删除宽泛 deny 规则文档 | ✅ | 已在之前的 commit 中完成（HEAD 中已存在） |
+| 2 | init_security.py 展开 $MEMEX_ROOT 为绝对路径 | ✅ | 添加 `_MEMEX = Path(__file__).resolve().parents[2]`，DEFAULT_ALLOW 使用 f-string |
+| 3 | add_page.py cwd=ROOT → cwd=WIKI_ROOT | ✅ | 修复 NameError，record_revision.py 子进程可正常运行 |
+| 4 | add_page.py 分桶写入 slug[:2] 子目录 | ✅ | 存在性检查改用 find_page_file()；写入路径改为 PAGES/bucket/slug.md |
+| 5 | record_revision.py 使用 find_page_file() | ✅ | 导入并使用 find_page_file，支持平铺和分桶两种结构 |
+
+**Commits**:
+- `e39c69c`: implement RFC-aima-0047: fix settings deny/allow rules; add_page bucket support
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 无；所有 RFC 要求条目均已实施，其中 Item 1 在之前的提交中已完成
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

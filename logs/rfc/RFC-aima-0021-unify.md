@@ -23,3 +23,37 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/59
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | normalize_fig_blocks.py: page_utils + argparse + fence protection | ✅ | fence protection 从 AIMA 版回移植 |
+| 2 | normalize_table_blocks.py: page_utils + argparse | ✅ | |
+| 3 | normalize_pandoc_spans.py: page_utils + argparse | ✅ | |
+| 4 | lint_list_spacing.py: page_utils + argparse | ✅ | |
+| 5 | normalize_xhtml_links.py: 确认已有 page_utils | ✅ | 跳过（已完成）|
+| 6 | normalize_page_links.py: 确认已有 page_utils | ✅ | 跳过（已完成）|
+| 7 | build_page_map.py: 确认 epub 默认路径 | ✅ | 跳过（已完成）|
+| 8 | normalize_toc_links.py: 从 AIMA 移植 | ✅ | 路径改用 get_pages/get_wiki_data |
+| 9 | normalize_math_blank_lines.py: 从 AIMA 移植 | ✅ | 路径改用 get_pages |
+| 10 | fix_pn_inside_math.py: 从 AIMA 移植 | ✅ | ASSIGN_PN 改为 $WIKI_ROOT/wiki/scripts/ 动态发现 |
+| 11 | build_section_anchor_map.py: 从 AIMA 移植 | ✅ | epub 默认路径改为扫描 corpus/archive/*.epub |
+| 12 | BIOS.spec.md: 去掉脚本复制步骤 | ✅ | 1-D 节 + Phase 3-B 流水线更新 |
+| 13 | AIMA 侧脚本删除 | ⚠️ | 范围外，需在 aima wiki 另行处理 |
+
+**Commits**:
+- `42beb2c`: implement RFC-aima-0021 (通用 wiki 脚本统一化到 memex，通过 page_utils 消除同构副本)
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: AIMA 侧脚本删除不在 memex 范围内，已在 issue 和 RFC 文件中说明
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

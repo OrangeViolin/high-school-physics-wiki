@@ -23,3 +23,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/60
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | inject_section_anchors.py: page_utils + --wiki-root | ✅ | |
+| 2 | inject_page_markers.py: page_utils + --wiki-root | ✅ | |
+| 3 | link_bib_citations.py: page_utils + --wiki-root | ✅ | |
+| 4 | generate_toc.py: page_utils + --wiki-root，默认路径用 get_wiki_data() | ✅ | |
+| 5 | AIMA 侧删除 4 个脚本 | ⚠️ | 范围外，需在 aima wiki 另行处理 |
+
+**Commit**: d05d01e
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: AIMA 侧脚本删除不在 memex 范围内，与 RFC-0021 处理方式一致
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

@@ -24,3 +24,22 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/67
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | record_revision.py 提取 frontmatter label 写入 recent.lite.jsonl | ✅ | 新增 _extract_label()；无 label 时省略字段 |
+| 2 | Recent Changes 插件显示 e.label \|\| e.page | ✅ | plugins/recent/index.js 第 232 行 |
+
+**Commits**:
+- `ef678d0`: implement RFC-aima-0049: Recent Changes shows label instead of id
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

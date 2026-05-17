@@ -22,3 +22,26 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/64
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新增 `wiki/scripts/butler/build_chapter_map.py` | ✅ | 读取 butler.json 配置，自动提取语料章节结构，支持 --dry-run |
+| 2 | BIOS.spec.md Phase 7-C 重写为运行生成脚本 | ✅ | 明确禁止从其他 wiki 复制，说明前提条件 |
+
+**Commits**:
+- `7965ed6`: implement RFC-aima-0046: build_chapter_map.py 自动生成章节映射表
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

@@ -23,3 +23,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/62
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | iter_pages() 替代 glob("第*.md") | ✅ | |
+| 2 | frontmatter type: chapter 过滤 | ✅ | yaml.safe_load 解析 frontmatter |
+| 3 | 保留 PN 提取和搜索逻辑 | ✅ | 不变 |
+| 4 | import yaml、iter_pages | ✅ | |
+
+**Commit**: b15819d
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 无差异，完全按 RFC Proposed Fix 实施
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
