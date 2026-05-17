@@ -56,7 +56,9 @@ const _fmtAuthor = au => ({
 })[au] || au;
 
 function _fmtChangeDesc(e, t) {
-  if (e.su) return `${e.t} (${e.su})`;
+  // v1 format: e.summary is plain text
+  if (e.summary) return escapeHtml(e.summary);
+  // v2 format: e.su is a line hash, not display text — use type map
   const map = {
     snap:  t('rc_type_snap')  || 'snapshot',
     delta: t('rc_type_delta') || 'delta',
@@ -64,7 +66,7 @@ function _fmtChangeDesc(e, t) {
     rm:    t('rc_type_rm')    || 'delete',
     mk:    t('rc_type_mk')    || 'create',
   };
-  return map[e.t] || e.t;
+  return map[e.t] || e.t || '';
 }
 
 function sizeCell(added, removed) {
@@ -115,8 +117,8 @@ async function renderHistory(core, page) {
     const revId = e.id || e.rev_id;
     return `<tr>
       <td class="rc-cell-wide"><a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">${escapeHtml(revId)}</a></td>
-      <td>${fmtTimestamp(e.ts)}</td>
-      <td>${escapeHtml(_fmtAuthor(e.au))}</td>
+      <td>${fmtTimestamp(e.ts ?? e.timestamp)}</td>
+      <td>${escapeHtml(_fmtAuthor(e.au ?? e.author))}</td>
       <td>${_fmtChangeDesc(e, t)}</td>
     </tr>`;
   }).join('');
