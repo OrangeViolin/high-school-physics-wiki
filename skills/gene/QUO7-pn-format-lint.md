@@ -20,7 +20,7 @@ scope: general
 | B | PN 在 blockquote 外独立成行 | ❌ | 需手工移入 blockquote 内部 |
 | C | 多行 blockquote 末行 PN 未另起一行 | ❌ | 需手工为 PN 另起一行 |
 | D | "至"在括号内 `（001-015至001-018）` | ✅ | 改为 `（001-015）至（001-018）` |
-| E | 半角括号 `(001-023)` | ✅ | 改为全角 `（001-023）` |
+| E | 半角括号 `(001-023)` | ⚠️ | **仅 WIKI_LANG=zh** 时改为全角 `（001-023）`；WIKI_LANG=en 时半角为正确格式，跳过 |
 | F | 位数错误 `（1-023）` / `（001-23）` | ✅ | 补零 |
 | H | 表格中裸 PN `| 001-054 |` | ✅ | 加括号 `| （001-054） |` |
 | I | PN 在 frontmatter description 中 | ❌ | 需手工移至正文 |
@@ -48,13 +48,13 @@ python3 wiki/scripts/butler/pn_format_lint.py --project /path/to/project
 
 ## 参考规则
 
-- CONSTITUTION.md 第三节：PN（段落号）引注系统
-  - 行内引注：全角括号 `（NNN-PPP）`
-  - 章节页段落标注：半角方括号 `[NNN-PPP]`
-  - blockquote 引文：PN 另起一行 `> （NNN-PPP）`
-  - 多个 PN 并列：各用独立括号 `（001-038）（003-001）`
-  - 范围格式："至"在括号外 `（001-015）至（001-018）`
-  - 表格内 PN 列：与行内引注格式相同
+- CONSTITUTION.md §3.2：PN（段落号）引注系统
+  - 行内引注括号：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`
+  - 章节页段落标注：两种语言均用半角方括号 `[NNN-PPP]`
+  - blockquote 引文 PN：另起一行，括号类型同行内引注
+  - 多个 PN 并列：各用独立括号，不得逗号分隔
+  - 范围格式：分隔词在括号外
+  - 表格内 PN 列：与行内引注格式相同（按 WIKI_LANG）
 
 ## 后置检查
 

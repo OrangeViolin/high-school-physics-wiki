@@ -143,18 +143,32 @@ python3 wiki/scripts/butler/ln2pn.py --line 1234
 
 ### 格式规则
 
+**括号类型由 `local/config.md` 的 `WIKI_LANG` 决定**：
+- `WIKI_LANG=zh`：全角括号 `（NNN-PPP）`
+- `WIKI_LANG=en`：半角括号 `(NNN-PPP)`
+
 ```
-事实陈述句末：……内容。（NNN-PPP）
-多段引用：……内容。（NNN-PPP, NNN-PPP）
-blockquote 最后一行：> （NNN-PPP）
+事实陈述句末（zh）：……内容。（NNN-PPP）
+事实陈述句末（en）：…content. (NNN-PPP)
+多段引用（zh）：……内容。（NNN-PPP）（NNN-PPP）
+blockquote 最后一行（zh）：> （NNN-PPP）
+blockquote 最后一行（en）：> (NNN-PPP)
 ```
 
-**正确示例**：
+**正确示例（WIKI_LANG=zh）**：
 
 ```markdown
 约翰·麦卡锡于1955年提出"人工智能"这一术语。（001-015）
 
-达特茅斯会议被普遍认为是人工智能作为一门学科的起点。（001-008, 001-009）
+达特茅斯会议被普遍认为是人工智能作为一门学科的起点。（001-008）（001-009）
+```
+
+**正确示例（WIKI_LANG=en）**：
+
+```markdown
+John McCarthy coined the term "artificial intelligence" in 1955. (001-015)
+
+The Dartmouth Conference is widely regarded as the founding event of AI. (001-008)(001-009)
 ```
 
 ### 禁止事项
@@ -171,9 +185,15 @@ blockquote 最后一行：> （NNN-PPP）
 ### 标准格式
 
 ```markdown
+<!-- WIKI_LANG=zh -->
 > 原文引用内容，保持原文字面，不得改写或截断。
 >
 > （NNN-PPP）
+
+<!-- WIKI_LANG=en -->
+> Original text verbatim, must not be paraphrased or truncated.
+>
+> (NNN-PPP)
 ```
 
 ### 多行引文
@@ -189,10 +209,10 @@ blockquote 最后一行：> （NNN-PPP）
 ### 规则
 
 1. 引文内容必须与 corpus 原文**逐字一致**，不得改写
-2. 引文长度建议 **≤80字**（中文）
+2. 引文长度建议 ≤80字（中文）/ ≤120词（英文）
 3. 引文前必须有导入语（散文段落），不能直接以 blockquote 开头
 4. 每页 blockquote 数量建议 **1–4 条**，精选最能说明主题的原文
-5. PN 单独成行（`> （NNN-PPP）`），前有空行（`> `）
+5. PN 单独成行，前有空行：`> （NNN-PPP）`（zh）或 `> (NNN-PPP)`（en）
 
 **错误示例**（禁止）：
 

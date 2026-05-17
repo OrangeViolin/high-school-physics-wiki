@@ -32,18 +32,20 @@ EOF
 
 ## 动作目录（运行时查找）
 
-**执行动作前，读取 `skills/gene/` 目录获取可用动作列表。**
+**执行动作前，按优先级查找基因定义（后者覆盖前者）：**
 
 ```bash
-# 查看所有内容动作（全部内容类前缀，scope 字段区分适用项目）
+# 优先级 1：共享基因库（$MEMEX_ROOT/skills/gene/）
 ls skills/gene/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
 
-# 查看某动作的完整定义
-cat skills/gene/NEW1-create-page.md
-
-# 查看本项目的专属设定覆盖
+# 优先级 2：本 wiki 对共享基因的覆盖（$MEMEX_ROOT/skills/gene/local/）
 cat skills/gene/local/NEW1-create-page.md 2>/dev/null
+
+# 优先级 3（最高）：本 wiki 独有的扩展基因（local/gene/，不在共享库中）
+ls local/gene/*.md 2>/dev/null
 ```
+
+**读取某动作时，按优先级 3→2→1 查找，取第一个命中的文件。**
 
 **前缀含义**：
 

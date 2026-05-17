@@ -11,7 +11,7 @@ origin: tongjian wiki W9反思轮发现页面质量问题的系统性根因是�
 
 # MTD3 page-schema-template — 页面细分类型图式反思与模板积累
 
-**定义**：在 W9 反思轮中，系统性审视当前词条质量问题，识别哪些问题源于"缺少可参考的图式模板"，将高质量词条解构为该细分类型的规范模板，并写入 `skills/templates/` 目录供后续新建词条参考。
+**定义**：在 W9 反思轮中，系统性审视当前词条质量问题，识别哪些问题源于"缺少可参考的图式模板"，将高质量词条解构为该细分类型的规范模板，并写入 `local/template/` 目录供后续新建词条参考。
 
 ## 与 MTD1/MTD2 的关系
 
@@ -24,7 +24,7 @@ origin: tongjian wiki W9反思轮发现页面质量问题的系统性根因是�
 ## 图式模板的结构
 
 ```markdown
-<!-- skills/templates/person-military-commander.md -->
+<!-- local/template/person-military-commander.md -->
 ---
 template_id: person-military-commander
 type: person
@@ -86,7 +86,7 @@ def discover_schema_gaps(pages_json: dict, pages_dir: str) -> list:
     gaps = []
     for key, slugs in type_groups.items():
         # 超过5个词条但没有模板文件的组
-        template_path = pathlib.Path(f'skills/templates/{key.replace("/", "-")}.md')
+        template_path = pathlib.Path(f'local/template/{key.replace("/", "-")}.md')
         if len(slugs) >= 5 and not template_path.exists():
             # 找最高质量的词条作为模板来源
             best_slug = find_best_quality_slug(slugs, pages_dir)

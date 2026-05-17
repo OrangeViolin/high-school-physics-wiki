@@ -460,13 +460,13 @@ python3 wiki/scripts/butler/compute_quality.py --allow-downgrade
   [旗舰] 艾伦·图灵  (score=89)
 ```
 
-**PN 正则**（脚本内）：
+**PN 正则**（脚本内，同时匹配全角/半角括号，兼容 zh/en wiki）：
 
 ```python
-RE_PN = re.compile(r'（[P0][0-9][0-9]-[0-9]{3}）')
+RE_PN = re.compile(r'[（(][P0][0-9][0-9]-[0-9]{3}[）)]')
 ```
 
-匹配示例：`（001-023）`、`（P03-004）`、`（016-001）`
+匹配示例：`（001-023）`、`（P03-004）`、`(001-023)`、`(P03-004)`
 
 ---
 
@@ -488,7 +488,7 @@ python3 -c "
 from pathlib import Path
 import re
 pages = list(Path('wiki/public/pages').glob('*.md'))
-pn_re = re.compile(r'（[P0]\d\d-\d{3}）')
+pn_re = re.compile(r'[（(][P0]\d\d-\d{3}[）)]')
 has_pn = sum(1 for p in pages if pn_re.search(p.read_text(encoding='utf-8')))
 print(f'PN覆盖率: {has_pn}/{len(pages)} = {has_pn/len(pages)*100:.1f}%')
 "

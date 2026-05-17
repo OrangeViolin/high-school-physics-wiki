@@ -117,7 +117,7 @@ cat skills/gene/local/HKP62-housekeeping-scan.md 2>/dev/null
 | 总页面数 | `ls wiki/public/pages/*.md \| wc -l` | 持续增长 |
 | stub 占比 | stub 页 / 总页面数 | < 15% |
 | 有 blockquote 的页面占比 | 含 `> ` 行的页面 / 总数 | > 40% |
-| 有 PN 引注的页面占比 | 含 `（NNN-` 模式的页面 / 总数 | > 50% |
+| 有 PN 引注的页面占比 | 含 `（NNN-` 或 `(NNN-` 模式的页面 / 总数 | > 50% |
 | 未核验 blockquote 数 | citation_issues.jsonl 中 open 条目 | < 5 |
 | broken link 总数（被引 ≥3） | discover_wanted.py 输出 top 列表 | < 10 |
 | 单词内部 wikilink 数 | `lint_partial_wikilinks.py` 输出 | 0 |
@@ -131,7 +131,7 @@ import json
 d = json.load(open('wiki/public/pages.json'))
 print(sum(1 for v in d.get('pages', {}).values() if v.get('quality') == 'stub'))
 " 2>/dev/null || echo 'N/A')"
-echo "有PN引注的页面: $(grep -rl '（[0-9P][0-9][0-9]-[0-9]\{3\}）' wiki/public/pages/ 2>/dev/null | wc -l)"
+echo "有PN引注的页面: $(grep -rlE '[（(][0-9P][0-9][0-9]-[0-9]{3}[）)]' wiki/public/pages/ 2>/dev/null | wc -l)"
 echo "有blockquote的页面: $(grep -rl '^> ' wiki/public/pages/ 2>/dev/null | wc -l)"
 echo "待处理citation issues: $(grep -c '"status": "open"' wiki/logs/butler/citation_issues.jsonl 2>/dev/null || echo 0)"
 echo "待处理housekeeping: $(grep -c '^\- \[ \]' wiki/logs/butler/housekeeping_queue.md 2>/dev/null || echo 0)"
