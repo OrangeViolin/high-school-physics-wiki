@@ -39,13 +39,14 @@ export default {
 
 // ── 辅助函数 ─────────────────────────────────────────────────────────────────
 
-function fmtTimestamp(iso) {
+function fmtTimestamp(val) {
   try {
-    const d = new Date(iso);
+    // v2 history entries use Unix seconds (integer); ISO strings are also accepted
+    const d = typeof val === 'number' ? new Date(val * 1000) : new Date(val);
     const pad = n => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ` +
       `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  } catch { return iso; }
+  } catch { return String(val); }
 }
 
 const _fmtAuthor = au => ({
@@ -66,8 +67,30 @@ function _fmtChangeDesc(e, t) {
   return map[e.t] || e.t;
 }
 
-function _pageRef(id, label) {
-  return `<a href="#${encodeURIComponent(id)}">${escapeHtml(label || id)}</a>`;
+function sizeCell(added, removed) {
+  if (added === null || added === undefined) return `<td class="rc-size rc-size-zero">—</td>`;
+  if (added > 0 && removed === 0) return `<td class="rc-size rc-size-plus">+${added}</td>`;
+  if (added === 0 && removed > 0) return `<td class="rc-size rc-size-minus">−${removed}</td>`;
+  if (added > 0 && removed > 0)   return `<td class="rc-size rc-size-mixed"><span class="rc-plus">+${added}</span> <span class="rc-minus">−${removed}</span></td>`;
+  return `<td class="rc-size rc-size-zero">±0</td>`;
+}
+
+function buildPager(current, total, t) {
+  const mk = (n, label, cls = '') =>
+    n === current
+      ? `<span class="pager-current">${label}</span>`
+      : `<a class="pager-link${cls ? ' ' + cls : ''}" href="#${encodeURIComponent('Special:Recent')}?page=${n}">${label}</a>`;
+  const parts = [];
+  if (current > 1) parts.push(mk(current - 1, t('rc_prev_page') || '← 上一页', 'prev'));
+  const lo = Math.max(1, current - 2);
+  const hi = Math.min(total, current + 2);
+  if (lo > 1) parts.push(mk(1, '1'));
+  if (lo > 2) parts.push('<span class="pager-gap">…</span>');
+  for (let i = lo; i <= hi; i++) parts.push(mk(i, String(i)));
+  if (hi < total - 1) parts.push('<span class="pager-gap">…</span>');
+  if (hi < total) parts.push(mk(total, String(total)));
+  if (current < total) parts.push(mk(current + 1, t('rc_next_page') || '下一页 →', 'next'));
+  return `<nav class="pager">${parts.join(' ')}</nav>`;
 }
 
 // ── 单页历史 ─────────────────────────────────────────────────────────────────
@@ -173,77 +196,83 @@ async function renderRevision(core, page, revId) {
 
 // ── Special:Recent ──────────────────────────────────────────────────────────
 
-async function renderRecent(core, pageNum, { DISPLAY_LIMIT, PAGE_SIZE }) {
+async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
   const t = k => core.t?.(k) ?? k;
-  const pages = core.registry?.pages;
-  if (!pages) {
-    core.renderAllPagesList?.(core, pageNum, PAGE_SIZE);
-    return;
+  const bust = `?v=${Math.floor(Date.now() / 60000)}`;
+  const r = await fetch('recent.lite.jsonl' + bust);
+
+  if (!r.ok) {
+    if (r.status === 404) {
+      document.getElementById('article').innerHTML =
+        `<nav class="category-crumb"><a href="#">← ${t('rc_back_home') || '首页'}</a></nav>
+         <h1>${t('recent') || '最近修订'}</h1>
+         <p class="category-empty">${t('no_revisions') || '暂无修订记录。'}</p>`;
+      document.body.classList.add('is-home');
+      hideSidebar();
+      document.getElementById('crumb').textContent = t('recent') || '最近修订';
+      document.title = `${t('recent') || '最近修订'} · ${core.siteName}`;
+      document.getElementById('src-info').textContent = 'recent.lite.jsonl';
+      window.scrollTo(0, 0);
+      return;
+    }
+    throw new Error('HTTP ' + r.status);
   }
-  const enableSemanticSearch = core.semanticHistorySearch;
 
-  const article = document.getElementById('article');
-  const perPage = PAGE_SIZE;
-  let allRevs = [];
-  let totalRevs = 0;
+  const text = await r.text();
+  const allEntries = text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
+  const recent = allEntries.slice(-DISPLAY_LIMIT).reverse();
 
-  // 收集所有页面的修订
-  for (const [pid, meta] of Object.entries(pages)) {
-    if (pid.startsWith('Special:')) continue;
-    try {
-      const revs = await historyAll(pid, core.registry);
-      // 给每条修订附加 page 字段以便反向查找
-      for (const r of revs) r._page = pid;
-      allRevs.push(...revs);
-    } catch { /* 跳过无历史的页面 */ }
-    if (allRevs.length >= DISPLAY_LIMIT) break;
-  }
-  allRevs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  allRevs = allRevs.slice(0, DISPLAY_LIMIT);
-  totalRevs = allRevs.length;
+  const totalEntries = recent.length;
+  const totalPages   = Math.max(1, Math.ceil(totalEntries / PAGE_SIZE));
+  pageNum = Math.min(Math.max(1, pageNum), totalPages);
 
-  const totalPages = Math.ceil(totalRevs / perPage) || 1;
-  const idx = Math.min(Math.max(pageNum, 1), totalPages);
+  const slice = recent.slice((pageNum - 1) * PAGE_SIZE, pageNum * PAGE_SIZE);
 
-  const pagination = _paginationHtml(idx, totalPages, pid => `#?recent&page=${pid}`);
-
-  const rows = allRevs.slice((idx - 1) * perPage, idx * perPage).map(e => {
-    const revId = e.id || e.rev_id;
-    const pid   = e._page;
-    const meta  = pages[pid];
+  const rows = slice.map(e => {
+    const pageLink = `<a href="#${encodeURIComponent(e.page)}">${escapeHtml(e.page)}</a>`;
+    const histLink = `<a href="#?history=${encodeURIComponent(e.page)}">${t('rc_hist_badge') || '历史'}</a>`;
+    const revLink  = `<a href="#?revision=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">${escapeHtml(e.rev_id)}</a>`;
+    const diffLink = `<a href="#?diff=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">diff</a>`;
     return `<tr>
-      <td>${_pageRef(pid, meta?.label)}</td>
-      <td class="rc-cell-wide"><a href="#?revision=${encodeURIComponent(pid)}&rev=${encodeURIComponent(revId)}">${escapeHtml(revId)}</a></td>
-      <td>${fmtTimestamp(e.ts)}</td>
-      <td>${escapeHtml(_fmtAuthor(e.au))}</td>
-      <td>${_fmtChangeDesc(e, t)}</td>
+      <td class="rc-time">${escapeHtml(fmtTimestamp(e.timestamp))}</td>
+      <td class="rc-page">${pageLink}</td>
+      <td class="rc-author">${escapeHtml(_fmtAuthor(e.author))}</td>
+      ${sizeCell(e.diff_add ?? null, e.diff_del ?? null)}
+      <td class="rc-summary">${escapeHtml(e.summary || '')}</td>
+      <td class="rc-rev">${revLink} · ${diffLink} · ${histLink}</td>
     </tr>`;
   }).join('');
 
-  article.innerHTML = `<h1>${t('rc_title')}</h1>
-    ${pagination}
-    <table class="rc-table"><thead><tr>
-      <th>${t('rc_col_page')}</th>
-      <th class="rc-cell-wide">${t('rc_col_revision')}</th>
-      <th>${t('rc_col_date')}</th>
-      <th>${t('rc_col_author')}</th>
-      <th>${t('rc_col_change')}</th>
-    </tr></thead><tbody>${rows}</tbody></table>
-    ${pagination}
-    <p class="muted">${totalRevs} / ${DISPLAY_LIMIT} ${t('rc_display_limit')}</p>`;
+  const uniquePages = new Set(recent.map(e => e.page)).size;
+  const logNote = allEntries.length > DISPLAY_LIMIT
+    ? `（共 ${allEntries.length} 条，显示最新 ${DISPLAY_LIMIT} 条）` : '';
 
+  const body = slice.length === 0
+    ? `<p class="category-empty">${t('no_revisions') || '暂无修订记录。'}</p>`
+    : `<table class="recent-changes">
+        <thead><tr>
+          <th>${t('rc_col_date') || '时间'}</th>
+          <th>${t('rc_col_page') || '页面'}</th>
+          <th>${t('rc_col_author') || '作者'}</th>
+          <th>${t('rc_col_size') || '大小'}</th>
+          <th>${t('rc_col_summary') || '摘要'}</th>
+          <th>${t('rc_col_revision') || '修订'}</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      ${totalPages > 1 ? buildPager(pageNum, totalPages, t) : ''}`;
+
+  document.getElementById('article').innerHTML =
+    `<nav class="category-crumb"><a href="#">← ${t('rc_back_home') || '首页'}</a></nav>
+     <h1>${t('recent') || '最近修订'} <small class="muted">第 ${pageNum}/${totalPages} 页</small></h1>
+     <p class="category-summary">显示 <strong>${totalEntries}</strong> 条修订 · <strong>${uniquePages}</strong> 个页面 ${escapeHtml(logNote)}</p>
+     ${body}`;
+
+  document.body.classList.add('is-home');
   hideSidebar();
-  document.getElementById('crumb').textContent = t('rc_title');
-  document.title = `${t('rc_title')} (${idx}/${totalPages}) · ${core.siteName}`;
-}
-
-function _paginationHtml(cur, total, mkUrl) {
-  if (total <= 1) return '';
-  const pages = [];
-  for (let i = 1; i <= total; i++) {
-    pages.push(i === cur
-      ? `<strong>${i}</strong>`
-      : `<a href="${mkUrl(i)}">${i}</a>`);
-  }
-  return `<p class="pagination">${pages.join(' · ')}</p>`;
+  document.getElementById('crumb').textContent = t('recent') || '最近修订';
+  document.title = `${t('recent') || '最近修订'} · ${core.siteName}`;
+  document.getElementById('src-info').textContent = 'recent.lite.jsonl';
+  document.getElementById('broken-info').textContent = '';
+  window.scrollTo(0, 0);
 }
