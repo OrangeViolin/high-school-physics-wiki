@@ -39,3 +39,20 @@
 | B/Migration aima symlink | `aima/.claude/hooks/restrict_to_project.py` → memex 标准版 | ✓ |
 
 语法验证：`py_compile` 通过。
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**Commit**: 3976ce6
+
+| 项 | RFC 要求 | 实际落地 | 结论 |
+|----|----------|----------|------|
+| A 标准化脚本 | `wiki/hooks/restrict_to_project.py` | 已创建，含安装说明注释 | ✓ |
+| ADM1 修复 | `os.getcwd()` 替代 `__file__` | 第 37 行已修正 | ✓ |
+| C 环境变量白名单 | `RESTRICT_HOOK_ALLOWED` | 已实现 | ✓ |
+| B/Migration aima symlink | aima 副本替换为 symlink | 已完成 | ✓ |
+| D Bash 静态检测 | 7 种写操作模式 | 完整保留 | ✓ |
+
+**结论**: faithful
+**RFC 状态**: implemented
