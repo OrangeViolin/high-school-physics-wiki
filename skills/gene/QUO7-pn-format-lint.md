@@ -25,6 +25,7 @@ scope: general
 | H | 表格中裸 PN `| 001-054 |` | ✅ | 加括号 `| （001-054） |` |
 | I | PN 在 frontmatter description 中 | ❌ | 需手工移至正文 |
 | J | 裸 PN 独立成行（无括号） | ❌ | 需手工加括号 |
+| K | 非章节页中方括号 PN `[001-023]` | ✅ | 改为半角圆括号 `(001-023)`（zh wiki 再由 Pattern E 转全角） |
 
 ## 前置条件
 
@@ -59,4 +60,4 @@ python3 wiki/scripts/butler/pn_format_lint.py --project /path/to/project
 ## 后置检查
 
 - `pn_format_lint.py` 报告零自动可修问题
-- 残留项目（B/C/I）需手工处理
+- 残留项目（B/C/I/J）需手工处理

@@ -21,6 +21,7 @@ pn_format_lint.py — PN 引注格式全库巡检
   H: 表格中裸 PN  → 自动修复
   I: PN 在 frontmatter description 中 → 需手工修复
   J: 裸 PN 独立成行（无括号）→ 需手工修复
+  K: 非章节页中的方括号 PN [NNN-PPP]  → 自动修复（→ 半角 (NNN-PPP)）
 """
 
 import re
@@ -37,6 +38,7 @@ PATTERN_LABELS = {
     'A': '逗号分隔', 'B': 'BQ外PN', 'C': 'BQ末行PN',
     'D': '范围括号', 'E': '半角括号', 'F': '位数错误',
     'H': '表格裸PN', 'I': 'FM中PN', 'J': '裸PN行',
+    'K': '方括号PN',
 }
 
 
@@ -76,6 +78,9 @@ RE_FM_DESCRIPTION_PN = re.compile(r'^description:\s*.*（\d{3}-\d{3}）', re.MUL
 # J: 裸 PN 独立成行（无括号）
 RE_BARE_PN_LINE = re.compile(r'^\d{3}-\d{3}\s*$', re.MULTILINE)
 
+# K: 非章节页中的方括号 PN [NNN-PPP]（排除 [[wiki-links]]）
+RE_SQUARE_BRACKET_PN = re.compile(r'(?<!\[)\[(\d{3}-\d{3})\](?!\])')
+
 # 通用 PN 匹配
 RE_PN_FULL = re.compile(r'（\d{3}-\d{3}）')
 
@@ -101,6 +106,11 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
     for m in RE_FM_DESCRIPTION_PN.finditer(fm_text):
         line_no = 1 + fm_text[:m.start()].count('\n')
         issues.append(('I', line_no, m.group(), 'description 中包含 PN，应移至正文'))
+
+    # 解析页面类型（用于 Pattern K）
+    type_match = re.search(r'^type:\s*(.+)$', fm_text, re.MULTILINE)
+    page_type = type_match.group(1).strip() if type_match else ''
+    is_chapter = page_type == 'chapter'
 
     # ── 正文逐行检查 ──
     lines = body_text.split('\n')
@@ -156,6 +166,11 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
         m = RE_BARE_PN_LINE.search(stripped)
         if m:
             issues.append(('J', lineno, m.group(), '裸 PN 独立成行，缺少全角括号'))
+
+        # ── K: 非章节页中的方括号 PN ──
+        if not is_chapter:
+            for m in RE_SQUARE_BRACKET_PN.finditer(stripped):
+                issues.append(('K', lineno, m.group(), '非章节页使用方括号 PN，应改为圆括号 (NNN-PPP)'))
 
         # ── B: PN 在 blockquote 外独立成行 ──
         if not is_bq and RE_STANDALONE_PN.match(stripped):
@@ -223,6 +238,9 @@ def fix_issue(pattern_id: str, text: str) -> str:
         text = RE_SHORT_PARAGRAPH.sub(fix_f2, text)
     elif pattern_id == 'H':
         text = RE_TABLE_BARE_PN.sub(lambda m: m.group()[:1] + '（' + m.group().strip(' |') + '）' + m.group()[-1:], text)
+    elif pattern_id == 'K':
+        # [NNN-PPP] → (NNN-PPP)（半角；zh wiki 的全角转换由 Pattern E 接力处理）
+        text = RE_SQUARE_BRACKET_PN.sub(r'(\1)', text)
     return text
 
 
@@ -232,7 +250,7 @@ def fix_page(md_file: Path, issues: list) -> tuple[int, list[str]]:
     original = text
     fixes = []
 
-    auto_fixable = {'A', 'D', 'E', 'F1', 'F2', 'H'}
+    auto_fixable = {'A', 'D', 'E', 'F1', 'F2', 'H', 'K'}
     seen_patterns: set[str] = set()
     for pattern_id, lineno, matched, desc in issues:
         if pattern_id not in auto_fixable or pattern_id in seen_patterns:
@@ -285,7 +303,7 @@ def print_report(results: dict[str, list], fix_mode: bool = False):
     print("按模式统计:")
     for pid in sorted(pattern_counts.keys()):
         tag = PATTERN_LABELS.get(pid, pid)
-        auto = ' ✅' if pid in {'A', 'D', 'E', 'F1', 'F2', 'H'} else ''
+        auto = ' ✅' if pid in {'A', 'D', 'E', 'F1', 'F2', 'H', 'K'} else ''
         print(f"  {pid} [{tag}]: {pattern_counts[pid]} 处{auto}")
 
     if fix_mode:
