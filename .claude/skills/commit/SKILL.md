@@ -21,22 +21,23 @@ description: 把项目当前所有变更按内容分组，一组一组地调用 
 
 ## 分组策略
 
-按以下顺序判断，一个文件只属于一组：
+**按功能语义**分组，不按目录前缀。每组代表一类独立的变更意图，一个文件只属于一组。
 
-| 优先级 | 组名 | 匹配规则 |
-|--------|------|----------|
-| 1 | **scripts** | `wiki/scripts/` 下的 `.py` / `.sh` |
-| 2 | **skills** | `.claude/skills/` 或 `skills/` 下的文件 |
-| 3 | **frontend-js** | `wiki/public/js/` 下的 `.js` |
-| 4 | **frontend-css** | `wiki/public/css/` 下的文件 |
-| 5 | **pages** | `wiki/public/pages/` 下的 `.md` |
-| 6 | **history** | `wiki/public/history/` 下的文件 |
-| 7 | **logs** | `wiki/logs/` 下的文件 |
-| 8 | **docs** | `README.md`、`wiki/doc/`、`site/` 下的文件 |
-| 9 | **config** | `wiki/public/pages.json`、`*.json`（非 pages/history）、`.gitignore` |
-| 10 | **other** | 其他所有文件 |
+| 优先级 | 组名 | 功能 | 典型路径 |
+|--------|------|------|----------|
+| 1 | **skills** | Claude skill / 原子动作 | `.claude/skills/`、`local/skills/`、`local/atomic/` |
+| 2 | **scripts** | 自动化脚本与构建工具 | `local/script/*.py`、`local/script/*.sh` |
+| 3 | **frontend** | 浏览器端渲染（JS + CSS 合并） | `docs/wiki/js/`、`docs/wiki/css/`、`docs/wiki/plugins/` |
+| 4 | **pages** | Wiki 词条内容 | `docs/wiki/pages/` |
+| 5 | **history** | 词条修订历史 | `docs/wiki/history/` |
+| 6 | **logs** | 流程日志（RFC / butler / 审计） | `logs/` |
+| 7 | **config** | 项目配置 | `docs/wiki/pages.json`、`*.json`、`.gitignore` |
+| 8 | **ref** | 文档、规范、说明 | `ref/`、`README.md`、`CHANGELOG.md`、`CLAUDE.md`、`LAW.md`、`TODO.md`、`CONSTITUTION.md` |
+| 9 | **local** | 本地私有数据（不进主仓） | `local/config/`、`local/memory/` |
+| 10 | **other** | 其他所有文件 | — |
 
-分组后若某组只有 1 个文件且与相邻组强相关，可合并（由 Claude 判断）。
+**判断原则**：先看文件的**用途**，再看路径。路径是辅助线索，不是唯一依据。
+若某组只有 1 个文件且与相邻组强相关，可合并（由 Claude 判断）。
 
 ## 执行步骤
 
