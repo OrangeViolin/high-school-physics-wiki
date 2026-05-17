@@ -26,18 +26,12 @@ pn_format_lint.py — PN 引注格式全库巡检
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages
 
 
-# ── 项目根目录探测 ──
-def find_project_root() -> Path:
-    start = Path(__file__).resolve().parents[3]
-    for d in [start, Path.cwd()]:
-        if (d / "CONSTITUTION.md").exists() or (d / "wiki").is_dir():
-            return d
-    return start
-
-
-PROJECT_ROOT = find_project_root()
+WIKI_ROOT = get_wiki_root()
+PROJECT_ROOT = WIKI_ROOT
 
 PATTERN_LABELS = {
     'A': '逗号分隔', 'B': 'BQ外PN', 'C': 'BQ末行PN',
@@ -48,7 +42,7 @@ PATTERN_LABELS = {
 
 # ── 路径 ──
 def get_pages_dir(project_root: Path = PROJECT_ROOT) -> Path:
-    return project_root / "site" / "wiki" / "pages"
+    return get_pages(project_root)
 
 
 # ── 正则模式 ──
@@ -314,12 +308,8 @@ def main():
 
     pages_dir = get_pages_dir(project_root)
     if not pages_dir.is_dir():
-        alt = project_root / "wiki" / "public" / "pages"
-        if alt.is_dir():
-            pages_dir = alt
-        else:
-            print(f"[error] pages 目录未找到: {pages_dir}")
-            sys.exit(1)
+        print(f"[error] pages 目录未找到: {pages_dir}")
+        sys.exit(1)
 
     if specific:
         path = pages_dir / f"{specific}.md"

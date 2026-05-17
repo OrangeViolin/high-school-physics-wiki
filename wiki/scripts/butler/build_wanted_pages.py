@@ -22,13 +22,13 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages, get_public
+from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data
 
 _MEMEX = Path(__file__).resolve().parents[3]
 WIKI_ROOT = get_wiki_root()
 PAGES_DIR = get_pages(WIKI_ROOT)
-PAGES_JSON = get_public(WIKI_ROOT) / "pages.json"
-OUT_JSON = get_public(WIKI_ROOT) / "data/wanted_pages.json"
+PAGES_JSON = get_registry(WIKI_ROOT)
+OUT_JSON = get_wiki_data(WIKI_ROOT) / "wanted_pages.json"
 SPECIAL_PAGE = PAGES_DIR / "WantedPages.md"
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|#][^\]|#]*)(?:\|[^\]]+)?\]\]")
