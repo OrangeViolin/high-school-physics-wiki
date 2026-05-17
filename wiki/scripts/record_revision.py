@@ -238,7 +238,9 @@ def main() -> int:
 
     # ── per-page history（flock 排他锁，防并发覆写）────────────────────────────
     hist_dir.mkdir(exist_ok=True)
-    page_jsonl = hist_dir / f"{page}.jsonl"
+    rel        = src.relative_to(pages_dir)
+    page_jsonl = hist_dir / rel.with_suffix(".jsonl")
+    page_jsonl.parent.mkdir(parents=True, exist_ok=True)
 
     file_size = page_jsonl.stat().st_size if page_jsonl.exists() else 0
     with page_jsonl.open("a+", encoding="utf-8") as fh:
