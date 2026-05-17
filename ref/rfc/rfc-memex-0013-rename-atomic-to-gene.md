@@ -4,6 +4,7 @@
 - **Target**: `skills/atomic/`、`scripts/atomic/`、全局文本引用（61 个文件 / 223 处"原子动作"，75 个文件 / 255 处"atomic"）
 - **Status**: proposed
 - **Date**: 2026-05-17
+- **Issue**: https://github.com/baojie/memex/issues/58
 
 ---
 
