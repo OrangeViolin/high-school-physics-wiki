@@ -22,3 +22,29 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/56
 
 ---
+
+## ADM2 实施（2026-05-17）
+
+**实施清单**：
+
+| # | RFC 要求（accept-modified 范围） | 状态 | 说明 |
+|---|----------------------------------|------|------|
+| 1 | `split_sentences(lang)` + `_split_en` 带缩写保护 | ✅ | L80-118 |
+| 2 | `clean()` 增加图片 + HTML 注释过滤 | ✅ | L55-64 |
+| 3 | 跳过裸图片段落 | ✅ | clean 后空串过滤 L166 |
+| 4 | PARA_RE / BLOCK_OPEN_RE 支持字母前缀+4位数字 | ✅ | L32-33 |
+| 5 (modified) | `rglob + type:chapter` 过滤，`pn_prefix` 章节 ID | ✅ | L198-210, L136-145 |
+| 6 | `_CITATION_ONLY_RE` 过滤孤立引用括号 | ✅ | L52, L174 |
+| 7 (modified) | MIN_LEN 按语言（zh=3, en=15） | ✅ | L54 |
+
+**Commits**:
+- `851bae1`: feat(sentence-index): 英文支持与噪声过滤（RFC-aima-0042）
+
+---
+
+## ADM3 Review（2026-05-17）
+
+**结论**: faithful（对 accept-modified 范围）
+**差异说明**: Change 5/7 按决策调整（type:chapter 过滤 + 按语言 MIN_LEN）；WIKI_LANG 通过 --lang 参数传入；均符合 accept-modified 范围
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
