@@ -24,3 +24,30 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/68
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | aima/local/template/concept-schema.md 替换 `[NNN-PPP]` | ✅ | 替换为 `(NNN-PPP)`，补充 blockquote 模板 |
+| 2 | RCH1-enrich-page.md 补充 PN 引注格式规范 | ✅ | 新增"PN 引注格式（非章节页）"节 |
+| 3 | RCH2-enrich-quality.md 补充 PN 引注格式规范 | ✅ | 同上 |
+| 4 | pn_format_lint.py 新增 Pattern K | ✅ | 正则加 lookahead/lookbehind，auto-fix → `(NNN-PPP)` |
+| 4b | QUO7-pn-format-lint.md 更新模式表 | ✅ | 加入 K 行 |
+
+**Commits**:
+- `2804d72`: implement RFC-aima-0050 (memex: RCH1/RCH2/QUO7/pn_format_lint)
+- `540f463`: implement RFC-aima-0050 (aima: concept-schema.md)
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 无实质差异；Pattern K 正则加了 ADM1 要求的 lookahead/lookbehind 防护
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
