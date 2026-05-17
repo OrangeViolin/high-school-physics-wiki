@@ -39,3 +39,20 @@
 | E | 三文件 glob/路径均已从 `*.json` → `*.jsonl` | — | ✓ |
 
 语法验证：`py_compile` 通过；`node --check` 通过。
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**Commit**: 56d322a
+
+| 项 | RFC 要求 | 实际落地 | 结论 |
+|----|----------|----------|------|
+| A 读流程 | `_load_registries` 改 `*.jsonl` 逐行解析 | 完全对应 | ✓ |
+| B 写流程 | flush 追加写入，跳过已存在 hash | 完全对应 | ✓ |
+| C build_line_index | 全量覆盖写 `.jsonl` | 完全对应 | ✓ |
+| D JS 读取（ADM1 补充） | `fetch .jsonl` + 逐行解析 | 完全对应 | ✓ |
+| E 扩展名 | 所有路径 `*.json` → `*.jsonl` | 三文件均已更新 | ✓ |
+
+**结论**: faithful
+**RFC 状态**: implemented
