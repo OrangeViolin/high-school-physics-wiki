@@ -171,6 +171,7 @@ async function renderHistory(core, page) {
       <th>diff</th>
       <th>${t('rc_col_revision') || '修订'}</th>
     </tr></thead><tbody>${rows}</tbody></table>`;
+  document.body.classList.add('is-home');
   hideSidebar();
   document.getElementById('crumb').textContent = label;
   document.title = `${label} · ${core.siteName}`;
