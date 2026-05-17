@@ -17,7 +17,7 @@ $MEMEX_ROOT/                      # 通常为 ~/work/knowledge/memex/
 │
 ├── ref/                          # 全局规范与参考文档
 │   ├── spec/                     #   技术规范（见第2节）
-│   ├── rfc/                      #   旧版 RFC（lowercase 命名，已归档）
+│   ├── rfc/                      #   memex 自身提交的 RFC 提案文档
 │   └── summary/                  #   技术架构摘要
 │
 ├── skills/                       # 全局 Skill 定义（见第3节）
@@ -91,23 +91,16 @@ skills/
 
 ---
 
-## 4. RFC 日志约定
+## 4. RFC 相关目录约定
 
-有两个 RFC 目录，职责不同：
+两个目录职责完全不同：
 
-| 目录 | 命名格式 | 说明 |
-|------|---------|------|
-| `ref/rfc/` | `rfc-{wiki}-{NNNN}-{slug}.md`（lowercase）| 旧版格式，已归档，不新增 |
-| `logs/rfc/` | `RFC-{wiki}-{NNNN}.md`（uppercase）| 当前格式，由 `/rfc-process` skill 维护 |
+| 目录 | 职责 | 命名格式 |
+|------|------|---------|
+| `ref/rfc/` | memex **自身**提交的 RFC 提案文档 | `rfc-memex-{NNNN}-{slug}.md` |
+| `logs/rfc/` | **所有来源** RFC 的 ADM 处理日志（包括 memex、aima、shiji-kb 等）| `RFC-{wiki}-{NNNN}.md` |
 
-**当前格式**（`logs/rfc/`）：
-
-```
-RFC-{wiki}-{NNNN}.md          # 通用（如 RFC-memex-0014.md）
-RFC-{wiki}-{NNNN}-{slug}.md   # 有 slug 时（如 RFC-aima-0021-unify.md）
-```
-
-日志包含 ADM1（评审）、ADM2（实施）、ADM3（Review）三节。新建 RFC 一律放 `logs/rfc/`，不放 `ref/rfc/`。
+`logs/rfc/` 日志由 `/rfc-process` skill 维护，每条包含 ADM1（评审）、ADM2（实施）、ADM3（Review）三节。
 
 ---
 
@@ -117,5 +110,5 @@ RFC-{wiki}-{NNNN}-{slug}.md   # 有 slug 时（如 RFC-aima-0021-unify.md）
 |---------|---------|
 | workflow 文档放 `skills/workflow/` | 放 `ref/spec/workflow-*.md` |
 | 基因统计不更新 | 新增/删除基因后立即更新 `gene/README.md` 统计行 |
-| 新 RFC 日志放 `ref/rfc/` | 放 `logs/rfc/`（`ref/rfc/` 是旧格式归档，不新增）|
+| RFC 处理日志放 `ref/rfc/` | `logs/rfc/` 才是 ADM 处理日志；`ref/rfc/` 是 memex 自己的提案文档 |
 | 引擎规范放根目录 | 放 `ref/spec/` |
