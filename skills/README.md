@@ -35,10 +35,10 @@ skills/
 ├── SKILL_W10c_词汇链接化.md
 ├── SKILL_W10e_原文溯源增补.md
 ├── SKILL_W10f_断链新建条目.md
-├── SKILL_W10l_引文PN一致性.md
-├── SKILL_H0_移植清单.md
-└── SKILL_PDF校勘流程.md
+└── SKILL_W10l_引文PN一致性.md
 ```
+
+> PDF→corpus 校勘 workflow 见 [ref/spec/workflow-pdf-collation.md](../ref/spec/workflow-pdf-collation.md)。
 
 ## 新旧关系
 

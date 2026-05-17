@@ -36,7 +36,7 @@
 | NEW | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | ONT | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | PRJ | **Pr**o**j**ect | 7 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
-| PRE | **Pre**processing | 16 | 数据库构建等原子预处理步骤（PRE1-16） |
+| PRE | **Pre**processing | 18 | 数据库构建等原子预处理步骤（PRE1-18） |
 | QLT | **Qua****l**i**t**y | 7 | 质量审计 |
 | QUO | **Quo**tation | 20 | 引文标注（QUO1-20） |
 | RCH | **e**n**R**i**ch** | 8 | 深化丰富（从 NEW 迁出） |
@@ -382,6 +382,8 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | PRE14-normalize-table-blocks | 10 | grid/pipe table 转 :::table 语义块（含 caption 检测） | general | [aima] |
 | PRE15-image-qa | 20 | 语料图片质量检查（分辨率/可读性/重复/缺失四类） | general | [aima] |
 | PRE16-image-table-transcription | 30 | 图片即表格转录（OCR + 结构化提取） | general | [aima] |
+| PRE17-pdf-dual-extract | 20 | PDF 双路径提取（TXT 真值基准 + ppx 结构化 MD） | general | [] |
+| PRE18-heading-structure-rebuild | 25 | ppx 扁平标题层级重建（对照目录映射为 4 级结构） | general | [] |
 
 ### QLT · 质量审计
 
