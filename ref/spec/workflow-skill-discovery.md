@@ -111,7 +111,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 1. 识别质量问题所属页面细分类型（如"双主角章节概览"、"多事件年份页"）
 2. 选取该类型中已有的高质量词条 1–3 篇
 3. 解构结构（节顺序、字段、引文密度、图表约定）
-4. 写入 `skills/templates/<type>-<variant>.md`
+4. 写入 `local/template/<type>-<variant>.md`
 5. 在对应的 NEW/RCH 基因文件中引用新模板
 
 ### 3d. 跨项目移植（LNK16）
@@ -159,7 +159,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 | **RUL1**-annotation-error-to-rule | 知识沉淀 | 手动修正的标注错误 | quality_rules.md 条目 |
 | **PRJ5**-skill-engineering | 工程化落地 | 沉淀后的经验描述 | `skills/gene/` 文件 + README 更新 |
 | **MTD1**-create-skill | 工程化落地 | SCN4 候选（文学 wiki 专用） | `type: skill` 页面 |
-| **MTD3**-page-schema-template | 工程化落地 | W9 反思发现的图式缺失 | `skills/templates/` 文件 |
+| **MTD3**-page-schema-template | 工程化落地 | W9 反思发现的图式缺失 | `local/template/` 文件 |
 | **LNK16**-cross-project-skill-port | 工程化落地 | 已有成熟动作文件 | 目标项目 `local/` 覆盖文件 |
 | **LNT3**-frontmatter-integrity | 质量维护 | `skills/gene/` 全量文件 | lint 报告 |
 | **ADM1/2/3** | 质量维护 | RFC 提案 | 主系统改动 + issue 关闭 |
