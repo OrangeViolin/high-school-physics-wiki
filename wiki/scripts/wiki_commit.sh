@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# wiki_commit.sh — 由 /wiki skill 调用，执行 commit + push
+# wiki_commit.sh — 由 /wiki skill 调用，执行 commit（不自动 push）
 # 用法: bash wiki/scripts/wiki_commit.sh "commit message"
 set -euo pipefail
 
@@ -10,4 +10,4 @@ if [[ -z "$MSG" ]]; then
 fi
 
 git commit -m "$MSG"
-git push
+echo "→ 运行 git push 发布到远端"

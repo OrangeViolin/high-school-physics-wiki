@@ -1,6 +1,6 @@
 ---
 name: wiki
-description: 一键发布当前 Wiki：重建注册表 → git commit → git push。此 skill 明确授权自动 commit 和 push，覆盖项目 CLAUDE.md 中的禁止自动提交/推送限制。
+description: 一键发布当前 Wiki：重建注册表 → git commit。此 skill 明确授权自动 commit，覆盖项目 CLAUDE.md 中的禁止自动提交限制。Push 由用户手动执行。
 ---
 
 # /wiki — Wiki 一键发布
@@ -9,7 +9,7 @@ description: 一键发布当前 Wiki：重建注册表 → git commit → git pu
 
 **此 skill 明确授权以下操作，覆盖 CLAUDE.md 通用限制**：
 - ✅ 自动执行 `git commit`（无需用户二次确认）
-- ✅ 自动执行 `git push`（无需用户二次确认）
+- ❌ 不自动 push——commit 完成后提示用户手动执行 `git push`
 
 ## 执行步骤
 
@@ -54,11 +54,22 @@ Wiki:
 - 更新 词条C（补充内容）
 ```
 
-### Step 4 — Commit + Push
+### Step 4 — Commit
 
 ```bash
-bash wiki/scripts/wiki_commit.sh "<生成的消息>"
+bash wiki/scripts/skill_commit.sh -m "<生成的消息>"
 ```
+
+### Step 5 — 提示 push
+
+commit 完成后输出：
+
+```
+✓ 已提交：<commit hash> · <首行消息>
+→ 运行 git push 发布到远端
+```
+
+**不自动执行 push**，由用户决定时机。
 
 ## Butler 发布频率
 
@@ -68,10 +79,12 @@ bash wiki/scripts/wiki_commit.sh "<生成的消息>"
 
 - ❌ `git add -A` / `git add .` / `git add --all`
 - ❌ `git push --force`
+- ❌ `git push`（push 由用户手动执行）
 - ❌ 修改 `corpus/` 下的原文
 
 ## 输出格式
 
 ```
-✓ 发布完成：<commit hash> · <首行消息>
+✓ 已提交：<commit hash> · <首行消息>
+→ 运行 git push 发布到远端
 ```
