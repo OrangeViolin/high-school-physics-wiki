@@ -200,21 +200,81 @@ for (旧, 新) in 替换规则:
 
 ---
 
-### Step 6 — 提交
+### Step 6 — 写执行报告
+
+在 `logs/evolve/` 下写入本次执行的报告文件。
+
+**文件路径**：`logs/evolve/YYYY-MM-DD-<来源slug>.md`
+
+- 日期取执行当日
+- `<来源slug>`：issue 编号（如 `issue-1`）或文件名去扩展名（如 `migration-notes`）
+
+**报告格式**：
+
+```markdown
+# evolve 执行报告：<通知标题>
+
+- **日期**: YYYY-MM-DD
+- **Wiki**: <wiki_name>
+- **来源**: <issue URL 或文件路径>
+- **执行结果**: success | partial | skipped
+
+---
+
+## 变更摘要
+
+| 类型 | 内容 | 处数 | 文件数 |
+|------|------|------|--------|
+| 路径重命名 | `旧路径/` → `新路径/` | — | N |
+| 文本替换 | "旧术语" → "新术语" | N | N |
+| ... | | | |
+
+## 受影响文件
+
+- `BIOS.md`（3 处）
+- `wiki/scripts/assign_pn.py`（1 处）
+
+## 验证结果
+
+- [x] "旧术语" 残留：0 处
+- [x] `旧路径/` 残留：0 处
+
+## 残留问题（若有）
+
+> 若验证步骤发现有残留，在此列出文件和行号。若无，此节删除。
+
+## Commit
+
+`<commit SHA>`
+
+## 备注
+
+> 可选：记录执行中遇到的特殊情况、人工干预、跳过原因等。
+```
+
+**结果码说明**：
+- `success`：所有变更完整应用，验证清零
+- `partial`：有残留或跳过部分变更（须填写"残留问题"节）
+- `skipped`：本 wiki 无需更新（影响范围为 0）
+
+---
+
+### Step 7 — 提交
 
 ```bash
-git add <所有变更文件>
+git add <所有变更文件> logs/evolve/YYYY-MM-DD-<来源slug>.md
 git commit -m "evolve: 同步 memex 变更——<通知标题简述>
 
 来源: <issue URL 或文件路径>
 变更: <1-2 句话描述>
+日志: logs/evolve/YYYY-MM-DD-<来源slug>.md
 
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ```
 
 ---
 
-### Step 7 — 回应通知（可选）
+### Step 8 — 回应通知（可选）
 
 若变更来源为 GitHub issue，在 issue 留回复：
 
@@ -224,6 +284,8 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 变更摘要：
 - BIOS.md：3 处路径引用更新
 - wiki/scripts/assign_pn.py：注释更新
+
+执行报告：logs/evolve/YYYY-MM-DD-<来源slug>.md
 ```
 
 若通知 issue 来自本 wiki repo，询问用户是否关闭该 issue。
