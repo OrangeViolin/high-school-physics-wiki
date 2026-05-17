@@ -9,9 +9,10 @@ Output: wiki/public/pages/列表·<name>.md
   :::
 """
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-BASE = Path(__file__).parent.parent
-PAGES_DIR = BASE / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
 
 
 def qblock(params: str) -> str:

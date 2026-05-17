@@ -23,9 +23,10 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[2]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
 
 # ── 规则选择 ──────────────────────────────────────────────
 

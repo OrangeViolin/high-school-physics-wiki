@@ -38,11 +38,14 @@ from typing import Optional
 
 
 # ─── 项目路径 ─────────────────────────────────────────────
-ROOT = Path(__file__).resolve().parents[2]
-CORPUS_DEFAULT = ROOT / "corpus" / "人工智能简史3版定_fixed.txt"
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-ADD_PAGE = ROOT / "wiki" / "scripts" / "add_page.py"
-QUEUE_FILE = ROOT / "wiki" / "logs" / "butler" / "queue.md"
+from page_utils import get_wiki_root, get_pages, get_logs_butler, get_corpus
+
+WIKI_ROOT = get_wiki_root()
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+CORPUS_DEFAULT = get_corpus(WIKI_ROOT) / "人工智能简史3版定_fixed.txt"
+PAGES_DIR = get_pages(WIKI_ROOT)
+ADD_PAGE = _SCRIPTS_DIR / "add_page.py"
+QUEUE_FILE = get_logs_butler(WIKI_ROOT) / "queue.md"
 
 
 # ─── 数据结构 ─────────────────────────────────────────────

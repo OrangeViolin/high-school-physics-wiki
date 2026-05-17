@@ -21,10 +21,10 @@ import json
 import re
 import sys
 from pathlib import Path
-from page_utils import get_pages
+from page_utils import get_pages, get_wiki_root, get_data_dir
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "wiki/data/sentence_index"
+WIKI_ROOT = get_wiki_root()
+OUT_DIR = get_data_dir(WIKI_ROOT) / "sentence_index"
 
 # ── PN 标记（支持字母前缀 P01、4位后缀 2461）────────────────────────────────
 PARA_RE = re.compile(r'^\[([A-Z0-9]{1,4}-\d{1,4})\](.*)', re.DOTALL)
@@ -273,7 +273,7 @@ def main():
     else:
         pages_dir = get_pages(wiki_root)
 
-    out_dir = (wiki_root / args.out_dir) if args.out_dir else (wiki_root / 'wiki/data/sentence_index')
+    out_dir = (wiki_root / args.out_dir) if args.out_dir else (get_data_dir(wiki_root) / 'sentence_index')
 
     out_dir.mkdir(parents=True, exist_ok=True)
 

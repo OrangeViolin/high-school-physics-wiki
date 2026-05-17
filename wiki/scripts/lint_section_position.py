@@ -24,10 +24,10 @@ import json
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-ROOT = SCRIPT_DIR.parents[1]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
 
 
 def detect_errors(lines: list[str]) -> list[tuple[int, str, int, str]]:

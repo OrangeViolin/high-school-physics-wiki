@@ -14,9 +14,10 @@ lint_empty_wikilinks.py — 扫描并修复空 wikilink [[]] 及相关引用破�
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[2]
-PAGES = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES = get_pages(WIKI_ROOT)
 
 EMPTY_WIKILINK_RE = re.compile(r'\[\[\]\]')
 

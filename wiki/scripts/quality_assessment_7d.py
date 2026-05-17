@@ -25,12 +25,13 @@ import json
 import csv
 import argparse
 from collections import Counter
+from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, '..'))
-DEFAULT_PAGES_DIR = os.path.join(PROJECT_DIR, 'public', 'pages')
-DEFAULT_REGISTRY = os.path.join(PROJECT_DIR, 'public', 'pages.json')
-DEFAULT_OUTPUT_DIR = os.path.join(PROJECT_DIR, 'public', 'data')
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = str(get_pages(WIKI_ROOT))
+DEFAULT_REGISTRY = str(get_registry(WIKI_ROOT))
+DEFAULT_OUTPUT_DIR = str(get_wiki_data(WIKI_ROOT))
 
 SKIP_TYPES = {'chapter', 'redirect', 'deleted', 'skill', 'list'}
 

@@ -19,10 +19,12 @@ fix_bad_pn.py — 修复错误的多 PN 合并引注格式。
 from __future__ import annotations
 import re, sys, subprocess
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[1]
-PAGES_DIR = ROOT / "public" / "pages"
-RECORD_REVISION = ROOT / "scripts" / "record_revision.py"
+WIKI_ROOT = get_wiki_root()
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+PAGES_DIR = get_pages(WIKI_ROOT)
+RECORD_REVISION = _SCRIPTS_DIR / "record_revision.py"
 
 RE_BAD = re.compile(r'（(\d{3}-\d{3})(?:[、/](?:\d{3}-\d{3}|\d{3}))+）')
 RE_FULL = re.compile(r'^\d{3}-\d{3}$')

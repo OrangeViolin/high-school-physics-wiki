@@ -23,11 +23,13 @@ from __future__ import annotations
 import re, json, sys, subprocess
 from pathlib import Path
 from collections import defaultdict
+from page_utils import get_wiki_root, get_pages, get_registry
 
-ROOT      = Path(__file__).resolve().parents[1]
-PAGES_DIR = ROOT / "public/pages"
-REG_PATH  = ROOT / "public/pages.json"
-RECORD    = ROOT / "scripts/record_revision.py"
+WIKI_ROOT = get_wiki_root()
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+PAGES_DIR = get_pages(WIKI_ROOT)
+REG_PATH  = get_registry(WIKI_ROOT)
+RECORD    = _SCRIPTS_DIR / "record_revision.py"
 
 RULES: list[tuple[str, set[str]]] = [
     ("theory", {

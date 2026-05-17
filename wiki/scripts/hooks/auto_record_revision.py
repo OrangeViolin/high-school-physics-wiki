@@ -12,7 +12,7 @@ hook 读取对应 slug 的文件并消费，避免多实例并发时相互覆盖
 import json, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_pages
+from page_utils import get_pages, get_logs_butler
 
 
 def _find_root(file_path: str) -> Path | None:
@@ -67,7 +67,7 @@ def main():
         sys.exit(0)
     PAGES       = get_pages(ROOT)
     REC         = ROOT / "wiki/scripts/record_revision.py"
-    PENDING_DIR = ROOT / "wiki/logs/butler"
+    PENDING_DIR = get_logs_butler(ROOT)
 
     p = Path(file_path)
     try:

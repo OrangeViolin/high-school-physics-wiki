@@ -20,11 +20,12 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_logs_butler
 
-
-REPO_ROOT = Path(__file__).resolve().parents[3]
-LOGS_DIR = REPO_ROOT / "wiki/logs/butler"
+LOGS_DIR = get_logs_butler(get_wiki_root())
 
 QUEUE_FILES = [
     (LOGS_DIR / "queue.md", LOGS_DIR / "queue_done.md"),

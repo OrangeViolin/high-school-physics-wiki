@@ -16,9 +16,10 @@ lint_partial_wikilinks.py — 扫描并修复英文单词内部的 wikilink。
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[2]
-PAGES = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES = get_pages(WIKI_ROOT)
 
 # 匹配模式：字母 + wikilink + 字母（wikilink 在单词内部）
 # 例如：S[[集成电路|IC]]P → S + [[集成电路|IC]] + P

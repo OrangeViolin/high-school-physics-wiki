@@ -16,9 +16,10 @@ import json
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PAGES_DIR = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = get_pages(WIKI_ROOT)
 
 
 REDIRECT_TEMPLATE = """\

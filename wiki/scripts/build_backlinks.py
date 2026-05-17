@@ -20,13 +20,13 @@ import json
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry, get_public
 
-SCRIPTS_DIR  = Path(__file__).resolve().parent
-WIKI_DIR     = SCRIPTS_DIR.parent
-PUBLIC_DIR   = WIKI_DIR / "public"
-PAGES_DIR    = PUBLIC_DIR / "pages"
-PAGES_JSON   = PUBLIC_DIR / "pages.json"
-OUT_FILE     = PUBLIC_DIR / "backlinks.json"
+WIKI_ROOT  = get_wiki_root()
+PUBLIC_DIR = get_public(WIKI_ROOT)
+PAGES_DIR  = get_pages(WIKI_ROOT)
+PAGES_JSON = get_registry(WIKI_ROOT)
+OUT_FILE   = PUBLIC_DIR / "backlinks.json"
 
 # 匹配 [[target]] 和 [[target|text]]，不匹配嵌套
 _WIKILINK_RE = re.compile(r"\[\[([^\[\]|]+?)(?:\|[^\[\]]+?)?\]\]")

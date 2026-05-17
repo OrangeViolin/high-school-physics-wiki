@@ -14,11 +14,11 @@ import os
 import re
 import argparse
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
-DEFAULT_PAGES_DIR = PROJECT_DIR / 'public' / 'pages'
-DEFAULT_REGISTRY = PROJECT_DIR / 'public' / 'pages.json'
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = get_pages(WIKI_ROOT)
+DEFAULT_REGISTRY = get_registry(WIKI_ROOT)
 
 # 默认类型元数据（可被 --type-meta JSON 覆盖）
 DEFAULT_TYPE_META = {

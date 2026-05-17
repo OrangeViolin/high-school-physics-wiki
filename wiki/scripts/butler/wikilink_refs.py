@@ -11,11 +11,13 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages
 
-_SCRIPT_DIR = Path(__file__).resolve().parent
-ROOT = Path(__file__).resolve().parents[3]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-EDIT_PAGE = ROOT / "wiki" / "scripts" / "edit_page.py"
+WIKI_ROOT = get_wiki_root()
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+PAGES_DIR = get_pages(WIKI_ROOT)
+EDIT_PAGE = _SCRIPTS_DIR / "edit_page.py"
 
 # 匹配参考文献指南标题行
 REF_HEADING_RE = re.compile(r'^### 参考文献指南\s*$', re.MULTILINE)

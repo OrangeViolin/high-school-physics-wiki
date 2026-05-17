@@ -26,7 +26,7 @@ from bs4 import BeautifulSoup
 from page_utils import get_wiki_root, get_pages, get_public
 
 WIKI_ROOT = get_wiki_root()
-DEFAULT_EPUB = WIKI_ROOT / "corpus/archive/aima4-en.epub"
+DEFAULT_EPUB = None
 DEFAULT_WIKI_PAGES = get_pages(WIKI_ROOT)
 DEFAULT_OUT = get_public(WIKI_ROOT) / "data/page_map.json"
 
@@ -181,11 +181,15 @@ def build_page_map(epub_path: Path, wiki_pages_dir: Path) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--epub', default=str(DEFAULT_EPUB))
+    parser.add_argument('--epub', default=None,
+                        help='Path to the epub file (required)')
     parser.add_argument('--wiki', default=str(DEFAULT_WIKI_PAGES))
     parser.add_argument('--out', default=str(DEFAULT_OUT))
     parser.add_argument('--dry-run', action='store_true', help='Print stats but do not write output')
     args = parser.parse_args()
+
+    if args.epub is None:
+        parser.error('--epub is required: please specify the epub file path with --epub /path/to/file.epub')
 
     page_map = build_page_map(Path(args.epub), Path(args.wiki))
 

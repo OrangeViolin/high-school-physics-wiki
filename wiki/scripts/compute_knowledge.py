@@ -19,11 +19,12 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data
 
-ROOT = Path(__file__).resolve().parent.parent
-PAGES_DIR = ROOT / "public" / "pages"
-PAGES_JSON = ROOT / "public" / "pages.json"
-DATA_DIR = ROOT / "public" / "data"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
+PAGES_JSON = get_registry(WIKI_ROOT)
+DATA_DIR = get_wiki_data(WIKI_ROOT)
 LATEST_PATH = DATA_DIR / "knowledge_latest.json"
 TIMELINE_PATH = DATA_DIR / "knowledge_timeline.jsonl"
 

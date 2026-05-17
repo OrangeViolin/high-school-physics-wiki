@@ -15,9 +15,10 @@ lint_missing_chars.py — 扫描页面常见文本损坏问题。
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[2]
-PAGES = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES = get_pages(WIKI_ROOT)
 
 
 def check_page(md_file: Path) -> list[tuple[int, str]]:

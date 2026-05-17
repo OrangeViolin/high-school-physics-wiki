@@ -29,12 +29,15 @@ from pathlib import Path
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import corpus_search as cs  # 直接导入，避免多次启动子进程
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[3]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-EDIT_PAGE = ROOT / "wiki" / "scripts" / "edit_page.py"
-RECORD_REV = ROOT / "wiki" / "scripts" / "record_revision.py"
+WIKI_ROOT  = get_wiki_root()
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+PAGES_DIR  = get_pages(WIKI_ROOT)
+EDIT_PAGE  = _SCRIPTS_DIR / "edit_page.py"
+RECORD_REV = _SCRIPTS_DIR / "record_revision.py"
 
 # 匹配 > 引文（NNN-PPP） 格式
 BLOCKQUOTE_CITE_RE = re.compile(

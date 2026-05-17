@@ -16,9 +16,13 @@ import os
 import sys
 import re
 import datetime
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_registry
 
-SITE_DIR = "site/wiki/pages"
-REGISTRY = "site/wiki/pages.json"
+WIKI_ROOT = get_wiki_root()
+SITE_DIR = str(get_pages(WIKI_ROOT))
+REGISTRY = str(get_registry(WIKI_ROOT))
 
 def load_registry():
     with open(REGISTRY) as f:

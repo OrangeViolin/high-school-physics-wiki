@@ -21,9 +21,10 @@ from __future__ import annotations
 import argparse
 import re
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parent.parent
-PAGES_DIR = ROOT / 'public' / 'pages'
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
 
 FRONTMATTER_RE = re.compile(r'\A---\s*\n(.*?)\n---\s*\n', re.DOTALL)
 # PN 引注格式：（1-02-001） 全角括号

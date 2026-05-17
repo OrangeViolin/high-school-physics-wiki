@@ -23,12 +23,12 @@ import os
 import re
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry, get_logs
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
-DEFAULT_PAGES_DIR = PROJECT_DIR / 'public' / 'pages'
-DEFAULT_REGISTRY = PROJECT_DIR / 'public' / 'pages.json'
-DEFAULT_PROGRESS = PROJECT_DIR / 'logs' / 'chapter-scan' / 'progress.json'
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = get_pages(WIKI_ROOT)
+DEFAULT_REGISTRY = get_registry(WIKI_ROOT)
+DEFAULT_PROGRESS = get_logs(WIKI_ROOT) / 'chapter-scan' / 'progress.json'
 
 
 def detect_chapters(pages_dir):

@@ -13,9 +13,11 @@ import argparse, fcntl, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lock_manager import LockManager, LockError
+from page_utils import get_wiki_root, get_logs_butler
 
-QUEUE = Path(__file__).resolve().parents[3] / "wiki/logs/butler/queue.md"
+QUEUE = get_logs_butler(get_wiki_root()) / "queue.md"
 
 RE_INPROG = re.compile(r"^(\s*- \[~\] )(P[123] \S+ \| )([^|]+)( \| )\[([^\]]+)\] (.*)$")
 

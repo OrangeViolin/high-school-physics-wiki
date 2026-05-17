@@ -26,12 +26,14 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from page_utils import get_wiki_root, get_pages, get_registry
+
+WIKI_ROOT = get_wiki_root()
 
 # 默认路径
-DEFAULT_PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-DEFAULT_REGISTRY = ROOT / "wiki" / "public" / "pages.json"
-HISTORY_FILE = ROOT / "docs" / "coverage-history.json"
+DEFAULT_PAGES_DIR = get_pages(WIKI_ROOT)
+DEFAULT_REGISTRY = get_registry(WIKI_ROOT)
+HISTORY_FILE = WIKI_ROOT / "docs" / "coverage-history.json"
 
 # 关注的 frontmatter 字段
 WATCHED_FIELDS = ["description", "aliases", "tags", "image", "status", "quality"]
@@ -259,7 +261,7 @@ def format_report(snapshot: dict, prev: dict | None = None) -> str:
 
 def save_snapshot_to_history(snapshot: dict):
     """追加或创建历史记录文件"""
-    history_path = ROOT / HISTORY_FILE
+    history_path = HISTORY_FILE
     history = []
     if history_path.exists():
         history = json.loads(history_path.read_text(encoding="utf-8"))
@@ -275,7 +277,7 @@ def save_snapshot_to_history(snapshot: dict):
 
 def load_previous_snapshot() -> dict | None:
     """加载上一次快照用于对比"""
-    history_path = ROOT / HISTORY_FILE
+    history_path = HISTORY_FILE
     if not history_path.exists():
         return None
     history = json.loads(history_path.read_text(encoding="utf-8"))

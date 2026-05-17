@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse, difflib, fcntl, hashlib, json, os, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from page_utils import get_wiki_root, get_public, get_pages, get_history
+from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent
 
 _MEMEX  = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -22,7 +22,7 @@ PAGES   = get_pages(WIKI_ROOT)
 HIST    = get_history(WIKI_ROOT)
 RECENT_LITE = PUBLIC / "recent.lite.jsonl"
 RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
-LOG_DIR = WIKI_ROOT / "wiki/logs/recent"
+LOG_DIR = get_logs_recent(WIKI_ROOT)
 LOCK    = LOG_DIR / "recent.lock"
 
 WINDOW_SIZE    = 1000   # 每条 recent 文件最多保留行数
@@ -212,7 +212,7 @@ def main() -> int:
     hist_dir    = public / "history"
     recent_lite = public / "recent.lite.jsonl"
     recent_diff = public / "recent.diff.jsonl"
-    log_dir     = public.parent.parent / "wiki/logs/recent"
+    log_dir     = get_logs_recent(WIKI_ROOT)
     lock_file   = log_dir / "recent.lock"
     line_index  = Path(args.line_index_dir) if args.line_index_dir else public / "line_index"
 

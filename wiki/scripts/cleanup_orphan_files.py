@@ -20,10 +20,11 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-DEFAULT_REGISTRY = ROOT / "wiki" / "public" / "pages.json"
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = get_pages(WIKI_ROOT)
+DEFAULT_REGISTRY = get_registry(WIKI_ROOT)
 
 
 def load_registry(path: Path) -> dict:

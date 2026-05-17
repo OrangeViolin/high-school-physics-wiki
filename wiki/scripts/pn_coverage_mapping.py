@@ -17,13 +17,14 @@ import csv
 import json
 import argparse
 from collections import defaultdict
+from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data
 
 # ── Default paths (override via CLI) ───────────────────────────────────────────
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, '..'))
-DEFAULT_PAGES_DIR = os.path.join(PROJECT_DIR, 'public', 'pages')
-DEFAULT_REGISTRY = os.path.join(PROJECT_DIR, 'public', 'pages.json')
-DEFAULT_OUTPUT_DIR = os.path.join(PROJECT_DIR, 'public', 'data')
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = str(get_pages(WIKI_ROOT))
+DEFAULT_REGISTRY = str(get_registry(WIKI_ROOT))
+DEFAULT_OUTPUT_DIR = str(get_wiki_data(WIKI_ROOT))
 
 # Regex: PN anchor [B-CC-PPP] in chapter pages
 PN_ANCHOR_RE = re.compile(r'\[(\d+)-(\d{2,4})-(\d{3})\]')

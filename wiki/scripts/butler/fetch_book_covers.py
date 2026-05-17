@@ -33,11 +33,13 @@ import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_registry
 
-SCRIPT_DIR = Path(__file__).resolve().parent.parent  # wiki/scripts/
-ROOT = SCRIPT_DIR.parents[1]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-DEFAULT_PAGES_JSON = ROOT / "wiki" / "public" / "pages.json"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
+DEFAULT_PAGES_JSON = get_registry(WIKI_ROOT)
 
 REQUEST_TIMEOUT = 10
 

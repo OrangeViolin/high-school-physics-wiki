@@ -58,10 +58,11 @@ import os
 import sys
 import time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_logs_butler
 
 # ── 路径常量 ────────────────────────────────────────────────────────────────
-_REPO_ROOT = Path(__file__).resolve().parents[3]
-LOGS_DIR   = _REPO_ROOT / "wiki/logs/butler"
+LOGS_DIR = get_logs_butler(get_wiki_root())
 STALE_SECONDS = 600   # 超过 10 分钟的轮次锁视为超时
 
 

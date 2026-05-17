@@ -20,7 +20,7 @@ from __future__ import annotations
 import argparse, difflib, fcntl, hashlib, json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from page_utils import get_wiki_root, get_public, get_pages, get_history
+from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent
 
 WIKI_ROOT = get_wiki_root()
 PUBLIC = get_public(WIKI_ROOT)
@@ -31,7 +31,7 @@ RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
 
 # 可由 --public 覆盖
 _public_dir = PUBLIC
-LOG_DIR = WIKI_ROOT / "wiki/logs/recent"
+LOG_DIR = get_logs_recent(WIKI_ROOT)
 LOCK    = LOG_DIR / "recent.lock"
 
 WINDOW_SIZE   = 1000

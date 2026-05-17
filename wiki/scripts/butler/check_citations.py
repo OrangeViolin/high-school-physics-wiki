@@ -17,12 +17,14 @@ import argparse
 import subprocess
 from pathlib import Path
 from datetime import datetime
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_corpus, get_logs_butler
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-CORPUS_FILE = REPO_ROOT / "corpus" / "人工智能简史3版定.md"
-PAGES_DIR = REPO_ROOT / "wiki" / "public" / "pages"
-ISSUES_LOG = REPO_ROOT / "wiki" / "logs" / "butler" / "citation_issues.jsonl"
-RECORD_REV = REPO_ROOT / "wiki" / "scripts" / "record_revision.py"
+WIKI_ROOT = get_wiki_root()
+CORPUS_FILE = get_corpus(WIKI_ROOT) / "人工智能简史3版定.md"
+PAGES_DIR = get_pages(WIKI_ROOT)
+ISSUES_LOG = get_logs_butler(WIKI_ROOT) / "citation_issues.jsonl"
+RECORD_REV = Path(__file__).resolve().parents[1] / "record_revision.py"
 
 MIN_FRAGMENT_LEN = 8
 

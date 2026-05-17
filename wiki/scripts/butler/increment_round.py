@@ -14,9 +14,12 @@
 """
 import os, sys, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_logs_butler
 
-COUNTER  = Path(__file__).resolve().parents[3] / "wiki/logs/butler/round_counter.txt"
-LOCKFILE = COUNTER.parent / "round_counter.lock"
+_LOGS_BUTLER = get_logs_butler(get_wiki_root())
+COUNTER  = _LOGS_BUTLER / "round_counter.txt"
+LOCKFILE = _LOGS_BUTLER / "round_counter.lock"
 MAX_WAIT = 10.0
 RETRY_MS = 0.05
 

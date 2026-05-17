@@ -20,10 +20,11 @@ import json
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-ROOT = SCRIPT_DIR.parents[2]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
 
 # 段落开始的 PN 标记： [001-001] 或 [P01-001]
 PN_RE = re.compile(r'^\[(\d{3}|P\d{2})-(\d{3})\]\s*(.*)')

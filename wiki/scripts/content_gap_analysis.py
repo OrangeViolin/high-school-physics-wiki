@@ -19,14 +19,15 @@ import re
 import json
 import argparse
 from collections import defaultdict, Counter
+from pathlib import Path
+from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, '..'))
-DEFAULT_PAGES_DIR = os.path.join(PROJECT_DIR, 'public', 'pages')
-DEFAULT_REGISTRY = os.path.join(PROJECT_DIR, 'public', 'pages.json')
-DEFAULT_DATA_DIR = os.path.join(PROJECT_DIR, 'public', 'data')
-DEFAULT_UNCOVERED = os.path.join(DEFAULT_DATA_DIR, 'pn_uncovered.csv')
-DEFAULT_OUTPUT = os.path.join(DEFAULT_DATA_DIR, 'pn_gap_priority.csv')
+WIKI_ROOT = get_wiki_root()
+DEFAULT_PAGES_DIR = str(get_pages(WIKI_ROOT))
+DEFAULT_REGISTRY = str(get_registry(WIKI_ROOT))
+DEFAULT_DATA_DIR = str(get_wiki_data(WIKI_ROOT))
+DEFAULT_UNCOVERED = str(get_wiki_data(WIKI_ROOT) / 'pn_uncovered.csv')
+DEFAULT_OUTPUT = str(get_wiki_data(WIKI_ROOT) / 'pn_gap_priority.csv')
 
 
 def extract_keywords(text, max_words=20):

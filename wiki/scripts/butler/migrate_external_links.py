@@ -25,11 +25,12 @@ import json
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_registry
 
-SCRIPT_DIR = Path(__file__).resolve().parent.parent  # wiki/scripts/
-ROOT = SCRIPT_DIR.parents[1]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-PAGES_JSON = ROOT / "wiki" / "public" / "pages.json"
+WIKI_ROOT  = get_wiki_root()
+PAGES_DIR  = get_pages(WIKI_ROOT)
+PAGES_JSON = get_registry(WIKI_ROOT)
 
 
 # ── 链接模式 ──────────────────────────────────────────────

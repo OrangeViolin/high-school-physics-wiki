@@ -18,11 +18,13 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_registry, get_logs_butler
 
-ROOT = Path(__file__).resolve().parents[3]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-PAGES_JSON = ROOT / "wiki" / "public" / "pages.json"
-QUEUE_FILE = ROOT / "wiki" / "logs" / "butler" / "housekeeping_queue.md"
+WIKI_ROOT  = get_wiki_root()
+PAGES_DIR  = get_pages(WIKI_ROOT)
+PAGES_JSON = get_registry(WIKI_ROOT)
+QUEUE_FILE = get_logs_butler(WIKI_ROOT) / "housekeeping_queue.md"
 
 # 只把这些类型的页面当作"实体"候选
 ENTITY_TYPES = {"person", "concept", "system", "theory", "organization", "event"}

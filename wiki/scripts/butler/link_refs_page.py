@@ -12,11 +12,14 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages
 
-ROOT = Path(__file__).resolve().parents[3]
-PAGES_DIR = ROOT / "wiki" / "public" / "pages"
-EDIT_PAGE = ROOT / "wiki" / "scripts" / "edit_page.py"
-ADD_PAGE = ROOT / "wiki" / "scripts" / "add_page.py"
+WIKI_ROOT = get_wiki_root()
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+PAGES_DIR = get_pages(WIKI_ROOT)
+EDIT_PAGE = _SCRIPTS_DIR / "edit_page.py"
+ADD_PAGE  = _SCRIPTS_DIR / "add_page.py"
 
 # 每次条目前缀
 ENTRY_RE = re.compile(r'^\[017-\d{3}\]')

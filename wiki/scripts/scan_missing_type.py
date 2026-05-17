@@ -74,7 +74,7 @@ def infer_type(front: dict, pid: str) -> str | None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pages_root", help="wiki/public/pages 目录路径")
-    ap.add_argument("--out", default="wiki/logs/butler/missing_type_report.json",
+    ap.add_argument("--out", default="logs/butler/missing_type_report.json",
                     help="报告输出路径")
     args = ap.parse_args()
 

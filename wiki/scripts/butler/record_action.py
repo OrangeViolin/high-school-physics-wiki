@@ -39,7 +39,7 @@ def main():
     ap.add_argument('--instance', default='', help='命名实例')
     ap.add_argument('--desc', default='')
     ap.add_argument('--reflect', default='', help='一句话观察，供 W5 扫描')
-    ap.add_argument('--log', default='wiki/logs/butler/actions.jsonl')
+    ap.add_argument('--log', default='logs/butler/actions.jsonl')
     ap.add_argument('--skip-lock-check', action='store_true',
                     help='跳过锁检查（仅限 W5/publish 等周期任务轮）')
     args = ap.parse_args()
