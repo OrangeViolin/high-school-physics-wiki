@@ -10,11 +10,12 @@ v2 格式中每个唯一行以 base62 hash 存储；本脚本扫描所有页面�
   python3 build_line_index.py --public /path/to/public
 """
 from __future__ import annotations
-import argparse, hashlib, json, sys
+import argparse, hashlib, json, os, sys
 from pathlib import Path
 
-ROOT   = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / "wiki/public"
+_MEMEX = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PUBLIC = WIKI_ROOT / "docs/wiki"
 
 _BASE62    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 MIN_HASH_LEN = 6
@@ -102,7 +103,7 @@ def scan_history(history_dir: Path, buckets: dict[str, dict[str, str]]) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="重建 v2 line_index 桶文件")
     ap.add_argument("--public", default=str(PUBLIC),
-                    help=f"wiki/public 目录（默认 {PUBLIC}）")
+                    help=f"docs/wiki 目录（默认 {PUBLIC}）")
     args = ap.parse_args()
 
     public       = Path(args.public)

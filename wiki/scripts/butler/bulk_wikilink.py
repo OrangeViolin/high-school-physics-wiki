@@ -22,12 +22,13 @@ bulk_wikilink.py — 为所有非章节页面自动添加 [[wikilink]]。
     python3 wiki/scripts/butler/bulk_wikilink.py [--dry-run] [--limit N]
 """
 
-import json, re, sys, time
+import json, os, re, sys, time
 from pathlib import Path
 
-ROOT  = Path(__file__).resolve().parents[3]
-PAGES = ROOT / "wiki/public/pages"
-REG_PATH = ROOT / "wiki/public/pages.json"
+_MEMEX = Path(__file__).resolve().parents[3]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES = WIKI_ROOT / "docs/wiki/pages"
+REG_PATH = WIKI_ROOT / "docs/wiki/pages.json"
 
 
 # ── 1. 加载注册表 ──────────────────────────────────────────────────

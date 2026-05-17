@@ -11,15 +11,17 @@
 """
 from __future__ import annotations
 import argparse
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-PAGES = ROOT / "wiki/public/pages"
-RECORD_REV = ROOT / "wiki/scripts/record_revision.py"
-BUILD_REG  = ROOT / "wiki/scripts/build_registry.py"
+_MEMEX = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES = WIKI_ROOT / "docs/wiki/pages"
+RECORD_REV = _MEMEX / "wiki/scripts/record_revision.py"
+BUILD_REG  = _MEMEX / "wiki/scripts/build_registry.py"
 
 CHAPTER_FILES = sorted(PAGES.glob("第*章.md"), key=lambda p: (
     int(re.search(r'第(\d+)章', p.stem).group(1))
@@ -122,9 +124,9 @@ def make_page_content(
 def rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(BUILD_REG), str(PAGES),
-         "--out", str(ROOT / "wiki/public/pages.json"),
-         "--out-lite", str(ROOT / "wiki/public/pages.lite.json")],
-        capture_output=True, text=True, cwd=ROOT
+         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
+         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
     if r.returncode == 0:
         print("  ✓ pages.json + pages.lite.json 已更新", file=sys.stderr)
@@ -137,7 +139,7 @@ def record_revision(slug: str) -> None:
         [sys.executable, str(RECORD_REV), slug,
          "--summary", f"新增: {slug}",
          "--author", "butler"],
-        capture_output=True, text=True, cwd=ROOT
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
 
 

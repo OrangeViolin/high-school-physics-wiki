@@ -15,20 +15,21 @@
     - 自动调用 record_revision.py 记录初版修订
 """
 from __future__ import annotations
-import argparse, re, subprocess, sys
+import argparse, os, re, subprocess, sys
 from pathlib import Path
 
-ROOT   = Path(__file__).resolve().parents[2]
-PAGES  = ROOT / "wiki/public/pages"
-REC    = ROOT / "wiki/scripts/record_revision.py"
-REG    = ROOT / "wiki/scripts/build_registry.py"
+_MEMEX = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES  = WIKI_ROOT / "docs/wiki/pages"
+REC    = _MEMEX / "wiki/scripts/record_revision.py"
+REG    = _MEMEX / "wiki/scripts/build_registry.py"
 
 
 def _rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(REG), str(PAGES),
-         "--out", str(ROOT / "wiki/public/pages.json"),
-         "--out-lite", str(ROOT / "wiki/public/pages.lite.json")],
+         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
+         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
         capture_output=True, text=True, cwd=ROOT
     )
     if r.returncode == 0:

@@ -16,15 +16,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-PAGES_DIR = ROOT / "wiki/public/pages"
-PAGES_JSON = ROOT / "wiki/public/pages.json"
-OUT_JSON = ROOT / "wiki/public/data/wanted_pages.json"
+_MEMEX = Path(__file__).resolve().parents[3]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES_DIR = WIKI_ROOT / "docs/wiki/pages"
+PAGES_JSON = WIKI_ROOT / "docs/wiki/pages.json"
+OUT_JSON = WIKI_ROOT / "docs/wiki/data/wanted_pages.json"
 SPECIAL_PAGE = PAGES_DIR / "WantedPages.md"
 
 WIKILINK_RE = re.compile(r"\[\[([^\]|#][^\]|#]*)(?:\|[^\]]+)?\]\]")

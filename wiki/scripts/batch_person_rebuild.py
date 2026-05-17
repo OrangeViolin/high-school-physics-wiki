@@ -13,16 +13,17 @@
     3. 冲突组：创建全名页面（如 曼纽尔·布卢姆.md）+ 用消歧页替换旧的姓名页
 """
 from __future__ import annotations
-import argparse, re, subprocess, sys
+import argparse, os, re, subprocess, sys
 from pathlib import Path
 from collections import defaultdict
 
-ROOT  = Path(__file__).resolve().parents[2]
-PAGES = ROOT / "wiki/public/pages"
-EDIT  = ROOT / "wiki/scripts/edit_page.py"
-ADD   = ROOT / "wiki/scripts/add_page.py"
-RECRV = ROOT / "wiki/scripts/record_revision.py"
-BREG  = ROOT / "wiki/scripts/build_registry.py"
+_MEMEX = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES = WIKI_ROOT / "docs/wiki/pages"
+EDIT  = _MEMEX / "wiki/scripts/edit_page.py"
+ADD   = _MEMEX / "wiki/scripts/add_page.py"
+RECRV = _MEMEX / "wiki/scripts/record_revision.py"
+BREG  = _MEMEX / "wiki/scripts/build_registry.py"
 
 # ── 全中文名映射（仅冲突组需要）────────────────────────────────────
 FULL_CN_NAME: dict[str, str] = {
@@ -222,9 +223,9 @@ def record_rev(slug: str, summary: str) -> None:
 def rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(BREG), str(PAGES),
-         "--out", str(ROOT / "wiki/public/pages.json"),
-         "--out-lite", str(ROOT / "wiki/public/pages.lite.json")],
-        capture_output=True, text=True, cwd=ROOT
+         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
+         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
     status = "✓" if r.returncode == 0 else "✗"
     print(f"  {status} pages.json 重建", file=sys.stderr)

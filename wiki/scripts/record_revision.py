@@ -14,13 +14,14 @@ import argparse, difflib, fcntl, hashlib, json, os, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT    = Path(__file__).resolve().parents[2]
-PUBLIC  = ROOT / "wiki/public"        # = site/wiki (bind-mounted, same physical dir)
+_MEMEX  = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PUBLIC  = WIKI_ROOT / "docs/wiki"
 PAGES   = PUBLIC / "pages"
 HIST    = PUBLIC / "history"
 RECENT_LITE = PUBLIC / "recent.lite.jsonl"
 RECENT_DIFF = PUBLIC / "recent.diff.jsonl"
-LOG_DIR = ROOT / "wiki/logs/recent"
+LOG_DIR = WIKI_ROOT / "wiki/logs/recent"
 LOCK    = LOG_DIR / "recent.lock"
 
 WINDOW_SIZE    = 1000   # 每条 recent 文件最多保留行数
@@ -199,7 +200,7 @@ def main() -> int:
     ap.add_argument("--format", default="v2", choices=["v0", "v2"],
                     help="history 写入格式（默认 v2 line-hash）")
     ap.add_argument("--public", default=None,
-                    help="wiki/public 目录（默认本 wiki 的 wiki/public）")
+                    help="docs/wiki 目录（默认 $WIKI_ROOT/docs/wiki 或 cwd/docs/wiki）")
     ap.add_argument("--line-index-dir", default=None,
                     help="line_index 目录（默认 <public>/line_index）")
     args = ap.parse_args()

@@ -6,13 +6,14 @@
   - 有冲突（消歧）：[[伯特兰·罗素|罗素]] Bertrand Russell
 """
 from __future__ import annotations
-import re, subprocess, sys
+import os, re, subprocess, sys
 from pathlib import Path
 from collections import Counter
 
-ROOT  = Path(__file__).resolve().parents[2]
-PAGES = ROOT / "wiki/public/pages"
-EDIT  = ROOT / "wiki/scripts/edit_page.py"
+_MEMEX = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES = WIKI_ROOT / "docs/wiki/pages"
+EDIT  = _MEMEX / "wiki/scripts/edit_page.py"
 
 # 全中文名映射（与 batch_person_rebuild.py 保持一致）
 FULL_CN_NAME: dict[str, str] = {

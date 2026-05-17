@@ -21,13 +21,14 @@
     - prose 段落超 200 字 → 拒绝（退出码 8，见 ref/散文质量强制规范.md）
 """
 from __future__ import annotations
-import argparse, re, subprocess, sys
+import argparse, os, re, subprocess, sys
 from pathlib import Path
 
-ROOT   = Path(__file__).resolve().parents[2]
-PAGES  = ROOT / "wiki/public/pages"
-REC    = ROOT / "wiki/scripts/record_revision.py"
-REG    = ROOT / "wiki/scripts/build_registry.py"
+_MEMEX = Path(__file__).resolve().parents[2]
+WIKI_ROOT = Path(os.environ.get("WIKI_ROOT", str(Path.cwd())))
+PAGES  = WIKI_ROOT / "docs/wiki/pages"
+REC    = _MEMEX / "wiki/scripts/record_revision.py"
+REG    = _MEMEX / "wiki/scripts/build_registry.py"
 
 CITATION_SECTION = "## 原文引用"
 
@@ -101,9 +102,9 @@ def _check_para_length(text: str) -> None:
 def _rebuild_registry() -> None:
     r = subprocess.run(
         [sys.executable, str(REG), str(PAGES),
-         "--out", str(ROOT / "wiki/public/pages.json"),
-         "--out-lite", str(ROOT / "wiki/public/pages.lite.json")],
-        capture_output=True, text=True, cwd=ROOT
+         "--out", str(WIKI_ROOT / "docs/wiki/pages.json"),
+         "--out-lite", str(WIKI_ROOT / "docs/wiki/pages.lite.json")],
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
     if r.returncode == 0:
         print("✓ pages.json + pages.lite.json 已更新")

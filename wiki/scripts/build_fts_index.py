@@ -22,8 +22,8 @@ from pathlib import Path
 # ── 默认配置 ────────────────────────────────────────────────────────────────
 
 DEFAULT_CONFIG = {
-    "pagesDir": "wiki/public/pages",
-    "outputPath": "wiki/public/data/fts-index.json",
+    "pagesDir": "docs/wiki/pages",
+    "outputPath": "docs/wiki/data/fts-index.json",
     "pageType": "chapter",
     "chapterNumField": "chapter_num",
     "chapterTitleField": "chapter_title",

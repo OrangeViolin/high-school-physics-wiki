@@ -270,7 +270,7 @@ def main():
     if args.pages_dir:
         pages_dir = Path(args.pages_dir) if Path(args.pages_dir).is_absolute() else wiki_root / args.pages_dir
     else:
-        pages_dir = wiki_root / 'site/wiki/pages'  # 向后兼容默认值
+        pages_dir = wiki_root / 'docs/wiki/pages'
 
     out_dir = (wiki_root / args.out_dir) if args.out_dir else (wiki_root / 'wiki/data/sentence_index')
 

@@ -63,7 +63,7 @@ def main():
     ROOT = _find_root(file_path)
     if ROOT is None:
         sys.exit(0)
-    PAGES       = ROOT / "wiki/public/pages"
+    PAGES       = ROOT / "docs/wiki/pages"
     REC         = ROOT / "wiki/scripts/record_revision.py"
     PENDING_DIR = ROOT / "wiki/logs/butler"
 
