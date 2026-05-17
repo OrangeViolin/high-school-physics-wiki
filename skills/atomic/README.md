@@ -1,6 +1,6 @@
 # atomic/ — 原子任务定义库
 
-> 共 306 个原子动作（统计于 2026-05-17 · general: 201, classical-chinese: 66, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
+> 共 306 个原子动作（统计于 2026-05-17 · general: 203, classical-chinese: 64, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化原子动作定义。
 
@@ -339,8 +339,8 @@
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
-| ONT1-entity-to-class | 60 | 实体→本体升格——分类树→OWL/RDF TTL | classical-chinese | [shiji-kb] |
-| ONT2-bottom-up-taxonomy | 80 | Bottom-Up概念分类树——实例→归纳→拆分/合并 | classical-chinese | [shiji-kb] |
+| ONT1-entity-to-class | 60 | 实体→本体升格——分类树→OWL/RDF TTL | general | [shiji-kb] |
+| ONT2-bottom-up-taxonomy | 80 | Bottom-Up概念分类树——实例→归纳→拆分/合并 | general | [shiji-kb] |
 
 ### PRJ · 项目管理
 
@@ -376,6 +376,9 @@
 | PRE16-image-table-transcription | 30 | 图片即表格转录（OCR + 结构化提取） | general | [aima] |
 
 ### QLT · 质量审计
+
+> ⚠️ 历史遗留：QLT2/QLT3/QLT5/QLT8 的实际功能分别属于 HKP/SCN-KLG/SCN/MEA，因早期归类时边界模糊而放入 QLT。
+> 重命名会破坏现有引用，暂保留原编号，待统一治理时再迁移。
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|

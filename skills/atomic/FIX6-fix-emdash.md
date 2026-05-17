@@ -2,6 +2,7 @@
 id: FIX6-fix-emdash
 deprecated: true
 superseded_by: HKP31-fix-dash-density
+scope: general
 ---
 
 # FIX6 fix-emdash — 已废弃
