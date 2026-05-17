@@ -40,3 +40,19 @@
 | 检查项 N4 | Label 唯一性（对照 pages.json） | ✓ |
 | 检查项 N5 | 节标题无 wikilink | ✓ |
 | 检查项 N6 | YAML 特殊字符（含冒号/引号需单引号包裹） | ✓ |
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**Commit**: def9050
+
+| 项 | RFC 要求 | 实际落地 | 结论 |
+|----|----------|----------|------|
+| 新增基因文件 | `CHK1-norm-check.md`（调整为 CHK5） | `CHK5-norm-check.md` 已创建 | ✓ |
+| N1-N6 全部检查项 | 含检测脚本和输出格式 | 完整实现 | ✓ |
+| 与现有工具关系说明 | enrich/butler/CHK1-2 对比 | 已说明 | ✓ |
+| 集成建议 | add_page/edit_page 后置非阻断调用 | 已说明 | ✓ |
+
+**结论**: faithful
+**RFC 状态**: implemented
