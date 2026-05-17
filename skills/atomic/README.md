@@ -1,6 +1,6 @@
 # atomic/ — 原子任务定义库
 
-> 共 287 个原子动作（统计于 2026-05-16 · general: 189, classical-chinese: 64, literary-fiction: 16, academic-text: 11, sci-fi: 4, memex-admin: 3）
+> 共 306 个原子动作（统计于 2026-05-17 · general: 201, classical-chinese: 66, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化原子动作定义。
 
@@ -23,20 +23,20 @@
 | CHK | **Ch**ec**k**list | 4 | 质检清单 |
 | COR | **Cor**pus | 8 | 语料校勘（古籍文本校正、句读、翻译等） |
 | EVT | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
-| FIX | **Fix** | 21 | 错误修复（FIX1-21） |
+| FIX | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | FLD | **F**ie**ld** | 8 | 字段/标签维护 |
 | HKP | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
 | IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | KLG | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | LNK | **L**i**n**K | 18 | 链接管理 |
-| LNT | **L**i**n**t** | 10 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注） |
-| MEA | **Mea**sure | 2 | 度量统计（覆盖度、内容深度） |
+| LNT | **L**i**n**t** | 12 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
+| MEA | **Mea**sure | 3 | 度量统计（覆盖度、内容深度、PN 缺口优先级） |
 | MTD | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | NER | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
-| NEW | **N**ew/**E**nrich/**W**rite | 27 | 新建页面（不含 enrich 类）|
+| NEW | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | ONT | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
-| PRJ | **Pr**o**j**ect | 6 | 项目管理（Issue、Git、CHANGELOG、成本统计） |
-| PRE | **Pre**processing | 14 | 数据库构建等原子预处理步骤（PRE1-14） |
+| PRJ | **Pr**o**j**ect | 7 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
+| PRE | **Pre**processing | 16 | 数据库构建等原子预处理步骤（PRE1-16） |
 | QLT | **Qua****l**i**t**y | 11 | 质量审计 |
 | QUO | **Quo**tation | 20 | 引文标注（QUO1-20） |
 | RCH | **e**n**R**i**ch** | 8 | 深化丰富（从 NEW 迁出） |
@@ -47,7 +47,7 @@
 | RHT | **R**he**t**oric | 1 | 修辞标注 |
 | RUL | **R**u**l**e | 1 | 规则积累 |
 | SAF | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
-| SCN | **Sc**a**n** | 20 | 扫描发现（SCN1-20） |
+| SCN | **Sc**a**n** | 23 | 扫描发现（SCN1-23） |
 | SRH | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | STC | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 
@@ -162,6 +162,8 @@
 | FIX20-systematic-fix-loop | 40 | 批量系统性修复闭环 | general | [shiji-kb] |
 | FIX21-formula-qa | 15 | 公式/数学排版 QA | general | [shiji-kb] |
 | FIX22-git-lost-found-extract | 8 | Git 丢失 blob 救援（lost-found 提取分类） | general | [shiji-kb] |
+| FIX23-bracket-removal-repair | 15 | 【】括号去除修复（中文方括号清除） | general | [shiji-kb] |
+| FIX25-section-position-repair | 15 | 古籍分节位置修复 | classical-chinese | [shiji-kb] |
 
 ### FLD · 字段/标签维护
 
@@ -238,6 +240,7 @@
 |------|-----|------|-------|---------|
 | MEA1-coverage-statistics | 15 | 内容覆盖度统计（页面/质量/字段填充率/内容深度） | general | [shiji-kb] |
 | MEA2-pn-coverage-mapping | 8 | PN 全覆盖映射表（pn_coverage/pn_uncovered/page_pn_stats） | general | [three-body] |
+| MEA3-pn-gap-priority | 20 | PN 缺口优先级分析（关键词指纹匹配，assign/create_new 两类建议） | general | [three-body] |
 
 ### LNK · 链接管理
 
@@ -276,6 +279,8 @@
 | LNT8-classical-format-lint | 25 | 古籍格式专项检查（赞文/标题编号/分节位置/段落编号完整性） | classical-chinese | [shiji-kb] |
 | LNT9-partial-wikilink-lint | 10 | 英文单词内部 wikilink 检查（GR[[OSS]]BERG 类问题） | general | [ai-history] |
 | LNT10-footnote-position-lint | 12 | 脚注位置与配对检查（epub散落脚注→章末；[^N]配对验证） | general | [aima, shiji-kb] |
+| LNT11-footnote-completeness | 10 | 脚注完整性验证（TXT 路径脚注标记总数 vs MD 脚注定义数对比） | general | [aima] |
+| LNT12-non-latin-ocr | 15 | 非拉丁字符 OCR 核验（CJK/数学/特殊符号误识别检测） | general | [aima] |
 
 ### MTD · 方法论
 
@@ -328,6 +333,7 @@
 | NEW32-social-fabric-synthesis | 30 | 社会风貌综合页面构建 | literary-fiction | [three-body] |
 | NEW33-regime-page-build | 25 | 政权页面构建 | classical-chinese | [shiji-kb] |
 | NEW34-static-category-build | 6 | 静态分类索引页生成（每类型一页，按 ID 排序） | general | [three-body] |
+| NEW35-fictional-chronology-build | 120 | 虚构纪元年表构建（跨章事件时间轴） | literary-fiction | [three-body] |
 
 ### ONT · 本体构造
 
@@ -346,6 +352,7 @@
 | PRJ4-file-org-standardize | 15 | 文件组织规范——目录结构 + 分类决策树 | general | [shiji-kb] |
 | PRJ5-skill-engineering | 30 | Skill工程化——经验提炼 + 质量检查 | general | [shiji-kb] |
 | PRJ6-cost-time-track | 10 | 成本与时间统计——Token/工时/效率报告 | general | [shiji-kb] |
+| PRJ7-build-dist | 10 | 发布 dist 构建（memex 引擎打包发布） | memex-admin | [memex] |
 
 ### PRE · 预处理
 
@@ -365,6 +372,8 @@
 | PRE12-normalize-pandoc-spans | 10 | epub→Pandoc {.class} span 语法转 CommonMark（11 种转换规则） | general | [aima] |
 | PRE13-normalize-fig-blocks | 8 | {.fig-num} 图注转 :::image 语义块（含图号/标题结构化） | general | [aima] |
 | PRE14-normalize-table-blocks | 10 | grid/pipe table 转 :::table 语义块（含 caption 检测） | general | [aima] |
+| PRE15-image-qa | 20 | 语料图片质量检查（分辨率/可读性/重复/缺失四类） | general | [aima] |
+| PRE16-image-table-transcription | 30 | 图片即表格转录（OCR + 结构化提取） | general | [aima] |
 
 ### QLT · 质量审计
 
@@ -513,6 +522,9 @@
 | SCN18-hidden-gem-discovery | 20 | 隐藏宝藏内容发现 | literary-fiction | [three-body] |
 | SCN19-zero-revision-discovery | 10 | 零修订页面检测 | general | [shiji-kb] |
 | SCN20-chapter-scan-progress | 10 | 逐章扫描进度追踪（status/next/scan/advance/record 闭环） | general | [three-body] |
+| SCN21-idiom-discover | 120 | 语料成语系统性发现（二字/四字/典故三层扫描） | general | [shiji-kb] |
+| SCN22-entity-scan-pipeline | 200 | 多类型实体全量扫描管线（批量 Agent 并发，覆盖率追踪） | general | [shiji-kb] |
+| SCN23-entity-type-survey | 90 | 知识结构摸底：实体类型勘探（新 wiki 类型体系首次推导，输出 type-survey.md） | general | [aima] |
 
 ### STC · 结构分析
 
