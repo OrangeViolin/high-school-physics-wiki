@@ -625,6 +625,8 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 > 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
+> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元。基因通过 BIOS（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
+>
 > 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
 
