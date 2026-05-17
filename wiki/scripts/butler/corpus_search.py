@@ -21,7 +21,8 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, iter_pages
+import yaml
 
 WIKI_ROOT = get_wiki_root()
 PAGES_DIR = get_pages(WIKI_ROOT)
@@ -40,15 +41,19 @@ def load_chapter_pages() -> list[dict]:
     续行（无 PN 标记的后续内容行）自动合并到所属段落。
     """
     entries: list[dict] = []
-    files = sorted(PAGES_DIR.glob("第*.md"), key=lambda p: p.stem)
-    for f in files:
+    for f in iter_pages(PAGES_DIR):
         content = f.read_text(encoding="utf-8")
-        # 跳过 frontmatter
+        # 跳过 frontmatter，同时过滤 type: chapter
         body = content
         if body.startswith("---"):
             end = body.find("---", 3)
             if end != -1:
+                meta = yaml.safe_load(body[3:end]) or {}
+                if meta.get("type") != "chapter":
+                    continue
                 body = body[end + 3 :]
+            else:
+                continue
 
         lines = body.split("\n")
         current_pn = None

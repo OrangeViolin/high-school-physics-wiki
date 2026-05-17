@@ -121,6 +121,7 @@ pages/ 子目录分桶结构引入后，脚本、插件、规范文档的路径�
 | [RFC-memex-0003](RFC-memex-0003.md) | 新增 PRJ7-build-dist 基因（memex 引擎打包发布） | ✅ |
 | [RFC-memex-0009](RFC-memex-0009.md) | 新增 MEA3-pn-gap-priority 基因（PN 缺口优先级分析） | ✅ |
 | [RFC-memex-0010](RFC-memex-0010.md) | 新增 SRH1-build-fts-index 基因（FTS 全文索引构建） | ✅ |
+| [RFC-memex-0014](RFC-memex-0014.md) | 从 shiji-kb W0–W14 迁移 7 基因 + 2 workflow：QUO21/QUO22/COR9/RCH9/QLT12/LNT13/SCN26 | ✅ |
 
 ---
 

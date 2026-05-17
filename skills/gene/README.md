@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 306 个基因（统计于 2026-05-17 · general: 203, classical-chinese: 64, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
+> 共 313 个基因（统计于 2026-05-18 · general: 204, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
 
