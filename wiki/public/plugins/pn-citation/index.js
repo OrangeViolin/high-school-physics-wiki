@@ -17,20 +17,23 @@ const PLUGIN_NAME = 'pn-citation';
 // 匹配段落开头的 PN 标签，如 [001-006] 或 [P03-002]
 const RE_PN_TAG = /<p>\[((?:P0[1-9]|\d{3})-\d{3,4})\]([ \t\r\n\f]*)/g;
 
-// 匹配引文写法 （001-006）或（P03-002）（全角括号）
-const RE_CITATION_PLAIN = /（((?:P0[1-9]|\d{3}))-(\d{3,4})）/g;
+// 匹配引文写法 （001-006）或 (001-006)（全角或半角括号）
+const RE_CITATION_PLAIN = /([（(])((?:P0[1-9]|\d{3}))-(\d{3,4})([）)])/g;
 
-// 匹配 wikilink 已展开形式：（<a ...>001-006</a>）
-const RE_CITATION_WIKILINK = /（<a\s[^>]*class="wikilink[^"]*"[^>]*>((?:P0[1-9]|\d{3}))-(\d{3,4})<\/a>）/g;
+// 匹配 wikilink 已展开形式：（<a ...>001-006</a>）或 (<a ...>001-006</a>)
+const RE_CITATION_WIKILINK = /([（(])<a\s[^>]*class="wikilink[^"]*"[^>]*>((?:P0[1-9]|\d{3}))-(\d{3,4})<\/a>([）)])/g;
 
 function expandAnchors(html) {
   return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span>$2');
 }
 
+const BRACKET_PAIRS = { '（': '）', '(': ')' };
+
 function expandCitations(html, chapterMap, core) {
-  // 1. wikilink 展开形式
-  html = html.replace(RE_CITATION_WIKILINK, (_match, nnn, ppp) => {
-    return buildCitationLink(nnn, ppp, chapterMap, core) ?? _match;
+  // 1. wikilink 展开形式（groups: open, nnn, ppp, close）
+  html = html.replace(RE_CITATION_WIKILINK, (_match, open, nnn, ppp, close) => {
+    if (BRACKET_PAIRS[open] !== close) return _match;
+    return buildCitationLink(nnn, ppp, chapterMap, core, open) ?? _match;
   });
 
   // 2. 纯文本形式（保护已有 <a> 标签内的内容）
@@ -40,23 +43,26 @@ function expandCitations(html, chapterMap, core) {
     return `\x00a${anchors.length - 1}\x00`;
   });
 
-  const expanded = protected_.replace(RE_CITATION_PLAIN, (_match, nnn, ppp) => {
-    return buildCitationLink(nnn, ppp, chapterMap, core) ?? _match;
+  // groups: open, nnn, ppp, close
+  const expanded = protected_.replace(RE_CITATION_PLAIN, (_match, open, nnn, ppp, close) => {
+    if (BRACKET_PAIRS[open] !== close) return _match;
+    return buildCitationLink(nnn, ppp, chapterMap, core, open) ?? _match;
   });
 
   return expanded.replace(/\x00a(\d+)\x00/g, (_, i) => anchors[+i]);
 }
 
-function buildCitationLink(nnn, ppp, chapterMap, core) {
+function buildCitationLink(nnn, ppp, chapterMap, core, openBracket = '（') {
   const pageId = chapterMap[nnn];
   if (!pageId) return null;
 
+  const closeBracket = BRACKET_PAIRS[openBracket] ?? '）';
   const pn = `${nnn}-${ppp}`;
   const href = `#${encodeURIComponent(pageId)}?pn=${pn}`;
   const volLabel = /^P/.test(nnn) ? pageId : core?.lang === 'zh' ? `第${parseInt(nnn, 10)}卷` : core?.lang === 'ja' ? `第${parseInt(nnn, 10)}巻` : `Vol.${parseInt(nnn, 10)}`;
   const title = `${volLabel} ¶${parseInt(ppp, 10)}`;
 
-  return `（<a class="pn-citation" href="${href}" data-pn="pn-${pn}" title="${title}">${pn}</a>）`;
+  return `${openBracket}<a class="pn-citation" href="${href}" data-pn="pn-${pn}" title="${title}">${pn}</a>${closeBracket}`;
 }
 
 export default {
