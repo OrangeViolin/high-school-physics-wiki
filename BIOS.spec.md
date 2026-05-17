@@ -153,16 +153,20 @@
 
 - [ ] 确认 `$MEMEX_ROOT/wiki/scripts/page_utils.py` 存在（RFC-memex-0012 引入）
   - `page_utils.py` 是页面路径解析的标准工具，兼容平铺和分桶两种 `pages/` 结构
-  - **子 wiki 的脚本和 butler spec 代码必须通过 `find_page_file(slug, pages_root)` 查找单个页面，不得自行拼接 `pages/{slug}.md` 路径**
+  - **所有通用规范化脚本均集中在 `$MEMEX_ROOT/wiki/scripts/`，通过 `$WIKI_ROOT` 环境变量发现目标 wiki**（RFC-aima-0021）
+  - **子 wiki 无需复制这些脚本**，通过 `WIKI_ROOT=$PWD python3 $MEMEX_ROOT/wiki/scripts/<script>.py` 调用
+  - **子 wiki 的自定义脚本和 butler spec 代码必须通过 `find_page_file(slug, pages_root)` 查找单个页面，不得自行拼接 `pages/{slug}.md` 路径**
   - 用法示例：
     ```python
-    import sys, pathlib
-    sys.path.insert(0, str(pathlib.Path('wiki/scripts').resolve()))
-    from page_utils import find_page_file, iter_pages
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path('/path/to/memex/wiki/scripts')))
+    from page_utils import get_pages, find_page_file, iter_pages
 
-    pages_root = pathlib.Path('wiki/public/pages')
-    path = find_page_file('some-slug', pages_root)   # 返回 Path 或 None
-    for p in iter_pages(pages_root):                 # 遍历全部页面
+    # 路径通过 $WIKI_ROOT 自动发现
+    pages_root = get_pages()                          # $WIKI_ROOT/docs/wiki/pages
+    path = find_page_file('some-slug', pages_root)    # 返回 Path 或 None
+    for p in iter_pages(pages_root):                  # 遍历全部页面
         ...
     ```
 
@@ -472,19 +476,51 @@ description: One-line description
 
 **epub 来源 wiki 的 post-import 规范化流水线（顺序固定）：**
 
+所有规范化脚本均在 `$MEMEX_ROOT/wiki/scripts/`，通过 `$WIKI_ROOT` 发现目标 wiki 路径。
+**无需将脚本复制到本 wiki**（RFC-aima-0021）。调用方式：
+
+```bash
+export WIKI_ROOT="$PWD"        # 在 wiki 根目录下设置一次
+SCRIPTS="$MEMEX_ROOT/wiki/scripts"
+```
+
 - [ ] `normalize_pandoc_spans.py` — Pandoc 扩展 span 语法 → CommonMark
   （`{.italic}` → `*text*`，`{.bold}` → `**text**`，`{.superscript}` → `<sup>`，等；`{.fig-num}` 留给下一步）
+  ```bash
+  python3 "$SCRIPTS/normalize_pandoc_spans.py"
+  ```
 - [ ] `normalize_fig_blocks.py` — `{.fig-num}` 图注 → `:::image fig="N.M" caption="..."` 语义块
+  ```bash
+  python3 "$SCRIPTS/normalize_fig_blocks.py"
+  ```
 - [ ] `normalize_table_blocks.py` — grid table → pipe table，并用 `:::table` 包装；含 spanning cell 的表格需人工复查
+  ```bash
+  python3 "$SCRIPTS/normalize_table_blocks.py"
+  ```
 - [ ] `lint_list_spacing.py` — 补全列表标记后缺失的空格（`1.Item` → `1. Item`）
+  ```bash
+  python3 "$SCRIPTS/lint_list_spacing.py"
+  ```
 - [ ] `normalize_xhtml_links.py` — epub 跨章节 xhtml 链接 → wiki 内链
   （`[Chapter 15](#Chapter15-00.xhtml)` → `[[Chapter-15]]`；裸数字、复数、加粗标题均正确处理；节/图/页码 anchor 保持不变）
+  ```bash
+  python3 "$SCRIPTS/normalize_xhtml_links.py"
+  ```
 - [ ] `build_page_map.py` — epub page_N → wiki PN 映射（依赖英文 epub）
   （扫描 epub 提取 `<a id="page_N"/>` 锚点，与 wiki PN 索引匹配输出 `page_map.json`；无对应 epub 时可跳过）
+  ```bash
+  python3 "$SCRIPTS/build_page_map.py"
+  ```
 - [ ] `normalize_page_links.py` — wiki 页码链接 → pn-NNN-PPP 锚点
   （同章：`[text](#pn-NNN-PPP)`，跨章：`[text](#PageId#pn-NNN-PPP)`，无映射降级为纯文本）
+  ```bash
+  python3 "$SCRIPTS/normalize_page_links.py"
+  ```
 - [ ] `build_section_anchor_map.py` — epub section → anchor 映射
   （从英文 epub xhtml 提取 `<section id="secN-M">` 与 heading 文字，匹配 chapter_map 输出 `section_anchor_map.json`）
+  ```bash
+  python3 "$SCRIPTS/build_section_anchor_map.py"
+  ```
 - [ ] `inject_section_anchors.py` — 注入 [a:id] 锚点到 wiki 章节页 heading 前
   （幂等：已有 `[a:id]` 的 heading 跳过；仅处理 h2 级小节）
 
@@ -876,7 +912,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 3. **引文规范**：blockquote 使用习惯、PN 密度期望值
 4. **质量阈值**：basic / standard / featured 各档的最低要求
 
-**输出**：`skills/templates/<type>-schema.md`（每个主要 type 一份）
+**输出**：`local/template/<type>-schema.md`（每个主要 type 一份）
 
 **完成条件**：
 - [ ] 所有占比 ≥ 5% 的 type 均有对应模板文件

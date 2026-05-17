@@ -35,13 +35,39 @@ normalize_fig_blocks — 将 Pandoc {.fig-num} 图注转换为 :::image 语义�
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from page_utils import get_pages
+
 FRONTMATTER_RE = re.compile(r'\A---\s*\n.*?\n---\s*\n', re.DOTALL)
 FIG_NUM_RE = re.compile(r'^\[Figure\s+([\d.]+)\]\{\.fig-num\}(.*)')
 IMAGE_RE = re.compile(r'^!\[')
+FENCE_PAT = re.compile(r'^(`{3,}|~{3,})')
+
+
+def fenced_ranges(lines: list[str]) -> list[tuple[int, int]]:
+    """Return (start, end) line-index ranges for fenced code blocks."""
+    ranges, i = [], 0
+    while i < len(lines):
+        m = FENCE_PAT.match(lines[i])
+        if m:
+            fence = m.group(1)
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith(fence):
+                j += 1
+            ranges.append((i, j))
+            i = j + 1
+        else:
+            i += 1
+    return ranges
+
+
+def in_fence(idx: int, ranges: list[tuple[int, int]]) -> bool:
+    return any(s <= idx <= e for s, e in ranges)
 
 
 def fix_file(path: Path) -> int:
@@ -53,11 +79,14 @@ def fix_file(path: Path) -> int:
     body = text[fm_match.end():] if fm_match else text
 
     lines = body.splitlines(keepends=True)
+    fences = fenced_ranges(lines)
     count = 0
 
-    # 找出所有 {.fig-num} 行的位置
+    # 找出所有 {.fig-num} 行的位置（代码块内跳过）
     fig_indices = []
     for i, line in enumerate(lines):
+        if in_fence(i, fences):
+            continue
         m = FIG_NUM_RE.match(line.strip())
         if m:
             fig_indices.append((i, m.group(1), m.group(2).strip()))
@@ -106,11 +135,12 @@ def fix_file(path: Path) -> int:
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
-        print(f'用法: {sys.argv[0]} <pages_dir_or_file>', file=sys.stderr)
-        sys.exit(1)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('target', nargs='?',
+                        help='目标目录/文件（默认: $WIKI_ROOT/docs/wiki/pages/）')
+    args = parser.parse_args()
 
-    target = Path(sys.argv[1])
+    target = Path(args.target) if args.target else get_pages()
     files = sorted(target.rglob('*.md')) if target.is_dir() else [target]
 
     total = 0

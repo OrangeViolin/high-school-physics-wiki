@@ -12,9 +12,13 @@ lint_list_spacing — 补全列表标记后缺失的空格。
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from page_utils import get_pages
 
 # 修复规则（仅匹配行首，frontmatter 和代码块内跳过）
 RULES: list[tuple[re.Pattern, str]] = [
@@ -75,11 +79,12 @@ def fix_file(path: Path) -> int:
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
-        print(f'用法: {sys.argv[0]} <pages_dir_or_file>', file=sys.stderr)
-        sys.exit(1)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('target', nargs='?',
+                        help='目标目录/文件（默认: $WIKI_ROOT/docs/wiki/pages/）')
+    args = parser.parse_args()
 
-    target = Path(sys.argv[1])
+    target = Path(args.target) if args.target else get_pages()
     files = sorted(target.rglob('*.md')) if target.is_dir() else [target]
 
     total = 0
