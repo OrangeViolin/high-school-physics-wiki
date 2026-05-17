@@ -41,6 +41,11 @@ table.recent-changes td { padding: .45em .6em; border-bottom: 1px solid var(--bo
 .rc-author { white-space: nowrap; }
 .rc-summary { max-width: 28em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-muted); font-size: .85em; }
 .rc-rev    { white-space: nowrap; font-size: .82em; color: var(--fg-muted); }
+.rc-lc     { text-align: right; white-space: nowrap; font-size: .85em; color: var(--fg-muted); }
+.rc-diff   { white-space: nowrap; font-size: .85em; }
+.rc-badge-latest { display: inline-block; margin-left: .35em; padding: 0 .4em; font-size: .72em; font-weight: 600; background: var(--accent); color: var(--bg, #111); border-radius: 3px; vertical-align: middle; line-height: 1.5; }
+table.recent-changes.hist .rc-summary { max-width: none; white-space: normal; color: var(--fg); }
+table.recent-changes.hist .rc-time    { color: var(--fg); }
 
 /* Redirect notice — redirect notice bar @used-by: js/core.js */
 .redirect-notice {

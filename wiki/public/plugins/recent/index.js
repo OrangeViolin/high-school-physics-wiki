@@ -110,34 +110,72 @@ async function renderHistory(core, page) {
     return;
   }
 
-  // ── 渲染表格 ──
+  // 解析所有摘要（v2 su 为 line hash，需异步 fetch line_index）
+  const summaries = await Promise.all(revs.map(e =>
+    e.summary ? Promise.resolve(e.summary) : resolveLineHash(e.su)
+  ));
+
   const meta  = core.registry.pages[page];
   const label = meta?.label || page;
-  const rows = revs.toReversed().map(e => {
-    const revId = e.id || e.rev_id;
+  const displayed = revs.toReversed();
+  const latestId  = displayed[0] ? (displayed[0].id || displayed[0].rev_id) : null;
+
+  // 建立 revId → summary 映射（revs 与 summaries 同序）
+  const sumMap = new Map(revs.map((e, i) => [e.id || e.rev_id, summaries[i]]));
+
+  const rows = displayed.map(e => {
+    const revId   = e.id || e.rev_id;
+    const isLatest = revId === latestId;
+    const badge   = isLatest ? ' <span class="rc-badge-latest">最新</span>' : '';
+
+    const ts      = escapeHtml(fmtTimestamp(e.ts ?? e.timestamp));
+    const author  = escapeHtml(_fmtAuthor(e.au ?? e.author));
+    const summary = escapeHtml(sumMap.get(revId) || '');
+    const lc      = e.lc != null ? e.lc : '—';
+
+    let changeHtml;
+    if (e.t === 'delta') {
+      const la = e.la ?? 0, lr = e.lr ?? 0;
+      changeHtml = `<span class="rc-plus">+${la}</span> <span class="rc-minus">−${lr}</span>`;
+    } else if (e.t === 'snap') {
+      changeHtml = `<span class="rc-plus">+${e.lc ?? 0}</span>`;
+    } else if (Array.isArray(e.diff)) {
+      const add = e.diff.filter(d => d[0] === '+').length;
+      const del = e.diff.filter(d => d[0] === '-').length;
+      changeHtml = `<span class="rc-plus">+${add}</span> <span class="rc-minus">−${del}</span>`;
+    } else {
+      changeHtml = '—';
+    }
+
     return `<tr>
-      <td class="rc-cell-wide"><a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">${escapeHtml(revId)}</a></td>
-      <td>${fmtTimestamp(e.ts ?? e.timestamp)}</td>
-      <td>${escapeHtml(_fmtAuthor(e.au ?? e.author))}</td>
-      <td>${_fmtChangeDesc(e, t)}</td>
+      <td class="rc-time">${ts}${badge}</td>
+      <td class="rc-author">${author}</td>
+      <td class="rc-summary">${summary}</td>
+      <td class="rc-lc">${lc}</td>
+      <td class="rc-size">${changeHtml}</td>
+      <td class="rc-diff"><a href="#?diff=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">diff</a></td>
+      <td class="rc-rev"><a href="#?revision=${encodeURIComponent(page)}&rev=${encodeURIComponent(revId)}">${escapeHtml(revId)}</a>${badge}</td>
     </tr>`;
   }).join('');
 
   document.getElementById('article').innerHTML = `
-    <h1>${escapeHtml(label)} <span class="src-view-badge">${t('rc_hist_badge')}</span></h1>
-    <p><a href="#${encodeURIComponent(page)}">${t('rc_back_to_page')}</a></p>
-    <table class="rc-table"><thead><tr>
-      <th class="rc-cell-wide">${t('rc_col_revision')}</th>
-      <th>${t('rc_col_date')}</th>
-      <th>${t('rc_col_author')}</th>
-      <th>${t('rc_col_change')}</th>
+    <h1>${escapeHtml(label)} <span class="src-view-badge">${t('rc_hist_badge') || '修订历史'}</span></h1>
+    <p><a href="#${encodeURIComponent(page)}">${t('rc_back_to_page') || '← 返回页面'}</a></p>
+    <p class="muted">共 ${revs.length} 条修订</p>
+    <table class="recent-changes hist"><thead><tr>
+      <th>${t('rc_col_date') || '时间'}</th>
+      <th>${t('rc_col_author') || '作者'}</th>
+      <th>${t('rc_col_summary') || '摘要'}</th>
+      <th>${t('rc_col_lines') || '行数'}</th>
+      <th>${t('rc_col_change') || '变化'}</th>
+      <th>diff</th>
+      <th>${t('rc_col_revision') || '修订'}</th>
     </tr></thead><tbody>${rows}</tbody></table>`;
   hideSidebar();
   document.getElementById('crumb').textContent = label;
   document.title = `${label} · ${core.siteName}`;
   document.getElementById('src-info').innerHTML =
-    `<a href="${escapeHtml(meta?.path || page + '.md')}" class="src-link" target="_blank">${t('source_file') ?? 'Source'}: ${escapeHtml(meta?.path || page + '.md')}</a>`;
-  document.getElementById('src-info').innerHTML +=
+    `<a href="${escapeHtml(meta?.path || page + '.md')}" class="src-link" target="_blank">${t('source_file') ?? 'Source'}: ${escapeHtml(meta?.path || page + '.md')}</a>` +
     ` · <a href="${escapeHtml(_hp)}" class="src-link" target="_blank">History: ${escapeHtml(_hp)}</a>`;
 }
 
