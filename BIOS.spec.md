@@ -41,7 +41,7 @@
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
-- [ ] 共享 skills 链接（butler, enrich, wiki, msg, rfc）
+- [ ] 共享 skills 链接（butler, enrich, wiki, msg, rfc, evolve）
 - [ ] docs submodule 初始化
 
 ### 0-C 安全初始化（必做）
@@ -70,6 +70,33 @@
   - memex 共享脚本调用（add_page / edit_page / wiki.sh / page_utils）
 
   如有额外脚本需要调用，在此步骤补充到 `allow` 列表。**原则：尽量细化，只加真正需要的。**
+
+- [ ] **Skill commit 门控**（skill-commit-gate）：只允许 `/rfc`、`/evolve`、`/wiki` 三个 skill 执行 `git commit`，其他 Claude 直接发起的提交一律拦截。
+
+  原理：deny 规则拦截 `git commit*`，skill 通过包装脚本绕过（子进程不受 deny 约束）：
+  ```
+  Claude → git commit …              ← deny 拦截 ✗
+  Claude → bash wiki/scripts/skill_commit.sh …  ← allow 放行 ✓
+               └→ exec git commit …  ← 子进程，绕过 deny ✓
+  ```
+
+  配置步骤：
+  1. 复制包装脚本：
+     ```bash
+     cp "$MEMEX_ROOT/wiki/scripts/skill_commit.sh" wiki/scripts/skill_commit.sh
+     ```
+  2. 在 `.claude/settings.json` 的 `deny` 中确认有 `"Bash(git commit*)"` ，`allow` 中加入：
+     ```json
+     "Bash(bash wiki/scripts/skill_commit.sh*)",
+     "Bash(bash wiki/scripts/wiki_commit.sh*)",
+     "Bash(git add ref/rfc/*)",
+     "Bash(git add logs/rfc/*)",
+     "Bash(git add logs/evolve/*)",
+     "Bash(git add .claude/skills/*)"
+     ```
+  3. 为 `/rfc`、`/evolve`、`/wiki` skill 创建 symlink（0-B 已完成）。
+
+  详见 `$MEMEX_ROOT/ref/spec/skill-commit-gate.md`。
 
 - [ ] **⚠️ 承诺规则**：确认 CONSTITUTION.md §1.3 已生效——任何对 `$MEMEX_ROOT` 的直接写操作（Edit/Write 工具、shell 重定向、cp/rm/mv 等）在子 wiki 项目中绝对禁止。`.claude/settings.json` 的 deny 规则提供 Bash 层的技术保障，但 Edit/Write 工具层的保护依赖此宪法承诺。
 
