@@ -4,7 +4,7 @@
 
 文件命名遵循前缀分类约定：同类规范共享前缀，便于快速定位。
 
-共 26 篇（meta×3 · sys×3 · data×6 · content×4 · quality×4 · workflow×6），更新于 2026-05-16。
+共 33 篇（meta×3 · sys×4 · data×7 · content×4 · quality×4 · workflow×9 · migration×1），更新于 2026-05-17。
 
 ---
 
@@ -25,6 +25,7 @@
 | [sys-directory.md](sys-directory.md) | 目录结构规范：引擎层与子 Wiki 层的布局约定 |
 | [sys-dual-env.md](sys-dual-env.md) | 双环境设计（开发/生产） |
 | [sys-ports.md](sys-ports.md) | 端口分配表：各 Wiki 已占用端口参考 |
+| [sys-asset-versioning.md](sys-asset-versioning.md) | 引擎静态资产（CSS/JS/插件）版本化策略，解决 CDN 缓存失效 |
 
 ### `data-` 数据模型与存储机制
 
@@ -36,6 +37,7 @@
 | [data-k-value.md](data-k-value.md) | K-Value 复合质量评估体系（可选） |
 | [data-history-compaction.md](data-history-compaction.md) | History 存储优化：周期快照 + 增量 Patch |
 | [data-line-hash.md](data-line-hash.md) | 行 hash History 存储方案（参考） |
+| [data-sentence-index.md](data-sentence-index.md) | 句子索引规范：原文按句切分的结构化数据格式与构建流程 |
 
 ### `content-` 内容格式与领域规则
 
@@ -65,6 +67,16 @@
 | [workflow-concept-entry.md](workflow-concept-entry.md) | 技术概念词条建设工作流 |
 | [workflow-organization-entry.md](workflow-organization-entry.md) | 组织词条建设工作流 |
 | [workflow-reference-entry.md](workflow-reference-entry.md) | 参考文献词条建设工作流 |
+| [workflow-pre-pn-lint.md](workflow-pre-pn-lint.md) | PN 前 lint 工作流：段落结构修复，确保 PN 锚定在干净正文段落 |
+| [workflow-post-pn-lint.md](workflow-post-pn-lint.md) | PN 后全量 lint 工作流：PN 正确性、wikilink、frontmatter 全量验收 |
+| [workflow-rfc-cycle.md](workflow-rfc-cycle.md) | RFC 处理周期工作流：proposed → implemented 完整流水线与 Butler 调度 |
+| [workflow-skill-discovery.md](workflow-skill-discovery.md) | Skill 发现与构造工作流：从感知需求到写入技能库的完整流程 |
+
+### 迁移指南（无固定前缀）
+
+| 文件 | 说明 |
+|------|------|
+| [bucket-migration.md](bucket-migration.md) | pages/ 平铺→分桶迁移标准流程（RFC-tongjian-0002，配合 data-page-bucket.md） |
 
 ---
 

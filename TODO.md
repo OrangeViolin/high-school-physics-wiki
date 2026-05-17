@@ -25,7 +25,17 @@
 - [ ] 评估 shiji-kb 分桶优先级（其 20,833 页规模已超 tongjian）
 - [ ] 设计验证脚本框架（借鉴 tongjian 5 层 17 项测试：文件系统 → 解析 → 脚本 → 数据完整性 → 边界）
 
-## 2. History 体积缩减方案
+## 2. Line-hash history 的 CDN 缓存 bug
+
+**背景**：diff 插件查看版本差异时，会读取 `history/<bucket>/<page>.jsonl`（或 `recent.diff.jsonl`）中的行 hash 数据。若该文件被 CDN 缓存，页面编辑后新增的修订行（含 hash）可能命中旧缓存，导致 diff 渲染时找不到最新行而报错（`rev not found`）。
+
+**任务**：
+- [ ] 复现并确认问题：在有 CDN 的环境下编辑分桶页面后立即查看 `?diff=`，观察是否出现 `rev not found`
+- [ ] 评估影响范围：`recent.diff.jsonl`、`history/<bucket>/<page>.jsonl`、归档文件三类路径中哪些可能被缓存
+- [ ] 方案：在 `publish.sh` 或 Droplet 部署时对 history 文件设置 `Cache-Control: no-cache` 或短 TTL；或改用带版本戳的 URL（如 `?v=<ts>`）
+- [ ] 考虑与 TODO #3（Droplet 部署方式优化）合并讨论
+
+## 3. History 体积缩减方案
 
 **背景**：各 wiki 的 `wiki/public/history/` 目录累积了大量修订历史 JSONL 文件，体积不断增长。
 
@@ -44,7 +54,7 @@
 - [ ] 评估方案对 `record_revision.py`、前端历史渲染、`check_size_loss.py`、`rotate_history_migrate.py` 等组件的影响
 - [ ] 设计迁移路径（双向兼容：旧 JSONL 可读，新查询走 DB）
 
-## 3. Droplet 部署方式优化
+## 4. Droplet 部署方式优化
 
 **背景**：当前通过 git push 部署到 Droplet。各 wiki public/ 目录下页面文件累积上万后，git push 体积越来越大，效率低下。
 
@@ -53,7 +63,7 @@
 - [ ] 评估方案对现有 `publish.sh` / `/wiki` skill 的影响
 - [ ] 确定各 wiki 的统一部署命令规范
 
-## 4. Dist 版本管理
+## 5. Dist 版本管理
 
 **背景**：不同 wiki 在演进过程中可能依赖不同版本的 core 或插件（如 `wiki/scripts/`、`wiki/plugins/`、`wiki/public/` 下的共享组件）。当某个 wiki 为了新功能升级了 dist 中的共享脚本，其他仍在旧流程上的 wiki 可能被意外破坏。目前没有机制记录「哪个 wiki 在哪个版本下工作正常」。
 
