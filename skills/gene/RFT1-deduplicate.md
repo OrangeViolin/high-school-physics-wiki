@@ -6,7 +6,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P1
 scope: general
-tags: []
+tags: [evolve]
 ---
 
 # RFT1 deduplicate — 去重合并

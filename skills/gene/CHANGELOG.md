@@ -505,22 +505,33 @@ SCN26-entity-insight-generate.md   （实体关联洞察生成，写入 insight_
 
 当前总量：**316 个**基因文件（含 1 个废弃文件；不含 README.md 和 CHANGELOG.md）。
 
-### 2026-05-18 · [memex] CHK5 职责拆分，新增 CHK6
+### 2026-05-18 · [memex] CHK 检查体系重构：CHK5 重写，新增 CHK6，新增 /comply skill
 
-**变更说明**：
+**背景**：原 CHK5-norm-check 定位模糊，且只覆盖文档结构 6 项（无内容合规检查）。本次重构厘清两个方向的检查职责，同步建立 `/comply` skill 入口。
 
-原 CHK5-norm-check 的检查范围过宽（结构 + 内容混合），按职责拆分为两个专用基因：
+**基因变更：**
 
-- **CHK5-page-content-compliance**（新建）：专注**页面文字内容**合规检查。8 项检查：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。覆盖 CONSTITUTION §1.5 §2.1 §4 §8 §9。
-- **CHK6-norm-check**（原 CHK5 重命名）：专注**文档结构**规范检查。6 项检查：N1 PN 引注格式、N2 Wikilink 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符。
+- **CHK5-page-content-compliance**（重写，原 CHK5-norm-check 内容全部替换）：
+  检查对象为**项目文档**（`CLAUDE.md`/`LAW.md`）和**基因文件**（`skills/gene/`）。
+  D 组：D1 CLAUDE.md 必要节、D2 项目约定陈述完整性、D3 命名规约、D4 LAW.md 必要章节、D5 目录结构；
+  G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
 
-旧 CHK5-norm-check.md 已标记为废弃（applicable: false），待手动删除。
+- **CHK6-norm-check**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。
+  N 组（文档结构 6 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符；
+  C 组（文字内容 8 项）：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。
+  覆盖 CONSTITUTION §1.5 §2.1 §3.2 §4 §5 §8 §9，共 14 项检查。
+
+- **CHK5-norm-check.md**（旧文件）：已降级为废弃占位文件（`applicable: false`），待手动删除。
+
+**Skill 变更：**
+
+- **新增 `.claude/skills/comply/SKILL.md`**：`/comply <文件路径>` 入口，调用 CHK6，对任意 wiki 页面执行 14 项全量合规检查，只报告不修改。
+- **停用 `.claude/skills/norm-check/SKILL.md`**：功能已被 CHK6 全量覆盖（CHK6 在原 N1–N6 基础上增加 C1–C8），skill 标记为 `disabled: true`。
 
 **同步更新**：
-- `/norm-check` skill（SKILL.md）：description 更新，执行步骤拆为 Step 2A（CHK6）+ Step 2B（CHK5），输出格式分两节
-- gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6，分组节 D 组说明更新
+- gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6
 
-当前总量：**317 个**基因文件（含 2 个废弃文件 FIX6-fix-emdash/CHK5-norm-check；不含 README.md 和 CHANGELOG.md）。
+当前总量：**319 个**基因文件（含 2 个废弃文件 FIX6-fix-emdash/CHK5-norm-check；不含 README.md 和 CHANGELOG.md）。
 
 ---
 

@@ -4,7 +4,7 @@ description: Bottom-Up概念分类树构建——从实例统计出发，归纳�
 wu: 80
 scope: general
 sources: [shiji-kb]
-tags: []
+tags: [evolve]
 ---
 
 # ONT2: Bottom-Up概念分类树构建

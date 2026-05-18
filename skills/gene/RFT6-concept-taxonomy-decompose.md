@@ -6,7 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki 对concept/人物/事件等大类词条执行分类体系审计，识别内部异质子群，规划分类分解方案并输出CSV；驱动 HKP53 迁移和 NEW 系列新类型建立；2026-05 实践
-tags: []
+tags: [evolve]
 ---
 
 # RFT6 concept-taxonomy-decompose — 概念词条分类体系审计与分解规划
