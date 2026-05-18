@@ -1,33 +1,16 @@
-# Local Execution Context
+# Global Execution Context
 
-This file is read at the start of every butler round.
-Fill in project-specific settings.
+This file is read by butler via `$MEMEX_ROOT`. It contains **global rules only** — rules that apply to all wiki instances unchanged.
 
-## Project Root
-{{absolute path to project root}}
+For wiki-specific configuration (PN format, page types, chapter range, etc.), butler reads `local/gene/_context.md` in the wiki instance directory. Create that file for each wiki.
 
-## PN System
-- Format: CCC-PPP (chapter-paragraph)
-- Chapter range: 001–NNN
+---
 
 ## Page Write Tools (IRON LAW)
+
 - Create new pages: `python3 wiki/scripts/add_page.py`
 - Edit existing pages: `python3 wiki/scripts/edit_page.py`
-- NEVER use Edit/Write tools directly on pages
-
-## Page Types
-List the valid `type` values for this project:
-- person
-- concept
-- event
-- {{add more as needed}}
-
-## Quality Tiers
-- stub: placeholder, body < 100 words
-- basic: body ≥ 100 words
-- standard: body ≥ 200 words + ≥ 2 sections
-- featured: body ≥ 200 words + ≥ 3 sections + ≥ 3 PN citations
-- premium: body ≥ 1000 words + image + ≥ 5 sections + ≥ 8 PN citations
+- NEVER use Edit/Write tools directly on page files
 
 ## 路径约定（写 gene 时必须遵守）
 
@@ -51,6 +34,7 @@ PAGES_JSON = get_registry(WIKI_ROOT)   # docs/wiki/pages.json
 ```
 
 ## Key Script Paths
+
 - Registry: `python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json`
 - Quality: `python3 wiki/scripts/compute_quality.py`
 - Discover wanted: `python3 wiki/scripts/butler/discover_wanted.py`
@@ -58,13 +42,23 @@ PAGES_JSON = get_registry(WIKI_ROOT)   # docs/wiki/pages.json
 - Record action: `python3 wiki/scripts/butler/record_action.py ROUND ACTION SLUG SCORE "NOTE"`
 
 ## Queue Files
+
 - Content queue: `logs/butler/queue.md`
 - Butler log: `wiki/logs/butler/`
 
 ## Publish Flow
+
 ```bash
 bash wiki/scripts/publish.sh
 git add docs/wiki
 git commit -m "wiki: update"
 git push
 ```
+
+## Quality Tiers (global defaults)
+
+- stub: placeholder, body < 100 words
+- basic: body ≥ 100 words
+- standard: body ≥ 200 words + ≥ 2 sections
+- featured: body ≥ 200 words + ≥ 3 sections + ≥ 3 PN citations
+- premium: body ≥ 1000 words + image + ≥ 5 sections + ≥ 8 PN citations

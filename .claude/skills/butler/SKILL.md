@@ -8,9 +8,10 @@ description: 启动 Wiki 管家永续 loop。两队列系统（content/housekeep
 ## 第一步：读取项目配置
 
 ```
-local/config.md           ← 基础配置（WIKI_LANG、PORT、MEMEX_ROOT 等）
-local/butler/             ← butler 专属扩展（如目录存在）
-  chapter-map.md          ← PN 章节映射表（各 wiki 专属）
+local/config.md              ← 基础配置（WIKI_LANG、PORT、MEMEX_ROOT 等）
+local/gene/_context.md       ← 本 wiki 专属执行上下文（若存在则读取）
+local/butler/                ← butler 专属扩展（如目录存在）
+  chapter-map.md             ← PN 章节映射表（各 wiki 专属）
   [其他扩展文件]
 ```
 

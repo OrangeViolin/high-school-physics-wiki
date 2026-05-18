@@ -41,8 +41,22 @@
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
-- [ ] 共享 skills 链接（butler, enrich, wiki, msg, rfc, evolve）
+- [ ] 共享 skills 链接（运行脚本自动建立 symlink）：
+  ```bash
+  bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh" .
+  ```
+  脚本将为以下 skill 在 `.claude/skills/` 创建指向 `~/memex/.claude/skills/` 的 symlink：
+  `butler` `chapter-scan` `commit` `daily` `editor` `enrich` `evolve` `msg` `rfc` `serendipity` `why` `wiki` `comply`
+
+  - 已存在且正确的 symlink 跳过（幂等）
+  - 本地已有同名文件/目录时打印警告、不覆盖
 - [ ] docs submodule 初始化
+- [ ] 创建 `local/gene/_context.md`（butler 读取的 wiki 专属执行上下文）：
+  - PN 格式与章节范围
+  - 页面类型列表
+  - 质量档位特别说明（如有）
+  - 其他 wiki 专属约定
+  - 参考：`aima/local/gene/_context.md` 作为示例
 
 ### 0-C 安全初始化（必做）
 
@@ -486,12 +500,21 @@ export WIKI_ROOT="$PWD"        # 在 wiki 根目录下设置一次
 SCRIPTS="$MEMEX_ROOT/wiki/scripts"
 ```
 
+- [ ] **提取 epub 插图**（`extract_epub_images.py`）— 将 epub 内嵌图片导出到 `docs/wiki/images/`，**必须在 `normalize_fig_blocks.py` 之前执行**，否则 `:::image` 块引用的图片文件不存在，渲染时显示破图。
+  ```bash
+  python3 "$SCRIPTS/extract_epub_images.py" --epub corpus/raw/<book>.epub \
+    --out docs/wiki/images/
+  ```
+  - 导出后确认 `docs/wiki/images/` 下有图片文件（jpg/png/svg）
+  - 若原书无插图（纯文字 epub），此步跳过
+  - PDF 来源：用 `pdfimages` 或 `pdftoppm` 手动提取，再整理到 `docs/wiki/images/`
+
 - [ ] `normalize_pandoc_spans.py` — Pandoc 扩展 span 语法 → CommonMark
   （`{.italic}` → `*text*`，`{.bold}` → `**text**`，`{.superscript}` → `<sup>`，等；`{.fig-num}` 留给下一步）
   ```bash
   python3 "$SCRIPTS/normalize_pandoc_spans.py"
   ```
-- [ ] `normalize_fig_blocks.py` — `{.fig-num}` 图注 → `:::image fig="N.M" caption="..."` 语义块
+- [ ] `normalize_fig_blocks.py` — `{.fig-num}` 图注 → `:::image fig="N.M" caption="..."` 语义块；依赖上一步已提取图片文件
   ```bash
   python3 "$SCRIPTS/normalize_fig_blocks.py"
   ```
@@ -913,6 +936,12 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 2. **frontmatter 字段**：除通用字段（id / type / label / aliases / tags / description）外，该类型的专属字段（如 person 的 birth / death / affiliation）
 3. **引文规范**：blockquote 使用习惯、PN 密度期望值
 4. **质量阈值**：basic / standard / featured 各档的最低要求
+5. **插图引用规范**（原书有插图时）：若章节中存在与该类型强相关的图表（如算法流程图、架构图、实验结果图），模板应说明是否在词条页中引用。引用方式为直接嵌入 `:::image` 块，指向 `docs/wiki/images/` 下的图片文件：
+   ```markdown
+   :::image fig="3.2" src="images/fig-3-2.png" caption="图 3.2 …"
+   :::
+   ```
+   原书无插图或该类型词条与图表关联不强时，此项标注"不适用"即可。
 
 **输出**：`local/template/<type>-schema.md`（每个主要 type 一份）
 
@@ -1222,12 +1251,121 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
 
 ---
 
+### 8-C 全章节 Wikify（Pilot 词条链接回填）
+
+**前置条件**：所有类型的 EVV6 均已完成（8-B 全部通过）。  
+**目标**：将 Pilot 阶段建立的所有词条页面，在全部章节中建立 wikilink，使章节正文与词条互相导航。
+
+> **为何不纯用脚本**：字面匹配会产生大量错误链接——单词内部匹配、前缀/后缀误伤、同名不同义、语境下无意义的数字或缩写。本步骤要求对每处候选匹配进行语义反思，脚本只负责发现候选，判断和决策由 LLM 执行。
+
+#### 8-C-1 构建候选匹配列表
+
+用脚本对全部章节页面做字面扫描，生成候选列表，**不直接写入文件**：
+
+```bash
+# 收集所有 pilot 页面的 id、label、aliases
+python3 "$MEMEX_ROOT/wiki/scripts/collect_pilot_slugs.py" docs/wiki/pages/ \
+  --output /tmp/pilot_entities.json
+
+# 对全部章节扫描字面出现，输出候选列表
+python3 "$MEMEX_ROOT/wiki/scripts/scan_wikilink_candidates.py" \
+  --entities /tmp/pilot_entities.json \
+  --pages-dir docs/wiki/pages/ \
+  --type chapter \
+  --output /tmp/wikify_candidates.jsonl
+```
+
+每行候选格式：
+```json
+{"chapter": "ch01-xxx", "slug": "target-slug", "label": "目标词条名",
+ "match_text": "实际匹配文字", "context": "...前后各 60 字符...",
+ "line": 42, "already_linked": false}
+```
+
+#### 8-C-2 逐章语义审查（核心步骤）
+
+按章节顺序，对每章的候选匹配逐条进行语义反思。**每处候选必须经过以下判断，不可批量跳过**：
+
+**判断清单**：
+
+| 问题 | 说明 | 典型误判 |
+|------|------|---------|
+| 是否完整词项？ | 匹配文字是否为完整的名词/专名，未截断词素 | `"神经"` 匹配到 `"神经网络"` 中间；`"search"` 出现在 `"research"` 内 |
+| 前缀/后缀是否误伤？ | 匹配文字前后是否有紧贴的字符使其成为另一个词的一部分 | `"turing"` 匹配到 `"turing-complete"` 中的前半 |
+| 语境义是否一致？ | 此处的"该词"是否确实指向目标词条代表的概念，而非同名不同义用法 | `"agent"` 在"literary agent"语境下不应链到 AI Agent 词条 |
+| 是否已有上下文链？ | 同一章节同一词条是否已在前文链过？原则：每章只链第一次 | 重复链接降低可读性 |
+| 是否宜链？ | 是否在标题、代码块、引文块、脚注内？这些位置通常不宜加链 | 标题内的实体一般不链 |
+
+**每章处理流程**：
+
+1. 读取本章全文 + 本章所有候选条目
+2. 对每条候选，依次回答判断清单 5 个问题
+3. 输出决策：`accept`（加链）/ `reject`（理由）/ `defer`（存疑，留给 butler 后续处理）
+4. 将 `accept` 的候选写入补丁文件 `/tmp/wikify_patch_{chapter}.jsonl`
+5. 打印本章处理摘要到屏幕：
+
+```
+── ch01-introduction ──
+候选 12 条 → accept 7 / reject 4 / defer 1
+  reject: "learning"×2（语境为"machine learning"整体，不单独链）
+  reject: "Ada"×1（指人名 Ada Lovelace，但此处指编程语言 Ada）
+  defer:  "agent"×1（上下文含混，建议 butler 复查）
+```
+
+#### 8-C-3 批量应用补丁
+
+所有章节审查完毕后，统一应用补丁：
+
+```bash
+python3 "$MEMEX_ROOT/wiki/scripts/apply_wikilink_patch.py" \
+  --patches-dir /tmp/ \
+  --pages-dir docs/wiki/pages/ \
+  --dry-run   # 先预览，确认无误后去掉 --dry-run
+```
+
+`apply_wikilink_patch.py` 规则：
+- 每章只链同一词条的**第一次出现**（已是 wikilink 的跳过）
+- 不修改标题行、代码块、引文块（`>` 行）、脚注行
+- 中文使用 `[[id]]` 形式，英文使用 `[[label]]` 形式（按 `WIKI_LANG` 决定）
+
+#### 8-C-4 渲染验证与提交
+
+- [ ] `./wiki-daemon.sh start`，随机抽查 3–5 个章节，确认链接可点击跳转、无误链
+- [ ] 检查 `defer` 条目（已汇总到 `logs/butler/queue.md` P2 节，等待 butler 复查）
+- [ ] 写入处理日志 `logs/gene-express/YYYY-MM-DD-8C-wikify-summary.md`：
+  - 总候选数、accept/reject/defer 分布
+  - 典型 reject 理由归类（供 butler 后续 wikify 参考）
+- [ ] commit：`wikify: Phase 8-C — link pilot pages in all chapters ({N} links added)`
+
+---
+
+### 8-D 重建反向链接索引
+
+**前置条件**：8-C Wikify 全部章节链接已写入并 commit。
+
+所有 wikilink 写入后，必须重建 backlinks 索引，词条页面的"被引用"区块才能正确显示哪些章节引用了该词条。
+
+执行 **LNK19**（[backlinks-rebuild]($MEMEX_ROOT/skills/gene/LNK19-backlinks-rebuild.md)）：
+
+```bash
+python3 wiki/scripts/build_backlinks.py --stats
+git add wiki/public/backlinks.json
+```
+
+- [ ] 输出"覆盖 N 个被引用页，共 M 条反向链接"，N、M 均大于零
+- [ ] 本地启动 Wiki，打开任意 pilot 词条页面，确认"引用此页"区块正常显示
+- [ ] commit：`index: rebuild backlinks after Phase 8-C wikify`
+
+---
+
 ### 完成条件
 
 - [ ] **8-A**：CHK7 全部通过（7 项），试建页无遗留阻塞问题
 - [ ] 所有主要类型完成三轮 SCN27+EVV5 迭代及 EVV6 元反思
 - [ ] 每种类型有 15 个 quality ≥ standard 的 pilot 页
 - [ ] 所有类型模板已定稿（EVV6 状态为 converged 或 partial）
+- [ ] **8-C**：全章节 Wikify 完成，处理日志已写入，defer 条目已入队
+- [ ] **8-D**：backlinks 索引已重建，词条页面"引用此页"区块正常显示
 - [ ] 首页各分区能展示对应类型词条，渲染无报错
 - [ ] 发现的工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列
 - [ ] 回填修订历史：
@@ -1235,6 +1373,231 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
   python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
   ```
 - [ ] commit: `pilot: Phase 8 complete — {N} types × 15 pages, templates finalized`
+
+---
+
+## Phase 9 — 总结复盘与启动 Butler
+
+**前置条件**：Phase 8 全部类型的 EVV6 完成且人工审核通过。
+
+**目标**：系统性回顾整个 boot 过程，沉淀发现，提交必要的 RFC，正式宣告 boot 结束，并引导用户进入 butler 日常循环。
+
+---
+
+### 9-A 全过程问题汇总
+
+读取以下来源，汇总整个 boot 过程（Phase 0–8）中发现的所有问题：
+
+- `ref/rfc/` 下所有已提交的 RFC 文件（按 status 分类：proposed / implemented / rejected）
+- `logs/gene-express/` 下所有 EVV5/EVV6 日志中标注的"遗留问题"和"待 EVV6 关注"条目
+- Phase 8 各轮 CHK7 日志中记录的失败项和修复记录
+- `logs/butler/housekeeping_queue.md` 中在 Phase 8 期间积累的内务条目
+
+输出汇总表（打印到屏幕）：
+
+```
+Phase 9 — Boot 过程问题全景
+════════════════════════════════════════
+RFC 汇总（共 N 个）：
+  · [proposed]     rfc-XXXX-slug — 一句话描述
+  · [implemented]  rfc-XXXX-slug — 一句话描述
+  · [rejected]     rfc-XXXX-slug — 一句话描述
+
+EVV5/EVV6 遗留问题（共 N 条）：
+  · {类型} {轮次}：{问题描述}
+
+内务队列积压（共 N 条）：
+  · {条目}
+════════════════════════════════════════
+```
+
+### 9-B Boot 过程复盘
+
+回顾 Phase 0–8 执行过程，针对以下三个层面分别判断是否需要修改：
+
+**层面 1：Pilot 流程相关基因**
+
+| 基因 | 问题描述 | 是否需要 RFC |
+|------|---------|------------|
+| SCN27 | {若有} | 是/否 |
+| EVV5 | {若有} | 是/否 |
+| EVV6 | {若有} | 是/否 |
+| CHK7 | {若有} | 是/否 |
+
+**层面 2：Boot 流程本身**（BIOS.spec.md 各 Phase 的规范描述）
+
+| Phase | 问题描述 | 是否需要 RFC |
+|-------|---------|------------|
+| Phase N | {若有} | 是/否 |
+
+**层面 3：支撑脚本或规范文件**（`$MEMEX_ROOT/wiki/scripts/`、`ref/spec/` 等）
+
+| 文件 | 问题描述 | 是否需要 RFC |
+|------|---------|------------|
+| {文件} | {若有} | 是/否 |
+
+**原则**：
+- 同一文件的多处修改合并为 1 个 RFC；不同文件的修改各自独立提交
+- 非阻塞性改进意见可放入 housekeeping 队列，不必开 RFC
+- 若无发现，明确写出"本次 boot 未发现需要修改的规范"
+
+### 9-C 提交复盘 RFC（按需）
+
+对 9-B 中判定需要 RFC 的每个目标文件，执行：
+
+1. 在 `ref/rfc/` 下创建 `rfc-<wiki>-NNNN-slug.md`（status: proposed）
+2. 执行 `/rfc ref/rfc/rfc-<wiki>-NNNN-slug.md` 提交为 memex GitHub issue
+3. 将 issue URL 写回 RFC 文件的 Issue 字段
+
+不同文件的修改意见对应不同 RFC，一次可连续提交多个。
+
+### 9-D 保存 Boot 复盘文档
+
+将整个 boot 过程的复盘结论写入 `local/memory/boot_summary.md`（文件不存在则新建，已存在则覆盖）。
+
+文件模板：
+
+```markdown
+---
+wiki: <wiki-name>
+boot_completed: YYYY-MM-DD
+phases: 0–8
+---
+
+# Boot 复盘总结
+
+## 基本统计
+
+| 指标 | 数量 |
+|------|------|
+| 导入章节 | N 个 |
+| PN 赋号段落 | N 段 |
+| Pilot 页面 | N 个（M 种类型） |
+| 提交 RFC（boot 期间） | N 个 |
+| 内务队列积压 | N 条 |
+
+## RFC 清单
+
+| 编号 | slug | status | 目标文件 | 一句话描述 |
+|------|------|--------|---------|-----------|
+| NNNN | slug | proposed/implemented/rejected | {文件} | {描述} |
+
+## Pilot 流程发现
+
+### 基因层问题
+
+| 基因 | 问题描述 | 处置 |
+|------|---------|------|
+| {基因} | {描述} | RFC NNNN / housekeeping / 无需处理 |
+
+### Boot 流程层问题
+
+| Phase | 问题描述 | 处置 |
+|-------|---------|------|
+| Phase N | {描述} | RFC NNNN / housekeeping / 无需处理 |
+
+### 脚本/规范层问题
+
+| 文件 | 问题描述 | 处置 |
+|------|---------|------|
+| {文件} | {描述} | RFC NNNN / housekeeping / 无需处理 |
+
+## EVV5/EVV6 遗留问题
+
+- {类型} {轮次}：{问题描述}
+
+## Butler 实例命名
+
+| 角色 | focus | 实例名 |
+|------|-------|-------|
+| 探索者 | discover | {name} |
+| 创建者 | create | {name} |
+| 丰富者 | enrich | {name} |
+| 发布者 | publish | {name} |
+| 管理者 | housekeeping | {name} |
+
+## 经验总结
+
+> 用 2–5 句话概括本次 boot 最值得记录的教训或经验，供下一个 wiki 启动时参考。
+```
+
+文件写完后提交到 git：
+
+```bash
+git add local/memory/boot_summary.md
+bash wiki/scripts/skill_commit.sh "docs: boot summary for Phase 9 — <wiki-name>"
+```
+
+### 9-E Boot 结束宣告
+
+所有 RFC 提交完毕、`boot_summary.md` 保存后，将以下内容打印到屏幕：
+
+```
+╔══════════════════════════════════════════════════════╗
+║          Boot 完成 — Wiki 建设正式启动！              ║
+╠══════════════════════════════════════════════════════╣
+║  Phase 0–8 全部完成                                   ║
+║  · 已导入章节：N 个                                   ║
+║  · PN 赋号：N 段                                      ║
+║  · Pilot 页面：N 个（M 种类型）                       ║
+║  · 提交 RFC：N 个                                     ║
+╠══════════════════════════════════════════════════════╣
+║  下一步：进入 butler 日常建设循环                      ║
+║  /butler --instance <name> --focus <focus>            ║
+╚══════════════════════════════════════════════════════╝
+```
+
+### 9-F Butler 实例命名（可选）
+
+Butler 支持多实例并行，每个实例对应一个专注方向。进入 butler 之前，可以为各实例起有主题感的名字，让建设过程更有代入感。
+
+**步骤**：
+
+1. 根据本 wiki 的主题（书名、内容特质、语言风格），为以下 5 个标准实例角色**各建议 1 个主题化名字**，打印到屏幕供用户选择：
+
+   | 角色 | focus | 建议名字 | 名字由来 |
+   |------|-------|---------|---------|
+   | 探索者 | discover | {建议} | {理由} |
+   | 创建者 | create | {建议} | {理由} |
+   | 丰富者 | enrich | {建议} | {理由} |
+   | 发布者 | publish | {建议} | {理由} |
+   | 管理者 | housekeeping | {建议} | {理由} |
+
+   命名原则：取自书中人物、地名、概念，或体现该角色的职能特质；避免通用词（如"管家"、"助手"）。
+
+2. 询问用户："以上名字是否满意？可以直接确认，或按角色修改。"
+
+3. 用户确认后，将命名写入 `local/config.md`：
+
+   ```
+   BUTLER_INSTANCE_DISCOVER={name}
+   BUTLER_INSTANCE_CREATE={name}
+   BUTLER_INSTANCE_ENRICH={name}
+   BUTLER_INSTANCE_PUBLISH={name}
+   BUTLER_INSTANCE_HOUSEKEEPING={name}
+   ```
+
+4. 打印最终启动命令供用户复制执行：
+
+   ```
+   /butler --instance {discover-name}     --focus discover
+   /butler --instance {create-name}       --focus create
+   /butler --instance {enrich-name}       --focus enrich
+   /butler --instance {publish-name}      --focus publish
+   /butler --instance {housekeeping-name} --focus housekeeping
+   ```
+
+> 若用户跳过命名步骤，默认使用角色英文名（explorer / creator / enricher / publisher / housekeeper）。
+
+---
+
+**Phase 9 完成条件**：
+
+- [ ] 问题汇总表已打印到屏幕
+- [ ] 复盘分析已完成，需要修改的规范已提交 RFC
+- [ ] `local/memory/boot_summary.md` 已写入并 commit
+- [ ] Boot 结束宣告已打印
+- [ ] Butler 实例命名已确认（或用户选择跳过），`local/config.md` 已更新
 
 ---
 
