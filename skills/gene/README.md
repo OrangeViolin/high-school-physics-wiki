@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 313 个基因（统计于 2026-05-18 · general: 204, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）
+> 共 316 个基因（统计于 2026-05-18 · general: 209, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1；含 1 个废弃文件 FIX6-fix-emdash）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
 
@@ -20,8 +20,8 @@
 | AFF | **Aff**iliation | 4 | 机构关联管理 |
 | APP | **App**lication | 4 | 应用构造（渲染、游戏化、语义搜索） |
 | BLK | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| CHK | **Ch**ec**k**list | 4 | 质检清单 |
-| COR | **Cor**pus | 8 | 语料校勘（古籍文本校正、句读、翻译等） |
+| CHK | **Ch**ec**k**list | 5 | 质检清单 |
+| COR | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | EVT | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | FIX | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | FLD | **F**ie**ld** | 8 | 字段/标签维护 |
@@ -29,17 +29,17 @@
 | IMG | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | KLG | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | LNK | **L**i**n**K | 18 | 链接管理 |
-| LNT | **L**i**n**t** | 12 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
+| LNT | **L**i**n**t** | 13 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
 | MEA | **Mea**sure | 4 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | MTD | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | NER | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
 | NEW | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | ONT | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
-| PRJ | **Pr**o**j**ect | 7 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
+| PRJ | **Pr**o**j**ect | 8 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
 | PRE | **Pre**processing | 18 | 数据库构建等原子预处理步骤（PRE1-18） |
-| QLT | **Qua****l**i**t**y | 7 | 质量审计 |
-| QUO | **Quo**tation | 20 | 引文标注（QUO1-20） |
-| RCH | **e**n**R**i**ch** | 8 | 深化丰富（从 NEW 迁出） |
+| QLT | **Qua****l**i**t**y | 8 | 质量审计 |
+| QUO | **Quo**tation | 22 | 引文标注（QUO1-22） |
+| RCH | **e**n**R**i**ch** | 9 | 深化丰富（从 NEW 迁出） |
 | RSN | **Rea**so**n**ing | 5 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
 | REL | **Rel**ation | 5 | 关系构建（事件/人物/实体关系、SPO三元组） |
 | CRR | Co**r****r**ect | 5 | 实体审查纠错 |
@@ -47,7 +47,7 @@
 | RHT | **R**he**t**oric | 1 | 修辞标注 |
 | RUL | **R**u**l**e | 1 | 规则积累 |
 | SAF | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
-| SCN | **Sc**a**n** | 25 | 扫描发现（SCN1-25） |
+| SCN | **Sc**a**n** | 26 | 扫描发现（SCN1-26） |
 | SRH | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | STC | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 

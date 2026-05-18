@@ -317,8 +317,21 @@ def main() -> int:
                     "sz": size_after, "lc": len(current_ln),
                     "ln": " ".join(current_ln),
                 }
-                diff_chunks = []
                 size_before = last.get("sz", 0) if last else 0
+                # 重建 parent 内容以计算 diff_chunks（仅用于 recent.lite 统计）
+                if not entries:
+                    parent_content = ""   # 新建页面：parent 为空
+                else:
+                    snap_idx = len(entries) - 1
+                    while snap_idx >= 0 and entries[snap_idx].get("t") != "snap":
+                        snap_idx -= 1
+                    parent_ln = (entries[snap_idx]["ln"].split()
+                                 if snap_idx >= 0 else [])
+                    for j in range(snap_idx + 1, len(entries)):
+                        parent_ln = _apply_delta(parent_ln, entries[j]["dl"])
+                    parent_lines = [_resolve_line(h, regs) for h in parent_ln]
+                    parent_content = "\n".join(parent_lines) + "\n" if parent_lines else ""
+                diff_chunks = _diff(parent_content, content)
             else:
                 snap_idx = len(entries) - 1
                 while snap_idx >= 0 and entries[snap_idx].get("t") != "snap":
