@@ -176,9 +176,9 @@ CSS 文件位置确认：
 
 ```bash
 # 引擎 CSS 文件路径
-wiki/public/assets/css/main.css
+docs/wiki/assets/css/main.css
 # 或主题特定 CSS
-wiki/public/assets/css/themes/
+docs/wiki/assets/css/themes/
 ```
 
 ## 不适用的情况

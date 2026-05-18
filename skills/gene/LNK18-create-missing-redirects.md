@@ -26,7 +26,7 @@ python3 wiki/scripts/create_missing_redirects.py redirects.json
 python3 wiki/scripts/create_missing_redirects.py --map "汉武帝:刘彻" "吕太后:吕后"
 
 # 指定页面目录
-python3 wiki/scripts/create_missing_redirects.py --map "foo:bar" --pages-dir wiki/public/pages
+python3 wiki/scripts/create_missing_redirects.py --map "foo:bar" --pages-dir docs/wiki/pages
 ```
 
 ### 映射文件格式

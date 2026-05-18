@@ -588,4 +588,16 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 | 2026-05-14 | REF3-entity-boundary-repair.md | [CRR3-entity-boundary-repair.md](CRR3-entity-boundary-repair.md) | CRR 前缀独立 |
 | 2026-05-14 | REF4-type-internal-multround-reflection.md | [CRR4-type-internal-multround-reflection.md](CRR4-type-internal-multround-reflection.md) | CRR 前缀独立 |
 | 2026-05-14 | PRE2-entity-annotation-pipeline.md | [PRE11-entity-annotation-pipeline.md](PRE11-entity-annotation-pipeline.md) | 编号重排（与 split-long-paragraph 冲突） |
+
+---
+
+### 2026-05-19 · [memex] 新增 LNK19 backlinks-rebuild
+
+新增 **LNK19-backlinks-rebuild**：封装 `build_backlinks.py` 为标准原子基因，补齐 LNK 系列中缺失的索引维护环节。此前 `backlinks.json` 仅作为数据源被其他基因读取（FLD5、HKP34、HKP38 等），无专属基因负责重建。
+
+**新增基因（1 个）：**
+
+- [LNK19-backlinks-rebuild.md](LNK19-backlinks-rebuild.md)（memex）  （运行 `wiki/scripts/build_backlinks.py` 重建 `docs/wiki/backlinks.json` 反向链接索引；触发场景：新增/删除页面、批量改链、pages.json 重建后）
+
+当前总量：**327 个**活跃基因文件（含 3 个废弃文件；不含 README.md 和 CHANGELOG.md）。
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |

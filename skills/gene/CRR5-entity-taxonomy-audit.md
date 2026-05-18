@@ -26,7 +26,7 @@ tags: [evolve]
 
 1. **选定目标索引**：确定要审计的分类索引页（person.html / official.html / place.html 等）
    ```bash
-   ls wiki/public/pages/index/
+   ls docs/wiki/pages/index/
    ```
 2. **逐类检查条目归属**：对每个分类下的条目，判断是否确属该类
    - 检查条目 frontmatter 中的 type 字段是否与索引分类一致
@@ -34,7 +34,7 @@ tags: [evolve]
 3. **检测跨类重复**：扫描所有索引页面，查找出现在多个类别中的同一条目
    ```bash
    # 提取所有索引中的条目列表，找出跨类重复
-   grep -roh '\[\[[^]]*\]\]' wiki/public/pages/index/*.html | sort | uniq -d
+   grep -roh '\[\[[^]]*\]\]' docs/wiki/pages/index/*.html | sort | uniq -d
    ```
 4. **提出调整建议**：包括——
    - 移出误分类条目到正确类别

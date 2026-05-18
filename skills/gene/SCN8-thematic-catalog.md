@@ -37,7 +37,7 @@ tags: []
 # 导出所有已有词条名和别名
 python3 -c "
 import json
-data = json.load(open('wiki/public/pages.json'))
+data = json.load(open('docs/wiki/pages.json'))
 known = set()
 for k, v in data['pages'].items():
     known.add(k)

@@ -40,7 +40,7 @@ tags: []
 ```python
 import pathlib, re
 
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 pattern = re.compile(r'^>\s*（\d{3}-\d{3}(?:/\d{3})?）\s*$', re.MULTILINE)
 orphan_pages = []
 for f in pages.rglob('*.md'):
@@ -60,7 +60,7 @@ for count, slug in orphan_pages[:20]:
 ```python
 import pathlib, re
 
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 # 匹配：blockquote 正文行 + 换行 + 孤独 PN 行
 fix_pattern = re.compile(
     r'(^>[^\n]+)\n(^>\s*（\d{3}-\d{3}(?:/\d{3})?）\s*)$',
@@ -88,7 +88,7 @@ for f in pages.rglob('*.md'):
 python3 -c "
 import pathlib, re
 p = re.compile(r'^> *（\d{3}', re.MULTILINE)
-for f in pathlib.Path('wiki/public/pages').rglob('*.md'):
+for f in pathlib.Path('docs/wiki/pages').rglob('*.md'):
     m = p.search(f.read_text())
     if m: print(f.name, m.group())
 " | head -20

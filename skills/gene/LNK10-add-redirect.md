@@ -26,7 +26,7 @@ tags: []
 ## 执行步骤
 
 1. 确认别名对应的规范页面 id
-2. 新建 `wiki/public/pages/{别名}.md`：
+2. 新建 `docs/wiki/pages/{别名}.md`：
    ```markdown
    #REDIRECT [[规范页id]]
    ```

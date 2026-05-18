@@ -45,7 +45,7 @@ python3 wiki/scripts/butler/bulk_wikilink.py --dry-run
 
 ## ⚠️ 作用范围：仅限 pages/*.md
 
-wikify 标注**只允许**发生在 `wiki/public/pages/*.md`（即 wiki 词条页面）上。  
+wikify 标注**只允许**发生在 `docs/wiki/pages/*.md`（即 wiki 词条页面）上。  
 其他一切文件均不得被 wikify，包括但不限于：
 
 - `wiki/data/sentence_index/` — 书本原始语料
@@ -53,7 +53,7 @@ wikify 标注**只允许**发生在 `wiki/public/pages/*.md`（即 wiki 词条�
 - `skills/` 技能文档
 - `site/wiki/history/` 历史记录
 - BibTeX、引用块、frontmatter 字段值
-- 任何非 `wiki/public/pages/` 路径下的文件
+- 任何非 `docs/wiki/pages/` 路径下的文件
 
 ## ⚠️ 写入铁律：bulk_wikilink.py 绕过了 record_revision.py
 

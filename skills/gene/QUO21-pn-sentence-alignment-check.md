@@ -38,7 +38,7 @@ PN 043-47 对应原文块：
 import re
 from pathlib import Path
 
-PAGES_DIR = Path('wiki/public/pages')
+PAGES_DIR = Path('docs/wiki/pages')
 NUMBERED_DIR = Path('corpus/archive/chapter_numbered')
 
 def get_pn_block(chapter_num, pn_num):

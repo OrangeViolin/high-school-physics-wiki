@@ -399,6 +399,7 @@ LNK 管理 wiki 内部链接网络的完整生命周期，按操作类型分四�
 | [LNK10-add-redirect](LNK10-add-redirect.md) | 5 | 建重定向页 | general | [shiji-kb] |
 | [LNK11-see-also](LNK11-see-also.md) | 5 | 详细参见增补 | general | [shiji-kb] |
 | [LNK18-create-missing-redirects](LNK18-create-missing-redirects.md) | 5 | 缺失页面批量创建 redirect（JSON 映射驱动） | general | [shiji-kb] |
+| [LNK19-backlinks-rebuild](LNK19-backlinks-rebuild.md) | 10 | 运行 build_backlinks.py 重建反向链接索引 | general | [] |
 
 **② 修链**（修复断链与边界问题）
 

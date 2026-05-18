@@ -46,7 +46,7 @@ tags: []
 ```python
 import pathlib, re
 
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 pn_pattern = re.compile(r'（(\d{3}-\d{3})）')  # 按项目PN格式调整
 quote_pattern = re.compile(r'^> (.+)$', re.MULTILINE)
 

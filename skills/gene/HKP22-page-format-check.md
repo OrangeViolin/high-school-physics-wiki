@@ -23,7 +23,7 @@ tags: []
 
 ```python
 from pathlib import Path
-PAGES = Path("wiki/public/pages")
+PAGES = Path("docs/wiki/pages")
 no_fm, no_h1 = [], []
 for f in sorted(PAGES.rglob("*.md")):
     text = f.read_text(encoding="utf-8")

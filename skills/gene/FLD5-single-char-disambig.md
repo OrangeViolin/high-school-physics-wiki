@@ -30,7 +30,7 @@ tags: []
 ```bash
 python3 -c "
 import json
-data = json.load(open('wiki/public/pages.json'))
+data = json.load(open('docs/wiki/pages.json'))
 single_char = {k: v['label'] for k,v in data['pages'].items() if len(k) == 1}
 print(f'单字页面共 {len(single_char)} 个:')
 for k, v in sorted(single_char.items()):
@@ -59,7 +59,7 @@ for k, v in sorted(single_char.items()):
 # 查找实际引用该单字页面的入链（非自动 wikify 产生的）
 python3 -c "
 import json
-bl = json.load(open('wiki/public/backlinks.json'))
+bl = json.load(open('docs/wiki/backlinks.json'))
 pages_with_links = {k: v for k, v in bl.items() if k in ['丈', '尺', '凫']}
 for k, v in pages_with_links.items():
     print(f'{k}: {len(v)} 条入链')
@@ -106,9 +106,9 @@ python3 wiki/scripts/build_registry.py
 
 ```bash
 # 确认新页存在，原页已变为 REDIRECT
-ls wiki/public/pages/丈_*.md
-grep "REDIRECT" wiki/public/pages/丈.md
+ls docs/wiki/pages/丈_*.md
+grep "REDIRECT" docs/wiki/pages/丈.md
 
 # 确认注册表更新
-python3 -c "import json; d=json.load(open('wiki/public/pages.json')); print('丈_(度量)' in d['pages'])"
+python3 -c "import json; d=json.load(open('docs/wiki/pages.json')); print('丈_(度量)' in d['pages'])"
 ```

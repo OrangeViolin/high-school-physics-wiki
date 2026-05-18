@@ -35,12 +35,12 @@ tags: []
 
 ```bash
 # 生成完整 WantedPages 排行（全库扫描）
-python3 wiki/scripts/butler/discover_wanted.py --top 100 --output-json wiki/public/data/wanted_pages.json
+python3 wiki/scripts/butler/discover_wanted.py --top 100 --output-json docs/wiki/data/wanted_pages.json
 
 # 查看结果
 python3 -c "
 import json
-data = json.load(open('wiki/public/data/wanted_pages.json'))
+data = json.load(open('docs/wiki/data/wanted_pages.json'))
 for item in data[:20]:
     print(f\"{item['count']:3d} 次  [[{item['slug']}]]\")
 "

@@ -57,7 +57,7 @@ python3 wiki/scripts/butler/corpus_search.py "许浑" --max 5
 对每个 ext 候选，找到哪个 wiki 页面中有引用该人物的诗句：
 
 ```bash
-grep -r "许浑" wiki/public/pages/ | grep "\[\[" | head -5
+grep -r "许浑" docs/wiki/pages/ | grep "\[\[" | head -5
 ```
 
 记录：引用的诗句内容、来源页面、PN（若诗句来自原文）。

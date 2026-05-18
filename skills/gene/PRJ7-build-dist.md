@@ -28,7 +28,7 @@ tags: []
 [ -f wiki/scripts/dist_build.sh ] || { echo "构建脚本不存在"; exit 1; }
 
 # 3. 提醒未提交的变更
-if ! git diff --quiet HEAD -- wiki/public/; then
+if ! git diff --quiet HEAD -- docs/wiki/; then
   echo "⚠️  engine 源码有未提交的变更，建议先 commit 再构建"
 fi
 ```

@@ -24,8 +24,8 @@ python3 wiki/scripts/pn_coverage_mapping.py
 
 # 指定路径
 python3 wiki/scripts/pn_coverage_mapping.py \
-  --pages-dir wiki/public/pages \
-  --registry wiki/public/pages.json \
+  --pages-dir docs/wiki/pages \
+  --registry docs/wiki/pages.json \
   --output-dir /tmp/pn-report
 ```
 

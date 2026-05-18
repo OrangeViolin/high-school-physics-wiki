@@ -44,7 +44,7 @@ tags: []
 # 扫描全库，统计含推理链文字的页面
 python3 -c "
 import pathlib, re
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 pattern = re.compile(r'(?:[^\n→]{0,30}→[^\n→]{0,30}){2,}|(?:——[^\n—]{5,30}){3,}')
 found = []
 for f in pages.rglob('*.md'):
@@ -65,7 +65,7 @@ for name in found[:20]:
 
 ```bash
 # 查看某页的问题段落
-grep -n "→" wiki/public/pages/页面名.md | head -20
+grep -n "→" docs/wiki/pages/页面名.md | head -20
 ```
 
 **修复原则**：
@@ -82,7 +82,7 @@ import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
 from page_utils import find_page_file
 
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 cot_pages = load_cot_list('wiki/memory/cot-text-repair.md')
 
 for slug in cot_pages:

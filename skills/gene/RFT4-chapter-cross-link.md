@@ -88,7 +88,7 @@ tags: [evolve]
 # 验证所有章节均已有 ## 互见 节
 python3 -c "
 import pathlib, re
-chapters = list(pathlib.Path('wiki/public/pages').rglob('第???.md'))
+chapters = list(pathlib.Path('docs/wiki/pages').rglob('第???.md'))
 missing = [f.name for f in chapters if '## 互见' not in f.read_text()]
 print(f'缺互见节: {len(missing)}\n' + '\n'.join(missing[:10]))
 "

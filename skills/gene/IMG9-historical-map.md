@@ -39,11 +39,11 @@ python3 "$MEMEX_ROOT/scripts/gene/map_page.py" PAGE_ID 春秋 --write
 python3 "$MEMEX_ROOT/scripts/gene/map_page.py" PAGE_ID --crop-deg 4.0 --write
 ```
 
-脚本逻辑：读取页面的 `coords` → 在地图范围注册表中匹配覆盖该坐标的地图 → 按时代和优先级排序 → 以坐标为中心裁切 → 保存为 `wiki/public/images/{时代}-{page_id}.jpg`
+脚本逻辑：读取页面的 `coords` → 在地图范围注册表中匹配覆盖该坐标的地图 → 按时代和优先级排序 → 以坐标为中心裁切 → 保存为 `docs/wiki/images/{时代}-{page_id}.jpg`
 
 ### 第二步：验证输出
 
-- 图片文件存在于 `wiki/public/images/`
+- 图片文件存在于 `docs/wiki/images/`
 - frontmatter 已追加 `images:` 字段
 - `## 地理位置` 节已追加配图说明
 

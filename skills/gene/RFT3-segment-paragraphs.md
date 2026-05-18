@@ -43,7 +43,7 @@ def count_long_paragraphs(path, threshold=300):
     return long_paras
 
 # 扫描所有章节页面
-chapter_dir = pathlib.Path('wiki/public/pages')
+chapter_dir = pathlib.Path('docs/wiki/pages')
 results = []
 for f in sorted(chapter_dir.rglob('第???.md')):
     lp = count_long_paragraphs(f, 300)
@@ -73,7 +73,7 @@ print('\n'.join(f'{n}: {c} 处长段落' for n,c in results[:20]))
 # 验证原文字符无损（切分前后字数应完全相同）
 python3 -c "
 before = open('backup/第001回.md').read().replace('\n\n', '\n').replace('\n', '')
-after = open('wiki/public/pages/第001回.md').read().replace('\n\n', '\n').replace('\n', '')
+after = open('docs/wiki/pages/第001回.md').read().replace('\n\n', '\n').replace('\n', '')
 assert before == after, '字符损失！'
 print('验证通过')
 "

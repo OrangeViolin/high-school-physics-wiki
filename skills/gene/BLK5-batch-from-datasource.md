@@ -86,14 +86,14 @@ python3 wiki/scripts/build_registry.py
 
 ```bash
 # 检查新建页面数量
-git diff --name-only HEAD | grep "wiki/public/pages/" | wc -l
+git diff --name-only HEAD | grep "docs/wiki/pages/" | wc -l
 
 # 检查注册表完整性
 python3 wiki/scripts/build_registry.py --check
 
 # 抽查 5 个页面的修订历史
 for slug in 页A 页B 页C; do
-  python3 -c "import json; d=json.load(open(f'wiki/public/history/{slug}.json')); print(d['latest_rev_id'])"
+  python3 -c "import json; d=json.load(open(f'docs/wiki/history/{slug}.json')); print(d['latest_rev_id'])"
 done
 ```
 

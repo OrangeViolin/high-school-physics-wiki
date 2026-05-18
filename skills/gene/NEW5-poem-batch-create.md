@@ -101,7 +101,7 @@ books: [红楼梦]
 python3 wiki/scripts/build_registry.py
 
 # 扫描旧格式 PN 并统一
-grep -r 'NNN-PPP至NNN-PPP' wiki/public/pages/ | head  # 旧格式检查
+grep -r 'NNN-PPP至NNN-PPP' docs/wiki/pages/ | head  # 旧格式检查
 ```
 
 ## 注意事项

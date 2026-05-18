@@ -37,7 +37,7 @@ AI生成（词条为"红楼梦"）：《》第三回写道……
 ```python
 import pathlib, re
 
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 empty_bracket_patterns = [
     re.compile(r'《》'),
     re.compile(r'「」'),
@@ -84,7 +84,7 @@ def repair_empty_bracket(slug, context_before, context_after):
 # 重新扫描，确认空括号归零
 python3 -c "
 import pathlib, re
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 pats = [re.compile(p) for p in ['《》','「」','『』']]
 total = sum(len(p.findall(f.read_text())) for f in pages.rglob('*.md') for p in pats)
 print(f'残留空括号: {total} 处')

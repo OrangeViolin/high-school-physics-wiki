@@ -43,7 +43,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
 from page_utils import find_page_file
 
-pages_root = pathlib.Path('wiki/public/pages')
+pages_root = pathlib.Path('docs/wiki/pages')
 queue_text = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 # 找所有未完成条目
 pattern = r'- \[ \] (P[123]) \w+ \| (\S+) \|'
@@ -104,7 +104,7 @@ EOF
 python3 -c "
 import json, re, pathlib
 
-pages = json.load(open('wiki/public/pages.json'))['pages']
+pages = json.load(open('docs/wiki/pages.json'))['pages']
 queue = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 
 for line in queue.split('\n'):
@@ -137,7 +137,7 @@ grep -c '- \[ \]' wiki/logs/butler/queue.md
 # 确认无误标记（已存在页面被标记完成）
 python3 -c "
 import json, re, pathlib
-pages = json.load(open('wiki/public/pages.json'))['pages']
+pages = json.load(open('docs/wiki/pages.json'))['pages']
 queue = pathlib.Path('wiki/logs/butler/queue.md').read_text()
 # 检查被标记为完成的条目对应页面是否真的存在
 completed = re.findall(r'- \[x\] \S+ \S+ \| (\S+) \|', queue)

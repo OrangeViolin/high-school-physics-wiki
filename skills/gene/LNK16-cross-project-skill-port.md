@@ -52,7 +52,7 @@ tags: []
 ```python
 # 差异检查项（移植前逐一确认）
 PORTING_CHECKLIST = [
-    ('路径', 'wiki/corpus 是否存在', 'wiki/public/pages 是否存在'),
+    ('路径', 'wiki/corpus 是否存在', 'docs/wiki/pages 是否存在'),
     ('脚本', 'edit_page.py 参数格式', 'add_page.py 调用方式'),
     ('字段', 'type 的合法值域', 'frontmatter 扩展字段'),
     ('PN',   'PN 格式定义', 'PN 解析函数'),

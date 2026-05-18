@@ -30,7 +30,7 @@ tags: []
 
 ## 前置条件
 
-- 页面文件位于 `site/wiki/pages/` 或 `wiki/public/pages/`
+- 页面文件位于 `site/wiki/pages/` 或 `docs/wiki/pages/`
 
 ## 执行步骤
 

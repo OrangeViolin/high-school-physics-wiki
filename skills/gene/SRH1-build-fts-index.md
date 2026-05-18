@@ -36,8 +36,8 @@ tags: []
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| `pagesDir` | string | `"wiki/public/pages"` | 章节文件所在目录（相对 Wiki 根） |
-| `outputPath` | string | `"wiki/public/data/fts-index.json"` | 索引输出路径（相对 Wiki 根） |
+| `pagesDir` | string | `"docs/wiki/pages"` | 章节文件所在目录（相对 Wiki 根） |
+| `outputPath` | string | `"docs/wiki/data/fts-index.json"` | 索引输出路径（相对 Wiki 根） |
 | `pageType` | string | `"chapter"` | frontmatter type 过滤值 |
 | `chapterNumField` | string | `"chapter_num"` | 章号 frontmatter 字段名 |
 | `chapterTitleField` | string | `"chapter_title"` | 标题 frontmatter 字段名 |

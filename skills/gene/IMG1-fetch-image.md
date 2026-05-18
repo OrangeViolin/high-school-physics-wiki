@@ -36,7 +36,7 @@ image_credit: 来源（Wikimedia Commons 等）
 ## 后置检查
 
 - `image` 字段存在
-- 图片文件实际存在于 `wiki/public/images/`
+- 图片文件实际存在于 `docs/wiki/images/`
 
 ## 本项目适用性
 

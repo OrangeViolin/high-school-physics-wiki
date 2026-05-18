@@ -41,7 +41,7 @@ wiki 内部链接通过别名解析（`[[叶]]` → `[[叶文洁]]`）。当多�
 import json
 from collections import defaultdict
 
-def audit_alias_conflicts(pages_json: str = 'wiki/public/pages.json'):
+def audit_alias_conflicts(pages_json: str = 'docs/wiki/pages.json'):
     pages = json.load(open(pages_json))['pages']
     
     alias_map = defaultdict(list)  # alias → [slug列表]

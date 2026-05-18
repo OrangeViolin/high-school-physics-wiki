@@ -21,7 +21,7 @@ tags: []
 ## 执行步骤
 
 ```bash
-python3 wiki/scripts/butler/pn_verify.py wiki/public/pages/<slug>.md
+python3 wiki/scripts/butler/pn_verify.py docs/wiki/pages/<slug>.md
 ```
 
 单页模式（推荐，原子操作）：

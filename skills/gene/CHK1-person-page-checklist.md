@@ -26,7 +26,7 @@ tags: []
 
 ```bash
 # 检测2列年表（缺PN列）
-grep -A2 "## 生平年表" wiki/public/pages/<页面名>.md | grep "^| " | head -3
+grep -A2 "## 生平年表" docs/wiki/pages/<页面名>.md | grep "^| " | head -3
 ```
 
 **判定**：若表头含 `| 年份 | 事件 |`（只有2列）→ 违规，需修复。
@@ -40,7 +40,7 @@ grep -A2 "## 生平年表" wiki/public/pages/<页面名>.md | grep "^| " | head 
 **检查**：人物关系节必须用bullet格式，每个分类下 `- [[人名]]（英文名）：描述（PN）`，**禁止**行内逗号分隔格式。
 
 ```bash
-grep -A30 "## 人物关系" wiki/public/pages/<页面名>.md | grep "^\*\*"
+grep -A30 "## 人物关系" docs/wiki/pages/<页面名>.md | grep "^\*\*"
 ```
 
 **判定**：若某 `**分类**` 行后没有紧跟 `- [[` 格式 → 违规。
@@ -68,7 +68,7 @@ grep -A30 "## 人物关系" wiki/public/pages/<页面名>.md | grep "^\*\*"
 ```bash
 python3 -c "
 import yaml, pathlib
-fm = pathlib.Path('wiki/public/pages/<页面名>.md').read_text()
+fm = pathlib.Path('docs/wiki/pages/<页面名>.md').read_text()
 raw = fm.split('---')[1]
 d = yaml.safe_load(raw)
 required = ['id','type','label','aliases','description','era','field','affiliation','nationality','born','quality']
@@ -106,15 +106,15 @@ print('quality:', d.get('quality'))
 
 ```bash
 # 检测节名和子节数量
-grep "^## 学术思想" wiki/public/pages/<页面名>.md
-grep "^### " wiki/public/pages/<页面名>.md | wc -l
+grep "^## 学术思想" docs/wiki/pages/<页面名>.md
+grep "^### " docs/wiki/pages/<页面名>.md | wc -l
 # 检测整节字数（近似）
-awk '/^## 学术思想/,/^## [^学]/' wiki/public/pages/<页面名>.md | wc -c
+awk '/^## 学术思想/,/^## [^学]/' docs/wiki/pages/<页面名>.md | wc -c
 
 # 检测各子节是否含prose层PN（关键：非blockquote、非表格行中需有引用）
 python3 -c "
 import re, pathlib
-txt = pathlib.Path('wiki/public/pages/<页面名>.md').read_text()
+txt = pathlib.Path('docs/wiki/pages/<页面名>.md').read_text()
 # 截取学术思想节
 m = re.search(r'^## 学术思想.*?(?=^## )', txt, re.M|re.S)
 if not m: print('节不存在'); exit()
@@ -146,7 +146,7 @@ for sub in subsections:
 - `## 原文引用`
 
 ```bash
-grep "^## " wiki/public/pages/<页面名>.md
+grep "^## " docs/wiki/pages/<页面名>.md
 ```
 
 **判定**：缺任意节 → 违规（须补齐）。
@@ -170,7 +170,7 @@ ls docs/build-log/<页面名>.md 2>/dev/null && echo 存在 || echo 缺失
 **检查**：每条blockquote末尾必须有 `（NNN-PPP）` 格式的PN编号。
 
 ```bash
-grep "^>" wiki/public/pages/<页面名>.md | grep -v '（[0-9][0-9][0-9]-[0-9][0-9][0-9]）' | head -5
+grep "^>" docs/wiki/pages/<页面名>.md | grep -v '（[0-9][0-9][0-9]-[0-9][0-9][0-9]）' | head -5
 ```
 
 **判定**：有blockquote行无PN → 违规。
@@ -182,7 +182,7 @@ grep "^>" wiki/public/pages/<页面名>.md | grep -v '（[0-9][0-9][0-9]-[0-9][0
 **检查**：prose段落（非blockquote行）中禁止使用破折号（——）作为句子连接词、解释引导或插入语。
 
 ```bash
-grep "——" wiki/public/pages/<页面名>.md | grep -v "^>"
+grep "——" docs/wiki/pages/<页面名>.md | grep -v "^>"
 # 应返回空；blockquote中的——（原文引用）允许保留
 ```
 
@@ -204,13 +204,13 @@ grep "——" wiki/public/pages/<页面名>.md | grep -v "^>"
 
 ```bash
 # 检测裸PN（单个，年表/著作表内）
-grep -n "| [0-9][0-9][0-9]-[0-9][0-9][0-9] |" wiki/public/pages/<页面名>.md
+grep -n "| [0-9][0-9][0-9]-[0-9][0-9][0-9] |" docs/wiki/pages/<页面名>.md
 
 # 检测多裸PN顿号/逗号合并（无括号，在表格单元格内）
-grep -n "| [0-9][0-9][0-9]-[0-9][0-9][0-9][、，]" wiki/public/pages/<页面名>.md
+grep -n "| [0-9][0-9][0-9]-[0-9][0-9][0-9][、，]" docs/wiki/pages/<页面名>.md
 
 # 检测顿号/逗号合并（有括号）
-grep -n "（[0-9][0-9][0-9]-[0-9][0-9][0-9][、，]" wiki/public/pages/<页面名>.md
+grep -n "（[0-9][0-9][0-9]-[0-9][0-9][0-9][、，]" docs/wiki/pages/<页面名>.md
 ```
 
 **判定**：有任意违规格式 → 违规，用Python正则机械替换，通过 `edit_page.py --allow-citation-edit` 写入。
@@ -223,7 +223,7 @@ grep -n "（[0-9][0-9][0-9]-[0-9][0-9][0-9][、，]" wiki/public/pages/<页面�
 
 ```bash
 python3 -c "
-content = open('wiki/public/pages/<页面名>.md').read()
+content = open('docs/wiki/pages/<页面名>.md').read()
 paras = [p.strip() for p in content.split('\n\n')
          if p.strip() and not p.strip()[0] in '#|>-*']
 long = [(len(p), p[:40]) for p in paras if len(p) > 250]
@@ -241,11 +241,11 @@ for n, s in long: print(f'{n}字: {repr(s)}')
 
 ```bash
 # 检测是否有核心著作节
-grep "^## 核心著作" wiki/public/pages/<页面名>.md
+grep "^## 核心著作" docs/wiki/pages/<页面名>.md
 # 检测5列格式（必须含出处列）
-grep "^| 年份 | 著作 | 原题 | 核心贡献 | 出处 |" wiki/public/pages/<页面名>.md
+grep "^| 年份 | 著作 | 原题 | 核心贡献 | 出处 |" docs/wiki/pages/<页面名>.md
 # 检测是否有行缺少PN
-awk '/^## 核心著作/,/^## [^核]/' wiki/public/pages/<页面名>.md | grep "^|" | grep -v "年份\|---" | grep -v "（[0-9]"
+awk '/^## 核心著作/,/^## [^核]/' docs/wiki/pages/<页面名>.md | grep "^|" | grep -v "年份\|---" | grep -v "（[0-9]"
 ```
 
 **标准格式**：

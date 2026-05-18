@@ -41,8 +41,8 @@ tags: []
 ```python
 import pathlib, re, json
 
-pages = pathlib.Path('wiki/public/pages')
-pages_data = json.load(open('wiki/public/pages.json'))
+pages = pathlib.Path('docs/wiki/pages')
+pages_data = json.load(open('docs/wiki/pages.json'))
 
 # 提取所有已知词条名和别名
 all_names = set()

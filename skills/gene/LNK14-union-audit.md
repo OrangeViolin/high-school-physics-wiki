@@ -42,7 +42,7 @@ tags: []
 ```bash
 python3 -c "
 import json, pathlib
-data = json.load(open('wiki/public/pages.json'))
+data = json.load(open('docs/wiki/pages.json'))
 redirects = [(k, v.get('redirect_to','')) for k,v in data['pages'].items() if v.get('type')=='redirect']
 print(f'共 {len(redirects)} 个REDIRECT页')
 for src, dst in redirects[:20]:
@@ -54,8 +54,8 @@ for src, dst in redirects[:20]:
 
 ```bash
 # 查看该页面在改为 REDIRECT 前的最后一个实质版本
-git log --all --oneline -- wiki/public/pages/来源页.md | head -5
-git show COMMIT_HASH:wiki/public/pages/来源页.md | head -50
+git log --all --oneline -- docs/wiki/pages/来源页.md | head -5
+git show COMMIT_HASH:docs/wiki/pages/来源页.md | head -50
 ```
 
 判断：来源页的以下内容是否已在目标页中：

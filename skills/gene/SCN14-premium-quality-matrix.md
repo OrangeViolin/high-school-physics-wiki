@@ -81,7 +81,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
 from page_utils import find_page_file
 
-pages_root = pathlib.Path('wiki/public/pages')
+pages_root = pathlib.Path('docs/wiki/pages')
 
 def scan_all_pages(pages_json: dict) -> list:
     results = []

@@ -26,7 +26,7 @@ BLK3 先跑可减少 BLK4 工作量，但 BLK4 可单独运行。
 
 ## 前置条件
 
-- 目标页面已存在于 `wiki/public/pages/`
+- 目标页面已存在于 `docs/wiki/pages/`
 - 目标明确（单页或指定页面列表）
 
 ## 执行步骤
@@ -34,7 +34,7 @@ BLK3 先跑可减少 BLK4 工作量，但 BLK4 可单独运行。
 ### Step 1 — 读取页面
 
 ```bash
-cat wiki/public/pages/<slug>.md
+cat docs/wiki/pages/<slug>.md
 ```
 
 ### Step 2 — 确定 prose 行范围
@@ -84,7 +84,7 @@ cat wiki/public/pages/<slug>.md
 python3 -c "
 import json
 from pathlib import Path
-data = json.loads(Path('wiki/public/pages.json').read_text())
+data = json.loads(Path('docs/wiki/pages.json').read_text())
 pages = data['pages']
 # 构建 label+aliases → slug 映射
 m = {}

@@ -20,8 +20,8 @@ tags: []
 
 ## 前置条件
 
-- `wiki/public/data/pn_uncovered.csv` 已存在（运行 [[MEA2-pn-coverage-mapping]] 后生成）
-- `wiki/public/pages.json` 注册表已构建
+- `docs/wiki/data/pn_uncovered.csv` 已存在（运行 [[MEA2-pn-coverage-mapping]] 后生成）
+- `docs/wiki/pages.json` 注册表已构建
 
 ## 脚本
 
@@ -79,7 +79,7 @@ def best_page_for_text(text: str, page_fps: dict,
 
 | 文件 | 内容 |
 |------|------|
-| `wiki/public/data/pn_gap_priority.csv` | 每行一个未引用 PN，按 match_score 降序排列 |
+| `docs/wiki/data/pn_gap_priority.csv` | 每行一个未引用 PN，按 match_score 降序排列 |
 
 CSV 列：`pn, book, chapter_page, text_preview, best_page, match_score, suggestion`
 
@@ -103,7 +103,7 @@ CSV 列：`pn, book, chapter_page, text_preview, best_page, match_score, suggest
 # 查看高置信缺口（score > 0.10）并统计
 python3 -c "
 import csv
-rows = list(csv.DictReader(open('wiki/public/data/pn_gap_priority.csv', encoding='utf-8-sig')))
+rows = list(csv.DictReader(open('docs/wiki/data/pn_gap_priority.csv', encoding='utf-8-sig')))
 high = [r for r in rows if float(r['match_score']) > 0.1]
 print(f'高置信缺口: {len(high)} 个')
 # 按 best_page 聚合
@@ -116,7 +116,7 @@ for page, cnt in page_gaps.most_common(10):
 
 ## 完成条件
 
-- [ ] `wiki/public/data/pn_gap_priority.csv` 已生成
+- [ ] `docs/wiki/data/pn_gap_priority.csv` 已生成
 - [ ] 高置信缺口（score > 0.10）已打印统计摘要
 - [ ] 高置信缺口已批量入 butler 内容队列（可选）
 

@@ -52,8 +52,8 @@ Pattern 3: *外部索引*: [A](url), [B](url)  （列表行）
 
 ```bash
 # 统计需要迁移的链接数量
-grep -r '\]\(\.\.\/entities\/' wiki/public/pages/ | wc -l
-grep -r '\]\(\.\.\/chapters\/' wiki/public/pages/ | wc -l
+grep -r '\]\(\.\.\/entities\/' docs/wiki/pages/ | wc -l
+grep -r '\]\(\.\.\/chapters\/' docs/wiki/pages/ | wc -l
 ```
 
 ### 阶段二：别名解析规则
@@ -87,7 +87,7 @@ head -50 plan.txt
 python3 wiki/scripts/butler/migrate_external_links.py --batch-size 100
 
 # 每批后补录修订历史
-git diff --name-only HEAD -- 'wiki/public/pages/*.md' | while read f; do
+git diff --name-only HEAD -- 'docs/wiki/pages/*.md' | while read f; do
   slug=$(basename "$f" .md)
   python3 wiki/scripts/record_revision.py "$slug" \
     --summary "migrate: BLK6 外链转wikilink" --author butler
@@ -102,13 +102,13 @@ done
 
 ```bash
 # 确认旧格式链接已清零
-grep -r '\]\(\.\.\/entities\/' wiki/public/pages/ | wc -l  # 应为 0
+grep -r '\]\(\.\.\/entities\/' docs/wiki/pages/ | wc -l  # 应为 0
 
 # 检查 wikilink 数量增加
 python3 -c "
 import re, pathlib
 count = sum(len(re.findall(r'\[\[', p.read_text())) 
-            for p in pathlib.Path('wiki/public/pages').rglob('*.md'))
+            for p in pathlib.Path('docs/wiki/pages').rglob('*.md'))
 print(f'wikilink 总数: {count}')
 "
 

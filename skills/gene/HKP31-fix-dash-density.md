@@ -90,7 +90,7 @@ G则代表了反方立场，认为H。
 ```python
 import re, pathlib
 
-def scan_violations(pages_dir='wiki/public/pages'):
+def scan_violations(pages_dir='docs/wiki/pages'):
     results = []
     for f in pathlib.Path(pages_dir).rglob('*.md'):
         text = f.read_text()
@@ -115,7 +115,7 @@ for dashes, longs, name in scan_violations():
 ### 步骤二：逐处语义判断
 
 ```bash
-grep -n "——" wiki/public/pages/<SLUG>.md | grep -v "^[0-9]*:>"
+grep -n "——" docs/wiki/pages/<SLUG>.md | grep -v "^[0-9]*:>"
 ```
 
 对每处 `——` 阅读上下文，按上方替换规则选择正确标点。
@@ -131,7 +131,7 @@ EOF
 ### 步骤四：验证
 
 ```bash
-grep "——" wiki/public/pages/<SLUG>.md | grep -v "^>"
+grep "——" docs/wiki/pages/<SLUG>.md | grep -v "^>"
 # 必须返回空。有任何输出 = 修复不完整，需继续处理。
 ```
 

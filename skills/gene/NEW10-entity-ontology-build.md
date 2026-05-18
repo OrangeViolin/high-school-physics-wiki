@@ -31,7 +31,7 @@ tags: []
 # 从 entity_index.json 或 pages.json 提取候选实体
 import json
 
-pages = json.load(open('wiki/public/pages.json'))
+pages = json.load(open('docs/wiki/pages.json'))
 entities = [
     {'id': slug, 'count': info.get('backlinks', 0), 'type': info.get('type')}
     for slug, info in pages['pages'].items()

@@ -74,7 +74,7 @@ shiji Issue #1 修复流程：
 python3 -c "
 import json
 from collections import Counter
-pages = json.load(open('wiki/public/pages.json'))['pages']
+pages = json.load(open('docs/wiki/pages.json'))['pages']
 types = Counter(p.get('type', 'unknown') for p in pages.values())
 for t, c in types.most_common():
     print(f'{t}: {c}')
@@ -101,7 +101,7 @@ FOREIGN_FEATURES = {
 ```python
 import json, re, pathlib
 
-pages_data = json.load(open('wiki/public/pages.json'))
+pages_data = json.load(open('docs/wiki/pages.json'))
 target_type = 'person'  # 审计对象
 foreign_words = FOREIGN_FEATURES[target_type]
 
@@ -110,7 +110,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
 from page_utils import find_page_file
 
-pages_root = pathlib.Path('wiki/public/pages')
+pages_root = pathlib.Path('docs/wiki/pages')
 for slug, info in pages_data['pages'].items():
     if info.get('type') != target_type:
         continue

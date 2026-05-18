@@ -41,11 +41,11 @@ tags: []
 import json, pathlib, re
 
 # 方法一：从 backlinks.json 统计入链数
-backlinks = json.load(open('wiki/public/backlinks.json'))
+backlinks = json.load(open('docs/wiki/backlinks.json'))
 citation_count = {slug: len(links) for slug, links in backlinks.items()}
 
 # 方法二：扫描所有页面中的 [[wikilink]] 统计
-pages_dir = pathlib.Path('wiki/public/pages')
+pages_dir = pathlib.Path('docs/wiki/pages')
 link_count = {}
 for f in pages_dir.rglob('*.md'):
     for match in re.finditer(r'\[\[([^\]|]+)', f.read_text()):
@@ -110,7 +110,7 @@ for slug in 页面A 页面B 页面C; do
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path('wiki/scripts')))
 from page_utils import find_page_file
-f = find_page_file('$slug', pathlib.Path('wiki/public/pages'))
+f = find_page_file('$slug', pathlib.Path('docs/wiki/pages'))
 print(f'$slug: {f.stat().st_size if f else 0} 字节')
   "
 done

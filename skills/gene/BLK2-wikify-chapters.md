@@ -42,7 +42,7 @@ aliases: ["黑暗森林威慑"]
 
 ## 前置条件
 
-- 原文按章节/卷分页存储在 `wiki/public/pages/` 下
+- 原文按章节/卷分页存储在 `docs/wiki/pages/` 下
 - 实体页已有 `aliases` 字段（可选，用于锚点法）
 - 链接化脚本 `wikify_chapters.py`（幂等运行）
 

@@ -26,15 +26,15 @@ tags: []
 
 ## Execution
 
-1. **扫描全 wiki**：遍历 `wiki/public/pages/` 下所有页面，提取图片引用
+1. **扫描全 wiki**：遍历 `docs/wiki/pages/` 下所有页面，提取图片引用
    ```bash
-   grep -rhoP '!\[.*?\]\(.*?\)' wiki/public/pages/ | sort -u > /tmp/all_images.txt
-   grep -rhoP 'src=".*?"' wiki/public/ | sort -u >> /tmp/all_images.txt
+   grep -rhoP '!\[.*?\]\(.*?\)' docs/wiki/pages/ | sort -u > /tmp/all_images.txt
+   grep -rhoP 'src=".*?"' docs/wiki/ | sort -u >> /tmp/all_images.txt
    ```
 2. **检查图片文件**：对每张图片执行质量检测
    ```bash
    for img in $(cat /tmp/all_images.txt); do
-       imgpath="wiki/public/$img"
+       imgpath="docs/wiki/$img"
        [ ! -f "$imgpath" ] && echo "MISSING: $img" && continue
        # 分辨率
        identify -format "%wx%h" "$imgpath" 2>/dev/null || echo "CORRUPTED: $img"

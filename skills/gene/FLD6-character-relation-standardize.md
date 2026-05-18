@@ -55,7 +55,7 @@ siblings: [[[兄弟姐妹]]]    # 兄弟姐妹
 ```python
 import json, pathlib
 
-pages = json.load(open('wiki/public/pages.json'))['pages']
+pages = json.load(open('docs/wiki/pages.json'))['pages']
 relation_fields = ['father', 'mother', 'spouse', 'employer', 'servants', 'children']
 
 person_pages = {k: v for k, v in pages.items() if v.get('type') == 'person'}

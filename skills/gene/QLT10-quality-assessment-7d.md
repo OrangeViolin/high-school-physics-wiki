@@ -45,7 +45,7 @@ python3 wiki/scripts/quality_assessment_7d.py
 
 # 指定路径 + 自定义分析关键词
 python3 wiki/scripts/quality_assessment_7d.py \
-  --pages-dir wiki/public/pages \
+  --pages-dir docs/wiki/pages \
   --output-dir /tmp/qc
 
 # 自定义分析性章节关键词

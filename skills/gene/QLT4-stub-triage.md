@@ -23,7 +23,7 @@ tags: []
    ```bash
    python3 -c "
    import json
-   d = json.load(open('wiki/public/pages.json'))
+   d = json.load(open('docs/wiki/pages.json'))
    stubs = [k for k,v in d['pages'].items() if v.get('quality')=='stub']
    print(f'stub总数: {len(stubs)}')
    for s in stubs[:20]: print(s)

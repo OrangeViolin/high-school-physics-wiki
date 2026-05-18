@@ -86,14 +86,14 @@ def check_size_loss(before_path, after_path, critical_sections=None):
 
 ```bash
 # butler 每次调用 edit_page.py 的模板
-git diff HEAD -- wiki/public/pages/${SLUG}.md > /tmp/before_${SLUG}.txt
+git diff HEAD -- docs/wiki/pages/${SLUG}.md > /tmp/before_${SLUG}.txt
 python3 wiki/scripts/edit_page.py ${SLUG} ...
 python3 wiki/scripts/check_size_loss.py \
     --before /tmp/before_${SLUG}.txt \
-    --after wiki/public/pages/${SLUG}.md
+    --after docs/wiki/pages/${SLUG}.md
 
 if [ $? -eq 2 ]; then
-    git checkout -- wiki/public/pages/${SLUG}.md
+    git checkout -- docs/wiki/pages/${SLUG}.md
     echo "已回滚：${SLUG}"
 fi
 ```

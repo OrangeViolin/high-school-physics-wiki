@@ -63,9 +63,15 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "{类�
 对 5 个实体逐一执行：
 
 **3-A 定位语料 PN**（每页至少 3 处）：
+
 ```bash
 WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "{实体名}" --max 10
 ```
+
+> ⚠️ **只能使用 corpus_search.py 返回的 PN，禁止自行推导。**
+> 搜索结果中的 `[PN=NNN-PPP]` 是章节页已有锚点，直接取用即可。
+> 不得通过行号计算、段落计数或 `ln2pn.py` 自行生成 PN——那些方法只在 PRE7 阶段使用，建页时严禁调用。
+> 如果搜索结果不足 3 处，换用更宽泛的关键词（英文别名、缩写等）继续搜，而不是自己补造 PN。
 
 **3-B 建页**：
 ```bash

@@ -47,7 +47,7 @@ python3 wiki/scripts/butler/discover_wanted.py --top 100 | head -50
 ```bash
 python3 -c "
 import json
-data = json.load(open('wiki/public/pages.json'))
+data = json.load(open('docs/wiki/pages.json'))
 print('图灵' in data['pages'])  # False（用简称）
 print('艾伦·图灵' in data['pages'])  # True（用全称）
 "

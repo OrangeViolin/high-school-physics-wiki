@@ -23,4 +23,4 @@ ai-history wiki 的事件不涉及地理战役，此动作不适用。
 
 - 有 `coords` 字段 → 调用 `/map PAGE` 自动裁切
 - 无 `coords` → 手动定位谭图分区图，目视裁切
-- 输出：`wiki/public/images/` 下的图片文件 + frontmatter 的 `image`/`images` 字段
+- 输出：`docs/wiki/images/` 下的图片文件 + frontmatter 的 `image`/`images` 字段

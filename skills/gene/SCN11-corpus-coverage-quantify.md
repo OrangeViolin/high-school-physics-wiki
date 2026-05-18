@@ -89,7 +89,7 @@ print(f'全量候选实体: {len(all_entities)}')
 ```python
 import json
 
-pages = json.load(open('wiki/public/pages.json'))['pages']
+pages = json.load(open('docs/wiki/pages.json'))['pages']
 candidates = json.load(open('candidates.json'))
 
 # 分类分析

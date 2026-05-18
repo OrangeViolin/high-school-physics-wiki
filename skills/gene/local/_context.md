@@ -39,7 +39,7 @@ List the valid `type` values for this project:
 | 数据目录 | `docs/wiki/data/` | ~~`wiki/public/data/`~~ |
 | 图片目录 | `docs/wiki/images/` | ~~`wiki/public/images/`~~ |
 
-`wiki/public` 是旧路径，现在各 wiki 仅以软链形式保留兼容。**新 gene 必须写 `docs/wiki/`。**
+`wiki/public` 是废弃路径，不再创建。**gene 必须写 `docs/wiki/`。**
 
 Python 代码优先使用 `page_utils`：
 ```python

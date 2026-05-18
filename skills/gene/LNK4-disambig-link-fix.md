@@ -44,7 +44,7 @@ tags: []
 # 查看 alias_index 中该词的候选
 python3 -c "
 import json
-idx = json.load(open('wiki/public/pages.json'))
+idx = json.load(open('docs/wiki/pages.json'))
 alias = idx.get('alias_index', {})
 candidates = [v for k, v in alias.items() if '宣王' in k]
 print(candidates)
@@ -96,7 +96,7 @@ python3 wiki/scripts/butler/discover_wanted.py --top 20
 # 被修复的词从 broken links 列表消失
 
 # 若建了 stub，确认修订历史存在
-python3 -c "import json; d=json.load(open('wiki/public/history/韩宣王.json')); print(d['latest_rev_id'])"
+python3 -c "import json; d=json.load(open('docs/wiki/history/韩宣王.json')); print(d['latest_rev_id'])"
 ```
 
 ## 与 LNK2 的协作

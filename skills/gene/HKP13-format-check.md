@@ -27,7 +27,7 @@ tags: []
 
 ```python
 from pathlib import Path
-PAGES = Path("wiki/public/pages")
+PAGES = Path("docs/wiki/pages")
 for f in sorted(PAGES.rglob("*.md")):
     text = f.read_text(encoding="utf-8")
     has_fm = text.startswith("---")

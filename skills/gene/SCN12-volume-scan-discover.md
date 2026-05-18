@@ -34,7 +34,7 @@ def scan_volume(vol_num: int, pages_json: dict, corpus_dir: str) -> list:
     vol_num: 卷号（1-294）
     """
     # 读取卷原文页
-    vol_page = pathlib.Path(f'wiki/public/pages/第{vol_num:03d}卷.md')
+    vol_page = pathlib.Path(f'docs/wiki/pages/第{vol_num:03d}卷.md')
     if not vol_page.exists():
         return []
     

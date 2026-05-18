@@ -14,7 +14,7 @@ tags: []
 
 ## 前置条件
 
-- 页面文件位于 `wiki/public/pages/`
+- 页面文件位于 `docs/wiki/pages/`
 
 ## 执行步骤
 

@@ -2,19 +2,19 @@
 
 ## Project-Specific Configuration
 
-memex 的章节文件位于 `wiki/public/pages/`（而非 ai-history 的 `site/wiki/pages/`）。
+memex 的章节文件位于 `docs/wiki/pages/`（而非 ai-history 的 `site/wiki/pages/`）。
 
 ## Script Paths
 
 ```bash
 # 全量构建
 python3 wiki/scripts/build_sentence_index.py \
-  --pages-dir wiki/public/pages \
+  --pages-dir docs/wiki/pages \
   --out-dir wiki/data/sentence_index
 
 # 单章调试（如 003 章）
 python3 wiki/scripts/build_sentence_index.py 003 \
-  --pages-dir wiki/public/pages \
+  --pages-dir docs/wiki/pages \
   --out-dir wiki/data/sentence_index
 ```
 

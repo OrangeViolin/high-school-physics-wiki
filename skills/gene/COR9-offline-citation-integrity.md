@@ -27,7 +27,7 @@ tags: []
 ### Step 1：提取页面所有引文
 
 ```bash
-python3 wiki/scripts/butler/check_citations.py wiki/public/pages/<slug>.md
+python3 wiki/scripts/butler/check_citations.py docs/wiki/pages/<slug>.md
 ```
 
 脚本提取：
@@ -56,7 +56,7 @@ grep -rl "引文片段前15字" corpus/archive/original_text/
 ### Step 4：自动修复 critical 级
 
 ```bash
-python3 wiki/scripts/butler/check_citations.py --fix-critical wiki/public/pages/<slug>.md
+python3 wiki/scripts/butler/check_citations.py --fix-critical docs/wiki/pages/<slug>.md
 ```
 
 修复行为：

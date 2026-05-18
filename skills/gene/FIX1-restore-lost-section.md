@@ -17,7 +17,7 @@ tags: []
 ## 触发条件
 
 - 页面缺少某节（`## 引文`、`## 背景`等）
-- `wiki/public/history/<slug>.json` 的历史版本含该节
+- `docs/wiki/history/<slug>.json` 的历史版本含该节
 - `check_size_loss.py` 可辅助确认
 
 ## 执行步骤

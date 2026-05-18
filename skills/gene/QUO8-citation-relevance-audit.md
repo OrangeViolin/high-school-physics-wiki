@@ -45,7 +45,7 @@ tags: []
 
 ```bash
 # 查看页面的所有 blockquote
-grep -A 5 "^>" wiki/public/pages/词条名.md
+grep -A 5 "^>" docs/wiki/pages/词条名.md
 ```
 
 对每条引文判断：

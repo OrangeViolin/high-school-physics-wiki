@@ -143,7 +143,7 @@ ai-history wiki 可建立类似的**年份锚定系统**，用于：
 ai-history 的简化版（无年表章节，直接用 era 字段）：
 ```python
 # 简化版：从 pages.json 的 era/born/died 字段聚合
-pages = json.load(open('wiki/public/pages.json'))
+pages = json.load(open('docs/wiki/pages.json'))
 timeline = {}
 for slug, info in pages['pages'].items():
     if info.get('born'):

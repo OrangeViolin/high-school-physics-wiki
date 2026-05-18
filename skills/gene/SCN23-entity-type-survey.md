@@ -17,7 +17,7 @@ tags: []
 
 ## 前置条件
 
-- Phase 3 完成：`wiki/public/pages/` 下已有全部章节页（type: chapter）
+- Phase 3 完成：`docs/wiki/pages/` 下已有全部章节页（type: chapter）
 - `corpus/` 下可读取原文（或章节页已包含足够文本）
 
 ## 执行步骤
@@ -28,10 +28,10 @@ tags: []
 
 ```bash
 # 列出所有 chapter 页面（find 支持分桶子目录）
-find wiki/public/pages -name "*.md" | xargs grep -l "^type: chapter" | wc -l
+find docs/wiki/pages -name "*.md" | xargs grep -l "^type: chapter" | wc -l
 
 # 按章节顺序抽取头/中/尾各 ~10%
-find wiki/public/pages -name "*.md" | xargs grep -l "^type: chapter" | sort | \
+find docs/wiki/pages -name "*.md" | xargs grep -l "^type: chapter" | sort | \
   awk 'NR==1,NR==int(NR*0.1) || NR==int(NR*0.45),NR==int(NR*0.55) || NR>=int(NR*0.9)'
 ```
 

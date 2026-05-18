@@ -129,11 +129,11 @@ echo "文件名:行号:原文:说明" >> wiki/memory/deferred-fixes.md
 
 ```bash
 # 脚本自动备份
-cp -r backups/fix_20260319_184003/ wiki/public/pages/
+cp -r backups/fix_20260319_184003/ docs/wiki/pages/
 
 # 或通过 git 回滚
 git revert HEAD  # 如果已 commit
-git checkout -- wiki/public/pages/  # 如果未 commit
+git checkout -- docs/wiki/pages/  # 如果未 commit
 ```
 
 ## 与其他动作的关系

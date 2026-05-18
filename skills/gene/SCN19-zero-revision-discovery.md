@@ -16,20 +16,20 @@ tags: []
 
 ## 背景
 
-标准 wiki 工作流要求所有页面通过 `add_page.py` / `edit_page.py` 创建或编辑，这两个脚本会自动调用 `record_revision.py` 写入 revision 记录。直接使用 Edit/Write 工具操作 `wiki/public/pages/` 下的文件会绕过此机制，导致页面存在但无修订历史，无法溯源。
+标准 wiki 工作流要求所有页面通过 `add_page.py` / `edit_page.py` 创建或编辑，这两个脚本会自动调用 `record_revision.py` 写入 revision 记录。直接使用 Edit/Write 工具操作 `docs/wiki/pages/` 下的文件会绕过此机制，导致页面存在但无修订历史，无法溯源。
 
 ## Execution
 
-1. **扫描页面文件**：列出 `wiki/public/pages/` 下所有页面
+1. **扫描页面文件**：列出 `docs/wiki/pages/` 下所有页面
    ```bash
-   find wiki/public/pages -name "*.md" | xargs -I{} basename {} .md | sort > /tmp/all_pages.txt
+   find docs/wiki/pages -name "*.md" | xargs -I{} basename {} .md | sort > /tmp/all_pages.txt
    ```
 2. **检查 revision 记录**：检查 revision 目录和 recent 日志
    ```bash
    # 检查 revision 目录
-   ls wiki/public/revisions/ | sort > /tmp/all_revisions.txt
+   ls docs/wiki/revisions/ | sort > /tmp/all_revisions.txt
    # 检查 recent 日志
-   grep -roh '\[\[[^]]*\]\]' wiki/public/recent/*.md 2>/dev/null | sort -u > /tmp/all_recent_pages.txt
+   grep -roh '\[\[[^]]*\]\]' docs/wiki/recent/*.md 2>/dev/null | sort -u > /tmp/all_recent_pages.txt
    # 取差集
    comm -23 /tmp/all_pages.txt /tmp/all_revisions.txt
    ```

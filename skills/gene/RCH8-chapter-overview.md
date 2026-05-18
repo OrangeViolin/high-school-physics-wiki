@@ -66,7 +66,7 @@ RCH1 追加叙述性正文内容；RCH8 只建立结构化概览表格（属性/
 扫描 `type=chapter` 页中缺少 `## 章节概览` 的页面，按项目约定的优先级排序。
 
 ```bash
-find wiki/public/pages -name "*.md" | while read f; do
+find docs/wiki/pages -name "*.md" | while read f; do
     if grep -q "^type: chapter" "$f" && ! grep -q "## 章节概览" "$f"; then
         echo "$f"
     fi

@@ -36,7 +36,7 @@ tags: []
 ## 后置检查
 
 ```bash
-grep -c "（[0-9P][0-9][0-9]-[0-9]\{3\}）" wiki/public/pages/词条名.md
+grep -c "（[0-9P][0-9][0-9]-[0-9]\{3\}）" docs/wiki/pages/词条名.md
 ```
 
 PN 数量增加；不得出现捏造 PN。

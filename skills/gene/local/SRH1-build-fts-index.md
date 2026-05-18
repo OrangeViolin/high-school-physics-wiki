@@ -8,8 +8,8 @@ Create `local/config/srh1.config.json` to customize FTS index build:
 
 ```json
 {
-  "pagesDir": "wiki/public/pages",
-  "outputPath": "wiki/public/data/fts-index.json",
+  "pagesDir": "docs/wiki/pages",
+  "outputPath": "docs/wiki/data/fts-index.json",
   "pageType": "chapter",
   "chapterNumField": "chapter_num",
   "chapterTitleField": "chapter_title",

@@ -50,7 +50,7 @@ FIELD_SCHEMA = {
 import json, pathlib
 from typing import Any
 
-def validate_frontmatter(pages_json: str = 'wiki/public/pages.json') -> dict:
+def validate_frontmatter(pages_json: str = 'docs/wiki/pages.json') -> dict:
     pages = json.load(open(pages_json))['pages']
     report = {
         'missing_required': [],   # 必填字段缺失

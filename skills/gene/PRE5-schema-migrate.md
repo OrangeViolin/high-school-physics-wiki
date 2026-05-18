@@ -33,7 +33,7 @@ tags: []
 python3 -c "
 import pathlib, re
 
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 old_pattern = re.compile(r'OLD_FORMAT_REGEX')
 hits = {}
 for f in pages.rglob('*.md'):
@@ -103,7 +103,7 @@ python3 wiki/scripts/validate_pages.py --check-schema
 # 确认旧格式已归零
 python3 -c "
 import pathlib, re
-pages = pathlib.Path('wiki/public/pages')
+pages = pathlib.Path('docs/wiki/pages')
 old_pattern = re.compile(r'OLD_FORMAT_REGEX')
 remaining = [(f.stem, old_pattern.findall(f.read_text())) 
              for f in pages.rglob('*.md') 

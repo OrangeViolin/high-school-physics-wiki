@@ -21,7 +21,7 @@ tags: []
 ```python
 import glob, re
 
-for f in glob.glob('wiki/public/pages/*.md'):
+for f in glob.glob('docs/wiki/pages/*.md'):
     content = open(f).read()
     sents = len(re.findall(r'[^。]*。', content))
     pns   = len(re.findall(r'\(\d{3}-\d+', content))
