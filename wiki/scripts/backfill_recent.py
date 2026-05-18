@@ -39,14 +39,14 @@ ARCHIVE_BATCH = 500
 
 
 def git(*args: str) -> str:
-    return subprocess.check_output(["git", "-C", str(ROOT), *args],
+    return subprocess.check_output(["git", "-C", str(WIKI_ROOT), *args],
                                    text=True, stderr=subprocess.DEVNULL)
 
 
 def git_file_at(hash_: str, rel_path: str) -> str | None:
     try:
         return subprocess.check_output(
-            ["git", "-C", str(ROOT), "show", f"{hash_}:{rel_path}"],
+            ["git", "-C", str(WIKI_ROOT), "show", f"{hash_}:{rel_path}"],
             text=True, stderr=subprocess.DEVNULL)
     except subprocess.CalledProcessError:
         return None
@@ -161,7 +161,7 @@ def main() -> int:
         _public_dir = WIKI_ROOT / args.public
     else:
         _public_dir = PUBLIC
-    public_path = str(_public_dir.relative_to(ROOT))
+    public_path = str(_public_dir.relative_to(WIKI_ROOT))
 
     raw = git("log", "--reverse", "--format=%H||%ai||%an||%s",
               "--", f"{public_path}/pages/")
