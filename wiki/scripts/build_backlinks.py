@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from pathlib import Path
 from page_utils import get_wiki_root, get_pages, get_registry, get_public
 
 WIKI_ROOT  = get_wiki_root()
@@ -40,9 +39,11 @@ def load_registry() -> tuple[dict, dict]:
 def resolve(target: str, pages: dict, alias_index: dict) -> str | None:
     """将 wikilink 目标解析为规范 page ID，与 registry.js 逻辑一致。"""
     t = target.strip()
-    # 剥离 $anchor 后缀（RFC-memex-0006 格式）
-    if "$" in t:
-        t = t.split("$", 1)[0]
+    # 剥离锚点后缀（$anchor 和 #anchor 两种格式均可能存在）
+    for sep in ("$", "#"):
+        if sep in t:
+            t = t.split(sep, 1)[0]
+            break
     if t in pages:
         return t
     if t in alias_index:
