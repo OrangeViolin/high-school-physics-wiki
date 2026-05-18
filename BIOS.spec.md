@@ -1069,7 +1069,41 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 2. 发现并修复工作流或模板问题，避免在大规模建页时重复犯错
 3. 为 butler 提供可参照的内容质量基线（butler 的 W4 评估和 enrich 扩充均参考同类已有页面）
 
-**执行机制**：Phase 8 采用 **SCN27 → EVV5 基因驱动循环**，每个动作执行完毕后须人工审核，审核通过后才进入下一轮。
+**执行机制**：Phase 8 分两阶段——**8-A 试建核验**（单页系统集成验证）和 **8-B 批量循环**（SCN27 → EVV5 → EVV6 三轮迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
+
+---
+
+### 8-A 试建核验（进入循环前的一次性检验）
+
+**目的**：在批量建页前，先手建 **1 个页面**（选择最有把握的类型，如 concept），端到端验证 wiki 引擎、插件、历史与最近变更全链路无断裂。
+
+**执行**：
+
+1. 手动执行一次建页（选语料信息最丰富的 concept 类实体）：
+   ```bash
+   WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
+     --summary "pilot: 8-A trial page — {label}" << 'EOF'
+   [frontmatter + content]
+   EOF
+   ```
+
+2. 执行 **CHK7**（new-page-system-check）——由观察者（当前为人工）逐项核验：
+
+   | 检查项 | 内容 |
+   |--------|------|
+   | C1 页面渲染 | 页面能正常加载，正文各节可见，无崩溃 |
+   | C2 PN 引注 | `(NNN-PPP)` 格式被插件正确识别渲染 |
+   | C3 Infobox | 字段全部呈现，无 `undefined`/空白行 |
+   | C4 Wikilink/Anchor | 链接可点击，anchor 跳转正确，无 404 |
+   | C5 页面 History | 本次修订出现在 History 列表，格式正确 |
+   | C6 Recent 收录 | 建页操作出现在 `Special:Recent`，label 正确 |
+   | C7 交叉验证 | Recent 与 History 时间戳一致，互相可导航 |
+
+3. **处置**：
+   - 全部通过 → 在 `local/BIOS.md` Phase 8-A 节记录"CHK7 通过"，进入 8-B 批量循环
+   - 有失败项 → 提交 RFC 或修复内容，重跑 CHK7；**不得带未通过项进入批量循环**
+
+> CHK7 日志记录在 `logs/gene-express/YYYY-MM-DD-CHK7-{slug}-pass.md`（或 `blocked`）。
 
 ---
 
@@ -1084,8 +1118,11 @@ Phase 8 轮次：R=0
 规则：
 - 每次执行 **SCN27**（处理 1 个类型）：`R += 1`
 - 每次执行 **EVV5**：`R += 1`
+- 每次执行 **EVV6**：`R += 1`
 - 每轮执行结束后写日志到 `logs/gene-express/`，格式见下文
 - 人工审核通过后才进入下一轮
+
+> 8-A 的试建页本身不计入 R，但若 CHK7 发现问题并触发 RFC，RFC 有自己的编号体系。
 
 ---
 
@@ -1107,7 +1144,7 @@ Phase 8 轮次：R=0
 
 ---
 
-### 循环流程
+### 8-B 批量循环流程
 
 每种类型执行独立的三轮迭代，三轮结束后做元反思，再进入下一种类型。
 
@@ -1187,6 +1224,7 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
 
 ### 完成条件
 
+- [ ] **8-A**：CHK7 全部通过（7 项），试建页无遗留阻塞问题
 - [ ] 所有主要类型完成三轮 SCN27+EVV5 迭代及 EVV6 元反思
 - [ ] 每种类型有 15 个 quality ≥ standard 的 pilot 页
 - [ ] 所有类型模板已定稿（EVV6 状态为 converged 或 partial）

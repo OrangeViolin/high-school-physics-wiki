@@ -499,29 +499,29 @@ SCN26-entity-insight-generate.md   （实体关联洞察生成，写入 insight_
 **结构性变更：**
 
 - README：新增**前缀功能分组**节（7 组，覆盖全部 34 个前缀：A内容建设、B引文与语料、C知识抽取、D质量保证、E链接与导航、F元数据与度量、G系统工程）
-- README：动作索引补录上述 8 个新基因及 PRJ8-law-update（CHANGELOG 已录，README 漏收）
-- README：总数更新至 **316**（general: 209，classical-chinese: 70，literary-fiction: 20，academic-text: 11，memex-admin: 4，sci-fi: 1，cjk-only: 1；含 1 个废弃文件 FIX6-fix-emdash）
+- README：动作索引补录上述 8 个新基因及 [PRJ8-law-update](PRJ8-law-update.md)（CHANGELOG 已录，README 漏收）
+- README：总数更新至 **316**（general: 209，classical-chinese: 70，literary-fiction: 20，academic-text: 11，memex-admin: 4，sci-fi: 1，cjk-only: 1；含 1 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)）
 - 全库基因文件（311 个）新增 `tags: []` frontmatter 字段，为后续按标签检索奠基
 
 当前总量：**316 个**基因文件（含 1 个废弃文件；不含 README.md 和 CHANGELOG.md）。
 
 ### 2026-05-18 · [memex] CHK 检查体系重构：CHK5 重写，新增 CHK6，新增 /comply skill
 
-**背景**：原 CHK5-norm-check 定位模糊，且只覆盖文档结构 6 项（无内容合规检查）。本次重构厘清两个方向的检查职责，同步建立 `/comply` skill 入口。
+**背景**：原 [CHK5-norm-check](CHK5-norm-check.md) 定位模糊，且只覆盖文档结构 6 项（无内容合规检查）。本次重构厘清两个方向的检查职责，同步建立 `/comply` skill 入口。
 
 **基因变更：**
 
-- **CHK5-page-content-compliance**（重写，原 CHK5-norm-check 内容全部替换）：
+- **[CHK5-page-content-compliance](CHK5-page-content-compliance.md)**（重写，原 [CHK5-norm-check](CHK5-norm-check.md) 内容全部替换）：
   检查对象为**项目文档**（`CLAUDE.md`/`LAW.md`）和**基因文件**（`skills/gene/`）。
   D 组：D1 CLAUDE.md 必要节、D2 项目约定陈述完整性、D3 命名规约、D4 LAW.md 必要章节、D5 目录结构；
   G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
 
-- **CHK6-norm-check**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。
+- **[CHK6-norm-check](CHK6-norm-check.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。
   N 组（文档结构 6 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符；
   C 组（文字内容 8 项）：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。
   覆盖 CONSTITUTION §1.5 §2.1 §3.2 §4 §5 §8 §9，共 14 项检查。
 
-- **CHK5-norm-check.md**（旧文件）：已降级为废弃占位文件（`applicable: false`），待手动删除。
+- **[CHK5-norm-check.md](CHK5-norm-check.md)**（旧文件）：已降级为废弃占位文件（`applicable: false`），待手动删除。
 
 **Skill 变更：**
 
@@ -531,7 +531,7 @@ SCN26-entity-insight-generate.md   （实体关联洞察生成，写入 insight_
 **同步更新**：
 - gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6
 
-当前总量：**319 个**基因文件（含 2 个废弃文件 FIX6-fix-emdash/CHK5-norm-check；不含 README.md 和 CHANGELOG.md）。
+当前总量：**319 个**基因文件（含 2 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)/[CHK5-norm-check](CHK5-norm-check.md)；不含 README.md 和 CHANGELOG.md）。
 
 ---
 
@@ -541,52 +541,52 @@ SCN26-entity-insight-generate.md   （实体关联洞察生成，写入 insight_
 
 | 日期 | 旧名 | 新名 | 说明 |
 |------|------|------|------|
-| 2026-05-14 | HKP1-fix-links.md | LNK2-fix-links.md | LNK 前缀独立 |
-| 2026-05-14 | HKP4-add-alias.md | LNK3-add-alias.md | LNK 前缀独立 |
-| 2026-05-14 | HKP5-add-related.md | LNK8-add-related.md | LNK 前缀独立 |
-| 2026-05-14 | HKP6-quality-audit.md | QLT1-quality-audit.md | QLT 前缀独立 |
-| 2026-05-14 | HKP8-cross-link.md | LNK9-cross-link.md | LNK 前缀独立 |
-| 2026-05-14 | HKP9-update-description.md | FLD1-update-description.md | FLD 前缀独立 |
-| 2026-05-14 | HKP10-housekeeping-scan.md | HKP62-housekeeping-scan.md | 编号重排 |
-| 2026-05-14 | HKP11-reclassify.md | FLD2-reclassify.md | FLD 前缀独立 |
-| 2026-05-14 | HKP12-add-tags.md | FLD3-add-tags.md | FLD 前缀独立 |
-| 2026-05-14 | HKP15-deduplicate.md | RFT1-deduplicate.md | RFT 前缀独立 |
-| 2026-05-14 | HKP16-add-redirect.md | LNK10-add-redirect.md | LNK 前缀独立 |
-| 2026-05-14 | HKP17-coverage-scan.md | MEA1-coverage-statistics.md | MEA 前缀独立 |
-| 2026-05-14 | HKP18-stub-triage.md | QLT4-stub-triage.md | QLT 前缀独立 |
-| 2026-05-14 | HKP19-books-field.md | FLD4-books-field.md | FLD 前缀独立 |
-| 2026-05-14 | HKP21-restructure-sections.md | RFT2-restructure-sections.md | RFT 前缀独立 |
-| 2026-05-14 | HKP25-see-also.md | LNK11-see-also.md | LNK 前缀独立 |
-| 2026-05-14 | HKP26-scene-discover.md | （并入 SCN3-scene-scan.md） | 功能合并 |
-| 2026-05-14 | HKP28-wikilink-integrity.md | LNK12-wikilink-integrity.md | LNK 前缀独立 |
-| 2026-05-14 | HKP29-segment-paragraphs.md | RFT3-segment-paragraphs.md | RFT 前缀独立 |
-| 2026-05-14 | HKP30-chapter-cross-link.md | RFT4-chapter-cross-link.md | RFT 前缀独立 |
-| 2026-05-14 | HKP32-single-char-disambig.md | FLD5-single-char-disambig.md | FLD 前缀独立 |
-| 2026-05-14 | HKP36-wikilink-bonding.md | LNK13-wikilink-bonding.md | LNK 前缀独立 |
-| 2026-05-14 | HKP37-union-audit.md | LNK14-union-audit.md | LNK 前缀独立 |
-| 2026-05-14 | HKP42-size-loss-detection.md | QLT6-size-loss-detection.md | QLT 前缀独立 |
-| 2026-05-14 | HKP43-character-relation-standardize.md | FLD6-character-relation-standardize.md | FLD 前缀独立 |
-| 2026-05-14 | HKP46-alias-namespace-dedup.md | LNK15-alias-namespace-dedup.md | LNK 前缀独立 |
-| 2026-05-14 | HKP49-list-page-gap.md | QLT7-list-page-gap.md | QLT 前缀独立 |
-| 2026-05-14 | HKP50-cross-project-skill-port.md | LNK16-cross-project-skill-port.md | LNK 前缀独立 |
-| 2026-05-14 | HKP51-inline-disambig-note.md | LNK17-inline-disambig-note.md | LNK 前缀独立 |
-| 2026-05-14 | HKP52-domain-field-backfill.md | FLD7-domain-field-backfill.md | FLD 前缀独立 |
-| 2026-05-14 | HKP53-type-system-reclassify.md | RFT5-type-system-reclassify.md | RFT 前缀独立 |
-| 2026-05-14 | HKP54-office-table-name-audit.md | FLD8-office-table-name-audit.md | FLD 前缀独立 |
-| 2026-05-14 | HKP55-concept-taxonomy-decompose.md | RFT6-concept-taxonomy-decompose.md | RFT 前缀独立 |
-| 2026-05-14 | HKP56-knowledge-k-metric.md | MEA4-knowledge-k-metric.md | MEA 前缀独立 |
-| 2026-05-14 | HKP57-year-page-dedup.md | RFT7-year-page-dedup.md | RFT 前缀独立 |
-| 2026-05-14 | HKP58-group-by-query-refactor.md | RFT8-group-by-query-refactor.md | RFT 前缀独立 |
-| 2026-05-14 | NEW2-enrich-page.md | RCH1-enrich-page.md | RCH 前缀独立 |
-| 2026-05-14 | NEW3-enrich-quality.md | RCH2-enrich-quality.md | RCH 前缀独立 |
-| 2026-05-14 | NEW4-add-explanation.md | RCH3-add-explanation.md | RCH 前缀独立 |
-| 2026-05-14 | NEW6-multi-perspective.md | RCH4-multi-perspective.md | RCH 前缀独立 |
-| 2026-05-14 | NEW7-thematic-synthesis.md | RCH5-thematic-synthesis.md | RCH 前缀独立 |
-| 2026-05-14 | NEW23-reference-page-enrich.md | RCH6-reference-page-enrich.md | RCH 前缀独立 |
-| 2026-05-14 | NEW29-reading-guide-build.md | RCH7-reading-guide-build.md | RCH 前缀独立 |
-| 2026-05-14 | REF1-chapter-entity-reflection.md | CRR1-chapter-entity-reflection.md | CRR 前缀独立 |
-| 2026-05-14 | REF2-cross-type-entity-migration.md | CRR2-cross-type-entity-migration.md | CRR 前缀独立 |
-| 2026-05-14 | REF3-entity-boundary-repair.md | CRR3-entity-boundary-repair.md | CRR 前缀独立 |
-| 2026-05-14 | REF4-type-internal-multround-reflection.md | CRR4-type-internal-multround-reflection.md | CRR 前缀独立 |
-| 2026-05-14 | PRE2-entity-annotation-pipeline.md | PRE11-entity-annotation-pipeline.md | 编号重排（与 split-long-paragraph 冲突） |
+| 2026-05-14 | HKP1-fix-links.md | [LNK2-fix-links.md](LNK2-fix-links.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP4-add-alias.md | [LNK3-add-alias.md](LNK3-add-alias.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP5-add-related.md | [LNK8-add-related.md](LNK8-add-related.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP6-quality-audit.md | [QLT1-quality-audit.md](QLT1-quality-audit.md) | QLT 前缀独立 |
+| 2026-05-14 | HKP8-cross-link.md | [LNK9-cross-link.md](LNK9-cross-link.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP9-update-description.md | [FLD1-update-description.md](FLD1-update-description.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP10-housekeeping-scan.md | [HKP62-housekeeping-scan.md](HKP62-housekeeping-scan.md) | 编号重排 |
+| 2026-05-14 | HKP11-reclassify.md | [FLD2-reclassify.md](FLD2-reclassify.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP12-add-tags.md | [FLD3-add-tags.md](FLD3-add-tags.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP15-deduplicate.md | [RFT1-deduplicate.md](RFT1-deduplicate.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP16-add-redirect.md | [LNK10-add-redirect.md](LNK10-add-redirect.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP17-coverage-scan.md | [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md) | MEA 前缀独立 |
+| 2026-05-14 | HKP18-stub-triage.md | [QLT4-stub-triage.md](QLT4-stub-triage.md) | QLT 前缀独立 |
+| 2026-05-14 | HKP19-books-field.md | [FLD4-books-field.md](FLD4-books-field.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP21-restructure-sections.md | [RFT2-restructure-sections.md](RFT2-restructure-sections.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP25-see-also.md | [LNK11-see-also.md](LNK11-see-also.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP26-scene-discover.md | （并入 [SCN3-scene-scan.md](SCN3-scene-scan.md)） | 功能合并 |
+| 2026-05-14 | HKP28-wikilink-integrity.md | [LNK12-wikilink-integrity.md](LNK12-wikilink-integrity.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP29-segment-paragraphs.md | [RFT3-segment-paragraphs.md](RFT3-segment-paragraphs.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP30-chapter-cross-link.md | [RFT4-chapter-cross-link.md](RFT4-chapter-cross-link.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP32-single-char-disambig.md | [FLD5-single-char-disambig.md](FLD5-single-char-disambig.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP36-wikilink-bonding.md | [LNK13-wikilink-bonding.md](LNK13-wikilink-bonding.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP37-union-audit.md | [LNK14-union-audit.md](LNK14-union-audit.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP42-size-loss-detection.md | [QLT6-size-loss-detection.md](QLT6-size-loss-detection.md) | QLT 前缀独立 |
+| 2026-05-14 | HKP43-character-relation-standardize.md | [FLD6-character-relation-standardize.md](FLD6-character-relation-standardize.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP46-alias-namespace-dedup.md | [LNK15-alias-namespace-dedup.md](LNK15-alias-namespace-dedup.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP49-list-page-gap.md | [QLT7-list-page-gap.md](QLT7-list-page-gap.md) | QLT 前缀独立 |
+| 2026-05-14 | HKP50-cross-project-skill-port.md | [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP51-inline-disambig-note.md | [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md) | LNK 前缀独立 |
+| 2026-05-14 | HKP52-domain-field-backfill.md | [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP53-type-system-reclassify.md | [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP54-office-table-name-audit.md | [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md) | FLD 前缀独立 |
+| 2026-05-14 | HKP55-concept-taxonomy-decompose.md | [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP56-knowledge-k-metric.md | [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md) | MEA 前缀独立 |
+| 2026-05-14 | HKP57-year-page-dedup.md | [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP58-group-by-query-refactor.md | [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md) | RFT 前缀独立 |
+| 2026-05-14 | NEW2-enrich-page.md | [RCH1-enrich-page.md](RCH1-enrich-page.md) | RCH 前缀独立 |
+| 2026-05-14 | NEW3-enrich-quality.md | [RCH2-enrich-quality.md](RCH2-enrich-quality.md) | RCH 前缀独立 |
+| 2026-05-14 | NEW4-add-explanation.md | [RCH3-add-explanation.md](RCH3-add-explanation.md) | RCH 前缀独立 |
+| 2026-05-14 | NEW6-multi-perspective.md | [RCH4-multi-perspective.md](RCH4-multi-perspective.md) | RCH 前缀独立 |
+| 2026-05-14 | NEW7-thematic-synthesis.md | [RCH5-thematic-synthesis.md](RCH5-thematic-synthesis.md) | RCH 前缀独立 |
+| 2026-05-14 | NEW23-reference-page-enrich.md | [RCH6-reference-page-enrich.md](RCH6-reference-page-enrich.md) | RCH 前缀独立 |
+| 2026-05-14 | NEW29-reading-guide-build.md | [RCH7-reading-guide-build.md](RCH7-reading-guide-build.md) | RCH 前缀独立 |
+| 2026-05-14 | REF1-chapter-entity-reflection.md | [CRR1-chapter-entity-reflection.md](CRR1-chapter-entity-reflection.md) | CRR 前缀独立 |
+| 2026-05-14 | REF2-cross-type-entity-migration.md | [CRR2-cross-type-entity-migration.md](CRR2-cross-type-entity-migration.md) | CRR 前缀独立 |
+| 2026-05-14 | REF3-entity-boundary-repair.md | [CRR3-entity-boundary-repair.md](CRR3-entity-boundary-repair.md) | CRR 前缀独立 |
+| 2026-05-14 | REF4-type-internal-multround-reflection.md | [CRR4-type-internal-multround-reflection.md](CRR4-type-internal-multround-reflection.md) | CRR 前缀独立 |
+| 2026-05-14 | PRE2-entity-annotation-pipeline.md | [PRE11-entity-annotation-pipeline.md](PRE11-entity-annotation-pipeline.md) | 编号重排（与 split-long-paragraph 冲突） |
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
