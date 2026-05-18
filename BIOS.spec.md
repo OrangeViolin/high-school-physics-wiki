@@ -1091,13 +1091,13 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
    | 检查项 | 内容 |
    |--------|------|
-   | C1 页面渲染 | 页面能正常加载，正文各节可见，无崩溃 |
-   | C2 PN 引注 | `(NNN-PPP)` 格式被插件正确识别渲染 |
-   | C3 Infobox | 字段全部呈现，无 `undefined`/空白行 |
-   | C4 Wikilink/Anchor | 链接可点击，anchor 跳转正确，无 404 |
-   | C5 页面 History | 本次修订出现在 History 列表，格式正确 |
-   | C6 Recent 收录 | 建页操作出现在 `Special:Recent`，label 正确 |
-   | C7 交叉验证 | Recent 与 History 时间戳一致，互相可导航 |
+   | S1 页面渲染 | 页面能正常加载，正文各节可见，无崩溃 |
+   | S2 PN 引注 | `(NNN-PPP)` 格式被插件正确识别渲染 |
+   | S3 Infobox | 字段全部呈现，无 `undefined`/空白行 |
+   | S4 Wikilink/Anchor | 链接可点击，anchor 跳转正确，无 404 |
+   | S5 页面 History | 本次修订出现在 History 列表，格式正确 |
+   | S6 Recent 收录 | 建页操作出现在 `Special:Recent`，label 正确 |
+   | S7 交叉验证 | Recent 与 History 时间戳一致，互相可导航 |
 
 3. **处置**：
    - 全部通过 → 在 `local/BIOS.md` Phase 8-A 节记录"CHK7 通过"，进入 8-B 批量循环

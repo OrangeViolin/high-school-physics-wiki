@@ -34,46 +34,46 @@ tags: [smoke-test, render, plugin, history, recent, pilot]
 
 在浏览器中打开页面，逐项检查：
 
-#### C1 页面渲染
+#### S1 页面渲染
 
 - [ ] 页面能正常加载，无空白/崩溃
 - [ ] 正文各节标题与内容可见，无乱码
 - [ ] 侧边栏/导航区正常
 
-#### C2 PN 引注插件
+#### S2 PN 引注插件
 
 - [ ] 正文中的 `(NNN-PPP)` / `[NNN-PPP]` 格式已被插件识别并渲染（加上链接或 tooltip）
 - [ ] 点击或悬浮 PN 引注有正确响应（若插件支持）
 - [ ] 无原始括号字符串残留未被处理
 
-#### C3 Infobox
+#### S3 Infobox
 
 - [ ] Infobox 区域正常显示，字段无 `undefined` / `null`
 - [ ] 所有 frontmatter 字段在 infobox 中正确呈现
 - [ ] 无空白字段行（可选字段为空时应隐藏，不显示空行）
 
-#### C4 Wikilink 与 Anchor
+#### S4 Wikilink 与 Anchor
 
 - [ ] 正文 `[[...]]` wikilink 已渲染为可点击链接
 - [ ] 点击已存在的 wikilink → 跳转目标页面正常（无 404）
 - [ ] 若页面含页内锚点（`$anchor`）：点击 TOC 条目可跳到对应段落
 - [ ] 若页面有跨页 wikilink 锚点（`[[页面$anchor]]`）：跳转正确
 
-#### C5 页面 History
+#### S5 页面 History
 
 - [ ] 页面底部或侧边栏有 History 入口
 - [ ] 点击 History：能看到本次建页的修订记录（时间戳、摘要、行数变化）
 - [ ] v2 history 格式正确（7 列富文本表格）
 - [ ] 无 JS 报错（浏览器控制台无红色错误）
 
-#### C6 Recent Changes 收录
+#### S6 Recent Changes 收录
 
 - [ ] 访问 `Special:Recent`（或首页 Recent 区域）
 - [ ] 本次建页的词条出现在最近变更列表中
 - [ ] 显示的 label 正确（非 id/slug 裸字符串）
 - [ ] 时间戳和摘要信息正确
 
-#### C7 Recent/History 交叉验证
+#### S7 Recent/History 交叉验证
 
 - [ ] Special:Recent 中点击该词条 → 能进入词条页
 - [ ] 词条页 History 中显示的修订与 Recent 中的记录一致（时间戳吻合）
@@ -87,13 +87,13 @@ tags: [smoke-test, render, plugin, history, recent, pilot]
 CHK7 核验报告：{slug}
 日期：YYYY-MM-DD  Wiki：{wiki-name}
 
-C1 页面渲染       ✓ / ✗ {备注}
-C2 PN 引注插件    ✓ / ✗ {备注}
-C3 Infobox        ✓ / ✗ {备注}
-C4 Wikilink/Anchor ✓ / ✗ {备注}
-C5 页面 History   ✓ / ✗ {备注}
-C6 Recent 收录    ✓ / ✗ {备注}
-C7 交叉验证       ✓ / ✗ {备注}
+S1 页面渲染        ✓ / ✗ {备注}
+S2 PN 引注插件     ✓ / ✗ {备注}
+S3 Infobox         ✓ / ✗ {备注}
+S4 Wikilink/Anchor ✓ / ✗ {备注}
+S5 页面 History    ✓ / ✗ {备注}
+S6 Recent 收录     ✓ / ✗ {备注}
+S7 交叉验证        ✓ / ✗ {备注}
 
 结论：全部通过 → 进入循环 / 发现 N 项问题 → 阻塞，须先修复
 ```
