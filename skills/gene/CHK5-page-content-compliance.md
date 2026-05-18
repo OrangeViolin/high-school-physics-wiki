@@ -290,6 +290,19 @@ else
 fi
 ```
 
+### G8 `:::` 块开启行空格
+
+**规则**：gene 文件中生成的 `:::` 块开启行，`:::` 与块类型名之间必须有空格。
+`:::query`（无空格）会导致 `semantic-block` 解析静默失效（CONSTITUTION §2.2）。
+
+```bash
+if grep -n "^:::[a-zA-Z]" "$1" 2>/dev/null; then
+  echo "  - G8: ::: 与块类型名之间缺少空格，应写为 '::: type'"
+else
+  echo "OK"
+fi
+```
+
 ---
 
 ## 输出格式

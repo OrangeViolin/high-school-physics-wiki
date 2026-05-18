@@ -740,6 +740,11 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
 - [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
 - [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
+- [ ] **`:::` 块语法扫描**（CONSTITUTION §2.2）：扫描页面目录中 `:::` 与块类型名之间缺少空格的情况：
+  ```bash
+  grep -rn "^:::[a-z]" docs/wiki/pages/ --include="*.md"
+  ```
+  若有输出，用 `sed -i 's/^:::\([a-z]\)/::: \1/g'` 批量修复。
 
 ### 4-E 按次序逐章赋号
 
