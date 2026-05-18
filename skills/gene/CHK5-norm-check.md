@@ -3,7 +3,7 @@ id: CHK5-norm-check
 wu: 0
 scope: general
 applicable: false
-tags: []
+tags: [deprecated]
 deprecated: true
 superseded_by: [CHK5-page-content-compliance, CHK6-norm-check]
 ---

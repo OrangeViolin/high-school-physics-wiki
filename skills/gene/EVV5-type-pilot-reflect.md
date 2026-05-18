@@ -96,24 +96,29 @@ EVV（Evolution）组记录 wiki 通过反思-发现-修正循环实现结构性
 
 ## 执行日志
 
-每次执行完毕后，在 `logs/gene-express/` 写入一个日志文件。
+每次执行完毕后，写入独立日志文件。
 
-**文件名格式**：`YYYY-MM-DD-EVV5-<具体说明>.md`
-例：`2026-05-18-EVV5-10-type-pilots-chapter-coverage-found.md`
+**文件路径**：`logs/gene-express/YYYY-MM-DD-EVV5-R{R}-{N}types-{主要发现}.md`
+
+辅助信息规则：`{N}types` 为本次覆盖的类型数，`{主要发现}` 为最重要发现的 2-4 词简述（英文连字符分隔，≤25 字符）。
+
+例：`2026-05-18-EVV5-R11-10types-chapter-coverage-section.md`
+例：`2026-05-20-EVV5-R14-5types-template-gap-fixed.md`
 
 **日志模板**：
 
 ```markdown
-# EVV5 type-pilot-reflect 执行记录
+# EVV5 type-pilot-reflect R{R} — {N} 种类型，{主要发现简述}
 
-**日期**: YYYY-MM-DD
-**Wiki**: <wiki-name>
-**覆盖类型**: <列出本次执行的 type 列表>
-**Pilot 页数**: N
+- **日期**: YYYY-MM-DD
+- **Wiki**: <wiki-name>
+- **轮次**: R{R}
+- **覆盖类型**: {列出本次执行的 type 列表}
+- **Pilot 页数**: N
 
 ## 主要发现
 
-### Wiki 特有必选节（Step 4 发现）
+### Wiki 特有必选节（Step 4）
 | 节名 | 适用类型 | 决策 |
 |------|---------|------|
 | ## ... | all / <type> | 纳入模板 |
