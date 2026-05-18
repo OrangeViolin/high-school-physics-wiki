@@ -122,7 +122,20 @@ async function _route(core, signal) {
   }
 
   // 普通页面
-  const resolved = resolvePageId(raw, core.registry);
+  let resolved = resolvePageId(raw, core.registry);
+  if (!resolved) {
+    // 注册表可能是旧的（新建页面后 SPA 未刷新），强制重新拉取一次
+    try {
+      const bust = `?v=${Date.now()}`;
+      const r = await fetch('pages.lite.json' + bust);
+      if (r.ok) {
+        const fresh = await r.json();
+        Object.assign(core.registry.pages, fresh.pages || {});
+        Object.assign(core.registry.alias_index, fresh.alias_index || {});
+        resolved = resolvePageId(raw, core.registry);
+      }
+    } catch (_) { /* 拉取失败时静默降级 */ }
+  }
   if (!resolved) {
     renderNotFound(core, raw);
     return;
