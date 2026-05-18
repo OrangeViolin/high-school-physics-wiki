@@ -37,204 +37,204 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 
 重构里程碑：`skills/atomic/` 独立目录诞生，SKILL_W2 改为纯执行框架，不再内嵌动作定义。这是 gene/ 目录结构的直接前驱。首批拆出的动作以 HKP（内务整理）为主干，辅以 BLK/FIX/LNK/NEW/SCN 等基础前缀。值得注意的是，此阶段 HKP 承担了远超其名字的职责——链接管理、字段维护、质量审计、重构整理等后来独立为专属前缀的动作，彼时全都挂在 HKP 下。
 
-- [BLK1-wiki-import.md](BLK1-wiki-import.md)
-- [BLK2-wikify-chapters.md](BLK2-wikify-chapters.md)
-- [BLK3-wikilink-pass.md](BLK3-wikilink-pass.md)
-- create-reference-page.md
-- [FIX1-restore-lost-section.md](FIX1-restore-lost-section.md)
-- [FIX2-restore-citation-body.md](FIX2-restore-citation-body.md)
-- [FIX3-revert-expand-loss.md](FIX3-revert-expand-loss.md)
-- [FIX4-fix-timeline-entry.md](FIX4-fix-timeline-entry.md)
-- [FIX5-audit-repair-queue.md](FIX5-audit-repair-queue.md)
-- HKP1-fix-links.md           → 后改名为 [LNK2-fix-links.md](LNK2-fix-links.md)
-- [HKP2-enrich-stub.md](HKP2-enrich-stub.md)
-- [HKP3-add-quote.md](HKP3-add-quote.md)
-- HKP4-add-alias.md           → 后改名为 [LNK3-add-alias.md](LNK3-add-alias.md)
-- HKP5-add-related.md         → 后改名为 [LNK8-add-related.md](LNK8-add-related.md)
-- HKP6-quality-audit.md       → 后改名为 [QLT1-quality-audit.md](QLT1-quality-audit.md)
-- [HKP7-add-section.md](HKP7-add-section.md)
-- HKP8-cross-link.md          → 后改名为 [LNK9-cross-link.md](LNK9-cross-link.md)
-- HKP9-update-description.md  → 后改名为 [FLD1-update-description.md](FLD1-update-description.md)
-- HKP10-housekeeping-scan.md  → 后改名为 [HKP62-housekeeping-scan.md](HKP62-housekeeping-scan.md)
-- HKP11-reclassify.md         → 后改名为 [FLD2-reclassify.md](FLD2-reclassify.md)
-- HKP12-add-tags.md           → 后改名为 [FLD3-add-tags.md](FLD3-add-tags.md)
-- [HKP13-format-check.md](HKP13-format-check.md)
-- [HKP14-pn-placement-fix.md](HKP14-pn-placement-fix.md)
-- HKP15-deduplicate.md        → 后改名为 [RFT1-deduplicate.md](RFT1-deduplicate.md)
-- HKP16-add-redirect.md       → 后改名为 [LNK10-add-redirect.md](LNK10-add-redirect.md)
-- HKP17-coverage-scan.md      → 后改名为 [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)
-- HKP18-stub-triage.md        → 后改名为 [QLT4-stub-triage.md](QLT4-stub-triage.md)
-- HKP19-books-field.md        → 后改名为 [FLD4-books-field.md](FLD4-books-field.md)
-- [HKP20-list-update.md](HKP20-list-update.md)
-- HKP21-restructure-sections.md → 后改名为 [RFT2-restructure-sections.md](RFT2-restructure-sections.md)
-- [HKP22-page-format-check.md](HKP22-page-format-check.md)
-- [HKP23-place-map.md](HKP23-place-map.md)
-- [HKP24-war-map.md](HKP24-war-map.md)
-- HKP25-see-also.md           → 后改名为 [LNK11-see-also.md](LNK11-see-also.md)
-- HKP26-scene-discover.md     → 后并入 [SCN3-scene-scan.md](SCN3-scene-scan.md)
-- [HKP27-publish.md](HKP27-publish.md)
-- [IMG1-fetch-image.md](IMG1-fetch-image.md)
-- [IMG2-gen-image-prompt.md](IMG2-gen-image-prompt.md)
-- [IMG3-add-war-map.md](IMG3-add-war-map.md)
-- [LNK1-stub.md](LNK1-stub.md)
-- [LNK2-fix-links.md](LNK2-fix-links.md)
-- [LNK3-add-alias.md](LNK3-add-alias.md)
-- [MTD1-create-skill.md](MTD1-create-skill.md)
-- [NEW1-create-page.md](NEW1-create-page.md)
-- NEW2-enrich-page.md         → 后改名为 [RCH1-enrich-page.md](RCH1-enrich-page.md)
-- NEW3-enrich-quality.md      → 后改名为 [RCH2-enrich-quality.md](RCH2-enrich-quality.md)
-- [PRE1-build-sentence-index.md](PRE1-build-sentence-index.md)
-- [QUO1-add-quote.md](QUO1-add-quote.md)
-- [QUO2-add-pn-citations.md](QUO2-add-pn-citations.md)
-- [QUO3-add-section.md](QUO3-add-section.md)
-- [QUO4-enrich-original-quote.md](QUO4-enrich-original-quote.md)
-- [QUO5-poem-annotate.md](QUO5-poem-annotate.md)
-- [QUO6-pn-verify.md](QUO6-pn-verify.md)
-- [SCN1-discover.md](SCN1-discover.md)
-- [SCN2-chapter-scan.md](SCN2-chapter-scan.md)
-- [SCN3-scene-scan.md](SCN3-scene-scan.md)
-- [SCN4-skill-discover.md](SCN4-skill-discover.md)
-- [SCN5-person-coverage-scan.md](SCN5-person-coverage-scan.md)
+- [BLK1-wiki-import.md](BLK1-wiki-import.md)（ai-history）
+- [BLK2-wikify-chapters.md](BLK2-wikify-chapters.md)（ai-history）
+- [BLK3-wikilink-pass.md](BLK3-wikilink-pass.md)（ai-history）
+- create-reference-page.md（ai-history）
+- [FIX1-restore-lost-section.md](FIX1-restore-lost-section.md)（ai-history）
+- [FIX2-restore-citation-body.md](FIX2-restore-citation-body.md)（ai-history）
+- [FIX3-revert-expand-loss.md](FIX3-revert-expand-loss.md)（ai-history）
+- [FIX4-fix-timeline-entry.md](FIX4-fix-timeline-entry.md)（ai-history）
+- [FIX5-audit-repair-queue.md](FIX5-audit-repair-queue.md)（ai-history）
+- HKP1-fix-links.md（ai-history）           → 后改名为 [LNK2-fix-links.md](LNK2-fix-links.md)
+- [HKP2-enrich-stub.md](HKP2-enrich-stub.md)（ai-history）
+- [HKP3-add-quote.md](HKP3-add-quote.md)（ai-history）
+- HKP4-add-alias.md（ai-history）           → 后改名为 [LNK3-add-alias.md](LNK3-add-alias.md)
+- HKP5-add-related.md（ai-history）         → 后改名为 [LNK8-add-related.md](LNK8-add-related.md)
+- HKP6-quality-audit.md（ai-history）       → 后改名为 [QLT1-quality-audit.md](QLT1-quality-audit.md)
+- [HKP7-add-section.md](HKP7-add-section.md)（ai-history）
+- HKP8-cross-link.md（ai-history）          → 后改名为 [LNK9-cross-link.md](LNK9-cross-link.md)
+- HKP9-update-description.md（ai-history）  → 后改名为 [FLD1-update-description.md](FLD1-update-description.md)
+- HKP10-housekeeping-scan.md（ai-history）  → 后改名为 [HKP62-housekeeping-scan.md](HKP62-housekeeping-scan.md)
+- HKP11-reclassify.md（ai-history）         → 后改名为 [FLD2-reclassify.md](FLD2-reclassify.md)
+- HKP12-add-tags.md（ai-history）           → 后改名为 [FLD3-add-tags.md](FLD3-add-tags.md)
+- [HKP13-format-check.md](HKP13-format-check.md)（ai-history）
+- [HKP14-pn-placement-fix.md](HKP14-pn-placement-fix.md)（ai-history）
+- HKP15-deduplicate.md（ai-history）        → 后改名为 [RFT1-deduplicate.md](RFT1-deduplicate.md)
+- HKP16-add-redirect.md（ai-history）       → 后改名为 [LNK10-add-redirect.md](LNK10-add-redirect.md)
+- HKP17-coverage-scan.md（ai-history）      → 后改名为 [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)
+- HKP18-stub-triage.md（ai-history）        → 后改名为 [QLT4-stub-triage.md](QLT4-stub-triage.md)
+- HKP19-books-field.md（ai-history）        → 后改名为 [FLD4-books-field.md](FLD4-books-field.md)
+- [HKP20-list-update.md](HKP20-list-update.md)（ai-history）
+- HKP21-restructure-sections.md（ai-history） → 后改名为 [RFT2-restructure-sections.md](RFT2-restructure-sections.md)
+- [HKP22-page-format-check.md](HKP22-page-format-check.md)（ai-history）
+- [HKP23-place-map.md](HKP23-place-map.md)（ai-history）
+- [HKP24-war-map.md](HKP24-war-map.md)（ai-history）
+- HKP25-see-also.md（ai-history）           → 后改名为 [LNK11-see-also.md](LNK11-see-also.md)
+- HKP26-scene-discover.md（ai-history）     → 后并入 [SCN3-scene-scan.md](SCN3-scene-scan.md)
+- [HKP27-publish.md](HKP27-publish.md)（ai-history）
+- [IMG1-fetch-image.md](IMG1-fetch-image.md)（ai-history）
+- [IMG2-gen-image-prompt.md](IMG2-gen-image-prompt.md)（ai-history）
+- [IMG3-add-war-map.md](IMG3-add-war-map.md)（ai-history）
+- [LNK1-stub.md](LNK1-stub.md)（ai-history）
+- [LNK2-fix-links.md](LNK2-fix-links.md)（ai-history）
+- [LNK3-add-alias.md](LNK3-add-alias.md)（ai-history）
+- [MTD1-create-skill.md](MTD1-create-skill.md)（ai-history）
+- [NEW1-create-page.md](NEW1-create-page.md)（ai-history）
+- NEW2-enrich-page.md（ai-history）         → 后改名为 [RCH1-enrich-page.md](RCH1-enrich-page.md)
+- NEW3-enrich-quality.md（ai-history）      → 后改名为 [RCH2-enrich-quality.md](RCH2-enrich-quality.md)
+- [PRE1-build-sentence-index.md](PRE1-build-sentence-index.md)（ai-history）
+- [QUO1-add-quote.md](QUO1-add-quote.md)（ai-history）
+- [QUO2-add-pn-citations.md](QUO2-add-pn-citations.md)（ai-history）
+- [QUO3-add-section.md](QUO3-add-section.md)（ai-history）
+- [QUO4-enrich-original-quote.md](QUO4-enrich-original-quote.md)（ai-history）
+- [QUO5-poem-annotate.md](QUO5-poem-annotate.md)（ai-history）
+- [QUO6-pn-verify.md](QUO6-pn-verify.md)（ai-history）
+- [SCN1-discover.md](SCN1-discover.md)（ai-history）
+- [SCN2-chapter-scan.md](SCN2-chapter-scan.md)（ai-history）
+- [SCN3-scene-scan.md](SCN3-scene-scan.md)（ai-history）
+- [SCN4-skill-discover.md](SCN4-skill-discover.md)（ai-history）
+- [SCN5-person-coverage-scan.md](SCN5-person-coverage-scan.md)（ai-history）
 
 ### 2026-05-11 · [ai-history] 新增 6 个
 
 持续迭代，补入语义 wikilink、质检清单、em-dash 修复等动作。
 
-- [BLK4-semantic-wikilink-pass.md](BLK4-semantic-wikilink-pass.md)
-- [CHK1-person-page-checklist.md](CHK1-person-page-checklist.md)
-- [FIX6-fix-emdash.md](FIX6-fix-emdash.md)
-- HKP28-wikilink-integrity.md  → 后改名为 [LNK12-wikilink-integrity.md](LNK12-wikilink-integrity.md)
-- [PRE2-split-long-paragraph.md](PRE2-split-long-paragraph.md)
-- [QUO7-pn-format-lint.md](QUO7-pn-format-lint.md)
+- [BLK4-semantic-wikilink-pass.md](BLK4-semantic-wikilink-pass.md)（ai-history）
+- [CHK1-person-page-checklist.md](CHK1-person-page-checklist.md)（ai-history）
+- [FIX6-fix-emdash.md](FIX6-fix-emdash.md)（ai-history）
+- HKP28-wikilink-integrity.md（ai-history）  → 后改名为 [LNK12-wikilink-integrity.md](LNK12-wikilink-integrity.md)
+- [PRE2-split-long-paragraph.md](PRE2-split-long-paragraph.md)（ai-history）
+- [QUO7-pn-format-lint.md](QUO7-pn-format-lint.md)（ai-history）
 
 ### 2026-05-12 · [ai-history] 多项目提炼大扩充，新增 115 个
 
 这是第一代最重要的一次扩充：从 shiji-kb / honglou / three-body 三个项目提炼合并，AFF（机构关联）、CHK（质检清单）、QUO（引文标注）、PRE（预处理）、SCN（扫描发现）等前缀大幅扩充。这批动作首次引入了 REF 前缀（实体审查纠错，后改名为 CRR）和大量 HKP 编号（HKP29–58），后者在下一代重构中将被系统性地疏解到专属前缀下。总量达 115 个。
 
-- [AFF1-person-affiliation-backfill.md](AFF1-person-affiliation-backfill.md)
-- [AFF2-reference-affiliation-infer.md](AFF2-reference-affiliation-infer.md)
-- [AFF3-affiliation-error-repair.md](AFF3-affiliation-error-repair.md)
-- [AFF4-org-semantic-query-inject.md](AFF4-org-semantic-query-inject.md)
-- [BLK5-batch-from-datasource.md](BLK5-batch-from-datasource.md)
-- [BLK6-external-link-migrate.md](BLK6-external-link-migrate.md)
-- [BLK7-ext-person-import.md](BLK7-ext-person-import.md)
-- [BLK8-reference-batch-create.md](BLK8-reference-batch-create.md)
-- [BLK9-book-paper-tag-classify.md](BLK9-book-paper-tag-classify.md)
-- [BLK10-bulk-person-init.md](BLK10-bulk-person-init.md)
-- [CHK2-reference-page-checklist.md](CHK2-reference-page-checklist.md)
-- [FIX6-cot-text-repair.md](FIX6-cot-text-repair.md)
-- [FIX8-type-field-audit.md](FIX8-type-field-audit.md)
-- [FIX9-quote-attribution-audit.md](FIX9-quote-attribution-audit.md)
-- [FIX10-pn-format-repair.md](FIX10-pn-format-repair.md)
-- [FIX11-compound-wikilink-merge.md](FIX11-compound-wikilink-merge.md)
-- [FIX12-backfill-revision-history.md](FIX12-backfill-revision-history.md)
-- [FIX13-office-table-duplicate-scan.md](FIX13-office-table-duplicate-scan.md)
-- [FIX14-bibtex-wikilink-repair.md](FIX14-bibtex-wikilink-repair.md)
-- [FIX15-frontmatter-wikilink-repair.md](FIX15-frontmatter-wikilink-repair.md)
-- [FIX16-wikilink-false-positive-purge.md](FIX16-wikilink-false-positive-purge.md)
-- [FIX17-citation-type-audit.md](FIX17-citation-type-audit.md)
-- HKP29-segment-paragraphs.md    → 后改名为 [RFT3-segment-paragraphs.md](RFT3-segment-paragraphs.md)
-- HKP30-chapter-cross-link.md    → 后改名为 [RFT4-chapter-cross-link.md](RFT4-chapter-cross-link.md)
-- [HKP31-fix-dash-density.md](HKP31-fix-dash-density.md)
-- HKP32-single-char-disambig.md  → 后改名为 [FLD5-single-char-disambig.md](FLD5-single-char-disambig.md)
-- [HKP33-queue-cleanup.md](HKP33-queue-cleanup.md)
-- [HKP34-high-citation-enrich.md](HKP34-high-citation-enrich.md)
-- [HKP35-orphan-pn-merge.md](HKP35-orphan-pn-merge.md)
-- HKP36-wikilink-bonding.md      → 后改名为 [LNK13-wikilink-bonding.md](LNK13-wikilink-bonding.md)
-- HKP37-union-audit.md           → 后改名为 [LNK14-union-audit.md](LNK14-union-audit.md)
-- [HKP38-soft-delete.md](HKP38-soft-delete.md)
-- [HKP39-butler-task-diversity.md](HKP39-butler-task-diversity.md)
-- [HKP40-batch-fix-3phase.md](HKP40-batch-fix-3phase.md)
-- [HKP41-deferred-items-tracking.md](HKP41-deferred-items-tracking.md)
-- HKP42-size-loss-detection.md   → 后改名为 [QLT6-size-loss-detection.md](QLT6-size-loss-detection.md)
-- HKP43-character-relation-standardize.md → 后改名为 [FLD6-character-relation-standardize.md](FLD6-character-relation-standardize.md)
-- [HKP44-multi-instance-lock.md](HKP44-multi-instance-lock.md)
-- [HKP45-stale-lock-cleanup.md](HKP45-stale-lock-cleanup.md)
-- HKP46-alias-namespace-dedup.md → 后改名为 [LNK15-alias-namespace-dedup.md](LNK15-alias-namespace-dedup.md)
-- [HKP47-frontmatter-validation.md](HKP47-frontmatter-validation.md)
-- [HKP48-evaluation-dedup-cache.md](HKP48-evaluation-dedup-cache.md)
-- HKP49-list-page-gap.md         → 后改名为 [QLT7-list-page-gap.md](QLT7-list-page-gap.md)
-- HKP50-cross-project-skill-port.md → 后改名为 [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md)
-- HKP51-inline-disambig-note.md  → 后改名为 [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md)
-- HKP52-domain-field-backfill.md → 后改名为 [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md)
-- HKP53-type-system-reclassify.md → 后改名为 [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)
-- HKP54-office-table-name-audit.md → 后改名为 [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md)
-- HKP55-concept-taxonomy-decompose.md → 后改名为 [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)
-- HKP56-knowledge-k-metric.md    → 后改名为 [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md)
-- HKP57-year-page-dedup.md       → 后改名为 [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)
-- HKP58-group-by-query-refactor.md → 后改名为 [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)
-- [IMG2-fetch-book-cover.md](IMG2-fetch-book-cover.md)
-- [IMG4-design-svg.md](IMG4-design-svg.md)
-- [IMG5-fetch-book-cover.md](IMG5-fetch-book-cover.md)
-- [IMG6-extract-corpus-portrait.md](IMG6-extract-corpus-portrait.md)
-- [IMG7-batch-fetch-portrait.md](IMG7-batch-fetch-portrait.md)
-- [LNK4-disambig-link-fix.md](LNK4-disambig-link-fix.md)
-- [LNK5-high-freq-redirect.md](LNK5-high-freq-redirect.md)
-- [LNK6-corpus-volume-wikify.md](LNK6-corpus-volume-wikify.md)
-- [LNK7-book-title-wikilink.md](LNK7-book-title-wikilink.md)
-- [MTD3-page-schema-template.md](MTD3-page-schema-template.md)
-- NEW4-add-explanation.md         → 后改名为 [RCH3-add-explanation.md](RCH3-add-explanation.md)
-- [NEW5-poem-batch-create.md](NEW5-poem-batch-create.md)
-- NEW6-multi-perspective.md       → 后改名为 [RCH4-multi-perspective.md](RCH4-multi-perspective.md)
-- NEW7-thematic-synthesis.md      → 后改名为 [RCH5-thematic-synthesis.md](RCH5-thematic-synthesis.md)
-- [NEW8-quote-page.md](NEW8-quote-page.md)
-- [NEW9-era-page.md](NEW9-era-page.md)
-- [NEW10-entity-ontology-build.md](NEW10-entity-ontology-build.md)
-- [NEW11-person-group-overview.md](NEW11-person-group-overview.md)
-- [NEW12-character-taxonomy.md](NEW12-character-taxonomy.md)
-- [NEW13-fictional-tech-page.md](NEW13-fictional-tech-page.md)
-- [NEW14-category-index-build.md](NEW14-category-index-build.md)
-- [NEW15-dream-round-proposal.md](NEW15-dream-round-proposal.md)
-- [NEW16-office-page-build.md](NEW16-office-page-build.md)
-- [NEW17-ruler-list-page.md](NEW17-ruler-list-page.md)
-- [NEW18-year-page.md](NEW18-year-page.md)
-- [NEW19-homonym-disambig.md](NEW19-homonym-disambig.md)
-- [NEW20-idiom-page.md](NEW20-idiom-page.md)
-- [NEW21-reign-era-page.md](NEW21-reign-era-page.md)
-- [NEW22-historical-quote-page.md](NEW22-historical-quote-page.md)
-- NEW23-reference-page-enrich.md  → 后改名为 [RCH6-reference-page-enrich.md](RCH6-reference-page-enrich.md)
-- [NEW24-organization-page-build.md](NEW24-organization-page-build.md)
-- [NEW25-concept-page-build.md](NEW25-concept-page-build.md)
-- [NEW26-year-page-build.md](NEW26-year-page-build.md)
-- [NEW27-timeline-page-build.md](NEW27-timeline-page-build.md)
-- [NEW28-country-page-build.md](NEW28-country-page-build.md)
-- NEW29-reading-guide-build.md    → 后改名为 [RCH7-reading-guide-build.md](RCH7-reading-guide-build.md)
+- [AFF1-person-affiliation-backfill.md](AFF1-person-affiliation-backfill.md)（ai-history）
+- [AFF2-reference-affiliation-infer.md](AFF2-reference-affiliation-infer.md)（ai-history）
+- [AFF3-affiliation-error-repair.md](AFF3-affiliation-error-repair.md)（ai-history）
+- [AFF4-org-semantic-query-inject.md](AFF4-org-semantic-query-inject.md)（ai-history）
+- [BLK5-batch-from-datasource.md](BLK5-batch-from-datasource.md)（ai-history）
+- [BLK6-external-link-migrate.md](BLK6-external-link-migrate.md)（ai-history）
+- [BLK7-ext-person-import.md](BLK7-ext-person-import.md)（ai-history）
+- [BLK8-reference-batch-create.md](BLK8-reference-batch-create.md)（ai-history）
+- [BLK9-book-paper-tag-classify.md](BLK9-book-paper-tag-classify.md)（ai-history）
+- [BLK10-bulk-person-init.md](BLK10-bulk-person-init.md)（ai-history）
+- [CHK2-reference-page-checklist.md](CHK2-reference-page-checklist.md)（ai-history）
+- [FIX6-cot-text-repair.md](FIX6-cot-text-repair.md)（ai-history）
+- [FIX8-type-field-audit.md](FIX8-type-field-audit.md)（ai-history）
+- [FIX9-quote-attribution-audit.md](FIX9-quote-attribution-audit.md)（ai-history）
+- [FIX10-pn-format-repair.md](FIX10-pn-format-repair.md)（ai-history）
+- [FIX11-compound-wikilink-merge.md](FIX11-compound-wikilink-merge.md)（ai-history）
+- [FIX12-backfill-revision-history.md](FIX12-backfill-revision-history.md)（ai-history）
+- [FIX13-office-table-duplicate-scan.md](FIX13-office-table-duplicate-scan.md)（ai-history）
+- [FIX14-bibtex-wikilink-repair.md](FIX14-bibtex-wikilink-repair.md)（ai-history）
+- [FIX15-frontmatter-wikilink-repair.md](FIX15-frontmatter-wikilink-repair.md)（ai-history）
+- [FIX16-wikilink-false-positive-purge.md](FIX16-wikilink-false-positive-purge.md)（ai-history）
+- [FIX17-citation-type-audit.md](FIX17-citation-type-audit.md)（ai-history）
+- HKP29-segment-paragraphs.md（ai-history）    → 后改名为 [RFT3-segment-paragraphs.md](RFT3-segment-paragraphs.md)
+- HKP30-chapter-cross-link.md（ai-history）    → 后改名为 [RFT4-chapter-cross-link.md](RFT4-chapter-cross-link.md)
+- [HKP31-fix-dash-density.md](HKP31-fix-dash-density.md)（ai-history）
+- HKP32-single-char-disambig.md（ai-history）  → 后改名为 [FLD5-single-char-disambig.md](FLD5-single-char-disambig.md)
+- [HKP33-queue-cleanup.md](HKP33-queue-cleanup.md)（ai-history）
+- [HKP34-high-citation-enrich.md](HKP34-high-citation-enrich.md)（ai-history）
+- [HKP35-orphan-pn-merge.md](HKP35-orphan-pn-merge.md)（ai-history）
+- HKP36-wikilink-bonding.md（ai-history）      → 后改名为 [LNK13-wikilink-bonding.md](LNK13-wikilink-bonding.md)
+- HKP37-union-audit.md（ai-history）           → 后改名为 [LNK14-union-audit.md](LNK14-union-audit.md)
+- [HKP38-soft-delete.md](HKP38-soft-delete.md)（ai-history）
+- [HKP39-butler-task-diversity.md](HKP39-butler-task-diversity.md)（ai-history）
+- [HKP40-batch-fix-3phase.md](HKP40-batch-fix-3phase.md)（ai-history）
+- [HKP41-deferred-items-tracking.md](HKP41-deferred-items-tracking.md)（ai-history）
+- HKP42-size-loss-detection.md（ai-history）   → 后改名为 [QLT6-size-loss-detection.md](QLT6-size-loss-detection.md)
+- HKP43-character-relation-standardize.md（ai-history） → 后改名为 [FLD6-character-relation-standardize.md](FLD6-character-relation-standardize.md)
+- [HKP44-multi-instance-lock.md](HKP44-multi-instance-lock.md)（ai-history）
+- [HKP45-stale-lock-cleanup.md](HKP45-stale-lock-cleanup.md)（ai-history）
+- HKP46-alias-namespace-dedup.md（ai-history） → 后改名为 [LNK15-alias-namespace-dedup.md](LNK15-alias-namespace-dedup.md)
+- [HKP47-frontmatter-validation.md](HKP47-frontmatter-validation.md)（ai-history）
+- [HKP48-evaluation-dedup-cache.md](HKP48-evaluation-dedup-cache.md)（ai-history）
+- HKP49-list-page-gap.md（ai-history）         → 后改名为 [QLT7-list-page-gap.md](QLT7-list-page-gap.md)
+- HKP50-cross-project-skill-port.md（ai-history） → 后改名为 [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md)
+- HKP51-inline-disambig-note.md（ai-history）  → 后改名为 [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md)
+- HKP52-domain-field-backfill.md（ai-history） → 后改名为 [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md)
+- HKP53-type-system-reclassify.md（ai-history） → 后改名为 [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)
+- HKP54-office-table-name-audit.md（ai-history） → 后改名为 [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md)
+- HKP55-concept-taxonomy-decompose.md（ai-history） → 后改名为 [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)
+- HKP56-knowledge-k-metric.md（ai-history）    → 后改名为 [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md)
+- HKP57-year-page-dedup.md（ai-history）       → 后改名为 [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)
+- HKP58-group-by-query-refactor.md（ai-history） → 后改名为 [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)
+- [IMG2-fetch-book-cover.md](IMG2-fetch-book-cover.md)（ai-history）
+- [IMG4-design-svg.md](IMG4-design-svg.md)（ai-history）
+- [IMG5-fetch-book-cover.md](IMG5-fetch-book-cover.md)（ai-history）
+- [IMG6-extract-corpus-portrait.md](IMG6-extract-corpus-portrait.md)（ai-history）
+- [IMG7-batch-fetch-portrait.md](IMG7-batch-fetch-portrait.md)（ai-history）
+- [LNK4-disambig-link-fix.md](LNK4-disambig-link-fix.md)（ai-history）
+- [LNK5-high-freq-redirect.md](LNK5-high-freq-redirect.md)（ai-history）
+- [LNK6-corpus-volume-wikify.md](LNK6-corpus-volume-wikify.md)（ai-history）
+- [LNK7-book-title-wikilink.md](LNK7-book-title-wikilink.md)（ai-history）
+- [MTD3-page-schema-template.md](MTD3-page-schema-template.md)（ai-history）
+- NEW4-add-explanation.md（ai-history）         → 后改名为 [RCH3-add-explanation.md](RCH3-add-explanation.md)
+- [NEW5-poem-batch-create.md](NEW5-poem-batch-create.md)（ai-history）
+- NEW6-multi-perspective.md（ai-history）       → 后改名为 [RCH4-multi-perspective.md](RCH4-multi-perspective.md)
+- NEW7-thematic-synthesis.md（ai-history）      → 后改名为 [RCH5-thematic-synthesis.md](RCH5-thematic-synthesis.md)
+- [NEW8-quote-page.md](NEW8-quote-page.md)（ai-history）
+- [NEW9-era-page.md](NEW9-era-page.md)（ai-history）
+- [NEW10-entity-ontology-build.md](NEW10-entity-ontology-build.md)（ai-history）
+- [NEW11-person-group-overview.md](NEW11-person-group-overview.md)（ai-history）
+- [NEW12-character-taxonomy.md](NEW12-character-taxonomy.md)（ai-history）
+- [NEW13-fictional-tech-page.md](NEW13-fictional-tech-page.md)（ai-history）
+- [NEW14-category-index-build.md](NEW14-category-index-build.md)（ai-history）
+- [NEW15-dream-round-proposal.md](NEW15-dream-round-proposal.md)（ai-history）
+- [NEW16-office-page-build.md](NEW16-office-page-build.md)（ai-history）
+- [NEW17-ruler-list-page.md](NEW17-ruler-list-page.md)（ai-history）
+- [NEW18-year-page.md](NEW18-year-page.md)（ai-history）
+- [NEW19-homonym-disambig.md](NEW19-homonym-disambig.md)（ai-history）
+- [NEW20-idiom-page.md](NEW20-idiom-page.md)（ai-history）
+- [NEW21-reign-era-page.md](NEW21-reign-era-page.md)（ai-history）
+- [NEW22-historical-quote-page.md](NEW22-historical-quote-page.md)（ai-history）
+- NEW23-reference-page-enrich.md（ai-history）  → 后改名为 [RCH6-reference-page-enrich.md](RCH6-reference-page-enrich.md)
+- [NEW24-organization-page-build.md](NEW24-organization-page-build.md)（ai-history）
+- [NEW25-concept-page-build.md](NEW25-concept-page-build.md)（ai-history）
+- [NEW26-year-page-build.md](NEW26-year-page-build.md)（ai-history）
+- [NEW27-timeline-page-build.md](NEW27-timeline-page-build.md)（ai-history）
+- [NEW28-country-page-build.md](NEW28-country-page-build.md)（ai-history）
+- NEW29-reading-guide-build.md（ai-history）    → 后改名为 [RCH7-reading-guide-build.md](RCH7-reading-guide-build.md)
 - [NEW30-field-batch-populate.md](NEW30-field-batch-populate.md)   ⚠ ai-history 当日创建，2026-05-14 才迁入 memex
 - [NEW31-science-reality-bridge.md](NEW31-science-reality-bridge.md) ⚠ 同上
 - [NEW32-social-fabric-synthesis.md](NEW32-social-fabric-synthesis.md) ⚠ 同上
 - [NEW33-regime-page-build.md](NEW33-regime-page-build.md)      ⚠ 同上
 - [NEW34-static-category-build.md](NEW34-static-category-build.md)  ⚠ 同上
 - [NEW35-fictional-chronology-build.md](NEW35-fictional-chronology-build.md) ⚠ ai-history 当日创建，2026-05-16 才迁入 memex
-- PRE2-entity-annotation-pipeline.md → 后改名为 [PRE11-entity-annotation-pipeline.md](PRE11-entity-annotation-pipeline.md)
-- [PRE3-entity-count-aggregate.md](PRE3-entity-count-aggregate.md)
-- [PRE4-temporal-anchor.md](PRE4-temporal-anchor.md)
-- [PRE5-schema-migrate.md](PRE5-schema-migrate.md)
-- [PRE6-corpus-linebreak-repair.md](PRE6-corpus-linebreak-repair.md)
-- [PRE7-chapter-pn-assign.md](PRE7-chapter-pn-assign.md)
-- [QUO8-citation-relevance-audit.md](QUO8-citation-relevance-audit.md)
-- [QUO9-empty-bracket-repair.md](QUO9-empty-bracket-repair.md)
-- [QUO10-cross-chapter-pn-verify.md](QUO10-cross-chapter-pn-verify.md)
-- [QUO11-poem-prophecy.md](QUO11-poem-prophecy.md)
-- [QUO12-poly-genres-annotate.md](QUO12-poly-genres-annotate.md)
-- [QUO13-gloss-citation.md](QUO13-gloss-citation.md)
-- [QUO14-textual-criticism.md](QUO14-textual-criticism.md)
-- [QUO15-poet-signature.md](QUO15-poet-signature.md)
-- [QUO16-cross-volume-pn-arc.md](QUO16-cross-volume-pn-arc.md)
-- [QUO17-full-prose-citation.md](QUO17-full-prose-citation.md)
-- REF1-chapter-entity-reflection.md  → 后改名为 [CRR1-chapter-entity-reflection.md](CRR1-chapter-entity-reflection.md)
-- REF2-cross-type-entity-migration.md → 后改名为 [CRR2-cross-type-entity-migration.md](CRR2-cross-type-entity-migration.md)
-- REF3-entity-boundary-repair.md     → 后改名为 [CRR3-entity-boundary-repair.md](CRR3-entity-boundary-repair.md)
-- REF4-type-internal-multround-reflection.md → 后改名为 [CRR4-type-internal-multround-reflection.md](CRR4-type-internal-multround-reflection.md)
-- [SCN6-source-quality-gate.md](SCN6-source-quality-gate.md)
-- [SCN7-wanted-pages-scan.md](SCN7-wanted-pages-scan.md)
-- [SCN8-thematic-catalog.md](SCN8-thematic-catalog.md)
-- [SCN9-external-wiki-gap.md](SCN9-external-wiki-gap.md)
-- [SCN10-category-exhaustive-discover.md](SCN10-category-exhaustive-discover.md)
-- [SCN11-corpus-coverage-quantify.md](SCN11-corpus-coverage-quantify.md)
-- [SCN12-volume-scan-discover.md](SCN12-volume-scan-discover.md)
-- [SCN13-theme-batch-discover.md](SCN13-theme-batch-discover.md)
-- [SCN14-premium-quality-matrix.md](SCN14-premium-quality-matrix.md)
-- [SCN15-pn-accuracy-audit.md](SCN15-pn-accuracy-audit.md)
+- PRE2-entity-annotation-pipeline.md（ai-history） → 后改名为 [PRE11-entity-annotation-pipeline.md](PRE11-entity-annotation-pipeline.md)
+- [PRE3-entity-count-aggregate.md](PRE3-entity-count-aggregate.md)（ai-history）
+- [PRE4-temporal-anchor.md](PRE4-temporal-anchor.md)（ai-history）
+- [PRE5-schema-migrate.md](PRE5-schema-migrate.md)（ai-history）
+- [PRE6-corpus-linebreak-repair.md](PRE6-corpus-linebreak-repair.md)（ai-history）
+- [PRE7-chapter-pn-assign.md](PRE7-chapter-pn-assign.md)（ai-history）
+- [QUO8-citation-relevance-audit.md](QUO8-citation-relevance-audit.md)（ai-history）
+- [QUO9-empty-bracket-repair.md](QUO9-empty-bracket-repair.md)（ai-history）
+- [QUO10-cross-chapter-pn-verify.md](QUO10-cross-chapter-pn-verify.md)（ai-history）
+- [QUO11-poem-prophecy.md](QUO11-poem-prophecy.md)（ai-history）
+- [QUO12-poly-genres-annotate.md](QUO12-poly-genres-annotate.md)（ai-history）
+- [QUO13-gloss-citation.md](QUO13-gloss-citation.md)（ai-history）
+- [QUO14-textual-criticism.md](QUO14-textual-criticism.md)（ai-history）
+- [QUO15-poet-signature.md](QUO15-poet-signature.md)（ai-history）
+- [QUO16-cross-volume-pn-arc.md](QUO16-cross-volume-pn-arc.md)（ai-history）
+- [QUO17-full-prose-citation.md](QUO17-full-prose-citation.md)（ai-history）
+- REF1-chapter-entity-reflection.md（ai-history）  → 后改名为 [CRR1-chapter-entity-reflection.md](CRR1-chapter-entity-reflection.md)
+- REF2-cross-type-entity-migration.md（ai-history） → 后改名为 [CRR2-cross-type-entity-migration.md](CRR2-cross-type-entity-migration.md)
+- REF3-entity-boundary-repair.md（ai-history）     → 后改名为 [CRR3-entity-boundary-repair.md](CRR3-entity-boundary-repair.md)
+- REF4-type-internal-multround-reflection.md（ai-history） → 后改名为 [CRR4-type-internal-multround-reflection.md](CRR4-type-internal-multround-reflection.md)
+- [SCN6-source-quality-gate.md](SCN6-source-quality-gate.md)（ai-history）
+- [SCN7-wanted-pages-scan.md](SCN7-wanted-pages-scan.md)（ai-history）
+- [SCN8-thematic-catalog.md](SCN8-thematic-catalog.md)（ai-history）
+- [SCN9-external-wiki-gap.md](SCN9-external-wiki-gap.md)（ai-history）
+- [SCN10-category-exhaustive-discover.md](SCN10-category-exhaustive-discover.md)（ai-history）
+- [SCN11-corpus-coverage-quantify.md](SCN11-corpus-coverage-quantify.md)（ai-history）
+- [SCN12-volume-scan-discover.md](SCN12-volume-scan-discover.md)（ai-history）
+- [SCN13-theme-batch-discover.md](SCN13-theme-batch-discover.md)（ai-history）
+- [SCN14-premium-quality-matrix.md](SCN14-premium-quality-matrix.md)（ai-history）
+- [SCN15-pn-accuracy-audit.md](SCN15-pn-accuracy-audit.md)（ai-history）
 
 ---
 
@@ -250,194 +250,194 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 
 **改名落地（42 个，旧名见改名记录汇总）：**
 
-- [CRR1-chapter-entity-reflection.md](CRR1-chapter-entity-reflection.md)      （原 REF1）
-- [CRR2-cross-type-entity-migration.md](CRR2-cross-type-entity-migration.md)    （原 REF2）
-- [CRR3-entity-boundary-repair.md](CRR3-entity-boundary-repair.md)         （原 REF3）
-- [CRR4-type-internal-multround-reflection.md](CRR4-type-internal-multround-reflection.md) （原 REF4）
-- [FLD1-update-description.md](FLD1-update-description.md)             （原 HKP9）
-- [FLD2-reclassify.md](FLD2-reclassify.md)                      （原 HKP11）
-- [FLD3-add-tags.md](FLD3-add-tags.md)                        （原 HKP12）
-- [FLD4-books-field.md](FLD4-books-field.md)                     （原 HKP19）
-- [FLD5-single-char-disambig.md](FLD5-single-char-disambig.md)            （原 HKP32）
-- [FLD6-character-relation-standardize.md](FLD6-character-relation-standardize.md)  （原 HKP43）
-- [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md)           （原 HKP52）
-- [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md)         （原 HKP54）
-- [LNK8-add-related.md](LNK8-add-related.md)                    （原 HKP5）
-- [LNK9-cross-link.md](LNK9-cross-link.md)                     （原 HKP8）
-- [LNK10-add-redirect.md](LNK10-add-redirect.md)                  （原 HKP16）
-- [LNK11-see-also.md](LNK11-see-also.md)                      （原 HKP25）
-- [LNK12-wikilink-integrity.md](LNK12-wikilink-integrity.md)            （原 HKP28）
-- [LNK13-wikilink-bonding.md](LNK13-wikilink-bonding.md)              （原 HKP36）
-- [LNK14-union-audit.md](LNK14-union-audit.md)                   （原 HKP37）
-- [LNK15-alias-namespace-dedup.md](LNK15-alias-namespace-dedup.md)         （原 HKP46）
-- [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md)      （原 HKP50）
-- [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md)          （原 HKP51）
-- [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)            （原 HKP17）
-- [PRE11-entity-annotation-pipeline.md](PRE11-entity-annotation-pipeline.md)    （原 PRE2-entity-annotation-pipeline）
-- [QLT1-quality-audit.md](QLT1-quality-audit.md)                  （原 HKP6）
-- [QLT4-stub-triage.md](QLT4-stub-triage.md)                    （原 HKP18）
-- [QLT6-size-loss-detection.md](QLT6-size-loss-detection.md)            （原 HKP42）
-- [QLT7-list-page-gap.md](QLT7-list-page-gap.md)                  （原 HKP49）
-- [RCH1-enrich-page.md](RCH1-enrich-page.md)                    （原 NEW2）
-- [RCH2-enrich-quality.md](RCH2-enrich-quality.md)                 （原 NEW3）
-- [RCH3-add-explanation.md](RCH3-add-explanation.md)                （原 NEW4）
-- [RCH4-multi-perspective.md](RCH4-multi-perspective.md)              （原 NEW6）
-- [RCH5-thematic-synthesis.md](RCH5-thematic-synthesis.md)             （原 NEW7）
-- [RCH6-reference-page-enrich.md](RCH6-reference-page-enrich.md)          （原 NEW23）
-- [RCH7-reading-guide-build.md](RCH7-reading-guide-build.md)            （原 NEW29）
-- [RFT1-deduplicate.md](RFT1-deduplicate.md)                    （原 HKP15）
-- [RFT2-restructure-sections.md](RFT2-restructure-sections.md)           （原 HKP21）
-- [RFT3-segment-paragraphs.md](RFT3-segment-paragraphs.md)             （原 HKP29）
-- [RFT4-chapter-cross-link.md](RFT4-chapter-cross-link.md)             （原 HKP30）
-- [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)         （原 HKP53）
-- [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)     （原 HKP55）
-- [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)                （原 HKP57）
-- [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)        （原 HKP58）
+- [CRR1-chapter-entity-reflection.md](CRR1-chapter-entity-reflection.md)（ai-history）      （原 REF1）
+- [CRR2-cross-type-entity-migration.md](CRR2-cross-type-entity-migration.md)（ai-history）    （原 REF2）
+- [CRR3-entity-boundary-repair.md](CRR3-entity-boundary-repair.md)（ai-history）         （原 REF3）
+- [CRR4-type-internal-multround-reflection.md](CRR4-type-internal-multround-reflection.md)（ai-history） （原 REF4）
+- [FLD1-update-description.md](FLD1-update-description.md)（ai-history）             （原 HKP9）
+- [FLD2-reclassify.md](FLD2-reclassify.md)（ai-history）                      （原 HKP11）
+- [FLD3-add-tags.md](FLD3-add-tags.md)（ai-history）                        （原 HKP12）
+- [FLD4-books-field.md](FLD4-books-field.md)（ai-history）                     （原 HKP19）
+- [FLD5-single-char-disambig.md](FLD5-single-char-disambig.md)（ai-history）            （原 HKP32）
+- [FLD6-character-relation-standardize.md](FLD6-character-relation-standardize.md)（ai-history）  （原 HKP43）
+- [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md)（ai-history）           （原 HKP52）
+- [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md)（ai-history）         （原 HKP54）
+- [LNK8-add-related.md](LNK8-add-related.md)（ai-history）                    （原 HKP5）
+- [LNK9-cross-link.md](LNK9-cross-link.md)（ai-history）                     （原 HKP8）
+- [LNK10-add-redirect.md](LNK10-add-redirect.md)（ai-history）                  （原 HKP16）
+- [LNK11-see-also.md](LNK11-see-also.md)（ai-history）                      （原 HKP25）
+- [LNK12-wikilink-integrity.md](LNK12-wikilink-integrity.md)（ai-history）            （原 HKP28）
+- [LNK13-wikilink-bonding.md](LNK13-wikilink-bonding.md)（ai-history）              （原 HKP36）
+- [LNK14-union-audit.md](LNK14-union-audit.md)（ai-history）                   （原 HKP37）
+- [LNK15-alias-namespace-dedup.md](LNK15-alias-namespace-dedup.md)（ai-history）         （原 HKP46）
+- [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md)（ai-history）      （原 HKP50）
+- [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md)（ai-history）          （原 HKP51）
+- [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)（ai-history）            （原 HKP17）
+- [PRE11-entity-annotation-pipeline.md](PRE11-entity-annotation-pipeline.md)（ai-history）    （原 PRE2-entity-annotation-pipeline）
+- [QLT1-quality-audit.md](QLT1-quality-audit.md)（ai-history）                  （原 HKP6）
+- [QLT4-stub-triage.md](QLT4-stub-triage.md)（ai-history）                    （原 HKP18）
+- [QLT6-size-loss-detection.md](QLT6-size-loss-detection.md)（ai-history）            （原 HKP42）
+- [QLT7-list-page-gap.md](QLT7-list-page-gap.md)（ai-history）                  （原 HKP49）
+- [RCH1-enrich-page.md](RCH1-enrich-page.md)（ai-history）                    （原 NEW2）
+- [RCH2-enrich-quality.md](RCH2-enrich-quality.md)（ai-history）                 （原 NEW3）
+- [RCH3-add-explanation.md](RCH3-add-explanation.md)（ai-history）                （原 NEW4）
+- [RCH4-multi-perspective.md](RCH4-multi-perspective.md)（ai-history）              （原 NEW6）
+- [RCH5-thematic-synthesis.md](RCH5-thematic-synthesis.md)（ai-history）             （原 NEW7）
+- [RCH6-reference-page-enrich.md](RCH6-reference-page-enrich.md)（ai-history）          （原 NEW23）
+- [RCH7-reading-guide-build.md](RCH7-reading-guide-build.md)（ai-history）            （原 NEW29）
+- [RFT1-deduplicate.md](RFT1-deduplicate.md)（ai-history）                    （原 HKP15）
+- [RFT2-restructure-sections.md](RFT2-restructure-sections.md)（ai-history）           （原 HKP21）
+- [RFT3-segment-paragraphs.md](RFT3-segment-paragraphs.md)（ai-history）             （原 HKP29）
+- [RFT4-chapter-cross-link.md](RFT4-chapter-cross-link.md)（ai-history）             （原 HKP30）
+- [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)（ai-history）         （原 HKP53）
+- [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)（ai-history）     （原 HKP55）
+- [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)（ai-history）                （原 HKP57）
+- [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)（ai-history）        （原 HKP58）
 
 **全新引入（102 个）：**
 
-- [APP1-syntax-highlight-render.md](APP1-syntax-highlight-render.md)
-- [APP2-kb-gamify.md](APP2-kb-gamify.md)
-- [APP3-personalized-reader.md](APP3-personalized-reader.md)
-- [APP4-semantic-explorer.md](APP4-semantic-explorer.md)
-- [CHK3-content-boundary-audit.md](CHK3-content-boundary-audit.md)
-- [CHK4-exhaustive-coverage-verify.md](CHK4-exhaustive-coverage-verify.md)
-- [COR1-text-integrity-lint.md](COR1-text-integrity-lint.md)
-- [COR2-multi-version-collation.md](COR2-multi-version-collation.md)
-- [COR3-table-collation.md](COR3-table-collation.md)
-- [COR4-phonetic-annotate.md](COR4-phonetic-annotate.md)
-- [COR5-orthography-convert.md](COR5-orthography-convert.md)
-- [COR6-punctuation-collation.md](COR6-punctuation-collation.md)
-- [COR7-classical-translate.md](COR7-classical-translate.md)
-- [COR8-annotation-symbol-lint.md](COR8-annotation-symbol-lint.md)
-- [CRR5-entity-taxonomy-audit.md](CRR5-entity-taxonomy-audit.md)
-- [EVT1-event-extract.md](EVT1-event-extract.md)
-- [EVT2-table-event-process.md](EVT2-table-event-process.md)
-- [EVT3-event-date-review.md](EVT3-event-date-review.md)
-- [EVT4-verb-predicate-extract.md](EVT4-verb-predicate-extract.md)
-- [FIX18-citation-content-audit.md](FIX18-citation-content-audit.md)
-- [FIX19-type-evolution.md](FIX19-type-evolution.md)
-- [FIX20-systematic-fix-loop.md](FIX20-systematic-fix-loop.md)
-- [FIX21-formula-qa.md](FIX21-formula-qa.md)
-- [FIX22-git-lost-found-extract.md](FIX22-git-lost-found-extract.md)
-- [HKP49-cleanup-orphan-files.md](HKP49-cleanup-orphan-files.md)
-- [HKP61-homepage-featured-curation.md](HKP61-homepage-featured-curation.md)
-- [IMG8-batch-image-quality.md](IMG8-batch-image-quality.md)
-- [IMG9-historical-map.md](IMG9-historical-map.md)
-- [KLG1-granularity-standardize.md](KLG1-granularity-standardize.md)
-- [KLG2-coverage-gap-analysis.md](KLG2-coverage-gap-analysis.md)
-- [KLG3-token-cost-optimize.md](KLG3-token-cost-optimize.md)
-- [KLG4-accuracy-evaluate.md](KLG4-accuracy-evaluate.md)
-- [KLG5-table-reflective-extract.md](KLG5-table-reflective-extract.md)
-- [KLG6-confidence-calibrate.md](KLG6-confidence-calibrate.md)
-- [KLG7-content-gap-analysis.md](KLG7-content-gap-analysis.md)
-- [LNK18-create-missing-redirects.md](LNK18-create-missing-redirects.md)
-- [LNT1-paragraph-format-lint.md](LNT1-paragraph-format-lint.md)
-- [LNT2-punctuation-format-lint.md](LNT2-punctuation-format-lint.md)
-- [LNT3-frontmatter-integrity.md](LNT3-frontmatter-integrity.md)
-- [LNT4-html-quality-lint.md](LNT4-html-quality-lint.md)
-- [LNT5-table-format-lint.md](LNT5-table-format-lint.md)
-- [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)
-- [MEA2-pn-coverage-mapping.md](MEA2-pn-coverage-mapping.md)
-- [MTD4-practice-distill.md](MTD4-practice-distill.md)
-- [NER1-person-disambig.md](NER1-person-disambig.md)
-- [NER2-render-publish.md](NER2-render-publish.md)
-- [NER3-time-entity-disambig.md](NER3-time-entity-disambig.md)
-- [NER4-place-classify.md](NER4-place-classify.md)
-- [NER5-official-classify.md](NER5-official-classify.md)
-- [NER6-person-classify.md](NER6-person-classify.md)
-- [NER7-state-classify.md](NER7-state-classify.md)
-- [NEW30-field-batch-populate.md](NEW30-field-batch-populate.md)   （ai-history 2026-05-12 创建，此日补充迁入 memex）
-- [NEW31-science-reality-bridge.md](NEW31-science-reality-bridge.md) （同上）
-- [NEW32-social-fabric-synthesis.md](NEW32-social-fabric-synthesis.md) （同上）
-- [NEW33-regime-page-build.md](NEW33-regime-page-build.md)      （同上）
-- [NEW34-static-category-build.md](NEW34-static-category-build.md)  （同上）
-- [ONT1-entity-to-class.md](ONT1-entity-to-class.md)
-- [ONT2-bottom-up-taxonomy.md](ONT2-bottom-up-taxonomy.md)
-- [PRE8-chapter-semantic-sectioning.md](PRE8-chapter-semantic-sectioning.md)
-- [PRE9-corpus-ocr-qa.md](PRE9-corpus-ocr-qa.md)
-- [PRE10-dialogue-visual-format.md](PRE10-dialogue-visual-format.md)
-- [PRJ1-issue-track.md](PRJ1-issue-track.md)
-- [PRJ2-git-version-control.md](PRJ2-git-version-control.md)
-- [PRJ3-changelog-maintain.md](PRJ3-changelog-maintain.md)
-- [PRJ4-file-org-standardize.md](PRJ4-file-org-standardize.md)
-- [PRJ5-skill-engineering.md](PRJ5-skill-engineering.md)
-- [PRJ6-cost-time-track.md](PRJ6-cost-time-track.md)
-- [QLT9-editorial-quality-gate.md](QLT9-editorial-quality-gate.md)
-- [QLT10-quality-assessment-7d.md](QLT10-quality-assessment-7d.md)
-- [QLT11-editorial-fluff-detection.md](QLT11-editorial-fluff-detection.md)
-- [QUO18-foreshadowing-track.md](QUO18-foreshadowing-track.md)
-- [QUO19-genre-deep-annotation.md](QUO19-genre-deep-annotation.md)
-- [QUO20-entity-citation-search.md](QUO20-entity-citation-search.md)
-- [RCH8-chapter-overview.md](RCH8-chapter-overview.md)
-- [REL1-event-relation-discover.md](REL1-event-relation-discover.md)
-- [REL2-entity-relation-build.md](REL2-entity-relation-build.md)
-- [REL3-person-relation-build.md](REL3-person-relation-build.md)
-- [REL4-spo-triple-extract.md](REL4-spo-triple-extract.md)
-- [REL5-war-event-identify.md](REL5-war-event-identify.md)
-- [RFT9-narrative-restructure.md](RFT9-narrative-restructure.md)
-- [RFT10-dedup-wiki-pages.md](RFT10-dedup-wiki-pages.md)
-- [RHT1-idiom-annotation.md](RHT1-idiom-annotation.md)
-- [RSN1-birth-death-infer.md](RSN1-birth-death-infer.md)
-- [RSN2-surname-reason.md](RSN2-surname-reason.md)
-- [RSN3-contradiction-detect.md](RSN3-contradiction-detect.md)
-- [RSN4-source-trace.md](RSN4-source-trace.md)
-- [RSN5-fact-credibility.md](RSN5-fact-credibility.md)
-- [RUL1-annotation-error-to-rule.md](RUL1-annotation-error-to-rule.md)
-- [SAF1-project-safety-settings.md](SAF1-project-safety-settings.md)
-- [SCN16-cross-project-diff.md](SCN16-cross-project-diff.md)
-- [SCN17-broken-link-domain-filter.md](SCN17-broken-link-domain-filter.md)
-- [SCN18-hidden-gem-discovery.md](SCN18-hidden-gem-discovery.md)
-- [SCN19-zero-revision-discovery.md](SCN19-zero-revision-discovery.md)
-- [SCN20-chapter-scan-progress.md](SCN20-chapter-scan-progress.md)
-- [STC1-verse-block-detect.md](STC1-verse-block-detect.md)
-- [STC2-commentary-align.md](STC2-commentary-align.md)
-- [STC3-discourse-relation.md](STC3-discourse-relation.md)
-- [STC4-pos-tag.md](STC4-pos-tag.md)
-- [STC5-text-metrics.md](STC5-text-metrics.md)
-- [STC6-table-semantic-analyze.md](STC6-table-semantic-analyze.md)
-- [STC7-domain-glossary.md](STC7-domain-glossary.md)
-- [STC8-anaphora-resolve.md](STC8-anaphora-resolve.md)
+- [APP1-syntax-highlight-render.md](APP1-syntax-highlight-render.md)（memex）
+- [APP2-kb-gamify.md](APP2-kb-gamify.md)（memex）
+- [APP3-personalized-reader.md](APP3-personalized-reader.md)（memex）
+- [APP4-semantic-explorer.md](APP4-semantic-explorer.md)（memex）
+- [CHK3-content-boundary-audit.md](CHK3-content-boundary-audit.md)（memex）
+- [CHK4-exhaustive-coverage-verify.md](CHK4-exhaustive-coverage-verify.md)（memex）
+- [COR1-text-integrity-lint.md](COR1-text-integrity-lint.md)（memex）
+- [COR2-multi-version-collation.md](COR2-multi-version-collation.md)（memex）
+- [COR3-table-collation.md](COR3-table-collation.md)（memex）
+- [COR4-phonetic-annotate.md](COR4-phonetic-annotate.md)（memex）
+- [COR5-orthography-convert.md](COR5-orthography-convert.md)（memex）
+- [COR6-punctuation-collation.md](COR6-punctuation-collation.md)（memex）
+- [COR7-classical-translate.md](COR7-classical-translate.md)（memex）
+- [COR8-annotation-symbol-lint.md](COR8-annotation-symbol-lint.md)（memex）
+- [CRR5-entity-taxonomy-audit.md](CRR5-entity-taxonomy-audit.md)（memex）
+- [EVT1-event-extract.md](EVT1-event-extract.md)（memex）
+- [EVT2-table-event-process.md](EVT2-table-event-process.md)（memex）
+- [EVT3-event-date-review.md](EVT3-event-date-review.md)（memex）
+- [EVT4-verb-predicate-extract.md](EVT4-verb-predicate-extract.md)（memex）
+- [FIX18-citation-content-audit.md](FIX18-citation-content-audit.md)（memex）
+- [FIX19-type-evolution.md](FIX19-type-evolution.md)（memex）
+- [FIX20-systematic-fix-loop.md](FIX20-systematic-fix-loop.md)（memex）
+- [FIX21-formula-qa.md](FIX21-formula-qa.md)（memex）
+- [FIX22-git-lost-found-extract.md](FIX22-git-lost-found-extract.md)（memex）
+- [HKP49-cleanup-orphan-files.md](HKP49-cleanup-orphan-files.md)（memex）
+- [HKP61-homepage-featured-curation.md](HKP61-homepage-featured-curation.md)（memex）
+- [IMG8-batch-image-quality.md](IMG8-batch-image-quality.md)（memex）
+- [IMG9-historical-map.md](IMG9-historical-map.md)（memex）
+- [KLG1-granularity-standardize.md](KLG1-granularity-standardize.md)（memex）
+- [KLG2-coverage-gap-analysis.md](KLG2-coverage-gap-analysis.md)（memex）
+- [KLG3-token-cost-optimize.md](KLG3-token-cost-optimize.md)（memex）
+- [KLG4-accuracy-evaluate.md](KLG4-accuracy-evaluate.md)（memex）
+- [KLG5-table-reflective-extract.md](KLG5-table-reflective-extract.md)（memex）
+- [KLG6-confidence-calibrate.md](KLG6-confidence-calibrate.md)（memex）
+- [KLG7-content-gap-analysis.md](KLG7-content-gap-analysis.md)（memex）
+- [LNK18-create-missing-redirects.md](LNK18-create-missing-redirects.md)（memex）
+- [LNT1-paragraph-format-lint.md](LNT1-paragraph-format-lint.md)（memex）
+- [LNT2-punctuation-format-lint.md](LNT2-punctuation-format-lint.md)（memex）
+- [LNT3-frontmatter-integrity.md](LNT3-frontmatter-integrity.md)（memex）
+- [LNT4-html-quality-lint.md](LNT4-html-quality-lint.md)（memex）
+- [LNT5-table-format-lint.md](LNT5-table-format-lint.md)（memex）
+- [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)（memex）
+- [MEA2-pn-coverage-mapping.md](MEA2-pn-coverage-mapping.md)（memex）
+- [MTD4-practice-distill.md](MTD4-practice-distill.md)（memex）
+- [NER1-person-disambig.md](NER1-person-disambig.md)（memex）
+- [NER2-render-publish.md](NER2-render-publish.md)（memex）
+- [NER3-time-entity-disambig.md](NER3-time-entity-disambig.md)（memex）
+- [NER4-place-classify.md](NER4-place-classify.md)（memex）
+- [NER5-official-classify.md](NER5-official-classify.md)（memex）
+- [NER6-person-classify.md](NER6-person-classify.md)（memex）
+- [NER7-state-classify.md](NER7-state-classify.md)（memex）
+- [NEW30-field-batch-populate.md](NEW30-field-batch-populate.md)（memex）   （ai-history 2026-05-12 创建，此日补充迁入 memex）
+- [NEW31-science-reality-bridge.md](NEW31-science-reality-bridge.md)（memex） （同上）
+- [NEW32-social-fabric-synthesis.md](NEW32-social-fabric-synthesis.md)（memex） （同上）
+- [NEW33-regime-page-build.md](NEW33-regime-page-build.md)（memex）      （同上）
+- [NEW34-static-category-build.md](NEW34-static-category-build.md)（memex）  （同上）
+- [ONT1-entity-to-class.md](ONT1-entity-to-class.md)（memex）
+- [ONT2-bottom-up-taxonomy.md](ONT2-bottom-up-taxonomy.md)（memex）
+- [PRE8-chapter-semantic-sectioning.md](PRE8-chapter-semantic-sectioning.md)（memex）
+- [PRE9-corpus-ocr-qa.md](PRE9-corpus-ocr-qa.md)（memex）
+- [PRE10-dialogue-visual-format.md](PRE10-dialogue-visual-format.md)（memex）
+- [PRJ1-issue-track.md](PRJ1-issue-track.md)（memex）
+- [PRJ2-git-version-control.md](PRJ2-git-version-control.md)（memex）
+- [PRJ3-changelog-maintain.md](PRJ3-changelog-maintain.md)（memex）
+- [PRJ4-file-org-standardize.md](PRJ4-file-org-standardize.md)（memex）
+- [PRJ5-skill-engineering.md](PRJ5-skill-engineering.md)（memex）
+- [PRJ6-cost-time-track.md](PRJ6-cost-time-track.md)（memex）
+- [QLT9-editorial-quality-gate.md](QLT9-editorial-quality-gate.md)（memex）
+- [QLT10-quality-assessment-7d.md](QLT10-quality-assessment-7d.md)（memex）
+- [QLT11-editorial-fluff-detection.md](QLT11-editorial-fluff-detection.md)（memex）
+- [QUO18-foreshadowing-track.md](QUO18-foreshadowing-track.md)（memex）
+- [QUO19-genre-deep-annotation.md](QUO19-genre-deep-annotation.md)（memex）
+- [QUO20-entity-citation-search.md](QUO20-entity-citation-search.md)（memex）
+- [RCH8-chapter-overview.md](RCH8-chapter-overview.md)（memex）
+- [REL1-event-relation-discover.md](REL1-event-relation-discover.md)（memex）
+- [REL2-entity-relation-build.md](REL2-entity-relation-build.md)（memex）
+- [REL3-person-relation-build.md](REL3-person-relation-build.md)（memex）
+- [REL4-spo-triple-extract.md](REL4-spo-triple-extract.md)（memex）
+- [REL5-war-event-identify.md](REL5-war-event-identify.md)（memex）
+- [RFT9-narrative-restructure.md](RFT9-narrative-restructure.md)（memex）
+- [RFT10-dedup-wiki-pages.md](RFT10-dedup-wiki-pages.md)（memex）
+- [RHT1-idiom-annotation.md](RHT1-idiom-annotation.md)（memex）
+- [RSN1-birth-death-infer.md](RSN1-birth-death-infer.md)（memex）
+- [RSN2-surname-reason.md](RSN2-surname-reason.md)（memex）
+- [RSN3-contradiction-detect.md](RSN3-contradiction-detect.md)（memex）
+- [RSN4-source-trace.md](RSN4-source-trace.md)（memex）
+- [RSN5-fact-credibility.md](RSN5-fact-credibility.md)（memex）
+- [RUL1-annotation-error-to-rule.md](RUL1-annotation-error-to-rule.md)（memex）
+- [SAF1-project-safety-settings.md](SAF1-project-safety-settings.md)（memex）
+- [SCN16-cross-project-diff.md](SCN16-cross-project-diff.md)（memex）
+- [SCN17-broken-link-domain-filter.md](SCN17-broken-link-domain-filter.md)（memex）
+- [SCN18-hidden-gem-discovery.md](SCN18-hidden-gem-discovery.md)（memex）
+- [SCN19-zero-revision-discovery.md](SCN19-zero-revision-discovery.md)（memex）
+- [SCN20-chapter-scan-progress.md](SCN20-chapter-scan-progress.md)（memex）
+- [STC1-verse-block-detect.md](STC1-verse-block-detect.md)（memex）
+- [STC2-commentary-align.md](STC2-commentary-align.md)（memex）
+- [STC3-discourse-relation.md](STC3-discourse-relation.md)（memex）
+- [STC4-pos-tag.md](STC4-pos-tag.md)（memex）
+- [STC5-text-metrics.md](STC5-text-metrics.md)（memex）
+- [STC6-table-semantic-analyze.md](STC6-table-semantic-analyze.md)（memex）
+- [STC7-domain-glossary.md](STC7-domain-glossary.md)（memex）
+- [STC8-anaphora-resolve.md](STC8-anaphora-resolve.md)（memex）
 
 ### 2026-05-15 · [memex] ADM 三段式 + epub 流水线，新增 7 个
 
 RFC 评审/实施/review 三段式 ADM 前缀正式建立，同时补入 ai-history epub 导入流水线专用的三个 PRE 动作。
 
-- [ADM1-rfc-evaluate.md](ADM1-rfc-evaluate.md)
-- [ADM2-rfc-implement.md](ADM2-rfc-implement.md)
-- [ADM3-rfc-review.md](ADM3-rfc-review.md)
-- [LNT6-lint-list-spacing.md](LNT6-lint-list-spacing.md)
-- [PRE12-normalize-pandoc-spans.md](PRE12-normalize-pandoc-spans.md)
-- [PRE13-normalize-fig-blocks.md](PRE13-normalize-fig-blocks.md)
-- [PRE14-normalize-table-blocks.md](PRE14-normalize-table-blocks.md)
+- [ADM1-rfc-evaluate.md](ADM1-rfc-evaluate.md)（memex）
+- [ADM2-rfc-implement.md](ADM2-rfc-implement.md)（memex）
+- [ADM3-rfc-review.md](ADM3-rfc-review.md)（memex）
+- [LNT6-lint-list-spacing.md](LNT6-lint-list-spacing.md)（memex）
+- [PRE12-normalize-pandoc-spans.md](PRE12-normalize-pandoc-spans.md)（memex）
+- [PRE13-normalize-fig-blocks.md](PRE13-normalize-fig-blocks.md)（memex）
+- [PRE14-normalize-table-blocks.md](PRE14-normalize-table-blocks.md)（memex）
 
 ### 2026-05-16 · [memex] 跨项目泛化，古籍专项扩充，新增 9 个
 
 将 three-body 绑定的动作泛化为通用，补入古籍格式检查（LNT8）、脚注管理（LNT10）、成语发现（SCN21）等 shiji-kb 专项动作，RFC 体系在 memex 内正式确立。
 
-- [FIX23-bracket-removal-repair.md](FIX23-bracket-removal-repair.md)
-- [FIX25-section-position-repair.md](FIX25-section-position-repair.md)
-- [LNT7-quote-break-repair.md](LNT7-quote-break-repair.md)
-- [LNT8-classical-format-lint.md](LNT8-classical-format-lint.md)
-- [LNT9-partial-wikilink-lint.md](LNT9-partial-wikilink-lint.md)
-- [LNT10-footnote-position-lint.md](LNT10-footnote-position-lint.md)
-- [NEW35-fictional-chronology-build.md](NEW35-fictional-chronology-build.md)
-- [SCN21-idiom-discover.md](SCN21-idiom-discover.md)
-- [SCN22-entity-scan-pipeline.md](SCN22-entity-scan-pipeline.md)
+- [FIX23-bracket-removal-repair.md](FIX23-bracket-removal-repair.md)（memex）
+- [FIX25-section-position-repair.md](FIX25-section-position-repair.md)（memex）
+- [LNT7-quote-break-repair.md](LNT7-quote-break-repair.md)（memex）
+- [LNT8-classical-format-lint.md](LNT8-classical-format-lint.md)（memex）
+- [LNT9-partial-wikilink-lint.md](LNT9-partial-wikilink-lint.md)（memex）
+- [LNT10-footnote-position-lint.md](LNT10-footnote-position-lint.md)（memex）
+- [NEW35-fictional-chronology-build.md](NEW35-fictional-chronology-build.md)（memex）
+- [SCN21-idiom-discover.md](SCN21-idiom-discover.md)（memex）
+- [SCN22-entity-scan-pipeline.md](SCN22-entity-scan-pipeline.md)（memex）
 
 ### 2026-05-17 · [memex] 收官扩充（更名前），新增 9 个
 
 更名前最后一批新增，补入脚注完整性验证、非拉丁 OCR 核验、PN 缺口分析、图片 QA、全文索引构建等。至此 atomic/ 总量达 306 个。
 
-- [LNT11-footnote-completeness.md](LNT11-footnote-completeness.md)
-- [LNT12-non-latin-ocr.md](LNT12-non-latin-ocr.md)
-- [MEA3-pn-gap-priority.md](MEA3-pn-gap-priority.md)
-- [PRE15-image-qa.md](PRE15-image-qa.md)
-- [PRE16-image-table-transcription.md](PRE16-image-table-transcription.md)
-- [PRJ7-build-dist.md](PRJ7-build-dist.md)
-- [PRJ8-law-update.md](PRJ8-law-update.md)
-- [SCN23-entity-type-survey.md](SCN23-entity-type-survey.md)
-- [SRH1-build-fts-index.md](SRH1-build-fts-index.md)
+- [LNT11-footnote-completeness.md](LNT11-footnote-completeness.md)（memex）
+- [LNT12-non-latin-ocr.md](LNT12-non-latin-ocr.md)（memex）
+- [MEA3-pn-gap-priority.md](MEA3-pn-gap-priority.md)（memex）
+- [PRE15-image-qa.md](PRE15-image-qa.md)（memex）
+- [PRE16-image-table-transcription.md](PRE16-image-table-transcription.md)（memex）
+- [PRJ7-build-dist.md](PRJ7-build-dist.md)（memex）
+- [PRJ8-law-update.md](PRJ8-law-update.md)（memex）
+- [SCN23-entity-type-survey.md](SCN23-entity-type-survey.md)（memex）
+- [SRH1-build-fts-index.md](SRH1-build-fts-index.md)（memex）
 
 ---
 
@@ -449,37 +449,37 @@ RFC-0013 实施：`skills/atomic/` 全量更名为 `skills/gene/`（306 个文�
 
 更名当日新增 4 个文件（其余改名后的文件均已于 2026-05-14 落地）：
 
-- [HKP62-housekeeping-scan.md](HKP62-housekeeping-scan.md)   （原 HKP10）
-- [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md)   （原 HKP56）
-- [SCN24-coverage-scan.md](SCN24-coverage-scan.md)
-- [SCN25-scene-discover.md](SCN25-scene-discover.md)
+- [HKP62-housekeeping-scan.md](HKP62-housekeeping-scan.md)（memex）   （原 HKP10）
+- [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md)（memex）   （原 HKP56）
+- [SCN24-coverage-scan.md](SCN24-coverage-scan.md)（memex）
+- [SCN25-scene-discover.md](SCN25-scene-discover.md)（memex）
 
 ### 2026-05-18 · [memex] butler 通用化 + 新增 2 个
 
 butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专用的两个 PRE 动作。
 
-- [PRE17-pdf-dual-extract.md](PRE17-pdf-dual-extract.md)
-- [PRE18-heading-structure-rebuild.md](PRE18-heading-structure-rebuild.md)
+- [PRE17-pdf-dual-extract.md](PRE17-pdf-dual-extract.md)（memex）
+- [PRE18-heading-structure-rebuild.md](PRE18-heading-structure-rebuild.md)（memex）
 
 ### 2026-05-18 · [memex] 质检/引文/语料专项扩充，新增 8 个；README 分组节；tags 字段全量注入
 
 **新增基因（8 个）：**
 
-- [CHK5-norm-check.md](CHK5-norm-check.md)               （RFC-aima-0054 落地，文档规范合规检查）
-- [COR9-offline-citation-integrity.md](COR9-offline-citation-integrity.md) （离线引文真实性检测，blockquote 幻觉引文扫描）
-- [LNT13-annotation-symbol-cleanup.md](LNT13-annotation-symbol-cleanup.md) （KG 泄漏标注符号清理）
-- [QLT12-random-sample-diagnosis.md](QLT12-random-sample-diagnosis.md)   （随机抽样诊断，只写队列不修复）
-- [QUO21-pn-sentence-alignment-check.md](QUO21-pn-sentence-alignment-check.md) （PN 块句子对齐检测）
-- [QUO22-assertion-pn-density-fix.md](QUO22-assertion-pn-density-fix.md)  （断言 PN 密度修复）
-- [RCH9-historical-evaluation-section.md](RCH9-historical-evaluation-section.md) （历代评价四段式节）
-- [SCN26-entity-insight-generate.md](SCN26-entity-insight-generate.md)   （实体关联洞察生成，写入 insight_queue）
+- [CHK5-norm-check.md](CHK5-norm-check.md)（memex）               （RFC-aima-0054 落地，文档规范合规检查）
+- [COR9-offline-citation-integrity.md](COR9-offline-citation-integrity.md)（memex） （离线引文真实性检测，blockquote 幻觉引文扫描）
+- [LNT13-annotation-symbol-cleanup.md](LNT13-annotation-symbol-cleanup.md)（memex） （KG 泄漏标注符号清理）
+- [QLT12-random-sample-diagnosis.md](QLT12-random-sample-diagnosis.md)（memex）   （随机抽样诊断，只写队列不修复）
+- [QUO21-pn-sentence-alignment-check.md](QUO21-pn-sentence-alignment-check.md)（memex） （PN 块句子对齐检测）
+- [QUO22-assertion-pn-density-fix.md](QUO22-assertion-pn-density-fix.md)（memex）  （断言 PN 密度修复）
+- [RCH9-historical-evaluation-section.md](RCH9-historical-evaluation-section.md)（memex） （历代评价四段式节）
+- [SCN26-entity-insight-generate.md](SCN26-entity-insight-generate.md)（memex）   （实体关联洞察生成，写入 insight_queue）
 
 **结构性变更：**
 
-- README：新增**前缀功能分组**节（7 组，覆盖全部 34 个前缀：A内容建设、B引文与语料、C知识抽取、D质量保证、E链接与导航、F元数据与度量、G系统工程）
-- README：动作索引补录上述 8 个新基因及 [PRJ8-law-update](PRJ8-law-update.md)（CHANGELOG 已录，README 漏收）
-- README：总数更新至 **316**（general: 209，classical-chinese: 70，literary-fiction: 20，academic-text: 11，memex-admin: 4，sci-fi: 1，cjk-only: 1；含 1 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)）
-- 全库基因文件（311 个）新增 `tags: []` frontmatter 字段，为后续按标签检索奠基
+- README：新增**前缀功能分组**节（7 组，覆盖全部 34 个前缀：A内容建设、B引文与语料、C知识抽取、D质量保证、E链接与导航、F元数据与度量、G系统工程）（memex）
+- README：动作索引补录上述 8 个新基因及 [PRJ8-law-update](PRJ8-law-update.md)（CHANGELOG 已录，README 漏收）（memex）
+- README：总数更新至 **316**（general: 209，classical-chinese: 70，literary-fiction: 20，academic-text: 11，memex-admin: 4，sci-fi: 1，cjk-only: 1；含 1 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)）（memex）
+- 全库基因文件（311 个）新增 `tags: []` frontmatter 字段，为后续按标签检索奠基（memex）
 
 当前总量：**316 个**基因文件（含 1 个废弃文件；不含 README.md 和 CHANGELOG.md）。
 
@@ -489,25 +489,25 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 **基因变更：**
 
-- **[CHK5-page-content-compliance](CHK5-page-content-compliance.md)**（重写，原 [CHK5-norm-check](CHK5-norm-check.md) 内容全部替换）：
+- **[CHK5-page-content-compliance](CHK5-page-content-compliance.md)**（重写，原 [CHK5-norm-check](CHK5-norm-check.md) 内容全部替换）：（memex）
   检查对象为**项目文档**（`CLAUDE.md`/`LAW.md`）和**基因文件**（`skills/gene/`）。
   D 组：D1 CLAUDE.md 必要节、D2 项目约定陈述完整性、D3 命名规约、D4 LAW.md 必要章节、D5 目录结构；
   G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
 
-- **[CHK6-norm-check](CHK6-norm-check.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。
+- **[CHK6-norm-check](CHK6-norm-check.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。（memex）
   N 组（文档结构 6 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符；
   C 组（文字内容 8 项）：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。
   覆盖 CONSTITUTION §1.5 §2.1 §3.2 §4 §5 §8 §9，共 14 项检查。
 
-- **[CHK5-norm-check.md](CHK5-norm-check.md)**（旧文件）：已降级为废弃占位文件（`applicable: false`），待手动删除。
+- **[CHK5-norm-check.md](CHK5-norm-check.md)**（旧文件）：已降级为废弃占位文件（`applicable: false`），待手动删除。（memex）
 
 **Skill 变更：**
 
-- **新增 `.claude/skills/comply/SKILL.md`**：`/comply <文件路径>` 入口，调用 CHK6，对任意 wiki 页面执行 14 项全量合规检查，只报告不修改。
-- **停用 `.claude/skills/norm-check/SKILL.md`**：功能已被 CHK6 全量覆盖（CHK6 在原 N1–N6 基础上增加 C1–C8），skill 标记为 `disabled: true`。
+- **新增 `.claude/skills/comply/SKILL.md`**：`/comply <文件路径>` 入口，调用 CHK6，对任意 wiki 页面执行 14 项全量合规检查，只报告不修改。（memex）
+- **停用 `.claude/skills/norm-check/SKILL.md`**：功能已被 CHK6 全量覆盖（CHK6 在原 N1–N6 基础上增加 C1–C8），skill 标记为 `disabled: true`。（memex）
 
 **同步更新**：
-- gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6
+- gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6（memex）
 
 当前总量：**319 个**基因文件（含 2 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)/[CHK5-norm-check](CHK5-norm-check.md)；不含 README.md 和 CHANGELOG.md）。
 
