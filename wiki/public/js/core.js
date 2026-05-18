@@ -7,8 +7,9 @@ import { createMarkdownIt } from './parser.js';
 import { showFatal } from './util.js';
 import * as _settings from '@wiki/local/LocalSettings.js';
 const wgSiteName       = _settings.wgSiteName       ?? 'Wiki';
+// wgEnabledPlugins：仅用于强制加载 plugins.json 之外的实验性插件（通常为空）
 const wgEnabledPlugins = _settings.wgEnabledPlugins  ?? [];
-// wgDisabledPlugins 是高级选项，仅需强制关闭 core 插件时才导出
+// wgDisabledPlugins：显式禁用不需要的插件（opt-out 机制）
 const wgDisabledPlugins = _settings.wgDisabledPlugins ?? [];
 
 const DEBUG = new URLSearchParams(location.search).has('debug');
@@ -102,17 +103,14 @@ async function loadPlugins(core) {
     return;
   }
 
-  // wgDisabledPlugins 优先；_enabledSet 用于非核心插件白名单
+  // wgDisabledPlugins：显式禁用指定插件（opt-out）
+  // wgEnabledPlugins：仅用于强制加载 plugins.json 之外的实验性插件（通常为空）
+  // plugins.json 中的全部插件默认加载，除非在 wgDisabledPlugins 中声明
   const disabledSet = new Set(wgDisabledPlugins);
-  const enabledSet  = new Set(wgEnabledPlugins);
 
   const entries = (manifest.plugins || []).filter(entry => {
     if (disabledSet.has(entry.id)) {
       console.debug(`[plugin] ${entry.id} 已在 wgDisabledPlugins 中，跳过`);
-      return false;
-    }
-    if (!entry.core && !enabledSet.has(entry.id)) {
-      console.debug(`[plugin] ${entry.id} 未在 wgEnabledPlugins 中，跳过`);
       return false;
     }
     // 防御非法路径（如 ../../evil）
