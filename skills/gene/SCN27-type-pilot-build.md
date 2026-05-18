@@ -1,8 +1,8 @@
 ---
 id: SCN27-type-pilot-build
 group: SCN
-wu: 60
-diff_limit: 每次建 1 个 pilot 页（≤80 行），选页表更新≤1 行
+wu: 80
+diff_limit: 每次建 5 个 pilot 页（每页≤80 行）
 sources: [corpus]
 scope: general
 applicable: true
@@ -11,81 +11,66 @@ tags: [pilot, type-system, build, quality-baseline]
 post: EVV5
 ---
 
-# SCN27 type-pilot-build — 类型 Pilot 选页与建页
+# SCN27 type-pilot-build — 类型 Pilot 批量建页
 
-**定义**：在 butler 批量内容生产启动前，为每种主要词条类型从语料中选出信息最丰富的 1 个实体，按类型模板建立 `standard` 质量示范页，完成后触发 EVV5 进行结构反思与模板进化。
+**定义**：Phase 8 循环的建页单元。每次执行针对**同一类型**从语料中选出 5 个代表性实体，按类型模板建立 `standard` 质量示范页，完成后触发 EVV5 对本批次进行反思。每种类型执行三轮（r1/r2/r3），每轮各建 5 页，三轮结束后触发 EVV6 元反思。
 
-对应 BIOS.spec.md Phase 8-A（选页）和 Phase 8-B（建页）。
+对应 BIOS.spec.md Phase 8 循环中的建页环节。
 
 ## 触发条件
 
-以下任一满足时执行：
-- BIOS Phase 7 完成，尚未执行任何 pilot 建页
-- 类型体系新增类型，该类型尚无 pilot 页
+- Phase 8 启动，当前类型尚有未完成的轮次（r1/r2/r3）
+- 人工审核上一轮 EVV5 日志通过后，继续同一类型下一轮
 
 ## 执行流程
 
-### Step 1 — 确认待处理类型
+### Step 1 — 确认当前类型与轮次
 
-读取 `BIOS.md` Phase 8-A 选页表，找出尚未建页的类型（Slug 列为空）：
+读取 `local/BIOS.md` Phase 8 进度表，确认：
+- 当前处理的类型 `{type}`
+- 当前轮次 `{round_in_type}`（r1 / r2 / r3）
 
 ```bash
-grep -A 999 "8-A" local/BIOS.md | grep "^|" | grep -v "Slug\|---\|(slug)" | head -20
+grep -A 20 "Phase 8 进度" local/BIOS.md | head -20
 ```
 
-若所有类型均已建页，输出"SCN27：所有类型 pilot 已完成，直接触发 EVV5"，跳至 Step 6。
+若本轮日志文件已存在（中断续跑），跳至 Step 3 直接读日志执行。
 
-每次执行只处理 **1 个类型**（WU 限制）。选优先级：未建页类型中依赖最少的基础类型优先。
+### Step 2 — 选页并先写日志计划
 
-### Step 2 — 选页（Phase 8-A）
-
-对当前处理的类型，从语料中选 1 个最适合的实体：
+从语料中为当前类型选出 5 个尚未建页的实体：
 
 **选页标准**：
-- 语料中被多章节讨论（PN 来源跨 ≥2 章）
-- 有完整定义、算法描述或历史叙述
-- 在其他页面中被频繁提及（预期 wikilink 多）
-- 不选 chapter / list / overview 等元数据类型页
+- 语料中有实质性内容（定义/算法/历史叙述），被 ≥2 章讨论
+- 尚无对应 wiki 页面（避免重建）
+- r2/r3 轮次优先选 r1 未覆盖的子领域或边缘案例，增加多样性
 
-**搜索语料**：
-
+**搜索工具**：
 ```bash
-WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{类型关键词}" --limit 10
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{类型关键词}" --limit 20
 ```
 
-选定后更新 `BIOS.md` Phase 8-A 表格对应行（填写 Slug、词条名、主要 PN 来源、选页理由）。
+选定后，**立即创建本轮日志文件**（路径见"执行日志"节），在"本轮建页计划"表中填写 5 个实体的 slug、词条名、主要 PN 来源、选页理由。
 
-### Step 3 — 定位语料 PN（Phase 8-B Step 1）
+> **日志先于执行**：具体建哪些页，记录在日志里，不写入 BIOS.md。BIOS.md 只更新轮次状态（R 编号 + 进行中/完成）。
 
-从语料章节文件搜索至少 3 处可引注的 PN：
+### Step 3 — 读日志并逐页建页
 
+读取本轮日志文件中的"本轮建页计划"表，按计划逐行执行。
+
+读取类型模板：`local/template/{type}-schema.md`（无则用 `concept-schema.md`；若 EVV5/EVV6 已更新模板，使用最新版本）。
+
+对 5 个实体逐一执行：
+
+**3-A 定位语料 PN**（每页至少 3 处）：
 ```bash
 WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{实体名}" --limit 10
 ```
 
-记录 PN 列表（格式：`NNN-PPP`）备用。
-
-### Step 4 — 建页（Phase 8-B Steps 2–3）
-
-读取类型模板：`local/template/<type>-schema.md`（无专属模板则用 `concept-schema.md`）。
-
-按模板节结构写实质内容，每节至少 1–2 段，嵌入 PN 引注。
-
-**质量要求（standard 档）**：
-
-| 要求 | 标准 |
-|------|------|
-| 语言 | 符合 `local/config.md` 中 `WIKI_LANG` 指定语言 |
-| 内容 | 各节有实质内容，无 `{placeholder}` 残留 |
-| PN 引注 | ≥3 处，指向具体段落 |
-| Wikilink 目标 | Related 节链接均指向已存在页面 |
-| Frontmatter | 类型专属字段全部填写，`quality: standard` |
-
-建页命令：
-
+**3-B 建页**：
 ```bash
 WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
-  --summary "pilot: add {type} {label}" << 'EOF'
+  --summary "pilot: add {type} {label} (r{round_in_type})" << 'EOF'
 ---
 id: {slug}
 type: {type}
@@ -113,90 +98,102 @@ description: '{one-sentence definition}'
 EOF
 ```
 
-### Step 5 — 本地验证（Phase 8-B Step 4）
+**质量要求（standard 档）**：
+
+| 要求 | 标准 |
+|------|------|
+| 语言 | 符合 `WIKI_LANG` 指定语言 |
+| 内容 | 各节有实质内容，无 `{placeholder}` 残留 |
+| PN 引注 | ≥3 处，指向具体段落 |
+| Wikilink | Related 节链接均指向已存在页面 |
+| Frontmatter | 类型专属字段全部填写，`quality: standard` |
+
+### Step 4 — 批量本地验证
 
 ```bash
 ./wiki-daemon.sh restart
 ```
 
-在浏览器打开 `http://localhost:<PORT>#{slug}`，逐项确认：
-- [ ] Infobox 字段正确显示，无缺失/undefined
-- [ ] PN 引注格式正确，插件可渲染
-- [ ] Wikilink 可跳转（已存在页面不报 404）
+对 5 个页面逐一在浏览器检查：
+- [ ] Infobox 字段无缺失/undefined
+- [ ] PN 引注插件正常渲染
+- [ ] Wikilink 无 404
 - [ ] 节结构完整，无渲染异常
 
-验证通过后在 `BIOS.md` Phase 8-B 对应 checkbox 打勾。
+验证通过后，在本轮日志文件的建页结果表中逐行填写验证结果（✓/✗）。
 
-### Step 6 — 判断是否继续
+### Step 5 — 更新 BIOS 进度并等待审核
 
-检查是否还有未建页的类型：
+在 `local/BIOS.md` Phase 8 进度表中，将本轮状态从"进行中"更新为"待审核"，并填写日志文件路径（供人工审核时查阅）。
 
-- **有**：记录当前进度，返回 Step 1 执行下一个类型（下一轮 butler 调用时处理）
-- **无**：所有 pilot 页建完，**触发 EVV5**（type-pilot-reflect）
-
-```
-→ 所有类型 pilot 建完，触发 EVV5-type-pilot-reflect
-```
+**暂停，等待人工审核**。审核通过后由人工触发 EVV5。
 
 ## 输出清单
 
 | 产出 | 位置 |
 |------|------|
-| Pilot 页（standard） | `docs/wiki/pages/{bucket}/{slug}.md` |
-| 选页表更新 | `local/BIOS.md` Phase 8-A |
-| 建页进度勾选 | `local/BIOS.md` Phase 8-B |
+| Pilot 页 ×5（standard） | `docs/wiki/pages/{bucket}/{slug}.md` |
+| 本轮执行日志（计划+结果） | `logs/gene-express/YYYY-MM-DD-SCN27-R{R}-{type}-r{n}.md` |
+| BIOS 进度状态更新 | `local/BIOS.md` Phase 8（仅状态，无页面详情） |
 
 ## 后置动作
 
-**所有类型 pilot 建完后**，必须执行 `EVV5-type-pilot-reflect`：
+每轮 SCN27 完成后 → 触发 **EVV5**（对本批 5 页反思，更新模板）。
 
-EVV5 基于本基因产出的 pilot 页执行结构审查（识别 wiki 特有必选节）、质量评估（SCN14）、未链接实体扫描、模板进化、memory 固化。SCN27 只负责"选页与建页"，EVV5 负责"反思和进化"。
+三轮（r1+r2+r3）全部完成后 → EVV6 读取三份 EVV5 日志做元反思。
 
 ## 执行日志
 
-每个类型建页完成后，写入独立日志文件。
+**文件路径**：`logs/gene-express/YYYY-MM-DD-SCN27-R{R}-{type}-r{round_in_type}.md`
 
-**文件路径**：`logs/gene-express/YYYY-MM-DD-SCN27-R{R}-{type}-{slug}.md`
+例：`2026-05-18-SCN27-R3-concept-r1.md`、`2026-05-20-SCN27-R7-concept-r2.md`
 
-辅助信息规则：`{type}` 为词条类型，`{slug}` 为建页 slug（可截短至 20 字符）。
-
-例：`2026-05-18-SCN27-R3-concept-backpropagation.md`
+日志文件分两阶段写入：**Step 2 写计划，Step 4 补结果**。
 
 **日志模板**：
 
 ```markdown
-# SCN27 type-pilot-build R{R} — {type}：{label}
+# SCN27 R{R} — {type} 第 {round_in_type} 轮（5 页）
 
 - **日期**: YYYY-MM-DD
 - **Wiki**: <wiki-name>
-- **轮次**: R{R}
+- **轮次**: R{R}（{type} 第 {round_in_type} 轮）
 - **类型**: {type}
-- **Slug**: {slug}
-- **词条名**: {label}
+- **使用模板**: `local/template/{type}-schema.md`（{版本日期}）
 
-## 选页依据
+---
 
-- 主要 PN 来源：Ch.NN §N.N（共 N 处）
-- 选页理由：{理由}
+## 本轮建页计划（Step 2 填写，执行前）
 
-## 建页结果
+| # | Slug | 词条名 | 主要 PN 来源 | 选页理由 |
+|---|------|--------|------------|---------|
+| 1 | {slug1} | {label1} | Ch.NN×N处 | {理由} |
+| 2 | {slug2} | {label2} | Ch.NN×N处 | {理由} |
+| 3 | {slug3} | {label3} | Ch.NN×N处 | {理由} |
+| 4 | {slug4} | {label4} | Ch.NN×N处 | {理由} |
+| 5 | {slug5} | {label5} | Ch.NN×N处 | {理由} |
 
-- quality: standard
-- PN 引注：{N} 处
-- Wikilink：{N} 个，均指向已存在页面
+---
 
-## 本地验证
+## 执行结果（Step 4 填写，建页后）
 
-- [ ] Infobox 字段无缺失/undefined
-- [ ] PN 引注插件正常渲染
-- [ ] Wikilink 无 404
-- [ ] 节结构完整
+| # | Slug | PN引注 | Wikilink | Infobox | 整体 |
+|---|------|--------|---------|---------|------|
+| 1 | {slug1} | ✓ N处 | ✓ N个 | ✓ | ✓ |
+| 2 | {slug2} | ✓ N处 | ✓ N个 | ✓ | ✓ |
+| 3 | {slug3} | ✓ N处 | ✓ N个 | ✓ | ✓ |
+| 4 | {slug4} | ✓ N处 | ✓ N个 | ✓ | ✓ |
+| 5 | {slug5} | ✓ N处 | ✓ N个 | ✓ | ✓ |
 
-## 待审核问题（若有）
+## 建页中发现的模板问题
 
-> 若有模板不适配、PN 找不到等问题，在此说明。无则删除本节。
+> 建页过程中发现模板不适配的地方，供 EVV5 参考。无则删除本节。
+
+## 待审核问题
+
+> 需人工确认的内容或疑问。无则删除本节。
 ```
 
 ## WU 说明
 
-60 WU（选页+语料搜索 10 / 内容写作 30 / 建页+验证 15 / 进度记录 5）。
+80 WU（选页×5 15 / 建页×5 45 / 验证 15 / 日志 5）。

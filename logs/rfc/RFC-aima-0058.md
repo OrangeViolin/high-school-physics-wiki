@@ -22,3 +22,26 @@
 **规范预检**: 需注意 — id/文件名 EVV1 已被 skills/gene/EVV1-page-schema-reflection.md 占用，ADM2 实施时改为 EVV5
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/76
+
+---
+
+## ADM2 实施（2026-05-18）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 skills/gene/EVV5-type-pilot-reflect.md | ✅ | 按 accept-modified 将 id/文件名由 EVV1 改为 EVV5 |
+| 2 | 更新 RFC 文件 target 字段 | ✅ | aima/ref/rfc/rfc-aima-0058.md target 已更新 |
+
+**Commits**:
+- `3b8f65cd88908c76a1fb29d977fe155d0b7a9b95`: implement RFC-aima-0058: 新增基因 EVV5-type-pilot-reflect（类型 Pilot 进化循环）
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**结论**: faithful
+**差异说明**: 无（accept-modified 的文件名调整已在实施中正确执行）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

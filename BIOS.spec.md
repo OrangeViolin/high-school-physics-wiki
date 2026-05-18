@@ -1060,7 +1060,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ---
 
-## Phase 8 — 类型 Pilot
+## Phase 8 — 类型 Pilot（SCN27/EVV5 循环）
 
 **前置条件**：Phase 7 完成（butler 基础设施就绪、首轮试跑无报错）。
 
@@ -1069,113 +1069,134 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 2. 发现并修复工作流或模板问题，避免在大规模建页时重复犯错
 3. 为 butler 提供可参照的内容质量基线（butler 的 W4 评估和 enrich 扩充均参考同类已有页面）
 
-**质量目标：每个 pilot 页面须达到 `standard` 档**：
+**执行机制**：Phase 8 采用 **SCN27 → EVV5 基因驱动循环**，每个动作执行完毕后须人工审核，审核通过后才进入下一轮。
+
+---
+
+### 轮次计数
+
+Phase 8 启动时在 `local/BIOS.md` Phase 8 节初始化轮次计数器：
+
+```
+Phase 8 轮次：R=0
+```
+
+规则：
+- 每次执行 **SCN27**（处理 1 个类型）：`R += 1`
+- 每次执行 **EVV5**：`R += 1`
+- 每轮执行结束后写日志到 `logs/gene-express/`，格式见下文
+- 人工审核通过后才进入下一轮
+
+---
+
+### 质量目标
+
+每个 pilot 页面须达到 `standard` 档：
 
 | 要求 | 标准 |
 |------|------|
-| 语言 | 所有用户可见文字（正文、节标题、frontmatter label/description）必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言 |
+| 语言 | 所有用户可见文字必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言 |
 | 内容 | 每节有实质内容，无 `{placeholder}` 残留 |
 | PN 引注 | 至少 3 处，指向具体章节段落 |
-| Wikilink 目标 | Related 节的链接均指向已存在的页面（章节页或其他 pilot 页） |
-| Wikilink 形式 | **WIKI_LANG=en**：用 label 形式 `[[Alan Turing]]`，不用 slug 形式 `[[alan-turing]]`（章节页例外，仍用 slug/id 形式 `[[ch01-introduction]]`）；**WIKI_LANG=zh**：page id 本身已为人类可读，直接用 id 形式 |
+| Wikilink 目标 | Related 节的链接均指向已存在的页面 |
+| Wikilink 形式 | WIKI_LANG=en：label 形式 `[[Alan Turing]]`；WIKI_LANG=zh：id 形式 |
 | Frontmatter | 类型专属字段全部填写（按对应 schema 模板） |
 | quality 字段 | `quality: standard` |
 
-**选页原则**：
-- 选该类型中**语料信息最丰富**的实体——被书多次讨论，有完整定义/伪代码/历史叙述等
-- 不选 chapter / list / overview 等元数据类型
-- 每类型仅选 1 页；选页理由在具体 wiki 的 BIOS.md Phase 8-A 表格中记录
-
-### 8-A 选页表
-
-在具体 wiki 的 BIOS.md 中填写以下表格（Phase 8-A 节）：
-
-| 类型 | Slug | 词条名 | 主要 PN 来源（哪些章节） | 选页理由 |
-|------|------|--------|------------------------|---------|
-| (type) | (slug) | (label) | Ch.NN §N.N | (理由) |
-
-> **执行前先读模板**：每个类型对应 `local/template/<type>-schema.md`；
-> 无专属模板的类型（theory / event / dataset / misc 等）使用 `concept-schema.md` 适配，保留 Overview / Applications / Related 节结构并按类型语义调整节名。
-
-### 8-B 逐类型建页
-
-对选页表每行，按以下流程执行：
-
-**Step 1 — 定位语料 PN**
-
-从语料中查找相关段落，记录至少 3 处可引注 PN：
-```bash
-WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{关键词}" --limit 10
-```
-或直接在 `docs/wiki/pages/` 对应章节文件中搜索 `[NNN-PPP]` 锚点。
-
-**Step 2 — 写内容**
-
-按类型模板节结构写实质内容。每节至少 1–2 段，PN 引注格式：`[NNN-PPP]`（行内）或 `> ... [NNN-PPP]`（块引用）。
-
-**Step 3 — 建页**
-
-```bash
-WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
-  --summary "pilot: add {type} {label}" << 'EOF'
----
-id: {slug}
-type: {type}
-label: '{label}'
-quality: standard
-...（类型专属字段）
----
-
-# {label}
-
-{one-sentence definition}
-
-## Overview
-...
-EOF
-```
-
-**Step 4 — 本地验证**
-
-```bash
-./wiki-daemon.sh restart
-```
-在浏览器打开 `http://localhost:<PORT>#{slug}`，检查：
-- Infobox 字段正确显示（无缺失、无 undefined）
-- PN 引注格式正确，插件可渲染
-- Wikilink 可跳转（已存在页面不报 404）
-- 节结构完整，无渲染异常
-
-**Step 5 — 完成勾选**（在 BIOS.md Phase 8-B 对应 checkbox 打勾）
+**选页原则**：先建无外部依赖的基础类型（如 concept/theory），再建引用它们的类型（如 person/system）；每类型仅选语料信息最丰富的 1 个实体；不选 chapter/list/overview 等元数据类型。
 
 ---
 
-建页顺序建议：**先建无外部依赖的基础词条**（如核心概念/理论），再建引用它们的词条（如 person、system），使建页时 wikilink 指向的页面已存在。
+### 循环流程
 
-具体类型 checkbox 列表见各 wiki 的 BIOS.md Phase 8-B 节。
+每种类型执行独立的三轮迭代，三轮结束后做元反思，再进入下一种类型。
 
-### 8-C 交叉链接补全
+```
+Phase 8 开始：R=0，在 local/BIOS.md 记录
 
-所有 pilot 页面建完后：
+对每个类型 T（按依赖顺序，先建基础类型）：
 
-- [ ] 检查每个 pilot 页的 Related 节，将其他已建 pilot 页的 wikilink 补入（建页时对方可能尚未存在）
-- [ ] 对 Related 节中尚未建立的页面，将目标 slug 加入 `logs/butler/queue.md` 的 P2 节，供 butler 后续建页
+  ┌── 第 r1 轮 ───────────────────────────────────────────┐
+  │  SCN27（R+=1）：从语料选 5 个 T 类实体，建 standard 页  │
+  │  写日志 logs/gene-express/*-SCN27-R{R}-{T}-r1.md      │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
+  ┌── EVV5 r1 ────────────────────────────────────────────┐
+  │  R+=1：对本批 5 页质量评估，识别模板偏差，更新模板       │
+  │  写日志 logs/gene-express/*-EVV5-R{R}-{T}-r1-{发现}.md │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
 
-### 8-D 整体验证与提交
+  ┌── 第 r2 轮 ───────────────────────────────────────────┐
+  │  SCN27（R+=1）：再选 5 个 T 类实体（不同子领域），建页  │
+  │  使用 EVV5 r1 更新后的模板                              │
+  │  写日志 logs/gene-express/*-SCN27-R{R}-{T}-r2.md      │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
+  ┌── EVV5 r2 ────────────────────────────────────────────┐
+  │  R+=1：对比 r1，分析模板变更是否有效，继续迭代           │
+  │  写日志 logs/gene-express/*-EVV5-R{R}-{T}-r2-{发现}.md │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
 
-- [ ] 重建注册表：`./wiki-daemon.sh restart`，确认所有 pilot 页出现在首页对应分区
-- [ ] `docs/wiki/pages.json` 和 `pages.lite.json` 中各 pilot 页均有 `quality: standard`
+  ┌── 第 r3 轮 ───────────────────────────────────────────┐
+  │  SCN27（R+=1）：再选 5 个 T 类实体（边缘/复杂案例），建页│
+  │  使用 EVV5 r2 更新后的模板                              │
+  │  写日志 logs/gene-express/*-SCN27-R{R}-{T}-r3.md      │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
+  ┌── EVV5 r3 ────────────────────────────────────────────┐
+  │  R+=1：第三轮反思，重点检查模板是否趋于收敛              │
+  │  写日志 logs/gene-express/*-EVV5-R{R}-{T}-r3-{发现}.md │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
+
+  ┌── EVV6 元反思 ─────────────────────────────────────────┐
+  │  R+=1：读取三份 EVV5 日志，横向分析，最终定稿模板         │
+  │  判断模板收敛状态（converged/partial/needs-work）        │
+  │  写日志 logs/gene-express/*-EVV6-R{R}-{T}-{状态}.md    │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
+              → 进入下一个类型（重复上述流程）
+
+所有类型完成 → Phase 8 结束
+```
+
+每种类型共消耗 7 轮（SCN27×3 + EVV5×3 + EVV6×1），R 累加。若 EVV6 判断为 `needs-work`，可选择追加第4轮迭代，但通常 3 轮已足够收敛。
+
+---
+
+### 轮次进度表
+
+在 `local/BIOS.md` Phase 8 节维护进度表，**只记录轮次状态，不记录具体页面**。
+
+具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIOS.md 只作为进度索引，日志文件才是建页的真实记录。
+
+| 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | r3-EVV5 | EVV6 | 状态 |
+|------|---------|---------|---------|---------|---------|---------|------|------|
+| concept | R3 ✓ | R4 ✓ | R5 ✓ | R6 ✓ | R7 ✓ | R8 ✓ | R9 ✓ | converged |
+| person | R10 进行中 | — | — | — | — | — | — | in-progress |
+
+单元格填写规则：
+- 未开始：空白
+- 进行中：`R{N} 进行中`（附日志文件链接）
+- 待审核：`R{N} 待审核`
+- 完成：`R{N} ✓`
+
+---
+
+### 完成条件
+
+- [ ] 所有主要类型完成三轮 SCN27+EVV5 迭代及 EVV6 元反思
+- [ ] 每种类型有 15 个 quality ≥ standard 的 pilot 页
+- [ ] 所有类型模板已定稿（EVV6 状态为 converged 或 partial）
+- [ ] 首页各分区能展示对应类型词条，渲染无报错
+- [ ] 发现的工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列
 - [ ] 回填修订历史：
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
   ```
-- [ ] commit: `pilot: add {N} seed pages covering all main types`
-
-**完成条件**：
-- [ ] 每个主要词条类型有至少 1 个 quality ≥ standard 的页面
-- [ ] 首页各分区能展示对应类型的 pilot 词条
-- [ ] 渲染无报错，PN 引注和 wikilink 均正常工作
-- [ ] 发现的模板或工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列（非堵塞）
+- [ ] commit: `pilot: Phase 8 complete — {N} types × 15 pages, templates finalized`
 
 ---
 

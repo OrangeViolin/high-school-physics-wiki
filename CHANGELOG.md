@@ -7,6 +7,39 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-18（续）
+
+- `feat` gene 新增 EVV 进化反思前缀（EVV1–4）：schema 反思、骨架合成、字段演化、分类体系分解规划
+- `refactor` gene RFT6 迁移为 EVV4（taxonomy-decompose），原文件改为废弃存根
+- `feat` gene 废弃基因统一加 `tags: [deprecated]`，README 统计改为活跃数 + 废弃列表（附查询命令）
+- `refactor` gene README 前缀功能分组修正：IMG 从 B 移入 A；D 组纳入 RFT/EVV（质量提升）；G 组移除 RFT/EVV
+- `refactor` gene README HKP/FIX/NEW/SCN/QUO/LNK/PRE/LNT 八个大前缀（>10 基因）拆为带子标题的分组表格
+- `feat` gene README 全面添加链接：前缀名链至对应小节（70 条），基因名链至源文件（319 条）
+- `feat` gene 新增 SCN27-type-pilot-build：类型 Pilot 选页与建页，触发 EVV5
+- `feat` gene 新增 summary/ 目录：discovery-exploration.md（发现探索类基因总览）、gene-evolution-cluster.md（演化类基因聚类）
+
+## 2026-05-18
+
+- `feat` 通用 wiki 脚本统一化到 memex，通过 page_utils 消除同构副本（RFC-aima-0021/0022）
+- `feat` gene/spec PDF 校勘工作流重构为原子动作序列
+- `refactor` skills/gene butler 基因通用化 + PN 括号多语言支持
+- `docs` CONSTITUTION 扩展多语言 PN 引注规范及目录结构说明
+- `docs` sys-directory.md 拆分为引擎版和 wiki 实例版；多处路径规范修正
+- `feat` build_chapter_map.py 自动生成章节映射表（RFC-aima-0046）
+- `feat` settings deny/allow 规则修正；add_page 支持 bucket（RFC-aima-0047）
+- `feat` record_revision.py history 文件 bucket 对齐（RFC-aima-0048）
+- `feat` Recent Changes 显示 label 而非 id（RFC-aima-0049）
+- `fix` 非章节 PN 引注格式 [NNN-PPP] → (NNN-PPP)（RFC-aima-0050）
+- `feat` pn-citation 支持半角括号 (NNN-PPP)（RFC-aima-0051）
+- `feat` renderHistory 重写为 7 列富文本表格；v1/v2 字段兼容
+- `fix` 移除 article type 左侧彩色竖条；history 页面全宽显示
+- `feat` bios-spec Phase 8 质量表补 wikilink 形式约定（RFC-aima-0052）
+- `feat` line_index 桶文件从 JSON 改为 JSONL 格式（RFC-aima-0053）
+- `feat` CHK5-norm-check 文档规范合规检查基因 + /norm-check skill（RFC-aima-0054）
+- `feat` restrict_to_project.py 标准化跨项目安全钩子（RFC-aima-0055）
+- `fix` corpus_search 章节发现逻辑改为 iter_pages + type:chapter 过滤
+- `fix` renderRecent 数据源错误及 v2 时间戳解析修复
+
 ## 2026-05-17
 
 - `feat` CSS 模块化重构：main.css 拆为 13 个模块文件，dist 构建改用 esbuild bundle；CSS 内容哈希版本化 + CDN fallback（RFC-memex-0001/0002/0003）
@@ -18,6 +51,16 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `feat` PRE2 超长段落拆分改为可选步骤、默认跳过（RFC-aima-0031）
 - `fix` pn-citation 正则 `\s` 匹配 Unicode 空白吞噬 emsp 导致缩进丢失
 - `fix` 代码 span/block 保护时剥离标准 Markdown 转义反斜杠
+- `refactor` scripts 全面统一路径计算，所有 docs/wiki 路径通过 page_utils
+- `feat` sentence-index 英文支持与噪声过滤（RFC-aima-0042）
+- `fix` scripts 脚本路径迁移 wiki/public → docs/wiki（RFC-aima-0043）
+- `refactor` recent 插件历史与最近变更渲染重构
+- `refactor` 原子动作全面更名为基因（atomic → gene）（RFC-memex-0013）
+- `feat` /evolve skill — 自动应用 memex 变更通知，含 Step 6 执行报告写入 logs/evolve/
+- `feat` skill-commit-gate — 只允许 /rfc /evolve /wiki 执行 git commit
+- `feat` skill/wiki 取消自动 push，commit 后提示用户手动执行
+- `fix` skill/msg、commit 消息文件必须用 Bash 写入 /tmp/，禁止 Write 工具
+- `docs` .claude/skills/README.md — 共享 skill 注册表
 
 ## 2026-05-16
 

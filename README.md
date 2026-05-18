@@ -102,19 +102,26 @@ memex/
 │   └── LocalSettings.js     # Config template for new wikis
 ├── ref/                     # Reference docs: workflows, specs, architecture history
 ├── CONSTITUTION.md          # Cross-wiki iron laws (append-only, git safety, PN format…)
-├── BIOS.spec.md          # New wiki setup guide (Phase 0–5)
+├── BIOS.spec.md             # New wiki setup guide (Phase 0–8)
 ├── wiki-daemon.sh.example   # Dev server template for each wiki
 └── .claude/
     ├── settings.json        # Harness: deny list + PreToolUse/PostToolUse hooks
+    ├── hooks/
+    │   └── restrict_to_project.py  # PreToolUse: block edits outside current project dir
     └── skills/              # Slash commands (symlinked into each wiki's .claude/skills/)
-        ├── butler/          # /butler  — perpetual build loop
-        ├── wiki/            # /wiki    — publish (authorized to commit + push)
-        ├── enrich/          # /enrich  — upgrade one page's quality tier
-        ├── editor/          # /editor  — editorial quality audit
-        ├── daily/           # /daily   — fill in missing daily work logs
-        ├── msg/             # /msg     — generate commit message from staged diff
-        ├── commit/          # /commit  — group changes and commit by topic
-        └── why/             # /why     — diagnose and fix bugs
+        ├── gene/            # Butler gene library (skill units executed by the agent)
+        ├── butler/          # /butler      — perpetual build loop
+        ├── wiki/            # /wiki        — publish: rebuild registry → commit (no auto-push)
+        ├── enrich/          # /enrich      — upgrade one page's quality tier
+        ├── editor/          # /editor      — editorial quality audit
+        ├── evolve/          # /evolve      — auto-apply memex change notifications
+        ├── norm-check/      # /norm-check  — doc norm compliance check (CHK5)
+        ├── rfc/             # /rfc         — publish RFC doc as GitHub issue
+        ├── rfc-process/     # /rfc-process — ADM1→ADM2→ADM3 full RFC cycle
+        ├── daily/           # /daily       — fill in missing daily work logs
+        ├── msg/             # /msg         — generate commit message from staged diff
+        ├── commit/          # /commit      — group changes and commit by topic
+        └── why/             # /why         — diagnose and fix bugs
 ```
 
 ---
@@ -235,10 +242,11 @@ On 2026-04-24, a Butler agent overwrote 136 pages of hand-written citations desp
 
 **Lesson**: Prompt constraints are soft. Runtime hooks are hard.
 
-### PreToolUse Hook
+### PreToolUse Hooks
 
-Fires before every Edit/Write tool call:
+Two hooks fire before every Edit/Write/Bash tool call:
 
+**1. validate_edit** — content integrity check:
 ```json
 {
   "hooks": {
@@ -251,9 +259,26 @@ Fires before every Edit/Write tool call:
   }
 }
 ```
-
 Checks: protected section overwrite, diff size limit (≤60 lines), frontmatter completeness, format rules.
-Non-zero exit → edit blocked → error returned to agent → agent must revise.
+
+**2. restrict_to_project** — cross-project boundary guard:
+```json
+{
+  "PreToolUse": [{
+    "matcher": "Edit|Write|Bash",
+    "hooks": [{"type": "command",
+      "command": "python .claude/hooks/restrict_to_project.py"
+    }]
+  }]
+}
+```
+Blocks any edit targeting a path outside the current project directory. Prevents a wiki agent from accidentally modifying another wiki or memex itself.
+
+Non-zero exit from either hook → tool call blocked → error returned to agent → agent must revise.
+
+### skill-commit-gate
+
+Only three skills are authorized to run `git commit`: `/rfc`, `/evolve`, `/wiki`. All other Bash-level `git commit` calls are denied by the harness deny list. This prevents the butler agent from committing mid-loop without going through a controlled publish step.
 
 ### PostToolUse Hook
 
@@ -353,7 +378,7 @@ Skills live in `.claude/skills/` and are invoked as slash commands. Each wiki sy
 | Skill | Command | Purpose |
 |-------|---------|---------|
 | `butler/` | `/butler` | Perpetual build loop — discover, create, enrich, publish |
-| `wiki/` | `/wiki` | Publish: rebuild registry → commit → push |
+| `wiki/` | `/wiki` | Publish: rebuild registry → commit (no auto-push) |
 | `enrich/` | `/enrich PAGE` | Upgrade one page's quality tier |
 | `editor/` | `/editor` | Editorial audit: check recent butler work for violations |
 | `daily/` | `/daily [DATE]` | Fill in missing daily work logs from git history |
@@ -362,6 +387,10 @@ Skills live in `.claude/skills/` and are invoked as slash commands. Each wiki sy
 | `why/` | `/why` | Diagnose and fix bugs or visual anomalies |
 | `serendipity/` | `/serendipity` | Random page → web search → fill real gaps |
 | `chapter-scan/` | `/chapter-scan` | Per-chapter audit: find missing entries |
+| `evolve/` | `/evolve` | Auto-apply memex change notifications to a derived wiki |
+| `norm-check/` | `/norm-check` | Audit pages for compliance with doc norms (CHK5) |
+| `rfc/` | `/rfc FILE` | Publish RFC doc as a GitHub issue and write back the URL |
+| `rfc-process/` | `/rfc-process [N]` | ADM1→ADM2→ADM3 full RFC processing cycle |
 
 Butler sub-skills (read by the butler agent, not invoked directly):
 
@@ -369,7 +398,7 @@ Butler sub-skills (read by the butler agent, not invoked directly):
 |------|---------|
 | `SKILL_W0_butler.md` | Master protocol — roles, invariants, perpetual loop |
 | `SKILL_W1_explore.md` | Discovery: broken links, corpus mining, queue management |
-| `SKILL_W2_actions.md` | Atomic operations: create stub, enrich, link, housekeeping |
+| `SKILL_W2_actions.md` | Gene execution: create stub, enrich, link, housekeeping |
 | `SKILL_W3_quality.md` | Quality standards, tier definitions, scoring rubrics |
 | `SKILL_W5_reflect.md` | Self-reflection: root cause analysis, rule codification |
 | `SKILL_W9_schema.md` | Schema reflection: type audit, ontology evolution |
