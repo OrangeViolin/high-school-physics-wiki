@@ -39,3 +39,20 @@
 | ADM1 补充：JS 更新 | `diff/index.js` 检测 hash 格式，调用 `resolveLineHash()` 异步解析 | ✓ |
 
 语法验证：`py_compile` 通过；`node --check` 通过。
+
+---
+
+## ADM3 Review（2026-05-18）
+
+**Commit**: 1186172
+
+| 项 | RFC 要求 | 实际落地 | 结论 |
+|----|----------|----------|------|
+| A 去上下文行 | 过滤 `op=" "` | `if op in ("+", "-")` 过滤 | ✓ |
+| B hash 替换 | `_line_hash()` 替代原文 | v2 路径实现 | ✓ |
+| v0 兼容 | 保留原文 | `else` 分支保留 | ✓ |
+| ADM1 JS 补充 | `resolveLineHash()` 解析 | `diff/index.js` 已更新 | ✓ |
+| 向后兼容 | 旧格式正常读取 | 正则检测区分 hash/原文 | ✓ |
+
+**结论**: faithful
+**RFC 状态**: implemented
