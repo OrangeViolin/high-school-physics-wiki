@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 316 个基因（统计于 2026-05-18 · general: 209, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1；含 1 个废弃文件 FIX6-fix-emdash）
+> 共 319 个基因（统计于 2026-05-18 · general: 212, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1；含 1 个废弃文件 FIX6-fix-emdash）
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
 
@@ -23,6 +23,7 @@
 | CHK | **Ch**ec**k**list | 6 | 质检清单 |
 | COR | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | EVT | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
+| EVV | **Ev**ol**v**e | 4 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
 | FIX | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | FLD | **F**ie**ld** | 8 | 字段/标签维护 |
 | HKP | **H**ouse**K**ee**P**ing | 25 | 内务运维 |
@@ -43,7 +44,7 @@
 | RSN | **Rea**so**n**ing | 5 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
 | REL | **Rel**ation | 5 | 关系构建（事件/人物/实体关系、SPO三元组） |
 | CRR | Co**r****r**ect | 5 | 实体审查纠错 |
-| RFT | **R**e**f**ac**t**or | 10 | 重构整理 |
+| RFT | **R**e**f**ac**t**or | 9 | 重构整理 |
 | RHT | **R**he**t**oric | 1 | 修辞标注 |
 | RUL | **R**u**l**e | 1 | 规则积累 |
 | SAF | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
@@ -123,6 +124,7 @@ wiki 日常运维、重构、项目管理与治理。
 |------|------|
 | HKP | 内务运维（格式巡检、队列管理、发布） |
 | RFT | 重构整理（去重、重排、类型体系演进） |
+| EVV | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
 | PRJ | 项目管理（Issue、Git、CHANGELOG、成本） |
 | APP | 应用构造（渲染、游戏化、语义搜索） |
 | SRH | 搜索索引构建 |
@@ -210,6 +212,17 @@ wiki 日常运维、重构、项目管理与治理。
 | COR7-classical-translate | 60 | 文言白话翻译——按 PN 段落翻译 | classical-chinese | [shiji-kb] |
 | COR8-annotation-symbol-lint | 20 | 标注符号合规检查——标点/标注/Markdown 分离 | classical-chinese | [shiji-kb] |
 | COR9-offline-citation-integrity | 50 | 离线引文真实性检测（blockquote/引号文字与干净原文字符串验证，输出疑似幻觉引文） | classical-chinese | [shiji-kb] |
+
+### EVV · 进化反思
+
+EVV 是 wiki 结构的元层治理动作，专注于对页面 schema 和骨架的持续演化反思，无需等待固定的 W9 轮次。按功能分三级：**EVV1** 是只读诊断（反思报告，不改文件），发现高频节模式和字段缺口；**EVV2** 从高质量页面合成骨架模板，写入 `local/template/<type>-skeleton.md`；**EVV3** 审计字段演化（新兴字段、废弃字段、命名漂移），提出修订方案并更新 CLAUDE.md。三者形成 `反思 → 合成 → 演化` 的闭环，区别于 MTD3（W9 轮从单个高质量词条提炼图式）和 RFT（重排已有页面内容）。
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| EVV1-page-schema-reflection | 30 | 类型 schema 反思（frontmatter 覆盖率 + 节结构分布，只输出报告不改文件） | general | [memex] |
+| EVV2-skeleton-synthesize | 45 | 从高质量页面合成骨架模板，写入 local/template/<type>-skeleton.md | general | [memex] |
+| EVV3-schema-field-evolve | 40 | Frontmatter 字段演化审计（新兴/废弃/命名漂移，输出修订方案） | general | [memex] |
+| EVV4-taxonomy-decompose | 60 | 类型分类体系审计与分解规划（聚类分析 + CSV 输出，原 RFT6） | general | [shiji-kb] |
 
 ### EVT · 事件提取
 
@@ -563,7 +576,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | RFT3-segment-paragraphs | 200 | 章节长段落语义切分（不增删字符） | general | [shiji-kb] |
 | RFT4-chapter-cross-link | 30 | 章节互见法增强（追加跨章叙事关联节） | general | [shiji-kb] |
 | RFT5-type-system-reclassify | 50 | 类型体系扩展与批量迁移（concept→theory/system/method 等） | general | [shiji-kb] |
-| RFT6-concept-taxonomy-decompose | 60 | 概念词条分类体系审计与分解规划（聚类分析 + CSV 输出） | general | [shiji-kb] |
+| ~~RFT6-concept-taxonomy-decompose~~ | — | 已迁移至 EVV4 | — | — |
 | RFT7-year-page-dedup | 30 | 年份页三层冗余清理（born/event/reference 重叠去重→聚合视图） | general | [shiji-kb] |
 | RFT8-group-by-query-refactor | 20 | 统计页 group_by query 改造（静态列表→动态 ::: query） | general | [shiji-kb] |
 | RFT9-narrative-restructure | 50 | 段落/叙事逻辑深度重组（去除重复叙事、修正段落顺序） | general | [shiji-kb] |
