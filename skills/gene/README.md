@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 322 个活跃基因（统计于 2026-05-18 · general: 212, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、CHK5-norm-check、RFT6
+> 共 326 个活跃基因（统计于 2026-05-18 · general: 216, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、CHK5-norm-check、RFT6
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -23,10 +23,10 @@
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 4 | 应用构造（渲染、游戏化、语义搜索） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 6 | 质检清单 |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 7 | 质检清单 |
 | [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
-| [EVV](#evv--进化反思) | **Ev**ol**v**e | 4 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
+| [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
 | [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 8 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 25 | 内务运维 |
@@ -51,7 +51,7 @@
 | [RHT](#rht--修辞标注) | **R**he**t**oric | 1 | 修辞标注 |
 | [RUL](#rul--规则积累) | **R**u**l**e | 1 | 规则积累 |
 | [SAF](#saf--项目安全) | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
-| [SCN](#scn--扫描发现) | **Sc**a**n** | 26 | 扫描发现（SCN1-26） |
+| [SCN](#scn--扫描发现) | **Sc**a**n** | 27 | 扫描发现（SCN1-27） |
 | [SRH](#srh--搜索索引构建) | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | [STC](#stc--结构分析) | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 
@@ -201,6 +201,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK4-exhaustive-coverage-verify](CHK4-exhaustive-coverage-verify.md) | 20 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
 | [CHK5-page-content-compliance](CHK5-page-content-compliance.md) | 20 | 项目文档与 gene 文件合规检查（目录结构、CLAUDE.md/LAW.md 约定陈述、gene frontmatter G1–G6） | general | [aima] |
 | [CHK6-norm-check](CHK6-norm-check.md) | 20 | Wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项，/comply skill 入口） | general | [aima] |
+| [CHK7-new-page-system-check](CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验（渲染、插件、历史、Recent Changes 端到端 checklist，Phase 8-A Pilot 专用） | general | [memex] |
 
 ### COR · 语料校勘
 
@@ -225,7 +226,9 @@ EVV 是 wiki 结构的元层治理动作，专注于对页面 schema 和骨架�
 | [EVV1-page-schema-reflection](EVV1-page-schema-reflection.md) | 30 | 类型 schema 反思（frontmatter 覆盖率 + 节结构分布，只输出报告不改文件） | general | [memex] |
 | [EVV2-skeleton-synthesize](EVV2-skeleton-synthesize.md) | 45 | 从高质量页面合成骨架模板，写入 local/template/<type>-skeleton.md | general | [memex] |
 | [EVV3-schema-field-evolve](EVV3-schema-field-evolve.md) | 40 | Frontmatter 字段演化审计（新兴/废弃/命名漂移，输出修订方案） | general | [memex] |
-| [EVV4-taxonomy-decompose](EVV4-taxonomy-decompose.md) | 60 | 类型分类体系审计与分解规划（聚类分析 + CSV 输出，原 RFT6） | general | [shiji-kb] |
+| [EVV4-taxonomy-decompose](EVV4-taxonomy-decompose.md) | 60 | 类型分类体系审计与分解规划（聚类分析 + CSV 输出，原 RFT6） | general | [memex] |
+| [EVV5-type-pilot-reflect](EVV5-type-pilot-reflect.md) | 50 | Pilot 页反思：读取 15 个 pilot 页，更新类型模板 memory（EVV3 触发） | general | [memex] |
+| [EVV6-type-template-meta-reflect](EVV6-type-template-meta-reflect.md) | 70 | 模板元反思：跨类型整合，生成统一骨架约定（EVV5 触发） | general | [memex] |
 
 ### EVT · 事件提取
 
@@ -790,6 +793,7 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 | [SCN16-cross-project-diff](SCN16-cross-project-diff.md) | 30 | 跨项目全维度差异分析 | general | [honglou] |
 | [SCN23-entity-type-survey](SCN23-entity-type-survey.md) | 90 | 知识结构摸底：实体类型勘探（新 wiki 类型体系首次推导，输出 type-survey.md） | general | [aima] |
 | [SCN26-entity-insight-generate](SCN26-entity-insight-generate.md) | 30 | 实体关联洞察生成（主动提假设、检索证据，写入 insight_queue.md） | classical-chinese | [shiji-kb] |
+| [SCN27-type-pilot-build](SCN27-type-pilot-build.md) | 80 | 类型 Pilot 选页与建页（Phase 8-A：挑选 15 个候选页，逐页执行 add_page，触发 EVV5） | general | [memex] |
 
 ### STC · 结构分析
 
