@@ -4,10 +4,20 @@
 
 PN 格式：NNN-PPP
   NNN = 零填充章节号
-        第N版前言 → P01/P02/P03
-        第N章     → 001-016
+        前言（单前言 wiki）→ preface_nnn（如 P01）
+        多版前言 wiki     → P01/P02/P03（按 preface_nnn_map）
+        第 N 章           → 001-016
   PPP = 章内自然段序号（001起），空行分隔的文字块为一段
         忽略标题行（以 # 开头）、空行、纯图片行（以 ![ 开头）
+
+配置（local/config/butler.json，可选）：
+  corpus_file      语料文件相对于 WIKI_ROOT 的路径
+  chapter_pattern  章节标题正则（含一个捕获组为章节号）
+  preface_pattern  前言标题正则
+  preface_nnn      单前言 NNN 值（如 "P01"）；与 preface_nnn_map 二选一
+  preface_nnn_map  多版前言映射 {"1":"P01","2":"P02","3":"P03"}
+
+来源: RFC-aima-0045
 
 用法:
     python3 ln2pn.py --line 1234
@@ -17,17 +27,23 @@ PN 格式：NNN-PPP
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-ROOT = SCRIPT_DIR.parents[2]
-CORPUS_FILE = ROOT / 'corpus' / '人工智能简史3版定.md'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_local_config
 
-# 章节标题正则
-RE_CHAPTER = re.compile(r'^##\s+第\s*(\d+)\s*章')
-RE_PREFACE = re.compile(r'^##\s+第\s*([123])\s*版前言')
+WIKI_ROOT = get_wiki_root()
+_config_path = get_local_config(WIKI_ROOT) / "butler.json"
+_config = json.loads(_config_path.read_text()) if _config_path.exists() else {}
+
+CORPUS_FILE = WIKI_ROOT / _config.get("corpus_file", "corpus/人工智能简史3版定.md")
+RE_CHAPTER  = re.compile(_config.get("chapter_pattern", r'^##\s+第\s*(\d+)\s*章'))
+RE_PREFACE  = re.compile(_config.get("preface_pattern", r'^##\s+第\s*([123])\s*版前言'))
+_PREFACE_NNN_SINGLE = _config.get("preface_nnn", None)
+_PREFACE_NNN_MAP    = _config.get("preface_nnn_map", {"1": "P01", "2": "P02", "3": "P03"})
 
 # 忽略行：标题、空行、纯图片行（段落计数跳过这些）
 RE_SKIP = re.compile(r'^(\s*$|#|!\[)')
@@ -40,20 +56,26 @@ def build_section_map(lines: list[str]) -> list[tuple[int, str, str]]:
     最后一项的范围延伸至文件末。
     """
     sections: list[tuple[int, str, str]] = []
-    PREFACE_NNN = {'1': 'P01', '2': 'P02', '3': 'P03'}
 
     for i, line in enumerate(lines):
         m = RE_PREFACE.match(line)
         if m:
-            nnn = PREFACE_NNN.get(m.group(1), f'P0{m.group(1)}')
-            label = f'第{m.group(1)}版前言'
+            if _PREFACE_NNN_SINGLE is not None:
+                nnn = _PREFACE_NNN_SINGLE
+                label = 'Preface'
+            else:
+                groups = m.groups()
+                key = groups[0] if groups else '1'
+                nnn = _PREFACE_NNN_MAP.get(key, f'P0{key}')
+                label = f'第{key}版前言'
             sections.append((i, nnn, label))
             continue
+
         m = RE_CHAPTER.match(line)
         if m:
             n = int(m.group(1))
             nnn = str(n).zfill(3)
-            label = f'第{n}章'
+            label = f'Chapter {n}' if _PREFACE_NNN_SINGLE is not None else f'第{n}章'
             sections.append((i, nnn, label))
 
     return sections
@@ -78,7 +100,6 @@ def line_to_pn(line_number: int, lines: list[str], sections: list[tuple[int, str
             break
 
     if current_section is None:
-        # 在任何章节之前（扉页等）
         return {
             'nnn': '000',
             'ppp': '000',
@@ -100,9 +121,7 @@ def line_to_pn(line_number: int, lines: list[str], sections: list[tuple[int, str
         if is_blank or is_skip:
             if in_para:
                 in_para = False
-            # 空行/跳过行不增加段数
         else:
-            # 非空非跳过：内容行
             if not in_para:
                 para_num += 1
                 in_para = True
@@ -141,7 +160,6 @@ def main():
         sys.exit(1)
 
     if args.json:
-        import json
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print(
