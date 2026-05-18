@@ -474,12 +474,53 @@ SCN25-scene-discover.md
 
 ### 2026-05-18 · [memex] butler 通用化 + 新增 2 个
 
-butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专用的两个 PRE 动作。当前总量：**309 个**基因文件（不含 README.md 和 CHANGELOG.md）。
+butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专用的两个 PRE 动作。
 
 ```
 PRE17-pdf-dual-extract.md
 PRE18-heading-structure-rebuild.md
 ```
+
+### 2026-05-18 · [memex] 质检/引文/语料专项扩充，新增 8 个；README 分组节；tags 字段全量注入
+
+**新增基因（8 个）：**
+
+```
+CHK5-norm-check.md               （RFC-aima-0054 落地，文档规范合规检查）
+COR9-offline-citation-integrity.md （离线引文真实性检测，blockquote 幻觉引文扫描）
+LNT13-annotation-symbol-cleanup.md （KG 泄漏标注符号清理）
+QLT12-random-sample-diagnosis.md   （随机抽样诊断，只写队列不修复）
+QUO21-pn-sentence-alignment-check.md （PN 块句子对齐检测）
+QUO22-assertion-pn-density-fix.md  （断言 PN 密度修复）
+RCH9-historical-evaluation-section.md （历代评价四段式节）
+SCN26-entity-insight-generate.md   （实体关联洞察生成，写入 insight_queue）
+```
+
+**结构性变更：**
+
+- README：新增**前缀功能分组**节（7 组，覆盖全部 34 个前缀：A内容建设、B引文与语料、C知识抽取、D质量保证、E链接与导航、F元数据与度量、G系统工程）
+- README：动作索引补录上述 8 个新基因及 PRJ8-law-update（CHANGELOG 已录，README 漏收）
+- README：总数更新至 **316**（general: 209，classical-chinese: 70，literary-fiction: 20，academic-text: 11，memex-admin: 4，sci-fi: 1，cjk-only: 1；含 1 个废弃文件 FIX6-fix-emdash）
+- 全库基因文件（311 个）新增 `tags: []` frontmatter 字段，为后续按标签检索奠基
+
+当前总量：**316 个**基因文件（含 1 个废弃文件；不含 README.md 和 CHANGELOG.md）。
+
+### 2026-05-18 · [memex] CHK5 职责拆分，新增 CHK6
+
+**变更说明**：
+
+原 CHK5-norm-check 的检查范围过宽（结构 + 内容混合），按职责拆分为两个专用基因：
+
+- **CHK5-page-content-compliance**（新建）：专注**页面文字内容**合规检查。8 项检查：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。覆盖 CONSTITUTION §1.5 §2.1 §4 §8 §9。
+- **CHK6-norm-check**（原 CHK5 重命名）：专注**文档结构**规范检查。6 项检查：N1 PN 引注格式、N2 Wikilink 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符。
+
+旧 CHK5-norm-check.md 已标记为废弃（applicable: false），待手动删除。
+
+**同步更新**：
+- `/norm-check` skill（SKILL.md）：description 更新，执行步骤拆为 Step 2A（CHK6）+ Step 2B（CHK5），输出格式分两节
+- gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6，分组节 D 组说明更新
+
+当前总量：**317 个**基因文件（含 2 个废弃文件 FIX6-fix-emdash/CHK5-norm-check；不含 README.md 和 CHANGELOG.md）。
 
 ---
 

@@ -20,7 +20,7 @@
 | AFF | **Aff**iliation | 4 | 机构关联管理 |
 | APP | **App**lication | 4 | 应用构造（渲染、游戏化、语义搜索） |
 | BLK | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| CHK | **Ch**ec**k**list | 5 | 质检清单 |
+| CHK | **Ch**ec**k**list | 6 | 质检清单 |
 | COR | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | EVT | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | FIX | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
@@ -50,6 +50,86 @@
 | SCN | **Sc**a**n** | 26 | 扫描发现（SCN1-26） |
 | SRH | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | STC | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
+
+## 前缀功能分组
+
+34 个前缀按职能归入 7 组，方便快速定位合适的基因。
+
+### A · 内容建设
+新建词条、批量扩充、深化富化。
+
+| 前缀 | 职能 |
+|------|------|
+| NEW | 新建页面（通用/古籍/文学/学术） |
+| BLK | 批量建页与批量操作 |
+| RCH | 深化丰富已有页面 |
+
+### B · 引文与语料
+原文引用、校勘、标注、语料预处理与配图。
+
+| 前缀 | 职能 |
+|------|------|
+| QUO | 引文标注（blockquote / PN 引注） |
+| COR | 语料校勘（古籍文本校正、句读、翻译） |
+| PRE | 语料预处理（OCR 修复、PN 编号、格式规范化） |
+| IMG | 配图（人物肖像、地图、书封） |
+| RHT | 修辞标注（成语、文体识别） |
+
+### C · 知识抽取
+从原文提取结构化知识（实体、事件、关系）。
+
+| 前缀 | 职能 |
+|------|------|
+| NER | 实体消歧与分类 |
+| EVT | 事件提取与标注 |
+| REL | 关系构建（人物/实体/SPO 三元组） |
+| STC | 结构分析（篇章关系、词法、指代） |
+| RSN | 逻辑推理（生卒年、矛盾检测、可信度） |
+| CRR | 实体审查纠错 |
+| AFF | 机构关联管理 |
+
+### D · 质量保证
+发现问题、格式检查、错误修复、质量审计。
+
+| 前缀 | 职能 |
+|------|------|
+| FIX | 错误修复（P0 最高优先级） |
+| QLT | 质量审计（抽查、升档、废话检测） |
+| CHK | 质检清单（CHK1-4 内容质量；CHK5 文字内容合规；CHK6 文档结构规范） |
+| LNT | 格式检查（段落/标点/HTML/表格/脚注） |
+
+### E · 链接与导航
+管理 wiki 内部链接网络，发现待建词条。
+
+| 前缀 | 职能 |
+|------|------|
+| LNK | 链接管理（建红链、修断链、别名、消歧义） |
+| SCN | 扫描发现（词条缺口、覆盖度、质量门控） |
+
+### F · 元数据与度量
+字段维护、统计度量、知识图谱结构。
+
+| 前缀 | 职能 |
+|------|------|
+| FLD | 字段/标签维护（type、tags、description 等） |
+| MEA | 度量统计（覆盖度、PN 缺口、K 值） |
+| KLG | 知识库管驭（颗粒度、成本、准确性） |
+| ONT | 本体构造（分类树、OWL/RDF） |
+
+### G · 系统工程
+wiki 日常运维、重构、项目管理与治理。
+
+| 前缀 | 职能 |
+|------|------|
+| HKP | 内务运维（格式巡检、队列管理、发布） |
+| RFT | 重构整理（去重、重排、类型体系演进） |
+| PRJ | 项目管理（Issue、Git、CHANGELOG、成本） |
+| APP | 应用构造（渲染、游戏化、语义搜索） |
+| SRH | 搜索索引构建 |
+| ADM | memex 治理（RFC 评审/实施/review） |
+| SAF | 项目安全配置 |
+| MTD | 方法论（skill 工程、页面图式） |
+| RUL | 规则积累 |
 
 ## scope 字段
 
@@ -114,6 +194,8 @@
 | CHK2-reference-page-checklist | 15 | 参考文献词条升档后 8 项核查 | academic-text | [shiji-kb] |
 | CHK3-content-boundary-audit | 25 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类） | general | [shiji-kb] |
 | CHK4-exhaustive-coverage-verify | 20 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
+| CHK5-page-content-compliance | 20 | 项目文档与 gene 文件合规检查（目录结构、CLAUDE.md/LAW.md 约定陈述、gene frontmatter G1–G6） | general | [aima] |
+| CHK6-norm-check | 20 | Wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项，/comply skill 入口） | general | [aima] |
 
 ### COR · 语料校勘
 
@@ -127,6 +209,7 @@
 | COR6-punctuation-collation | 50 | 句读和标点校勘——AI断句 + 标点规范化 | classical-chinese | [shiji-kb] |
 | COR7-classical-translate | 60 | 文言白话翻译——按 PN 段落翻译 | classical-chinese | [shiji-kb] |
 | COR8-annotation-symbol-lint | 20 | 标注符号合规检查——标点/标注/Markdown 分离 | classical-chinese | [shiji-kb] |
+| COR9-offline-citation-integrity | 50 | 离线引文真实性检测（blockquote/引号文字与干净原文字符串验证，输出疑似幻觉引文） | classical-chinese | [shiji-kb] |
 
 ### EVT · 事件提取
 
@@ -287,6 +370,7 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，覆盖五个阶段：*
 | LNT10-footnote-position-lint | 12 | 脚注位置与配对检查（epub散落脚注→章末；[^N]配对验证） | general | [aima, shiji-kb] |
 | LNT11-footnote-completeness | 10 | 脚注完整性验证（TXT 路径脚注标记总数 vs MD 脚注定义数对比） | general | [aima] |
 | LNT12-non-latin-ocr | 15 | 非拉丁字符 OCR 核验（CJK/数学/特殊符号误识别检测） | general | [aima] |
+| LNT13-annotation-symbol-cleanup | 30 | 标注符号清理（KG 泄漏的〖◆〗〖;〗⟦⟧等还原为干净文本/wikilink） | classical-chinese | [shiji-kb] |
 
 ### MTD · 方法论
 
@@ -361,6 +445,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | PRJ5-skill-engineering | 30 | Skill工程化——经验提炼 + 质量检查 | general | [shiji-kb] |
 | PRJ6-cost-time-track | 10 | 成本与时间统计——Token/工时/效率报告 | general | [shiji-kb] |
 | PRJ7-build-dist | 10 | 发布 dist 构建（memex 引擎打包发布） | memex-admin | [memex] |
+| PRJ8-law-update | 10 | 安全更新 LAW.md（触发条件/允许操作/宪法合规检查/提交规范） | general | [aima] |
 
 ### PRE · 预处理
 
@@ -396,6 +481,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | QLT9-editorial-quality-gate | 15 | 编辑质量治理/废话检测 | general | [shiji-kb] |
 | QLT10-quality-assessment-7d | 7 | 7 维质量评分（完整/引用/多角度/叙事/互联/分析/数据） | general | [three-body] |
 | QLT11-editorial-fluff-detection | 5 | 废话三类检测（T1复读/T2评价语/T3阐释性提升） | general | [three-body] |
+| QLT12-random-sample-diagnosis | 20 | 随机抽样诊断（随机5页×8项清单，问题写入队列，本轮不直接修复） | general | [shiji-kb] |
 
 ### QUO · 引文标注
 
@@ -421,6 +507,8 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | QUO18-foreshadowing-track | 30 | 伏笔/互见发现标注 | general | [three-body] |
 | QUO19-genre-deep-annotation | 25 | 特殊文体深度解析 | literary-fiction | [three-body] |
 | QUO20-entity-citation-search | 30 | 基于实体标注的结构化引文检索 | classical-chinese | [shiji-kb] |
+| QUO21-pn-sentence-alignment-check | 30 | PN 块句子对齐检测（修正摘录首句而非含实体名句的系统性错误） | classical-chinese | [shiji-kb] |
+| QUO22-assertion-pn-density-fix | 40 | 断言 PN 密度修复（叙述句/PN 比>5 的页面为关键断言追加行内 PN 引注） | classical-chinese | [shiji-kb] |
 
 ### RCH · 深化丰富
 
@@ -434,6 +522,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | RCH6-reference-page-enrich | 40 | 参考文献词条标准化升档（七步工作流） | academic-text | [shiji-kb] |
 | RCH7-reading-guide-build | 80 | 进阶阅读指南体系（方向子页 + 枢纽页，PN 顺序排序） | general | [shiji-kb] |
 | RCH8-chapter-overview | 60 | 章节概览表建设——篇章类型/时段/主角/核心主题/关键事件/段落数/字数等元数据 | classical-chinese | [shiji-kb] |
+| RCH9-historical-evaluation-section | 40 | 历代评价四段式节（史官视角/同代定论/后世争议/历史影响，适用古籍知识库） | classical-chinese | [shiji-kb] |
 
 ### RSN · 逻辑推理
 
@@ -535,6 +624,7 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 | SCN23-entity-type-survey | 90 | 知识结构摸底：实体类型勘探（新 wiki 类型体系首次推导，输出 type-survey.md） | general | [aima] |
 | SCN24-coverage-scan | 200 | 全量语料覆盖扫描（系统对比语料实体与 wiki 页面缺口） | general | [three-body] |
 | SCN25-scene-discover | 150 | 名场面事件发现（叙事高密度段落结构化提取） | literary-fiction | [three-body] |
+| SCN26-entity-insight-generate | 30 | 实体关联洞察生成（主动提假设、检索证据，写入 insight_queue.md） | classical-chinese | [shiji-kb] |
 
 ### STC · 结构分析
 
