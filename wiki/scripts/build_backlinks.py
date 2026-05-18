@@ -2,8 +2,8 @@
 """
 build_backlinks.py — 构建 wiki 反向引用索引
 
-扫描 wiki/public/pages/*.md，提取所有 [[wikilink]]，
-生成 wiki/public/backlinks.json：
+扫描 <wiki_root>/docs/wiki/pages/*.md（实际路径由 page_utils 自 wiki_root 计算），
+提取所有 [[wikilink]]，生成 <public>/backlinks.json：
   { "目标页ID": [{"id": "来源页ID", "label": "...", "type": "..."}, ...] }
 
 别名解析：用 pages.json 的 alias_index，与前端保持一致。
@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from page_utils import get_wiki_root, get_pages, get_registry, get_public
 
@@ -41,6 +40,9 @@ def load_registry() -> tuple[dict, dict]:
 def resolve(target: str, pages: dict, alias_index: dict) -> str | None:
     """将 wikilink 目标解析为规范 page ID，与 registry.js 逻辑一致。"""
     t = target.strip()
+    # 剥离 $anchor 后缀（RFC-memex-0006 格式）
+    if "$" in t:
+        t = t.split("$", 1)[0]
     if t in pages:
         return t
     if t in alias_index:
@@ -117,7 +119,7 @@ def main() -> None:
     )
 
     total_links = sum(len(v) for v in backlinks.values())
-    print(f"✅ 写入 {OUT_FILE.relative_to(WIKI_DIR.parent)}")
+    print(f"✅ 写入 {OUT_FILE.relative_to(WIKI_ROOT.parent)}")
     print(f"   覆盖 {len(backlinks)} 个被引用页，共 {total_links} 条反向链接")
 
     if args.stats:
