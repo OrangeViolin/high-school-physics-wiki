@@ -276,6 +276,22 @@ else:
 
 ---
 
+### G7 路径约定（wiki 实例路径）
+
+**规则**：gene 文件中禁止出现 `wiki/public` 路径。
+正确路径为 `docs/wiki/`（由 `page_utils.get_public()` 定义）。
+`wiki/public` 是旧路径，在某些 wiki 实例（如 aima）不存在，只靠软链兼容，不得在新 gene 中写入。
+
+```bash
+if grep -n "wiki/public" "$1" 2>/dev/null; then
+  echo "  - G7: 使用了禁止路径 wiki/public，应改为 docs/wiki/"
+else
+  echo "OK"
+fi
+```
+
+---
+
 ## 输出格式
 
 **对 CLAUDE.md / LAW.md：**
@@ -306,8 +322,9 @@ project-doc-compliance: CHK5-page-content-compliance.md
   - G4: applicable 应为 true/false，实为: 'conditional'
 ✓ G5 wu 为数字       （0 问题）
 ✓ G6 tags 为列表     （0 问题）
+✓ G7 路径约定        （0 问题）
 
-总计：1 项需修复，5 项通过
+总计：1 项需修复，6 项通过
 ```
 
 ---

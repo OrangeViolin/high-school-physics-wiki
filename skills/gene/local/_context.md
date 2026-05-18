@@ -29,8 +29,29 @@ List the valid `type` values for this project:
 - featured: body ≥ 200 words + ≥ 3 sections + ≥ 3 PN citations
 - premium: body ≥ 1000 words + image + ≥ 5 sections + ≥ 8 PN citations
 
+## 路径约定（写 gene 时必须遵守）
+
+| 用途 | 正确路径 | 禁止写法 |
+|------|---------|---------|
+| 页面目录 | `docs/wiki/pages/` | ~~`wiki/public/pages/`~~ |
+| 注册表 | `docs/wiki/pages.json` | ~~`wiki/public/pages.json`~~ |
+| 反向链接 | `docs/wiki/backlinks.json` | ~~`wiki/public/backlinks.json`~~ |
+| 数据目录 | `docs/wiki/data/` | ~~`wiki/public/data/`~~ |
+| 图片目录 | `docs/wiki/images/` | ~~`wiki/public/images/`~~ |
+
+`wiki/public` 是旧路径，现在各 wiki 仅以软链形式保留兼容。**新 gene 必须写 `docs/wiki/`。**
+
+Python 代码优先使用 `page_utils`：
+```python
+from page_utils import get_wiki_root, get_pages, get_public, get_registry
+WIKI_ROOT  = get_wiki_root()
+PAGES_DIR  = get_pages(WIKI_ROOT)      # docs/wiki/pages/
+PUBLIC_DIR = get_public(WIKI_ROOT)     # docs/wiki/
+PAGES_JSON = get_registry(WIKI_ROOT)   # docs/wiki/pages.json
+```
+
 ## Key Script Paths
-- Registry: `python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json`
+- Registry: `python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json`
 - Quality: `python3 wiki/scripts/compute_quality.py`
 - Discover wanted: `python3 wiki/scripts/butler/discover_wanted.py`
 - Corpus search: `python3 wiki/scripts/butler/corpus_search.py "QUERY"`
@@ -43,7 +64,7 @@ List the valid `type` values for this project:
 ## Publish Flow
 ```bash
 bash wiki/scripts/publish.sh
-git add wiki/public
+git add docs/wiki
 git commit -m "wiki: update"
 git push
 ```
