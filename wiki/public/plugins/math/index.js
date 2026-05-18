@@ -1,5 +1,5 @@
 /**
- * math.js — KaTeX 数学公式渲染插件 v3.0.0
+ * math.js — KaTeX 数学公式渲染插件 v3.1.0
  *
  * 占位符方案：onBeforeRender 把所有 LaTeX 内容提取为 \x02MATH_N\x03 占位符，
  * markdown-it 完全不接触数学内容；onAfterRender 还原并交给 KaTeX。
@@ -83,7 +83,7 @@ export default {
       body = body.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => placeholder(tex, true));
 
       // 行内 $...$ （排除 $$ 已处理的）
-      body = body.replace(/(?<!\$)\$(?!\$)([\s\S]*?)(?<!\$)\$(?!\$)/g, (_, tex) => placeholder(tex, false));
+      body = body.replace(/(?<!\$|\\)\$(?!\$)([\s\S]*?)(?<!\$|\\)\$(?!\$)/g, (_, tex) => placeholder(tex, false));
 
       // 块级 \[...\]
       body = body.replace(/\\\[([\s\S]*?)\\\]/g, (_, tex) => placeholder(tex, true));
