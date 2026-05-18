@@ -16,12 +16,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pn_patterns import RE_PN
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 WIKILINK_RE = re.compile(r"\[\[([^\[\]|]+)(?:\|[^\[\]]+)?\]\]")
-
-# 质量指标正则
-RE_PN = re.compile(r'（(?:\d{3}|P0\d)-\d{3}）')
 RE_H2 = re.compile(r'^## ', re.MULTILINE)
 RE_BLOCKQUOTE_LINE = re.compile(r'^> ', re.MULTILINE)
 

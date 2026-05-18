@@ -26,9 +26,10 @@ _SCRIPTS_DIR = Path(__file__).resolve().parent
 PAGES_DIR = get_pages(WIKI_ROOT)
 RECORD_REVISION = _SCRIPTS_DIR / "record_revision.py"
 
-RE_BAD = re.compile(r'（(\d{3}-\d{3})(?:[、/](?:\d{3}-\d{3}|\d{3}))+）')
-RE_FULL = re.compile(r'^\d{3}-\d{3}$')
-RE_SHORT = re.compile(r'^\d{3}$')
+from pn_patterns import RE_BARE_PN as RE_FULL
+
+RE_BAD = re.compile(r'（(\d{3,4}-\d{3,4})(?:[、/](?:\d{3,4}-\d{3,4}|\d{3,4}))+）')
+RE_SHORT = re.compile(r'^\d{3,4}$')
 
 
 def expand_pns(match_str: str) -> str:

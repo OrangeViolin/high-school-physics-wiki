@@ -29,6 +29,14 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from page_utils import get_wiki_root, get_pages
+from pn_patterns import (
+    RE_COMMA_IN_PAREN, RE_SPACE_AFTER_PAREN, RE_PAREN_SPACE,
+    RE_RANGE_IN_PAREN, RE_HALFWIDTH_PAREN,
+    RE_SHORT_CHAPTER, RE_SHORT_PARAGRAPH, RE_LONG_PARAGRAPH,
+    RE_TABLE_BARE_PN, RE_FM_DESCRIPTION_PN,
+    RE_BARE_PN_LINE, RE_SQUARE_BRACKET_PN,
+    RE_PN_FULL, RE_BQ_PN_LINE, RE_STANDALONE_PN,
+)
 
 
 WIKI_ROOT = get_wiki_root()
@@ -45,50 +53,6 @@ PATTERN_LABELS = {
 # ── 路径 ──
 def get_pages_dir(project_root: Path = PROJECT_ROOT) -> Path:
     return get_pages(project_root)
-
-
-# ── 正则模式 ──
-
-# A: 逗号分隔多 PN 在同一全角括号内  （001-038，003-001）
-RE_COMMA_IN_PAREN = re.compile(r'（(\d{3}-\d{3})[\s]*[，,][\s]*(\d{3}-\d{3})）')
-# A2: 修复逗号替换遗留的括号内空格  （ NNN-PPP）→ （NNN-PPP）
-RE_SPACE_AFTER_PAREN = re.compile(r'（\s+(\d{3}-\d{3})）')
-# A2: 修复逗号修复遗留的括号间空格  （NNN-PPP）（ NNN-PPP）→ （NNN-PPP）（NNN-PPP）
-RE_PAREN_SPACE = re.compile(r'（\d{3}-\d{3}）\s*（\s+(\d{3}-\d{3})）')
-
-# D: "至"在括号内
-RE_RANGE_IN_PAREN = re.compile(r'（\d{3}-\d{3}至\d{3}-\d{3}）')
-
-# E: 半角括号（排除章节页的 [NNN-PPP] 方括号）
-RE_HALFWIDTH_PAREN = re.compile(r'\(\d{3}-\d{3}\)')
-
-# F1: 章节号不足三位  （1-023）
-RE_SHORT_CHAPTER = re.compile(r'（\d{1,2}-\d{3}）')
-# F2: 段落号不足三位  （001-23）
-RE_SHORT_PARAGRAPH = re.compile(r'（\d{3}-\d{1,2}）')
-# F3: 段落号超过三位  （001-1234）
-RE_LONG_PARAGRAPH = re.compile(r'（\d{3}-\d{4,}）')
-
-# H: 表格格中裸 PN  | 001-054 |
-RE_TABLE_BARE_PN = re.compile(r'\|\s*\d{3}-\d{3}\s*\|')
-
-# I: PN 在 frontmatter description 中
-RE_FM_DESCRIPTION_PN = re.compile(r'^description:\s*.*（\d{3}-\d{3}）', re.MULTILINE)
-
-# J: 裸 PN 独立成行（无括号）
-RE_BARE_PN_LINE = re.compile(r'^\d{3}-\d{3}\s*$', re.MULTILINE)
-
-# K: 非章节页中的方括号 PN [NNN-PPP]（排除 [[wiki-links]]）
-RE_SQUARE_BRACKET_PN = re.compile(r'(?<!\[)\[(\d{3}-\d{3})\](?!\])')
-
-# 通用 PN 匹配
-RE_PN_FULL = re.compile(r'（\d{3}-\d{3}）')
-
-# 纯 PN 行（blockquote 内）
-RE_BQ_PN_LINE = re.compile(r'^>\s*(?:（\d{3}-\d{3}）\s*)+$')
-
-# 纯 PN 行（非 blockquote）
-RE_STANDALONE_PN = re.compile(r'^(?:（\d{3}-\d{3}）\s*)+$')
 
 
 def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:

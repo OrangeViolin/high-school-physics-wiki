@@ -22,13 +22,12 @@ import argparse
 import re
 from pathlib import Path
 from page_utils import get_wiki_root, get_pages
+from pn_patterns import RE_PN
 
 WIKI_ROOT = get_wiki_root()
 PAGES_DIR = get_pages(WIKI_ROOT)
 
 FRONTMATTER_RE = re.compile(r'\A---\s*\n(.*?)\n---\s*\n', re.DOTALL)
-# PN 引注格式：（1-02-001） 全角括号
-RE_PN = re.compile(r'（\d{3}-\d{3}）')
 RE_H2 = re.compile(r'^## ', re.MULTILINE)
 RE_BLOCKQUOTE = re.compile(r'^> ', re.MULTILINE)
 

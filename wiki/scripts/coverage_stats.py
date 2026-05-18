@@ -27,6 +27,7 @@ from datetime import date
 from pathlib import Path
 
 from page_utils import get_wiki_root, get_pages, get_registry
+from pn_patterns import RE_PN as _PN_RE
 
 WIKI_ROOT = get_wiki_root()
 
@@ -116,7 +117,7 @@ def content_depth_metrics(pages_dir: Path, pages: dict) -> dict:
     empty_pages = 0
 
     WIKILINK_RE = re.compile(r"\[\[([^\]]+)\]\]")
-    CITATION_RE = re.compile(r"（\d{3}-\d{3}）")
+    CITATION_RE = _PN_RE
     BLOCKQUOTE_RE = re.compile(r"^> ", re.MULTILINE)
     HEADING_RE = re.compile(r"^##\s", re.MULTILINE)
 
