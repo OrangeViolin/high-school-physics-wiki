@@ -75,7 +75,7 @@ async function renderDiff(core, page, revId) {
     const cur = allRevs.find(matchId);
     if (!cur) throw new Error(`rev not found: ${revId}`);
     curMeta = cur;
-    if (!chunks) {
+    if (!chunks || chunks.length === 0) {
       if (cur.v === 2) {
         const parentId = cur.parent;
         const curContent    = await reconstructContentV2(allRevs, revId);
