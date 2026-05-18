@@ -178,6 +178,14 @@ export const STRINGS = {
   // ── 首页 ──────────────────────────────────────────────────────────────────
   home_more_recent:     { zh: '更多修订记录 →',      en: 'More recent changes →',   ja: 'さらに表示 →' },
   home_random:          { zh: '随机词条 →',          en: 'Random entry →',          ja: 'ランダム →' },
+  hero_entries:         { zh: '词条',                en: 'entries',                 ja: '項目' },
+
+  // ── 知识量面板（k-panel）──────────────────────────────────────────────────
+  kpanel_pages:         { zh: '页',                  en: 'pages',                   ja: 'ページ' },
+  kpanel_premium:       { zh: '旗舰',                en: 'premium',                 ja: '最優良' },
+  kpanel_link_hit:      { zh: '链接命中',            en: 'link hit',                ja: 'リンク命中' },
+  kpanel_top:           { zh: 'TOP',                 en: 'TOP',                     ja: 'TOP' },
+  kpanel_snapshot:      { zh: '快照',                en: 'Snapshot',                ja: 'スナップショット' },
 
   // ── 修订历史列表列头 ──────────────────────────────────────────────────────
   rc_col_time:          { zh: '时间',                en: 'Time',                    ja: '日時' },

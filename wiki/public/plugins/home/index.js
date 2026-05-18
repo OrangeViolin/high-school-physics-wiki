@@ -36,7 +36,7 @@ export async function renderHome(core) {
 
   if (existingBody && hasHero) {
     const countEl = article.querySelector('.hero-count');
-    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} entries · ${personCount} ${t('person').toLowerCase()}s`;
+    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} ${t('hero_entries')} · ${personCount} ${t('person').toLowerCase()}`;
     existingBody.innerHTML = buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t);
   } else {
     const heroHtml = core.buildHeroHtml?.(entityCount, totalPages, personCount) ?? '';
@@ -78,11 +78,14 @@ function buildHomeSections(pages) {
 
   const sections = HOME_SECTIONS.flatMap(sec => {
     let pool = sec.featuredOnly ? coreFeatured : normal;
-    if (sec.types) pool = pool.filter(p => sec.types.includes(p.type || ''));
+    // 兼容 types（数组）和 type（字符串）两种 home.js 配置写法
+    const typeFilter = sec.types || (sec.type ? [sec.type] : null);
+    if (typeFilter) pool = pool.filter(p => typeFilter.includes(p.type || ''));
     if (sec.requireImage) pool = pool.filter(p => p.image || p.img);
     if (!pool.length) return [];
     const items = sec.limit ? pool.slice(0, sec.limit) : pool;
-    return [{ title: sec.title, subtitle: sec.subtitle, cardsHtml: items.map(renderFeaturedCard).join('') }];
+    // 兼容 title 和 label 两种字段名
+    return [{ title: sec.title ?? sec.label, subtitle: sec.subtitle, cardsHtml: items.map(renderFeaturedCard).join('') }];
   });
 
   return {
@@ -207,13 +210,13 @@ async function injectKPanel(core) {
         ${sparkline}
       </h3>
       <div class="k-row">
-        <span>${latest.page_count ?? '?'} 页</span>
-        <span>${premium} 旗舰</span>
-        <span>链接命中 ${pct}%</span>
+        <span>${latest.page_count ?? '?'} ${t('kpanel_pages')}</span>
+        <span>${premium} ${t('kpanel_premium')}</span>
+        <span>${t('kpanel_link_hit')} ${pct}%</span>
         <span>${kb} KB</span>
       </div>
-      <div class="k-row k-top">TOP: ${top5}</div>
-      <div class="k-row muted">快照: ${latest.generated ?? ''}</div>
+      <div class="k-row k-top">${t('kpanel_top')}: ${top5}</div>
+      <div class="k-row muted">${t('kpanel_snapshot')}: ${latest.generated ?? ''}</div>
     `;
 
     const homeBody = document.querySelector('.home-body');
