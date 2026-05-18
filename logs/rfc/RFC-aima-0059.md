@@ -22,3 +22,34 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/77
+
+---
+
+## ADM2 实施（2026-05-19）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | SCN27 line 50: 路径修正 + 参数修正 | ✅ | `wiki/scripts/butler/corpus_search.py` + `--max 20` |
+| 2 | SCN27 line 67: 路径修正 + 参数修正 | ✅ | `wiki/scripts/butler/corpus_search.py` + `--max 10` |
+| 3 | 审计其他基因文件 | ✅ | 发现 RCH6（路径错误 + `--pn` 不存在）、EVV6（路径错误 + `--slug` 不存在）并修复 |
+
+**Commits**:
+- `257d249`: fix(gene): 修正 SCN27/RCH6/EVV6 中 corpus_search.py 路径与参数错误
+
+---
+
+## ADM3 Review（2026-05-19）
+
+**结论**: faithful
+
+| # | RFC 要求 | 实施状态 |
+|---|---------|--------|
+| 1 | SCN27 两处路径 + 参数修正 | ✅ 完全实施 |
+| 2 | 全量审计其他基因文件 | ✅ 超出 RFC 预估，额外修复 RCH6、EVV6 |
+| 3 | RFC Status 更新 | ✅ accepted |
+
+**差异说明**: 无遗漏；超出 RFC 范围额外修复了 RCH6 和 EVV6 两处。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
