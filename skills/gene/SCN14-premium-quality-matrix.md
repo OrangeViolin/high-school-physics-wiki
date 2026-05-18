@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki 使用P1-P7七维评分矩阵识别旗舰候选页（standard→featured），含tongjian特有的P3臣光曰维度和P4跨卷视角维度；2026-05 实践
+tags: []
 ---
 
 # SCN14 premium-quality-matrix — 旗舰页质量评分矩阵

@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: I-P2
+tags: []
 ---
 
 # IMG8 batch-image-quality — 批量插图质量修复

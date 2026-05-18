@@ -7,6 +7,7 @@ sources: [three-body]
 applicable: true
 priority: F-P1
 scope: general
+tags: []
 ---
 
 # FIX19 type-evolution — 类型体系演进式治理

@@ -4,6 +4,7 @@ description: 标注文本完整性验证——确保标注文件去除所有标�
 wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR1: 标注完整性检查

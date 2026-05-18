@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（永不物理删除wiki页面的软删除策略）
+tags: []
 ---
 
 # H38 soft-delete — 页面软删除

@@ -7,6 +7,7 @@ sources: [ai-history, general]
 applicable: true
 origin: ai-history wiki 通过Wikimedia Commons API批量下载type=person词条的人物肖像图片并注入image字段；2026-05 实践
 scope: general
+tags: []
 ---
 
 # IMG7 batch-fetch-portrait — Wikimedia 人物肖像批量获取

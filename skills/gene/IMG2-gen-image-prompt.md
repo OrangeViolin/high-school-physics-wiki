@@ -6,6 +6,7 @@ diff_limit: 1-2行 frontmatter + 1行日志
 sources: [shiji-kb]
 scope: general
 applicable: partial
+tags: []
 ---
 
 # G2 gen-image-prompt — 生成配图提示词

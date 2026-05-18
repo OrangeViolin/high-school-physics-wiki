@@ -4,6 +4,7 @@ description: 文言白话翻译——将古籍文本按段落(PN)翻译为现代
 wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR7: 文言白话翻译

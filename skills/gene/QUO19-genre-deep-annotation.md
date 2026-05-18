@@ -7,6 +7,7 @@ sources: [three-body]
 scope: literary-fiction
 applicable: true
 priority: Q-P1
+tags: []
 ---
 
 # QUO19 genre-deep-annotation — 特殊文体深度解析

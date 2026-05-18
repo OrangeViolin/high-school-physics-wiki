@@ -7,6 +7,7 @@ sources: [three-body]
 scope: sci-fi
 applicable: true
 priority: A-P2
+tags: []
 ---
 
 # A17 science-reality-bridge — 科学现实桥接

@@ -4,6 +4,7 @@ description: 实体标注渲染与发布——将标注文本渲染为可视化H
 wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # NER2: 实体标注渲染与发布

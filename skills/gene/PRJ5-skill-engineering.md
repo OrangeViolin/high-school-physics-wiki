@@ -4,6 +4,7 @@ description: Skill工程化——将工作经验提炼为标准化SKILL文档，
 wu: 30
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # PRJ5: Skill工程化

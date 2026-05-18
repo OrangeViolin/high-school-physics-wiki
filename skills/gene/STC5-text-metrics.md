@@ -4,6 +4,7 @@ description: 文本统计——计算古籍文本的字数、句长、词频、�
 wu: 15
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC5: 文本统计指标

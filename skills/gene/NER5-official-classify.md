@@ -4,6 +4,7 @@ description: 官职二级分类——为古籍官职实体分配职类分类（�
 wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # NER5: 官职二级分类

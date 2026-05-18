@@ -4,6 +4,7 @@ description: 繁简体/异体字处理——古籍繁简转换与异体字统一
 wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR5: 繁简体/异体字处理

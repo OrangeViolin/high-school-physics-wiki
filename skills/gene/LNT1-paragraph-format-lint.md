@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb SKILL_02a2 回车规则——130 章标注文件段落格式问题修复实践中提炼的四类规律（引号内不断行/平行结构拆行/短段合并/叙事段保护）；2026-05 移植
+tags: []
 ---
 
 # LNT1 paragraph-format-lint — 段落格式质量检查

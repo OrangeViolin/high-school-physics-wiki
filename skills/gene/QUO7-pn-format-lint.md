@@ -6,6 +6,7 @@ diff_limit: 自动修复
 sources: [three-body]
 applicable: true
 scope: general
+tags: []
 ---
 
 # QUO7 pn-format-lint — PN 引注格式全库巡检

@@ -6,6 +6,7 @@ diff_limit: queue.md 25行
 sources: [three-body]
 scope: literary-fiction
 applicable: partial
+tags: []
 ---
 
 # D3 scene-scan — 叙事关键场景扫描

@@ -6,6 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（发现59处词边界切割错误的经验）
+tags: []
 ---
 
 # LNK13 wikilink-bonding — Wikilink 词边界审计修复

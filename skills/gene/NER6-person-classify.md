@@ -4,6 +4,7 @@ description: 人物二级分类——为古籍人物实体分配身份类分类�
 wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # NER6: 人物二级分类

@@ -7,6 +7,7 @@ sources: [three-body]
 applicable: true
 priority: Q-P1
 scope: general
+tags: []
 ---
 
 # QUO18 foreshadowing-track — 伏笔/互见发现标注

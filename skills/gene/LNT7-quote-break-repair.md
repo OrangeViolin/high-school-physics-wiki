@@ -7,6 +7,7 @@ sources: [honglou, aima]
 scope: general
 applicable: true
 origin: honglou fix_quote_breaks.py，agent 切分章节时在段落边界产生 」 碎片。2026-05 移植；2026-05 扩展支持英文右引号 "/’
+tags: []
 ---
 
 # LNT7 quote-break-repair — 段首引号碎片修复

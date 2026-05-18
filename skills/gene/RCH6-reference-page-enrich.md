@@ -6,6 +6,7 @@ sources: [shiji-kb]
 scope: academic-text
 applicable: true
 origin: ai-history wiki 按docs/参考文献词条建设工作流.md七步工作流将type=reference词条从stub/basic升档为standard；含外部调查路径/citation_type分流/BibTeX规范/七节标准结构；2026-05 实践
+tags: []
 ---
 
 # RCH6 reference-page-enrich — 参考文献词条标准化升档

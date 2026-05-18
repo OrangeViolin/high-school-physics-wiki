@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 origin: shiji-kb 对话记录分析，2026-05
 scope: general
+tags: []
 ---
 
 # D6 source-quality-gate — 入队前数据源质量门

@@ -7,6 +7,7 @@ sources: [honglou]
 scope: literary-fiction
 applicable: true
 origin: honglou 晴雯判词.md、灯谜诗.md、薄命司对联.md 等页面，诗词谶语标注实践总结
+tags: []
 ---
 
 # QUO11 poem-prophecy — 诗词谶语与应验标注

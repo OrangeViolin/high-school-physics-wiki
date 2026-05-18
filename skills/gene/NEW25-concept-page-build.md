@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: academic-text
 applicable: true
 origin: ai-history wiki 按docs/技术概念词条建设工作流.md v1.1建设type=concept/theory/system词条；三类导语写法+发展历程时间表+相关人物节规范；已验证10页迭代；2026-05 实践
+tags: []
 ---
 
 # NEW25 concept-page-build — 技术概念词条标准化建设

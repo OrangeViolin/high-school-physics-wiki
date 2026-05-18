@@ -4,6 +4,7 @@ description: 人物生卒年推断——基于古籍中年谱信息、在位年�
 wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # RSN1: 人物生卒年推断

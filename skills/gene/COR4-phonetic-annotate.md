@@ -4,6 +4,7 @@ description: 正音与拼音标注——为古籍特殊读音字词标注拼音�
 wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR4: 正音与拼音标注

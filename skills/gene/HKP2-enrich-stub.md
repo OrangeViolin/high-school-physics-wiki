@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P2
 scope: general
+tags: []
 ---
 
 # HKP2 enrich-stub — 存根补内容（内务版）

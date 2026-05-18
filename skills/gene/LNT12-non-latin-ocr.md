@@ -7,6 +7,7 @@ sources: []
 scope: general
 applicable: conditional
 origin: ai-history PN分配前预处理工作记录第十轮（俄文OCR校对292页）；2026-05 实践
+tags: []
 ---
 
 # LNT12 non-latin-ocr — 非拉丁字符 OCR 核验

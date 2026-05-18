@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: U-P1
+tags: []
 ---
 
 # RUL1 annotation-error-to-rule — 标注错误→规则反向积累

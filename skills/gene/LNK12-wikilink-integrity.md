@@ -5,6 +5,7 @@ diff_limit: 自动修复
 priority: H-P2
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # LNK12 wikilink-integrity — 单词内部 wikilink 检测与修复

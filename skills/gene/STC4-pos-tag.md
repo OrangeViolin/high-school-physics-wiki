@@ -4,6 +4,7 @@ description: 词法分析/POS标注——为古籍文本进行字级词性标注
 wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC4: 词法分析/POS标注

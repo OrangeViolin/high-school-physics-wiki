@@ -7,6 +7,7 @@ sources: [three-body]
 applicable: true
 priority: A-P1
 scope: general
+tags: []
 ---
 
 # A16 field-batch-populate — 实体字段批量参数化回填

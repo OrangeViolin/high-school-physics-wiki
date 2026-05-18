@@ -7,6 +7,7 @@ sources: []
 scope: general
 applicable: true
 origin: memex 通用语料库伪换行修复规范；适用于 PDF 来源 wiki；2026-05 实践
+tags: []
 ---
 
 # PRE6 corpus-linebreak-repair — 语料库 PDF 伪换行修复

@@ -4,6 +4,7 @@ description: 指代消解——解析古籍中的人称代词/身份指代（美
 wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC8: 指代消解

@@ -4,6 +4,7 @@ description: 原子事实SPO抽取——从古籍文本中抽取原子事实三�
 wu: 100
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # REL4: 原子事实SPO抽取

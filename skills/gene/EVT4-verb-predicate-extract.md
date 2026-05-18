@@ -4,6 +4,7 @@ description: 动词标注/谓词提取——从古籍文本中标注动词（谓
 wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # EVT4: 动词标注/谓词提取

@@ -6,6 +6,7 @@ diff_limit: 每候选 3-5 行
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
+tags: []
 ---
 
 # B20 entity-citation-search — 实体标注引文检索

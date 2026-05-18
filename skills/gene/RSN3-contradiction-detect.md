@@ -4,6 +4,7 @@ description: 矛盾/反常检测——批量扫描事件和事实数据，识别
 wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # RSN3: 矛盾/反常检测

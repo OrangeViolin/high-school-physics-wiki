@@ -7,6 +7,7 @@ sources: [three-body]
 scope: general
 applicable: true
 origin: three-body wiki/scripts/chapter_scan.py——逐章扫描进度追踪；2026-05 移植
+tags: []
 ---
 
 # SCN20 chapter-scan-progress — 逐章扫描进度追踪

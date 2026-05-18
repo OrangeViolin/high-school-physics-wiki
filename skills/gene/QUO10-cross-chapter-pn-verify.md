@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: honglou SKILL_W10l_引文PN一致性.md + SKILL_W7_引文真实性核验.md 两层分工，跨章PN错对应问题频发
+tags: []
 ---
 
 # QUO10 cross-chapter-pn-verify — 跨章 PN 引文一致性核验

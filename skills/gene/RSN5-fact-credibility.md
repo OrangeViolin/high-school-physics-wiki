@@ -4,6 +4,7 @@ description: 事实可信度评估——运用七大推理方法（医学/法律
 wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # RSN5: 事实可信度评估

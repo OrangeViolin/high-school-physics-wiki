@@ -4,6 +4,7 @@ description: 领域词表构建——从古籍中提取19类专项词表（官�
 wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC7: 领域词表构建

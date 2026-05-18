@@ -4,6 +4,7 @@ description: 置信度函数标定——设计通用的置信度评估函数，�
 wu: 30
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # KLG6: 置信度函数标定

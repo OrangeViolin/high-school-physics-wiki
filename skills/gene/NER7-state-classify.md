@@ -4,6 +4,7 @@ description: 邦国二级分类——为古籍中的邦国/政权实体分配邦
 wu: 20
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # NER7: 邦国二级分类

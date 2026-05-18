@@ -6,6 +6,7 @@ diff_limit: 3-4行 frontmatter
 sources: [shiji-kb]
 scope: general
 applicable: partial
+tags: []
 ---
 
 # G1 fetch-image — 获取配图

@@ -7,6 +7,7 @@ sources: []
 scope: general
 applicable: true
 origin: ai-history PN分配前预处理工作记录第五轮；2026-05 实践
+tags: []
 ---
 
 # PRE15 corpus-image-qa — 语料图片质量检查

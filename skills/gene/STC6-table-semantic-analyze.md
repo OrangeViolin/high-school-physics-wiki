@@ -4,6 +4,7 @@ description: 表格结构语义分析——解析古籍年表/世系表的维度
 wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC6: 表格维度语义分析

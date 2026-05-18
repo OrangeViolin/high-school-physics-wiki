@@ -4,6 +4,7 @@ description: 表格数据反思迭代提取——从结构化的表格数据（�
 wu: 50
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # KLG5: 表格数据反思迭代提取

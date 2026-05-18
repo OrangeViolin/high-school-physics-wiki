@@ -7,6 +7,7 @@ sources: [ai-history]
 scope: general
 applicable: true
 origin: ai-history wiki/scripts/lint_partial_wikilinks.py，检测 wikilink 拆分英文单词的问题。2026-05 移植
+tags: []
 ---
 
 # LNT9 partial-wikilink-lint — 英文单词内部 wikilink 检查

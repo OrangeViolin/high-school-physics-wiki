@@ -6,6 +6,7 @@ sources: [shiji-kb]
 applicable: false
 scope: classical-chinese
 origin: shiji-kb 史记实体标注四轮按章反思实践（2026-03至04），每章平均30-80处修正，形成134条规律库（A/B/C/D/E五区）；2026-05 提炼
+tags: []
 ---
 
 # CRR1 chapter-entity-reflection — 按章实体标注反思

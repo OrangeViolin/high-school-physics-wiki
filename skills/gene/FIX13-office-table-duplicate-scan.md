@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 origin: tongjian wiki 诊断官职历任表中重复记录（同一人多次出现）和伪标题（误提取的非人名字符串）；含6种误提取模式识别；2026-05 实践
+tags: []
 ---
 
 # FIX13 office-table-duplicate-scan — 官职历任表重复/伪标题诊断

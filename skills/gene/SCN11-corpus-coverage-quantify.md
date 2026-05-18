@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb CHANGELOG 2026-04-17（标注覆盖率量化体系：字级统计+候选实体发现），2026-05
+tags: []
 ---
 
 # SCN11 corpus-coverage-quantify — 语料覆盖率量化

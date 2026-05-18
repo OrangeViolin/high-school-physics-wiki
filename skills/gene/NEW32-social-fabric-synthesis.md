@@ -7,6 +7,7 @@ sources: [three-body]
 scope: literary-fiction
 applicable: true
 priority: A-P2
+tags: []
 ---
 
 # A18 social-fabric-synthesis — 社会风貌综合页面构建

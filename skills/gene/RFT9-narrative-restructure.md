@@ -6,6 +6,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P1
 scope: general
+tags: []
 ---
 
 # RFT9 narrative-restructure — 段落/叙事逻辑深度重组

@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P3（每10轮）
+tags: []
 ---
 
 # SCN26 entity-insight-generate — 实体关联洞察生成

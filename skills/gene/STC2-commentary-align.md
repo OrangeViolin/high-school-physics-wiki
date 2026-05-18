@@ -4,6 +4,7 @@ description: 注释对齐标注——将古籍注释（三家注等）与原文�
 wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC2: 注释对齐标注

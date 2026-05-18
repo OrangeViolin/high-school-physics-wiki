@@ -6,6 +6,7 @@ diff_limit: 1-2行 frontmatter + SVG文件
 sources: [shiji-kb]
 applicable: full
 scope: general
+tags: []
 ---
 
 # G4 design-svg — 为页面设计 SVG 配图

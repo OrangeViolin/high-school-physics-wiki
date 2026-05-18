@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb scripts/create_missing_redirects.py——高频缺失页面自动创建 redirect；2026-05 移植
+tags: []
 ---
 
 # LNK18 create-missing-redirects — 缺失页面重定向创建

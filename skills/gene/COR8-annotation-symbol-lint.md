@@ -4,6 +4,7 @@ description: 标注符号合规检查——确保标注符号（〖〗〘〙⟦�
 wu: 20
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR8: 标注符号合规检查

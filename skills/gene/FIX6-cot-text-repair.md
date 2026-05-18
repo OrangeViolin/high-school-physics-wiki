@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（早期 butler 链式推理文字污染100+页经验）
+tags: []
 ---
 
 # F6 cot-text-repair — 链式推理文字检测与修复

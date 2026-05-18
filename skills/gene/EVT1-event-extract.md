@@ -4,6 +4,7 @@ description: 事件识别与提取——从古籍文本中识别事件，按预�
 wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # EVT1: 事件识别与提取

@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: ai-history wiki 修复refman.py将会议论文误标为arxiv/book章节误标等citation_type字段系统性错误；BibTeX字段优先级规则；2026-05 实践
+tags: []
 ---
 
 # FIX17 citation-type-audit — 参考文献 citation_type 字段审计修复

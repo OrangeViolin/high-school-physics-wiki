@@ -7,6 +7,7 @@ sources: [aima]
 scope: general
 applicable: true
 origin: RFC-aima-0003；Pandoc epub→Markdown 生成 {.class} span 语法，markdown-it 不支持，渲染为原始文本；2026-05 提炼
+tags: []
 ---
 
 # PRE12 normalize-pandoc-spans — Pandoc span 规范化

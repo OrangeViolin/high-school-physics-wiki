@@ -4,6 +4,7 @@ description: 人名消歧——处理古籍中同名异人（如名"喜"者多�
 wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # NER1: 人名消歧

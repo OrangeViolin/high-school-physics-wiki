@@ -6,6 +6,7 @@ diff_limit: 3-4行 frontmatter + 1图
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
+tags: []
 ---
 
 # HKP24 war-map — 战役地图截图

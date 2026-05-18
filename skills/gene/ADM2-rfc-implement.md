@@ -4,6 +4,7 @@ description: 忠实实施一份已 accepted 的 RFC。先做规范检查与安�
 wu: 50
 scope: memex-admin
 sources: [memex]
+tags: []
 ---
 
 # ADM2: RFC 实施

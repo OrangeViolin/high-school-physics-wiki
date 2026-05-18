@@ -4,6 +4,7 @@ description: 篇章语义关系分析——识别句子/段落/区块之间的�
 wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC3: 篇章语义关系分析

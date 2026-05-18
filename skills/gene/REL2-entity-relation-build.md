@@ -4,6 +4,7 @@ description: 实体关系构建——构建非人物实体之间的关系（地�
 wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # REL2: 实体关系构建

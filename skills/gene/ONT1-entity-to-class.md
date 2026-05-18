@@ -4,6 +4,7 @@ description: 实体→本体升格——将已分类的实体词表转化为OWL/
 wu: 60
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # ONT1: 实体→本体升格

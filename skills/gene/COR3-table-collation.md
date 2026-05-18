@@ -4,6 +4,7 @@ description: 表格校勘——年表/世家类章节的表格结构校勘，确
 wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR3: 表格校勘

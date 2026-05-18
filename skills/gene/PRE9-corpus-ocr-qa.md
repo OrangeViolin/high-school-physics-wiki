@@ -7,6 +7,7 @@ sources: []
 scope: general
 applicable: true
 priority: P-P1
+tags: []
 ---
 
 # PRE9 corpus-ocr-qa — 语料 OCR 质量保证

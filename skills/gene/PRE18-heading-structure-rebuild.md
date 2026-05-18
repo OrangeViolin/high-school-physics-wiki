@@ -7,6 +7,7 @@ sources: []
 scope: general
 applicable: conditional
 origin: ai-history PDF corpus 准备实践；ppx 工具将所有标题扁平化为 ##，需在 PN 赋号前恢复四级结构；2026-05 沉淀
+tags: []
 ---
 
 # PRE18 heading-structure-rebuild — 标题层级重建

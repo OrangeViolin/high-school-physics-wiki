@@ -6,6 +6,7 @@ sources: [three-body]
 applicable: true
 priority: H-P3（每37轮）
 scope: general
+tags: []
 ---
 
 # SCN24 coverage-scan — 语料覆盖扫描

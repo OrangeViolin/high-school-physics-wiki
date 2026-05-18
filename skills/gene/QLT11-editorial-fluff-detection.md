@@ -7,6 +7,7 @@ sources: [three-body]
 scope: general
 applicable: true
 origin: three-body SKILL_W6_编辑原则.md——废话三类体系 + 三个检测测试；2026-05 移植
+tags: []
 ---
 
 # QLT11 editorial-fluff-detection — 废话三类检测

@@ -7,6 +7,7 @@ sources: [honglou]
 scope: general
 applicable: true
 origin: honglou wiki/scripts/lint_missing_chars.py，检测 corpus_search 返回的 【】 包裹关键词被错误去除导致的丢字。2026-05 移植
+tags: []
 ---
 
 # FIX23 bracket-removal-repair — 【】括号去除修复

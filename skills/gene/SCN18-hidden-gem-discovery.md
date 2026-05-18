@@ -7,6 +7,7 @@ sources: [three-body]
 scope: literary-fiction
 applicable: true
 priority: D-P2
+tags: []
 ---
 
 # D18 hidden-gem-discovery — 隐藏宝藏内容发现

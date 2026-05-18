@@ -4,6 +4,7 @@ description: 知识颗粒度标准化——设计SKU（Standard Knowledge Unit�
 wu: 80
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # KLG1: 知识颗粒度标准化

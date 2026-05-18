@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: P0
+tags: []
 ---
 
 # R2 restore-citation-body — 恢复空洞引文节内容

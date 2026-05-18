@@ -6,6 +6,7 @@ diff_limit: 1-5行
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
+tags: []
 ---
 
 # R4 fix-timeline-entry — 修复年表条目错误归属

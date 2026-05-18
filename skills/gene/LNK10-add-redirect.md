@@ -6,6 +6,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P2
 scope: general
+tags: []
 ---
 
 # LNK10 add-redirect — 建重定向页

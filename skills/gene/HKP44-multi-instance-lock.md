@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: false
 origin: three-body 多实例Butler设计（监听员/破壁人/执剑人/广播员/幸存者五实例并发），fcntl轮号锁+页面级冲突检测，2026-04 实践
+tags: []
 ---
 
 # HKP44 multi-instance-lock — 多实例页面级锁管理

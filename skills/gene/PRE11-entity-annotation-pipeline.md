@@ -6,6 +6,7 @@ sources: [shiji-kb]
 applicable: false
 scope: classical-chinese
 origin: shiji-kb docs/skills/SKILL_03_实体构建.md + SKILL_03a_实体标注.md，2026-05（18类Token标注五阶段流水线）
+tags: []
 ---
 
 # PRE2 entity-annotation-pipeline — 实体标注五阶段流水线

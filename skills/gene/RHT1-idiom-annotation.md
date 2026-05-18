@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: R-P1
+tags: []
 ---
 
 # RHT1 idiom-annotation — 成语/修辞标注

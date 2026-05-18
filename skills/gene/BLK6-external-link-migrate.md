@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: false
 origin: shiji-kb 对话记录分析，2026-05（HTML网站→wiki迁移经验）
+tags: []
 ---
 
 # E6 external-link-migrate — 外部链接批量迁移为 wikilink

@@ -4,6 +4,7 @@ description: 安全更新 wiki 本地法律（LAW.md）——定义触发条件�
 wu: 10
 scope: general
 sources: [aima]
+tags: []
 ---
 
 # PRJ8: 安全更新本地法律（LAW.md）

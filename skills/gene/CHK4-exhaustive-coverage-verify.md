@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 priority: C-P1
 scope: general
+tags: []
 ---
 
 # CHK4 exhaustive-coverage-verify — 穷举覆盖验证

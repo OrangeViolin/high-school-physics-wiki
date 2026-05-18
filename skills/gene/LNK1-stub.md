@@ -6,6 +6,7 @@ diff_limit: 12行
 sources: [shiji-kb]
 applicable: true
 scope: general
+tags: []
 ---
 
 # C1 stub — 建存根

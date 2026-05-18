@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: academic-text
 applicable: true
 origin: ai-history wiki 批量为597个人物词条推断并回填affiliation字段；通过正文wikilink提取+职业语境过滤+外部搜索三路合并；affiliation_log.md追踪推断过程；2026-05 实践
+tags: []
 ---
 
 # AFF1 person-affiliation-backfill — 人物词条 affiliation 批量推断

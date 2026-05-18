@@ -4,6 +4,7 @@ description: 构建引擎 CDN bundle——运行 dist_build.sh，验证产物完
 wu: 10
 scope: memex-admin
 sources: [memex]
+tags: []
 ---
 
 # PRJ7: Build dist

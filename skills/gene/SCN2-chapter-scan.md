@@ -6,6 +6,7 @@ diff_limit: queue.md 若干行
 sources: [shiji-kb]
 scope: general
 applicable: true
+tags: []
 ---
 
 # D2 chapter-scan — 章节精读扫描

@@ -6,6 +6,7 @@ diff_limit: 3-4行 frontmatter + 1张图
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
+tags: []
 ---
 
 # G9 historical-map — 历史地图裁切

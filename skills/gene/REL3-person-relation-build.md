@@ -4,6 +4,7 @@ description: 人物关系构建——从古籍中构建人物关系网（共现�
 wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # REL3: 人物关系构建

@@ -4,6 +4,7 @@ description: 地名二级分类——为古籍地名实体分配地段分类（�
 wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # NER4: 地名二级分类

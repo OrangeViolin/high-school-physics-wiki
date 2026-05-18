@@ -4,6 +4,7 @@ description: 事件关系发现——识别已提取事件之间的关联（因�
 wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # REL1: 事件关系发现

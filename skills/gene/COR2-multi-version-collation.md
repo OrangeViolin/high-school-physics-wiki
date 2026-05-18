@@ -4,6 +4,7 @@ description: 多版本互校——对照多个权威版本确定定本文字。�
 wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # COR2: 多版本互校

@@ -4,6 +4,7 @@ description: 十表专用事件处理——从古籍年表/世系表章节中提
 wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # EVT2: 十表专用事件处理

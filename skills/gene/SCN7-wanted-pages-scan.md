@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 origin: shiji-kb 对话记录分析，2026-05
 scope: general
+tags: []
 ---
 
 # D7 wanted-pages-scan — 红链频率扫描（WantedPages）

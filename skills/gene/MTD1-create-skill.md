@@ -6,6 +6,7 @@ diff_limit: 80行
 sources: [shiji-kb]
 scope: general
 applicable: false
+tags: []
 ---
 
 # S1 create-skill — 创建方法论页

@@ -6,6 +6,7 @@ diff_limit: 1-2行 frontmatter
 sources: [shiji-kb]
 applicable: full
 scope: general
+tags: []
 ---
 
 # G2 fetch-book-cover — 获取书籍封面

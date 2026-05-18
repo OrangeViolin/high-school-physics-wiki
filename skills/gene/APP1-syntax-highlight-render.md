@@ -4,6 +4,7 @@ description: 语法高亮渲染——将标注文本渲染为可视化HTML，支
 wu: 40
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # APP1: 语法高亮渲染

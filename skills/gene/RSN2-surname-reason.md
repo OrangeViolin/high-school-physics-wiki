@@ -4,6 +4,7 @@ description: 姓氏推理——先秦人物姓/氏区分推理，"同姓"语义�
 wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # RSN2: 姓氏推理

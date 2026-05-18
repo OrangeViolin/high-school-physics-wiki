@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P1（每20轮）
+tags: []
 ---
 
 # COR9 offline-citation-integrity — 离线引文真实性检测

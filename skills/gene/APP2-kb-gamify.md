@@ -4,6 +4,7 @@ description: 知识库游戏化——将知识库内容转化为游戏元素（�
 wu: 120
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # APP2: 知识库游戏化

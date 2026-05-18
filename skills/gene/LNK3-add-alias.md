@@ -6,6 +6,7 @@ diff_limit: 1行
 sources: [shiji-kb]
 applicable: true
 scope: general
+tags: []
 ---
 
 # C3 add-alias — 加别名

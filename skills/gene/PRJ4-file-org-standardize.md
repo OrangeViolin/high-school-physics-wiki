@@ -4,6 +4,7 @@ description: 文件组织规范——定义和维护项目目录结构、文件�
 wu: 15
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # PRJ4: 文件组织规范

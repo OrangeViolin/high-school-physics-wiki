@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb SKILL_08b1 标注完成情况统计——130 章四维统计（字级/实体级/章节级/专题级）方法论；2026-05 移植
+tags: []
 ---
 
 # MEA1 coverage-statistics — Wiki 内容覆盖度统计

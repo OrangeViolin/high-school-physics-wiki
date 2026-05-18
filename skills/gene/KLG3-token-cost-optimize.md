@@ -4,6 +4,7 @@ description: Token成本优化——分析LLM成本结构，优化提示词设�
 wu: 30
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # KLG3: Token成本优化

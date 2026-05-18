@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: academic-text
 applicable: true
 origin: ai-history wiki add_org_publications.py+add_org_members.py为85个机构页批量注入"发表文献"和"曾有成员"两个:::query块；与affiliation字段体系联动；2026-05 实践
+tags: []
 ---
 
 # AFF4 org-semantic-query-inject — 机构页双向语义查询注入

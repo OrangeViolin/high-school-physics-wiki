@@ -4,6 +4,7 @@ description: 语义搜索探索——基于知识图谱构建语义搜索引擎�
 wu: 100
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # APP4: 语义搜索探索

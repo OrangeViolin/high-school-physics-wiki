@@ -4,6 +4,7 @@ description: 正确性评估——设计评估指标和抽样方法，系统验�
 wu: 50
 scope: general
 sources: [shiji-kb]
+tags: []
 ---
 
 # KLG4: 正确性评估

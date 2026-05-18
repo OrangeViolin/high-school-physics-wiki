@@ -6,6 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: H-P2
+tags: []
 ---
 
 # QLT9 editorial-quality-gate — 编辑质量治理/废话检测

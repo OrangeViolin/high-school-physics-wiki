@@ -4,6 +4,7 @@ description: 语义区块与韵文检测——识别古籍中的太史公曰/赞
 wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
+tags: []
 ---
 
 # STC1: 语义区块与韵文检测

@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 origin: honglou 对话记录分析，2026-05（多实例并行后队列状态与文件状态不一致问题）
 scope: general
+tags: []
 ---
 
 # H33 queue-cleanup — 队列过期条目清理
