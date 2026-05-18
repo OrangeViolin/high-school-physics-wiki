@@ -445,6 +445,17 @@
       "localConfig": "no",
       "description_en": "Renders [a:id] syntax as invisible anchor spans (id=\"a-{id}\"); enables stable in-page links independent of heading text.",
       "description_zh": "将 [a:id] 语法渲染为不可见锚点 span（id=\"a-{id}\"）；提供独立于标题文字的稳定页内链接。"
+    },
+    {
+      "id": "export",
+      "entry": "plugins/export/index.js",
+      "name": "页面导出",
+      "name_en": "Page Export",
+      "version": "1.0.0",
+      "core": false,
+      "localConfig": "no",
+      "description_en": "Adds an export dropdown to topnav; supports JSON, RDF/Turtle, and Markdown formats for page frontmatter, PN blocks, and wikilinks.",
+      "description_zh": "在 topnav 新增「⬇ 导出」下拉按钮，支持 JSON / RDF/Turtle / Markdown 三种格式导出页面 frontmatter、PN 区块与 wikilink 元数据。"
     }
   ]
 }
