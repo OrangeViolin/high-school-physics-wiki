@@ -570,6 +570,27 @@ function injectStyles() {
   document.head.appendChild(el);
 }
 
+// ---------- 数据加载 ----------
+
+async function loadKB(localConfig) {
+  const primary = localConfig.KB_URL ?? 'kb.json';
+  try {
+    const resp = await fetch(primary);
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data?.pages) return data;
+    }
+  } catch (_) { /* fall through */ }
+
+  // 所有 wiki 必有 pages.json；作为通用降级数据源
+  try {
+    const resp = await fetch('pages.json');
+    if (resp.ok) return resp.json();
+  } catch (_) { /* fall through */ }
+
+  return null;
+}
+
 // ---------- 插件入口 ----------
 
 export default {
@@ -581,21 +602,15 @@ export default {
     if (localConfig.QUERY_FIELD_LABELS) QUERY_FIELD_LABELS = localConfig.QUERY_FIELD_LABELS;
     if (localConfig.QUERY_TYPE_LABELS)  QUERY_TYPE_LABELS  = localConfig.QUERY_TYPE_LABELS;
     if (localConfig.NORMALIZERS)        Object.assign(NORMALIZERS, localConfig.NORMALIZERS);
-    const KB_URL = localConfig.KB_URL ?? 'kb.json';
     injectStyles();
 
-    // ── 加载 kb.json（pages.json 超集 + 推理字段）──
-    let kbData = null;
-    try {
-      const resp = await fetch(KB_URL);
-      kbData = await resp.json();
-      if (kbData?.schema) {
-        for (const relName of Object.keys(kbData.schema)) {
-          LINKIFY_FIELDS.add(relName);
-        }
+    // ── 加载数据源：先尝试 kb.json（pages.json 超集 + 推理字段），失败后降级到 pages.json ──
+    // kb.json 仅存在于知识图谱类 wiki；pages.json 在所有 wiki 必有
+    const kbData = await loadKB(localConfig);
+    if (kbData?.schema) {
+      for (const relName of Object.keys(kbData.schema)) {
+        LINKIFY_FIELDS.add(relName);
       }
-    } catch (e) {
-      console.warn(`semantic-query: ${KB_URL} not loaded, semantic fields unavailable`, e);
     }
 
     // onAfterRender：展开 query 占位符（semantic-block 已跳过这些占位符）
