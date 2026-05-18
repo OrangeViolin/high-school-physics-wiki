@@ -15,7 +15,7 @@
  */
 
 import { escapeHtml, hideSidebar, historyAll, _historyBucket } from '../../js/util.js';
-import { reconstructContentV2 } from '../recent/line-resolver.js';
+import { reconstructContentV2, resolveLineHash } from '../recent/line-resolver.js';
 
 export default {
   async init(core) {
@@ -39,9 +39,22 @@ async function renderDiff(core, page, revId) {
         const e = JSON.parse(lines[i]);
         if (e.page === page && e.rev_id === revId) {
           if (e.diff) {
-            chunks = e.diff.map(([op, line]) => ({
-              type: op === '+' ? 'add' : op === '-' ? 'del' : 'same', line,
-            }));
+            // v2 compact format: lines are base62 hashes; legacy format: raw text
+            const HASH_PAT = /^[0-9a-zA-Z]{6,16}$/;
+            const firstLine = e.diff[0]?.[1] ?? '';
+            if (e.diff.length > 0 && HASH_PAT.test(firstLine) && !firstLine.includes(' ')) {
+              // hash format — resolve asynchronously
+              chunks = await Promise.all(
+                e.diff.map(async ([op, h]) => ({
+                  type: op === '+' ? 'add' : 'del',
+                  line: (await resolveLineHash(h)) || h,
+                }))
+              );
+            } else {
+              chunks = e.diff.map(([op, line]) => ({
+                type: op === '+' ? 'add' : op === '-' ? 'del' : 'same', line,
+              }));
+            }
           }
           curMeta = e;
           break;

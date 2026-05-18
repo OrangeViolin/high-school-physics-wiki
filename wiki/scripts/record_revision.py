@@ -435,7 +435,16 @@ def main() -> int:
             "diff_add": diff_add,
             "diff_del": diff_del,
         }
-    recent_diff_entry = {"page": page, "rev_id": rev_id, "diff": diff_chunks}
+    # recent.diff：去上下文行 + v2 格式下行内容改为 line hash（压缩）
+    if is_v2:
+        diff_for_recent = [
+            [op, _line_hash(text, regs)]
+            for op, text in diff_chunks
+            if op in ("+", "-")
+        ]
+    else:
+        diff_for_recent = [[op, text] for op, text in diff_chunks if op in ("+", "-")]
+    recent_diff_entry = {"page": page, "rev_id": rev_id, "diff": diff_for_recent}
 
     log_dir.mkdir(parents=True, exist_ok=True)
     with open(lock_file, "w") as lk:
