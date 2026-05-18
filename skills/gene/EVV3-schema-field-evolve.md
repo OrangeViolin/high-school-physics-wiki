@@ -141,8 +141,8 @@ EVV3（新增字段确认）→ 更新骨架 → 触发 EVV2
 
 每次执行完毕后，在 `logs/gene-express/` 写入一个日志文件。
 
-**文件名格式**：`YYYY-MM-DD-EVV3-<wiki>-<type>-field-evolve.md`
-例：`2026-05-18-EVV3-aima-person-field-evolve.md`
+**文件名格式**：`YYYY-MM-DD-EVV3-<具体说明>.md`
+例：`2026-05-18-EVV3-person-nationality-field-added.md`
 
 **日志模板**：
 

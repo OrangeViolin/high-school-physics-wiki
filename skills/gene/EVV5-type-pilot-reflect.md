@@ -98,8 +98,8 @@ EVV（Evolution）组记录 wiki 通过反思-发现-修正循环实现结构性
 
 每次执行完毕后，在 `logs/gene-express/` 写入一个日志文件。
 
-**文件名格式**：`YYYY-MM-DD-EVV5-<wiki>-pilot.md`
-例：`2026-05-18-EVV5-aima-pilot.md`
+**文件名格式**：`YYYY-MM-DD-EVV5-<具体说明>.md`
+例：`2026-05-18-EVV5-10-type-pilots-chapter-coverage-found.md`
 
 **日志模板**：
 

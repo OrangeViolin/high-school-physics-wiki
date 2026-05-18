@@ -128,8 +128,8 @@ def reflect_page_schema(page_type: str, pages_json: dict,
 
 每次执行完毕后，在 `logs/gene-express/` 写入一个日志文件。
 
-**文件名格式**：`YYYY-MM-DD-EVV1-<wiki>-<type>.md`
-例：`2026-05-18-EVV1-aima-person.md`
+**文件名格式**：`YYYY-MM-DD-EVV1-<具体说明>.md`
+例：`2026-05-18-EVV1-person-schema-gaps.md`
 
 **日志模板**：
 

@@ -173,8 +173,8 @@ def synthesize_skeleton(page_type: str, pages_json: dict,
 
 每次执行完毕后，在 `logs/gene-express/` 写入一个日志文件。
 
-**文件名格式**：`YYYY-MM-DD-EVV2-<wiki>-<type>-skeleton.md`
-例：`2026-05-18-EVV2-aima-person-skeleton.md`
+**文件名格式**：`YYYY-MM-DD-EVV2-<具体说明>.md`
+例：`2026-05-18-EVV2-person-skeleton-updated.md`
 
 **日志模板**：
 

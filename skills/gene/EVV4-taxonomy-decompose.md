@@ -150,8 +150,8 @@ concept（总数~300）分解为：
 
 每次执行完毕后，在 `logs/gene-express/` 写入一个日志文件。
 
-**文件名格式**：`YYYY-MM-DD-EVV4-<wiki>-<type>-taxonomy.md`
-例：`2026-05-18-EVV4-shiji-concept-taxonomy.md`
+**文件名格式**：`YYYY-MM-DD-EVV4-<具体说明>.md`
+例：`2026-05-18-EVV4-concept-split-into-theory-system.md`
 
 **日志模板**：
 
