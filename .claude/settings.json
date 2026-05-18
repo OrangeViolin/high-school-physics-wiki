@@ -3,6 +3,7 @@
     "allow": [
       "Bash(git status)",
       "Bash(git log*)",
+      "Bash(git commit*)",
       "Bash(git diff*)",
       "Bash(git show*)",
       "Bash(git add wiki/public*)",
@@ -26,7 +27,6 @@
       "Bash(bash \"$MEMEX_ROOT/wiki/wiki.sh\"*)"
     ],
     "deny": [
-      "Bash(git commit*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git reset --hard*)",
