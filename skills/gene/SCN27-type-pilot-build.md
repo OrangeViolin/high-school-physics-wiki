@@ -47,7 +47,7 @@ grep -A 20 "Phase 8 进度" local/BIOS.md | head -20
 
 **搜索工具**：
 ```bash
-WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{类型关键词}" --limit 20
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "{类型关键词}" --max 20
 ```
 
 选定后，**立即创建本轮日志文件**（路径见"执行日志"节），在"本轮建页计划"表中填写 5 个实体的 slug、词条名、主要 PN 来源、选页理由。
@@ -64,7 +64,7 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{类型关
 
 **3-A 定位语料 PN**（每页至少 3 处）：
 ```bash
-WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "{实体名}" --limit 10
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "{实体名}" --max 10
 ```
 
 **3-B 建页**：

@@ -36,8 +36,8 @@ logs/gene-express/*-SCN27-*-{type}-r3.md
 逐一读取每个 slug 对应的页面文件：
 
 ```bash
-WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . --slug {slug}
-# 或直接读取 docs/wiki/pages/{bucket}/{slug}.md
+# 直接读取页面文件
+cat docs/wiki/pages/{bucket}/{slug}.md
 ```
 
 对每个页面记录：

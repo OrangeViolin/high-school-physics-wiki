@@ -46,7 +46,7 @@ tags: []
   - 不超过250字/段
 
 步骤4：corpus_search 搜索本书引用
-  python3 wiki/scripts/corpus_search.py "书名/论文名/作者" --pn
+  WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "书名/论文名/作者" --max 20
   对每个结果评估是否为实质引用（非过路提及），转为 blockquote + PN
 
 步骤5：补涉及概念节
