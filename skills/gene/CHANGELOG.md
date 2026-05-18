@@ -40,7 +40,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [BLK1-wiki-import.md](BLK1-wiki-import.md)（honglou）
 - [BLK2-wikify-chapters.md](BLK2-wikify-chapters.md)（three-body）
 - [BLK3-wikilink-pass.md](BLK3-wikilink-pass.md)（honglou）
-- create-reference-page.md（ai-history）
+- create-reference-page.md（ai-history）     → 升级重写为 [BLK8-reference-batch-create.md](BLK8-reference-batch-create.md)
 - [FIX1-restore-lost-section.md](FIX1-restore-lost-section.md)（shiji-kb）
 - [FIX2-restore-citation-body.md](FIX2-restore-citation-body.md)（shiji-kb）
 - [FIX3-revert-expand-loss.md](FIX3-revert-expand-loss.md)（shiji-kb）
