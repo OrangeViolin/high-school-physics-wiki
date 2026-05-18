@@ -24,3 +24,34 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/82
 
 ---
+
+## ADM2 实施（2026-05-19）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 重构 `_context.md`，移除 `{{placeholder}}` | ✅ | 只保留全局规则，顶部加 per-wiki 配置说明 |
+| 2 | butler SKILL.md 加入 `local/gene/_context.md` | ✅ | 第一步读取列表追加一行 |
+| 3 | aima 创建 `local/gene/_context.md` | ✅ | PN 格式/章节范围/页面类型/约定均完整 |
+| 4 | BIOS.spec.md Phase 0-B 加入步骤 | ✅ | 参考 aima 示例，含必填字段说明 |
+
+**Commits**: memex `9731fdc`，aima `42e38f0`
+
+---
+
+## ADM3 Review（2026-05-19）
+
+**结论**: faithful
+
+| # | RFC 要求 | 实施状态 |
+|---|---------|--------|
+| 1 | `_context.md` 移除 placeholder | ✅ |
+| 2 | butler SKILL.md 追加读取步骤 | ✅ |
+| 3 | aima `local/gene/_context.md` 创建 | ✅ |
+| 4 | BIOS.spec.md Phase 0-B 更新 | ✅ |
+
+**Issue 关闭**: 是（faithful）
+**RFC Status 更新**: implemented
+
+---
