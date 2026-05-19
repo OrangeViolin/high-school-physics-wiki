@@ -639,6 +639,7 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 | [QUO10-cross-chapter-pn-verify](QUO10-cross-chapter-pn-verify.md) | 20 | 跨章 PN 与引文语义一致性核验 | general | [shiji-kb] |
 | [QUO21-pn-sentence-alignment-check](QUO21-pn-sentence-alignment-check.md) | 30 | PN 块句子对齐检测（修正摘录首句而非含实体名句的系统性错误） | classical-chinese | [shiji-kb] |
 | [QUO22-assertion-pn-density-fix](QUO22-assertion-pn-density-fix.md) | 40 | 断言 PN 密度修复（叙述句/PN 比>5 的页面为关键断言追加行内 PN 引注） | classical-chinese | [shiji-kb] |
+| [QUO23-inline-pn-assertion-verify](QUO23-inline-pn-assertion-verify.md) | 35 | 行内 PN 断言语义核验（正文断言关键词在 pn-source 对应段落中的覆盖率检测） | general | [] |
 
 **③ 文学/诗词专项**（literary-fiction）
 
