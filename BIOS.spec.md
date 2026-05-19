@@ -211,6 +211,16 @@
   - `PUBLIC_DIR`：`docs/wiki`
   - 添加 `ENGINE_DIR="$MEMEX_ROOT/wiki/public"`
   - 启动命令改为 `node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$ENGINE_DIR"`
+
+  > ⚠️ **参数约定差异**：daemon 中两个构建脚本的参数含义不同，勿混淆：
+  > | 脚本 | 参数 | 含义 |
+  > |------|------|------|
+  > | `build_registry.py` | `"$PUBLIC_DIR/pages"` | 页面目录 |
+  > | `build_fts_index.py` | `"."` | **项目根目录** |
+  >
+  > `build_fts_index.py` 内部自行拼接 `docs/wiki/data/fts-index.json`，
+  > 若传入 `"$PUBLIC_DIR"` 则路径重复为 `docs/wiki/docs/wiki/data/fts-index.json`。
+
 - [ ] 更新 `README.md` 加入端口信息和启动方式
 
 ### 1-D 确认共享脚本可用
