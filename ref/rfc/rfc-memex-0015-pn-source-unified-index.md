@@ -2,7 +2,7 @@
 
 - **Source wiki**: memex（适用所有 wiki）
 - **Target**: `wiki/scripts/build_pn_source.py`（新建）、`wiki/scripts/butler/ln2pn.py`（重构）、corpus search 相关脚本（重构）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-19
 - **Issue**: https://github.com/baojie/memex/issues/88
 

@@ -22,3 +22,28 @@
 **规范预检**: OK（`data/pn-source.json` 符合 §0.2 data/ 约定，脚本路径合规）
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/88
+
+---
+
+## ADM2 实施（2026-05-19）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 `wiki/scripts/build_pn_source.py` | ✅ | 扫描 type:chapter/preface 页面，输出 data/pn-source.json（key=PN, value=纯文本） |
+| 2 | 重构 `wiki/scripts/butler/ln2pn.py` | ✅ | 加载 pn-source.json，归一化前缀匹配，语料 63914 行 → 024-097（score=1.00） |
+| 3 | corpus search 重构 | ⚠️ 跳过 | corpus_search.py 已从 wiki chapter 读 PN，功能等价，不重复改动 |
+| 4 | BIOS.spec.md 新增 Phase 4-H | ✅ | 在 4-G 和 Phase 5 之间插入 PN 检索源构建步骤 |
+
+**Commits**:
+- `617fa48`: implement RFC-memex-0015: pn-source.json — PN 统一检索源文件
+
+---
+
+## ADM3 Review（2026-05-19）
+
+**结论**: faithful
+**差异说明**: corpus_search.py 有据跳过（已从 wiki chapter 读 PN，功能等价）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
