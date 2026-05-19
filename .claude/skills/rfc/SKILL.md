@@ -1,19 +1,89 @@
 ---
 name: rfc
-description: 读取当前 wiki 的 RFC 文档（ref/rfc/rfc-<wiki>-NNNN-slug.md），提取关键信息，在 github.com/baojie/memex 创建对应的 GitHub issue，并将 issue URL 写回 RFC 文件的 Issue 字段。入参为 RFC 文件路径（相对或绝对均可）。
+description: 提交 RFC 到 memex GitHub。入参可以是：(A) RFC 文件路径（相对或绝对均可）；(B) 一段文字描述——此时自动起草 RFC 文件、保存到 ref/rfc/、再提交 issue。
 ---
 
 # /rfc — 提交 RFC 到 memex GitHub
 
 ## 用途
 
-子 wiki 发现 memex 主系统问题后，写好 RFC 文件，用 `/rfc <路径>` 一键将其提交为 GitHub issue。
+子 wiki 发现 memex 主系统问题后，用 `/rfc <路径>` 或 `/rfc <文字描述>` 一键将其提交为 GitHub issue。
 
-## 执行步骤
+## 模式判断
+
+收到参数后，先判断输入类型：
+
+- **文件路径模式**：参数是一个存在的文件路径（用 `test -f <参数>` 验证）→ 跳至步骤 1（读取文件）
+- **文字描述模式**：参数不是文件路径（或未提供参数，改由用户在提示后输入描述）→ 跳至步骤 0（起草文件）
+
+---
+
+## 步骤 0（仅文字描述模式）：起草 RFC 文件
+
+### 0.1 推断 wiki 名与下一个编号
+
+```bash
+# 当前 wiki 名（取 CLAUDE.md 中 Source wiki 字段，或从目录名推断）
+WIKI=$(basename $(git rev-parse --show-toplevel))
+
+# 找下一个 RFC 编号
+ls ref/rfc/rfc-${WIKI}-*.md 2>/dev/null | grep -oP '\d{4}' | sort -n | tail -1
+```
+
+若目录为空，编号从 `0001` 开始；否则取最大值 +1，零填充为四位。
+
+### 0.2 生成 slug
+
+从描述文字中提取 3-5 个关键英文词（或拼音首字母），拼成 `kebab-case` slug。
+
+示例：描述"search.html 标题硬编码了项目名"→ slug `search-html-hardcoded-title`
+
+### 0.3 起草文件内容
+
+按以下模板，用描述文字填充各节。**Problem** 节直接使用用户描述；**Root cause** 和 **Proposed change** 节由 Claude 根据描述合理推断，并在文件中注明"（待补充）"若有不确定之处。
+
+```markdown
+# RFC-<WIKI>-<NNNN>: <标题>
+
+- **Status**: proposed
+- **Date**: <今日日期 YYYY-MM-DD>
+- **Issue**:
+- **Source wiki**: <wiki>
+- **Target**: <推断的 memex 目标路径，若不确定写 TBD>
+
+---
+
+## Problem
+
+<用户描述的问题，适当整理为散文>
+
+## Root cause
+
+<推断的根因>
+
+## Proposed change
+
+<建议的修改方案>
+```
+
+### 0.4 写入文件并展示
+
+文件路径：`ref/rfc/rfc-<WIKI>-<NNNN>-<slug>.md`
+
+用 Write 工具写入（先确认 `ref/rfc/` 目录存在，不存在则 `mkdir -p ref/rfc/`）。
+
+展示文件内容，询问用户：**「草稿如上，是否直接提交 issue？还是先修改？」**
+
+- 用户确认继续 → 以此文件路径进入步骤 1
+- 用户要求修改 → 按反馈修改后再询问
+
+---
+
+## 执行步骤（文件路径模式从此开始）
 
 ### 1. 读取 RFC 文件
 
-用 Read 工具读取参数指定的文件（如 `ref/rfc/0001-remove-data-from-gitignore-template.md`）。
+用 Read 工具读取参数指定的文件（如 `ref/rfc/rfc-aima-0001-remove-data-from-gitignore-template.md`）。
 
 提取以下字段：
 - `# RFC-<wiki>-NNNN: <标题>` — 从第一行 H1 标题解析（如 `RFC-aima-0001`）

@@ -40,3 +40,62 @@ $MEMEX_ROOT/skills/SKILL_W10_Butler内务整理.md   — 内务调度与健康�
 3. `$MEMEX_ROOT/skills/gene/` — 共享基因库
 
 配置读取完毕后，执行 W0 十步闭环，永续运行。
+
+## 基因表达日志要求
+
+每轮 butler 循环对页面执行基因时，**必须**留下日志，规则如下：
+
+### 每轮范围
+
+每轮只选取 **一个基因**，对 **一组页面**（通常 1–5 页）执行处理。
+
+### 日志位置与命名
+
+日志写入 `logs/gene-express/`，文件名格式参照 BIOS spec pilot phase 约定：
+
+```
+YYYY-MM-DD-R{N}-{GENE}-{target}-{detail}.md
+```
+
+| 占位符 | 说明 |
+|--------|------|
+| `YYYY-MM-DD` | 执行当天日期 |
+| `R{N}` | 本 wiki 的全局基因轮次计数器（整数，自 1 递增，存于 `logs/gene-express/.round` 或 `logs/butler/round_counter.txt`） |
+| `{GENE}` | 基因代码，如 `CHK6`、`ENR3`、`SCN27` |
+| `{target}` | 目标页面 slug 或类型名（多页时用类型名或简短描述） |
+| `{detail}` | 可选后缀，表示子轮次或结果，如 `r1`、`pass`、`blocked`、`skip` |
+
+示例：
+- `2026-05-20-R1-CHK6-alan-turing-pass.md`
+- `2026-05-20-R2-ENR3-concept-r1.md`
+- `2026-05-20-R3-SCN27-person-r1.md`
+
+### 日志内容（最小结构）
+
+```markdown
+---
+round: {N}
+date: YYYY-MM-DD
+gene: {GENE}
+pages: [slug1, slug2, ...]
+result: pass | blocked | skip | partial
+---
+
+## 执行摘要
+
+（一段话：做了什么、对哪些页面、主要发现）
+
+## 页面处理记录
+
+| 页面 | 操作 | 结果 | 备注 |
+|------|------|------|------|
+| slug | ...  | pass | ...  |
+
+## 遗留问题
+
+（若有：待后续轮次处理的问题或 defer 条目）
+```
+
+### 轮次计数器
+
+每次写新日志前 `R += 1`。计数器优先读取 `logs/butler/round_counter.txt`（与 W0 共用）；若该文件不存在，在 `logs/gene-express/.round` 中维护独立计数。
