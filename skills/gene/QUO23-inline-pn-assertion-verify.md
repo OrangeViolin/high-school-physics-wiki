@@ -3,7 +3,7 @@ id: QUO23-inline-pn-assertion-verify
 group: QUO
 wu: 50
 diff_limit: 每轮≤50个词条扫描，只报告，不修改页面
-sources: []
+sources: [aima]
 scope: general
 applicable: true
 tags: [detect, audit, pn, citation, hallucination, scan]
@@ -47,6 +47,17 @@ born: 2026-05-19
   韩信曾与张良密谋议和（008-039）
   → 008-039 覆盖率 0%；全库最高覆盖率 10%（仅"韩信"命中）
   ✗ "议和""张良""密谋"全库无匹配，断言疑为书外内容
+
+# 英文语料（aima）示例
+④ ok（英文）：
+  Turing proposed the imitation game as a test for machine intelligence（003-012）
+  → 003-012 原文："Turing proposed what he called the imitation game"
+  ✅ imitation, game, machine, intelligence 均命中（词边界匹配）
+
+⑤ wrong_pn（英文）：
+  McCarthy coined the term artificial intelligence at the 1956 Dartmouth workshop（002-005）
+  → 002-005 覆盖率 20%；全库搜索发现 002-018 覆盖率 100%
+  ✗ PN 偏移，建议改为（002-018）
 ```
 
 ## 行内 PN 提取
@@ -97,26 +108,53 @@ def extract_inline_pn_assertions(content: str) -> list[dict]:
 
 ## 关键词覆盖验证
 
-断言是作者对原文的概括，不能用字符串相似度，用**关键词命中率**代替：
+断言是作者对原文的概括，不能用字符串相似度，用**关键词命中率**代替。支持中文和英文两种语料：
 
 ```python
+_STOPWORDS_CJK = {
+    '的', '了', '在', '是', '被', '于', '以', '与', '而', '其',
+    '有', '为', '将', '则', '此', '之', '又', '亦', '乃', '即',
+}
+_STOPWORDS_EN = {
+    'the', 'a', 'an', 'in', 'on', 'at', 'to', 'of', 'and', 'or',
+    'is', 'was', 'are', 'were', 'be', 'been', 'by', 'for', 'with',
+    'that', 'this', 'it', 'its', 'as', 'from', 'he', 'she', 'they',
+    'his', 'her', 'their', 'not', 'but', 'also', 'which', 'who',
+}
+
+def detect_lang(text: str) -> str:
+    """返回 'cjk' 或 'latin'，按主导字符类型判断。"""
+    cjk = len(re.findall(r'[一-鿿]', text))
+    latin = len(re.findall(r'[a-zA-Z]', text))
+    return 'cjk' if cjk >= latin else 'latin'
+
 def extract_keywords(text: str, min_len: int = 2) -> list[str]:
-    """提取文本中的中文实词（去停用词）。"""
-    STOPWORDS = {'的', '了', '在', '是', '被', '于', '以', '与', '而', '其',
-                 '有', '为', '将', '则', '此', '之', '又', '亦', '乃', '即'}
-    words = re.findall(r'[一-鿿]{' + str(min_len) + r',}', text)
-    return [w for w in words if w not in STOPWORDS]
+    """提取实词，自动适配中文/英文。"""
+    if detect_lang(text) == 'cjk':
+        words = re.findall(r'[一-鿿]{' + str(min_len) + r',}', text)
+        return [w for w in words if w not in _STOPWORDS_CJK]
+    else:
+        words = re.findall(r'[a-zA-Z]{' + str(min_len) + r',}', text.lower())
+        return [w for w in words if w not in _STOPWORDS_EN]
 
 def keyword_coverage(assertion: str, corpus_text: str) -> tuple[float, list[str], list[str]]:
     """
     计算断言关键词在原文段落中的覆盖率。
+    英文用词边界匹配（避免 'war' 命中 'award'）；中文用子串匹配。
     返回 (coverage_ratio, hit_keywords, miss_keywords)
     """
-    keywords = extract_keywords(assertion, min_len=2)
+    keywords = extract_keywords(assertion)
     if not keywords:
         return 1.0, [], []
-    hits = [kw for kw in keywords if kw in corpus_text]
-    misses = [kw for kw in keywords if kw not in corpus_text]
+
+    if detect_lang(assertion) == 'latin':
+        corpus_lower = corpus_text.lower()
+        hits = [kw for kw in keywords
+                if re.search(r'\b' + re.escape(kw) + r'\b', corpus_lower)]
+    else:
+        hits = [kw for kw in keywords if kw in corpus_text]
+
+    misses = [kw for kw in keywords if kw not in hits]
     return len(hits) / len(keywords), hits, misses
 
 def lookup_pn(ch: str, pp: str) -> tuple[str | None, str | None]:
@@ -315,6 +353,7 @@ def bulk_verify(
 | wiki 语言 | 推荐标注方式 |
 |-----------|------------|
 | 中文古籍 wiki | 删去 PN，改为脚注或加注"据《XXX》" |
+| 英文 wiki（aima 等）| 删去 PN，保留陈述，末尾加 `(external)` 或 `[citation needed]` |
 | 通用 wiki | 删去 PN，保留陈述，必要时加 `[来源待考]` |
 | 严格引用模式 | 整句删除，避免无源断言混入 PN 体系 |
 
