@@ -115,7 +115,7 @@ memex/
         ├── enrich/          # /enrich      — upgrade one page's quality tier
         ├── editor/          # /editor      — editorial quality audit
         ├── evolve/          # /evolve      — auto-apply memex change notifications
-        ├── norm-check/      # /norm-check  — doc norm compliance check (CHK5)
+        ├── comply/          # /comply      — doc norm compliance check (CHK6)
         ├── rfc/             # /rfc         — publish RFC doc as GitHub issue
         ├── rfc-process/     # /rfc-process — ADM1→ADM2→ADM3 full RFC cycle
         ├── daily/           # /daily       — fill in missing daily work logs
@@ -388,7 +388,7 @@ Skills live in `.claude/skills/` and are invoked as slash commands. Each wiki sy
 | `serendipity/` | `/serendipity` | Random page → web search → fill real gaps |
 | `chapter-scan/` | `/chapter-scan` | Per-chapter audit: find missing entries |
 | `evolve/` | `/evolve` | Auto-apply memex change notifications to a derived wiki |
-| `norm-check/` | `/norm-check` | Audit pages for compliance with doc norms (CHK5) |
+| `comply/` | `/comply PAGE` | Full compliance check on a wiki page (CHK6: structure + prose) |
 | `rfc/` | `/rfc FILE` | Publish RFC doc as a GitHub issue and write back the URL |
 | `rfc-process/` | `/rfc-process [N]` | ADM1→ADM2→ADM3 full RFC processing cycle |
 
