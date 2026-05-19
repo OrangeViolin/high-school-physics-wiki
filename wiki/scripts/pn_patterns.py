@@ -88,3 +88,9 @@ RE_SQUARE_BRACKET_PN = re.compile(r'(?<!\[)\[(\d{3,4}-\d{3,4})\](?!\])')
 RE_BQ_PN_LINE = re.compile(r'^>\s*(?:（\d{3,4}-\d{3,4}）\s*)+$')
 # Same but outside a blockquote
 RE_STANDALONE_PN = re.compile(r'^(?:（\d{3,4}-\d{3,4}）\s*)+$')
+
+# G: slash or 顿号 merged PNs inside parens — （001-038/002-001） or （001-038、002-001）
+#    Also catches partial merge: （001-038/002） or （001-038、002）
+RE_SLASH_IN_PAREN = re.compile(
+    r'（\d{3,4}-\d{3,4}(?:[/、]\d{3,4}-\d{3,4}|[/、]\d{3,4})）'
+)

@@ -18,10 +18,12 @@ pn_format_lint.py — PN 引注格式全库巡检
   D: "至"在括号内  → 自动修复
   E: 半角括号  → 自动修复
   F: 位数错误  → 自动修复
+  G: 斜杠/顿号合并多 PN  （001-038/002-001） → 需手工修复
   H: 表格中裸 PN  → 自动修复
   I: PN 在 frontmatter description 中 → 需手工修复
   J: 裸 PN 独立成行（无括号）→ 需手工修复
   K: 非章节页中的方括号 PN [NNN-PPP]  → 自动修复（→ 半角 (NNN-PPP)）
+  L: 相邻含 PN 的 blockquote 之间缺少空行  → 需手工修复
 """
 
 import re
@@ -36,6 +38,7 @@ from pn_patterns import (
     RE_TABLE_BARE_PN, RE_FM_DESCRIPTION_PN,
     RE_BARE_PN_LINE, RE_SQUARE_BRACKET_PN,
     RE_PN_FULL, RE_BQ_PN_LINE, RE_STANDALONE_PN,
+    RE_SLASH_IN_PAREN,
 )
 
 
@@ -45,8 +48,8 @@ PROJECT_ROOT = WIKI_ROOT
 PATTERN_LABELS = {
     'A': '逗号分隔', 'B': 'BQ外PN', 'C': 'BQ末行PN',
     'D': '范围括号', 'E': '半角括号', 'F': '位数错误',
-    'H': '表格裸PN', 'I': 'FM中PN', 'J': '裸PN行',
-    'K': '方括号PN',
+    'G': '斜杠合并', 'H': '表格裸PN', 'I': 'FM中PN',
+    'J': '裸PN行', 'K': '方括号PN', 'L': 'BQ空行缺失',
 }
 
 
@@ -96,6 +99,11 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
         m = RE_COMMA_IN_PAREN.search(stripped)
         if m:
             issues.append(('A', lineno, m.group(), '逗号分隔多 PN 在同一括号内，应拆分为独立括号（001-NNN）（002-NNN）'))
+
+        # ── G: 斜杠/顿号合并多 PN ──
+        m = RE_SLASH_IN_PAREN.search(stripped)
+        if m:
+            issues.append(('G', lineno, m.group(), '斜杠/顿号合并 PN，应拆分为 （001-NNN）（002-NNN）'))
 
         # ── D: "至"在括号内 ──
         m = RE_RANGE_IN_PAREN.search(stripped)
@@ -159,6 +167,18 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
                 prev_is_pure_pn = i > 0 and RE_BQ_PN_LINE.match(lines[i - 1])
                 if not prev_is_pure_pn:
                     issues.append(('C', lineno, pn_match.group(), '多行 blockquote 末行 PN 应另起一行 > （NNN-PPP）'))
+
+    # ── L: 相邻含 PN 的 blockquote 之间缺少空行 ──
+    for i in range(len(lines) - 1):
+        stripped_l = lines[i].rstrip('\r')
+        if stripped_l.startswith('>') and RE_PN_FULL.search(stripped_l):
+            j = 1
+            while i + j < len(lines) and lines[i + j].strip() == '':
+                j += 1
+            if i + j < len(lines) and lines[i + j].startswith('>') and j == 1:
+                lineno_l = i + 1 + fm_line_offset
+                piece = stripped_l[:60] + '…' if len(stripped_l) > 60 else stripped_l
+                issues.append(('L', lineno_l, piece, '相邻含 PN 的 blockquote 之间缺少空行'))
 
     # ── 额外 B 检测：blockquote 末尾空行后跟 PN ──
     for i, line in enumerate(lines):
