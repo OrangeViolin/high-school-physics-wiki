@@ -152,6 +152,18 @@
 - [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh`），保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
 - [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh`），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
 
+### 0-E 初始提交
+
+- [ ] 提交 Phase 0 建立的所有基础文件：
+  ```bash
+  git add BIOS.md CLAUDE.md LAW.md README.md CHANGELOG.md .gitignore
+  git add local/ ref/ logs/ data/ docs/ wiki/scripts/
+  git add .claude/settings.json .claude/skills/ .claude/commands/
+  bash wiki/scripts/skill_commit.sh "chore: Phase 0 初始化基础结构"
+  ```
+  > 提交范围：Phase 0-B 建立的所有目录与文件，以及 0-C 生成的安全配置。
+  > corpus/ 原始语料不提交（已在 .gitignore 排除）。
+
 ---
 
 ## Phase 1：引擎接通
@@ -221,6 +233,15 @@
     for p in iter_pages(pages_root):                  # 遍历全部页面
         ...
     ```
+
+### 1-E 引擎接通提交
+
+- [ ] 提交 Phase 1 建立的所有文件：
+  ```bash
+  git add docs/ wiki-daemon.sh
+  bash wiki/scripts/skill_commit.sh "chore: Phase 1 引擎接通"
+  ```
+  > 提交范围：`docs/index.html`、`docs/wiki/index.html`、`docs/wiki/pages/`、`docs/wiki/local/`、`wiki-daemon.sh`。
 
 ---
 
@@ -472,6 +493,18 @@ description: One-line description
   export function buildHeroBackground() { … }
   export function startHeroAnimation(setStop) { … }
   ```
+
+  > ⚠️ **强约束**：`buildHeroBackground()` 返回的背景元素（`<canvas>`、`<img>`、`<div>` 等）
+  > **必须**带有 `class="hero-cosmos"`。该类在引擎 `home.css` 中定义了
+  > `height: clamp(260px, 36vw, 460px)`，是 `.home-hero` 的唯一高度来源。
+  > 若使用 `position:absolute` 替代，`.home-hero` 将塌缩为 0，背景不可见。
+  >
+  > 正确示例：
+  > ```js
+  > export function buildHeroBackground() {
+  >   return '<canvas id="hero-canvas" class="hero-cosmos"></canvas>';
+  > }
+  > ```
 
 - [ ] 本地验证：`./wiki-daemon.sh start`，首页背景正常渲染，动画无报错
 - [ ] commit `docs/wiki/local/config/hero.config.js`
