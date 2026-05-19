@@ -47,3 +47,33 @@
 **差异说明**: corpus_search.py 有据跳过（已从 wiki chapter 读 PN，功能等价）
 **Issue 关闭**: 是
 **RFC Status 更新**: implemented
+
+---
+
+## 后续补丁（2026-05-19）
+
+ADM3 关闭后发现的遗留问题，在同日补丁中修复。
+
+### P1 — build_pn_source.py image/table 块缺失（`2363b9b`）
+
+**问题**：`::: image fig="..." caption="..." pn=NNN-PPP` 格式中 `pn=` 不紧跟 `image`，原 `IMAGE_PN_RE` 匹配失败；`:::` 跳过逻辑早于块 PN 检测，导致所有 image/table PN 均未入库。
+
+**修复**：
+- 新增 `_BLOCK_PN_RE = re.compile(rf'^:::\s+(\w+)\b.*\bpn=({CH})-({PP})')` 匹配任意位置的 `pn=`
+- 重写 `_extract_pn_entries()`：状态机区分 image（提取 caption + alt 文本）/ table（收集非分隔符行）/ unknown 块
+- aima 验证：19191 条目，无跳号，`024-056`/`024-115`（image）、`021-189`（table）均正确提取
+
+### P2 — 其他 PN 查找脚本迁移到 pn-source.json（`673107b`）
+
+| 脚本 | 改前 | 改后 |
+|------|------|------|
+| `build_page_map.py` | `build_wiki_index()` 实时扫 wiki pages | `load_pn_index()` 加载 pn-source.json |
+| `pn_verify.py` | `import corpus_search` 关键词搜索 | `_get_pn_source()` + 关键词子串匹配 |
+
+### P3 — corpus_search.py 迁移到 pn-source.json（`320a40d`）
+
+**原因**：`IMAGE_PN_RE` 同样有匹配缺陷，image/table PN 在搜索结果中缺失；`load_chapter_pages()` 每次调用全量扫文件树，性能差。
+
+**修复**：删除 `load_chapter_pages()`，改为懒加载 pn-source.json；`search()` 直接在 value 中做关键词子串匹配。代码从 148 行缩至 67 行。
+
+**验证**：`corpus_search.py "probabilistic context-free grammar"` → `[PN=024-097]`（正确）。
