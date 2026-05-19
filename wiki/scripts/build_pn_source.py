@@ -19,27 +19,24 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from page_utils import get_wiki_root, get_pages, iter_pages, get_data_dir
+from page_utils import get_wiki_root, get_pages, iter_pages, get_data_dir, strip_wikilinks
 from pn_patterns import PN_ANCHOR_RE, IMAGE_PN_RE
 
 import yaml
 
 # ── markup stripping ──────────────────────────────────────────────────────
 
-_WIKILINK_LABELLED = re.compile(r'\[\[([^\]|]+)\|([^\]]+)\]\]')
-_WIKILINK_BARE     = re.compile(r'\[\[([^\]]+)\]\]')
-_PAGE_REF          = re.compile(r'\[p:\d+\]')
-_ANCHOR_REF        = re.compile(r'\[a:[^\]]+\]')
-_HTML_COMMENT      = re.compile(r'<!--.*?-->', re.DOTALL)
-_HTML_TAG          = re.compile(r'<[^>]+>')
-_BOLD_ITALIC       = re.compile(r'\*{1,2}([^*]+)\*{1,2}')
-_SUPERSCRIPT_NUM   = re.compile(r'\^\d+\^|\[\^\d+\]')
+_PAGE_REF       = re.compile(r'\[p:\d+\]')
+_ANCHOR_REF     = re.compile(r'\[a:[^\]]+\]')
+_HTML_COMMENT   = re.compile(r'<!--.*?-->', re.DOTALL)
+_HTML_TAG       = re.compile(r'<[^>]+>')
+_BOLD_ITALIC    = re.compile(r'\*{1,2}([^*]+)\*{1,2}')
+_SUPERSCRIPT_NUM = re.compile(r'\^\d+\^|\[\^\d+\]')
 
 
 def _strip_markup(text: str) -> str:
     text = _HTML_COMMENT.sub('', text)
-    text = _WIKILINK_LABELLED.sub(r'\2', text)
-    text = _WIKILINK_BARE.sub(r'\1', text)
+    text = strip_wikilinks(text, prefer="surface")
     text = _PAGE_REF.sub('', text)
     text = _ANCHOR_REF.sub('', text)
     text = _HTML_TAG.sub('', text)

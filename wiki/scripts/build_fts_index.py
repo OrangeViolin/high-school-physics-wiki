@@ -17,7 +17,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from page_utils import get_wiki_root
+from page_utils import get_wiki_root, strip_wikilinks, strip_frontmatter
 
 
 # ── 默认配置 ────────────────────────────────────────────────────────────────
@@ -55,7 +55,7 @@ def load_config(wiki_root: Path) -> dict:
 
 def clean_text(text: str) -> str:
     """清理 wikilinks、HTML 注释及各类标记噪声。"""
-    text = re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]', r'\1', text)
+    text = strip_wikilinks(text, prefer="page")
     text = re.sub(r'<!--.*?-->', '', text, flags=re.DOTALL)
     text = re.sub(r'\[p:\d+\]', '', text)
     text = re.sub(r'\[a:[^\]]+\]', '', text)
@@ -77,10 +77,7 @@ def parse_frontmatter(content: str) -> dict:
 
 def parse_paragraphs(content: str, join_with: str = " ") -> list[tuple[str, str]]:
     """提取 [NNN-PPP] 标记的段落，返回 [(pn, text), ...]。"""
-    rest = content
-    m = re.match(r'^---\s*\n.*?\n---', rest, re.DOTALL)
-    if m:
-        rest = rest[m.end():]
+    rest = strip_frontmatter(content)
 
     paragraphs: list[tuple[str, str]] = []
     current_pn: str | None = None

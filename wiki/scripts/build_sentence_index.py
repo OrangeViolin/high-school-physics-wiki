@@ -21,7 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from page_utils import get_pages, get_wiki_root, get_data_dir
+from page_utils import get_pages, get_wiki_root, get_data_dir, strip_wikilinks
 
 WIKI_ROOT = get_wiki_root()
 OUT_DIR = get_data_dir(WIKI_ROOT) / "sentence_index"
@@ -35,7 +35,6 @@ TABLE_SEP_RE = re.compile(r'^\|[\s\-:|]+\|')
 
 # ── 文本清理 ─────────────────────────────────────────────────────────────────
 _IMAGE_MD_RE = re.compile(r'!\[[^\]]*\]\([^\)]*\)')
-WIKILINK_RE = re.compile(r'\[\[(?:[^\]|]+\|)?([^\]]+)\]\]')
 SUP_RE = re.compile(r'<sup>[^<]*</sup>')
 BOLD_RE = re.compile(r'\*{1,3}([^*]+)\*{1,3}')
 _HTML_COMMENT_RE = re.compile(r'<!--.*?-->', re.DOTALL)
@@ -59,7 +58,7 @@ def clean(text: str) -> str:
     """去除图片、HTML 注释、wikilink、HTML 标记、加粗，保留显示文本。"""
     text = _IMAGE_MD_RE.sub('', text)
     text = _HTML_COMMENT_RE.sub('', text)
-    text = WIKILINK_RE.sub(r'\1', text)
+    text = strip_wikilinks(text, prefer="surface")
     text = SUP_RE.sub('', text)
     text = BOLD_RE.sub(r'\1', text)
     text = re.sub(r'`[^`]*`', '', text)

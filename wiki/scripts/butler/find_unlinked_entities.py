@@ -19,7 +19,7 @@ import sys
 from datetime import date
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages, get_registry, get_logs_butler
+from page_utils import get_wiki_root, get_pages, get_registry, get_logs_butler, strip_wikilinks, strip_frontmatter
 
 WIKI_ROOT  = get_wiki_root()
 PAGES_DIR  = get_pages(WIKI_ROOT)
@@ -43,17 +43,6 @@ _CJK_CHARS: frozenset[str] = frozenset(
 _NAME_SEP: frozenset[str] = frozenset("·‧•・")
 
 
-def strip_frontmatter(text: str) -> str:
-    if text.startswith("---"):
-        end = text.find("---", 3)
-        return text[end + 3:] if end > 0 else text
-    return text
-
-
-def remove_wikilinks(text: str) -> str:
-    text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)
-    text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
-    return text
 
 
 def build_entity_index(pages_data: dict) -> dict[str, dict]:

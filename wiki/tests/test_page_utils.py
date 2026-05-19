@@ -302,3 +302,43 @@ def test_plain_text_preserves_blockquote():
     content = "---\nid: x\n---\n> 引文原文（2-10-061）\n"
     result = plain_text(content)
     assert result == "> 引文原文（2-10-061）\n"
+
+
+# ─── strip_wikilinks prefer="page" ────────────────────────────────────────────
+
+def test_prefer_page_labelled():
+    assert strip_wikilinks("[[page|surface]]", prefer="page") == "page"
+
+
+def test_prefer_page_bare():
+    assert strip_wikilinks("[[page]]", prefer="page") == "page"
+
+
+def test_prefer_page_anchor():
+    assert strip_wikilinks("[[page#section]]", prefer="page") == "page"
+
+
+def test_prefer_page_anchor_only():
+    assert strip_wikilinks("[[#section]]", prefer="page") == ""
+
+
+def test_prefer_page_relation():
+    assert strip_wikilinks("[[relation:page]]", prefer="page") == "page"
+
+
+def test_prefer_page_relation_with_surface():
+    assert strip_wikilinks("[[relation:page|surface]]", prefer="page") == "page"
+
+
+def test_prefer_surface_is_default():
+    """prefer="surface" 是默认值，与显式传入结果相同。"""
+    text = "[[page|surface]]"
+    assert strip_wikilinks(text) == strip_wikilinks(text, prefer="surface")
+
+
+def test_prefer_page_fenced_preserved():
+    src = "[[gone]]\n```\n[[stay]]\n```\n[[also_gone]]"
+    result = strip_wikilinks(src, prefer="page")
+    assert "[[stay]]" in result
+    assert "[[gone]]" not in result
+    assert "also_gone" in result

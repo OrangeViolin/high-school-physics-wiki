@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages, iter_pages
+from page_utils import get_wiki_root, get_pages, iter_pages, strip_wikilinks, strip_frontmatter
 from pn_patterns import PN_ANCHOR_RE, IMAGE_PN_RE
 
 import yaml
@@ -33,12 +33,6 @@ import yaml
 WIKI_ROOT = get_wiki_root()
 PAGES_DIR = get_pages(WIKI_ROOT)
 
-# Wikilink [[target|label]] or [[target]] → display text
-_WIKILINK_RE = re.compile(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]')
-
-
-def _strip_wikilinks(text: str) -> str:
-    return _WIKILINK_RE.sub(r'\1', text)
 
 
 def load_chapter_pages() -> list[dict]:
@@ -58,7 +52,7 @@ def load_chapter_pages() -> list[dict]:
             meta = yaml.safe_load(body[3:end]) or {}
             if meta.get("type") != "chapter":
                 continue
-            body = body[end + 3:]
+            body = strip_frontmatter(body)
 
         lines = body.split("\n")
         current_pn: str | None = None
@@ -76,7 +70,7 @@ def load_chapter_pages() -> list[dict]:
                 flush()
                 ch, pp, rest = m.group(1), m.group(2), m.group(3)
                 current_pn = f"{ch}-{pp}"
-                para_parts = [_strip_wikilinks(rest)] if rest.strip() else []
+                para_parts = [strip_wikilinks(rest, prefer="page")] if rest.strip() else []
                 continue
 
             img = IMAGE_PN_RE.match(line)
@@ -92,7 +86,7 @@ def load_chapter_pages() -> list[dict]:
             if stripped.startswith("###"):
                 continue
             if current_pn:
-                t = _strip_wikilinks(stripped.lstrip(">").strip())
+                t = strip_wikilinks(stripped.lstrip(">").strip(), prefer="page")
                 if t:
                     para_parts.append(t)
 

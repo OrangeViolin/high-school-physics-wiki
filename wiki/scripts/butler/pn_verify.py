@@ -31,7 +31,7 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import corpus_search as cs  # 直接导入，避免多次启动子进程
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, strip_wikilinks
 
 WIKI_ROOT  = get_wiki_root()
 _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
@@ -45,22 +45,14 @@ BLOCKQUOTE_CITE_RE = re.compile(
     re.MULTILINE,
 )
 
-# wikilink 匹配
-WIKILINK_RE = re.compile(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]')
-
 # 待清理的标点
 PUNCT_RE = re.compile(r'[，。、；：！？\s""''「」【】《》〈〉〔〕…—·,.;:!?(){}]')
 ENGLISH_RE = re.compile(r'[A-Za-z]+')
 
 
-def strip_wikilinks(text: str) -> str:
-    """[[卡普尔]] → 卡普尔"""
-    return WIKILINK_RE.sub(r'\1', text)
-
-
 def clean_text(text: str) -> str:
     """去 wikilink、去标点，用于关键词提取"""
-    t = strip_wikilinks(text)
+    t = strip_wikilinks(text, prefer="page")
     t = re.sub(r'[\[\]]', '', t)  # 去方括号（单独处理避免转义问题）
     t = PUNCT_RE.sub('', t)
     return t.strip()
@@ -72,7 +64,7 @@ def extract_keywords(text: str) -> list[str]:
     引文可能含表格式内容（| 分隔），含英文专名和中文混合。
     结果按 specificity 排序：长连续中文 > 混合 > 英文。
     """
-    t = strip_wikilinks(text)
+    t = strip_wikilinks(text, prefer="page")
     t_no_pipe = t.replace('|', ' ')
 
     # 1. 最长连续中文字段（不会被英文打断）

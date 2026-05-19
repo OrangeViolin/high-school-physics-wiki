@@ -18,7 +18,7 @@ import json
 import argparse
 from collections import defaultdict
 from pathlib import Path
-from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data
+from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data, strip_wikilinks
 
 # ── Default paths (override via CLI) ───────────────────────────────────────────
 WIKI_ROOT = get_wiki_root()
@@ -74,10 +74,10 @@ def extract_pn_anchors(text):
                 results.append((current_pn, ' '.join(current_text).strip()))
             current_pn = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
             rest = PN_ANCHOR_RE.sub('', line.strip(), count=1).strip()
-            rest = re.sub(r'\[\[([^|\]]+)\|?([^\]]*)\]\]', r'\1', rest)
+            rest = strip_wikilinks(rest, prefer="page")
             current_text = [rest]
         elif current_pn and line.strip():
-            text_clean = re.sub(r'\[\[([^|\]]+)\|?([^\]]*)\]\]', r'\1', line.strip())
+            text_clean = strip_wikilinks(line.strip(), prefer="page")
             current_text.append(text_clean)
 
     if current_pn:
