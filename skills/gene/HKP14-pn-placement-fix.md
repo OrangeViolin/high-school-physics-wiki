@@ -1,6 +1,6 @@
 ---
 id: HKP14-pn-placement-fix
-group: H
+group: HKP
 wu: 15
 diff_limit: 5行
 sources: [shiji-kb]

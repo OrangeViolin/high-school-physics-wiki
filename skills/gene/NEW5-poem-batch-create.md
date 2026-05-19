@@ -1,6 +1,6 @@
 ---
 id: NEW5-poem-batch-create
-group: A
+group: NEW
 wu: 150
 diff_limit: 每首诗页面≤60行
 sources: [shiji-kb]

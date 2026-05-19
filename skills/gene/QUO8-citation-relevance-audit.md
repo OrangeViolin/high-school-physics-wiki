@@ -1,6 +1,6 @@
 ---
 id: QUO8-citation-relevance-audit
-group: B
+group: QUO
 wu: 30
 diff_limit: 每页≤20行
 sources: [shiji-kb]

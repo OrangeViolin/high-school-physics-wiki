@@ -1,6 +1,6 @@
 ---
 id: SCN1-discover
-group: D
+group: SCN
 wu: 50
 diff_limit: queue.md 10行
 sources: [shiji-kb]

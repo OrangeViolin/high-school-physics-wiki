@@ -1,6 +1,6 @@
 ---
 id: NEW1-create-page
-group: A
+group: NEW
 wu: 100
 diff_limit: 60行
 sources: [shiji-kb]

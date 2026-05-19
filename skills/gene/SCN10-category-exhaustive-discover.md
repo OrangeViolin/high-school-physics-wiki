@@ -1,6 +1,6 @@
 ---
 id: SCN10-category-exhaustive-discover
-group: D
+group: SCN
 wu: 80
 diff_limit: queue.md ≤ 40行新增
 sources: [shiji-kb]

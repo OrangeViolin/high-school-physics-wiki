@@ -1,6 +1,6 @@
 ---
 id: NEW33-regime-page-build
-group: A
+group: NEW
 wu: 25
 diff_limit: 每页+40行
 sources: [shiji-kb]

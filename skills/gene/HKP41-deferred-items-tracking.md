@@ -1,6 +1,6 @@
 ---
 id: HKP41-deferred-items-tracking
-group: H
+group: HKP
 wu: 10
 diff_limit: 每轮≤1个清单文件
 sources: [shiji-kb]

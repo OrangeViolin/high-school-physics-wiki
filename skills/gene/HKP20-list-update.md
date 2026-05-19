@@ -1,6 +1,6 @@
 ---
 id: HKP20-list-update
-group: H
+group: HKP
 wu: 30
 diff_limit: 5-10行
 sources: [shiji-kb]

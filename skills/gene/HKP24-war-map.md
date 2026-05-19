@@ -1,6 +1,6 @@
 ---
 id: HKP24-war-map
-group: H
+group: HKP
 wu: 10
 diff_limit: 3-4行 frontmatter + 1图
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: APP5-homepage-featured-curation
-group: A
+group: APP
 wu: 10
 diff_limit: 每轮 ≤10 项修改（home.js 条目或 frontmatter 字段）
 sources: [ai-history, aima, shiji-kb, honglou, three-body, tongjian]

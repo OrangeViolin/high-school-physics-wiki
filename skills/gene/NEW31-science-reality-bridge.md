@@ -1,6 +1,6 @@
 ---
 id: NEW31-science-reality-bridge
-group: A
+group: NEW
 wu: 25
 diff_limit: 每页+15行
 sources: [three-body]

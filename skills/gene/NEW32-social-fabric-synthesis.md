@@ -1,6 +1,6 @@
 ---
 id: NEW32-social-fabric-synthesis
-group: A
+group: NEW
 wu: 30
 diff_limit: 每页+50行
 sources: [three-body]

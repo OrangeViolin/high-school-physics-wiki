@@ -1,6 +1,6 @@
 ---
 id: LNK5-high-freq-redirect
-group: C
+group: LNK
 wu: 10
 diff_limit: 每次≤10页
 sources: [shiji-kb]

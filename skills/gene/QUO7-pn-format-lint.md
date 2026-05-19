@@ -1,6 +1,6 @@
 ---
 id: QUO7-pn-format-lint
-group: B
+group: QUO
 wu: 10
 diff_limit: 自动修复
 sources: [three-body]

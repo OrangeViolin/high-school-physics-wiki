@@ -1,6 +1,6 @@
 ---
 id: HKP22-page-format-check
-group: H
+group: HKP
 wu: 5
 diff_limit: 3行
 sources: [shiji-kb]

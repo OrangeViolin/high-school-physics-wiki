@@ -1,6 +1,6 @@
 ---
 id: MTD1-create-skill
-group: S
+group: MTD
 wu: 120
 diff_limit: 80行
 sources: [shiji-kb]

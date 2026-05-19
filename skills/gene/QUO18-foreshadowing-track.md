@@ -1,6 +1,6 @@
 ---
 id: QUO18-foreshadowing-track
-group: Q
+group: QUO
 wu: 30
 diff_limit: 每轮≤10页增补
 sources: [three-body]

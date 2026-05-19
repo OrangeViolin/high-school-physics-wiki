@@ -1,6 +1,6 @@
 ---
 id: LNK3-add-alias
-group: C
+group: LNK
 wu: 5
 diff_limit: 1行
 sources: [shiji-kb]

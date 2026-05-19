@@ -1,6 +1,6 @@
 ---
 id: HKP39-butler-task-diversity
-group: H
+group: HKP
 wu: 15
 diff_limit: butler配置≤30行
 sources: [shiji-kb]

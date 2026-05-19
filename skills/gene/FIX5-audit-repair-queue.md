@@ -1,6 +1,6 @@
 ---
 id: FIX5-audit-repair-queue
-group: R
+group: FIX
 wu: 1
 diff_limit: 0行（只扫描不修改）
 sources: [shiji-kb]

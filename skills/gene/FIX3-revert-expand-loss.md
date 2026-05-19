@@ -1,6 +1,6 @@
 ---
 id: FIX3-revert-expand-loss
-group: R
+group: FIX
 wu: 3
 diff_limit: 5-40行
 sources: [shiji-kb]

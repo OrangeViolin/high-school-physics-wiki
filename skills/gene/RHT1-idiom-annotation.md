@@ -1,6 +1,6 @@
 ---
 id: RHT1-idiom-annotation
-group: R
+group: RHT
 wu: 30
 diff_limit: 每章标注≤30 处
 sources: [shiji-kb]

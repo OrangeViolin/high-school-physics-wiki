@@ -1,6 +1,6 @@
 ---
 id: QUO20-entity-citation-search
-group: B
+group: QUO
 wu: 30
 diff_limit: 每候选 3-5 行
 sources: [shiji-kb]

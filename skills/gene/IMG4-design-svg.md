@@ -1,6 +1,6 @@
 ---
 id: IMG4-design-svg
-group: G
+group: IMG
 wu: 5
 diff_limit: 1-2行 frontmatter + SVG文件
 sources: [shiji-kb]

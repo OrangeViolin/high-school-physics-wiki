@@ -1,6 +1,6 @@
 ---
 id: HKP31-fix-dash-density
-group: H
+group: HKP
 wu: 20
 diff_limit: 每页≤30行变动
 sources: [shiji-kb]

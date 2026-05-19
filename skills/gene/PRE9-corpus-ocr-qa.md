@@ -1,6 +1,6 @@
 ---
 id: PRE9-corpus-ocr-qa
-group: P
+group: PRE
 wu: 40
 diff_limit: 每章≤20行
 sources: []

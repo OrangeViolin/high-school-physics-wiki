@@ -1,6 +1,6 @@
 ---
 id: HKP34-high-citation-enrich
-group: H
+group: HKP
 wu: 300
 diff_limit: 每页追加≤60行；并发时各 Agent 独立负责不同页面
 sources: [three-body]

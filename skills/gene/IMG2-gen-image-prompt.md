@@ -1,6 +1,6 @@
 ---
 id: IMG2-gen-image-prompt
-group: G
+group: IMG
 wu: 3
 diff_limit: 1-2行 frontmatter + 1行日志
 sources: [shiji-kb]

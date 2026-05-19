@@ -1,6 +1,6 @@
 ---
 id: NEW30-field-batch-populate
-group: A
+group: NEW
 wu: 30
 diff_limit: 每轮≤50 页修改
 sources: [three-body]

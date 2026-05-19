@@ -1,6 +1,6 @@
 ---
 id: HKP7-add-section
-group: H
+group: HKP
 wu: 20
 diff_limit: 15行
 sources: [three-body]

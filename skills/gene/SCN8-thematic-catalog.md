@@ -1,6 +1,6 @@
 ---
 id: SCN8-thematic-catalog
-group: D
+group: SCN
 wu: 80
 diff_limit: queue.md ≤ 30行新增
 sources: [three-body]

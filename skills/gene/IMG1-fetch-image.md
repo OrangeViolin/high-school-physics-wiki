@@ -1,6 +1,6 @@
 ---
 id: IMG1-fetch-image
-group: G
+group: IMG
 wu: 5
 diff_limit: 3-4行 frontmatter
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: QUO3-add-section
-group: B
+group: QUO
 wu: 30
 diff_limit: 20行
 sources: [shiji-kb]

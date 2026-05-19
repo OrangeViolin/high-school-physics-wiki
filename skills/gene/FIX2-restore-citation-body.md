@@ -1,6 +1,6 @@
 ---
 id: FIX2-restore-citation-body
-group: R
+group: FIX
 wu: 3
 diff_limit: 10-30行
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: FIX18-citation-content-audit
-group: F
+group: FIX
 wu: 30
 diff_limit: 审计报告最多 20 行
 sources: [shiji-kb]

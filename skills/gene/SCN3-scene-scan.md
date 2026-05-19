@@ -1,6 +1,6 @@
 ---
 id: SCN3-scene-scan
-group: D
+group: SCN
 wu: 50
 diff_limit: queue.md 25行
 sources: [three-body]

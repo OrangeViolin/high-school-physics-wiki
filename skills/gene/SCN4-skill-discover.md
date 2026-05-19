@@ -1,6 +1,6 @@
 ---
 id: SCN4-skill-discover
-group: D
+group: SCN
 wu: 60
 diff_limit: queue.md 10行
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: HKP35-orphan-pn-merge
-group: H
+group: HKP
 wu: 15
 diff_limit: 每轮≤60处
 sources: [shiji-kb]

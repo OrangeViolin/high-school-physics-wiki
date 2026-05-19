@@ -1,6 +1,6 @@
 ---
 id: BLK4-semantic-wikilink-pass
-group: E
+group: BLK
 wu: 80
 diff_limit: 每页≤30行
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: IMG2-fetch-book-cover
-group: G
+group: IMG
 wu: 2
 diff_limit: 1-2行 frontmatter
 sources: [shiji-kb]

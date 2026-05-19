@@ -1,6 +1,6 @@
 ---
 id: FIX20-systematic-fix-loop
-group: F
+group: FIX
 wu: 40
 diff_limit: 全页重建（修复场景例外）
 sources: [shiji-kb]

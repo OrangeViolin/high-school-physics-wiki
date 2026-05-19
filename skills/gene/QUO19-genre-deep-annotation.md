@@ -1,6 +1,6 @@
 ---
 id: QUO19-genre-deep-annotation
-group: Q
+group: QUO
 wu: 25
 diff_limit: 每轮≤20篇
 sources: [three-body]

@@ -1,6 +1,6 @@
 ---
 id: FIX6-cot-text-repair
-group: F
+group: FIX
 wu: 40
 diff_limit: 每页≤30行
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: LNK9-cross-link
-group: C
+group: LNK
 wu: 10
 diff_limit: 3行
 sources: [shiji-kb]

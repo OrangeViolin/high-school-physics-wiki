@@ -1,6 +1,6 @@
 ---
 id: CHK4-exhaustive-coverage-verify
-group: C
+group: CHK
 wu: 20
 diff_limit: 审计报告最多 30 行
 sources: [shiji-kb]

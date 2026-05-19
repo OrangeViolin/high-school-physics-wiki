@@ -1,6 +1,6 @@
 ---
 id: PRE8-chapter-semantic-sectioning
-group: P
+group: PRE
 wu: 50
 diff_limit: 每章≤30行新增
 sources: [shiji-kb]

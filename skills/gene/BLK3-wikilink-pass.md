@@ -1,6 +1,6 @@
 ---
 id: BLK3-wikilink-pass
-group: E
+group: BLK
 wu: 50
 diff_limit: 每页≤20行
 sources: [honglou]

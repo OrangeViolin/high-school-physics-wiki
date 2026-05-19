@@ -1,6 +1,6 @@
 ---
 id: SCN7-wanted-pages-scan
-group: D
+group: SCN
 wu: 30
 diff_limit: wanted_pages.json + queue.md ≤ 20行新增
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: LNK1-stub
-group: C
+group: LNK
 wu: 40
 diff_limit: 12行
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: BLK5-batch-from-datasource
-group: E
+group: BLK
 wu: 200
 diff_limit: 每页≤80行；单次 ≤50页（超则分批）
 sources: [shiji-kb]

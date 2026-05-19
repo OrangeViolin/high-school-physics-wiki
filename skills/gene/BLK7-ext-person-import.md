@@ -1,6 +1,6 @@
 ---
 id: BLK7-ext-person-import
-group: E
+group: BLK
 wu: 60
 diff_limit: 每页≤50行
 sources: [honglou]

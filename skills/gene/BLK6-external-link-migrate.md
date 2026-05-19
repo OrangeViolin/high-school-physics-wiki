@@ -1,6 +1,6 @@
 ---
 id: BLK6-external-link-migrate
-group: E
+group: BLK
 wu: 100
 diff_limit: 每页≤20行；全库一次性操作
 sources: [shiji-kb]

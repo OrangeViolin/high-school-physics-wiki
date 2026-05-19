@@ -1,6 +1,6 @@
 ---
 id: MTD4-practice-distill
-group: M
+group: MTD
 wu: 20
 diff_limit: 每轮≤5 个 memory/skill 更新
 sources: [shiji-kb]

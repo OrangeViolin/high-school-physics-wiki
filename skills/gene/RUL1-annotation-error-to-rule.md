@@ -1,6 +1,6 @@
 ---
 id: RUL1-annotation-error-to-rule
-group: U
+group: RUL
 wu: 15
 diff_limit: 每轮≤5 条规则
 sources: [shiji-kb]

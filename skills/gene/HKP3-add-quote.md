@@ -1,6 +1,6 @@
 ---
 id: HKP3-add-quote
-group: H
+group: HKP
 wu: 20
 diff_limit: 10行
 sources: [shiji-kb]

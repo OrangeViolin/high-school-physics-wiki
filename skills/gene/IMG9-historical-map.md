@@ -1,6 +1,6 @@
 ---
 id: IMG9-historical-map
-group: G
+group: IMG
 wu: 15
 diff_limit: 3-4行 frontmatter + 1张图
 sources: [shiji-kb]

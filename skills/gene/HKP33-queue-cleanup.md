@@ -1,6 +1,6 @@
 ---
 id: HKP33-queue-cleanup
-group: H
+group: HKP
 wu: 30
 diff_limit: queue.md 若干行标记完成
 sources: [shiji-kb]

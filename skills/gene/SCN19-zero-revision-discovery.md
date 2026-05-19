@@ -1,6 +1,6 @@
 ---
 id: SCN19-zero-revision-discovery
-group: D
+group: SCN
 wu: 10
 diff_limit: 报告最多 20 行
 sources: [shiji-kb]

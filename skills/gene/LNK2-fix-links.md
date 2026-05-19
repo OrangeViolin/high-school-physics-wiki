@@ -1,6 +1,6 @@
 ---
 id: LNK2-fix-links
-group: C
+group: LNK
 wu: 10
 diff_limit: 5行
 sources: [shiji-kb]

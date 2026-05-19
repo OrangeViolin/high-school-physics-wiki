@@ -1,6 +1,6 @@
 ---
 id: QUO2-add-pn-citations
-group: B
+group: QUO
 wu: 15
 diff_limit: 8行
 sources: [shiji-kb]

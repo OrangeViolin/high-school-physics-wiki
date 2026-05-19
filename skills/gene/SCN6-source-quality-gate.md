@@ -1,6 +1,6 @@
 ---
 id: SCN6-source-quality-gate
-group: D
+group: SCN
 wu: 5
 diff_limit: 仅写 skip 黑名单，不写 wiki 页面
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: FIX21-formula-qa
-group: F
+group: FIX
 wu: 15
 diff_limit: 每章 20 行
 sources: [shiji-kb]

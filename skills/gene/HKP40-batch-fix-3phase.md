@@ -1,6 +1,6 @@
 ---
 id: HKP40-batch-fix-3phase
-group: H
+group: HKP
 wu: 20
 diff_limit: 每轮≤100处自动修复
 sources: [shiji-kb]

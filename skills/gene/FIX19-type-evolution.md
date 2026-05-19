@@ -1,6 +1,6 @@
 ---
 id: FIX19-type-evolution
-group: F
+group: FIX
 wu: 20
 diff_limit: 页面 type 字段批量修改
 sources: [three-body]

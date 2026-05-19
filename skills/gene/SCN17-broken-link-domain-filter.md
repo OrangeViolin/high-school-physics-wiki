@@ -1,6 +1,6 @@
 ---
 id: SCN17-broken-link-domain-filter
-group: D
+group: SCN
 wu: 15
 diff_limit: queue.md 10行
 sources: [shiji-kb]

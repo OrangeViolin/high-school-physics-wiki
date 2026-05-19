@@ -1,6 +1,6 @@
 ---
 id: QUO4-enrich-original-quote
-group: B
+group: QUO
 wu: 30
 diff_limit: 30行
 sources: [honglou]

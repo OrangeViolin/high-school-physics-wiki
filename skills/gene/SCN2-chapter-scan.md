@@ -1,6 +1,6 @@
 ---
 id: SCN2-chapter-scan
-group: D
+group: SCN
 wu: 120
 diff_limit: queue.md 若干行
 sources: [shiji-kb]

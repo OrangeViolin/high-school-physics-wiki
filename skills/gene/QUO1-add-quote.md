@@ -1,6 +1,6 @@
 ---
 id: QUO1-add-quote
-group: B
+group: QUO
 wu: 20
 diff_limit: 10行
 sources: [shiji-kb]

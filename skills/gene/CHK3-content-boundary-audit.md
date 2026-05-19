@@ -1,6 +1,6 @@
 ---
 id: CHK3-content-boundary-audit
-group: C
+group: CHK
 wu: 25
 diff_limit: 审计报告每页 5 行
 sources: [shiji-kb]

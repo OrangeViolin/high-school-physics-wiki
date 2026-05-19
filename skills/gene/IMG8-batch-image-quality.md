@@ -1,6 +1,6 @@
 ---
 id: IMG8-batch-image-quality
-group: I
+group: IMG
 wu: 15
 diff_limit: 每轮≤20 图
 sources: [shiji-kb]

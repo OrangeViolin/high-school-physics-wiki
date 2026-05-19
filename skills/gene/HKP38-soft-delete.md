@@ -1,6 +1,6 @@
 ---
 id: HKP38-soft-delete
-group: H
+group: HKP
 wu: 5
 diff_limit: 每次≤5页
 sources: [shiji-kb]

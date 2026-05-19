@@ -1,6 +1,6 @@
 ---
 id: NEW8-quote-page
-group: A
+group: NEW
 wu: 60
 diff_limit: 每页≤40行
 sources: [three-body]

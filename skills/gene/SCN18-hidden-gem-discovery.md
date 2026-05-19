@@ -1,6 +1,6 @@
 ---
 id: SCN18-hidden-gem-discovery
-group: D
+group: SCN
 wu: 20
 diff_limit: queue.md 10行
 sources: [three-body]

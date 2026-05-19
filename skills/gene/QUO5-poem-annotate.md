@@ -1,6 +1,6 @@
 ---
 id: QUO5-poem-annotate
-group: B
+group: QUO
 wu: 25
 diff_limit: 25行
 sources: [honglou]

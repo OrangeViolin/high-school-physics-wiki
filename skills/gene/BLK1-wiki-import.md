@@ -1,6 +1,6 @@
 ---
 id: BLK1-wiki-import
-group: E
+group: BLK
 wu: 50
 diff_limit: batch 5页
 sources: [honglou]

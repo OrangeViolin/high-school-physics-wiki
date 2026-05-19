@@ -1,6 +1,6 @@
 ---
 id: IMG3-add-war-map
-group: G
+group: IMG
 wu: 5
 diff_limit: 3-4行 frontmatter + 1张图
 sources: [shiji-kb]

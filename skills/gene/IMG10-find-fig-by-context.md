@@ -1,6 +1,6 @@
 ---
 id: IMG10-find-fig-by-context
-group: G
+group: IMG
 wu: 15
 diff_limit: "无（插图为外部资源引用，不改页面结构）"
 sources: [aima]

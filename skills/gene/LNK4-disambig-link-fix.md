@@ -1,6 +1,6 @@
 ---
 id: LNK4-disambig-link-fix
-group: C
+group: LNK
 wu: 15
 diff_limit: 每页≤5行
 sources: [shiji-kb]

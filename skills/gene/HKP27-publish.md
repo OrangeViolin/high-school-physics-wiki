@@ -1,6 +1,6 @@
 ---
 id: HKP27-publish
-group: H
+group: HKP
 wu: 20
 diff_limit: git commit
 sources: [shiji-kb]

@@ -1,6 +1,6 @@
 ---
 id: SCN16-cross-project-diff
-group: D
+group: SCN
 wu: 30
 diff_limit: 报告最多 50 行
 sources: [honglou]

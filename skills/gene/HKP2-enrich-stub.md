@@ -1,6 +1,6 @@
 ---
 id: HKP2-enrich-stub
-group: H
+group: HKP
 wu: 40
 diff_limit: 20行
 sources: [shiji-kb]

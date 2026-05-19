@@ -1,6 +1,6 @@
 ---
 id: SCN9-external-wiki-gap
-group: D
+group: SCN
 wu: 60
 diff_limit: queue.md ≤ 50行新增（一次性批量操作）
 sources: [three-body]
