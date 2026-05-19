@@ -28,7 +28,7 @@ L3 · 规则层   → 把错误沉淀为规则，防复发（RUL / MTD / FIX20�
 | [CHK2-reference-page-checklist](../CHK2-reference-page-checklist.md) | 15 | 参考文献词条升档前按8项核查特有质量维度 |
 | [CHK3-content-boundary-audit](../CHK3-content-boundary-audit.md) | 25 | 审计页面是否超出本wiki语料范围（书内/书外/洞察三分） |
 | [CHK4-exhaustive-coverage-verify](../CHK4-exhaustive-coverage-verify.md) | 20 | 枚举语料中所有该类实例，逐一核对是否建页 |
-| [CHK6-norm-check](../CHK6-norm-check.md) | 20 | 全量合规检查：文档结构(N1-N6) + 文字内容(C1-C8) 共14项 |
+| [CHK6-wiki-page-compliance](../CHK6-wiki-page-compliance.md) | 20 | 全量合规检查：文档结构(N1-N6) + 文字内容(C1-C8) 共14项 |
 | [CHK7-new-page-system-check](../CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验：渲染/PN插件/Infobox/wikilink/History/Recent 7项 |
 | [CHK8-citation-validity](../CHK8-citation-validity.md) | 25 | 引文五维合法性检查：PN格式/引文存在/归因正确/相关性/格式规范 |
 

@@ -464,7 +464,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 **新增基因（8 个）：**
 
-- [CHK5-norm-check.md](CHK5-norm-check.md)（memex）               （RFC-aima-0054 落地，文档规范合规检查）
+- [CHK5-wiki-page-compliance.md](CHK5-wiki-page-compliance.md)（memex）               （RFC-aima-0054 落地，文档规范合规检查）
 - [COR9-offline-citation-integrity.md](COR9-offline-citation-integrity.md)（shiji-kb） （离线引文真实性检测，blockquote 幻觉引文扫描）
 - [LNT13-annotation-symbol-cleanup.md](LNT13-annotation-symbol-cleanup.md)（shiji-kb） （KG 泄漏标注符号清理）
 - [QLT12-random-sample-diagnosis.md](QLT12-random-sample-diagnosis.md)（shiji-kb）   （随机抽样诊断，只写队列不修复）
@@ -484,31 +484,31 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ### 2026-05-18 · [memex] CHK 检查体系重构：CHK5 重写，新增 CHK6，新增 /comply skill
 
-**背景**：原 [CHK5-norm-check](CHK5-norm-check.md) 定位模糊，且只覆盖文档结构 6 项（无内容合规检查）。本次重构厘清两个方向的检查职责，同步建立 `/comply` skill 入口。
+**背景**：原 [CHK5-wiki-page-compliance](CHK5-wiki-page-compliance.md) 定位模糊，且只覆盖文档结构 6 项（无内容合规检查）。本次重构厘清两个方向的检查职责，同步建立 `/comply` skill 入口。
 
 **基因变更：**
 
-- **[CHK5-page-content-compliance.md](CHK5-page-content-compliance.md)**（重写，原 [CHK5-norm-check.md](CHK5-norm-check.md) 内容全部替换）：（memex）
+- **[CHK5-nonwiki-compliance.md](CHK5-nonwiki-compliance.md)**（重写，原 [CHK5-wiki-page-compliance.md](CHK5-wiki-page-compliance.md) 内容全部替换）：（memex）
   检查对象为**项目文档**（`CLAUDE.md`/`LAW.md`）和**基因文件**（`skills/gene/`）。
   D 组：D1 CLAUDE.md 必要节、D2 项目约定陈述完整性、D3 命名规约、D4 LAW.md 必要章节、D5 目录结构；
   G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
 
-- **[CHK6-norm-check.md](CHK6-norm-check.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。（memex）
+- **[CHK6-wiki-page-compliance.md](CHK6-wiki-page-compliance.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。（memex）
   N 组（文档结构 6 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符；
   C 组（文字内容 8 项）：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。
   覆盖 CONSTITUTION §1.5 §2.1 §3.2 §4 §5 §8 §9，共 14 项检查。
 
-- ~~CHK5-norm-check.md~~（旧文件）：已降级为废弃占位文件（`applicable: false`），后于 2026-05-18 由 commit `578ca14` 删除。（memex）
+- ~~CHK5-wiki-page-compliance.md~~（旧文件）：已降级为废弃占位文件（`applicable: false`），后于 2026-05-18 由 commit `578ca14` 删除。（memex）
 
 **Skill 变更：**
 
 - **新增 `.claude/skills/comply/SKILL.md`**：`/comply <文件路径>` 入口，调用 CHK6，对任意 wiki 页面执行 14 项全量合规检查，只报告不修改。（memex）
-- **停用 `.claude/skills/norm-check/SKILL.md`**：功能已被 CHK6 全量覆盖（CHK6 在原 N1–N6 基础上增加 C1–C8），skill 标记为 `disabled: true`。（memex）
+- **停用 `.claude/skills/wiki-page-compliance/SKILL.md`**：功能已被 CHK6 全量覆盖（CHK6 在原 N1–N6 基础上增加 C1–C8），skill 标记为 `disabled: true`。（memex）
 
 **同步更新**：
 - gene/README.md：CHK 前缀文件数 5→6，动作索引补录 CHK5/CHK6（memex）
 
-当前总量：**319 个**基因文件（含 2 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)/[CHK5-norm-check](CHK5-norm-check.md)；不含 README.md 和 CHANGELOG.md）。
+当前总量：**319 个**基因文件（含 2 个废弃文件 [FIX6-fix-emdash](FIX6-fix-emdash.md)/[CHK5-wiki-page-compliance](CHK5-wiki-page-compliance.md)；不含 README.md 和 CHANGELOG.md）。
 
 ### 2026-05-18 · [memex] EVV 进化前缀建立，新增 8 个（含迁移 1 个）
 
@@ -612,7 +612,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - 全库 330 个基因文件新增 `born:` frontmatter 字段（诞生日期来源：本 CHANGELOG）
 - 全库 89 个基因文件修正过时 `group:` 字段（单字母 → 三字母前缀）
 
-当前总量：**331 个**基因文件（其中 **329 个**活跃，**2 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)；CHK5-norm-check.md 已删除；不含 README.md 和 CHANGELOG.md）。
+当前总量：**331 个**基因文件（其中 **329 个**活跃，**2 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)；CHK5-wiki-page-compliance.md 已删除；不含 README.md 和 CHANGELOG.md）。
 
 ---
 

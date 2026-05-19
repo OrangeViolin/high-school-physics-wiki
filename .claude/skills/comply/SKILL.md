@@ -1,6 +1,6 @@
 ---
 name: comply
-description: 对任意 wiki 页面执行全量合规检查（CHK6-norm-check 基因）。文档结构：N1 PN格式、N2 wikilink形式、N3 frontmatter完整性、N4 label唯一性、N5 标题无wikilink、N6 YAML特殊字符；文字内容：C1 破折号滥用、C2 巨型段落、C3 AI链式表达、C4 无PN断言、C5 语义块空行、C6 引文格式、C7 标题wikilink、C8 截断wikilink。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
+description: 对任意 wiki 页面执行全量合规检查（CHK6-wiki-page-compliance 基因）。文档结构：N1 PN格式、N2 wikilink形式、N3 frontmatter完整性、N4 label唯一性、N5 标题无wikilink、N6 YAML特殊字符；文字内容：C1 破折号滥用、C2 巨型段落、C3 AI链式表达、C4 无PN断言、C5 语义块空行、C6 引文格式、C7 标题wikilink、C8 截断wikilink。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
 ---
 
 # /comply — 页面文字内容合规检查
@@ -14,7 +14,7 @@ description: 对任意 wiki 页面执行全量合规检查（CHK6-norm-check 基
 
 ## 概述
 
-按 `skills/gene/CHK5-page-content-compliance.md` 定义，对页面**正文文字**执行 8 项宪法合规检查。**只报告，不修改文件。**
+按 `skills/gene/CHK6-wiki-page-compliance.md` 定义，对 wiki 页面执行文档结构（N1–N6）和文字内容（C1–C8）共 14 项合规检查。**只报告，不修改文件。**
 
 ## 执行步骤
 

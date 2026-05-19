@@ -1,5 +1,6 @@
 ---
-id: CHK6-norm-check
+id: CHK6-wiki-page-compliance
+group: CHK
 wu: 20
 diff_limit: 仅报告，不修改文件
 scope: general
@@ -8,13 +9,13 @@ tags: [detect, audit, format, content, gate]
 born: 2026-05-18
 ---
 
-# CHK6 norm-check — Wiki 页面全量合规检查
+# CHK6 wiki-page-compliance — Wiki 页面全量合规检查
 
 **定义**：对任意 wiki 页面执行全量合规检查，涵盖**文档结构**（frontmatter、YAML、wikilink、PN 格式）和**文字内容**（写作风格禁令、引文格式、语义块规范）共 14 项，输出结构化报告。
 
 **调用形式**：`/comply <文件路径>` 或作为其他 skill 的内嵌步骤。
 
-**适用对象**：wiki 页面文件（`pages/` 目录下的 `.md` 文件）。项目文档和 gene 文件请使用 CHK5。
+**适用对象**：wiki 页面文件（`pages/` 目录下的 `.md` 文件）。项目文档、gene 文件、脚本等非 wiki 页面请使用 CHK5。
 
 **原则**：只报告，不修改文件。
 
@@ -322,7 +323,7 @@ grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || ec
 ## 输出格式
 
 ```
-norm-check: <文件路径>
+wiki-page-compliance: <文件路径>
 层级: L1 CONSTITUTION / L2 CLAUDE.md / L3 LAW.md
 
 【文档结构】
@@ -355,6 +356,6 @@ norm-check: <文件路径>
 | 工具 | 职责 |
 |------|------|
 | CHK1/CHK2 | 人物/参考页内容质量检查（节结构、内容深度） |
-| CHK5 | 项目文档和 gene 文件合规检查 |
-| CHK6（本基因） | wiki 页面全量合规检查（结构 + 内容，14 项） |
+| CHK5 | 非 wiki 页面合规检查（LAW、gene、脚本等） |
+| CHK6（本基因） | wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项） |
 | /comply skill | CHK6 的 Claude 入口 |
