@@ -1189,43 +1189,43 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
 
   ┌── 第 r1 轮 ───────────────────────────────────────────┐
   │  SCN27（R+=1）：从语料选 5 个 T 类实体，建 standard 页  │
-  │  写日志 logs/gene-express/*-SCN27-R{R}-{T}-r1.md      │
+  │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r1.md      │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
   ┌── EVV5 r1 ────────────────────────────────────────────┐
   │  R+=1：对本批 5 页质量评估，识别模板偏差，更新模板       │
-  │  写日志 logs/gene-express/*-EVV5-R{R}-{T}-r1-{发现}.md │
+  │  写日志 logs/gene-express/*-R{R}-EVV5-{T}-r1-{发现}.md │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
 
   ┌── 第 r2 轮 ───────────────────────────────────────────┐
   │  SCN27（R+=1）：再选 5 个 T 类实体（不同子领域），建页  │
   │  使用 EVV5 r1 更新后的模板                              │
-  │  写日志 logs/gene-express/*-SCN27-R{R}-{T}-r2.md      │
+  │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r2.md      │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
   ┌── EVV5 r2 ────────────────────────────────────────────┐
   │  R+=1：对比 r1，分析模板变更是否有效，继续迭代           │
-  │  写日志 logs/gene-express/*-EVV5-R{R}-{T}-r2-{发现}.md │
+  │  写日志 logs/gene-express/*-R{R}-EVV5-{T}-r2-{发现}.md │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
 
   ┌── 第 r3 轮 ───────────────────────────────────────────┐
   │  SCN27（R+=1）：再选 5 个 T 类实体（边缘/复杂案例），建页│
   │  使用 EVV5 r2 更新后的模板                              │
-  │  写日志 logs/gene-express/*-SCN27-R{R}-{T}-r3.md      │
+  │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r3.md      │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
   ┌── EVV5 r3 ────────────────────────────────────────────┐
   │  R+=1：第三轮反思，重点检查模板是否趋于收敛              │
-  │  写日志 logs/gene-express/*-EVV5-R{R}-{T}-r3-{发现}.md │
+  │  写日志 logs/gene-express/*-R{R}-EVV5-{T}-r3-{发现}.md │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
 
   ┌── EVV6 元反思 ─────────────────────────────────────────┐
   │  R+=1：读取三份 EVV5 日志，横向分析，最终定稿模板         │
   │  判断模板收敛状态（converged/partial/needs-work）        │
-  │  写日志 logs/gene-express/*-EVV6-R{R}-{T}-{状态}.md    │
+  │  写日志 logs/gene-express/*-R{R}-EVV6-{T}-{状态}.md    │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
               → 进入下一个类型（重复上述流程）
@@ -1261,85 +1261,77 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
 **前置条件**：所有类型的 EVV6 均已完成（8-B 全部通过）。  
 **目标**：将 Pilot 阶段建立的所有词条页面，在全部章节中建立 wikilink，使章节正文与词条互相导航。
 
-> **为何不纯用脚本**：字面匹配会产生大量错误链接——单词内部匹配、前缀/后缀误伤、同名不同义、语境下无意义的数字或缩写。本步骤要求对每处候选匹配进行语义反思，脚本只负责发现候选，判断和决策由 LLM 执行。
+> **为何不纯用脚本**：字面匹配会产生大量错误链接——单词内部匹配、前缀/后缀误伤、同名不同义。本步骤脚本只负责发现候选，语义判断和决策由 LLM 逐条执行。
 
-#### 8-C-1 构建候选匹配列表
-
-用脚本对全部章节页面做字面扫描，生成候选列表，**不直接写入文件**：
+#### 8-C-1 先跑 dry-run 确认候选
 
 ```bash
-# 收集所有 pilot 页面的 id、label、aliases
-python3 "$MEMEX_ROOT/wiki/scripts/collect_pilot_slugs.py" docs/wiki/pages/ \
-  --output /tmp/pilot_entities.json
+# 预览：不写文件，打印各章将新增的链接
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py" --dry-run
 
-# 对全部章节扫描字面出现，输出候选列表
-python3 "$MEMEX_ROOT/wiki/scripts/scan_wikilink_candidates.py" \
-  --entities /tmp/pilot_entities.json \
-  --pages-dir docs/wiki/pages/ \
-  --type chapter \
-  --output /tmp/wikify_candidates.jsonl
+# 只处理某一章（调试用）
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py" \
+  --chapter ch01-introduction --dry-run
 ```
 
-每行候选格式：
-```json
-{"chapter": "ch01-xxx", "slug": "target-slug", "label": "目标词条名",
- "match_text": "实际匹配文字", "context": "...前后各 60 字符...",
- "line": 42, "already_linked": false}
-```
+脚本（`$MEMEX_ROOT/wiki/scripts/wikify_chapters.py`）：
+- 读 `pages.json` 构建别名表，最长匹配优先
+- 英文词：检查单词边界（防 `net` 匹配 `network`）
+- 中文词：检查叠词（防 `黑洞` 匹配 `黑洞洞`）、跳过纯 ASCII alias
+- 跳过标题行、代码块、引文行（`>`）、脚注行（`<sup>`）
+- 幂等：已有 `[[...]]` 的实体不重复链接
 
 #### 8-C-2 逐章语义审查（核心步骤）
 
-按章节顺序，对每章的候选匹配逐条进行语义反思。**每处候选必须经过以下判断，不可批量跳过**：
+对 dry-run 输出逐章审查，**不可批量跳过**：
 
 **判断清单**：
 
 | 问题 | 说明 | 典型误判 |
 |------|------|---------|
-| 是否完整词项？ | 匹配文字是否为完整的名词/专名，未截断词素 | `"神经"` 匹配到 `"神经网络"` 中间；`"search"` 出现在 `"research"` 内 |
-| 前缀/后缀是否误伤？ | 匹配文字前后是否有紧贴的字符使其成为另一个词的一部分 | `"turing"` 匹配到 `"turing-complete"` 中的前半 |
-| 语境义是否一致？ | 此处的"该词"是否确实指向目标词条代表的概念，而非同名不同义用法 | `"agent"` 在"literary agent"语境下不应链到 AI Agent 词条 |
-| 是否已有上下文链？ | 同一章节同一词条是否已在前文链过？原则：每章只链第一次 | 重复链接降低可读性 |
-| 是否宜链？ | 是否在标题、代码块、引文块、脚注内？这些位置通常不宜加链 | 标题内的实体一般不链 |
+| 是否完整词项？ | 匹配未截断词素 | `"search"` 在 `"research"` 内；`"神经"` 在 `"神经网络"` 中 |
+| 前缀/后缀是否误伤？ | 前后字符是否使其成为另一词的一部分 | `"Turing"` 在 `"Turing-complete"` 中；`"net"` 在 `"network"` 中 |
+| 语境义是否一致？ | 此处是否确实指向目标词条的概念 | `"agent"` 在 `"literary agent"` 语境下不应链到 AI Agent |
+| 是否已有上下文链？ | 同章同词条是否已在前文链过（每章只链第一次） | 重复链接降低可读性 |
+| 是否宜链？ | 是否在标题、代码块、引文块、脚注内 | 标题内实体通常不链 |
 
-**每章处理流程**：
-
-1. 读取本章全文 + 本章所有候选条目
-2. 对每条候选，依次回答判断清单 5 个问题
-3. 输出决策：`accept`（加链）/ `reject`（理由）/ `defer`（存疑，留给 butler 后续处理）
-4. 将 `accept` 的候选写入补丁文件 `/tmp/wikify_patch_{chapter}.jsonl`
-5. 打印本章处理摘要到屏幕：
+每章审查结束后打印摘要到屏幕：
 
 ```
 ── ch01-introduction ──
 候选 12 条 → accept 7 / reject 4 / defer 1
-  reject: "learning"×2（语境为"machine learning"整体，不单独链）
-  reject: "Ada"×1（指人名 Ada Lovelace，但此处指编程语言 Ada）
-  defer:  "agent"×1（上下文含混，建议 butler 复查）
+  reject: "learning"×2（属于 "machine learning" 整体词组，不单独链）
+  reject: "Ada"×1（此处指编程语言 Ada，非 Ada Lovelace）
+  defer:  "agent"×1（上下文含混，入队待 butler 复查）
 ```
 
-#### 8-C-3 批量应用补丁
+#### 8-C-3 应用链接
 
-所有章节审查完毕后，统一应用补丁：
+审查通过后正式写入：
 
 ```bash
-python3 "$MEMEX_ROOT/wiki/scripts/apply_wikilink_patch.py" \
-  --patches-dir /tmp/ \
-  --pages-dir docs/wiki/pages/ \
-  --dry-run   # 先预览，确认无误后去掉 --dry-run
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py"
 ```
 
-`apply_wikilink_patch.py` 规则：
-- 每章只链同一词条的**第一次出现**（已是 wikilink 的跳过）
-- 不修改标题行、代码块、引文块（`>` 行）、脚注行
-- 中文使用 `[[id]]` 形式，英文使用 `[[label]]` 形式（按 `WIKI_LANG` 决定）
+如有 reject/defer 的候选，在审查时已确认脚本不会误写（脚本是全量跑、按规则自动过滤）。若 dry-run 发现脚本仍会写入某个应 reject 的词条，需先把该词条加入 `local/wikify_deny.txt`（每行一个 alias/label），脚本读取后跳过：
+
+```bash
+# local/wikify_deny.txt 示例（每行一个不应自动链接的词）
+learning
+goal
+state
+Ada
+```
+
+`defer` 的候选（语境含混、暂不确定）追加到 `logs/butler/queue.md` P2 节，由 butler 后续处理。
 
 #### 8-C-4 渲染验证与提交
 
-- [ ] `./wiki-daemon.sh start`，随机抽查 3–5 个章节，确认链接可点击跳转、无误链
-- [ ] 检查 `defer` 条目（已汇总到 `logs/butler/queue.md` P2 节，等待 butler 复查）
+- [ ] `./wiki-daemon.sh start`，随机抽查 3–5 个章节，链接可点击跳转，无误链
+- [ ] `defer` 条目已追加到 `logs/butler/queue.md` P2 节
 - [ ] 写入处理日志 `logs/gene-express/YYYY-MM-DD-8C-wikify-summary.md`：
   - 总候选数、accept/reject/defer 分布
-  - 典型 reject 理由归类（供 butler 后续 wikify 参考）
+  - 典型 reject 理由归类
 - [ ] commit：`wikify: Phase 8-C — link pilot pages in all chapters ({N} links added)`
 
 ---
@@ -1363,6 +1355,57 @@ git add wiki/public/backlinks.json
 
 ---
 
+### 8-E 首页建设（APP5）
+
+**前置条件**：8-D backlinks 重建完成，pilot 词条已可正常渲染。
+
+调用 **APP5**（[homepage-featured-curation]($MEMEX_ROOT/skills/gene/APP5-homepage-featured-curation.md)）建设首页。执行前先向用户确认两项决策，**默认均为最简选项，用户直接回车即可跳过**。
+
+#### 决策 1 — 首页展示策略
+
+```
+首页展示策略（默认 0：无区块，空白展示）：
+  [0] 不分区块，不设精选（home.js 保持 HOME_SECTIONS/CORE_FEATURED 为空）← 默认
+  [1] 分区块：按词条类型分区展示（HOME_SECTIONS，每类自动计算 limit）
+  [2] 精选列表：手动维护 CORE_FEATURED 精选词条卡片
+  [3] 分区块 + 精选：[1] 与 [2] 组合
+请输入选项编号（直接回车 = 选 0）：
+```
+
+#### 决策 2 — 词条卡片是否显示图片
+
+```
+词条卡片图片（默认 0：无图，纯文字卡片）：
+  [0] 无图 ← 默认
+  [1] 有图：对已有图片文件的词条加 image: 字段，首页卡片显示缩略图
+请输入选项编号（直接回车 = 选 0）：
+```
+
+> 图片来源为 Phase 3-B 提取到 `docs/wiki/images/` 的章节插图，或用户另行准备的图片。选 [1] 时，APP5 仅为文件名可匹配到 pilot slug 的词条加 `image:` 字段，无对应图片的词条不强制补图。
+
+#### 执行逻辑
+
+| 策略 | APP5 执行内容 |
+|------|-------------|
+| 0（默认） | 确认 `home.js` 空数组，重建注册表验证首页不报错即可 |
+| 1 | 机制 B：配置 `HOME_SECTIONS`，limit = max(3, pilot 该类型页数 ÷ 2) |
+| 2 | 机制 A：从 pilot 词条中挑选 quality ≥ standard 条目填入 `CORE_FEATURED` |
+| 3 | 先配置 `HOME_SECTIONS`，再配置 `CORE_FEATURED` |
+| 有图 | 扫描 `docs/wiki/images/`，匹配 pilot slug，写入 `image:` frontmatter 字段 |
+
+```bash
+# 执行后重建注册表并本地验证
+python3 wiki/scripts/build_registry.py
+# ./wiki-daemon.sh start → 打开首页确认展示正常
+```
+
+- [ ] 用户已确认展示策略和图片选项（或接受默认）
+- [ ] `local/config/home.js` 按选择配置完毕
+- [ ] 本地首页渲染正常，无空白区块或报错
+- [ ] commit：`feat: Phase 8-E homepage setup via APP5`
+
+---
+
 ### 完成条件
 
 - [ ] **8-A**：CHK7 全部通过（7 项），试建页无遗留阻塞问题
@@ -1371,6 +1414,7 @@ git add wiki/public/backlinks.json
 - [ ] 所有类型模板已定稿（EVV6 状态为 converged 或 partial）
 - [ ] **8-C**：全章节 Wikify 完成，处理日志已写入，defer 条目已入队
 - [ ] **8-D**：backlinks 索引已重建，词条页面"引用此页"区块正常显示
+- [ ] **8-E**：首页已通过 APP5 配置，本地渲染正常
 - [ ] 首页各分区能展示对应类型词条，渲染无报错
 - [ ] 发现的工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列
 - [ ] 回填修订历史：
@@ -1398,6 +1442,22 @@ git add wiki/public/backlinks.json
 - Phase 8 各轮 CHK7 日志中记录的失败项和修复记录
 - `logs/butler/housekeeping_queue.md` 中在 Phase 8 期间积累的内务条目
 
+此外，**必须读取每个类型最终的 EVV6 日志**，提取各类型的核心 pilot 结论，并在所有类型读完后做一次跨类型横向归纳：
+
+```
+每个 EVV6 日志需提取：
+  · 类型名
+  · 全局均分（三轮平均）
+  · 模板最重要改动 1–2 条（结构性的，不是措辞调整）
+  · 最典型遗留问题（若有；无则写"无"）
+
+读完全部类型后，横向归纳（写入 9-D boot_summary.md §Pilot 信息组织核心洞察）：
+  · 跨类型共同收敛的结构规律
+  · 最频繁被调整的内容维度
+  · 类型间共性与最大差异点
+  · 对 butler 日常建页最重要的 1–3 条启示
+```
+
 输出汇总表（打印到屏幕）：
 
 ```
@@ -1407,6 +1467,11 @@ RFC 汇总（共 N 个）：
   · [proposed]     rfc-XXXX-slug — 一句话描述
   · [implemented]  rfc-XXXX-slug — 一句话描述
   · [rejected]     rfc-XXXX-slug — 一句话描述
+
+EVV Pilot 类型汇总：
+  · {type}  均分 {N}/100  主要变更：{1句}  遗留：{若有}
+  · {type}  均分 {N}/100  主要变更：{1句}  遗留：无
+  （每种类型一行，顺序按 Phase 8 执行顺序）
 
 EVV5/EVV6 遗留问题（共 N 条）：
   · {类型} {轮次}：{问题描述}
@@ -1483,6 +1548,8 @@ phases: 0–8
 
 ## RFC 清单
 
+> 所有在 boot 期间提交的 RFC 均须逐条列入（含 proposed / implemented / rejected），不可遗漏。
+
 | 编号 | slug | status | 目标文件 | 一句话描述 |
 |------|------|--------|---------|-----------|
 | NNNN | slug | proposed/implemented/rejected | {文件} | {描述} |
@@ -1507,9 +1574,42 @@ phases: 0–8
 |------|---------|------|
 | {文件} | {描述} | RFC NNNN / housekeeping / 无需处理 |
 
+## EVV Pilot 类型汇总
+
+按 Phase 8 执行顺序，每种类型一行：
+
+| 类型 | 全局均分 | 模板主要改动（1–2条结构性变更） | 遗留问题 |
+|------|---------|-------------------------------|---------|
+| {type} | {N}/100 | {改动1}；{改动2} | {若有} / 无 |
+
+> 数据来源：各类型 EVV6 日志（`logs/gene-express/YYYY-MM-DD-R{N}-EVV6-{type}-final.md`）
+
+## Pilot 信息组织核心洞察
+
+> 本节不是类型逐一罗列，而是跨类型横向归纳：整个 Pilot 过程对"如何组织一个 wiki 词条"形成了哪些带有普遍性的发现？用 2–4 段文字 + bullet 列表表达。
+
+{写法示例（执行时替换为真实内容）}：
+
+经过 {N} 种类型、{M} 轮 Pilot，本次 boot 在信息组织层面形成以下核心认知：
+
+**结构稳定性**
+- {跨类型共同收敛的结构规律，如"Related 节密度 ≥5 是质量分水岭"}
+- {模板迭代中最频繁出现的调整方向}
+
+**类型间共性与差异**
+- {哪些类型的模板最相近，说明什么}
+- {哪些类型需要最多定制，原因是什么}
+
+**最易忽略的内容维度**
+- {EVV5 跨类型最常被扣分的节/字段}
+- {butler 建页时最需要主动补充的部分}
+
+**对 butler 建页的启示**
+- {1–3 条对日常建页最有价值的操作建议}
+
 ## EVV5/EVV6 遗留问题
 
-- {类型} {轮次}：{问题描述}
+- {类型} {轮次}：{问题描述}（无则写"本次 Pilot 无遗留问题"）
 
 ## Butler 实例命名
 
@@ -1538,19 +1638,33 @@ bash wiki/scripts/skill_commit.sh "docs: boot summary for Phase 9 — <wiki-name
 所有 RFC 提交完毕、`boot_summary.md` 保存后，将以下内容打印到屏幕：
 
 ```
-╔══════════════════════════════════════════════════════╗
-║          Boot 完成 — Wiki 建设正式启动！              ║
-╠══════════════════════════════════════════════════════╣
-║  Phase 0–8 全部完成                                   ║
-║  · 已导入章节：N 个                                   ║
-║  · PN 赋号：N 段                                      ║
-║  · Pilot 页面：N 个（M 种类型）                       ║
-║  · 提交 RFC：N 个                                     ║
-╠══════════════════════════════════════════════════════╣
-║  下一步：进入 butler 日常建设循环                      ║
-║  /butler --instance <name> --focus <focus>            ║
-╚══════════════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════╗
+║            Boot 完成 — Wiki 建设正式启动！                    ║
+╠══════════════════════════════════════════════════════════════╣
+║  构建统计                                                     ║
+║  · 导入章节：{N} 个  PN 赋号：{N} 段                         ║
+║  · Pilot 页面：{N} 个（{M} 种类型）  Wikify 链接：{N} 个     ║
+╠══════════════════════════════════════════════════════════════╣
+║  EVV Pilot 类型汇总                                           ║
+║  {type}  {N}/100  {模板主要改动1句}                           ║
+║  {type}  {N}/100  {模板主要改动1句}                           ║
+║  （每种类型一行，按执行顺序列全）                              ║
+╠══════════════════════════════════════════════════════════════╣
+║  复盘摘要                                                     ║
+║  · 发现问题：{N} 个  已提交 RFC：{N} 个  遗留：{N} 个        ║
+║  · 最高分类型：{type} {N}/100  最需改进：{type} {N}/100      ║
+║  · 本次 boot 最重要经验：{1 句话}                             ║
+╠══════════════════════════════════════════════════════════════╣
+║  RFC 清单（本次提交，逐条列全）                                ║
+║  · [{status}] RFC-{wiki}-{NNNN} — {slug} — {一句话描述}      ║
+║  （若无 RFC 写：无）                                           ║
+╠══════════════════════════════════════════════════════════════╣
+║  下一步：进入 butler 日常建设循环                              ║
+║  /butler --instance <name> --focus <focus>                   ║
+╚══════════════════════════════════════════════════════════════╝
 ```
+
+> `{}` 内的占位符均取自 9-A 汇总表与 `boot_summary.md` 中的数据，逐项填入真实值再打印。
 
 ### 9-F Butler 实例命名（可选）
 
