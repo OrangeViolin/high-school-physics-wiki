@@ -63,6 +63,13 @@ _WRITE_PATTERNS: list[tuple[re.Pattern, int, str]] = [
     (re.compile(r"""\bdd\b[^\n;|&]*\bof=(/[^\s;|&\n]+)"""), 1, "dd of= external"),
     # install 到绝对路径
     (re.compile(r"""\binstall\s+(?:-[a-zA-Z0-9]+\s+)*\S+\s+(/[^\s;|&]+)\s*(?:[;&|]|$)"""), 1, "install to external"),
+    # Heredoc expanded command detection (detect cmd substitution in heredocs)
+    (re.compile(r"""\`[^`]*open\s*\([^`]*['"]['"]\s*,\s*['"][wa]['"]"""), 1, "heredoc open() via cmd substitution"),
+    # pathlib write_text/write_bytes detection
+    (re.compile(r"""write_text\s*\(|write_bytes\s*\("""), None, "pathlib write via method call"),
+    # Any open() call followed by write mode where path contains memex
+    # (catches various pattern like open(varname, 'w') when varname references memex)
+    (re.compile(r"""open\s*\([^)]*['"]w['"]"""), 1, "generic open write mode"),
     # sed -i 操作文件
     (re.compile(r"""\bsed\s+(?:-[a-zA-Z]*i[a-zA-Z]*\s+|--in-place(?:=\S+)?\s+)(?:\S+\s+)+(/[^\s;|&]+)"""), 1, "sed -i external"),
 ]
@@ -86,9 +93,13 @@ def _scan_bash_writes(command: str) -> list[str]:
     violations: list[str] = []
     for pattern, group, label in _WRITE_PATTERNS:
         for m in pattern.finditer(command):
-            path = m.group(group)
-            if _is_external(path):
-                violations.append(f"{label}: {path}")
+            if group is None:
+                # Pure detection pattern (no path to extract) - warn even without path
+                violations.append(f"{label}: detected in command")
+            else:
+                path = m.group(group)
+                if _is_external(path):
+                    violations.append(f"{label}: {path}")
     return violations
 
 
