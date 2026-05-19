@@ -4,7 +4,7 @@
 
 文件命名遵循前缀分类约定：同类规范共享前缀，便于快速定位。
 
-共 33 篇（meta×3 · sys×4 · data×7 · content×4 · quality×4 · workflow×9 · migration×1），更新于 2026-05-17。
+共 35 篇（meta×3 · sys×4 · data×7 · content×4 · quality×4 · semantic×2 · workflow×9 · migration×1），更新于 2026-05-19。
 
 ---
 
@@ -47,6 +47,13 @@
 | [content-annotation.md](content-annotation.md) | 古籍实体标注系统：符号类型、消歧语法、符号分离原则 |
 | [content-domain.md](content-domain.md) | 多领域适配指南：不变层/适配层、成本估算 |
 | [content-i18n.md](content-i18n.md) | 国际化指南：插件 i18n 规范 |
+
+### `semantic-` 语义系统
+
+| 文件 | 说明 |
+|------|------|
+| [semantic-wikilink.md](semantic-wikilink.md) | `[[relation::target]]` 语义链接：语法规则、渲染行为、关系命名约定 |
+| [semantic-query.md](semantic-query.md) | `::: query` 块：过滤参数、显示模式（count/list/table/group_by）、配置要点 |
 
 ### `quality-` 质量标准与写作规范
 
