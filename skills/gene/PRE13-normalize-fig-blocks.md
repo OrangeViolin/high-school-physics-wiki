@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: RFC-aima-0004；Pandoc 用 {.fig-num} 标记图注，需转为 :::image 语义块以携带结构化元数据（图号、标题）；2026-05 提炼
 tags: []
-born: 2026-05-17
+born: 2026-05-15
 ---
 
 # PRE13 normalize-fig-blocks — 图注语义块规范化

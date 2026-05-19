@@ -8,7 +8,7 @@ applicable: true
 priority: C-P1
 scope: general
 tags: [detect, audit, scan]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # CHK4 exhaustive-coverage-verify — 穷举覆盖验证

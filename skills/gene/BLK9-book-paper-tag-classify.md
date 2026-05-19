@@ -8,7 +8,7 @@ scope: academic-text
 applicable: true
 origin: ai-history wiki 为type=reference词条批量分类书籍/论文标签，按citation_type字段推断，用于前端过滤和统计；2026-05 实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # BLK9 book-paper-tag-classify — 参考文献书/论文标签批量分类

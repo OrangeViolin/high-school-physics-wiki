@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: ai-history wiki 从corpus/人工智能简史3版定.md提取内嵌人物肖像（OCR后图片路径），注入对应person词条frontmatter；2026-05 实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # IMG6 extract-corpus-portrait — 从书稿提取人物肖像注入

@@ -5,7 +5,7 @@ wu: 50
 scope: general
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # KLG5: 表格数据反思迭代提取

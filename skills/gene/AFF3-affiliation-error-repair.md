@@ -8,7 +8,7 @@ scope: academic-text
 applicable: true
 origin: ai-history wiki fix_affiliations.py识别并修复四类affiliation字段系统性错误（Intel子串/CSV格式/作者混淆/期刊错标）；第4批71处修复；2026-05 实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # AFF3 affiliation-error-repair — affiliation 字段错误模式修复

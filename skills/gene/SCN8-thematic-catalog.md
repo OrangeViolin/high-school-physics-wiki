@@ -8,7 +8,7 @@ applicable: true
 origin: three-body 对话记录分析，2026-05（broken link 耗尽后的主题分组扫描经验）
 scope: general
 tags: [discover, scan]
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # D8 thematic-catalog — 主题分组语义扫描

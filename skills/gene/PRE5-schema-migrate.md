@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb logs/reflection/2026-03-20_batch_review_108_112_summary.md（旧格式⟦◈X⟧→〖[X〗的系统性迁移），CHANGELOG 2026-04-20（v2.5符号体系升级），2026-05
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # PRE5 schema-migrate — Schema 版本迁移

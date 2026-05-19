@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: ai-history wiki/scripts/lint_partial_wikilinks.py，检测 wikilink 拆分英文单词的问题。2026-05 移植
 tags: [detect, fix, wikilink]
-born: 2026-05-17
+born: 2026-05-16
 ---
 
 # LNT9 partial-wikilink-lint — 英文单词内部 wikilink 检查

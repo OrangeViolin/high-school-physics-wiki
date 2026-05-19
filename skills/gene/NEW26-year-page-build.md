@@ -41,7 +41,7 @@ description: 1956年，达特茅斯会议召开，人工智能领域正式确立
 
 ::: query
 type: person
-born: 1956
+born: 2026-05-12
 display: table
 fields: [label, aliases, nationality, field]
 :::
@@ -127,7 +127,7 @@ description: {year}年AI历史年度进展。
 
 ::: query
 type: person
-born: {year}
+born: 2026-05-12
 display: table
 fields: [label, aliases, nationality, field]
 :::

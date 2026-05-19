@@ -8,7 +8,7 @@ scope: classical-chinese
 applicable: true
 origin: tongjian wiki 中同名跨朝代人物（如"王建"有战国齐王建和五代前蜀王建）的消歧义规程；通过后缀命名+行内消歧注双重机制区分；2026-05 实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # NEW19 homonym-disambig — 历史人物同名消歧义规程

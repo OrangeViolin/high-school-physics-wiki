@@ -8,7 +8,7 @@ scope: general
 applicable: false
 origin: shiji-kb 对话记录分析，2026-05（侯国页355页批量建页经验）
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # E5 batch-from-datasource — 结构化数据源批量建页

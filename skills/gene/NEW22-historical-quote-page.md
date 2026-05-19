@@ -6,7 +6,7 @@ diff_limit: 每轮≤5个名句词条
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
-born: 2026-05-17
+born: 2026-05-12
 origin: tongjian wiki 为《资治通鉴》中传世名句（以人为镜/宁为鸡口/疾风知劲草等）建立 type=名句 独立词条，强调史书原文PN定位和历史说话背景；区别于 NEW8-quote-page（文学/科幻金句）；2026-05 实践
 ---
 

@@ -591,13 +591,26 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ---
 
-### 2026-05-19 · [memex] 新增 LNK19 backlinks-rebuild
+### 2026-05-19 · [memex] pn-source 体系落地 + 新增 6 个（含 1 个更名）
 
-新增 **LNK19-backlinks-rebuild**：封装 `build_backlinks.py` 为标准原子基因，补齐 LNK 系列中缺失的索引维护环节。此前 `backlinks.json` 仅作为数据源被其他基因读取（FLD5、HKP34、HKP38 等），无专属基因负责重建。
+**RFC-memex-0015 落地**：`data/pn-source.json` 成为 PN 检索唯一权威来源，所有涉及 PN 查找的脚本（`corpus_search.py`、`pn_verify.py`、`build_page_map.py`）全面迁移；新增 `build_pn_source.py` 脚本并封装为基因 PRE20。
 
-**新增基因（1 个）：**
+**更名（1 个）：**
 
-- [LNK19-backlinks-rebuild.md](LNK19-backlinks-rebuild.md)（memex）  （运行 `wiki/scripts/build_backlinks.py` 重建 `docs/wiki/backlinks.json` 反向链接索引；触发场景：新增/删除页面、批量改链、pages.json 重建后）
+- [APP5-homepage-featured-curation.md](APP5-homepage-featured-curation.md)（shiji-kb）  （原 HKP61，首页精选卡片管理；迁入 APP 前缀）
 
-当前总量：**327 个**活跃基因文件（含 3 个废弃文件；不含 README.md 和 CHANGELOG.md）。
+**新增基因（5 个）：**
+
+- [CHK8-citation-validity.md](CHK8-citation-validity.md)（memex）  （引用合法性核验：PN 格式、章节存在性、引文内容匹配、句子完整性、主题词相关性五维检查；EVV5 Step 2.5 批量调用或独立使用）
+- [IMG10-find-fig-by-context.md](IMG10-find-fig-by-context.md)（aima）  （基于图注+上下文从 chapter 文件寻找配图；RFC-memex-0014 落地）
+- [LNK19-backlinks-rebuild.md](LNK19-backlinks-rebuild.md)（memex）  （封装 `build_backlinks.py` 重建 `docs/wiki/backlinks.json`；触发场景：新增/删除页面、批量改链）
+- [PRE19-epub-to-txt.md](PRE19-epub-to-txt.md)（aima）  （epub 源文件 spine 顺序提取为 `corpus/raw.txt`，epub 专用入口，替代 PRE17 PDF 流程）
+- [PRE20-build-pn-source.md](PRE20-build-pn-source.md)（memex）  （构建 `data/pn-source.json` PN 统一检索源；PRE7 完成后执行，所有 PN 工具的下游依赖）
+
+**结构性变更：**
+
+- 全库 330 个基因文件新增 `born:` frontmatter 字段（诞生日期来源：本 CHANGELOG）
+- 全库 89 个基因文件修正过时 `group:` 字段（单字母 → 三字母前缀）
+
+当前总量：**331 个**活跃基因文件（含 3 个废弃文件；不含 README.md 和 CHANGELOG.md）。
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |

@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: tongjian wiki backfill_recent.py批量为历史修改记录添加 recent/history 修订条目；解决早期词条缺失修订历史的问题；2026-05 实践
 tags: [fix, history, recent, batch]
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # FIX12 backfill-revision-history — 批量回填修订历史

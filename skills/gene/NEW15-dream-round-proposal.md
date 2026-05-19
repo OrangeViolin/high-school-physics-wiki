@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: three-body Butler设计中的"梦境轮次"机制——每3次W5反思后，Butler回顾反思日志，发现重复困难并提案新基因；是Butler自我进化的核心路径；2026-04 实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # NEW15 dream-round-proposal — 梦境轮次：基因自提案

@@ -8,7 +8,7 @@ scope: general
 applicable: true
 priority: H-P2
 tags: []
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # HKP20 list-update — 列表页同步更新

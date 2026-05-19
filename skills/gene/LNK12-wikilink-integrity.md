@@ -6,7 +6,7 @@ priority: H-P2
 scope: general
 sources: [shiji-kb]
 tags: [detect, fix, wikilink]
-born: 2026-05-17
+born: 2026-05-11
 ---
 
 # LNK12 wikilink-integrity — 单词内部 wikilink 检测与修复

@@ -8,7 +8,7 @@ applicable: true
 priority: F-P1
 scope: general
 tags: [evolve, detect, fix, entity]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # FIX19 type-evolution — 类型体系演进式治理

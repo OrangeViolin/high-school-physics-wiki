@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb SKILL_10c1 禁止命令清单——史记标注项目运行中积累的 Git/文件操作安全规则；2026-05 移植
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # SAF1 project-safety-settings — 新项目安全配置

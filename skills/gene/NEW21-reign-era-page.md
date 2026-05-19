@@ -6,7 +6,7 @@ diff_limit: 每轮≤10个年号词条
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
-born: 2026-05-17
+born: 2026-05-12
 origin: tongjian wiki 为历朝重要年号（贞观/开元/元鼎等）建立独立词条，含起讫年份、所属帝王、年号含义及标志性大事；逐步扩展为 type=年号 专属类型；2026-05 实践
 ---
 

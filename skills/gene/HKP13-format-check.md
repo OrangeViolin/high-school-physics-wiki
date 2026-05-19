@@ -8,7 +8,7 @@ applicable: true
 priority: H-P1
 scope: general
 tags: [fix, format]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # HKP13 format-check — 基础格式修复

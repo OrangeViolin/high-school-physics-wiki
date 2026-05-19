@@ -5,7 +5,7 @@ wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # STC6: 表格维度语义分析

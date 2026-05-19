@@ -7,7 +7,7 @@ applicable: false
 scope: classical-chinese
 origin: shiji-kb 史记实体按类型多轮反思纠错（2026-04，v2.6+），地名/官职/人名/邦国四类型完成，R2未分类驱动+R7白名单审计+L1-L5分层诊断；人名未分类2642→0（清零）；2026-05 提炼
 tags: [evolve, detect, fix, entity, audit]
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # CRR4 type-internal-multround-reflection — 按类型多轮反思纠错

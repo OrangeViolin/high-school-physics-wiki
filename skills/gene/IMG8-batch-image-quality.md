@@ -8,7 +8,7 @@ scope: general
 applicable: true
 priority: I-P2
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # IMG8 batch-image-quality — 批量插图质量修复

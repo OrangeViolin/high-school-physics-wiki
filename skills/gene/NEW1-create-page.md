@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: [template, type-system]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # NEW1 create-page — 新建页面

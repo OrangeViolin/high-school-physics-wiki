@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: RFC-aima-0005；Pandoc 生成 grid table（markdown-it 无法渲染），且所有表格缺少语义容器；2026-05 提炼
 tags: []
-born: 2026-05-17
+born: 2026-05-15
 ---
 
 # PRE14 normalize-table-blocks — 表格语义块规范化

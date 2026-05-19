@@ -8,7 +8,7 @@ applicable: true
 scope: general
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-11
 ---
 
 # PRE2 split-long-paragraph — 超长段落语义拆分

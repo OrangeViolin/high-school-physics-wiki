@@ -8,7 +8,7 @@ scope: literary-fiction
 applicable: true
 priority: Q-P1
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # QUO19 genre-deep-annotation — 特殊文体深度解析

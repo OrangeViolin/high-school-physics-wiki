@@ -8,7 +8,7 @@ scope: classical-chinese
 applicable: true
 origin: shiji-kb lint_zan_format.py + lint_zan_in_chapters.py + lint_heading_numbers.py + lint_section_position.py 四合一，2026-05 移植
 tags: [detect, lint, format]
-born: 2026-05-17
+born: 2026-05-16
 ---
 
 # LNT8 classical-format-lint — 古籍格式专项检查

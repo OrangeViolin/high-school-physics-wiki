@@ -5,7 +5,7 @@ wu: 30
 scope: general
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # KLG3: Token成本优化

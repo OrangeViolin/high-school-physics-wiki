@@ -5,7 +5,7 @@ wu: 60
 diff_limit: 每页≤50行
 sources: [honglou]
 applicable: true
-born: 2026-05-17
+born: 2026-05-12
 origin: honglou 对话记录分析，2026-05（历史诗人/外延人物建页经验）
 scope: general
 ---

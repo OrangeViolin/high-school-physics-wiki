@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 tags: [detect, audit, pn, citation, hallucination]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # QUO6 pn-verify — 核验 PN 引注正确性

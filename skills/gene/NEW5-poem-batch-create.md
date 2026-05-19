@@ -5,7 +5,7 @@ wu: 150
 diff_limit: 每首诗页面≤60行
 sources: [shiji-kb]
 applicable: false
-born: 2026-05-17
+born: 2026-05-12
 origin: honglou 对话记录分析，2026-05（好了歌/芦雪广联句批量建页经验）
 scope: literary-fiction
 ---

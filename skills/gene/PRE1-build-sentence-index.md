@@ -8,7 +8,7 @@ applicable: true
 scope: general
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # PRE1 build-sentence-index — 句子库构建

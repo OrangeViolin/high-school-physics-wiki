@@ -7,7 +7,7 @@ sources: [honglou]
 applicable: true
 scope: general
 tags: []
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # B4 enrich-original-quote — 总结式 PN 升级为原文引文

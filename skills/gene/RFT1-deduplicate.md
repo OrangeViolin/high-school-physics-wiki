@@ -7,7 +7,7 @@ applicable: true
 priority: H-P1
 scope: general
 tags: [evolve, fix, entity, batch]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # RFT1 deduplicate — 去重合并

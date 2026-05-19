@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb logs/reflection/entity_boundary_fix_log.md + SKILL_03f_实体边界错误综合反思.md，2026-05（75处边界错误从2处暴增到37.5倍的三阶段修复经验）
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # HKP40 batch-fix-3phase — 批量质量问题三阶段修复法

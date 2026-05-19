@@ -6,7 +6,7 @@ diff_limit: 每轮≤5个国家页
 sources: [shiji-kb]
 scope: general
 applicable: true
-born: 2026-05-17
+born: 2026-05-12
 origin: ai-history wiki type=国家的国别索引页，含人物+机构双:::query块；已建美国/英国/中国/苏联等10个国家页；依赖nationality字段完整性；2026-05 实践
 ---
 

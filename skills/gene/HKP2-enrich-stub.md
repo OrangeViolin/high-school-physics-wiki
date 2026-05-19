@@ -8,7 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: []
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # HKP2 enrich-stub — 存根补内容（内务版）

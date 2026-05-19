@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
 tags: [fix, content]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # R4 fix-timeline-entry — 修复年表条目错误归属

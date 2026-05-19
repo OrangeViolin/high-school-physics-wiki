@@ -8,7 +8,7 @@ scope: sci-fi
 applicable: true
 priority: A-P2
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # A17 science-reality-bridge — 科学现实桥接

@@ -5,7 +5,7 @@ wu: 30
 scope: general
 sources: [shiji-kb]
 tags: [detect, quality, hallucination]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # KLG6: 置信度函数标定

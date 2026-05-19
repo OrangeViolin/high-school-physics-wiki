@@ -301,7 +301,7 @@ quality: featured
 id: 某事件
 type: event
 tags: [纪元名, 其他分类]
-born: 2026-05-17
+born: 2026-05-12
 ---
 ```
 

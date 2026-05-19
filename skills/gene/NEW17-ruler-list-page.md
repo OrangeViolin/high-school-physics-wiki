@@ -6,7 +6,7 @@ diff_limit: 每轮≤3个政权的列表页
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
-born: 2026-05-17
+born: 2026-05-12
 origin: tongjian wiki 为历代政权（西汉/唐/宋等）建立「XX君主列表」overview页，含君主世系、年号、庙号/谥号信息；build_ruler_list_pages.py；2026-05 实践
 ---
 

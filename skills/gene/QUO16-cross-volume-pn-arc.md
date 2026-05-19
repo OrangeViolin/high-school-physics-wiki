@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: three-body wiki中跨三卷本的人物（如罗辑、云天明）在选取引文时需要形成叙事弧线而非随机散点；单卷引文无法体现人物成长；2026-04 实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # QUO16 cross-volume-pn-arc — 跨卷PN引文弧线规划

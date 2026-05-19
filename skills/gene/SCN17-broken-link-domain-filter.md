@@ -8,7 +8,7 @@ scope: general
 applicable: true
 priority: D-P1
 tags: [detect, audit, wikilink]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # D17 broken-link-domain-filter — 断链领域分类过滤

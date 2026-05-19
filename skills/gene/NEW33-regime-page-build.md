@@ -8,7 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: A-P2
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # A19 regime-page-build — 政权页面构建

@@ -5,7 +5,7 @@ wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # NER5: 官职二级分类

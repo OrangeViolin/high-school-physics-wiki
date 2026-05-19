@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: full
 scope: general
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # G2 fetch-book-cover — 获取书籍封面

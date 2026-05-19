@@ -8,7 +8,7 @@ scope: literary-fiction
 applicable: true
 origin: honglou 灯谜诗.md、凹晶馆联句.md、红楼梦曲 等多类韵文格式差异化注析实践
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # QUO12 poly-genres-annotate — 多文体韵文差异化注析

@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: honglou batch_create.py bug（AI自链接避免逻辑过度激进导致空括号残留，2026-04 发现于22195695对话）
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # QUO9 empty-bracket-repair — 空括号引文修复

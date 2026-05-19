@@ -8,7 +8,7 @@ scope: general
 applicable: true
 priority: P0
 tags: [fix, citation, content]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # R2 restore-citation-body — 恢复空洞引文节内容

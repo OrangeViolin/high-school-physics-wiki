@@ -8,7 +8,7 @@ applicable: true
 priority: D-P1
 scope: general
 tags: [detect, audit, scan]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # SCN16 cross-project-diff — 跨项目全维度差异分析

@@ -8,7 +8,7 @@ applicable: true
 priority: F-P0
 scope: general
 tags: [detect, fix, citation, pn]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # FIX18 citation-content-audit — 引文语义级精确审计

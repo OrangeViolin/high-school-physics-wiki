@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb skills/SKILL_06a_实体到本体.md，2026-05（人物本体10轮反思迭代经验，帝王类从437人→90人的准确率提升）
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # NEW10 entity-ontology-build — 实体分类本体构建（迭代反思法）

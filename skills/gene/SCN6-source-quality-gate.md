@@ -8,7 +8,7 @@ applicable: true
 origin: shiji-kb 对话记录分析，2026-05
 scope: general
 tags: [detect, gate, quality]
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # D6 source-quality-gate — 入队前数据源质量门

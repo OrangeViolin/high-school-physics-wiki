@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb SKILL_08f/SKILL_10f 实践——lint_skills.py（Skill 文档结构检查）、validate_skill_frontmatter.py（元数据验证）；2026-05 移植
 tags: [detect, lint, frontmatter]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # LNT3 frontmatter-integrity — Frontmatter 结构完整性检查

@@ -5,7 +5,7 @@ wu: 10
 scope: general
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # PRJ2: Git版本管理规范

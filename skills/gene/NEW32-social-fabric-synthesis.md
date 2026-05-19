@@ -8,7 +8,7 @@ scope: literary-fiction
 applicable: true
 priority: A-P2
 tags: []
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # A18 social-fabric-synthesis — 社会风貌综合页面构建

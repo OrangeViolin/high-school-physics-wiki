@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: false
 tags: [discover, scan]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # D4 skill-discover — 方法论发现

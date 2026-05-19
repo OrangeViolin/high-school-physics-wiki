@@ -5,7 +5,7 @@ wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # COR1: 标注完整性检查

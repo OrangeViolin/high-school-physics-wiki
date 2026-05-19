@@ -6,7 +6,7 @@ diff_limit: 每轮≤3个机构页
 sources: [shiji-kb]
 scope: academic-text
 applicable: true
-born: 2026-05-17
+born: 2026-05-12
 origin: ai-history wiki 按docs/组织词条建设工作流.md建设type=organization机构词条；三种叙事策略；含AFF4双向query注入；nationality/year/affiliation特有字段；2026-05 实践
 ---
 

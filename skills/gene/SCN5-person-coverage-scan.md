@@ -8,7 +8,7 @@ applicable: true
 scope: general
 sources: [shiji-kb]
 tags: [discover, scan, coverage, pn]
-born: 2026-05-17
+born: 2026-05-10
 ---
 
 # SCN5 person-coverage-scan — 人物未收录内容普查

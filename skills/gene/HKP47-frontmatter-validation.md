@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: three-body wiki批量新建词条后发现frontmatter字段缺失/类型错误（era字段值域外、born非整数等）；2026-04 schema校验实践
 tags: [detect, audit, frontmatter, batch]
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # HKP47 frontmatter-validation — Frontmatter 字段校验

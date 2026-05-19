@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: three-body SKILL_W6_编辑原则.md——废话三类体系 + 三个检测测试；2026-05 移植
 tags: [detect, lint, content, quality]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # QLT11 editorial-fluff-detection — 废话三类检测

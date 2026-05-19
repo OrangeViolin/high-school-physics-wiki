@@ -7,7 +7,7 @@ sources: [three-body]
 applicable: true
 scope: general
 tags: [detect, fix, pn, citation, batch]
-born: 2026-05-17
+born: 2026-05-11
 ---
 
 # QUO7 pn-format-lint — PN 引注格式全库巡检

@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb scripts/fmt_md_tables.py——Markdown 表格 CJK 宽字符感知对齐格式化；2026-05 移植
 tags: [fix, format]
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # LNT5 table-format-lint — Markdown 表格列对齐格式化

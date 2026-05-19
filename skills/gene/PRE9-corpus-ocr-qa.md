@@ -8,7 +8,7 @@ scope: general
 applicable: true
 priority: P-P1
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # PRE9 corpus-ocr-qa — 语料 OCR 质量保证

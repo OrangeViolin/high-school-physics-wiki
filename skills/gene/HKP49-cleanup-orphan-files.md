@@ -8,7 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb scripts/cleanup_orphan_files.py——文件名 vs frontmatter id 不一致检测与清理；2026-05 移植
 tags: []
-born: 2026-05-17
+born: 2026-05-14
 ---
 
 # HKP49 cleanup-orphan-files — 孤立文件清理

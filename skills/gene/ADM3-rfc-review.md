@@ -5,7 +5,7 @@ wu: 20
 scope: memex-admin
 sources: [memex]
 tags: []
-born: 2026-05-17
+born: 2026-05-15
 ---
 
 # ADM3: RFC 实施 Review

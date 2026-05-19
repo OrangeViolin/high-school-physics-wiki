@@ -8,7 +8,7 @@ scope: academic-text
 applicable: true
 origin: ai-history wiki 参考文献词条升档standard后的8项质量核查清单；含citation_type/BibTeX格式/affiliation/段落长度专项检查；与CHK1（人物页）互补；2026-05 实践
 tags: [detect, audit, citation, gate]
-born: 2026-05-17
+born: 2026-05-12
 ---
 
 # CHK2 reference-page-checklist — 参考文献词条质量核查
