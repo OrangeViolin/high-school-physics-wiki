@@ -447,9 +447,9 @@ export default {
       if (!blocks.length) return html;
 
       let infoboxCount = 0;
-      // 匹配包含占位符的整个段落：占位符前/后可能有其他内容（如 <strong>标题：</strong>）
+      // 匹配占位符段落：占位符必须独占一段，禁止跨 </p> 边界吞内容
       const PH_PARA_RE = new RegExp(
-        `<p>[\\s\\S]*?${PH_OPEN}([\\s\\S])${PH_CLOSE}[\\s\\S]*?<\\/p>`, 'g'
+        `<p[^>]*>\\s*${PH_OPEN}([\\s\\S])${PH_CLOSE}\\s*<\\/p>`, 'g'
       );
 
       const result = html.replace(PH_PARA_RE, (match, idxStr) => {
