@@ -49,6 +49,10 @@ _start() {
     --out "$PUBLIC_DIR/pages.json" \
     --out-lite "$PUBLIC_DIR/pages.lite.json" >> "$LOG_FILE" 2>&1
 
+  echo "[wiki] 重建全文索引 (fts-index.json)..."
+  # 注意：build_fts_index.py 接受 wiki 项目根（"."），而非 PUBLIC_DIR
+  python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" "." >> "$LOG_FILE" 2>&1
+
   echo "[wiki] 以守护进程启动 (端口 $PORT)..."
   nohup node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$MEMEX_ROOT/wiki/public" >> "$LOG_FILE" 2>&1 &
   echo $! > "$PID_FILE"

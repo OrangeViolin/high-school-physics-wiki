@@ -150,6 +150,13 @@ def main():
         print(f"❌ 无效的 Wiki 根目录: {wiki_root}")
         sys.exit(1)
 
+    # 防御性检查：传入 public 目录（如 docs/wiki）而非项目根时给出警告
+    # 特征：有 pages/ 子目录但没有 local/ 目录
+    if (wiki_root / "pages").is_dir() and not (wiki_root / "local").is_dir():
+        print(f"⚠️  警告：传入路径疑似 public 目录而非 wiki 项目根")
+        print(f"   当前参数: {wiki_root}")
+        print(f"   应传入 wiki 项目根（如 '.'），而非 docs/wiki")
+
     config = load_config(wiki_root)
 
     pages_dir = wiki_root / config["pagesDir"]
