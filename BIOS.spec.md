@@ -97,9 +97,11 @@
   ```
 
   配置步骤：
-  1. 复制包装脚本：
+  1. 创建目录并复制包装脚本：
      ```bash
+     mkdir -p wiki/scripts
      cp "$MEMEX_ROOT/wiki/scripts/skill_commit.sh" wiki/scripts/skill_commit.sh
+     cp "$MEMEX_ROOT/wiki/scripts/wiki_commit.sh"  wiki/scripts/wiki_commit.sh
      ```
   2. 在 `.claude/settings.json` 的 `deny` 中确认有 `"Bash(git commit*)"` ，`allow` 中加入：
      ```json
@@ -147,8 +149,8 @@
 
 - [ ] 将选择记录到 `local/config.md`（`DEPLOY_TARGET=github-pages` / `droplet` / `cloudflare`）
 - [ ] **方案 A**：在 1-B 中将 `docs/` 初始化为 git submodule
-- [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；`publish.sh` 复制自 `$MEMEX_ROOT/wiki/scripts/publish.sh.template`，保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
-- [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；`publish.sh` 复制自 `$MEMEX_ROOT/wiki/scripts/publish.sh.template`，删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
+- [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh`），保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
+- [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh`），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
 
 ---
 
