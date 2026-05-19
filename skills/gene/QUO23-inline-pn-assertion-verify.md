@@ -49,15 +49,15 @@ born: 2026-05-19
   ✗ "议和""张良""密谋"全库无匹配，断言疑为书外内容
 
 # 英文语料（aima）示例
-④ ok（英文）：
-  Turing proposed the imitation game as a test for machine intelligence（003-012）
+④ ok（英文，半角括号）：
+  Turing proposed the imitation game as a test for machine intelligence (003-012)
   → 003-012 原文："Turing proposed what he called the imitation game"
   ✅ imitation, game, machine, intelligence 均命中（词边界匹配）
 
-⑤ wrong_pn（英文）：
-  McCarthy coined the term artificial intelligence at the 1956 Dartmouth workshop（002-005）
+⑤ wrong_pn（英文，半角括号）：
+  McCarthy coined the term artificial intelligence at the 1956 Dartmouth workshop (002-005)
   → 002-005 覆盖率 20%；全库搜索发现 002-018 覆盖率 100%
-  ✗ PN 偏移，建议改为（002-018）
+  ✗ PN 偏移，建议改为 (002-018)
 ```
 
 ## 行内 PN 提取
@@ -77,9 +77,11 @@ pn_source: dict[str, str] = json.loads(
     (get_data_dir(WIKI_ROOT) / 'pn-source.json').read_text(encoding='utf-8')
 )
 
-# 行内 PN：不以 > 开头的行中出现的 （NNN-PPP）
+# 行内 PN：不以 > 开头的行中出现的 （NNN-PPP） 或 (NNN-PPP)
+# 全角括号用于中文 wiki，半角括号用于英文 wiki（aima）
+# 注：半角模式要求括号内必须是 NNN-PPP 纯数字格式，不会误匹配 (2024) 或 (see above)
 INLINE_PN_LINE_RE = re.compile(
-    r'^(?!>)(.{4,120}?)（(\d{3,4})-(\d{3,4})）',
+    r'^(?!>)(.{4,120}?)[（(](\d{3,4})-(\d{3,4})[）)]',
     re.MULTILINE
 )
 
