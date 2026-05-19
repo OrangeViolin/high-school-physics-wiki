@@ -32,15 +32,14 @@ def validate_volume_edit_safety(original: str, modified: str) -> bool:
     验证卷页修改是否符合 Append-Only 约束：
     去除所有 [[...]] 后，两者应完全一致
     """
-    import re
-    WIKILINK_PATTERN = re.compile(r'\[\[([^\]|]+)(?:\|[^\]]*)?\]\]')
-    
-    # 去除 wikilink 标记，保留显示文本
-    def strip_wikilinks(text: str) -> str:
-        return WIKILINK_PATTERN.sub(lambda m: m.group(1).split('|')[-1], text)
-    
-    original_stripped = strip_wikilinks(original)
-    modified_stripped = strip_wikilinks(modified)
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
+    from page_utils import strip_wikilinks
+
+    # prefer="page"：[[page|surface]] → page，确保与原文 page 文本对齐
+    original_stripped = strip_wikilinks(original, prefer="page")
+    modified_stripped = strip_wikilinks(modified, prefer="page")
     
     if original_stripped != modified_stripped:
         # 找出差异位置

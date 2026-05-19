@@ -36,23 +36,20 @@ BLK3/BLK4（自动链接化工具）在处理时未正确跳过代码块，将�
 
 ```python
 import re, pathlib
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
+from page_utils import strip_wikilinks
 
 # 匹配 ```bibtex 代码块内容
 BIBTEX_BLOCK = re.compile(r'```bibtex\n(.*?)\n```', re.DOTALL)
 
-# 匹配代码块内的 wikilink（保留显示文本）
-WIKILINK_IN_CODE = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]')
-
 def strip_wikilinks_from_bibtex(bibtex_content: str) -> tuple[str, int]:
-    """从 BibTeX 内容中删除 wikilink，保留显示文本"""
-    count = 0
-    def replacer(m):
-        nonlocal count
-        count += 1
-        # 保留 [[target|display]] 中的 display，或 [[target]] 中的 target
-        return m.group(2) if m.group(2) else m.group(1)
-    
-    cleaned = WIKILINK_IN_CODE.sub(replacer, bibtex_content)
+    """从 BibTeX 内容中删除 wikilink，保留显示文本。
+    bibtex_content 是已从代码块中提取的纯文本，直接调用 strip_wikilinks。
+    """
+    cleaned = strip_wikilinks(bibtex_content, prefer="surface")
+    count = bibtex_content.count('[[') - cleaned.count('[[')
     return cleaned, count
 
 def fix_bibtex_blocks(content: str) -> tuple[str, int]:

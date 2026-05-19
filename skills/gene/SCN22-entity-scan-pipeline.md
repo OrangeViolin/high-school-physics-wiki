@@ -49,6 +49,11 @@ SCN22 管线
 对已有词条的"相关词条"节和正文中的 `[[wikilink]]` 进行分析，发现应建但未建的关联词条。
 
 ```python
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
+from page_utils import strip_frontmatter
+
 def scan_existing_links(pages_root):
     """从已有页面的 wikilink 中发现断链"""
     existing = load_all_page_ids(pages_root)
@@ -70,6 +75,8 @@ def scan_existing_links(pages_root):
 当 `源1` 结果不足时，从章节页正文中提取高频词。此方法的召回率高但精确度低，需要更强的过滤。
 
 ```python
+from page_utils import strip_frontmatter  # 与 scan_existing_links 共享同一导入
+
 def scan_chapter_frequency(pages_root, existing, min_freq=3):
     """从章节页面提取高频词作为候选补充"""
     freq = Counter()

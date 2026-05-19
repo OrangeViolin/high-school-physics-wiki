@@ -36,11 +36,13 @@ aliases: [AI, 人工智能]
 
 ```python
 import re, yaml, pathlib
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
+from page_utils import strip_wikilinks
 
 # Frontmatter 纯文本字段（不应含 wikilink）
 PLAIN_TEXT_FIELDS = ['label', 'description', 'id', 'aliases']
-
-WIKILINK_PATTERN = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]')
 
 def has_wikilink_in_frontmatter(content: str) -> bool:
     """快速检测 frontmatter 是否含 wikilink"""
@@ -54,22 +56,15 @@ def fix_frontmatter_wikilinks(content: str) -> tuple[str, int]:
     fm_match = re.match(r'^---\n(.*?)\n---(.*)$', content, re.DOTALL)
     if not fm_match:
         return content, 0
-    
+
     frontmatter_text = fm_match.group(1)
     body = fm_match.group(2)
-    
+
     if '[[' not in frontmatter_text:
         return content, 0
-    
-    count = 0
-    
-    def clean_wikilink(m):
-        nonlocal count
-        count += 1
-        # 保留显示文本
-        return m.group(2) if m.group(2) else m.group(1)
-    
-    cleaned_fm = WIKILINK_PATTERN.sub(clean_wikilink, frontmatter_text)
+
+    cleaned_fm = strip_wikilinks(frontmatter_text, prefer="surface")
+    count = frontmatter_text.count('[[') - cleaned_fm.count('[[')
     return f'---\n{cleaned_fm}\n---{body}', count
 
 def scan_all_pages(pages_dir: str, dry_run: bool = True) -> dict:
