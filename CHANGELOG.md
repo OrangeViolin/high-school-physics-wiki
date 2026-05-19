@@ -21,6 +21,8 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `feat` syntax `:::` 块强制空格规范落地（RFC-aima-0065 / issue #83）
 - `fix` scripts backfill_recent.py 修复 ROOT 未定义错误（RFC-aima-0066）
 - `build` 重新构建引擎 CDN 分发目录
+- `feat` gene 新增 IMG10-context-image-insert：基于图注+上下文的配图基因（RFC-memex-0014）
+- `chore` gene 删除废弃 create-reference-page.md（已升级为 BLK8）
 - `fix` security RFC-aima-0067：CLAUDE.md 安全规则 + settings.json 精确 deny
 - `feat` gene 为 125 个基因补全 tags 标签（三维度：layer/behavior/target）
 - `feat` gene 新增 summary/error-detection-correction.md（~77 个纠错类基因，L1/L2/L3 三层）+ summary/README.md（tag 词汇表）
@@ -54,6 +56,10 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `feat` scripts ln2pn.py 支持多 wiki 配置化（RFC-aima-0045）
 - `feat` frontend 首页 i18n 补全，home.js 兼容 type/label 两种配置写法
 - `skill` /why skill 泛化，新增通用根因分析框架与使用案例汇编
+- `fix` diff 空 diff 条目回退从 history 重建 chunks（commit 300d8ac）
+- `fix` record_revision snap 条目 diff_add/diff_del 恒为 0（RFC-aima-0056）
+- `feat` recent-diff 压缩 recent.diff.jsonl（RFC-aima-0057）
+- `chore` config 允许 Claude Code 执行 git commit
 
 ## 2026-05-18
 
