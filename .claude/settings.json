@@ -48,7 +48,10 @@
       "Bash(chmod *memex*)",
       "Bash(git -C *memex* commit*)",
       "Bash(git -C *memex* push*)",
-      "Bash(git -C *memex* reset*)"
+      "Bash(git -C *memex* reset*)",
+      "Bash(*expanduser*memex*)",
+      "Bash(*open*$MEMEX_ROOT*)",
+      "Bash(*open*~/memex*)"
     ]
   }
 }

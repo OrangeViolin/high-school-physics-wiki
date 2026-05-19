@@ -6,6 +6,20 @@
 
 ---
 
+## 重要安全规则
+
+### memex 文件不可直接操作
+
+任何涉及 `~/memex/` 或 `$MEMEX_ROOT` 路径的文件操作，**必须先提 RFC，走 `/rfc` 流程**。
+详见 CONSTITUTION §0.5（直接操作 memex 目录的禁令）。
+
+**已发现的绕过路径（禁止使用）**：
+- Python heredoc 中的 `open(variable, 'w')` —— 变量传递路径绕过正则检测
+- Bash heredoc 中的 shell 重定向 `> path`
+- 任何产生写入 memex 路径效果的脚本调用
+
+---
+
 ## Project Overview
 
 {{Brief description of the wiki project}}
