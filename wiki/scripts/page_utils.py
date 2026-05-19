@@ -194,7 +194,7 @@ def _wikilink_replace(m: '_re.Match') -> str:
 
 def strip_frontmatter(content: str) -> str:
     """去除 YAML frontmatter（--- ... --- 块），返回正文。"""
-    m = _re.match(r'^---[ \t]*\r?\n.*?\n---[ \t]*\r?\n', content, _re.DOTALL)
+    m = _re.match(r'^---[ \t]*\r?\n(?:.*?\n)?---[ \t]*\r?\n', content, _re.DOTALL)
     if m:
         return content[m.end():]
     return content

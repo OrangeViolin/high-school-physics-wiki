@@ -156,3 +156,149 @@ def test_iter_empty_dir():
         pages.mkdir()
         found = list(iter_pages(pages))
         assert found == []
+
+
+# ─── strip_frontmatter ────────────────────────────────────────────────────────
+
+from page_utils import strip_frontmatter, strip_wikilinks, plain_text
+
+
+def test_strip_frontmatter_basic():
+    content = "---\nid: foo\ntype: concept\n---\n# Title\n\nbody"
+    assert strip_frontmatter(content) == "# Title\n\nbody"
+
+
+def test_strip_frontmatter_preserves_body_exactly():
+    """frontmatter 之后的内容一字不改。"""
+    body = "# 标题\n\n段落一\n\n段落二\n"
+    content = f"---\nid: x\n---\n{body}"
+    assert strip_frontmatter(content) == body
+
+
+def test_strip_frontmatter_no_frontmatter():
+    content = "# Title\n\nbody"
+    assert strip_frontmatter(content) == content
+
+
+def test_strip_frontmatter_empty_frontmatter():
+    content = "---\n---\n# Title"
+    assert strip_frontmatter(content) == "# Title"
+
+
+def test_strip_frontmatter_does_not_match_mid_document():
+    """文档中间出现 --- 不视为 frontmatter。"""
+    content = "# Title\n\n---\nid: x\n---\nbody"
+    assert strip_frontmatter(content) == content
+
+
+# ─── strip_wikilinks：各语法形式 ──────────────────────────────────────────────
+
+def test_wikilink_bare():
+    assert strip_wikilinks("[[page]]") == "page"
+
+
+def test_wikilink_labelled():
+    assert strip_wikilinks("[[page|surface]]") == "surface"
+
+
+def test_wikilink_with_anchor():
+    assert strip_wikilinks("[[page#section]]") == "page"
+
+
+def test_wikilink_anchor_only():
+    """[[#section]] 是纯锚点引用，整体替换为空串。"""
+    assert strip_wikilinks("[[#section]]") == ""
+
+
+def test_wikilink_relation_prefix():
+    assert strip_wikilinks("[[relation:page]]") == "page"
+
+
+def test_wikilink_relation_with_surface():
+    assert strip_wikilinks("[[relation:page|surface]]") == "surface"
+
+
+def test_wikilink_anchor_and_surface():
+    """同时含 #section 和 |surface 时，surface 优先。"""
+    assert strip_wikilinks("[[page#sec|surface]]") == "surface"
+
+
+def test_wikilink_inline_mixed():
+    assert strip_wikilinks("foo [[bar]] baz") == "foo bar baz"
+
+
+def test_wikilink_cjk_surface():
+    assert strip_wikilinks("foo [[bar|巴兹]] end") == "foo 巴兹 end"
+
+
+def test_wikilink_multiple_on_one_line():
+    line = "[[危机纪元]]期间，以[[林格]]博士为负责人，[[斐兹罗]]将军为军方代表。"
+    assert strip_wikilinks(line) == "危机纪元期间，以林格博士为负责人，斐兹罗将军为军方代表。"
+
+
+def test_wikilink_relation_colon_multichar():
+    """关系前缀可含多个字符。"""
+    assert strip_wikilinks("[[authored-by:张三]]") == "张三"
+
+
+# ─── strip_wikilinks：保留内容不应被改动 ──────────────────────────────────────
+
+def test_pn_halfwidth_preserved():
+    assert strip_wikilinks("证明了 (2-11-003)") == "证明了 (2-11-003)"
+
+
+def test_pn_fullwidth_preserved():
+    assert strip_wikilinks("证明了（2-11-003）") == "证明了（2-11-003）"
+
+
+def test_pn_p_prefix_preserved():
+    assert strip_wikilinks("(001-P01)") == "(001-P01)"
+
+
+def test_fenced_block_backtick_preserved():
+    src = "before [[link]]\n```\n[[should stay]]\n```\nafter [[link2]]"
+    result = strip_wikilinks(src)
+    assert "[[should stay]]" in result
+    assert "[[link2]]" not in result
+    assert "link2" in result
+
+
+def test_fenced_block_tilde_preserved():
+    src = "before [[link]]\n~~~\n[[should stay]]\n~~~\nafter [[link2]]"
+    result = strip_wikilinks(src)
+    assert "[[should stay]]" in result
+    assert "link2" in result
+
+
+def test_fenced_block_multiline():
+    src = "```python\ndef f(): pass\n[[still here]]\n```\n[[gone]]"
+    result = strip_wikilinks(src)
+    assert "[[still here]]" in result
+    assert "[[gone]]" not in result
+
+
+def test_no_wikilinks_unchanged():
+    line = "纯文本段落，没有标注。（2-10-061）"
+    assert strip_wikilinks(line) == line
+
+
+# ─── plain_text：组合函数 ──────────────────────────────────────────────────────
+
+def test_plain_text_strips_both():
+    content = "---\nid: foo\n---\n# Title\n\n[[link]] text（1-01-001）\n"
+    result = plain_text(content)
+    assert result.startswith("# Title")
+    assert "[[" not in result
+    assert "（1-01-001）" in result
+
+
+def test_plain_text_no_frontmatter():
+    content = "# Title\n\n[[link|显示]] text\n"
+    result = plain_text(content)
+    assert result == "# Title\n\n显示 text\n"
+
+
+def test_plain_text_preserves_blockquote():
+    content = "---\nid: x\n---\n> 引文原文（2-10-061）\n"
+    result = plain_text(content)
+    assert result == "> 引文原文（2-10-061）\n"
