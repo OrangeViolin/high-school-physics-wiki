@@ -1,7 +1,7 @@
 ---
 id: CHK5-genome-compliance
 group: CHK
-wu: 20
+wu: 25
 diff_limit: 仅报告，不修改文件
 scope: general
 applicable: true
@@ -11,9 +11,9 @@ born: 2026-05-18
 
 # CHK5 genome-compliance — 基因组合规检查
 
-**定义**：对基因组文件（gene、skill、law、spec 等定义系统行为的规范文件）执行合规检查，验证**目录结构约定**、**项目约定陈述完整性**、**gene frontmatter 字段规范**。
+**定义**：对基因组文件（gene、skill、law、spec 等定义系统行为的规范文件）执行合规检查，重点发现**内容时效问题**（过时路径、硬编码项目值、旧基因/工具引用）以及 **frontmatter 字段规范**问题。
 
-**适用对象**：项目配置文档和 `skills/gene/` 下的基因文件。Wiki 页面请使用 CHK6。
+**适用对象**：`skills/gene/`、`skills/SKILL_*.md`、`local/`、`ref/spec/` 等基因组文件。Wiki 页面请使用 CHK6。
 
 **原则**：只报告，不修改文件。
 
@@ -21,14 +21,11 @@ born: 2026-05-18
 
 ## 检查分支
 
-根据目标文件类型自动选择检查集：
-
 | 文件 | 执行检查项 |
 |------|-----------|
 | `CLAUDE.md` | D1 必要节存在、D2 项目约定陈述、D3 命名规约 |
 | `LAW.md` | D4 必要章节存在、D2 项目约定陈述、D3 命名规约 |
-| `README.md` / `CHANGELOG.md` | D3 命名规约 |
-| gene 文件（`*/*.md` in `skills/gene/`） | G1–G8 frontmatter 规范 |
+| gene/skill 文件（`skills/gene/*.md`、`skills/SKILL_*.md`） | G1–G6 frontmatter 规范 + S1–S5 内容时效 |
 | 其他 `.md` | D3 命名规约 |
 
 ---
@@ -41,8 +38,6 @@ born: 2026-05-18
 - `MEMEX_ROOT` 位置
 - 引用了哪些共享 skills
 - 本 wiki 特定规范（PN 映射、页面类型）
-
-**检测**：
 
 ```python
 import re, sys, pathlib
@@ -88,7 +83,7 @@ print('\n'.join(issues) if issues else 'OK')
 **规则**：中文文本中 butler 必须称"管家"，禁止"但丁"或"但尔"；代码/路径中保留英文 `butler`。
 
 ```bash
-grep -n "但丁\|但尔" <文件路径> | sed 's/^/  - D3: /' || echo "OK"
+grep -n "但丁\|但尔" "$1" | sed 's/^/  - D3: /' || echo "OK"
 ```
 
 ---
@@ -125,7 +120,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ```python
 import sys, pathlib
-root = pathlib.Path(sys.argv[1])  # 传入 wiki 根目录路径
+root = pathlib.Path(sys.argv[1])
 REQUIRED = [
     ('CLAUDE.md',       '入口文件'),
     ('LAW.md',          '本地法律'),
@@ -142,7 +137,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-## G 组：Gene 文件 Frontmatter 检查
+## G 组：Gene Frontmatter 规范检查
 
 ### G1 必填字段存在
 
@@ -214,7 +209,7 @@ else:
 
 ### G4 applicable 为布尔值
 
-**规则**：`applicable` 必须为 `true` 或 `false`，不接受 `'partial'`、`'full'`、`'conditional'` 等字符串。
+**规则**：`applicable` 必须为 `true` 或 `false`，不接受字符串。
 
 ```python
 import yaml, pathlib, sys
@@ -235,8 +230,6 @@ else:
 
 ### G5 wu 为数字
 
-**规则**：`wu` 字段必须为整数。
-
 ```python
 import yaml, pathlib, sys
 path = pathlib.Path(sys.argv[1])
@@ -256,8 +249,6 @@ else:
 
 ### G6 tags 为列表
 
-**规则**：`tags` 字段必须为列表（可为空列表 `[]`）。
-
 ```python
 import yaml, pathlib, sys
 path = pathlib.Path(sys.argv[1])
@@ -275,26 +266,106 @@ else:
 
 ---
 
-### G7 路径约定（wiki 实例路径）
+## S 组：Skill/Gene 内容时效检查
 
-**规则**：gene 文件中禁止出现 `wiki/public` 路径。
-正确路径为 `docs/wiki/`（由 `page_utils.get_public()` 定义）。
+> 本组检查从实际纠错经验提炼，发现基因组文件中最常见的陈腐内容问题。
+
+### S1 过时路径
+
+**规则**：基因组文件中禁止出现 `wiki/public` 路径。正确路径为 `docs/wiki/`（`page_utils.get_public()`）。
 
 ```bash
 if grep -n "wiki/public" "$1" 2>/dev/null; then
-  echo "  - G7: 使用了禁止路径 wiki/public，应改为 docs/wiki/"
+  echo "  - S1: 使用了过时路径 wiki/public，应改为 docs/wiki/"
 else
   echo "OK"
 fi
 ```
 
-### G8 `:::` 块开启行空格
+---
 
-**规则**：gene 文件中生成的 `:::` 块开启行，`:::` 与块类型名之间必须有空格。
+### S2 硬编码项目特定值
+
+**规则**：基因组文件是共享的，不得内嵌任何 wiki 实例专属值：
+- corpus 文件名（如 `人工智能简史3版定.md`、`aima4.md`）
+- 硬编码 WU 上限（应从 `local/config/butler.json` 读取）
+- 硬编码端口号（应从 `local/config.md` 的 `PORT` 字段读取）
+
+```python
+import re, sys, pathlib
+txt = pathlib.Path(sys.argv[1]).read_text()
+issues = []
+# corpus 文件名（中文字符路径 或 已知实例文件名）
+if re.search(r'corpus/[^\s]*[一-鿿][^\s]*\.(?:md|txt)', txt):
+    issues.append('  - S2: 疑似硬编码 corpus 文件名，应从 local/config.md 读取 CORPUS_PATH')
+# 硬编码 WU 上限表述
+if re.search(r'≤\s*\d+\s*WU|每轮[^。\n]{0,10}\d{2,3}\s*WU', txt):
+    issues.append('  - S2: 疑似硬编码 WU 上限，应从 local/config/butler.json 读取')
+print('\n'.join(issues) if issues else 'OK')
+```
+
+---
+
+### S3 过时基因/工具引用
+
+**规则**：基因组文件中不应出现已废弃的工具名或旧命名：
+
+| 过时引用 | 替代 |
+|---------|------|
+| `ln2pn.py` | `corpus_search.py` 关键词直查 |
+| `D1 discover` | `SCN1-discover` |
+| `housekeeping_queue.md` | 已合并入单一 `queue.md` |
+| 动作代码 `A1`/`B2`/`C2` 等单字母+数字 | 三字母基因代码如 `ADD3`/`QUO1`/`LNK8` |
+
+```python
+import re, sys, pathlib
+txt = pathlib.Path(sys.argv[1]).read_text()
+STALE = [
+    (r'\bln2pn\.py\b',            'ln2pn.py 已被 corpus_search.py 取代'),
+    (r'\bD1\s+discover\b',        'D1 discover 旧命名，应为 SCN1-discover'),
+    (r'\bhousekeeping_queue\.md\b','housekeeping_queue.md 已合并入 queue.md'),
+    (r'\b[A-Z]\d+\s+[\w-]+\s*\|', '疑似旧动作代码格式（如 A1/B2），应改用三字母基因代码'),
+]
+issues = []
+for pat, msg in STALE:
+    for i, line in enumerate(txt.splitlines(), 1):
+        if re.search(pat, line):
+            issues.append(f'  - S3: line {i}: {msg}')
+            break
+print('\n'.join(issues) if issues else 'OK')
+```
+
+---
+
+### S4 PN 格式描述合规
+
+**规则**：基因组文件中若包含 PN 格式说明，须符合当前规范（`ref/spec/data-pn.md`）：
+- NNN 和 PPP 均支持 3–4 位（`\d{3,4}`）
+- 括号类型须关联 `WIKI_LANG`（中文全角 `（）`、英文半角 `()`）
+
+```python
+import re, sys, pathlib
+txt = pathlib.Path(sys.argv[1]).read_text()
+# 只对包含 PN 格式说明的文件做检查
+if not re.search(r'NNN-PPP|段落号|PN.*格式', txt):
+    print('OK'); exit()
+issues = []
+if not re.search(r'3.{0,5}4\s*位|\d{3,4}|四位', txt):
+    issues.append('  - S4: PN 格式说明未提及 3–4 位兼容（\\d{3,4}）')
+if not re.search(r'WIKI_LANG|全角.*半角|zh.*en', txt):
+    issues.append('  - S4: PN 括号类型未关联 WIKI_LANG')
+print('\n'.join(issues) if issues else 'OK')
+```
+
+---
+
+### S5 `:::` 块开启行空格
+
+**规则**：`:::` 与块类型名之间必须有空格。`:::query`（无空格）会导致解析静默失效（CONSTITUTION §2.2）。
 
 ```bash
 if grep -n "^:::[a-zA-Z]" "$1" 2>/dev/null; then
-  echo "  - G8: ::: 与块类型名之间缺少空格，应写为 '::: type'"
+  echo "  - S5: ::: 与块类型名之间缺少空格，应写为 '::: type'"
 else
   echo "OK"
 fi
@@ -303,6 +374,31 @@ fi
 ---
 
 ## 输出格式
+
+**对 gene/skill 文件：**
+
+```
+genome-compliance: SKILL_W0_Butler总则.md
+层级: gene frontmatter + 内容时效
+
+✓ G1 必填字段存在    （0 问题）
+✓ G2 id 与文件名一致 （0 问题）
+✓ G3 scope 合法值    （0 问题）
+✓ G4 applicable 布尔 （0 问题）
+✓ G5 wu 为数字       （0 问题）
+✓ G6 tags 为列表     （0 问题）
+✗ S1 过时路径        （3 问题）
+  - S1: line 8: 使用了过时路径 wiki/public，应改为 docs/wiki/
+✗ S2 硬编码项目值    （1 问题）
+  - S2: 疑似硬编码 corpus 文件名，应从 local/config.md 读取 CORPUS_PATH
+✗ S3 过时引用        （2 问题）
+  - S3: line 64: ln2pn.py 已被 corpus_search.py 取代
+  - S3: line 110: D1 discover 旧命名，应为 SCN1-discover
+✓ S4 PN 格式说明     （0 问题）
+✓ S5 ::: 块空格      （0 问题）
+
+总计：6 项需修复，5 项通过
+```
 
 **对 CLAUDE.md / LAW.md：**
 
@@ -319,31 +415,13 @@ genome-compliance: CLAUDE.md
 总计：1 项需修复，3 项通过
 ```
 
-**对 gene 文件：**
-
-```
-genome-compliance: CHK5-genome-compliance.md
-层级: gene frontmatter 规范
-
-✓ G1 必填字段存在    （0 问题）
-✓ G2 id 与文件名一致 （0 问题）
-✓ G3 scope 合法值    （0 问题）
-✗ G4 applicable 布尔 （1 问题）
-  - G4: applicable 应为 true/false，实为: 'conditional'
-✓ G5 wu 为数字       （0 问题）
-✓ G6 tags 为列表     （0 问题）
-✓ G7 路径约定        （0 问题）
-
-总计：1 项需修复，6 项通过
-```
-
 ---
 
 ## 与现有工具的关系
 
 | 工具 | 职责 |
 |------|------|
-| CHK5（本基因） | 基因组合规检查（项目文档、gene frontmatter） |
+| CHK5（本基因） | 基因组合规检查（frontmatter 格式 G1–G6 + 内容时效 S1–S5） |
 | CHK6 | wiki 页面全量合规（结构 N1–N6 + 内容 C1–C8） |
 | /comply skill | CHK6 的 Claude 入口 |
 | SAF1 | 新项目安全配置（deny 列表、Git 安全） |
