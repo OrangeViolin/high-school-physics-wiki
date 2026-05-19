@@ -234,7 +234,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [SCN12-volume-scan-discover.md](SCN12-volume-scan-discover.md)（shiji-kb）
 - [SCN13-theme-batch-discover.md](SCN13-theme-batch-discover.md)（shiji-kb）
 - [SCN14-premium-quality-matrix.md](SCN14-premium-quality-matrix.md)（shiji-kb）
-- [QUO24-pn-accuracy-audit.md](QUO24-pn-accuracy-audit.md)（shiji-kb）
+- SCN15-pn-accuracy-audit.md（shiji-kb）  → 后改名为 [QUO24-pn-accuracy-audit.md](QUO24-pn-accuracy-audit.md)
 
 ---
 
@@ -613,4 +613,12 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - 全库 89 个基因文件修正过时 `group:` 字段（单字母 → 三字母前缀）
 
 当前总量：**331 个**基因文件（其中 **329 个**活跃，**2 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)；CHK5-norm-check.md 已删除；不含 README.md 和 CHANGELOG.md）。
+
+---
+
+### 2026-05-19 · [memex] SCN15 改前缀为 QUO24
+
+**更名（1 个）：**
+
+- SCN15-pn-accuracy-audit.md → [QUO24-pn-accuracy-audit.md](QUO24-pn-accuracy-audit.md)（memex）  （PN 引文准确性审计职能属 QUO 引文核验组，原置 SCN 组不当；文件内容不变，id/group/调用示例同步更新）
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
