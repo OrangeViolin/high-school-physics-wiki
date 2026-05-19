@@ -3,7 +3,7 @@
 Build a mapping from epub page_N markers to wiki paragraph PNs.
 
 Usage:
-    python3 wiki/scripts/build_page_map.py [--epub PATH] [--wiki WIKI_PAGES_DIR] [--out OUTPUT_JSON]
+    python3 wiki/scripts/build_page_map.py [--epub PATH] [--out OUTPUT_JSON]
 
 Outputs docs/wiki/data/page_map.json with structure:
   {
@@ -13,25 +13,22 @@ Outputs docs/wiki/data/page_map.json with structure:
     },
     ...
   }
+
+PN 权威来源: data/pn-source.json（由 build_pn_source.py 生成）
 """
 
 import argparse
 import json
-import os
 import re
 import sys
 import zipfile
 from pathlib import Path
 from bs4 import BeautifulSoup
-from page_utils import get_wiki_root, get_pages, get_public
+from page_utils import get_wiki_root, get_public, get_data_dir
 
 WIKI_ROOT = get_wiki_root()
 DEFAULT_EPUB = None
-DEFAULT_WIKI_PAGES = get_pages(WIKI_ROOT)
 DEFAULT_OUT = get_public(WIKI_ROOT) / "data/page_map.json"
-
-# PN line pattern: [NNN-PPP] text...
-RE_PN_LINE = re.compile(r'^\[([A-Z]?\d{2,3}-\d{3,4})\](.+)', re.MULTILINE)
 
 
 def normalize(text: str) -> str:
@@ -56,24 +53,23 @@ def get_first_para_text(soup: BeautifulSoup, page_anchor: str) -> str | None:
     return None
 
 
-def build_wiki_index(wiki_pages_dir: Path) -> dict[str, dict]:
+def load_pn_index() -> dict[str, list[tuple[str, str]]]:
+    """从 pn-source.json 加载 PN 索引。
+
+    返回 {chapter_num: [(pn, normalized_text)]}，与原 build_wiki_index 接口一致。
     """
-    Build index: chapter_num_str -> list of (pn, normalized_text).
-    chapter_num_str is zero-padded like '001', '002', ..., '030' (Appendix-A), '031' (Appendix-B).
-    """
+    pn_source_path = get_data_dir(WIKI_ROOT) / 'pn-source.json'
+    if not pn_source_path.exists():
+        print(f"ERROR: {pn_source_path} 不存在，请先运行 build_pn_source.py", file=sys.stderr)
+        sys.exit(1)
+    pn_source: dict[str, str] = json.loads(pn_source_path.read_text(encoding='utf-8'))
+
     index: dict[str, list[tuple[str, str]]] = {}
-    for md_file in sorted(wiki_pages_dir.rglob("*.md")):
-        text = md_file.read_text(encoding='utf-8')
-        for m in RE_PN_LINE.finditer(text):
-            pn = m.group(1)      # e.g. '001-039'
-            content = m.group(2) # text after the PN tag
-            # Strip markdown formatting for comparison
-            plain = re.sub(r'\*+|`|~{2}|\[([^\]]+)\]\([^)]+\)', r'\1', content)
-            plain = plain.strip()
-            chap_num = pn.split('-')[0]  # '001'
-            if chap_num not in index:
-                index[chap_num] = []
-            index[chap_num].append((pn, normalize(plain)))
+    for pn, text in pn_source.items():
+        chap_num = pn.split('-')[0]
+        if chap_num not in index:
+            index[chap_num] = []
+        index[chap_num].append((pn, normalize(text)))
     return index
 
 
@@ -126,10 +122,10 @@ def find_best_match(needle_text: str, candidates: list[tuple[str, str]]) -> str 
     return best_pn
 
 
-def build_page_map(epub_path: Path, wiki_pages_dir: Path) -> dict:
-    """Build full page map from epub and wiki pages."""
-    print(f"Loading wiki PN index from {wiki_pages_dir}...")
-    wiki_index = build_wiki_index(wiki_pages_dir)
+def build_page_map(epub_path: Path) -> dict:
+    """Build full page map from epub using pn-source.json."""
+    print(f"Loading PN index from pn-source.json...")
+    wiki_index = load_pn_index()
     total_pns = sum(len(v) for v in wiki_index.values())
     print(f"  Indexed {total_pns} PN entries across {len(wiki_index)} chapters")
 
@@ -183,7 +179,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--epub', default=None,
                         help='Path to the epub file (required)')
-    parser.add_argument('--wiki', default=str(DEFAULT_WIKI_PAGES))
     parser.add_argument('--out', default=str(DEFAULT_OUT))
     parser.add_argument('--dry-run', action='store_true', help='Print stats but do not write output')
     args = parser.parse_args()
@@ -191,7 +186,7 @@ def main():
     if args.epub is None:
         parser.error('--epub is required: please specify the epub file path with --epub /path/to/file.epub')
 
-    page_map = build_page_map(Path(args.epub), Path(args.wiki))
+    page_map = build_page_map(Path(args.epub))
 
     total = sum(len(v) for v in page_map.values())
     print(f"Total page markers mapped: {total} across {len(page_map)} xhtml files")

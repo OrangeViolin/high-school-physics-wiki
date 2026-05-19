@@ -2,7 +2,7 @@
 """
 pn_verify.py — 核验 wiki 页面 PN 引注正确性
 
-提取 blockquote 中的 > 引文（NNN-PPP），用 corpus_search.py 回查语料，
+提取 blockquote 中的 > 引文（NNN-PPP），在 pn-source.json 中回查，
 比对声称的 PN 与实际位置，不一致则报告或自动修正。
 
 用法:
@@ -27,17 +27,28 @@ import subprocess
 import sys
 from pathlib import Path
 
-_SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(_SCRIPT_DIR))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import corpus_search as cs  # 直接导入，避免多次启动子进程
-from page_utils import get_wiki_root, get_pages, strip_wikilinks
+from page_utils import get_wiki_root, get_pages, get_data_dir, strip_wikilinks
 
-WIKI_ROOT  = get_wiki_root()
+WIKI_ROOT    = get_wiki_root()
 _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
-PAGES_DIR  = get_pages(WIKI_ROOT)
-EDIT_PAGE  = _SCRIPTS_DIR / "edit_page.py"
-RECORD_REV = _SCRIPTS_DIR / "record_revision.py"
+PAGES_DIR    = get_pages(WIKI_ROOT)
+EDIT_PAGE    = _SCRIPTS_DIR / "edit_page.py"
+RECORD_REV   = _SCRIPTS_DIR / "record_revision.py"
+
+# ── pn-source.json 加载（懒加载，首次使用时读入）─────────────────────────────
+_PN_SOURCE: dict[str, str] | None = None
+
+def _get_pn_source() -> dict[str, str]:
+    global _PN_SOURCE
+    if _PN_SOURCE is None:
+        path = get_data_dir(WIKI_ROOT) / 'pn-source.json'
+        if not path.exists():
+            print(f"⚠ pn-source.json 未找到（{path}），请先运行 build_pn_source.py", file=sys.stderr)
+            _PN_SOURCE = {}
+        else:
+            _PN_SOURCE = json.loads(path.read_text(encoding='utf-8'))
+    return _PN_SOURCE
 
 # 匹配 > 引文（NNN-PPP） 格式
 BLOCKQUOTE_CITE_RE = re.compile(
@@ -97,9 +108,18 @@ def extract_keywords(text: str) -> list[str]:
 
 
 def search_corpus(keyword: str) -> list[dict]:
-    """搜索语料，返回 [{pn, text}]（直接用导入的 corpus_search 模块）"""
-    results = cs.search(keyword, max_results=5)
-    return [{"pn": r["pn"], "text": r["text"][:80]} for r in results]
+    """在 pn-source.json 中按关键词搜索，返回 [{pn, text}]。"""
+    pn_source = _get_pn_source()
+    if not pn_source:
+        return []
+    kw = keyword.lower()
+    results = []
+    for pn, text in pn_source.items():
+        if kw in text.lower():
+            results.append({"pn": pn, "text": text[:80]})
+        if len(results) >= 20:   # 取前 20 后再按章过滤
+            break
+    return results
 
 
 def parse_citations(content: str) -> list[dict]:
