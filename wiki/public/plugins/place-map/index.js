@@ -41,7 +41,7 @@ export default {
       if (!mapEl) return rows;
 
       const type = front.type || meta.type;
-      if (type !== '地点' && type !== '国家') {
+      if (type !== 'place' && type !== 'state') {
         // 非地名页：隐藏地图区块
         mapEl.hidden = true;
         mapEl.innerHTML = '';
@@ -100,7 +100,7 @@ export default {
           const sidebarEl = document.getElementById('sidebar');
           if (sidebarEl) sidebarEl.hidden = false;
         } catch (e) {
-          console.error('[place-map] Leaflet 初始化失败:', e);
+          console.error('[place-map] Leaflet init failed:', e);
         }
       }, 0);
 

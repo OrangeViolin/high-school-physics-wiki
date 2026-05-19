@@ -127,9 +127,9 @@ export default {
       try {
         const r = await fetch(CHAPTER_MAP_URL);
         chapterMap = await r.json();
-        console.log(`[${PLUGIN_NAME}] 加载 ${Object.keys(chapterMap).length} 个章节映射`);
+        console.log(`[${PLUGIN_NAME}] Loaded ${Object.keys(chapterMap).length} chapter mappings`);
       } catch (e) {
-        console.warn(`[${PLUGIN_NAME}] 无法加载 ${CHAPTER_MAP_URL}:`, e);
+        console.warn(`[${PLUGIN_NAME}] Failed to load ${CHAPTER_MAP_URL}:`, e);
       }
     });
 

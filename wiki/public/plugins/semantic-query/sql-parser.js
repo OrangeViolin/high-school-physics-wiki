@@ -21,7 +21,7 @@ export function parse(tokens) {
   const expect = (type, value) => {
     const t = peek();
     if (!t || t.type !== type || (value !== undefined && t.value !== value)) {
-      throw new ParseError(`期望 ${type} ${value || ''}，实际 ${JSON.stringify(t)}`, t);
+      throw new ParseError(`Expected ${type}${value ? ' ' + value : ''}, got ${JSON.stringify(t)}`, t);
     }
     return consume();
   };
@@ -41,7 +41,7 @@ export function parse(tokens) {
 
   function parsePrimary() {
     const t = peek();
-    if (!t) throw new ParseError('意外的语句结束', tokens[pos - 1]);
+    if (!t) throw new ParseError('Unexpected end of statement', tokens[pos - 1]);
 
     if (t.type === 'string')  { consume(); return { type: 'string', value: t.value }; }
     if (t.type === 'number')  { consume(); return { type: 'number', value: t.value }; }
@@ -80,7 +80,7 @@ export function parse(tokens) {
       return expr;
     }
 
-    throw new ParseError('意外的 token', t);
+    throw new ParseError(`Unexpected token: ${JSON.stringify(t)}`, t);
   }
   }
 
@@ -177,12 +177,12 @@ export function parse(tokens) {
   /** 读取别名：可以是 identifier 或 keyword（如 AS count、AS type） */
   function parseAlias() {
     const t = peek();
-    if (!t) throw new ParseError('AS 后缺少别名', tokens[pos - 1]);
+    if (!t) throw new ParseError('Expected alias after AS', tokens[pos - 1]);
     if (t.type === 'identifier' || t.type === 'keyword') {
       pos++;
       return t.value;
     }
-    throw new ParseError('AS 后需要标识符或关键字', t);
+    throw new ParseError('Expected identifier or keyword after AS', t);
   }
 
   function parseColumn() {
@@ -272,6 +272,6 @@ export function parse(tokens) {
 /** 便捷方法：tokenize + parse 一步完成 */
 export function parseSQL(query) {
   const tokens = tokenize(query);
-  if (tokens.length === 0) throw new ParseError('空查询', null);
+  if (tokens.length === 0) throw new ParseError('Empty query', null);
   return parse(tokens);
 }

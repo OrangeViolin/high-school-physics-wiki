@@ -267,7 +267,7 @@ function renderBrowse(core, { TITLE, PAGE_SIZE, FACETS, QUALITY_LEVELS, BOOK_ORD
     ].join(' · ');
 
     return `<div class="res-header">
-        <span class="res-count"><strong>${total}</strong> ${core.lang === 'zh' ? '个页面' : core.lang === 'ja' ? 'ページ' : `page${total !== 1 ? 's' : ''}`}${activeFilters ? ' · ' + activeFilters : ''}</span>
+        <span class="res-count">${t('browse_n_pages').replace('%s', `<strong>${total}</strong>`)}${activeFilters ? ' · ' + activeFilters : ''}</span>
       </div>
       <ul class="res-list">${items || `<li class="res-empty">${t('no_results')}</li>`}</ul>
       ${pagerHtml}`;

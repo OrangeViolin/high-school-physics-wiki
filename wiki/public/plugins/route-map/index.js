@@ -191,7 +191,7 @@ function renderRouteMap(containerId, places, title) {
 
     // 自动缩放到所有点
     map.fitBounds(L.latLngBounds(latLngs), { padding: [24, 24] });
-  }).catch(e => console.error('[route-map] Leaflet 加载失败:', e));
+  }).catch(e => console.error('[route-map] Leaflet load failed:', e));
 }
 
 export default {
@@ -205,7 +205,7 @@ export default {
     fetch(COORDS_URL)
       .then(r => r.json())
       .then(data => { _placeCoords = data; })
-      .catch(e => console.warn('[route-map] 坐标数据加载失败:', e));
+      .catch(e => console.warn('[route-map] Coordinate data load failed:', e));
 
     core.hooks.onAfterRender.add(async (html, ctx) => {
       // semantic-block 将未知块类型转为:

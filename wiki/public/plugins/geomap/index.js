@@ -130,7 +130,7 @@ function renderGeomap(containerId, pins, title) {
     });
 
     map.fitBounds(L.latLngBounds(latLngs), { padding: [32, 32] });
-  }).catch(e => console.error('[geomap] Leaflet 加载失败:', e));
+  }).catch(e => console.error('[geomap] Leaflet load failed:', e));
 }
 
 export default {
@@ -143,7 +143,7 @@ export default {
     fetch(COORDS_URL)
       .then(r => r.json())
       .then(data => { _placeCoords = data; })
-      .catch(e => console.warn('[geomap] 坐标数据加载失败:', e));
+      .catch(e => console.warn('[geomap] Coordinate data load failed:', e));
 
     core.hooks.onAfterRender.add(async (html, ctx) => {
       const RE = /<div class="semantic-block" data-block-type="geomap" data-meta='([^']*)' hidden><\/div>/g;

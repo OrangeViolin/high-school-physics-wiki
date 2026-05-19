@@ -201,6 +201,9 @@ export const STRINGS = {
   rc_next_page:         { zh: '下一页 →',            en: 'Next →',                  ja: '次へ →' },
   rc_hist_badge:        { zh: '修订历史',            en: 'Revision History',        ja: '編集履歴' },
   rc_back_to_page:      { zh: '← 返回阅读页',        en: '← Back to article',       ja: '← 記事に戻る' },
+  rc_page_num:          { zh: '第 %s/%s 页',         en: 'page %s/%s',              ja: '%s/%s ページ' },
+  rc_revisions_summary: { zh: '显示 %s 条修订 · %s 个页面', en: '%s revisions · %s pages', ja: '%s 件の編集 · %s ページ' },
+  rc_total_clamp:       { zh: '（共 %s 条，显示最新 %s 条）', en: '(%s total, showing latest %s)', ja: '（全 %s 件、最新 %s 件を表示）' },
   rv_hist_version:      { zh: '历史版本',            en: 'Historical version',      ja: '過去のバージョン' },
   rv_current:           { zh: '→ 当前版本',          en: '→ Current version',       ja: '→ 現在のバージョン' },
   rv_all_revisions:     { zh: '→ 全部修订',          en: '→ All revisions',         ja: '→ 全リビジョン' },
@@ -224,6 +227,7 @@ export const STRINGS = {
   diff_no_summary:      { zh: '（无）',              en: '(none)',                  ja: '（なし）' },
 
   // ── browse ────────────────────────────────────────────────────────────────
+  browse_n_pages:       { zh: '%s 个页面',           en: '%s pages',                ja: '%s ページ' },
   browse_all_types:     { zh: '全部类型',            en: 'All types',               ja: 'すべての種類' },
   browse_all_volumes:   { zh: '全部书册',            en: 'All volumes',             ja: 'すべての巻' },
   browse_quality:       { zh: '内容质量',            en: 'Quality',                 ja: '品質' },
@@ -239,6 +243,7 @@ export const STRINGS = {
   chap_last:            { zh: '已是最后一章',        en: 'Last chapter',            ja: '最後の章です' },
 
   // ── semantic-history ─────────────────────────────────────────────────────
+  sh_total_note:        { zh: '（共 %s 条）',        en: '(%s total)',              ja: '（合計 %s 件）' },
   sh_date_since:        { zh: '起始日期',            en: 'From date',               ja: '開始日' },
   sh_date_until:        { zh: '截止日期',            en: 'To date',                 ja: '終了日' },
   sh_major:             { zh: '重大',                en: 'Major',                   ja: '大規模' },
@@ -284,6 +289,7 @@ export const STRINGS = {
   error_title:          { zh: '错误',               en: 'Error',                   ja: 'エラー' },
 
   // ── semantic-query ────────────────────────────────────────────────────────
+  sq_n_results:         { zh: '%s 条结果',           en: '%s results',              ja: '%s 件' },
   sq_no_data:           { zh: '数据未加载',          en: 'Data not loaded',         ja: 'データ未読み込み' },
   sq_parse_error:       { zh: 'SQL 解析错误',        en: 'SQL parse error',         ja: 'SQL 解析エラー' },
   sq_exec_error:        { zh: 'SQL 执行错误',        en: 'SQL execution error',     ja: 'SQL 実行エラー' },

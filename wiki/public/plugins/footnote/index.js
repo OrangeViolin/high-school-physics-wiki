@@ -50,7 +50,7 @@ export default {
       style.textContent = CSS;
       document.head.appendChild(style);
     } catch (e) {
-      console.warn('[footnote] 插件加载失败，脚注将不渲染:', e);
+      console.warn('[footnote] Plugin load failed, footnotes will not render:', e);
     }
   },
 };

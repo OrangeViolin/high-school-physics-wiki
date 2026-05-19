@@ -83,7 +83,7 @@ function buildPager(current, total, t) {
       ? `<span class="pager-current">${label}</span>`
       : `<a class="pager-link${cls ? ' ' + cls : ''}" href="#${encodeURIComponent('Special:Recent')}?page=${n}">${label}</a>`;
   const parts = [];
-  if (current > 1) parts.push(mk(current - 1, t('rc_prev_page') || '← 上一页', 'prev'));
+  if (current > 1) parts.push(mk(current - 1, t('rc_prev_page'), 'prev'));
   const lo = Math.max(1, current - 2);
   const hi = Math.min(total, current + 2);
   if (lo > 1) parts.push(mk(1, '1'));
@@ -91,7 +91,7 @@ function buildPager(current, total, t) {
   for (let i = lo; i <= hi; i++) parts.push(mk(i, String(i)));
   if (hi < total - 1) parts.push('<span class="pager-gap">…</span>');
   if (hi < total) parts.push(mk(total, String(total)));
-  if (current < total) parts.push(mk(current + 1, t('rc_next_page') || '下一页 →', 'next'));
+  if (current < total) parts.push(mk(current + 1, t('rc_next_page'), 'next'));
   return `<nav class="pager">${parts.join(' ')}</nav>`;
 }
 
@@ -126,7 +126,7 @@ async function renderHistory(core, page) {
   const rows = displayed.map(e => {
     const revId   = e.id || e.rev_id;
     const isLatest = revId === latestId;
-    const badge   = isLatest ? ' <span class="rc-badge-latest">最新</span>' : '';
+    const badge   = isLatest ? ` <span class="rc-badge-latest">${t('latest_badge')}</span>` : '';
 
     const ts      = escapeHtml(fmtTimestamp(e.ts ?? e.timestamp));
     const author  = escapeHtml(_fmtAuthor(e.au ?? e.author));
@@ -159,17 +159,17 @@ async function renderHistory(core, page) {
   }).join('');
 
   document.getElementById('article').innerHTML = `
-    <h1>${escapeHtml(label)} <span class="src-view-badge">${t('rc_hist_badge') || '修订历史'}</span></h1>
-    <p><a href="#${encodeURIComponent(page)}">${t('rc_back_to_page') || '← 返回页面'}</a></p>
+    <h1>${escapeHtml(label)} <span class="src-view-badge">${t('rc_hist_badge')}</span></h1>
+    <p><a href="#${encodeURIComponent(page)}">${t('rc_back_to_page')}</a></p>
     <p class="muted">${revs.length} ${t('sh_revisions')}</p>
     <table class="recent-changes hist"><thead><tr>
-      <th>${t('rc_col_date') || '时间'}</th>
-      <th>${t('rc_col_author') || '作者'}</th>
-      <th>${t('rc_col_summary') || '摘要'}</th>
-      <th>${t('rc_col_lines') || '行数'}</th>
-      <th>${t('rc_col_change') || '变化'}</th>
+      <th>${t('rc_col_time')}</th>
+      <th>${t('rc_col_author')}</th>
+      <th>${t('rc_col_summary')}</th>
+      <th>${t('rc_col_lines')}</th>
+      <th>${t('rc_col_changes')}</th>
       <th>diff</th>
-      <th>${t('rc_col_revision') || '修订'}</th>
+      <th>${t('rc_col_revision')}</th>
     </tr></thead><tbody>${rows}</tbody></table>`;
   document.body.classList.add('is-home');
   hideSidebar();
@@ -245,13 +245,13 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
   if (!r.ok) {
     if (r.status === 404) {
       document.getElementById('article').innerHTML =
-        `<nav class="category-crumb"><a href="#">← ${t('rc_back_home') || '首页'}</a></nav>
-         <h1>${t('recent') || '最近修订'}</h1>
-         <p class="category-empty">${t('no_revisions') || '暂无修订记录。'}</p>`;
+        `<nav class="category-crumb"><a href="#">${t('rc_back_home')}</a></nav>
+         <h1>${t('recent')}</h1>
+         <p class="category-empty">${t('no_revisions')}</p>`;
       document.body.classList.add('is-home');
       hideSidebar();
-      document.getElementById('crumb').textContent = t('recent') || '最近修订';
-      document.title = `${t('recent') || '最近修订'} · ${core.siteName}`;
+      document.getElementById('crumb').textContent = t('recent');
+      document.title = `${t('recent')} · ${core.siteName}`;
       document.getElementById('src-info').textContent = 'recent.lite.jsonl';
       window.scrollTo(0, 0);
       return;
@@ -271,7 +271,7 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
 
   const rows = slice.map(e => {
     const pageLink = `<a href="#${encodeURIComponent(e.page)}">${escapeHtml(e.label || e.page)}</a>`;
-    const histLink = `<a href="#?history=${encodeURIComponent(e.page)}">${t('rc_hist_badge') || '历史'}</a>`;
+    const histLink = `<a href="#?history=${encodeURIComponent(e.page)}">${t('history')}</a>`;
     const revLink  = `<a href="#?revision=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">${escapeHtml(e.rev_id)}</a>`;
     const diffLink = `<a href="#?diff=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">diff</a>`;
     return `<tr>
@@ -286,36 +286,34 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
 
   const uniquePages = new Set(recent.map(e => e.page)).size;
   const logNote = allEntries.length > DISPLAY_LIMIT
-    ? (core.lang === 'zh'
-        ? `（共 ${allEntries.length} 条，显示最新 ${DISPLAY_LIMIT} 条）`
-        : `(${allEntries.length} total, showing latest ${DISPLAY_LIMIT})`)
+    ? t('rc_total_clamp').replace('%s', allEntries.length).replace('%s', DISPLAY_LIMIT)
     : '';
 
   const body = slice.length === 0
-    ? `<p class="category-empty">${t('no_revisions') || '暂无修订记录。'}</p>`
+    ? `<p class="category-empty">${t('no_revisions')}</p>`
     : `<table class="recent-changes">
         <thead><tr>
-          <th>${t('rc_col_date') || '时间'}</th>
-          <th>${t('rc_col_page') || '页面'}</th>
-          <th>${t('rc_col_author') || '作者'}</th>
-          <th>${t('rc_col_size') || '大小'}</th>
-          <th>${t('rc_col_summary') || '摘要'}</th>
-          <th>${t('rc_col_revision') || '修订'}</th>
+          <th>${t('rc_col_time')}</th>
+          <th>${t('rc_col_page')}</th>
+          <th>${t('rc_col_author')}</th>
+          <th>${t('rc_col_size')}</th>
+          <th>${t('rc_col_summary')}</th>
+          <th>${t('rc_col_revision')}</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>
       ${totalPages > 1 ? buildPager(pageNum, totalPages, t) : ''}`;
 
   document.getElementById('article').innerHTML =
-    `<nav class="category-crumb"><a href="#">← ${t('rc_back_home') || '首页'}</a></nav>
-     <h1>${t('recent') || '最近修订'} <small class="muted">${core.lang === 'zh' ? `第 ${pageNum}/${totalPages} 页` : `page ${pageNum}/${totalPages}`}</small></h1>
-     <p class="category-summary">${core.lang === 'zh' ? `显示 <strong>${totalEntries}</strong> 条修订 · <strong>${uniquePages}</strong> 个页面` : `<strong>${totalEntries}</strong> revisions · <strong>${uniquePages}</strong> pages`} ${escapeHtml(logNote)}</p>
+    `<nav class="category-crumb"><a href="#">${t('rc_back_home')}</a></nav>
+     <h1>${t('recent')} <small class="muted">${t('rc_page_num').replace('%s', pageNum).replace('%s', totalPages)}</small></h1>
+     <p class="category-summary">${t('rc_revisions_summary').replace('%s', `<strong>${totalEntries}</strong>`).replace('%s', `<strong>${uniquePages}</strong>`)} ${escapeHtml(logNote)}</p>
      ${body}`;
 
   document.body.classList.add('is-home');
   hideSidebar();
-  document.getElementById('crumb').textContent = t('recent') || '最近修订';
-  document.title = `${t('recent') || '最近修订'} · ${core.siteName}`;
+  document.getElementById('crumb').textContent = t('recent');
+  document.title = `${t('recent')} · ${core.siteName}`;
   document.getElementById('src-info').textContent = 'recent.lite.jsonl';
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);

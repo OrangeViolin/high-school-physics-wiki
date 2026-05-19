@@ -52,7 +52,7 @@ function renderSQLQuery(meta, kbData, core) {
   const { columns, rows } = result;
   const titleHtml = meta.title ? `<div class="query-title">${esc(meta.title)}</div>` : '';
   const n = rows.length;
-  const countHtml = `<div class="query-count">${core.lang === 'zh' ? `${n} 条结果` : core.lang === 'ja' ? `${n} 件` : `${n} result${n !== 1 ? 's' : ''}`}</div>`;
+  const countHtml = `<div class="query-count">${t('sq_n_results').replace('%s', n)}</div>`;
   const display = meta.display || 'table';
 
   if (display === 'count') {
@@ -403,7 +403,7 @@ export function renderQueryBlock(meta, kbData, core) {
   const display = meta.display || 'list';
   const titleHtml = meta.title ? `<div class="query-title">${esc(meta.title)}</div>` : '';
   const n = results.length;
-  const countHtml = `<div class="query-count">${core?.lang === 'zh' ? `${n} 条结果` : core?.lang === 'ja' ? `${n} 件` : `${n} result${n !== 1 ? 's' : ''}`}</div>`;
+  const countHtml = `<div class="query-count">${t('sq_n_results').replace('%s', n)}</div>`;
 
   if (display === 'count') {
     return `${titleHtml}${countHtml}`;
@@ -645,7 +645,7 @@ export default {
         const block = blocks[idx];
         if (!block || block.blockType !== 'query') return match;
         const rendered = renderQueryBlock(block.meta, kbData, core);
-        console.log(`[sq] ${pid} 块#${idx} meta=`, block.meta, `结果长度=${rendered.length}`);
+        console.log(`[sq] ${pid} block#${idx} meta=`, block.meta, `result length=${rendered.length}`);
         // 仅替换占位符本身，保留段落内其他内容（标题文本等）
         const ph = PH_OPEN + idxStr + PH_CLOSE;
         return match.replace(ph, rendered);
@@ -654,9 +654,9 @@ export default {
 
     // 控制台调试：window.wikiDebugQuery
     window.wikiDebugQuery = (meta) => {
-      console.log('[sq] 调试查询 meta=', meta);
+      console.log('[sq] debug query meta=', meta);
       const result = executeQuery(meta, kbData);
-      console.log(`[sq] 结果数: ${result.length}`, result.slice(0, 3));
+      console.log(`[sq] result count: ${result.length}`, result.slice(0, 3));
       return result;
     };
   },

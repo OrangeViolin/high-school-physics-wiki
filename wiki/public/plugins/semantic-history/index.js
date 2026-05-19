@@ -42,7 +42,7 @@ async function loadEnriched(core) {
   if (_cache) return _cache;
   const bust = `?v=${Math.floor(Date.now() / 60000)}`;
   const r = await fetch('recent.lite.jsonl' + bust);
-  if (!r.ok) throw new Error('recent.lite.jsonl 加载失败');
+  if (!r.ok) throw new Error('recent.lite.jsonl load failed');
   const text = await r.text();
   const entries = text.trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
   _cache = enrichAll(entries.reverse(), core.registry.pages); // 最新在前
@@ -97,7 +97,7 @@ async function renderSemanticHistory(core, params) {
     <h1>${title} <small style="font-size:.6em;font-weight:normal">Special:SemanticHistory</small></h1>
     ${buildStatsBar(all, filtered, t)}
     ${buildFilterForm(fType, fAuthor, fChangeType, fSince, fUntil, fMagnitude, types, authors, changeTypes, t)}
-    <p style="color:#666;margin:.5em 0">${total} ${t('sh_revisions')}${total !== all.length ? (core.lang === 'zh' ? `（共 ${all.length} 条）` : `(${all.length} total)`) : ''}</p>
+    <p style="color:#666;margin:.5em 0">${total} ${t('sh_revisions')}${total !== all.length ? ` ${t('sh_total_note').replace('%s', all.length)}` : ''}</p>
     ${buildTable(slice, t, core.lang)}
     ${buildPager(page, totalPg, p, t)}`;
 

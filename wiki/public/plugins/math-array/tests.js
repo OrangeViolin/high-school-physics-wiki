@@ -97,5 +97,5 @@ test('已提升的不重复提升',
   'text $$a\\\\b$$ end'
 );
 
-console.log(`\n结果: ${passed} 通过, ${failed} 失败`);
+console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

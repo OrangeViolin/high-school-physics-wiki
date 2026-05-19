@@ -74,14 +74,14 @@ async function renderSource(core, pid, meta) {
       highlightWithShiki(),
       rejectAfter(TIMEOUT_MS, 'Shiki timeout'),
     ]);
-    console.debug('[source-view] Shiki 高亮完成');
+    console.debug('[source-view] Shiki highlight complete');
   } catch (e) {
-    console.warn('[source-view] Shiki 失败，降级 Prism:', e.message ?? e);
+    console.warn('[source-view] Shiki failed, falling back to Prism:', e.message ?? e);
     try {
       await highlightWithPrism();
-      console.debug('[source-view] Prism 降级高亮完成');
+      console.debug('[source-view] Prism fallback highlight complete');
     } catch (e2) {
-      console.warn('[source-view] Prism 也失败，纯文本显示');
+      console.warn('[source-view] Prism also failed, showing plain text');
     }
   }
 }
