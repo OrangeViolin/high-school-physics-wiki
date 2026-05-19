@@ -1,7 +1,7 @@
 ---
 id: QUO23-inline-pn-assertion-verify
 group: QUO
-wu: 35
+wu: 50
 diff_limit: 每轮≤50个词条扫描，只报告，不修改页面
 sources: []
 scope: general
@@ -12,7 +12,7 @@ born: 2026-05-19
 
 # QUO23 inline-pn-assertion-verify — 行内 PN 断言语义核验
 
-**定义**：提取 wiki 正文中**行内 PN 引注**（非 blockquote 中的 `（NNN-PPP）`），取其前文断言句，与 `pn-source.json` 中对应段落做关键词覆盖验证，检测"断言与 PN 原文无关"的错误引注。
+**定义**：提取 wiki 正文中**行内 PN 引注**（非 blockquote 中的 `（NNN-PPP）`），取其前文断言句，与 `pn-source.json` 中对应段落做关键词覆盖验证，将结果分为三类：PN 准确、PN 有误但全书存在更好的 PN、断言内容不在书中。
 
 ## 与 QUO24 的本质区别
 
@@ -23,14 +23,30 @@ born: 2026-05-19
 | 匹配方法 | `difflib` 字符级相似度 | 关键词在原文中的命中率 |
 | 典型错误 | 引文文字被改写 | PN 引注了不相关段落 |
 
+## 三类结果
+
+| 类型 | 含义 | 处置 |
+|------|------|------|
+| `ok` | PN 准确，断言关键词在对应段落中覆盖率 ≥ 阈值 | 不报告，正常通过 |
+| `wrong_pn` | 当前 PN 覆盖率不足，但全书存在覆盖率更高的 PN | 报告，附建议 PN，可交 FIX9 修复 |
+| `not_in_corpus` | 全书任何 PN 的覆盖率均不足阈值 | 报告，断言内容疑为书外知识，需人工核查 |
+
 ## 典型模式
 
 ```
-正确：韩信在汉二年被拜为大将军（008-039）
-      → 008-039 原文："王拜信为大将军"  ✅ 含"大将军"
+① ok：
+  韩信在汉二年被拜为大将军（008-039）
+  → 008-039 原文："王拜信为大将军"  ✅ "大将军" 命中，通过
 
-错误：韩信曾谏言楚汉议和（008-039）
-      → 008-039 原文："王拜信为大将军"  ❌ 无"议和"相关词
+② wrong_pn：
+  韩信谏言刘邦明修栈道（008-041）
+  → 008-041 覆盖率 0%；全库搜索发现 008-035 覆盖率 80%
+  ✗ PN 偏移，建议改为（008-035）
+
+③ not_in_corpus：
+  韩信曾与张良密谋议和（008-039）
+  → 008-039 覆盖率 0%；全库最高覆盖率 10%（仅"韩信"命中）
+  ✗ "议和""张良""密谋"全库无匹配，断言疑为书外内容
 ```
 
 ## 行内 PN 提取
@@ -113,6 +129,21 @@ def lookup_pn(ch: str, pp: str) -> tuple[str | None, str | None]:
         if key in pn_source:
             return key, pn_source[key]
     return None, None
+
+def find_best_pn(assertion: str, exclude_pn: str | None = None) -> tuple[str | None, float]:
+    """
+    全库搜索覆盖率最高的 PN。
+    返回 (best_pn_key, best_coverage)；若全库最高覆盖率为 0 则返回 (None, 0.0)。
+    """
+    best_key, best_cov = None, 0.0
+    for pn_key, text in pn_source.items():
+        if pn_key == exclude_pn:
+            continue
+        cov, _, _ = keyword_coverage(assertion, text)
+        if cov > best_cov:
+            best_cov = cov
+            best_key = pn_key
+    return best_key, best_cov
 ```
 
 ## 审计主函数
@@ -124,38 +155,88 @@ def verify_inline_pn_assertions(
     min_coverage: float = 0.5,   # 关键词覆盖率阈值
 ) -> list[dict]:
     """
-    审计单个页面的行内 PN 断言。
-    min_coverage：断言关键词至少有多少比例出现在原文段落中。
+    审计单个页面的行内 PN 断言，返回三类问题。
+    ok（通过）不计入返回列表。
     """
     issues = []
     for item in extract_inline_pn_assertions(content):
+        assertion = item['assertion']
         matched_key, corpus_text = lookup_pn(item['ch'], item['pp'])
 
+        # PN 编号不存在时，直接全库搜索判定类型
         if matched_key is None:
-            issues.append({
-                'type': 'pn_not_found',
-                'pn': item['pn'],
-                'assertion': item['assertion'],
-                'message': f"PN {item['pn']} 在 pn-source.json 中不存在",
-            })
+            best_pn, best_cov = find_best_pn(assertion)
+            if best_cov >= min_coverage:
+                issues.append({
+                    'type': 'wrong_pn',
+                    'pn': item['pn'],
+                    'assertion': assertion,
+                    'context': item['full_context'],
+                    'current_coverage': None,
+                    'suggested_pn': best_pn,
+                    'suggested_coverage': round(best_cov, 2),
+                    'message': (
+                        f"PN {item['pn']} 不存在；全库最佳匹配 {best_pn}（覆盖率 {best_cov:.0%}）"
+                    ),
+                })
+            else:
+                issues.append({
+                    'type': 'not_in_corpus',
+                    'pn': item['pn'],
+                    'assertion': assertion,
+                    'context': item['full_context'],
+                    'best_pn': best_pn,
+                    'best_coverage': round(best_cov, 2),
+                    'message': (
+                        f"PN {item['pn']} 不存在；全库最高覆盖率仅 {best_cov:.0%}，"
+                        f"断言内容疑为书外知识，建议改为无 PN 的外部知识标注"
+                    ),
+                })
             continue
 
-        coverage, hits, misses = keyword_coverage(item['assertion'], corpus_text)
-        if coverage < min_coverage:
+        coverage, hits, misses = keyword_coverage(assertion, corpus_text)
+
+        # ① ok：覆盖率达标，跳过
+        if coverage >= min_coverage:
+            continue
+
+        # 覆盖率不足：全库搜索判定是 wrong_pn 还是 not_in_corpus
+        best_pn, best_cov = find_best_pn(assertion, exclude_pn=matched_key)
+
+        if best_cov >= min_coverage:
+            # ② wrong_pn：全书有更好的 PN
             issues.append({
-                'type': 'assertion_pn_mismatch',
+                'type': 'wrong_pn',
                 'pn': matched_key,
-                'assertion': item['assertion'],
+                'assertion': assertion,
                 'context': item['full_context'],
-                'coverage': round(coverage, 2),
-                'hit_keywords': hits,
+                'current_coverage': round(coverage, 2),
+                'current_excerpt': corpus_text[:80] + '…',
+                'suggested_pn': best_pn,
+                'suggested_coverage': round(best_cov, 2),
                 'miss_keywords': misses,
-                'corpus_excerpt': corpus_text[:80] + '…',
                 'message': (
-                    f"断言关键词覆盖率 {coverage:.0%}（{len(hits)}/{len(hits)+len(misses)}），"
-                    f"未命中：{'、'.join(misses[:5])}"
+                    f"当前 PN 覆盖率 {coverage:.0%}，"
+                    f"建议改为 {best_pn}（覆盖率 {best_cov:.0%}）"
                 ),
             })
+        else:
+            # ③ not_in_corpus：全书均无足够覆盖，断言疑为书外知识
+            issues.append({
+                'type': 'not_in_corpus',
+                'pn': matched_key,
+                'assertion': assertion,
+                'context': item['full_context'],
+                'current_coverage': round(coverage, 2),
+                'best_pn': best_pn,
+                'best_coverage': round(best_cov, 2),
+                'miss_keywords': misses,
+                'message': (
+                    f"全库最高覆盖率仅 {best_cov:.0%}，"
+                    f"断言内容疑为书外知识，建议改为无 PN 的外部知识标注"
+                ),
+            })
+
     return issues
 ```
 
@@ -199,19 +280,43 @@ def bulk_verify(
 {
   "韩王信": [
     {
-      "type": "assertion_pn_mismatch",
+      "type": "wrong_pn",
+      "pn": "008-041",
+      "assertion": "韩信谏言刘邦明修栈道",
+      "context": "…韩信谏言刘邦明修栈道（008-041）",
+      "current_coverage": 0.0,
+      "current_excerpt": "汉王大喜，遂拜信为大将军…",
+      "suggested_pn": "008-035",
+      "suggested_coverage": 0.8,
+      "miss_keywords": ["谏言", "栈道"],
+      "message": "当前 PN 覆盖率 0%，建议改为 008-035（覆盖率 80%）"
+    },
+    {
+      "type": "not_in_corpus",
       "pn": "008-039",
-      "assertion": "韩信曾谏言楚汉议和",
-      "context": "…韩信曾谏言楚汉议和（008-039）",
-      "coverage": 0.33,
-      "hit_keywords": ["韩信"],
-      "miss_keywords": ["谏言", "议和"],
-      "corpus_excerpt": "王拜信为大将军，问以计策…",
-      "message": "断言关键词覆盖率 33%（1/3），未命中：谏言、议和"
+      "assertion": "韩信曾与张良密谋议和",
+      "context": "…韩信曾与张良密谋议和（008-039）",
+      "current_coverage": 0.1,
+      "best_pn": "008-039",
+      "best_coverage": 0.1,
+      "miss_keywords": ["张良", "密谋", "议和"],
+      "message": "全库最高覆盖率仅 10%，断言内容疑为书外知识，建议改为无 PN 的外部知识标注"
     }
   ]
 }
 ```
+
+## not_in_corpus 的处置建议
+
+当断言被判定为 `not_in_corpus` 时，说明该陈述的关键词在全书均无对应原文支撑，属**书外知识**（可能来自其他史料、二手文献或 AI 生成）。
+
+建议将该断言改为无 PN 引注的外部知识标注格式（具体措辞因 wiki 语言而异）：
+
+| wiki 语言 | 推荐标注方式 |
+|-----------|------------|
+| 中文古籍 wiki | 删去 PN，改为脚注或加注"据《XXX》" |
+| 通用 wiki | 删去 PN，保留陈述，必要时加 `[来源待考]` |
+| 严格引用模式 | 整句删除，避免无源断言混入 PN 体系 |
 
 ## 覆盖率阈值说明
 
@@ -235,4 +340,4 @@ FIX9（三层审计，搜索正确 PN，修复）
 
 ## WU 说明
 
-35 WU（pn-source.json 加载 3 WU + 行内 PN 提取 7 WU + 关键词覆盖计算 10 WU + 报告生成 5 WU + 批量驱动 10 WU）。
+50 WU（pn-source.json 加载 3 WU + 行内 PN 提取 7 WU + 当前 PN 覆盖计算 5 WU + 全库最佳 PN 搜索 20 WU + 报告生成 5 WU + 批量驱动 10 WU）。全库搜索（`find_best_pn`）是主要耗时步骤，每条断言遍历全量 pn-source；词条数多时建议限制每轮扫描页数。

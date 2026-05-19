@@ -66,7 +66,7 @@
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
 | [QUO22-assertion-pn-density-fix](../QUO22-assertion-pn-density-fix.md) | 40 | 前置：发现断言密度不足的页面（叙述/PN 比 >5），强制补 PN，保证概括性陈述有引注 |
-| [QUO23-inline-pn-assertion-verify](../QUO23-inline-pn-assertion-verify.md) | 35 | 核心：提取行内 PN 前的断言关键词，验证其在 pn-source[pn] 中的覆盖率（默认阈值 50%） |
+| [QUO23-inline-pn-assertion-verify](../QUO23-inline-pn-assertion-verify.md) | 50 | 核心：提取行内 PN 前的断言关键词，分三类报告——ok（覆盖率达标）/ wrong_pn（全库有更好 PN）/ not_in_corpus（书外知识，建议改为外部知识标注） |
 | [QUO8-citation-relevance-audit](../QUO8-citation-relevance-audit.md) | 30 | 相邻检查：blockquote 引文与页面主题相关性，排除"引文存在但风马牛不相及"的低质引注 |
 
 **与漂移的区分**：漂移是原话但 PN 错了；验证是概括语句，期望的不是字面匹配而是语义支撑。
