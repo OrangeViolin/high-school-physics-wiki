@@ -605,7 +605,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - [LNK19-backlinks-rebuild.md](LNK19-backlinks-rebuild.md)（memex）  （封装 `build_backlinks.py` 重建 `docs/wiki/backlinks.json`；触发场景：新增/删除页面、批量改链）
 - [PRE19-epub-to-txt.md](PRE19-epub-to-txt.md)（aima）  （epub 源文件 spine 顺序提取为 `corpus/raw.txt`，epub 专用入口，替代 PRE17 PDF 流程）
 - [PRE20-build-pn-source.md](PRE20-build-pn-source.md)（memex）  （构建 `data/pn-source.json` PN 统一检索源；PRE7 完成后执行，所有 PN 工具的下游依赖）
-- [QUO23-inline-pn-assertion-verify.md](QUO23-inline-pn-assertion-verify.md)（memex）  （行内 PN 断言语义核验：提取正文行内 `（NNN-PPP）`，取前文断言句与 pn-source.json 对应段落做关键词覆盖验证，检测断言与 PN 原文无关的错误引注）
+- [QUO23-inline-pn-assertion-verify.md](QUO23-inline-pn-assertion-verify.md)（memex）  （行内 PN 断言语义核验；后于 2026-05-20 重构为三类结果 + 英文支持，详见当日更新记录）
 
 **结构性变更：**
 
@@ -621,4 +621,16 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 **更名（1 个）：**
 
 - SCN15-pn-accuracy-audit.md → [QUO24-pn-accuracy-audit.md](QUO24-pn-accuracy-audit.md)（memex）  （PN 引文准确性审计职能属 QUO 引文核验组，原置 SCN 组不当；文件内容不变，id/group/调用示例同步更新）
+
+---
+
+### 2026-05-20 · [memex] QUO23 重构：三类结果 + 英文支持
+
+**更新（1 个）：**
+
+- [QUO23-inline-pn-assertion-verify.md](QUO23-inline-pn-assertion-verify.md)（memex）
+  - **三类结果**：`ok`（覆盖率达标，不报告）/ `wrong_pn`（全库有更好 PN，附 `suggested_pn`）/ `not_in_corpus`（全库均无足够覆盖，断言疑为书外知识，建议改为外部知识标注）
+  - **全库搜索**：新增 `find_best_pn()` 遍历 pn-source.json，区分 wrong_pn 与 not_in_corpus
+  - **英文支持**（aima 实验）：`detect_lang()` 自动判断 CJK/Latin；英文路径用小写单词提取 + 英文停用词过滤 + `\b` 词边界匹配；正则兼容半角括号 `(NNN-PPP)`
+  - WU 35 → 50；sources 加入 `[aima]`
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
