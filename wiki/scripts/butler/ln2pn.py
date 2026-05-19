@@ -2,13 +2,10 @@
 """
 给定语料文件行号，返回对应的 PN（NNN-PPP）。
 
-PN 格式：NNN-PPP
-  NNN = 零填充章节号
-        前言（单前言 wiki）→ preface_nnn（如 P01）
-        多版前言 wiki     → P01/P02/P03（按 preface_nnn_map）
-        第 N 章           → 001-016
-  PPP = 章内自然段序号（001起），空行分隔的文字块为一段
-        忽略标题行（以 # 开头）、空行、纯图片行（以 ![ 开头）
+PN 权威来源：data/pn-source.json（由 build_pn_source.py 构建）。
+通过对语料段落文本做归一化前缀匹配，在 pn-source.json 中定位 PN。
+
+来源: RFC-memex-0015（原 RFC-aima-0045）
 
 配置（local/config/butler.json，可选）：
   corpus_file      语料文件相对于 WIKI_ROOT 的路径
@@ -17,12 +14,11 @@ PN 格式：NNN-PPP
   preface_nnn      单前言 NNN 值（如 "P01"）；与 preface_nnn_map 二选一
   preface_nnn_map  多版前言映射 {"1":"P01","2":"P02","3":"P03"}
 
-来源: RFC-aima-0045
-
 用法:
     python3 ln2pn.py --line 1234
+    python3 ln2pn.py --line 1234 --corpus path/to/corpus.md
 输出:
-    章节: 第5章 (NNN=005), 段落: PPP=023, PN=005-023
+    章节: Chapter 5 (NNN=005), PN=005-023 (score=0.87)
 """
 from __future__ import annotations
 
@@ -33,140 +29,233 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_local_config
+from page_utils import get_wiki_root, get_local_config, get_data_dir
 
 WIKI_ROOT = get_wiki_root()
 _config_path = get_local_config(WIKI_ROOT) / "butler.json"
 _config = json.loads(_config_path.read_text()) if _config_path.exists() else {}
 
-CORPUS_FILE = WIKI_ROOT / _config.get("corpus_file", "corpus/人工智能简史3版定.md")
-RE_CHAPTER  = re.compile(_config.get("chapter_pattern", r'^##\s+第\s*(\d+)\s*章'))
-RE_PREFACE  = re.compile(_config.get("preface_pattern", r'^##\s+第\s*([123])\s*版前言'))
+_corpus_rel = _config.get("corpus_file")
+CORPUS_FILE = (WIKI_ROOT / _corpus_rel) if _corpus_rel else None
+
+RE_CHAPTER = re.compile(_config.get("chapter_pattern",
+    r'^#{1,3}\s+(?:第\s*|Chapter\s+|CHAPTER\s+)(\d+)(?:\s*章)?'))
+RE_PREFACE = re.compile(_config.get("preface_pattern",
+    r'^#{1,3}\s+(?:第\s*([123])\s*版前言|Preface|前言)'))
 _PREFACE_NNN_SINGLE = _config.get("preface_nnn", None)
 _PREFACE_NNN_MAP    = _config.get("preface_nnn_map", {"1": "P01", "2": "P02", "3": "P03"})
 
-# 忽略行：标题、空行、纯图片行（段落计数跳过这些）
-RE_SKIP = re.compile(r'^(\s*$|#|!\[)')
+MATCH_THRESHOLD = 0.35  # 归一化前缀匹配得分阈值
 
+
+# ── text normalization ────────────────────────────────────────────────────
+
+_BOLD_ITALIC = re.compile(r'\*{1,2}([^*]+)\*{1,2}')
+_UNDERLINE   = re.compile(r'_{1,2}([^_]+)_{1,2}')
+
+
+def _normalize(text: str) -> str:
+    """lowercase + 压缩空白 + 去除加粗斜体标记。"""
+    text = _BOLD_ITALIC.sub(r'\1', text)
+    text = _UNDERLINE.sub(r'\1', text)
+    return re.sub(r'\s+', ' ', text).strip().lower()
+
+
+# ── corpus: chapter boundary detection ───────────────────────────────────
 
 def build_section_map(lines: list[str]) -> list[tuple[int, str, str]]:
-    """
-    扫描语料，返回章节分段信息列表。
-    每项 = (start_line_0indexed, nnn_str, section_label)
-    最后一项的范围延伸至文件末。
-    """
+    """返回 [(start_0indexed, nnn_str, label), ...] 按顺序。"""
     sections: list[tuple[int, str, str]] = []
-
     for i, line in enumerate(lines):
         m = RE_PREFACE.match(line)
         if m:
             if _PREFACE_NNN_SINGLE is not None:
-                nnn = _PREFACE_NNN_SINGLE
-                label = 'Preface'
+                nnn, label = _PREFACE_NNN_SINGLE, 'Preface'
             else:
                 groups = m.groups()
-                key = groups[0] if groups else '1'
+                key = groups[0] if (groups and groups[0]) else '1'
                 nnn = _PREFACE_NNN_MAP.get(key, f'P0{key}')
                 label = f'第{key}版前言'
             sections.append((i, nnn, label))
             continue
-
         m = RE_CHAPTER.match(line)
         if m:
             n = int(m.group(1))
             nnn = str(n).zfill(3)
-            label = f'Chapter {n}' if _PREFACE_NNN_SINGLE is not None else f'第{n}章'
+            label = f'Chapter {n}'
             sections.append((i, nnn, label))
-
     return sections
 
 
-def line_to_pn(line_number: int, lines: list[str], sections: list[tuple[int, str, str]]) -> dict:
-    """
-    给定 1-indexed 行号，返回 PN 信息字典。
-    """
-    idx = line_number - 1  # 转为 0-indexed
-    if idx < 0 or idx >= len(lines):
-        return {'error': f'行号 {line_number} 超出范围（共 {len(lines)} 行）'}
-
-    # 找所属章节
-    current_section = None
-    section_start = 0
-    for i, (start, nnn, label) in enumerate(sections):
+def _find_section(idx: int, sections: list[tuple[int, str, str]]) -> tuple | None:
+    """返回 idx 所属章节 (start, nnn, label)，未找到返回 None。"""
+    result = None
+    for start, nnn, label in sections:
         if start <= idx:
-            current_section = (start, nnn, label)
-            section_start = start
+            result = (start, nnn, label)
         else:
             break
-
-    if current_section is None:
-        return {
-            'nnn': '000',
-            'ppp': '000',
-            'pn': '000-000',
-            'section': '章节前',
-            'line': line_number,
-        }
-
-    sec_start, nnn, label = current_section
-
-    # 在本章内计数自然段（到目标行）
-    para_num = 0
-    in_para = False
-    for i in range(sec_start + 1, idx + 1):  # 跳过章节标题行本身
-        line = lines[i]
-        is_blank = not line.strip()
-        is_skip = bool(RE_SKIP.match(line))
-
-        if is_blank or is_skip:
-            if in_para:
-                in_para = False
-        else:
-            if not in_para:
-                para_num += 1
-                in_para = True
-
-    ppp = str(max(para_num, 1)).zfill(3)
-    pn = f'{nnn}-{ppp}'
-
-    return {
-        'nnn': nnn,
-        'ppp': ppp,
-        'pn': pn,
-        'section': label,
-        'line': line_number,
-    }
+    return result
 
 
-def load_corpus() -> list[str]:
-    if not CORPUS_FILE.exists():
-        print(f'[错误] 语料文件不存在：{CORPUS_FILE}', file=sys.stderr)
+# ── corpus paragraph extraction ───────────────────────────────────────────
+
+def _extract_paragraph(idx: int, lines: list[str], sec_start: int) -> str:
+    """返回 idx 所在段落的合并文本（在章节范围内）。"""
+    # 向前找段落起始（遇到空行或章节标题停止）
+    start = idx
+    while start > sec_start:
+        prev = lines[start - 1]
+        if not prev.strip() or prev.startswith('#'):
+            break
+        start -= 1
+
+    # 向后收集段落（遇到空行或标题停止）
+    parts = []
+    i = start
+    while i < len(lines):
+        ln = lines[i]
+        if not ln.strip() or ln.startswith('#'):
+            break
+        parts.append(ln.strip())
+        i += 1
+
+    return ' '.join(parts)
+
+
+# ── pn-source.json lookup ─────────────────────────────────────────────────
+
+def load_pn_source(wiki_root: Path) -> dict[str, str]:
+    path = get_data_dir(wiki_root) / 'pn-source.json'
+    if not path.exists():
+        print(
+            f'[错误] pn-source.json 不存在：{path}\n'
+            f'请先执行：python3 wiki/scripts/build_pn_source.py',
+            file=sys.stderr,
+        )
         sys.exit(1)
-    return CORPUS_FILE.read_text(encoding='utf-8').splitlines()
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
-def main():
+def _prefix_score(query: str, candidate: str, prefix_len: int = 80) -> float:
+    """归一化前缀匹配得分（0-1）。"""
+    q = query[:prefix_len]
+    c = candidate[:prefix_len]
+    if not q:
+        return 0.0
+    match = 0
+    for a, b in zip(q, c):
+        if a == b:
+            match += 1
+        else:
+            break
+    return match / max(len(q), 1)
+
+
+def find_pn(para_text: str, nnn: str, pn_source: dict[str, str]) -> tuple[str | None, float]:
+    """
+    在 pn_source 中定位与 para_text 最匹配的 PN。
+    只搜索 key 以 nnn- 开头的条目（限定章节范围）。
+    返回 (pn_or_None, score)。
+    """
+    norm_query = _normalize(para_text)[:80]
+    if not norm_query:
+        return None, 0.0
+
+    prefix = f'{nnn}-'
+    best_pn, best_score = None, 0.0
+    for pn, text in pn_source.items():
+        if not pn.startswith(prefix):
+            continue
+        score = _prefix_score(norm_query, _normalize(text))
+        if score > best_score:
+            best_score = score
+            best_pn = pn
+
+    return best_pn, best_score
+
+
+# ── corpus loading ────────────────────────────────────────────────────────
+
+def load_corpus(corpus_path: Path) -> list[str]:
+    if not corpus_path.exists():
+        print(f'[错误] 语料文件不存在：{corpus_path}', file=sys.stderr)
+        sys.exit(1)
+    return corpus_path.read_text(encoding='utf-8').splitlines()
+
+
+# ── main ──────────────────────────────────────────────────────────────────
+
+def main() -> int:
     ap = argparse.ArgumentParser(description='行号转 PN（段落编号）')
     ap.add_argument('--line', type=int, required=True, help='1-indexed 行号')
+    ap.add_argument('--corpus', help='语料文件路径（覆盖 butler.json corpus_file）')
     ap.add_argument('--json', action='store_true', help='JSON 格式输出')
+    ap.add_argument('--threshold', type=float, default=MATCH_THRESHOLD,
+                    help=f'匹配得分阈值（默认 {MATCH_THRESHOLD}）')
     args = ap.parse_args()
 
-    lines = load_corpus()
-    sections = build_section_map(lines)
-    result = line_to_pn(args.line, lines, sections)
-
-    if 'error' in result:
-        print(f'[错误] {result["error"]}', file=sys.stderr)
-        sys.exit(1)
-
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.corpus:
+        corpus_path = Path(args.corpus)
+    elif CORPUS_FILE is not None:
+        corpus_path = CORPUS_FILE
     else:
         print(
-            f'章节: {result["section"]} (NNN={result["nnn"]}), '
-            f'段落: PPP={result["ppp"]}, PN={result["pn"]}'
+            f'[错误] 未配置语料文件。请在 {_config_path} 中设置 corpus_file，'
+            f'或通过 --corpus 指定路径。',
+            file=sys.stderr,
         )
+        sys.exit(1)
+
+    lines = load_corpus(corpus_path)
+    idx = args.line - 1
+    if idx < 0 or idx >= len(lines):
+        print(f'[错误] 行号 {args.line} 超出范围（共 {len(lines)} 行）', file=sys.stderr)
+        return 1
+
+    sections = build_section_map(lines)
+    section = _find_section(idx, sections)
+    if section is None:
+        if args.json:
+            print(json.dumps({'pn': '000-000', 'section': '章节前', 'line': args.line,
+                              'score': 0.0}, ensure_ascii=False))
+        else:
+            print(f'章节前（行 {args.line} 在第一章之前）')
+        return 0
+
+    sec_start, nnn, label = section
+
+    pn_source = load_pn_source(WIKI_ROOT)
+
+    para_text = _extract_paragraph(idx, lines, sec_start)
+    pn, score = find_pn(para_text, nnn, pn_source)
+
+    if pn is None or score < args.threshold:
+        fallback = f'{nnn}-???'
+        msg = (f'[warn] 未找到精确匹配（最高得分 {score:.2f} < 阈值 {args.threshold}）'
+               f'，章节 {nnn}（{label}）')
+        if args.json:
+            print(json.dumps({
+                'pn': fallback, 'nnn': nnn, 'section': label,
+                'line': args.line, 'score': round(score, 3),
+                'warn': '低置信度匹配',
+            }, ensure_ascii=False))
+        else:
+            print(msg, file=sys.stderr)
+            print(f'章节: {label} (NNN={nnn}), PN={fallback} (score={score:.2f})')
+        return 0
+
+    if args.json:
+        ppp = pn.split('-', 1)[1] if '-' in pn else '???'
+        print(json.dumps({
+            'pn': pn, 'nnn': nnn, 'ppp': ppp,
+            'section': label, 'line': args.line, 'score': round(score, 3),
+        }, ensure_ascii=False))
+    else:
+        print(f'章节: {label} (NNN={nnn}), PN={pn} (score={score:.2f})')
+
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

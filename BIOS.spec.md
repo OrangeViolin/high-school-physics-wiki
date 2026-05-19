@@ -830,6 +830,31 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
 - [ ] commit 所有章节页面
 
+### 4-H PN 检索源构建
+
+**前置条件**：4-G 完成（所有章节 PN 已标注并提交）。
+
+**目标**：将所有 chapter/preface 页面的 `[NNN-PPP]` 标注合并为 `data/pn-source.json`，作为 `ln2pn.py` 和 corpus search 的唯一权威 PN 检索入口。
+
+```bash
+python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
+# 输出：data/pn-source.json，key = PN，value = 纯文本段落
+```
+
+- [ ] 执行构建脚本，确认输出无报错
+- [ ] 验证条目数与 wiki chapter 中 PN 总数一致：
+  ```bash
+  python3 -c "import json; d=json.load(open('data/pn-source.json')); print(f'{len(d)} PN entries')"
+  ```
+- [ ] 抽样核查：从 pn-source.json 取 2-3 条，与对应 wiki chapter 页面核对内容
+- [ ] 验证 ln2pn.py 可用：
+  ```bash
+  WIKI_ROOT=. python3 "$MEMEX_ROOT/wiki/scripts/butler/ln2pn.py" --line 1
+  ```
+- [ ] `data/pn-source.json` 加入 `.gitignore`（构建产物，不进版本控制）
+
+**注意**：每次 PN 标注有修改（新增页面、调整 PN 编号），需重新执行本步骤使检索源保持同步。
+
 ## Phase 5：基础数据建设
 
 > **目标**：建立句子库（Sentence Index）和全文索引（FTS Index），作为内容分析（butler SCN5、QUO20 等）和前端搜索的基础数据。
