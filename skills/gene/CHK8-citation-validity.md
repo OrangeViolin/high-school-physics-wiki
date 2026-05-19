@@ -5,7 +5,7 @@ wu: 25
 diff_limit: 仅报告，不修改文件
 scope: general
 applicable: true
-tags: [citation, pn, quote, validity, detect, audit, gate]
+tags: [citation, pn, quote, validity, detect, audit, gate, hallucination]
 ---
 
 # CHK8 citation-validity — 引用合法性核验

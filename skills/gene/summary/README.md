@@ -9,6 +9,7 @@
 | [error-detection-correction.md](error-detection-correction.md) | 错误发现与纠错 | ~77 | 发现/修复/规则积累三层体系；含按错误类型的快速索引和 butler 调度频率 |
 | [discovery-exploration.md](discovery-exploration.md) | 发现与探索 | ~50 | SCN/EVV/MEA 等发现类 gene；含新 wiki 启动序列和 butler 循环中的发现顺序 |
 | [gene-evolution-cluster.md](gene-evolution-cluster.md) | 知识演化 | ~20 | EVV/RFT/ONT 等演化反思类 gene；供 wiki 建库后期治理阶段参考 |
+| [hallucination-detection.md](hallucination-detection.md) | 幻觉发现与防控 | ~17 | H1 引文幻觉/H2 事实幻觉/H3 归因幻觉三层；含字符串验证流水线和 butler 调度频率 |
 
 ## Tag 体系（gene 级别）
 
@@ -57,6 +58,7 @@ gene 文件的 `tags:` 字段使用以下约定词汇，支持跨文件检索。
 
 | tag | 含义 |
 |-----|------|
+| `hallucination` | 专门针对 AI 幻觉检测与防控（引文捏造/事实幻觉/归因错误） |
 | `evolve` | schema/结构演化相关 |
 | `pilot` | 类型 pilot 建设阶段 |
 | `template` | 模板生成/维护 |

@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P2
-tags: [detect, fix, pn, citation]
+tags: [detect, fix, pn, citation, hallucination]
 ---
 
 # QUO22 assertion-pn-density-fix — 断言PN密度修复

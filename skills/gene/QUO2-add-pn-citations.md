@@ -6,7 +6,7 @@ diff_limit: 8行
 sources: [shiji-kb]
 applicable: true
 scope: general
-tags: []
+tags: [pn, citation, build]
 ---
 
 # B2 add-pn-citations — 补 PN 行内引注

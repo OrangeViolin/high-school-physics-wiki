@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P2（每20轮）
-tags: [detect, fix, pn, citation]
+tags: [detect, fix, pn, citation, hallucination]
 ---
 
 # QUO21 pn-sentence-alignment-check — PN块句子对齐检测

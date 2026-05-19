@@ -58,7 +58,7 @@ id: 给岁月以文明
 type: quote
 label: 给岁月以文明，而不是给文明以岁月
 aliases: [给岁月以文明]
-tags: [名句, 宇宙社会学, 三体III]
+tags: [名句, 宇宙社会学, 三体III, build, citation]
 description: 《死神永生》中的核心人文宣言，表达了以人为本的宇宙观。
 books: [三体III]
 quality: featured

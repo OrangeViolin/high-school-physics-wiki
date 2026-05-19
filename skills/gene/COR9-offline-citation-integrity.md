@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P1（每20轮）
-tags: []
+tags: [detect, audit, citation, hallucination, gate]
 ---
 
 # COR9 offline-citation-integrity — 离线引文真实性检测
