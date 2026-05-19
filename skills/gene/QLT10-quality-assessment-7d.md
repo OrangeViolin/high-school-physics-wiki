@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: three-body wiki/scripts/quality_assessment.py——7 维质量评分；2026-05 移植
 tags: [detect, audit, quality]
+born: 2026-05-17
 ---
 
 # QLT10 quality-assessment-7d — 7 维质量评分

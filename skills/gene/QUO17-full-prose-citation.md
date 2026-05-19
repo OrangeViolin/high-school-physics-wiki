@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: tongjian wiki 对重要诏令/奏疏/史论等整篇散文进行不截断的全文引用，避免断章取义；含全文引用的特殊格式规范（blockquote嵌套+PN标注）；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # QUO17 full-prose-citation — 整篇散文/诏令全文引用

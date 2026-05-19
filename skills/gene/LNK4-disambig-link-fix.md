@@ -8,6 +8,7 @@ applicable: true
 origin: shiji-kb 对话记录分析，2026-05
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # C4 disambig-link-fix — 消歧义驱动的断链修复

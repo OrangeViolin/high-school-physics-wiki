@@ -5,6 +5,7 @@ wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # STC7: 领域词表构建

@@ -8,6 +8,7 @@ scope: general
 applicable: conditional
 origin: memex 语料准备实践；epub 来源无需 OCR，直接解析 spine 顺序 XHTML 提取纯文本；epub_to_txt.py 移植自 honglou wiki；2026-05 沉淀
 tags: [build, corpus]
+born: 2026-05-19
 ---
 
 # PRE19 epub-to-txt — epub 语料文本提取

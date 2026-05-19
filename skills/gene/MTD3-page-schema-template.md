@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: tongjian wiki W9反思轮发现页面质量问题的系统性根因是图式模板缺失；建立细分类型图式积累机制，将高质量词条解构为可复用模板；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # MTD3 page-schema-template — 页面细分类型图式反思与模板积累

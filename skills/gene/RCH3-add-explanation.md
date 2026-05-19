@@ -6,6 +6,7 @@ sources: [ai-history, external]
 applicable: true
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # RCH3 add-explanation — 新增通俗解释节

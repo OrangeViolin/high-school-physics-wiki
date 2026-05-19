@@ -8,6 +8,7 @@ applicable: true
 priority: F-P0
 scope: general
 tags: [detect, fix, rule, batch]
+born: 2026-05-17
 ---
 
 # FIX20 systematic-fix-loop — 批量系统性修复闭环

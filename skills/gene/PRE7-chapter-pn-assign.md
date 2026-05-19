@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: memex 通用 PN 段落编号标注规范；含图片块/代码块/对话块特殊处理；连续性验证；2026-05 实践
 tags: [build, pn]
+born: 2026-05-17
 ---
 
 # PRE7 chapter-pn-assign — 章节页 PN 段落编号全量标注

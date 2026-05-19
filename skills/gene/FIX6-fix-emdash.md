@@ -4,6 +4,7 @@ deprecated: true
 superseded_by: HKP31-fix-dash-density
 scope: general
 tags: [deprecated]
+born: 2026-05-17
 ---
 
 # FIX6 fix-emdash — 已废弃

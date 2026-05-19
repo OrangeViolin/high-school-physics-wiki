@@ -5,6 +5,7 @@ wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # STC4: 词法分析/POS标注

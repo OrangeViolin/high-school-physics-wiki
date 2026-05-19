@@ -6,6 +6,7 @@ diff_limit: 每轮≤8个成语/典故词条
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
+born: 2026-05-17
 origin: tongjian wiki 为出自《资治通鉴》的成语（草木皆兵/风声鹤唳/口蜜腹剑/请君入瓮等）建立专项词条，含语料验证和出处结构；2026-05 实践
 ---
 

@@ -7,6 +7,7 @@ applicable: false
 origin: honglou 对话记录分析，2026-05（120回章节段落切分经验）
 scope: general
 tags: [evolve, fix, format, content]
+born: 2026-05-17
 ---
 
 # RFT3 segment-paragraphs — 章节长段落语义切分

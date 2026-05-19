@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: U-P1
 tags: [rule, detect]
+born: 2026-05-17
 ---
 
 # RUL1 annotation-error-to-rule — 标注错误→规则反向积累

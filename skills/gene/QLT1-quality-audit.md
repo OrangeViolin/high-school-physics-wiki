@@ -7,6 +7,7 @@ scope: general
 applicable: true
 priority: H-P3（每11轮）
 tags: [detect, audit, quality, sample]
+born: 2026-05-17
 ---
 
 # QLT1 quality-audit — 随机质量抽查

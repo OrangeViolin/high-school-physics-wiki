@@ -6,6 +6,7 @@ sources: [three-body]
 scope: literary-fiction
 applicable: true
 tags: [discover, scan, content]
+born: 2026-05-17
 ---
 
 # SCN25 scene-discover — 名场面事件发现

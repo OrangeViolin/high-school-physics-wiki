@@ -7,6 +7,7 @@ sources: [three-body]
 scope: literary-fiction
 applicable: partial
 tags: [discover, scan, content]
+born: 2026-05-17
 ---
 
 # D3 scene-scan — 叙事关键场景扫描

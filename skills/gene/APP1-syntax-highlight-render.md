@@ -5,6 +5,7 @@ wu: 40
 scope: general
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # APP1: 语法高亮渲染

@@ -7,6 +7,7 @@ sources: [honglou]
 applicable: true
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # E3 wikilink-pass — 增量自动链接化

@@ -5,6 +5,7 @@ wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # REL5: 战争事件专项识别

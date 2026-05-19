@@ -8,6 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: [evolve, schema, detect, audit]
+born: 2026-05-18
 ---
 
 # EVV1 page-schema-reflection — 页面 schema 反思

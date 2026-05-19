@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 tags: []
+born: 2026-05-17
 ---
 
 # G9 historical-map — 历史地图裁切

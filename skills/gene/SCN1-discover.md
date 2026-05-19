@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: [discover, scan, wikilink, batch]
+born: 2026-05-17
 ---
 
 # D1 discover — 发现词条

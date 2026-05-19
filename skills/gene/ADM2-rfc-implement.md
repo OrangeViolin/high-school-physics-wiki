@@ -5,6 +5,7 @@ wu: 50
 scope: memex-admin
 sources: [memex]
 tags: []
+born: 2026-05-17
 ---
 
 # ADM2: RFC 实施

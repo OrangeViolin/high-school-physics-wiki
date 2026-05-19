@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: P0（最高优先级）
 tags: [fix, content, history]
+born: 2026-05-17
 ---
 
 # R1 restore-lost-section — 恢复丢失节

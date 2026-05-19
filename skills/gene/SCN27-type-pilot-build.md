@@ -6,6 +6,7 @@ diff_limit: 每次建 5 个 pilot 页（每页≤80 行）
 sources: [corpus]
 scope: general
 applicable: true
+born: 2026-05-18
 priority: H-P1
 tags: [pilot, type-system, build, quality-baseline]
 post: EVV5

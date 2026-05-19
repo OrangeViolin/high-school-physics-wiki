@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: H-P1（每20轮）
 tags: [detect, audit, citation, hallucination, gate]
+born: 2026-05-18
 ---
 
 # COR9 offline-citation-integrity — 离线引文真实性检测

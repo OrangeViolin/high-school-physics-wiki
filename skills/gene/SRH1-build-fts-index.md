@@ -6,6 +6,7 @@ sources: [honglou, tongjian, shiji-kb]
 scope: general
 applicable: true
 tags: []
+born: 2026-05-17
 ---
 
 # SRH1 build-fts-index — 全文索引构建

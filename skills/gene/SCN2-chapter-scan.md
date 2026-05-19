@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 tags: [discover, scan, coverage]
+born: 2026-05-17
 ---
 
 # D2 chapter-scan — 章节精读扫描

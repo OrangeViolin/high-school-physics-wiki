@@ -8,6 +8,7 @@ applicable: true
 origin: three-body 对话记录分析，2026-05（被引用最多的24页并发深化到15000字节经验）
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # H34 high-citation-enrich — 高引用页面并发深化

@@ -7,6 +7,7 @@ sources: [aima]
 scope: aima
 applicable: partial
 tags: [figure, illustration, image]
+born: 2026-05-19
 ---
 
 # G10 find-fig-by-context — 基于图注+上下文寻找配图

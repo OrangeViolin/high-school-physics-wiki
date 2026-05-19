@@ -7,6 +7,7 @@ scope: classical-chinese
 applicable: true
 origin: tongjian wiki H21人名质量审计工具，通过六种误提取模式对官职历任表执行周期性人名质量检查；包含 is_valid_name() 六种过滤条件；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # FLD8 office-table-name-audit — 官职历任表人名审计

@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: H-P3（每13轮）
 tags: [detect, audit, quality, sample]
+born: 2026-05-18
 ---
 
 # QLT12 random-sample-diagnosis — 随机抽样诊断

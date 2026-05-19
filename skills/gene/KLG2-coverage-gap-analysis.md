@@ -5,6 +5,7 @@ wu: 60
 scope: general
 sources: [shiji-kb]
 tags: [discover, scan, coverage]
+born: 2026-05-17
 ---
 
 # KLG2: 知识覆盖度缺口分析

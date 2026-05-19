@@ -8,6 +8,7 @@ scope: general
 applicable: conditional
 origin: ai-history PDF corpus 准备实践；双路径提取是所有 PDF 来源校勘流程的起点；2026-05 沉淀
 tags: []
+born: 2026-05-18
 ---
 
 # PRE17 pdf-dual-extract — PDF 双路径提取

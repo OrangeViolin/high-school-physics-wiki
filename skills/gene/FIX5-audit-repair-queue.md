@@ -8,6 +8,7 @@ scope: general
 applicable: true
 trigger: 每11轮或手动触发
 tags: [detect, audit, size, batch]
+born: 2026-05-17
 ---
 
 # R5 audit-repair-queue — 内容损失扫描

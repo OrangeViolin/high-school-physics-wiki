@@ -5,6 +5,7 @@ wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
 tags: [detect, audit, content, hallucination]
+born: 2026-05-17
 ---
 
 # RSN5: 事实可信度评估

@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb docs/skills/SKILL_03l_实体出现次数统计.md，2026-05（三层聚合策略解决canonical合并/粒度不一致/快照不同步问题）
 tags: []
+born: 2026-05-17
 ---
 
 # PRE3 entity-count-aggregate — 实体出现次数三层聚合统计

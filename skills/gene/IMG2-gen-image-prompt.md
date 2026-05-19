@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: partial
 tags: []
+born: 2026-05-17
 ---
 
 # G2 gen-image-prompt — 生成配图提示词

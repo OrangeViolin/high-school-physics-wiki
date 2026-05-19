@@ -6,6 +6,7 @@ sources: [three-body]
 scope: literary-fiction
 applicable: true
 tags: []
+born: 2026-05-17
 ---
 
 # FLD4 books-field — 补出场书册字段

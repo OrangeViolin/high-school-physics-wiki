@@ -8,6 +8,7 @@ scope: academic-text
 applicable: true
 origin: ai-history wiki 为521篇参考文献推断affiliation字段；五层优先级推断策略含时间线感知；affiliation_infer.py；affiliation_log.md；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # AFF2 reference-affiliation-infer — 参考文献 affiliation 五层推断

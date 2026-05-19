@@ -5,6 +5,7 @@ wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # COR6: 句读和标点校勘

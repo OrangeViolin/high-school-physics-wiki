@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 origin: shiji-kb docs/reports/year_disambiguation_final_20260402.md + skills/SKILL_03g_时间实体消歧.md，2026-05（覆盖率从22.5%→76.87%的五层消歧经验）
 tags: []
+born: 2026-05-17
 ---
 
 # PRE4 temporal-anchor — 叙事年份锚定（叙事年→公元年映射）

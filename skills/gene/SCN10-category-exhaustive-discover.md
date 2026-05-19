@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（穷举酒令/偈语/节日/灯谜等零命中类目的发现经验）
 tags: [discover, scan, coverage, batch]
+born: 2026-05-17
 ---
 
 # D10 category-exhaustive-discover — 分类穷举式词条发现

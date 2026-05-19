@@ -5,6 +5,7 @@ diff_limit: 仅报告，不修改文件
 scope: general
 applicable: true
 tags: [detect, audit, format, content, gate]
+born: 2026-05-18
 ---
 
 # CHK6 norm-check — Wiki 页面全量合规检查

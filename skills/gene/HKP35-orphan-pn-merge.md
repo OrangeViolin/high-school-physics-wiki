@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（批量修复227处独占行PN引注的经验）
 tags: []
+born: 2026-05-17
 ---
 
 # H35 orphan-pn-merge — 孤独 PN 行合并修复

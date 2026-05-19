@@ -5,6 +5,7 @@ wu: 80
 scope: general
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # KLG1: 知识颗粒度标准化

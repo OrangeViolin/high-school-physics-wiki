@@ -5,6 +5,7 @@ wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # STC1: 语义区块与韵文检测

@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: three-body wiki/scripts/build_category_pages.py——分类索引页生成；2026-05 移植
 tags: []
+born: 2026-05-17
 ---
 
 # NEW34 static-category-build — 静态分类索引页

@@ -7,6 +7,7 @@ scope: general
 applicable: true
 origin: ai-history wiki 将统计页（type=overview/list）中的静态列表改造为::: query块+group_by模式，实现动态自更新；2026-05 实践
 tags: [evolve, fix, content]
+born: 2026-05-17
 ---
 
 # RFT8 group-by-query-refactor — 统计页 group_by query 改造

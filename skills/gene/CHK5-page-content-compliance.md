@@ -5,6 +5,7 @@ diff_limit: 仅报告，不修改文件
 scope: general
 applicable: true
 tags: []
+born: 2026-05-18
 ---
 
 # CHK5 project-doc-compliance — 项目文档与 Gene 文件合规检查

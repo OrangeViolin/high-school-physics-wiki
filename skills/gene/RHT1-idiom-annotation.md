@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: R-P1
 tags: []
+born: 2026-05-17
 ---
 
 # RHT1 idiom-annotation — 成语/修辞标注

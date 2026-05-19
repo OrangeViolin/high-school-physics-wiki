@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # C1 stub — 建存根

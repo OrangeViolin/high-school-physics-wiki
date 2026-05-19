@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: tongjian wiki 对concept/人物/事件等大类词条执行分类体系审计，识别内部异质子群，规划分类分解方案并输出CSV；驱动 HKP53 迁移和 NEW 系列新类型建立；2026-05 实践。原前缀 RFT6，2026-05 迁入 EVV（纯规划层，符合进化反思定义）。
 tags: [evolve, detect, audit, entity]
+born: 2026-05-18
 ---
 
 # EVV4 taxonomy-decompose — 类型分类体系审计与分解规划

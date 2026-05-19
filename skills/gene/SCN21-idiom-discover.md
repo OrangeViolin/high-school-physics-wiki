@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb 字典驱动的成语发现（540条目词表 + 15脚本工作流）+ honglou 批量入册（99条成语JSON）+ tongjian 成语百科（270页面）；2026-05 综合移植
 tags: [discover, scan, batch]
+born: 2026-05-17
 ---
 
 # SCN21 idiom-discover — 语料成语系统性发现

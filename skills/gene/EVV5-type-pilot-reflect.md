@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: aima wiki Phase 8——通过示范页发现 wiki 特有节结构需求；2026-05 实践
 tags: [template, quality, pilot, type-system, evolution]
+born: 2026-05-18
 ---
 
 # EVV5 type-pilot-reflect — 单批次 Pilot 反思与模板迭代

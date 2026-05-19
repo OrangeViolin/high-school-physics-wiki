@@ -5,6 +5,7 @@ wu: 20
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # COR8: 标注符号合规检查

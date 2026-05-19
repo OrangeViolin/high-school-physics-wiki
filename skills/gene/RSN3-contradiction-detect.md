@@ -5,6 +5,7 @@ wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
 tags: [detect, audit, content, hallucination]
+born: 2026-05-17
 ---
 
 # RSN3: 矛盾/反常检测

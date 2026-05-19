@@ -5,6 +5,7 @@ wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # STC2: 注释对齐标注

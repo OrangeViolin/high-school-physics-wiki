@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: tongjian wiki H23修复[[地名]][[官名]]→[[地名官名]]（1341处），H24修复分裂复合词wikilink（2376处）；fix_compound_wikilinks.py；2026-05 实践
 tags: [fix, wikilink, batch]
+born: 2026-05-17
 ---
 
 # FIX11 compound-wikilink-merge — 复合词 Wikilink 合并修复

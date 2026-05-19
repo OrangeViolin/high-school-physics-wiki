@@ -8,6 +8,7 @@ applicable: true
 priority: A-P1
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # A16 field-batch-populate — 实体字段批量参数化回填

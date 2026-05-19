@@ -5,6 +5,7 @@ wu: 30
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # NER2: 实体标注渲染与发布

@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb scripts/dedup_wiki_pages.py——同一主题多版本页面合并；2026-05 移植
 tags: [evolve, fix, entity, batch]
+born: 2026-05-17
 ---
 
 # RFT10 dedup-wiki-pages — 页面去重合并

@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: H-P2
 tags: []
+born: 2026-05-17
 ---
 
 # LNK9 cross-link — 互链

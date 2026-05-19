@@ -10,6 +10,7 @@ status: draft
 priority: R-P2
 origin: three-body wiki/scripts/analyze_gaps.py — 未引用 PN 智能分配；2026-05 提炼
 tags: [discover, pn, coverage]
+born: 2026-05-17
 ---
 
 # MEA3 pn-gap-priority — PN 缺口优先级分析

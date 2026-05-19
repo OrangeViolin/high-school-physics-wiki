@@ -5,6 +5,7 @@ wu: 40
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # NER6: 人物二级分类

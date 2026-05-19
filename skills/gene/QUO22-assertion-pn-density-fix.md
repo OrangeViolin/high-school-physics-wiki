@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: H-P2
 tags: [detect, fix, pn, citation, hallucination]
+born: 2026-05-18
 ---
 
 # QUO22 assertion-pn-density-fix — 断言PN密度修复

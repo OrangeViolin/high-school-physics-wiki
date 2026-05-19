@@ -6,6 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 tags: [detect, audit, quality, gate]
+born: 2026-05-17
 ---
 
 # CHK1 person-page-checklist — 人物页完成后质量核查

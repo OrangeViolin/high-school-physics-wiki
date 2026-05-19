@@ -5,6 +5,7 @@ wu: 100
 scope: general
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # APP4: 语义搜索探索

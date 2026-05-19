@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（butler任务类型连续占满执行槽的多样性修复经验）
 tags: []
+born: 2026-05-17
 ---
 
 # H39 butler-task-diversity — Butler 任务类型多样性修复

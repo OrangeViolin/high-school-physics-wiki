@@ -7,6 +7,7 @@ sources: [corpus, wiki]
 scope: general
 applicable: true
 tags: [template, pilot, type-system, evolution, meta-reflection]
+born: 2026-05-18
 ---
 
 # EVV6 type-template-meta-reflect — 类型模板元反思

@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: H-P1（每11轮）
 tags: [detect, fix, format, batch, scan]
+born: 2026-05-17
 ---
 
 # HKP22 page-format-check — 基础格式巡检

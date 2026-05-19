@@ -8,6 +8,7 @@ applicable: true
 origin: ai-history wiki 从Open Library/Google Books获取书封图片URL注入type=reference词条frontmatter，supersedes未编号的IMG2-fetch-book-cover.md；2026-05 实践
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # IMG5 fetch-book-cover — 书封图片获取注入

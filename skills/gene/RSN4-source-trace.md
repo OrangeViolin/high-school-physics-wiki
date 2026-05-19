@@ -5,6 +5,7 @@ wu: 50
 scope: classical-chinese
 sources: [shiji-kb]
 tags: [detect, audit, content]
+born: 2026-05-17
 ---
 
 # RSN4: 史源溯源推理

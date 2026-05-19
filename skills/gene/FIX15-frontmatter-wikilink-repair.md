@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: ai-history wiki 修复18个页面frontmatter纯文本字段（label/description/aliases）中被错误包裹[[...]]的wikilink污染；edit_page.py写入防护；2026-05 实践
 tags: [fix, wikilink, frontmatter]
+born: 2026-05-17
 ---
 
 # FIX15 frontmatter-wikilink-repair — Frontmatter 纯文本字段 Wikilink 污染修复

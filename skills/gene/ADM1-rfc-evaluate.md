@@ -5,6 +5,7 @@ wu: 30
 scope: memex-admin
 sources: [memex]
 tags: []
+born: 2026-05-17
 ---
 
 # ADM1: RFC 评审

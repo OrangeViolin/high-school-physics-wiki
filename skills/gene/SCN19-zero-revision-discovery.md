@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: D-P2
 tags: [detect, audit, history]
+born: 2026-05-17
 ---
 
 # SCN19 zero-revision-discovery — 零修订页面检测

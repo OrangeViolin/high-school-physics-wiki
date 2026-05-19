@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: partial
 tags: []
+born: 2026-05-17
 ---
 
 # G1 fetch-image — 获取配图

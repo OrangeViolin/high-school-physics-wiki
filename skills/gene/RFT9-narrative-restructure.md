@@ -7,6 +7,7 @@ applicable: true
 priority: H-P1
 scope: general
 tags: [evolve, fix, content]
+born: 2026-05-17
 ---
 
 # RFT9 narrative-restructure — 段落/叙事逻辑深度重组

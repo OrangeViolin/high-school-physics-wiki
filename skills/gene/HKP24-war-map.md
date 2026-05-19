@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
 tags: []
+born: 2026-05-17
 ---
 
 # HKP24 war-map — 战役地图截图

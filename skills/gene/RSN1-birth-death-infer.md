@@ -5,6 +5,7 @@ wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # RSN1: 人物生卒年推断

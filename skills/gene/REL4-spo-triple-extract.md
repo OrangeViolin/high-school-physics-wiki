@@ -5,6 +5,7 @@ wu: 100
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # REL4: 原子事实SPO抽取

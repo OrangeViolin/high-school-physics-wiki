@@ -7,6 +7,7 @@ applicable: false
 origin: honglou 对话记录分析，2026-05（红楼梦120回互见法增强经验）
 scope: general
 tags: [evolve, fix, wikilink]
+born: 2026-05-17
 ---
 
 # RFT4 chapter-cross-link — 章节互见法增强

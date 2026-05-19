@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: H-P2
 tags: [detect, rule, citation, hallucination]
+born: 2026-05-18
 ---
 
 # RCH9 historical-evaluation-section — 历代评价四段式节

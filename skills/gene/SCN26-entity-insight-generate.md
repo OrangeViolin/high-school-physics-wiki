@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: H-P3（每10轮）
 tags: [discover, entity]
+born: 2026-05-18
 ---
 
 # SCN26 entity-insight-generate — 实体关联洞察生成

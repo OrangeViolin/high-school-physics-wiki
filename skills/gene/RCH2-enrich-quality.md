@@ -6,6 +6,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # RCH2 enrich-quality — 质量升档

@@ -7,6 +7,7 @@ scope: general
 applicable: true
 origin: ai-history wiki 为《人工智能简史》构建"进阶阅读指南"子页体系，含主题方向页+枢纽索引页；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # RCH7 reading-guide-build — 进阶阅读指南体系构建

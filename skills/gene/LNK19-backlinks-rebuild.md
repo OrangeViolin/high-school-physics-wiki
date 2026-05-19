@@ -6,6 +6,7 @@ priority: H-P2
 scope: general
 sources: []
 tags: []
+born: 2026-05-19
 ---
 
 # LNK19 backlinks-rebuild — 重建反向链接索引

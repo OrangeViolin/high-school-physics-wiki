@@ -7,6 +7,7 @@ scope: general
 applicable: true
 priority: R-P1
 tags: [evolve, detect, audit, entity]
+born: 2026-05-17
 ---
 
 # CRR5 entity-taxonomy-audit — 实体分类体系反思审计

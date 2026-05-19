@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: P-P1
 tags: []
+born: 2026-05-17
 ---
 
 # PRE8 chapter-semantic-sectioning — 章节语义分节

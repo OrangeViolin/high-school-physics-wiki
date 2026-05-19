@@ -6,6 +6,7 @@ diff_limit: 每轮≤3个分类索引页
 sources: [shiji-kb]
 scope: general
 applicable: true
+born: 2026-05-17
 origin: three-body wiki 随词条数量增长（>200页）出现导航困难，用户无法系统浏览；通过 type=list 的分类索引页提供入口；2026-04 实践
 ---
 

@@ -8,6 +8,7 @@ scope: literary-fiction
 applicable: true
 priority: D-P2
 tags: [discover, scan, content]
+born: 2026-05-17
 ---
 
 # D18 hidden-gem-discovery — 隐藏宝藏内容发现

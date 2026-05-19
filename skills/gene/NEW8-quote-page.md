@@ -5,6 +5,7 @@ wu: 60
 diff_limit: 每页≤40行
 sources: [three-body]
 applicable: true
+born: 2026-05-17
 origin: three-body 对话记录分析，2026-05（三体金句独立词条页建设经验）
 scope: general
 ---

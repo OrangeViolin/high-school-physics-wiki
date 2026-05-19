@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: P0
 tags: [fix, content, rollback, batch]
+born: 2026-05-17
 ---
 
 # R3 revert-expand-loss — 恢复 expand 操作导致的内容丢失

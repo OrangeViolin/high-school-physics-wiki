@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
 tags: []
+born: 2026-05-17
 ---
 
 # G3 add-war-map — 添加战役地图

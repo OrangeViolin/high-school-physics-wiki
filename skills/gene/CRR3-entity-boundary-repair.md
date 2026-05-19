@@ -7,6 +7,7 @@ applicable: false
 scope: classical-chinese
 origin: shiji-kb 史记实体标注边界错误综合反思（2026-03-19），发现诸X/群X等系统性切分错误75处；关键洞察：主动搜索已知模式远比启发式检测有效（误报率99.5% vs 精确命中）；2026-05 提炼
 tags: [evolve, detect, fix, entity, batch]
+born: 2026-05-17
 ---
 
 # CRR3 entity-boundary-repair — 实体边界错误综合反思

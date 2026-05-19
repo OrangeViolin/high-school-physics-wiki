@@ -5,6 +5,7 @@ wu: 80
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # EVT1: 事件识别与提取

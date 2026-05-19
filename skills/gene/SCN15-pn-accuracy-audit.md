@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: ai-history wiki 审计词条"本书引用"节的PN引文是否准确对应corpus原文，验证段落编号对齐和引文文字匹配；2026-05 实践；泛化为全页扫描任意 blockquote
 tags: [detect, audit, pn, citation, hallucination, scan]
+born: 2026-05-17
 ---
 
 # SCN15 pn-accuracy-audit — PN 引文准确性审计

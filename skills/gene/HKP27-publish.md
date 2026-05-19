@@ -8,6 +8,7 @@ applicable: true
 priority: H-P3（每17轮）
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # HKP27 publish — 发布 Wiki

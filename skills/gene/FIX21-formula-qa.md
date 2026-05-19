@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: F-P2
 tags: [detect, fix, format]
+born: 2026-05-17
 ---
 
 # FIX21 formula-qa — 公式/数学排版 QA

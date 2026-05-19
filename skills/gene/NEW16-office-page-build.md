@@ -6,6 +6,7 @@ diff_limit: 每轮≤10个官职词条
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
+born: 2026-05-17
 origin: tongjian wiki 从294卷原文中提取"以X为Y/拜X为Y"等任命句式，批量生成官职词条页（华州刺史/范阳节度使等），含历任者表格；build_office_pages.py；2026-05 实践
 ---
 

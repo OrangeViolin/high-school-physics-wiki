@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: shiji-kb logs/reflection/issue_1_完整修复报告.md，2026-05（时间/数量类型混淆46处修复——用特征词扫描检测跨类型污染的方法论）
 tags: [detect, fix, entity, frontmatter]
+born: 2026-05-17
 ---
 
 # FIX8 type-field-audit — 页面类型字段系统性审计

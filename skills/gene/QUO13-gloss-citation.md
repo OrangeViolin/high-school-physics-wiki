@@ -8,6 +8,7 @@ scope: literary-fiction
 applicable: true
 origin: honglou 晴雯判词.md、葬花吟.md 脂批引注实践；脂砚斋评注是红楼梦研究的核心一手文献
 tags: []
+born: 2026-05-17
 ---
 
 # QUO13 gloss-citation — 传统注疏引文标注

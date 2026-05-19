@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: three-body wiki/scripts/build_pn_mapping.py——PN 引用全覆盖映射表生成；2026-05 移植
 tags: [discover, scan, pn, coverage]
+born: 2026-05-17
 ---
 
 # MEA2 pn-coverage-mapping — PN 全覆盖映射

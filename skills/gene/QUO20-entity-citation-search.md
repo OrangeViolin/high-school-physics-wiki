@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 tags: [detect, pn, citation, scan]
+born: 2026-05-17
 ---
 
 # QUO20 entity-citation-search — 实体引文检索

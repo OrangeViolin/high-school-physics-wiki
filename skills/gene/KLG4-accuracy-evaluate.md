@@ -5,6 +5,7 @@ wu: 50
 scope: general
 sources: [shiji-kb]
 tags: [detect, audit, quality, sample, hallucination]
+born: 2026-05-17
 ---
 
 # KLG4: 正确性评估

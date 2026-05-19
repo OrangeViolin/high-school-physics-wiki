@@ -8,6 +8,7 @@ applicable: true
 priority: M-P1
 scope: general
 tags: [rule]
+born: 2026-05-17
 ---
 
 # MTD4 practice-distill — 实践知识持续沉淀

@@ -7,6 +7,7 @@ applicable: true
 priority: H-P3（每11轮）
 scope: general
 tags: [detect, audit, quality, scan]
+born: 2026-05-17
 ---
 
 # HKP62 housekeeping-scan — 全库健康扫描

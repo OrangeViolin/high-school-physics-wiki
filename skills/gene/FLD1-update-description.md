@@ -7,6 +7,7 @@ scope: general
 applicable: true
 priority: H-P2
 tags: [fix, frontmatter, content]
+born: 2026-05-17
 ---
 
 # FLD1 update-description — 填写 description

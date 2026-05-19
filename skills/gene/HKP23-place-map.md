@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: false
 tags: []
+born: 2026-05-17
 ---
 
 # HKP23 place-map — 地名地图截图

@@ -7,6 +7,7 @@ scope: general
 applicable: true
 origin: honglou SKILL_W4_Butler评估与检验.md 步骤0.5；enrich_quality 批量操作导致13页原文引文节丢失后固化为铁律
 tags: [detect, gate, size, rollback]
+born: 2026-05-17
 ---
 
 # QLT6 size-loss-detection — 字数损失危机检测

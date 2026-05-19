@@ -7,6 +7,7 @@ scope: general
 applicable: true
 origin: tongjian wiki 为同名历史人物添加行内消歧注"（按：通鉴另有...，非同一人。）"；解决同名异人在词条正文中造成的读者困惑；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # LNK17 inline-disambig-note — 行内消歧注注入

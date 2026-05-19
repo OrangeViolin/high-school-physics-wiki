@@ -8,6 +8,7 @@ applicable: true
 origin: shiji-kb 对话记录分析，2026-05
 scope: general
 tags: [discover, scan, wikilink]
+born: 2026-05-17
 ---
 
 # D7 wanted-pages-scan — 红链频率扫描（WantedPages）

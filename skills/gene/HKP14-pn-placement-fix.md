@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: H-P1
 tags: []
+born: 2026-05-17
 ---
 
 # HKP14 pn-placement-fix — PN 位置修复

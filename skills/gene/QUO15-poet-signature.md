@@ -8,6 +8,7 @@ scope: literary-fiction
 applicable: true
 origin: honglou SKILL_W8_精品页建设方法论.md "跨回目互见搜索"；林黛玉、薛宝钗、贾探春等人物页面诗词风格分析实践
 tags: []
+born: 2026-05-17
 ---
 
 # QUO15 poet-signature — 诗人风格与人物性格映射

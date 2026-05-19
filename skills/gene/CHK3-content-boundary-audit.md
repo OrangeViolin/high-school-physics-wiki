@@ -8,6 +8,7 @@ applicable: true
 priority: C-P1
 scope: general
 tags: [detect, audit, content]
+born: 2026-05-17
 ---
 
 # CHK3 content-boundary-audit — 内容边界/原创范围审计

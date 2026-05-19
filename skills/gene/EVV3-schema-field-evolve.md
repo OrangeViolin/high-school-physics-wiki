@@ -8,6 +8,7 @@ applicable: true
 priority: H-P3
 scope: general
 tags: [evolve, schema, detect, audit, frontmatter]
+born: 2026-05-18
 ---
 
 # EVV3 schema-field-evolve — Schema 字段演化

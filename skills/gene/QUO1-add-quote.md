@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: [citation, build]
+born: 2026-05-17
 ---
 
 # B1 add-quote — 补原文引文块

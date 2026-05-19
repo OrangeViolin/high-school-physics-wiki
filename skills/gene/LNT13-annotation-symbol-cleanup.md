@@ -8,6 +8,7 @@ scope: classical-chinese
 applicable: true
 priority: H-P1
 tags: [fix, content]
+born: 2026-05-18
 ---
 
 # LNT13 annotation-symbol-cleanup — 标注符号清理

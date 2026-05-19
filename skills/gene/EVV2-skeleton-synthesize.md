@@ -8,6 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: [evolve, schema, skeleton, template]
+born: 2026-05-18
 ---
 
 # EVV2 skeleton-synthesize — 骨架合成与更新

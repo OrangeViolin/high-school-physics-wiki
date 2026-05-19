@@ -8,6 +8,7 @@ scope: cjk-only
 applicable: true
 origin: shiji-kb SKILL_01f/SKILL_01h 标点校勘实践——lint_halfwidth_punct.py（译文半角→全角替换）、fix_halfwidth_quotes.py（引号智能替换）；2026-05 移植；2026-05 明确 scope 仅限 CJK 文档（英文 wiki 不执行）
 tags: [detect, lint, format]
+born: 2026-05-17
 ---
 
 # LNT2 punctuation-format-lint — 标点格式质量检查

@@ -9,6 +9,7 @@ applicable: true
 status: draft
 priority: R-P0
 tags: [discover, scan, entity]
+born: 2026-05-17
 ---
 
 # SCN23 entity-type-survey — 知识结构摸底：实体类型勘探

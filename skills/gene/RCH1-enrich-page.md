@@ -6,6 +6,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # RCH1 enrich-page — 丰富页面内容

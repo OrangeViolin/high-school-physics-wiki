@@ -7,6 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: false
 tags: []
+born: 2026-05-17
 ---
 
 # S1 create-skill — 创建方法论页

@@ -8,6 +8,7 @@ scope: literary-fiction
 applicable: true
 origin: honglou 丫鬟体系精细分类实践；当单 tag 涵盖人物过多（>20）且内部差异显著时触发
 tags: []
+born: 2026-05-17
 ---
 
 # NEW12 character-taxonomy — 人物多维度精细分类树

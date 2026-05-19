@@ -8,6 +8,7 @@ scope: literary-fiction
 applicable: true
 priority: P-P2
 tags: []
+born: 2026-05-17
 ---
 
 # PRE10 dialogue-visual-format — 对话/引文视觉格式标准化

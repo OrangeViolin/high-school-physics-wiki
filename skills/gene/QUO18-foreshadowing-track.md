@@ -8,6 +8,7 @@ applicable: true
 priority: Q-P1
 scope: general
 tags: [discover, scan, content]
+born: 2026-05-17
 ---
 
 # QUO18 foreshadowing-track — 伏笔/互见发现标注

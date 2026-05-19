@@ -6,6 +6,7 @@ diff_limit: 每轮≤5个技术词条
 sources: [three-body]
 scope: literary-fiction
 applicable: true
+born: 2026-05-17
 origin: three-body wiki 虚构科技词条实践，2026-04 移植为通用模式
 ---
 

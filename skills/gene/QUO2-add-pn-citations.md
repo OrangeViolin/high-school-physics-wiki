@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: [pn, citation, build]
+born: 2026-05-17
 ---
 
 # B2 add-pn-citations — 补 PN 行内引注

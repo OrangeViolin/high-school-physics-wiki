@@ -8,6 +8,7 @@ scope: literary-fiction
 applicable: true
 origin: honglou 后四十回版本问题、脂本/程本差异；ai-history 同样存在多版本引文（书的不同版次、论文预印本与期刊版差异）
 tags: [detect, audit, citation, content]
+born: 2026-05-17
 ---
 
 # QUO14 textual-criticism — 引文版本来源标注

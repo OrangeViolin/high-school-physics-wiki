@@ -7,6 +7,7 @@ sources: [honglou]
 scope: literary-fiction
 applicable: true
 tags: []
+born: 2026-05-17
 ---
 
 # QUO5 poem-annotate — 诗词注析

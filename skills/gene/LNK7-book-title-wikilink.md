@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: ai-history wiki 在词条正文中为书名/论文名添加wikilink（不嵌套已有人名链接），仅链接type=reference页面存在的标题；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # LNK7 book-title-wikilink — 章节书名/论文名 Wikilink 标注

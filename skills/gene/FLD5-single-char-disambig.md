@@ -7,6 +7,7 @@ applicable: true
 origin: honglou 对话记录分析，2026-05（45个单字页面批量消歧义改名经验）
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # FLD5 single-char-disambig — 单字页面消歧义改名

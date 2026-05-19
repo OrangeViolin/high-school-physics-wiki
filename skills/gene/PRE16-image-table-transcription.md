@@ -8,6 +8,7 @@ scope: general
 applicable: true
 origin: ai-history PN分配前预处理工作记录第六轮；2026-05 实践
 tags: []
+born: 2026-05-17
 ---
 
 # PRE16 image-table-transcription — 图片即表格转录

@@ -5,6 +5,7 @@ wu: 30
 scope: general
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # APP3: 个性化阅读配置

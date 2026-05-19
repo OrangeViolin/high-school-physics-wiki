@@ -5,6 +5,7 @@ wu: 10
 scope: memex-admin
 sources: [memex]
 tags: []
+born: 2026-05-17
 ---
 
 # PRJ7: Build dist

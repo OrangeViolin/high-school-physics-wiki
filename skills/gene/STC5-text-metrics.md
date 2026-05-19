@@ -5,6 +5,7 @@ wu: 15
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # STC5: 文本统计指标

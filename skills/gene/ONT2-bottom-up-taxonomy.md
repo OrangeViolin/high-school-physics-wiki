@@ -5,6 +5,7 @@ wu: 80
 scope: general
 sources: [shiji-kb]
 tags: [evolve, entity, batch]
+born: 2026-05-17
 ---
 
 # ONT2: Bottom-Up概念分类树构建

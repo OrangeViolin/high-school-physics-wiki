@@ -5,6 +5,7 @@ wu: 60
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # REL1: 事件关系发现

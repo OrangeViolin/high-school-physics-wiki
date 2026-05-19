@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: H-P1
 tags: [smoke-test, render, plugin, history, recent, pilot]
+born: 2026-05-18
 ---
 
 # CHK7 new-page-system-check — 新页面系统集成核验

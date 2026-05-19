@@ -8,6 +8,7 @@ scope: general
 applicable: true
 priority: A-P2
 tags: []
+born: 2026-05-19
 ---
 
 # APP5 homepage-featured-curation — 首页精选卡片管理

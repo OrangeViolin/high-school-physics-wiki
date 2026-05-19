@@ -7,6 +7,7 @@ applicable: true
 priority: H-P3（每37轮偏移）
 scope: general
 tags: [detect, audit, quality]
+born: 2026-05-17
 ---
 
 # QLT4 stub-triage — 存根优先级排序

@@ -5,6 +5,7 @@ wu: 20
 scope: classical-chinese
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # NER7: 邦国二级分类

@@ -8,6 +8,7 @@ applicable: true
 origin: three-body 对话记录分析，2026-05（灰机wiki/Wikipedia对比分析发现52个缺失词条经验）
 scope: general
 tags: [discover, scan, coverage]
+born: 2026-05-17
 ---
 
 # D9 external-wiki-gap — 外部 Wiki 对比缺口分析

@@ -5,6 +5,7 @@ wu: 120
 scope: general
 sources: [shiji-kb]
 tags: []
+born: 2026-05-17
 ---
 
 # APP2: 知识库游戏化

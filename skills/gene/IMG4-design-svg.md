@@ -7,6 +7,7 @@ sources: [shiji-kb]
 applicable: full
 scope: general
 tags: []
+born: 2026-05-17
 ---
 
 # G4 design-svg — 为页面设计 SVG 配图
