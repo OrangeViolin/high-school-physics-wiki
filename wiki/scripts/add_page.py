@@ -19,6 +19,15 @@ import argparse, os, re, subprocess, sys
 from pathlib import Path
 from page_utils import get_wiki_root, get_pages, get_public, find_page_file
 
+
+def _detect_lang(wiki_root: Path) -> str:
+    config = wiki_root / 'local' / 'config.md'
+    if config.exists():
+        for line in config.read_text(encoding='utf-8').splitlines():
+            if line.startswith('WIKI_LANG='):
+                return line.split('=', 1)[1].strip()
+    return 'zh'
+
 _MEMEX = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
 PAGES  = get_pages(WIKI_ROOT)
@@ -79,7 +88,7 @@ def main() -> None:
 
     r = subprocess.run(
         [sys.executable, str(REC), args.slug,
-         "--summary", args.summary or f"新增: {args.slug}",
+         "--summary", args.summary or (f"add: {args.slug}" if _detect_lang(WIKI_ROOT) == 'en' else f"新增: {args.slug}"),
          "--author", args.author],
         capture_output=True, text=True, cwd=WIKI_ROOT
     )

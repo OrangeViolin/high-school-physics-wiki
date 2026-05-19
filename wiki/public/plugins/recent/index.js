@@ -161,7 +161,7 @@ async function renderHistory(core, page) {
   document.getElementById('article').innerHTML = `
     <h1>${escapeHtml(label)} <span class="src-view-badge">${t('rc_hist_badge') || '修订历史'}</span></h1>
     <p><a href="#${encodeURIComponent(page)}">${t('rc_back_to_page') || '← 返回页面'}</a></p>
-    <p class="muted">共 ${revs.length} 条修订</p>
+    <p class="muted">${revs.length} ${t('sh_revisions')}</p>
     <table class="recent-changes hist"><thead><tr>
       <th>${t('rc_col_date') || '时间'}</th>
       <th>${t('rc_col_author') || '作者'}</th>
@@ -286,7 +286,10 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
 
   const uniquePages = new Set(recent.map(e => e.page)).size;
   const logNote = allEntries.length > DISPLAY_LIMIT
-    ? `（共 ${allEntries.length} 条，显示最新 ${DISPLAY_LIMIT} 条）` : '';
+    ? (core.lang === 'zh'
+        ? `（共 ${allEntries.length} 条，显示最新 ${DISPLAY_LIMIT} 条）`
+        : `(${allEntries.length} total, showing latest ${DISPLAY_LIMIT})`)
+    : '';
 
   const body = slice.length === 0
     ? `<p class="category-empty">${t('no_revisions') || '暂无修订记录。'}</p>`
@@ -305,8 +308,8 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
 
   document.getElementById('article').innerHTML =
     `<nav class="category-crumb"><a href="#">← ${t('rc_back_home') || '首页'}</a></nav>
-     <h1>${t('recent') || '最近修订'} <small class="muted">第 ${pageNum}/${totalPages} 页</small></h1>
-     <p class="category-summary">显示 <strong>${totalEntries}</strong> 条修订 · <strong>${uniquePages}</strong> 个页面 ${escapeHtml(logNote)}</p>
+     <h1>${t('recent') || '最近修订'} <small class="muted">${core.lang === 'zh' ? `第 ${pageNum}/${totalPages} 页` : `page ${pageNum}/${totalPages}`}</small></h1>
+     <p class="category-summary">${core.lang === 'zh' ? `显示 <strong>${totalEntries}</strong> 条修订 · <strong>${uniquePages}</strong> 个页面` : `<strong>${totalEntries}</strong> revisions · <strong>${uniquePages}</strong> pages`} ${escapeHtml(logNote)}</p>
      ${body}`;
 
   document.body.classList.add('is-home');
