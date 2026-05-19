@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: D-P1
-tags: []
+tags: [detect, audit, wikilink]
 ---
 
 # D17 broken-link-domain-filter — 断链领域分类过滤

@@ -2,7 +2,7 @@
 id: RFT6-concept-taxonomy-decompose
 deprecated: true
 replaced_by: EVV4-taxonomy-decompose
-tags: [deprecated]
+tags: [deprecated, detect, entity]
 ---
 
 # RFT6 已迁移

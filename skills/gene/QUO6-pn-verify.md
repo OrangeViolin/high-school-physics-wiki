@@ -6,7 +6,7 @@ diff_limit: 1-5行
 sources: [shiji-kb]
 scope: general
 applicable: true
-tags: []
+tags: [detect, audit, pn, citation]
 ---
 
 # B6 pn-verify — 核验 PN 引注正确性

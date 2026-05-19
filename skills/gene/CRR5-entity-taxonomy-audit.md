@@ -6,7 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: R-P1
-tags: [evolve]
+tags: [evolve, detect, audit, entity]
 ---
 
 # CRR5 entity-taxonomy-audit — 实体分类体系反思审计

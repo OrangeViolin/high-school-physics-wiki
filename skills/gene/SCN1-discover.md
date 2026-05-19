@@ -6,7 +6,7 @@ diff_limit: queue.md 10行
 sources: [shiji-kb]
 applicable: true
 scope: general
-tags: []
+tags: [discover, scan, wikilink, batch]
 ---
 
 # D1 discover — 发现词条

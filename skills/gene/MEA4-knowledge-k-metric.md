@@ -6,7 +6,7 @@ sources: [ai-history, general]
 applicable: true
 origin: ai-history wiki K值（知识量）= 总词条数×平均质量得分×词条深度系数，用于跨版本比较wiki成熟度；2026-05 实践
 scope: general
-tags: []
+tags: [discover, scan, quality]
 ---
 
 # MEA4 knowledge-k-metric — Wiki 知识量 K 值快照计算

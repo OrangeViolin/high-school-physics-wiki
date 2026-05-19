@@ -7,7 +7,7 @@ sources: [memex]
 applicable: true
 priority: H-P2
 scope: general
-tags: [evolve, schema]
+tags: [evolve, schema, detect, audit]
 ---
 
 # EVV1 page-schema-reflection — 页面 schema 反思

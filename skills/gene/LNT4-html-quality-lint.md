@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb scripts/lint_html.py——HTML 结构/编码/标题/字符转义/资源引用五维检查；2026-05 移植
-tags: []
+tags: [detect, lint, format]
 ---
 
 # LNT4 html-quality-lint — HTML 质量检查

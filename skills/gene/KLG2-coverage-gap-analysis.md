@@ -4,7 +4,7 @@ description: 知识覆盖度缺口分析——评估知识库在实体/事件/�
 wu: 60
 scope: general
 sources: [shiji-kb]
-tags: []
+tags: [discover, scan, coverage]
 ---
 
 # KLG2: 知识覆盖度缺口分析

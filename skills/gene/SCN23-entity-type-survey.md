@@ -8,7 +8,7 @@ scope: general
 applicable: true
 status: draft
 priority: R-P0
-tags: []
+tags: [discover, scan, entity]
 ---
 
 # SCN23 entity-type-survey — 知识结构摸底：实体类型勘探

@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb scripts/git_lost_found_extract.py——从 git lost-found 恢复误删内容；2026-05 移植
-tags: []
+tags: [fix, batch]
 ---
 
 # FIX22 git-lost-found-extract — Git 丢失 blob 救援

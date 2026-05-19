@@ -6,7 +6,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P3（每37轮偏移）
 scope: general
-tags: []
+tags: [detect, audit, quality]
 ---
 
 # QLT4 stub-triage — 存根优先级排序

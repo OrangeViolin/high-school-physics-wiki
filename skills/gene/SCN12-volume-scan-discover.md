@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki 以语料卷号为驱动，逐卷系统性地提取未建词条的人名/事件/地名，批量入队；解决 discover 工具频率阈值导致的中低频实体漏失；2026-05 实践
-tags: []
+tags: [discover, scan]
 ---
 
 # SCN12 volume-scan-discover — 逐卷系统扫描补全词条

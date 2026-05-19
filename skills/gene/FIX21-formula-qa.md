@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: F-P2
-tags: []
+tags: [detect, fix, format]
 ---
 
 # FIX21 formula-qa — 公式/数学排版 QA

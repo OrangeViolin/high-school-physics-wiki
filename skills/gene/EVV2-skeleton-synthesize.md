@@ -7,7 +7,7 @@ sources: [memex]
 applicable: true
 priority: H-P2
 scope: general
-tags: [evolve, schema, skeleton]
+tags: [evolve, schema, skeleton, template]
 ---
 
 # EVV2 skeleton-synthesize — 骨架合成与更新

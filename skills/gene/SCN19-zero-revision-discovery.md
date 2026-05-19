@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: D-P2
-tags: []
+tags: [detect, audit, history]
 ---
 
 # SCN19 zero-revision-discovery — 零修订页面检测

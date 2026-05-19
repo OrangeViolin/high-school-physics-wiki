@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb logs/reflection/entity_boundary_reflection_2026-03-19.md §5"待进一步分析的模式"→entity_boundary_reflection_round3_2026-03-20.md §一"反思背景"，2026-05（第一轮的待审查清单驱动了第三轮的反思内容）
-tags: []
+tags: [detect, audit]
 ---
 
 # HKP41 deferred-items-tracking — 待审查清单跨轮追踪

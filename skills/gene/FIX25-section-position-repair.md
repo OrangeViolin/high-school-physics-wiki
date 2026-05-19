@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 origin: shiji-kb lint_section_position.py 检测出的分节位置错误，需手动或半自动修复。2026-05 移植
-tags: []
+tags: [fix, format]
 ---
 
 # FIX25 section-position-repair — 古籍分节位置修复

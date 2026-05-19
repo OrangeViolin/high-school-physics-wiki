@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P1
 scope: general
-tags: []
+tags: [fix, format]
 ---
 
 # HKP13 format-check — 基础格式修复

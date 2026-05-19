@@ -6,7 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki reclassify_concepts.py将concept类型词条重分类为theory/system/method等细分类型；解决早期建库时类型体系不完整导致的粗分类问题；2026-05 实践
-tags: [evolve]
+tags: [evolve, fix, entity, batch]
 ---
 
 # RFT5 type-system-reclassify — 类型体系扩展与批量迁移

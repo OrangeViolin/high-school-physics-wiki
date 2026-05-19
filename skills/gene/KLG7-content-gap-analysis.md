@@ -7,7 +7,7 @@ sources: [three-body]
 scope: general
 applicable: true
 origin: three-body wiki/scripts/analyze_gaps.py——TF-IDF 缺口分析；2026-05 移植
-tags: []
+tags: [discover, scan, coverage, pn]
 ---
 
 # KLG7 content-gap-analysis — 内容缺口智能分析

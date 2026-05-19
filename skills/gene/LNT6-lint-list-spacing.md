@@ -7,7 +7,7 @@ sources: [aima]
 scope: general
 applicable: true
 origin: RFC-aima-0002；epub→Pandoc 转换后列表标记（数字序号、节号、•）缺少空格，markdown-it 无法正确渲染有序列表；2026-05 提炼
-tags: []
+tags: [fix, format]
 ---
 
 # LNT6 lint-list-spacing — 列表标记空格修复

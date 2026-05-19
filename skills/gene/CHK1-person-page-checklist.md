@@ -5,7 +5,7 @@ diff_limit: 15行
 sources: [shiji-kb]
 scope: general
 applicable: true
-tags: []
+tags: [detect, audit, quality, gate]
 ---
 
 # CHK1 person-page-checklist — 人物页完成后质量核查

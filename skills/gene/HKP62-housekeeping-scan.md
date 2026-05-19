@@ -6,7 +6,7 @@ sources: [shiji-kb]
 applicable: true
 priority: H-P3（每11轮）
 scope: general
-tags: []
+tags: [detect, audit, quality, scan]
 ---
 
 # HKP62 housekeeping-scan — 全库健康扫描

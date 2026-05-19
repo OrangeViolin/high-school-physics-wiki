@@ -5,7 +5,7 @@ diff_limit: 只写 queue.md
 sources: [three-body]
 scope: literary-fiction
 applicable: true
-tags: []
+tags: [discover, scan, content]
 ---
 
 # SCN25 scene-discover — 名场面事件发现

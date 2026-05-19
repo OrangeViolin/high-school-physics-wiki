@@ -7,7 +7,7 @@ sources: [tongjian, honglou]
 scope: general
 applicable: true
 origin: tongjian corpus_discover.py（人/地/官三类型发现）+ discover_wanted.py（两阶段策略）+ honglou entity_discovery.py v4（6种实体模式）+ chapter-scan 逐章反思 + serendipity 随缘探索；2026-05 综合移植
-tags: []
+tags: [discover, scan, entity, batch]
 ---
 
 # SCN22 entity-scan-pipeline — 多类型实体全量扫描管线

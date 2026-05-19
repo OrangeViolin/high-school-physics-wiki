@@ -139,7 +139,7 @@ EOF
 | 产出 | 位置 |
 |------|------|
 | Pilot 页 ×5（standard） | `docs/wiki/pages/{bucket}/{slug}.md` |
-| 本轮执行日志（计划+结果） | `logs/gene-express/YYYY-MM-DD-SCN27-R{R}-{type}-r{n}.md` |
+| 本轮执行日志（计划+结果） | `logs/gene-express/YYYY-MM-DD-R{R}-SCN27-{type}-r{n}.md` |
 | BIOS 进度状态更新 | `local/BIOS.md` Phase 8（仅状态，无页面详情） |
 
 ## 后置动作
@@ -150,9 +150,9 @@ EOF
 
 ## 执行日志
 
-**文件路径**：`logs/gene-express/YYYY-MM-DD-SCN27-R{R}-{type}-r{round_in_type}.md`
+**文件路径**：`logs/gene-express/YYYY-MM-DD-R{R}-SCN27-{type}-r{round_in_type}.md`
 
-例：`2026-05-18-SCN27-R3-concept-r1.md`、`2026-05-20-SCN27-R7-concept-r2.md`
+例：`2026-05-18-R3-SCN27-concept-r1.md`、`2026-05-20-R7-SCN27-concept-r2.md`
 
 日志文件分两阶段写入：**Step 2 写计划，Step 4 补结果**。
 

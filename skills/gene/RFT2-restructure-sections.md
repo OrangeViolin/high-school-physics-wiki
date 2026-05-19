@@ -6,7 +6,7 @@ sources: [honglou]
 applicable: true
 priority: H-P2
 scope: general
-tags: [evolve]
+tags: [evolve, fix, content]
 ---
 
 # RFT2 restructure-sections — 章节重组

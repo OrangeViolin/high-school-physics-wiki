@@ -7,7 +7,7 @@ sources: [honglou]
 applicable: true
 priority: D-P1
 scope: general
-tags: []
+tags: [detect, audit, scan]
 ---
 
 # SCN16 cross-project-diff — 跨项目全维度差异分析

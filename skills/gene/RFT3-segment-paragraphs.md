@@ -6,7 +6,7 @@ sources: [shiji-kb]
 applicable: false
 origin: honglou 对话记录分析，2026-05（120回章节段落切分经验）
 scope: general
-tags: [evolve]
+tags: [evolve, fix, format, content]
 ---
 
 # RFT3 segment-paragraphs — 章节长段落语义切分

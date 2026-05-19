@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: true
 priority: M-P1
 scope: general
-tags: []
+tags: [rule]
 ---
 
 # MTD4 practice-distill — 实践知识持续沉淀

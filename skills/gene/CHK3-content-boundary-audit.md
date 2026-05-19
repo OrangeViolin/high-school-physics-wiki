@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: true
 priority: C-P1
 scope: general
-tags: []
+tags: [detect, audit, content]
 ---
 
 # CHK3 content-boundary-audit — 内容边界/原创范围审计

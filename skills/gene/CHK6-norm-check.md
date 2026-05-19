@@ -4,7 +4,7 @@ wu: 20
 diff_limit: 仅报告，不修改文件
 scope: general
 applicable: true
-tags: []
+tags: [detect, audit, format, content, gate]
 ---
 
 # CHK6 norm-check — Wiki 页面全量合规检查

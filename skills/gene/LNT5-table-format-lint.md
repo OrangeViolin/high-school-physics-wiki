@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb scripts/fmt_md_tables.py——Markdown 表格 CJK 宽字符感知对齐格式化；2026-05 移植
-tags: []
+tags: [fix, format]
 ---
 
 # LNT5 table-format-lint — Markdown 表格列对齐格式化

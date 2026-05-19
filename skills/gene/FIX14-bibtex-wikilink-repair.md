@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: academic-text
 applicable: true
 origin: ai-history wiki 修复22个reference页面BibTeX代码块内部被错误注入的[[wikilink]]标记（自动链接化工具未跳过代码块）；lint_partial_wikilinks.py；2026-05 实践
-tags: []
+tags: [fix, wikilink, citation]
 ---
 
 # FIX14 bibtex-wikilink-repair — BibTeX 块内 Wikilink 污染修复

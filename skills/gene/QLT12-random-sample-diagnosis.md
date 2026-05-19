@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: H-P3（每13轮）
-tags: []
+tags: [detect, audit, quality, sample]
 ---
 
 # QLT12 random-sample-diagnosis — 随机抽样诊断

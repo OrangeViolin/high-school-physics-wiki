@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: H-P1（每11轮）
-tags: []
+tags: [detect, fix, format, batch, scan]
 ---
 
 # HKP22 page-format-check — 基础格式巡检

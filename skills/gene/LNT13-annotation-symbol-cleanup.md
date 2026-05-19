@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P1
-tags: []
+tags: [fix, content]
 ---
 
 # LNT13 annotation-symbol-cleanup — 标注符号清理

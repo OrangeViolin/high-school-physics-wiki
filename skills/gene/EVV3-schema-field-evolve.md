@@ -7,7 +7,7 @@ sources: [memex]
 applicable: true
 priority: H-P3
 scope: general
-tags: [evolve, schema]
+tags: [evolve, schema, detect, audit, frontmatter]
 ---
 
 # EVV3 schema-field-evolve — Schema 字段演化

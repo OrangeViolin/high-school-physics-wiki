@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: true
 priority: F-P0
 scope: general
-tags: []
+tags: [detect, fix, rule, batch]
 ---
 
 # FIX20 systematic-fix-loop — 批量系统性修复闭环

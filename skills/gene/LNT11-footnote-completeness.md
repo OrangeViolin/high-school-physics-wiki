@@ -7,7 +7,7 @@ sources: []
 scope: general
 applicable: true
 origin: ai-history PN分配前预处理工作记录第四轮；2026-05 实践（ppx工具全量丢失41个脚注）
-tags: []
+tags: [detect, citation]
 ---
 
 # LNT11 footnote-completeness — 脚注完整性验证

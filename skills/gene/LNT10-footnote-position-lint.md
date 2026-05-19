@@ -7,7 +7,7 @@ sources: [aima, shiji-kb]
 scope: general
 applicable: true
 origin: BIOS Phase 4-D PN 前 lint 流水线——epub/Pandoc 导入后 <sup> 式脚注内容常散落在段间而非章末；原生 Markdown [^N] 脚注定义亦需验证位置与配对；2026-05 新建
-tags: []
+tags: [detect, fix, format]
 ---
 
 # LNT10 footnote-position-lint — 脚注位置与配对检查

@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（引文选取不当导致质量问题的系统修复经验）
-tags: []
+tags: [detect, audit, citation, content]
 ---
 
 # B8 citation-relevance-audit — 引文相关性逐页审查
