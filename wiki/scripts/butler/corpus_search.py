@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-corpus_search.py — Search corpus chapter pages for a keyword and return
-matching paragraphs with their PN (paragraph number) markers.
+corpus_search.py — Search PN entries for a keyword and return matching
+paragraphs with their PN (paragraph number) markers.
 
 Works with any wiki that uses the standard PN system ([NNN-PPP] anchors).
 
 Data dependencies:
-  reads:  wiki pages under pages/ (*.md), chapter type only
-  reads:  [NNN-PPP] / [NNNN-PPPP] PN anchors written by PRE7
+  reads:  data/pn-source.json（由 build_pn_source.py 生成，权威 PN 来源）
   writes: stdout only, no files modified
 
 Usage:
@@ -20,99 +19,42 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages, iter_pages, strip_wikilinks, strip_frontmatter
-from pn_patterns import PN_ANCHOR_RE, IMAGE_PN_RE
-
-import yaml
+from page_utils import get_wiki_root, get_data_dir
 
 WIKI_ROOT = get_wiki_root()
-PAGES_DIR = get_pages(WIKI_ROOT)
+
+_PN_SOURCE: dict[str, str] | None = None
 
 
-
-def load_chapter_pages() -> list[dict]:
-    """Load all chapter pages and return a flat list of {pn, text} dicts.
-
-    PN values come from [NNN-PPP] anchors in the page body; continuation
-    lines (no anchor) are merged into the current paragraph.
-    """
-    entries: list[dict] = []
-    for f in iter_pages(PAGES_DIR):
-        content = f.read_text(encoding="utf-8")
-        body = content
-        if body.startswith("---"):
-            end = body.find("---", 3)
-            if end == -1:
-                continue
-            meta = yaml.safe_load(body[3:end]) or {}
-            if meta.get("type") != "chapter":
-                continue
-            body = strip_frontmatter(body)
-
-        lines = body.split("\n")
-        current_pn: str | None = None
-        para_parts: list[str] = []
-
-        def flush() -> None:
-            if current_pn and para_parts:
-                text = re.sub(r'\s+', ' ', " ".join(para_parts).strip())
-                if text:
-                    entries.append({"pn": current_pn, "text": text})
-
-        for line in lines:
-            m = PN_ANCHOR_RE.match(line)
-            if m:
-                flush()
-                ch, pp, rest = m.group(1), m.group(2), m.group(3)
-                current_pn = f"{ch}-{pp}"
-                para_parts = [strip_wikilinks(rest, prefer="page")] if rest.strip() else []
-                continue
-
-            img = IMAGE_PN_RE.match(line)
-            if img:
-                flush()
-                current_pn = f"{img.group(1)}-{img.group(2)}"
-                para_parts = []
-                continue
-
-            stripped = line.strip()
-            if not stripped or stripped.startswith("![") or stripped == ":::":
-                continue
-            if stripped.startswith("###"):
-                continue
-            if current_pn:
-                t = strip_wikilinks(stripped.lstrip(">").strip(), prefer="page")
-                if t:
-                    para_parts.append(t)
-
-        flush()
-
-    return entries
+def _get_pn_source() -> dict[str, str]:
+    global _PN_SOURCE
+    if _PN_SOURCE is None:
+        path = get_data_dir(WIKI_ROOT) / 'pn-source.json'
+        if not path.exists():
+            print(f"ERROR: {path} 不存在，请先运行 build_pn_source.py", file=sys.stderr)
+            _PN_SOURCE = {}
+        else:
+            _PN_SOURCE = json.loads(path.read_text(encoding='utf-8'))
+    return _PN_SOURCE
 
 
 def search(keyword: str, max_results: int = 10) -> list[dict]:
-    """Search for keyword; return up to max_results {pn, text} dicts."""
-    entries = load_chapter_pages()
+    """Search for keyword in pn-source.json; return up to max_results {pn, text} dicts."""
+    pn_source = _get_pn_source()
     results: list[dict] = []
-    seen: set[int] = set()
 
-    for idx, entry in enumerate(entries):
-        if keyword not in entry["text"] or idx in seen:
+    for pn, text in pn_source.items():
+        if keyword not in text:
             continue
-        seen.add(idx)
-
-        text = entry["text"]
         pos = text.find(keyword)
         start = max(0, pos - 30)
         end = min(len(text), pos + len(keyword) + 30)
         snippet = ("…" if start > 0 else "") + text[start:end] + ("…" if end < len(text) else "")
-
-        results.append({"pn": entry["pn"], "text": snippet})
+        results.append({"pn": pn, "text": snippet})
         if len(results) >= max_results:
             break
 

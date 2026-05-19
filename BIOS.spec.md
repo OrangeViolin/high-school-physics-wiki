@@ -116,6 +116,40 @@
 
 - [ ] **⚠️ 承诺规则**：确认 CONSTITUTION.md §1.3 已生效——任何对 `$MEMEX_ROOT` 的直接写操作（Edit/Write 工具、shell 重定向、cp/rm/mv 等）在子 wiki 项目中绝对禁止。`.claude/settings.json` 的 deny 规则提供 Bash 层的技术保障，但 Edit/Write 工具层的保护依赖此宪法承诺。
 
+### 0-D 发布配置
+
+> 发布目标决定了 `docs/` 目录的组织方式和 `publish.sh` 的行为，必须在 Phase 1 建立 docs/ 结构之前确认。
+
+打印以下选项，请用户选择：
+
+```
+本 Wiki 的发布目标是哪种？
+
+  方案 A — GitHub Pages（默认）
+    docs/ 作为独立 git submodule，指向同名 GitHub Pages 仓库。
+    发布：cd docs && git push
+    适合：内容公开、不需要自定义服务器、希望发布历史独立管理。
+
+  方案 B — Droplet（自有 VPS + Nginx）
+    docs/wiki/ 作为主仓库普通目录，通过 git subtree 推送到 gh-pages 分支。
+    服务器每 5 分钟从 gh-pages 分支 pull 并 rsync 到 /var/www/wikis/<name>/。
+    发布：bash publish.sh --push
+    适合：需要自定义域名/功能、已有 wiki-1 服务器、不需要 submodule。
+
+  方案 C — Cloudflare Pages
+    docs/wiki/ 作为主仓库普通目录，Cloudflare Pages 监听 main 分支自动构建。
+    发布：git push origin main（CF 自动触发）
+    适合：需要全球 CDN 加速、已有 CF 账号、不需要 submodule。
+    详见：ref/spec/sys-dual-env.md
+```
+
+用户选择后：
+
+- [ ] 将选择记录到 `local/config.md`（`DEPLOY_TARGET=github-pages` / `droplet` / `cloudflare`）
+- [ ] **方案 A**：在 1-B 中将 `docs/` 初始化为 git submodule
+- [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；`publish.sh` 复制自 `$MEMEX_ROOT/wiki/scripts/publish.sh.template`，保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
+- [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；`publish.sh` 复制自 `$MEMEX_ROOT/wiki/scripts/publish.sh.template`，删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
+
 ---
 
 ## Phase 1：引擎接通
