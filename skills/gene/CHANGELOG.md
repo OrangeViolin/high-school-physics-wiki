@@ -294,7 +294,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)（ai-history）                （原 HKP57）
 - [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)（ai-history）        （原 HKP58）
 
-**全新引入（102 个）：**
+**全新引入（101 个）：**
 
 - [APP1-syntax-highlight-render.md](APP1-syntax-highlight-render.md)（shiji-kb）
 - [APP2-kb-gamify.md](APP2-kb-gamify.md)（shiji-kb）
@@ -337,7 +337,6 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [LNT3-frontmatter-integrity.md](LNT3-frontmatter-integrity.md)（shiji-kb）
 - [LNT4-html-quality-lint.md](LNT4-html-quality-lint.md)（shiji-kb）
 - [LNT5-table-format-lint.md](LNT5-table-format-lint.md)（shiji-kb）
-- [MEA1-coverage-statistics.md](MEA1-coverage-statistics.md)（shiji-kb）
 - [MEA2-pn-coverage-mapping.md](MEA2-pn-coverage-mapping.md)（three-body）
 - [MTD4-practice-distill.md](MTD4-practice-distill.md)（shiji-kb）
 - [NER1-person-disambig.md](NER1-person-disambig.md)（shiji-kb）
@@ -489,17 +488,17 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 **基因变更：**
 
-- **[CHK5-page-content-compliance](CHK5-page-content-compliance.md)**（重写，原 [CHK5-norm-check](CHK5-norm-check.md) 内容全部替换）：（memex）
+- **[CHK5-page-content-compliance.md](CHK5-page-content-compliance.md)**（重写，原 [CHK5-norm-check.md](CHK5-norm-check.md) 内容全部替换）：（memex）
   检查对象为**项目文档**（`CLAUDE.md`/`LAW.md`）和**基因文件**（`skills/gene/`）。
   D 组：D1 CLAUDE.md 必要节、D2 项目约定陈述完整性、D3 命名规约、D4 LAW.md 必要章节、D5 目录结构；
   G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
 
-- **[CHK6-norm-check](CHK6-norm-check.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。（memex）
+- **[CHK6-norm-check.md](CHK6-norm-check.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。（memex）
   N 组（文档结构 6 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符；
   C 组（文字内容 8 项）：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。
   覆盖 CONSTITUTION §1.5 §2.1 §3.2 §4 §5 §8 §9，共 14 项检查。
 
-- **[CHK5-norm-check.md](CHK5-norm-check.md)**（旧文件）：已降级为废弃占位文件（`applicable: false`），待手动删除。（memex）
+- ~~CHK5-norm-check.md~~（旧文件）：已降级为废弃占位文件（`applicable: false`），后于 2026-05-18 由 commit `578ca14` 删除。（memex）
 
 **Skill 变更：**
 
@@ -606,11 +605,12 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - [LNK19-backlinks-rebuild.md](LNK19-backlinks-rebuild.md)（memex）  （封装 `build_backlinks.py` 重建 `docs/wiki/backlinks.json`；触发场景：新增/删除页面、批量改链）
 - [PRE19-epub-to-txt.md](PRE19-epub-to-txt.md)（aima）  （epub 源文件 spine 顺序提取为 `corpus/raw.txt`，epub 专用入口，替代 PRE17 PDF 流程）
 - [PRE20-build-pn-source.md](PRE20-build-pn-source.md)（memex）  （构建 `data/pn-source.json` PN 统一检索源；PRE7 完成后执行，所有 PN 工具的下游依赖）
+- [QUO23-inline-pn-assertion-verify.md](QUO23-inline-pn-assertion-verify.md)（memex）  （行内 PN 断言语义核验：提取正文行内 `（NNN-PPP）`，取前文断言句与 pn-source.json 对应段落做关键词覆盖验证，检测断言与 PN 原文无关的错误引注）
 
 **结构性变更：**
 
 - 全库 330 个基因文件新增 `born:` frontmatter 字段（诞生日期来源：本 CHANGELOG）
 - 全库 89 个基因文件修正过时 `group:` 字段（单字母 → 三字母前缀）
 
-当前总量：**331 个**活跃基因文件（含 3 个废弃文件；不含 README.md 和 CHANGELOG.md）。
+当前总量：**331 个**基因文件（其中 **329 个**活跃，**2 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)；CHK5-norm-check.md 已删除；不含 README.md 和 CHANGELOG.md）。
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
