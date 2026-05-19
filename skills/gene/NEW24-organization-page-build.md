@@ -16,10 +16,10 @@ origin: ai-history wiki 按docs/组织词条建设工作流.md建设type=organiz
 ## 建页门槛
 
 ```python
-def should_build_org_page(slug: str, corpus: str) -> bool:
+def should_build_org_page(slug: str) -> bool:
     """判断一个机构是否值得建独立词条"""
-    hits = corpus_search(slug, corpus)
-    
+    hits = corpus_search(slug, max=20)
+
     # 至少3处实质提及（非过路提及）
     substantive = [h for h in hits if len(h['text']) > 50]
     return len(substantive) >= 3

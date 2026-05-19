@@ -37,7 +37,7 @@ python3 wiki/scripts/butler/corpus_search.py "引文前10字" --max 10
 
 | 结果 | 判断 | 处理 |
 |------|------|------|
-| 首条命中，分数接近 1.0，内容与引文完全一致 | ✅ VERIFIED | 记录命中行号，换算 PN 做步骤3 |
+| 首条命中，内容与引文完全一致 | ✅ VERIFIED | 记录命中 PN，做步骤3核验 |
 | 有命中，但内容有细微差异（截断/改写） | ⚠️ NEAR_MATCH | 进入步骤2修复 |
 | 有命中，但内容与引文明显不符 | ⚠️ NEAR_MATCH | 进入步骤2修复 |
 | 无命中，但页面标注了 PN | ❓ UNVERIFIED | 进入步骤2（用PN定位） |
@@ -59,16 +59,17 @@ python3 wiki/scripts/butler/corpus_search.py "关键词" --max 3
 
 **情况 B（UNVERIFIED，有 PN）**：
 
-1. 用 ln2pn.py 反查 PN 对应的行号范围
-2. 读取该行范围的原文内容
-3. 判断引文是否来自该范围：
+1. 在 pn-source.json 中直接查 PN 对应的原文段落
+2. 判断引文是否来自该段落：
    - 是 → ✅ VERIFIED（内容可能有删减，用原文替换）
    - 否 → ❌ FABRICATED（PN 指向错误，或引文为编造）
 
 ```bash
-# 反查 PN 对应行号（如果 ln2pn.py 支持反查）
-python3 wiki/scripts/butler/ln2pn.py --pn 005-023
-# 然后手动读取该位置的原文
+# 查 PN 对应原文（pn-source.json 直接查）
+python3 -c "
+import json; d=json.load(open('data/pn-source.json'))
+print(d.get('005-023', 'NOT FOUND'))
+"
 ```
 
 **情况 C（FABRICATED）**：
@@ -82,10 +83,9 @@ python3 wiki/scripts/butler/ln2pn.py --pn 005-023
 在引文内容验证通过后，核验 PN 是否指向正确段落：
 
 ```bash
-# 1. 取 corpus_search 返回的命中行号 L
-# 2. 换算为 PN
-python3 wiki/scripts/butler/ln2pn.py --line L
-# 3. 对比页面中标注的 PN
+# corpus_search 直接返回 PN，对比页面中标注的 PN 即可
+python3 wiki/scripts/butler/corpus_search.py "引文关键词" --max 3
+# 输出：[PN=005-023] ...  ← 此 PN 与页面标注对比
 ```
 
 | 对比结果 | 处理 |
@@ -123,7 +123,7 @@ python3 wiki/scripts/butler/ln2pn.py --line L
 
 **特征**：PN 的 PPP 部分与实际相差 1–3，常见于手动编号错误
 
-**识别方法**：corpus_search 命中行号换算的 PN 与页面标注的 PN 不符
+**识别方法**：corpus_search 命中的 PN 与页面标注的 PN 不符
 
 **修复规则**：更新 PN，不修改引文内容。
 

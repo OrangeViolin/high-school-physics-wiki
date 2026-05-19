@@ -28,20 +28,22 @@ NNN-PPP
 - `（001-007）` = 第1章第7段
 - `（P01-003）` = 第1版前言第3段
 
-### ln2pn 换算
+### PN 直接获取
 
-`corpus_search.py` 返回的是行号 L（如 `L1234`），需换算为 PN：
+`corpus_search.py` 直接返回 PN（如 `[PN=005-023]`），无需行号换算：
+
+```bash
+python3 wiki/scripts/butler/corpus_search.py "关键词" --max 5
+# 输出：[PN=005-023] ...snippet...
+# PN 即可直接用于引注
+```
+
+**若需要从语料行号换算 PN**（如已知语料行号 L），使用 ln2pn.py：
 
 ```bash
 python3 wiki/scripts/butler/ln2pn.py --line 1234
-# 输出：章号 005，段号 023 → PN = 005-023
+# 输出：005-023（通过 pn-source.json 前缀匹配）
 ```
-
-**若 ln2pn.py 不存在**，使用以下手动估算流程：
-1. 记录 corpus_search.py 返回的行号 L
-2. 找到该行所在章节（对照章节起始行）
-3. 从章节起始行往下数非空段落（空行为段落分隔符）
-4. 写入引注时标注为 `（第N章，约第M段）` 并加注"（待精确化）"
 
 ---
 

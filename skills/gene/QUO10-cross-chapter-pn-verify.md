@@ -71,19 +71,26 @@ print(f'共提取 {len(records)} 条 PN-引文对')
 ### 步骤二：语料核验
 
 ```python
-def verify_pn_quote_match(pn, quote_text, corpus_search_fn):
+import json
+from pathlib import Path
+
+def load_pn_source(wiki_root: str) -> dict:
+    path = Path(wiki_root) / 'data' / 'pn-source.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+
+def verify_pn_quote_match(pn, quote_text, pn_source):
     """
-    1. 用 pn 定位原文段落
+    1. 用 pn 直接从 pn-source.json 取原文段落
     2. 检查 quote_text 的关键词是否出现在原文段落中
     3. 返回匹配类型：MATCH / WRONG_PN / FABRICATED / NEAR_MATCH
     """
-    original = corpus_search_fn(pn=pn)
+    original = pn_source.get(pn, '')
     if not original:
         return 'UNKNOWN_PN'
-    
+
     keywords = extract_keywords(quote_text, n=3)
     match_count = sum(1 for kw in keywords if kw in original)
-    
+
     if match_count == len(keywords):
         return 'MATCH'
     elif match_count == 0:

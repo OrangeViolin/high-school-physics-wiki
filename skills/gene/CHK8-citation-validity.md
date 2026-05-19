@@ -15,8 +15,8 @@ tags: [citation, pn, quote, validity, detect, audit, gate, hallucination]
 **调用形式**：由 EVV5 Step 2.5 批量调用，或独立使用。
 
 **依赖**：
-- 章节页数据（`PAGES_DIR` 下 type=chapter 的页面）
-- `pn_patterns.py`、`page_utils.py`、`butler/corpus_search.py`（均在 `$MEMEX_ROOT/wiki/scripts/`）
+- `data/pn-source.json`（由 `build_pn_source.py` 生成，PN 权威来源）
+- `pn_patterns.py`、`page_utils.py`（均在 `$MEMEX_ROOT/wiki/scripts/`）
 
 **原则**：只报告，不修改文件。
 
@@ -71,12 +71,14 @@ print('\n'.join(issues) if issues else 'OK')
 **规则**：blockquote 引文的实质内容词应与所标 PN 对应的章节段落文本有词汇交集（≥2 个非功能词）。交集过少说明引注 PN 可能填错或引文来源有误。
 
 ```python
-import re, sys, pathlib, yaml
+import re, sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'wiki/scripts'))
-from butler.corpus_search import load_chapter_pages
+from page_utils import get_wiki_root, get_data_dir
 from pn_patterns import PN_CITE_RE
 
-pn_text = {e['pn']: e['text'] for e in load_chapter_pages()}
+wiki_root = get_wiki_root()
+pn_source_path = get_data_dir(wiki_root) / 'pn-source.json'
+pn_text = json.loads(pn_source_path.read_text(encoding='utf-8')) if pn_source_path.exists() else {}
 target_text = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
 body = target_text.split('---', 2)[-1]
 lines = body.splitlines()
@@ -162,9 +164,9 @@ print('\n'.join(issues) if issues else 'OK')
 **规则**：PN 所指向的章节段落，应含有本页面的 `label` 或至少一个 `aliases`。若完全不含，说明该 PN 可能引用了与主题无关的段落。
 
 ```python
-import re, sys, pathlib, yaml
+import re, sys, pathlib, json, yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'wiki/scripts'))
-from butler.corpus_search import load_chapter_pages
+from page_utils import get_wiki_root, get_data_dir
 from pn_patterns import PN_CITE_RE
 
 target_text = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
@@ -182,7 +184,9 @@ topics = [t for t in ([label] + aliases) if t]
 if not topics:
     print('OK'); exit()
 
-pn_text = {e['pn']: e['text'] for e in load_chapter_pages()}
+wiki_root = get_wiki_root()
+pn_source_path = get_data_dir(wiki_root) / 'pn-source.json'
+pn_text = json.loads(pn_source_path.read_text(encoding='utf-8')) if pn_source_path.exists() else {}
 body = parts[2]
 issues = []
 for m in PN_CITE_RE.finditer(body):

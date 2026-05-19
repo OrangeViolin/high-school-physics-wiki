@@ -104,12 +104,11 @@ featured 要求：整篇 PN 数 ≥ 10 + blockquote ≥ 3
 ## 跨章节概念处理
 
 ```python
-# 跨多个章节出现的概念需多章 corpus_search
+# 跨多个章节出现的概念需多章 corpus_search，按 PN 前缀过滤
 def search_cross_chapter_concept(concept_name: str, chapter_range: list) -> list:
-    results = []
-    for chapter in chapter_range:
-        hits = corpus_search(concept_name, chapter_filter=chapter)
-        results.extend(hits)
+    # corpus_search 返回全库命中，按章节前缀过滤（如 '024-'）
+    all_hits = corpus_search(concept_name, max=50)
+    results = [h for h in all_hits if any(h['pn'].startswith(f'{ch}-') for ch in chapter_range)]
     return sorted(results, key=lambda x: x['pn'])
 ```
 
