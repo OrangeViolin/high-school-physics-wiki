@@ -43,13 +43,14 @@ async function renderDiff(core, page, revId) {
             const HASH_PAT = /^[0-9a-zA-Z]{6,16}$/;
             const firstLine = e.diff[0]?.[1] ?? '';
             if (e.diff.length > 0 && HASH_PAT.test(firstLine) && !firstLine.includes(' ')) {
-              // hash format — resolve asynchronously
-              chunks = await Promise.all(
-                e.diff.map(async ([op, h]) => ({
-                  type: op === '+' ? 'add' : 'del',
-                  line: (await resolveLineHash(h)) || h,
-                }))
+              // hash format — resolve asynchronously; skip lines whose hash can't be resolved
+              const resolved = await Promise.all(
+                e.diff.map(async ([op, h]) => {
+                  const line = await resolveLineHash(h);
+                  return line ? { type: op === '+' ? 'add' : 'del', line } : null;
+                })
               );
+              chunks = resolved.filter(Boolean);
             } else {
               chunks = e.diff.map(([op, line]) => ({
                 type: op === '+' ? 'add' : op === '-' ? 'del' : 'same', line,
@@ -216,10 +217,33 @@ function renderDiffChunks(chunks) {
   }).join('');
 }
 
-// ── 字符级 LCS diff ───────────────────────────────────────────────────────────
+// ── 词/字符级 tokenizer ───────────────────────────────────────────────────────
+// CJK 字符逐字拆分，非 CJK 按单词（含标点）拆分，保留空白为独立 token。
+
+const CJK_RE = /[\u4e00-\u9fff\u3400-\u4dbf\u3000-\u303f\uf900-\ufaff\uff00-\uffef]/;
+
+function tokenizeLine(str) {
+  const tokens = [];
+  let i = 0;
+  while (i < str.length) {
+    if (CJK_RE.test(str[i])) {
+      tokens.push(str[i]);
+      i++;
+    } else {
+      let j = i;
+      while (j < str.length && !CJK_RE.test(str[j])) j++;
+      const parts = str.slice(i, j).match(/\S+|\s+/g) || [];
+      tokens.push(...parts);
+      i = j;
+    }
+  }
+  return tokens;
+}
+
+// ── 词/字符级 LCS diff ────────────────────────────────────────────────────────
 
 function computeCharDiff(oldLine, newLine) {
-  const o = [...oldLine], n = [...newLine];
+  const o = tokenizeLine(oldLine), n = tokenizeLine(newLine);
   const m = o.length, nn = n.length;
   if (m * nn > 4000000) return null; // skip for extremely long lines (>~2000 chars each)
   const dp = Array(m + 1).fill(null).map(() => new Int32Array(nn + 1));
