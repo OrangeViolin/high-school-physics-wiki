@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 326 个活跃基因（统计于 2026-05-18 · general: 216, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、CHK5-norm-check、RFT6
+> 共 327 个活跃基因（统计于 2026-05-19 · general: 217, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、CHK5-norm-check、RFT6
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -560,6 +560,8 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 
 PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象分四类。
 
+> **PN 检索链路**：PRE7（PN 编号）→ PRE20（构建 pn-source.json）→ `corpus_search` / `ln2pn` / `pn_verify` 等工具均从 `data/pn-source.json` 查 PN，不再扫描 wiki 页面。
+
 **① 文本基础处理**
 
 | 文件 | WU | 说明 | scope | sources |
@@ -568,6 +570,7 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [PRE2-split-long-paragraph](PRE2-split-long-paragraph.md) | 3 | 超长段落语义拆分 | general | [shiji-kb] |
 | [PRE6-corpus-linebreak-repair](PRE6-corpus-linebreak-repair.md) | 15 | PDF OCR 书稿伪换行修复 | general | [shiji-kb] |
 | [PRE7-chapter-pn-assign](PRE7-chapter-pn-assign.md) | 40 | 章节段落 PN 编号全量标注 | general | [shiji-kb] |
+| [PRE20-build-pn-source](PRE20-build-pn-source.md) | 3 | PN 统一检索源构建（pn-source.json，PRE7 后执行） | general | [aima] |
 | [PRE9-corpus-ocr-qa](PRE9-corpus-ocr-qa.md) | 40 | 语料 OCR 质量保证 | general | [shiji-kb] |
 
 **② 结构化标注**
@@ -597,6 +600,7 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [PRE16-image-table-transcription](PRE16-image-table-transcription.md) | 30 | 图片即表格转录（OCR + 结构化提取） | general | [aima] |
 | [PRE17-pdf-dual-extract](PRE17-pdf-dual-extract.md) | 20 | PDF 双路径提取（TXT 真值基准 + ppx 结构化 MD） | general | [] |
 | [PRE18-heading-structure-rebuild](PRE18-heading-structure-rebuild.md) | 25 | ppx 扁平标题层级重建（对照目录映射为 4 级结构） | general | [] |
+| [PRE19-epub-to-txt](PRE19-epub-to-txt.md) | 5 | epub 语料文本提取（spine 顺序 XHTML → corpus/raw.txt，无需 OCR） | general | [] |
 
 ### QLT · 质量审计
 
