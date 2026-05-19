@@ -24,6 +24,27 @@ description: 读取当前 wiki 的 RFC 文档（ref/rfc/rfc-<wiki>-NNNN-slug.md�
 - `## Problem` 节内容 — 问题摘要
 - `## Proposed change` 节内容 — 建议修改
 
+### 1.5 验证 RFC 编号
+
+在当前 wiki 目录执行：
+
+```bash
+ls ref/rfc/rfc-<wiki>-*.md 2>/dev/null | sort
+```
+
+其中 `<wiki>` 从上一步的 `Source wiki` 字段提取。
+
+1. 提取所有现有文件名中的 NNNN，找到最大编号 `MAX`
+2. 若目录为空（首个 RFC），则 `MAX = 0`，期望编号为 `0001`
+3. 将 RFC 文件名和 H1 标题中的编号与 `MAX+1` 对比：
+   - **一致** → 通过，继续
+   - **不一致** → 显示差异：`当前编号 XXXX，建议编号 YYYY（MAX+1）`
+     - 询问用户是否修正：
+       - 用户确认 → 自动重命名文件并更新文件内 H1 标题和 RFC ID，再继续
+       - 用户拒绝 → 终止流程，提示编号冲突风险
+
+> **注意**：不同 wiki 有各自独立的编号空间（`rfc-aima-NNNN` vs `rfc-shiji-NNNN`），不共用。
+
 ### 2. 推导 RFC 文件的 GitHub 可读链接
 
 在当前 wiki 目录执行：
