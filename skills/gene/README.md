@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 327 个活跃基因（统计于 2026-05-19 · general: 217, classical-chinese: 70, literary-fiction: 20, academic-text: 11, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、CHK5-norm-check、RFT6
+> 共 329 个活跃基因（统计于 2026-05-19 · general: 221, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 2 个废弃基因（tags: [deprecated]）：FIX6、RFT6
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -23,16 +23,16 @@
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 7 | 质检清单 |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 8 | 质检清单 |
 | [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
 | [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 8 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
-| [IMG](#img--配图) | **Im**a**g**e | 10 | 配图（IMG1-9） |
+| [IMG](#img--配图) | **Im**a**g**e | 11 | 配图（IMG1-10） |
 | [KLG](#klg--知识库管驭) | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
-| [LNK](#lnk--链接管理) | **L**i**n**K | 18 | 链接管理 |
+| [LNK](#lnk--链接管理) | **L**i**n**K | 19 | 链接管理 |
 | [LNT](#lnt--格式检查) | **L**i**n**t** | 13 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
 | [MEA](#mea--度量统计) | **Mea**sure | 4 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | [MTD](#mtd--方法论) | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
@@ -40,9 +40,9 @@
 | [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | [ONT](#ont--本体构造) | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
-| [PRE](#pre--预处理) | **Pre**processing | 18 | 数据库构建等原子预处理步骤（PRE1-18） |
+| [PRE](#pre--预处理) | **Pre**processing | 20 | 数据库构建等原子预处理步骤（PRE1-20） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 质量审计 |
-| [QUO](#quo--引文标注) | **Quo**tation | 22 | 引文标注（QUO1-22） |
+| [QUO](#quo--引文标注) | **Quo**tation | 23 | 引文标注（QUO1-23） |
 | [RCH](#rch--深化丰富) | **e**n**R**i**ch** | 9 | 深化丰富（从 NEW 迁出） |
 | [RSN](#rsn--逻辑推理) | **Rea**so**n**ing | 5 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
 | [REL](#rel--关系构建) | **Rel**ation | 5 | 关系构建（事件/人物/实体关系、SPO三元组） |
@@ -99,7 +99,7 @@
 |------|------|
 | [FIX](#fix--错误修复p0-最高优先级) | 错误修复（P0 最高优先级） |
 | [QLT](#qlt--质量审计) | 质量审计（抽查、升档、废话检测） |
-| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 文字内容合规；CHK6 文档结构规范） |
+| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 文字内容合规；CHK6 文档结构规范；CHK7 新页面集成；CHK8 引用合法性） |
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
 | [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
@@ -203,6 +203,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK5-page-content-compliance](CHK5-page-content-compliance.md) | 20 | 项目文档与 gene 文件合规检查（目录结构、CLAUDE.md/LAW.md 约定陈述、gene frontmatter G1–G6） | general | [aima] |
 | [CHK6-norm-check](CHK6-norm-check.md) | 20 | Wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项，/comply skill 入口） | general | [aima] |
 | [CHK7-new-page-system-check](CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验（渲染、插件、历史、Recent Changes 端到端 checklist，Phase 8-A Pilot 专用） | general | [memex] |
+| [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
 
 ### COR · 语料校勘
 
@@ -362,6 +363,7 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，按阶段分五类。
 | [IMG7-batch-fetch-portrait](IMG7-batch-fetch-portrait.md) | 3 | Wikimedia 人物肖像批量获取（英文名→Wikipedia API→image 字段） | general | [ai-history, general] |
 | [IMG8-batch-image-quality](IMG8-batch-image-quality.md) | 15 | 批量插图质量修复 | general | [shiji-kb] |
 | [IMG9-historical-map](IMG9-historical-map.md) | 15 | 从历史地图集裁切地图截图（place/state 页面） | classical-chinese | [shiji-kb] |
+| [IMG10-find-fig-by-context](IMG10-find-fig-by-context.md) | 15 | 基于图注+上下文从 chapter 文件寻找配图（只为直接相关页面配图） | academic-text | [aima] |
 
 ### KLG · 知识库管驭
 
@@ -441,12 +443,12 @@ LNT 对 wiki 页面和语料做格式合规性检查，按检查对象分三类�
 | [LNT6-lint-list-spacing](LNT6-lint-list-spacing.md) | 5 | epub→Pandoc 列表标记后缺失空格修复（数字序号/节号/实心点） | general | [aima] |
 | [LNT7-quote-break-repair](LNT7-quote-break-repair.md) | 10 | 段首引号碎片修复（」/』开头段落合并回上一段） | general | [honglou] |
 | [LNT9-partial-wikilink-lint](LNT9-partial-wikilink-lint.md) | 10 | 英文单词内部 wikilink 检查（GR[[OSS]]BERG 类问题） | general | [ai-history] |
+| [LNT3-frontmatter-integrity](LNT3-frontmatter-integrity.md) | 10 | Frontmatter 结构完整性检查（技能/基因定义文件） | general | [shiji-kb] |
 
 **② 脚注、OCR 与 HTML**
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
-| [LNT3-frontmatter-integrity](LNT3-frontmatter-integrity.md) | 10 | Frontmatter 结构完整性检查（技能/基因定义文件） | general | [shiji-kb] |
 | [LNT4-html-quality-lint](LNT4-html-quality-lint.md) | 8 | HTML 质量检查（结构/编码/标题/资源引用） | general | [shiji-kb] |
 | [LNT10-footnote-position-lint](LNT10-footnote-position-lint.md) | 12 | 脚注位置与配对检查（epub散落脚注→章末；[^N]配对验证） | general | [aima, shiji-kb] |
 | [LNT11-footnote-completeness](LNT11-footnote-completeness.md) | 10 | 脚注完整性验证（TXT 路径脚注标记总数 vs MD 脚注定义数对比） | general | [aima] |

@@ -4,7 +4,7 @@ group: IMG
 wu: 15
 diff_limit: "无（插图为外部资源引用，不改页面结构）"
 sources: [aima]
-scope: aima
+scope: academic-text
 applicable: partial
 tags: [figure, illustration, image]
 born: 2026-05-19
