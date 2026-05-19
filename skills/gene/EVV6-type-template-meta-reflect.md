@@ -24,9 +24,9 @@ tags: [template, pilot, type-system, evolution, meta-reflection]
 读取三份 SCN27 日志，提取各轮 5 个 slug：
 
 ```
-logs/gene-express/*-SCN27-*-{type}-r1.md
-logs/gene-express/*-SCN27-*-{type}-r2.md
-logs/gene-express/*-SCN27-*-{type}-r3.md
+logs/gene-express/*-R*-SCN27-{type}-r1.md
+logs/gene-express/*-R*-SCN27-{type}-r2.md
+logs/gene-express/*-R*-SCN27-{type}-r3.md
 ```
 
 从"本轮建页计划"表提取 slug 列，共 15 个。
@@ -86,9 +86,9 @@ _共性内容优势_：记录 15 页中普遍做得好、可作为模板示例�
 读取当前类型的三轮反思日志：
 
 ```
-logs/gene-express/*-EVV5-*-{type}-r1-*.md
-logs/gene-express/*-EVV5-*-{type}-r2-*.md
-logs/gene-express/*-EVV5-*-{type}-r3-*.md
+logs/gene-express/*-R*-EVV5-{type}-r1-*.md
+logs/gene-express/*-R*-EVV5-{type}-r2-*.md
+logs/gene-express/*-R*-EVV5-{type}-r3-*.md
 ```
 
 同时读取：
@@ -194,12 +194,12 @@ Butler 建页注意：{1-3 条}
 
 ## 执行日志
 
-**文件路径**：`logs/gene-express/YYYY-MM-DD-EVV6-R{R}-{type}-{状态}.md`
+**文件路径**：`logs/gene-express/YYYY-MM-DD-R{R}-EVV6-{type}-{状态}.md`
 
 辅助信息：`{状态}` 为 `converged`（收敛）、`partial`（部分收敛）、`needs-work`（仍需关注）之一。
 
-例：`2026-05-22-EVV6-R13-concept-converged.md`
-例：`2026-05-23-EVV6-R20-person-partial.md`
+例：`2026-05-22-R13-EVV6-concept-converged.md`
+例：`2026-05-23-R20-EVV6-person-partial.md`
 
 **日志模板**：
 

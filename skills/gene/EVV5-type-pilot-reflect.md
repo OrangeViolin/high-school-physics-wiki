@@ -180,12 +180,12 @@ SCN14 均分：N/100　主要失分：{失分项}
 
 ## 执行日志
 
-**文件路径**：`logs/gene-express/YYYY-MM-DD-EVV5-R{R}-{type}-r{round_in_type}-{发现}.md`
+**文件路径**：`logs/gene-express/YYYY-MM-DD-R{R}-EVV5-{type}-r{round_in_type}-{发现}.md`
 
 辅助信息：`{发现}` 为本轮最重要发现的 2-3 词简述（英文连字符，≤20 字符）。
 
-例：`2026-05-18-EVV5-R4-concept-r1-missing-history-section.md`
-例：`2026-05-20-EVV5-R8-concept-r2-template-stable.md`
+例：`2026-05-18-R4-EVV5-concept-r1-missing-history-section.md`
+例：`2026-05-20-R8-EVV5-concept-r2-template-stable.md`
 
 **日志模板**：
 
