@@ -12,6 +12,13 @@ For wiki-specific configuration (PN format, page types, chapter range, etc.), bu
 - Edit existing pages: `python3 wiki/scripts/edit_page.py`
 - NEVER use Edit/Write tools directly on page files
 
+## Wiki Revision vs Git History
+
+In wiki context, **"revision", "修改记录", "历史", "history" always refers to the wiki page revision system** — the `.jsonl` incremental chains under `wiki/history/` and `wiki/recent.lite.jsonl` / `wiki/recent.diff.jsonl` — NOT git history (`git log`).
+
+- If a user asks "why is there no revision history for this page?", check `wiki/history/` and `wiki/recent.*`, not `git log`.
+- Editing wiki pages via `edit_page.py` automatically records a wiki page revision. Direct Edit/Write tool usage bypasses this and must never be used on page files.
+
 ## 路径约定（写 gene 时必须遵守）
 
 | 用途 | 正确路径 | 禁止写法 |
