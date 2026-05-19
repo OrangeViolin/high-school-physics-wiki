@@ -2,7 +2,7 @@
 
 - **Source wiki**: aima
 - **Target**: `skills/gene/IMG10-find-fig-by-context.md`（新建）
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-19
 - **Issue**: https://github.com/baojie/memex/issues/85
 
@@ -80,3 +80,10 @@ figures:
 
 - **primary**: AIMA wiki（有完整结构化 chapter 文件 + 插图）
 - **applicable**: 其他包含结构化教材章节的 wiki
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-19
+**Commits**:
+- baojie/memex@53e563ca7ac4172970aed191b54f94486e962a77: feat(gene): implement RFC-memex-0014 — IMG10 基于图注+上下文配图基因

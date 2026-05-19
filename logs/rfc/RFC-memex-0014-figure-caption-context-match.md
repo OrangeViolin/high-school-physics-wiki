@@ -25,3 +25,23 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/85
 
 ---
+
+## ADM2 实施（2026-05-19）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 `skills/gene/IMG10-find-fig-by-context.md` | ✅ | 文件已存在（实战先于 RFC），补充 Test case 节，修正 Step 4 输出策略 |
+
+**Commits**:
+- `53e563c`: feat(gene): implement RFC-memex-0014 — IMG10 基于图注+上下文配图基因
+
+---
+
+## ADM3 Review（2026-05-19）
+
+**结论**: faithful
+**差异说明**: 无（Step 4 输出策略从"最多1张"调整为"候选3张→写入1张"，与 RFC 精神一致）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
