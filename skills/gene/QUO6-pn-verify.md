@@ -1,6 +1,6 @@
 ---
 id: QUO6-pn-verify
-group: B
+group: QUO
 wu: 15
 diff_limit: 1-5行
 sources: [shiji-kb]
@@ -9,14 +9,14 @@ applicable: true
 tags: [detect, audit, pn, citation]
 ---
 
-# B6 pn-verify — 核验 PN 引注正确性
+# QUO6 pn-verify — 核验 PN 引注正确性
 
 **定义**：验证 wiki 页面 blockquote 中 `（NNN-PPP）` 引注的 PN 值是否与语料中的实际段落一致，不一致则自动修正。
 
 ## 前置条件
 
 - 页面存在 `> 引文（NNN-PPP）` 格式的引文块
-- 可调 `corpus_search.py` 回查语料
+- `data/pn-source.json` 已构建（PRE20 输出）
 
 ## 执行步骤
 
@@ -44,7 +44,7 @@ python3 wiki/scripts/butler/pn_verify.py --slug <slug> --fix
 1. 提取 blockquote 中 `> 引文...（NNN-PPP）` 的引文文本和 PN
 2. 去除 wikilink（`[[卡普尔]]` → `卡普尔`）、去除标点
 3. 提取引文中的关键实体词（人名、术语）作为关键词
-4. 调 `corpus_search.py` 回查，获取实际 PN
+4. 在 `pn-source.json` 中关键词子串匹配，获取实际 PN
 5. 比对：
    - 一致 → 通过（skip）
    - 不一致且置信度高 → 自动修正
