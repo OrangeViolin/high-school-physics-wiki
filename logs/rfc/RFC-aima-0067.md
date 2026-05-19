@@ -24,3 +24,26 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/86
 
 ---
+
+## ADM2 实施（2026-05-19）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | CONSTITUTION §0.6 新增 memex 写操作禁令 | ⚠️ 跳过 | §0.6 编号冲突，内容已由 RFC-aima-0036 在 §0.5 覆盖 |
+| 2 | CLAUDE.md 新增安全规则节 | ✅ | 新增"重要安全规则"节含3条已知绕过路径 |
+| 3 | restrict_to_project.py 增强 _WRITE_PATTERNS | ⚠️ 跳过 | aima hook 第72行已有 generic open write mode |
+| 4 | settings.json 补充 deny 规则 | ✅ | 新增精确规则（expanduser*memex、open*$MEMEX_ROOT、open*~/memex），比 RFC 建议更精确 |
+
+**Commits**:
+- `b31453c`: fix(security): implement RFC-aima-0067 — CLAUDE.md 安全规则 + settings.json 精确 deny
+
+---
+
+## ADM3 Review（2026-05-19）
+
+**结论**: faithful（accept-modified 范围内完整实施）
+**差异说明**: CONSTITUTION 和 hook 部分按 accept-modified 调整方向正确跳过；settings.json 规则比 RFC 建议更精确
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
