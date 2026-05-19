@@ -21,7 +21,7 @@
 |------|------|--------|------|
 | [ADM](#adm--memex-治理) | **Adm**in | 3 | memex 治理（RFC 评审/实施/review） |
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
-| [APP](#app--应用构造) | **App**lication | 4 | 应用构造（渲染、游戏化、语义搜索） |
+| [APP](#app--应用构造) | **App**lication | 5 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
 | [CHK](#chk--质检清单) | **Ch**ec**k**list | 7 | 质检清单 |
 | [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
@@ -29,7 +29,7 @@
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
 | [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 8 | 字段/标签维护 |
-| [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 25 | 内务运维 |
+| [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
 | [IMG](#img--配图) | **Im**a**g**e | 10 | 配图（IMG1-9） |
 | [KLG](#klg--知识库管驭) | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | [LNK](#lnk--链接管理) | **L**i**n**K | 18 | 链接管理 |
@@ -129,7 +129,7 @@ wiki 日常运维、重构、项目管理与治理。
 |------|------|
 | [HKP](#hkp--内务运维) | 内务运维（格式巡检、队列管理、发布） |
 | [PRJ](#prj--项目管理) | 项目管理（Issue、Git、CHANGELOG、成本） |
-| [APP](#app--应用构造) | 应用构造（渲染、游戏化、语义搜索） |
+| [APP](#app--应用构造) | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [SRH](#srh--搜索索引构建) | 搜索索引构建 |
 | [ADM](#adm--memex-治理) | memex 治理（RFC 评审/实施/review） |
 | [SAF](#saf--项目安全) | 项目安全配置 |
@@ -175,6 +175,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [APP2-kb-gamify](APP2-kb-gamify.md) | 120 | 知识库游戏化——SKU→技能卡，事件→剧情 | general | [shiji-kb] |
 | [APP3-personalized-reader](APP3-personalized-reader.md) | 30 | 个性化阅读——繁简/拼音/高亮/编号配置 | general | [shiji-kb] |
 | [APP4-semantic-explorer](APP4-semantic-explorer.md) | 100 | 语义搜索探索——NL→SPARQL + 关系网络 | general | [shiji-kb] |
+| [APP5-homepage-featured-curation](APP5-homepage-featured-curation.md) | 10 | 首页精选卡片管理（featured 标记策展） | general | [shiji-kb] |
 
 ### BLK · 批量操作
 
@@ -329,7 +330,6 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，按阶段分五类。
 | [HKP23-place-map](HKP23-place-map.md) | 10 | 地名地图截图 | classical-chinese | [shiji-kb] |
 | [HKP24-war-map](HKP24-war-map.md) | 10 | 战役地图截图 | classical-chinese | [shiji-kb] |
 | [HKP34-high-citation-enrich](HKP34-high-citation-enrich.md) | 300 | 高引用页面并发深化（top-N 批量升级） | general | [three-body] |
-| [HKP61-homepage-featured-curation](HKP61-homepage-featured-curation.md) | 10 | 首页精选卡片管理 | general | [shiji-kb] |
 
 **④ 系统治理**（多实例并行保障）
 
