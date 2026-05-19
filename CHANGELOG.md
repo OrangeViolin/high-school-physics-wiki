@@ -7,6 +7,35 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-19
+
+- `refactor` pn PN 正则定义集中化，corpus_search 通用化改造，支持 NNNN-PPPP 格式
+- `fix` gene 修正 SCN27/RCH6/EVV6 中 corpus_search.py 路径与参数错误
+- `fix` math 行内公式正则保护 `\$`（RFC-aima-0060 / issue #78）
+- `fix` router 新建页面后首次访问 404 — 注册表过期时自动重拉
+- `fix` backlinks build_backlinks.py 四项 bug 修复（RFC-aima-0061 / issue #79）；resolve() 同时剥离 `#` 和 `$` 锚点
+- `fix` gene 全量替换 wiki/public → docs/wiki，废弃旧路径
+- `fix` plugins opt-in→opt-out 默认加载策略（RFC-aima-0062 / issue #80）
+- `fix` semantic-query 内建 pages.json fallback，kb.json 改为可选增强（RFC-aima-0063 / issue #81）
+- `feat` context 拆分 _context.md，butler 读取 wiki 专属配置（RFC-aima-0064 / issue #82）
+- `feat` syntax `:::` 块强制空格规范落地（RFC-aima-0065 / issue #83）
+- `fix` scripts backfill_recent.py 修复 ROOT 未定义错误（RFC-aima-0066）
+- `build` 重新构建引擎 CDN 分发目录
+- `fix` security RFC-aima-0067：CLAUDE.md 安全规则 + settings.json 精确 deny
+- `feat` gene 为 125 个基因补全 tags 标签（三维度：layer/behavior/target）
+- `feat` gene 新增 summary/error-detection-correction.md（~77 个纠错类基因，L1/L2/L3 三层）+ summary/README.md（tag 词汇表）
+- `docs` bios BIOS.spec.md 日志路径格式统一为 R{R} 前置，8-C wikify 流程简化
+- `fix` gene EVV5/EVV6 日志文件名同步改为 R{R} 前置格式
+- `feat` gene NEW1 create-page 扩写：建页前必须加载类型模板，步骤细化为 6 步
+- `chore` gene HKP61 改名为 APP5，归入应用构造组
+- `fix` diff 插件：hash 解析失败行过滤跳过；中文 diff 改为逐字/按词 tokenize
+- `fix` scripts record_revision.py：分桶目录修复，_rotate_history 改用 page_jsonl 参数
+- `feat` scripts 新增 wikify_chapters.py：章节页面自动添加实体 wikilink
+- `feat` scripts 新增 init_skills.sh：wiki 实例 skill symlink 一键初始化
+- `fix` hooks restrict_to_project：新增 pathlib write_text/write_bytes 等写操作检测模式
+- `docs` skills W6 强化 PN 唯一合法来源说明，禁止调用 ln2pn.py 自行推导
+- `docs` ref 新增 butler-phased-strategy-seed.md：六 wiki butler 发展史分析 + 螺旋生长策略 + gene 阶段映射
+
 ## 2026-05-18（续）
 
 - `feat` gene 新增 EVV 进化反思前缀（EVV1–4）：schema 反思、骨架合成、字段演化、分类体系分解规划
@@ -17,6 +46,14 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `feat` gene README 全面添加链接：前缀名链至对应小节（70 条），基因名链至源文件（319 条）
 - `feat` gene 新增 SCN27-type-pilot-build：类型 Pilot 选页与建页，触发 EVV5
 - `feat` gene 新增 summary/ 目录：discovery-exploration.md（发现探索类基因总览）、gene-evolution-cluster.md（演化类基因聚类）
+- `feat` gene 新增 EVV5-type-pilot-reflect（类型 Pilot 进化循环，RFC-aima-0058）；EVV 全系添加执行日志规范（logs/gene-express/）
+- `feat` gene SCN27/EVV5/EVV6 Phase 8 循环重构；EVV6 增加读取 15 个 pilot 页面正文
+- `feat` gene CHK7 新页面系统集成核验；BIOS Phase 8 新增 8-A 试建阶段
+- `feat` gene 重构 CHK5/CHK6，新增 /comply skill 入口，停用 norm-check skill
+- `feat` gene 为全部 295 个基因文件添加 tags 字段，支持按标签检索
+- `feat` scripts ln2pn.py 支持多 wiki 配置化（RFC-aima-0045）
+- `feat` frontend 首页 i18n 补全，home.js 兼容 type/label 两种配置写法
+- `skill` /why skill 泛化，新增通用根因分析框架与使用案例汇编
 
 ## 2026-05-18
 
