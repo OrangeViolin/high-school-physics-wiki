@@ -19,8 +19,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from page_utils import get_wiki_root, get_pages, iter_pages, get_data_dir, strip_wikilinks
-from pn_patterns import PN_ANCHOR_RE, IMAGE_PN_RE
+from page_utils import get_wiki_root, get_pages, iter_pages, get_data_dir, strip_wikilinks, strip_frontmatter
+from pn_patterns import PN_ANCHOR_RE, CH, PP
 
 import yaml
 
@@ -32,6 +32,11 @@ _HTML_COMMENT   = re.compile(r'<!--.*?-->', re.DOTALL)
 _HTML_TAG       = re.compile(r'<[^>]+>')
 _BOLD_ITALIC    = re.compile(r'\*{1,2}([^*]+)\*{1,2}')
 _SUPERSCRIPT_NUM = re.compile(r'\^\d+\^|\[\^\d+\]')
+
+# ::: image/table/... 块：pn= 可出现在行内任意位置
+_BLOCK_PN_RE  = re.compile(rf'^:::\s+(\w+)\b.*\bpn=({CH})-({PP})')
+_CAPTION_RE   = re.compile(r'caption="((?:[^"\\]|\\.)*)"')
+_ALT_TEXT_RE  = re.compile(r'!\[([^\]]*)\]')
 
 
 def _strip_markup(text: str) -> str:
@@ -63,15 +68,14 @@ def _pn_prefix_sort_key(prefix: str) -> tuple:
 
 # ── page loading ──────────────────────────────────────────────────────────
 
-def _parse_frontmatter(content: str) -> tuple[dict, str]:
-    """Return (meta_dict, body_without_frontmatter)."""
+def _parse_meta(content: str) -> dict:
+    """从 frontmatter 中解析 YAML meta，无 frontmatter 返回 {}。"""
     if not content.startswith('---'):
-        return {}, content
+        return {}
     end = content.find('---', 3)
     if end == -1:
-        return {}, content
-    meta = yaml.safe_load(content[3:end]) or {}
-    return meta, content[end + 3:]
+        return {}
+    return yaml.safe_load(content[3:end]) or {}
 
 
 def _load_sorted_chapter_pages(pages_dir: Path) -> list[tuple[str, Path, str]]:
@@ -79,13 +83,14 @@ def _load_sorted_chapter_pages(pages_dir: Path) -> list[tuple[str, Path, str]]:
     chapters = []
     for f in iter_pages(pages_dir):
         content = f.read_text(encoding='utf-8')
-        meta, body = _parse_frontmatter(content)
+        meta = _parse_meta(content)
         page_type = meta.get('type', '')
         if page_type not in ('chapter', 'preface'):
             continue
         prefix = str(meta.get('pn_prefix', meta.get('chapter', '')))
         if not prefix:
             continue
+        body = strip_frontmatter(content)   # page_utils 规范实现
         chapters.append((prefix, f, body))
     chapters.sort(key=lambda x: _pn_prefix_sort_key(x[0]))
     return chapters
@@ -98,14 +103,17 @@ def _extract_pn_entries(body: str) -> list[tuple[str, str]]:
     Parse a chapter page body, return [(pn, text)] in order.
 
     Rules:
-    - Lines starting with [NNN-PPP] → new PN anchor; rest of line = first text fragment
-    - Lines starting with ::: image pn=NNN-PPP → image PN anchor; value = "image"
-    - Continuation lines (non-blank, non-heading, non-fence) → appended to current PN
-    - Blank lines, headings (#), HTML comments, ::: fences → flush and skip
+    - [NNN-PPP] anchor lines → new paragraph PN; rest of line = first fragment
+    - ::: image/table/... pn=NNN-PPP → block PN; caption/rows collected as value
+    - ::: (closing fence) → end of block, flush
+    - Continuation lines → appended to current PN
+    - Blank / heading / HTML comment → ignored
     """
     entries: list[tuple[str, str]] = []
     current_pn: str | None = None
     parts: list[str] = []
+    in_block = False       # inside ::: ... ::: fence
+    block_type = ''        # 'image' | 'table' | other
 
     def flush() -> None:
         if current_pn is not None and parts:
@@ -116,7 +124,25 @@ def _extract_pn_entries(body: str) -> list[tuple[str, str]]:
     for raw_line in body.splitlines():
         line = raw_line.strip()
 
-        # PN anchor
+        # ── closing ::: fence ─────────────────────────────────────────────
+        if in_block and line == ':::':
+            in_block = False
+            block_type = ''
+            continue
+
+        # ── inside a ::: block (collect image alt-text or table rows) ────
+        if in_block:
+            if block_type == 'image':
+                alt = _ALT_TEXT_RE.search(raw_line)
+                if alt and alt.group(1).strip():
+                    parts.append(alt.group(1).strip())
+            elif block_type == 'table':
+                # collect non-separator table rows
+                if line.startswith('|') and not re.match(r'^\|[\s\-|]+\|$', line):
+                    parts.append(line)
+            continue
+
+        # ── PN anchor [NNN-PPP] ───────────────────────────────────────────
         m = PN_ANCHOR_RE.match(raw_line)
         if m:
             flush()
@@ -125,27 +151,35 @@ def _extract_pn_entries(body: str) -> list[tuple[str, str]]:
             parts = [rest] if rest else []
             continue
 
-        # Image PN block
-        img = IMAGE_PN_RE.match(raw_line)
-        if img:
+        # ── ::: block opener with pn= ─────────────────────────────────────
+        blk = _BLOCK_PN_RE.match(raw_line)
+        if blk:
             flush()
-            current_pn = f'{img.group(1)}-{img.group(2)}'
-            parts = ['image']
+            block_type  = blk.group(1).lower()   # 'image' | 'table' | ...
+            current_pn  = f'{blk.group(2)}-{blk.group(3)}'
+            in_block    = True
+            parts       = []
+            if block_type == 'image':
+                cap = _CAPTION_RE.search(raw_line)
+                if cap:
+                    parts.append(cap.group(1).strip())
             continue
 
-        # Skip conditions
+        # ── skip conditions ───────────────────────────────────────────────
         if not line:
             continue
         if line.startswith('#'):
             continue
-        if line.startswith(':::'):
+        if line.startswith(':::'):   # unknown ::: block without pn=
+            in_block = True
+            block_type = ''
             continue
         if line.startswith('<!--'):
             continue
         if line.startswith('---'):
             continue
 
-        # Continuation line: append to current PN
+        # ── continuation line ─────────────────────────────────────────────
         if current_pn is not None:
             stripped = line.lstrip('>').strip()
             if stripped:
