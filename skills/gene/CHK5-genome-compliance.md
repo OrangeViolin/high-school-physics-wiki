@@ -1,5 +1,5 @@
 ---
-id: CHK5-nonwiki-compliance
+id: CHK5-genome-compliance
 group: CHK
 wu: 20
 diff_limit: 仅报告，不修改文件
@@ -9,9 +9,9 @@ tags: [detect, audit, format, gate]
 born: 2026-05-18
 ---
 
-# CHK5 nonwiki-compliance — 非 Wiki 页面合规检查
+# CHK5 genome-compliance — 基因组合规检查
 
-**定义**：对非 wiki 页面文件（`CLAUDE.md`、`LAW.md`、`README.md`、`CHANGELOG.md`、gene 定义文件等）执行合规检查，验证**目录结构约定**、**项目约定陈述完整性**、**gene frontmatter 字段规范**。
+**定义**：对基因组文件（gene、skill、law、spec 等定义系统行为的规范文件）执行合规检查，验证**目录结构约定**、**项目约定陈述完整性**、**gene frontmatter 字段规范**。
 
 **适用对象**：项目配置文档和 `skills/gene/` 下的基因文件。Wiki 页面请使用 CHK6。
 
@@ -307,7 +307,7 @@ fi
 **对 CLAUDE.md / LAW.md：**
 
 ```
-nonwiki-compliance: CLAUDE.md
+genome-compliance: CLAUDE.md
 层级: CONSTITUTION §0.2 §0.5 §0.7 §6 §13.1
 
 ✓ D1 必要节存在      （0 问题）
@@ -322,7 +322,7 @@ nonwiki-compliance: CLAUDE.md
 **对 gene 文件：**
 
 ```
-nonwiki-compliance: CHK5-nonwiki-compliance.md
+genome-compliance: CHK5-genome-compliance.md
 层级: gene frontmatter 规范
 
 ✓ G1 必填字段存在    （0 问题）
@@ -343,7 +343,7 @@ nonwiki-compliance: CHK5-nonwiki-compliance.md
 
 | 工具 | 职责 |
 |------|------|
-| CHK5（本基因） | 非 wiki 页面合规（项目文档、gene frontmatter） |
+| CHK5（本基因） | 基因组合规检查（项目文档、gene frontmatter） |
 | CHK6 | wiki 页面全量合规（结构 N1–N6 + 内容 C1–C8） |
 | /comply skill | CHK6 的 Claude 入口 |
 | SAF1 | 新项目安全配置（deny 列表、Git 安全） |

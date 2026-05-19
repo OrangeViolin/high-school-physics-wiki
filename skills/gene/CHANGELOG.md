@@ -488,7 +488,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 **基因变更：**
 
-- **[CHK5-nonwiki-compliance.md](CHK5-nonwiki-compliance.md)**（重写，原 [CHK5-wiki-page-compliance.md](CHK5-wiki-page-compliance.md) 内容全部替换）：（memex）
+- **[CHK5-genome-compliance.md](CHK5-genome-compliance.md)**（重写，原 [CHK5-wiki-page-compliance.md](CHK5-wiki-page-compliance.md) 内容全部替换；→ 后改名为 CHK5-genome-compliance，见 2026-05-20 条目）：（memex）
   检查对象为**项目文档**（`CLAUDE.md`/`LAW.md`）和**基因文件**（`skills/gene/`）。
   D 组：D1 CLAUDE.md 必要节、D2 项目约定陈述完整性、D3 命名规约、D4 LAW.md 必要章节、D5 目录结构；
   G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
@@ -633,4 +633,22 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
   - **全库搜索**：新增 `find_best_pn()` 遍历 pn-source.json，区分 wrong_pn 与 not_in_corpus
   - **英文支持**（aima 实验）：`detect_lang()` 自动判断 CJK/Latin；英文路径用小写单词提取 + 英文停用词过滤 + `\b` 词边界匹配；正则兼容半角括号 `(NNN-PPP)`
   - WU 35 → 50；sources 加入 `[aima]`
+  - 新增第四类结果 `no_citation_needed`（全库有部分覆盖但不及阈值，断言合理但不可精确引注，建议去掉 PN 保留断言）
+
+---
+
+### 2026-05-20 · [memex] CHK5 改名 genome-compliance（确立"基因组"术语）
+
+**背景**：gene/skill/law/spec 等定义系统行为的规范文件需要统一称谓。引入术语**基因组**（genome），对应该类文件的集合。CHK5 的检查对象正是这些文件，随之更名以准确描述职能。
+
+**更名（1 个）：**
+
+- CHK5-nonwiki-compliance.md → [CHK5-genome-compliance.md](CHK5-genome-compliance.md)（memex）  （检查对象重新命名为"基因组文件"；定义、标题同步更新；D1–D5 / G1–G8 检查内容不变）
+
+**同步更新：**
+- gene/README.md：CHK5 行描述从"非 wiki 页面合规"改为"基因组合规"，文件链接更新
+- gene/README.md：CHK 组简介 "CHK5 非wiki页面合规" → "CHK5 基因组合规"
+
+---
+
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |

@@ -99,7 +99,7 @@
 |------|------|
 | [FIX](#fix--错误修复p0-最高优先级) | 错误修复（P0 最高优先级） |
 | [QLT](#qlt--质量审计) | 质量审计（抽查、升档、废话检测） |
-| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 非wiki页面合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性） |
+| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性） |
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
 | [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
@@ -200,7 +200,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK2-reference-page-checklist](CHK2-reference-page-checklist.md) | 15 | 参考文献词条升档后 8 项核查 | academic-text | [shiji-kb] |
 | [CHK3-content-boundary-audit](CHK3-content-boundary-audit.md) | 25 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类） | general | [shiji-kb] |
 | [CHK4-exhaustive-coverage-verify](CHK4-exhaustive-coverage-verify.md) | 20 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
-| [CHK5-nonwiki-compliance](CHK5-nonwiki-compliance.md) | 20 | 项目文档与 gene 文件合规检查（目录结构、CLAUDE.md/LAW.md 约定陈述、gene frontmatter G1–G6） | general | [aima] |
+| [CHK5-genome-compliance](CHK5-genome-compliance.md) | 20 | 基因组合规检查（gene/skill/law/spec 等基因组文件；目录结构 D1–D5、gene frontmatter G1–G8） | general | [aima] |
 | [CHK6-wiki-page-compliance](CHK6-wiki-page-compliance.md) | 20 | Wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项，/comply skill 入口） | general | [aima] |
 | [CHK7-new-page-system-check](CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验（渲染、插件、历史、Recent Changes 端到端 checklist，Phase 8-A Pilot 专用） | general | [memex] |
 | [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
