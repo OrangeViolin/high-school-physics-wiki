@@ -2,7 +2,7 @@
 
 - **Source wiki**: aima
 - **Target**: `skills/gene/IMG10-find-fig-by-context.md`（新建）
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-19
 - **Issue**: https://github.com/baojie/memex/issues/85
 
