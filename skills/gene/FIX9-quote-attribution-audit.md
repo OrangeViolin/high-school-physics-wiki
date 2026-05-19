@@ -23,40 +23,45 @@ LLM 生成引文时存在系统性错误：
 
 这三类问题的危害递增：PN 错误影响导航，归因错误扭曲理解，幻觉引文是虚假信息。
 
+## 数据源
+
+所有层次的查询统一使用 `data/pn-source.json`：
+
+```python
+import json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
+from page_utils import get_wiki_root, get_data_dir
+
+WIKI_ROOT = get_wiki_root()
+pn_source: dict[str, str] = json.loads(
+    (get_data_dir(WIKI_ROOT) / 'pn-source.json').read_text(encoding='utf-8')
+)
+```
+
 ## 三层审计流程
 
 ### 第一层：PN 存在性校验
 
 ```python
-import json, pathlib
-
-def verify_pn_exists(pn: str, corpus_dir: str = 'wiki/corpus') -> bool:
-    """验证 PN 指向的段落文件是否存在"""
-    # PN 格式：B-CC-PPP（书号-章节-段落）
-    parts = pn.split('-')
-    if len(parts) != 3:
-        return False
-    book, chapter, para = parts
-    para_file = pathlib.Path(corpus_dir) / f'book{book}' / f'ch{chapter}' / f'p{para}.txt'
-    return para_file.exists()
+def verify_pn_exists(pn: str) -> bool:
+    """验证 PN 在 pn-source.json 中是否存在。"""
+    return pn in pn_source
 ```
 
 ### 第二层：文本相似度校验
 
 ```python
 def verify_quote_text(quote_text: str, pn: str, threshold: float = 0.7) -> dict:
-    """验证引文文本与语料段落的相似度"""
-    para_path = pn_to_path(pn)
-    if not para_path.exists():
+    """验证引文文本与 pn-source.json 对应段落的相似度。"""
+    if pn not in pn_source:
         return {'status': 'pn_not_found'}
-    
-    corpus_text = para_path.read_text()
-    
-    # 简单字符级重叠（可替换为更复杂的相似度）
+
+    corpus_text = pn_source[pn]
     quote_chars = set(quote_text)
     corpus_chars = set(corpus_text)
-    overlap = len(quote_chars & corpus_chars) / len(quote_chars)
-    
+    overlap = len(quote_chars & corpus_chars) / max(len(quote_chars), 1)
+
     return {
         'status': 'found' if overlap >= threshold else 'mismatch',
         'overlap': overlap,
@@ -67,23 +72,17 @@ def verify_quote_text(quote_text: str, pn: str, threshold: float = 0.7) -> dict:
 ### 第三层：全语料搜索（幻觉检测）
 
 ```python
-def search_quote_in_corpus(quote_text: str, 
-                           corpus_dir: str = 'wiki/corpus',
-                           min_match_chars: int = 10) -> list:
+def search_quote_in_corpus(quote_text: str, min_match_chars: int = 10) -> list:
     """
-    在全语料中搜索引文文本，找到则返回所有匹配位置。
-    找不到则标记为幻觉引文。
+    在 pn-source.json 全语料中搜索引文文本。
+    找到则返回所有匹配的 PN；找不到则为幻觉引文。
     """
-    # 提取引文的关键短语（去掉引号和省略号）
-    key_phrase = extract_key_phrase(quote_text, min_length=min_match_chars)
-    
-    matches = []
-    for para_file in pathlib.Path(corpus_dir).rglob('*.txt'):
-        text = para_file.read_text()
-        if key_phrase in text:
-            pn = path_to_pn(para_file)
-            matches.append({'pn': pn, 'file': str(para_file)})
-    
+    key_phrase = quote_text[:min_match_chars]
+    matches = [
+        {'pn': pn, 'excerpt': text[:100]}
+        for pn, text in pn_source.items()
+        if key_phrase in text
+    ]
     return matches  # 空列表 = 幻觉引文
 ```
 
@@ -109,19 +108,16 @@ def search_quote_in_corpus(quote_text: str,
 
 ```python
 def verify_speaker(pn: str, expected_speaker: str) -> dict:
-    """
-    在 PN 段落及上下文中验证发言人。
-    返回段落中实际出现的人物名称。
-    """
-    para_text = pn_to_path(pn).read_text()
-    # 检查上下文中是否出现引用者
+    """在 pn-source.json 对应段落中验证发言人是否出现。"""
+    if pn not in pn_source:
+        return {'status': 'pn_not_found'}
+    para_text = pn_source[pn]
     if expected_speaker in para_text:
         return {'status': 'speaker_confirmed'}
-    else:
-        return {
-            'status': 'speaker_not_found',
-            'para_excerpt': para_text[:300]
-        }
+    return {
+        'status': 'speaker_not_found',
+        'para_excerpt': para_text[:300]
+    }
 ```
 
 ## 修复策略
@@ -141,4 +137,4 @@ def verify_speaker(pn: str, expected_speaker: str) -> dict:
 
 ## WU 说明
 
-40 WU（含 PN 存在性校验 8 WU + 文本相似度校验 10 WU + 全语料搜索 12 WU + 归因审计 5 WU + 修复写入 5 WU）。每增加 10 条引文 +8 WU。
+40 WU（含 PN 存在性校验 5 WU + 文本相似度校验 10 WU + 全语料搜索 12 WU + 归因审计 5 WU + 修复写入 8 WU）。每增加 10 条引文 +8 WU。

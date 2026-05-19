@@ -10,6 +10,7 @@
 | [discovery-exploration.md](discovery-exploration.md) | 发现与探索 | ~50 | SCN/EVV/MEA 等发现类 gene；含新 wiki 启动序列和 butler 循环中的发现顺序 |
 | [gene-evolution-cluster.md](gene-evolution-cluster.md) | 知识演化 | ~20 | EVV/RFT/ONT 等演化反思类 gene；供 wiki 建库后期治理阶段参考 |
 | [hallucination-detection.md](hallucination-detection.md) | 幻觉发现与防控 | ~17 | H1 引文幻觉/H2 事实幻觉/H3 归因幻觉三层；含字符串验证流水线和 butler 调度频率 |
+| [pn-citation-accuracy.md](pn-citation-accuracy.md) | PN 溯源准确性与描述准确性 | ~17 | PN 是否指向正确段落 + wiki 描述是否忠实原文；含精度核验流水线和 butler 调度频率 |
 
 ## Tag 体系（gene 级别）
 

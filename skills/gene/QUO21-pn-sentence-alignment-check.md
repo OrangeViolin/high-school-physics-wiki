@@ -28,30 +28,31 @@ PN 043-47 对应原文块：
 
 ## 前置条件
 
-- 已有 `corpus/archive/chapter_numbered/NNN_*.txt`（带段落编号的干净原文）
+- `data/pn-source.json` 已构建（PRE20 输出）
 - 页面含 `（NNN-NN）` 格式行内 PN 引注
 
 ## 批量检测
 
 ```python
 # wiki/scripts/butler/check_pn_sentence_alignment.py
-import re
+import re, json
 from pathlib import Path
 
-PAGES_DIR = Path('docs/wiki/pages')
-NUMBERED_DIR = Path('corpus/archive/chapter_numbered')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from page_utils import get_wiki_root, get_pages, get_data_dir
 
-def get_pn_block(chapter_num, pn_num):
-    for f in NUMBERED_DIR.glob(f'{chapter_num}_*.txt'):
-        lines = f.read_text(encoding='utf-8').splitlines()
-        start = next((i for i, l in enumerate(lines)
-                      if re.match(rf'^\[{pn_num}\]', l)), None)
-        if start is None:
-            return ''
-        end = next((i for i in range(start + 1, len(lines))
-                    if re.match(r'^\[\d+\]', lines[i])), len(lines))
-        return '\n'.join(lines[start:end])
-    return ''
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
+
+# 加载 pn-source.json（权威 PN 文本索引）
+pn_source: dict[str, str] = json.loads(
+    (get_data_dir(WIKI_ROOT) / 'pn-source.json').read_text(encoding='utf-8')
+)
+
+def get_pn_block(chapter_num: str, pn_num: str) -> str:
+    """从 pn-source.json 取指定 PN 的段落文本。"""
+    key = f'{int(chapter_num):03d}-{int(pn_num):03d}'
+    return pn_source.get(key, '')
 
 for f in sorted(PAGES_DIR.glob('*.md')):
     content = f.read_text(encoding='utf-8')

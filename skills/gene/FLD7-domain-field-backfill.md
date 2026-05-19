@@ -6,7 +6,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki 批量为词条回填 cat/event_type/dynasty 等领域语义字段；解决早期词条缺失分类字段导致过滤/统计失效的问题；2026-05 实践
-tags: []
+tags: [fix, frontmatter, content]
 ---
 
 # FLD7 domain-field-backfill — 领域语义字段批量回填
