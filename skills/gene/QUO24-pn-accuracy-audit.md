@@ -1,6 +1,6 @@
 ---
-id: SCN15-pn-accuracy-audit
-group: SCN
+id: QUO24-pn-accuracy-audit
+group: QUO
 wu: 30
 diff_limit: 每轮≤50个词条
 sources: []
@@ -11,7 +11,7 @@ tags: [detect, audit, pn, citation, hallucination, scan]
 born: 2026-05-12
 ---
 
-# SCN15 pn-accuracy-audit — PN 引文准确性审计
+# QUO24 pn-accuracy-audit — PN 引文准确性审计
 
 **定义**：扫描 wiki 词条中**所有含 PN 引注的 blockquote**，逐条验证 PN 是否在 `data/pn-source.json` 中存在，以及引文文字与对应段落的相似度，检测引文文字错位、段落编号漂移等问题。
 
@@ -159,7 +159,7 @@ def bulk_pn_audit(
 ```bash
 # 单页审计
 python3 -c "
-from skills.gene.scn15_impl import audit_pn_citations
+from skills.gene.quo24_impl import audit_pn_citations
 from pathlib import Path
 content = Path('docs/wiki/pages/韩王信.md').read_text()
 for issue in audit_pn_citations('韩王信', content):
@@ -168,7 +168,7 @@ for issue in audit_pn_citations('韩王信', content):
 
 # 全库批量审计
 python3 -c "
-from skills.gene.scn15_impl import bulk_pn_audit
+from skills.gene.quo24_impl import bulk_pn_audit
 import json
 report = bulk_pn_audit()
 print(f\"审计 {report['audited']} 页，{report['pages_with_issues']} 页有问题，共 {report['total_issues']} 处\")
@@ -205,10 +205,10 @@ print(json.dumps(report['issues'], ensure_ascii=False, indent=2))
 |------|---------|---------|
 | **QUO7** pn-format-lint | PN 格式合规（括号/位数/顿号） | ✅ 自动修复 |
 | **QUO6** pn-verify | 单页 PN 核验 + 高置信度自动修正 | ✅ 自动修复 |
-| **SCN15**（本文）| 全库批量相似度审计，发现偏移和漂移 | ❌ 只报告 |
+| **QUO24**（本文）| 全库批量相似度审计，发现偏移和漂移 | ❌ 只报告 |
 | **FIX9** quote-attribution-audit | 三层审计含归因，执行修复 | ✅ 自动修复 |
 
-典型工作流：SCN15 扫描发现问题 → QUO6/FIX9 逐页修复。
+典型工作流：QUO24 扫描发现问题 → QUO6/FIX9 逐页修复。
 
 ## WU 说明
 

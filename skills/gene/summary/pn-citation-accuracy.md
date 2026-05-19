@@ -16,11 +16,11 @@
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| PRE7-chapter-pn-assign | 15 | 对章节语料全量标注 `[NNN-PPP]` 锚点，是 PN 可查询的物理基础 |
-| PRE20-build-pn-source | 10 | 将章节页 PN 标注合并为 `data/pn-source.json`，供所有核验工具的统一查询入口 |
-| QUO20-entity-citation-search | 10 | 按关键词在 pn-source.json 中搜索 PN，用于补引和验证引文来源 |
-| QUO7-pn-format-lint | 10 | PN 引注格式全库巡检（括号/位数/顿号/斜线等 10+ 种格式错误），格式错误会导致核验工具误报 |
-| FIX10-pn-format-repair | 10 | 批量修复四类格式错误，是所有核验的前置清理步骤 |
+| [PRE7-chapter-pn-assign](../PRE7-chapter-pn-assign.md) | 15 | 对章节语料全量标注 `[NNN-PPP]` 锚点，是 PN 可查询的物理基础 |
+| [PRE20-build-pn-source](../PRE20-build-pn-source.md) | 10 | 将章节页 PN 标注合并为 `data/pn-source.json`，供所有核验工具的统一查询入口 |
+| [QUO20-entity-citation-search](../QUO20-entity-citation-search.md) | 10 | 按关键词在 pn-source.json 中搜索 PN，用于补引和验证引文来源 |
+| [QUO7-pn-format-lint](../QUO7-pn-format-lint.md) | 10 | PN 引注格式全库巡检（括号/位数/顿号/斜线等 10+ 种格式错误），格式错误会导致核验工具误报 |
+| [FIX10-pn-format-repair](../FIX10-pn-format-repair.md) | 10 | 批量修复四类格式错误，是所有核验的前置清理步骤 |
 
 ---
 
@@ -32,12 +32,12 @@
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| QUO6-pn-verify | 15 | 单页 PN 核验：引文关键词能否在 pn-source[pn] 中命中，不一致则自动修正 |
-| QUO10-cross-chapter-pn-verify | 20 | 跨章语义一致性：PN 所指段落与引文内容是否语义吻合（WRONG_PN / NEAR_MATCH） |
-| SCN15-pn-accuracy-audit | 30 | 全库批量：扫描全页所有含 PN 的 blockquote，字符级相似度低于阈值则报偏差 |
-| QUO21-pn-sentence-alignment-check | 30 | 块内粒度：PN 号正确但摘录了块内错误的句子（取了第一句而非含实体的句子） |
+| [QUO6-pn-verify](../QUO6-pn-verify.md) | 15 | 单页 PN 核验：引文关键词能否在 pn-source[pn] 中命中，不一致则自动修正 |
+| [QUO10-cross-chapter-pn-verify](../QUO10-cross-chapter-pn-verify.md) | 20 | 跨章语义一致性：PN 所指段落与引文内容是否语义吻合（WRONG_PN / NEAR_MATCH） |
+| [QUO24-pn-accuracy-audit](../QUO24-pn-accuracy-audit.md) | 30 | 全库批量：扫描全页所有含 PN 的 blockquote，字符级相似度低于阈值则报偏差 |
+| [QUO21-pn-sentence-alignment-check](../QUO21-pn-sentence-alignment-check.md) | 30 | 块内粒度：PN 号正确但摘录了块内错误的句子（取了第一句而非含实体的句子） |
 
-**修复路径**：QUO6 高置信度自动修正；QUO10/SCN15 发现后交 FIX9 三层审计修复。
+**修复路径**：QUO6 高置信度自动修正；QUO10/QUO24 发现后交 FIX9 三层审计修复。
 
 ---
 
@@ -49,9 +49,9 @@
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| COR9-offline-citation-integrity | 60 | 字符串级原文验证：引文前 10 字在 pn-source.json 全库子串搜索，命中则通过，否则报 `FABRICATED_QUOTE` |
-| CHK8-citation-validity | 25 | 五维合法性门控：含"引文内容是否与 PN 匹配"维度，作为 gate 阻塞不合格引文提交 |
-| FIX9-quote-attribution-audit | 40 | 三层审计（存在性 → 文本相似度 → 全语料搜索），一体化发现并删除/替换幻觉引文 |
+| [COR9-offline-citation-integrity](../COR9-offline-citation-integrity.md) | 60 | 字符串级原文验证：引文前 10 字在 pn-source.json 全库子串搜索，命中则通过，否则报 `FABRICATED_QUOTE` |
+| [CHK8-citation-validity](../CHK8-citation-validity.md) | 25 | 五维合法性门控：含"引文内容是否与 PN 匹配"维度，作为 gate 阻塞不合格引文提交 |
+| [FIX9-quote-attribution-audit](../FIX9-quote-attribution-audit.md) | 40 | 三层审计（存在性 → 文本相似度 → 全语料搜索），一体化发现并删除/替换幻觉引文 |
 
 **与漂移的区分**：COR9 在全库中找不到 → 捏造；找到了但不在标注 PN 位置 → 漂移。
 
@@ -65,9 +65,9 @@
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| QUO22-assertion-pn-density-fix | 40 | 前置：发现断言密度不足的页面（叙述/PN 比 >5），强制补 PN，保证概括性陈述有引注 |
-| QUO23-inline-pn-assertion-verify | 35 | 核心：提取行内 PN 前的断言关键词，验证其在 pn-source[pn] 中的覆盖率（默认阈值 50%） |
-| QUO8-citation-relevance-audit | 30 | 相邻检查：blockquote 引文与页面主题相关性，排除"引文存在但风马牛不相及"的低质引注 |
+| [QUO22-assertion-pn-density-fix](../QUO22-assertion-pn-density-fix.md) | 40 | 前置：发现断言密度不足的页面（叙述/PN 比 >5），强制补 PN，保证概括性陈述有引注 |
+| [QUO23-inline-pn-assertion-verify](../QUO23-inline-pn-assertion-verify.md) | 35 | 核心：提取行内 PN 前的断言关键词，验证其在 pn-source[pn] 中的覆盖率（默认阈值 50%） |
+| [QUO8-citation-relevance-audit](../QUO8-citation-relevance-audit.md) | 30 | 相邻检查：blockquote 引文与页面主题相关性，排除"引文存在但风马牛不相及"的低质引注 |
 
 **与漂移的区分**：漂移是原话但 PN 错了；验证是概括语句，期望的不是字面匹配而是语义支撑。
 
@@ -79,12 +79,12 @@
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| FLD1-update-description | 10 | 补写/修正 frontmatter description 字段（角色＋特征＋PN，≤50字） |
-| FLD7-domain-field-backfill | 10 | 从语料识别并回填 `field` 领域字段，修正误分类实体的描述属性 |
-| QUO14-textual-criticism | 30 | 为引文标注版本来源，评估不同版本间的文本差异和可信度 |
-| RSN4-source-trace | 40 | 追溯历史记载信息源头和传播链，评估二手/三手来源的可靠性 |
-| RSN5-fact-credibility | 80 | 七大推理维度深度评估历史记载可信度，区分可查史料与推断 |
-| KLG4-accuracy-evaluate | 50 | 随机+分层抽样，逐条对照原文评估断言准确率/召回率 |
+| [FLD1-update-description](../FLD1-update-description.md) | 10 | 补写/修正 frontmatter description 字段（角色＋特征＋PN，≤50字） |
+| [FLD7-domain-field-backfill](../FLD7-domain-field-backfill.md) | 10 | 从语料识别并回填 `field` 领域字段，修正误分类实体的描述属性 |
+| [QUO14-textual-criticism](../QUO14-textual-criticism.md) | 30 | 为引文标注版本来源，评估不同版本间的文本差异和可信度 |
+| [RSN4-source-trace](../RSN4-source-trace.md) | 40 | 追溯历史记载信息源头和传播链，评估二手/三手来源的可靠性 |
+| [RSN5-fact-credibility](../RSN5-fact-credibility.md) | 80 | 七大推理维度深度评估历史记载可信度，区分可查史料与推断 |
+| [KLG4-accuracy-evaluate](../KLG4-accuracy-evaluate.md) | 50 | 随机+分层抽样，逐条对照原文评估断言准确率/召回率 |
 
 ---
 
@@ -96,7 +96,7 @@
 | 引文性质 | 原话引用 | 原话引用（但不存在）| 概括性陈述 |
 | 检测手段 | 相似度 / 关键词匹配 | 全库子串搜索 | 关键词覆盖率 |
 | 期望结果 | 引文 ≈ pn-source[pn] | 全库能找到这段话 | pn-source[pn] 含断言关键词 |
-| 核心 gene | QUO6 / SCN15 / QUO10 | COR9 / CHK8 | QUO23 |
+| 核心 gene | QUO6 / QUO24 / QUO10 | COR9 / CHK8 | QUO23 |
 | 修复 gene | FIX9 / QUO6（自动）| FIX9（删除/替换）| 人工核查 |
 
 ---
@@ -119,7 +119,7 @@
     ↓ 有疑似问题
   QUO10（跨章语义一致性）
     ↓ 全库批量
-  SCN15（相似度审计）
+  QUO24（相似度审计）
     ↓ 块内粒度
   QUO21（句子对齐）
   所有发现 → FIX9（修复）
@@ -143,7 +143,7 @@
 | 每次写入引文后 | COR9 → CHK8 | 捏造检测 + 五维门控，不通过不提交 |
 | 每轮 | QUO6 | 漂移核验，成本低，防 PN 日积月累偏移 |
 | 每 3 轮 | QUO10, QUO21, QUO23 | 跨章一致性 + 句子对齐 + 断言验证 |
-| 每 5 轮 | SCN15, FIX9 | 全库批量审计 + 引文溯源修复 |
+| 每 5 轮 | QUO24, FIX9 | 全库批量审计 + 引文溯源修复 |
 | 按需（重点页面）| RSN4, RSN5, KLG4 | 无 PN 支撑的内容深度评估 |
 
 ---

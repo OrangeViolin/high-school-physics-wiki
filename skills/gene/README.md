@@ -642,6 +642,7 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 | [QUO21-pn-sentence-alignment-check](QUO21-pn-sentence-alignment-check.md) | 30 | PN 块句子对齐检测（修正摘录首句而非含实体名句的系统性错误） | classical-chinese | [shiji-kb] |
 | [QUO22-assertion-pn-density-fix](QUO22-assertion-pn-density-fix.md) | 40 | 断言 PN 密度修复（叙述句/PN 比>5 的页面为关键断言追加行内 PN 引注） | classical-chinese | [shiji-kb] |
 | [QUO23-inline-pn-assertion-verify](QUO23-inline-pn-assertion-verify.md) | 35 | 行内 PN 断言语义核验（正文断言关键词在 pn-source 对应段落中的覆盖率检测） | general | [] |
+| [QUO24-pn-accuracy-audit](QUO24-pn-accuracy-audit.md) | 30 | PN 引文准确性审计（全库 blockquote 相似度审计，发现漂移问题） | general | [] |
 
 **③ 文学/诗词专项**（literary-fiction）
 
@@ -749,7 +750,7 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 
 ### SCN · 扫描发现
 
-SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler 调度的探索阶段（W1/W5）最先执行，产出队列后再由 NEW/RCH/FIX 消费。按功能分五类：**系统性词条发现**（SCN1 通用发现入口；SCN2/12/22 从章节/卷册/全量维度的语料扫描；SCN10 按分类穷举；SCN13 主题域批量发现；SCN21 成语系统发现）产出待建词条队列；**覆盖度量化**（SCN5 人物覆盖普查；SCN7 红链频率排行；SCN9 外部 wiki 对比缺口；SCN11 语料覆盖率量化；SCN24 整体覆盖扫描）衡量 wiki 完整度；**质量门控**（SCN6 入队前数据源过滤；SCN14 旗舰页七维评分矩阵；SCN15 PN 准确性审计；SCN17 断链领域分类过滤；SCN19 零修订页面检测）在发现→建页流程中把关；**叙事场景发现**（SCN3 叙事记忆场景扫描；SCN8 主题分组语义扫描；SCN18 隐藏宝藏发现；SCN20 逐章进度追踪；SCN25 名场面事件发现）专用于文学虚构类 wiki；**战略分析**（SCN4 方法论发现；SCN16 跨项目差异分析；SCN23 新 wiki 实体类型勘探）用于规划和新项目启动。
+SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler 调度的探索阶段（W1/W5）最先执行，产出队列后再由 NEW/RCH/FIX 消费。按功能分五类：**系统性词条发现**（SCN1 通用发现入口；SCN2/12/22 从章节/卷册/全量维度的语料扫描；SCN10 按分类穷举；SCN13 主题域批量发现；SCN21 成语系统发现）产出待建词条队列；**覆盖度量化**（SCN5 人物覆盖普查；SCN7 红链频率排行；SCN9 外部 wiki 对比缺口；SCN11 语料覆盖率量化；SCN24 整体覆盖扫描）衡量 wiki 完整度；**质量门控**（SCN6 入队前数据源过滤；SCN14 旗舰页七维评分矩阵；SCN17 断链领域分类过滤；SCN19 零修订页面检测）在发现→建页流程中把关；**叙事场景发现**（SCN3 叙事记忆场景扫描；SCN8 主题分组语义扫描；SCN18 隐藏宝藏发现；SCN20 逐章进度追踪；SCN25 名场面事件发现）专用于文学虚构类 wiki；**战略分析**（SCN4 方法论发现；SCN16 跨项目差异分析；SCN23 新 wiki 实体类型勘探）用于规划和新项目启动。
 
 **① 系统性词条发现**
 
@@ -779,7 +780,6 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 |------|-----|------|-------|---------|
 | [SCN6-source-quality-gate](SCN6-source-quality-gate.md) | 5 | 入队前数据源质量门（过滤虚假/歧义候选） | general | [shiji-kb] |
 | [SCN14-premium-quality-matrix](SCN14-premium-quality-matrix.md) | 50 | 旗舰页 P1-P7 七维评分矩阵 | general | [shiji-kb] |
-| [SCN15-pn-accuracy-audit](SCN15-pn-accuracy-audit.md) | 30 | PN 引文准确性审计（corpus 对齐验证） | general | [shiji-kb] |
 | [SCN17-broken-link-domain-filter](SCN17-broken-link-domain-filter.md) | 15 | 断链领域分类过滤 | general | [shiji-kb] |
 | [SCN19-zero-revision-discovery](SCN19-zero-revision-discovery.md) | 10 | 零修订页面检测 | general | [shiji-kb] |
 

@@ -20,10 +20,10 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| COR9-offline-citation-integrity | 60 | 对全部引号/"blockquote"引文做字符串级原文验证，输出 `FABRICATED_QUOTE`，critical 级自动替换占位符；anti-hallucination 最基础防线 |
-| FIX9-quote-attribution-audit | 40 | 三层审计：PN 定位→发言人归因→引文文本原文存在性，删除幻觉引文；L1 发现 + L2 修复一体 |
-| CHK8-citation-validity | 25 | 引文五维合法性检查：PN 格式/章节存在性/引文内容匹配/句子完整性/主题相关性 |
-| QUO21-pn-sentence-alignment-check | 30 | 检测 PN 编号正确但摘录了错误句子的系统性错误（PN 块第一句≠含实体的句子） |
+| [COR9-offline-citation-integrity](../COR9-offline-citation-integrity.md) | 60 | 对全部引号/"blockquote"引文做字符串级原文验证，输出 `FABRICATED_QUOTE`，critical 级自动替换占位符；anti-hallucination 最基础防线 |
+| [FIX9-quote-attribution-audit](../FIX9-quote-attribution-audit.md) | 40 | 三层审计：PN 定位→发言人归因→引文文本原文存在性，删除幻觉引文；L1 发现 + L2 修复一体 |
+| [CHK8-citation-validity](../CHK8-citation-validity.md) | 25 | 引文五维合法性检查：PN 格式/章节存在性/引文内容匹配/句子完整性/主题相关性 |
+| [QUO21-pn-sentence-alignment-check](../QUO21-pn-sentence-alignment-check.md) | 30 | 检测 PN 编号正确但摘录了错误句子的系统性错误（PN 块第一句≠含实体的句子） |
 
 ---
 
@@ -33,10 +33,10 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| QUO6-pn-verify | 15 | 验证 blockquote 引注 PN 值与语料实际段落是否一致（格式+范围合规） |
-| QUO10-cross-chapter-pn-verify | 20 | 验证 PN 所指原文段落与页面引文内容是否语义吻合（捏造时 PN 往往无法对齐） |
-| SCN15-pn-accuracy-audit | 30 | 核查"本书引用"节 PN 标注是否与 corpus 实际内容一致，检测文字错位/段落漂移 |
-| QUO8-citation-relevance-audit | 30 | 审查引文与页面主题相关性，替换"引文存在但风马牛不相及"的类幻觉 |
+| [QUO6-pn-verify](../QUO6-pn-verify.md) | 15 | 验证 blockquote 引注 PN 值与语料实际段落是否一致（格式+范围合规） |
+| [QUO10-cross-chapter-pn-verify](../QUO10-cross-chapter-pn-verify.md) | 20 | 验证 PN 所指原文段落与页面引文内容是否语义吻合（捏造时 PN 往往无法对齐） |
+| [QUO24-pn-accuracy-audit](../QUO24-pn-accuracy-audit.md) | 30 | 核查"本书引用"节 PN 标注是否与 corpus 实际内容一致，检测文字错位/段落漂移 |
+| [QUO8-citation-relevance-audit](../QUO8-citation-relevance-audit.md) | 30 | 审查引文与页面主题相关性，替换"引文存在但风马牛不相及"的类幻觉 |
 
 ---
 
@@ -46,11 +46,11 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 
 | 基因 | WU | 一句话定义 |
 |------|-----|----------|
-| RSN3-contradiction-detect | 40 | 跨篇章扫描矛盾/反常事实/时间矛盾/数量矛盾，标记疑似幻觉陈述 |
-| RSN5-fact-credibility | 80 | 历史记载深度可信度评估与真伪判断，区分史料可查与推断 |
-| KLG4-accuracy-evaluate | 50 | 随机+分层抽样，逐条对照原文评估断言准确率/召回率 |
-| KLG6-confidence-calibrate | 30 | 综合多重信号为每条事实分配置信度分数，标记低置信断言 |
-| QUO22-assertion-pn-density-fix | 40 | 发现叙述句/PN 比 >5 的页面（大量无引文断言），追加 PN 引注强制溯源 |
+| [RSN3-contradiction-detect](../RSN3-contradiction-detect.md) | 40 | 跨篇章扫描矛盾/反常事实/时间矛盾/数量矛盾，标记疑似幻觉陈述 |
+| [RSN5-fact-credibility](../RSN5-fact-credibility.md) | 80 | 历史记载深度可信度评估与真伪判断，区分史料可查与推断 |
+| [KLG4-accuracy-evaluate](../KLG4-accuracy-evaluate.md) | 50 | 随机+分层抽样，逐条对照原文评估断言准确率/召回率 |
+| [KLG6-confidence-calibrate](../KLG6-confidence-calibrate.md) | 30 | 综合多重信号为每条事实分配置信度分数，标记低置信断言 |
+| [QUO22-assertion-pn-density-fix](../QUO22-assertion-pn-density-fix.md) | 40 | 发现叙述句/PN 比 >5 的页面（大量无引文断言），追加 PN 引注强制溯源 |
 
 ---
 
@@ -60,9 +60,9 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 
 | 基因 | WU | 一句话定义 | 作用 |
 |------|-----|----------|----|
-| CHK4-exhaustive-coverage-verify | 20 | 穷举语料中所有实例逐一核对是否建页，防止系统性遗漏形成的"幻觉覆盖" | 防遗漏 |
-| CRR1-chapter-entity-reflection | 25 | 按章实体标注反思：检测未闭合/空标注/错误嵌套，防止 AI 凭空标注不存在实体 | 防虚构实体 |
-| RCH9-historical-evaluation-section | 20 | 明确禁止捏造史料中未出现的历史评价，强制原文引注四段式结构 | 防虚构评价 |
+| [CHK4-exhaustive-coverage-verify](../CHK4-exhaustive-coverage-verify.md) | 20 | 穷举语料中所有实例逐一核对是否建页，防止系统性遗漏形成的"幻觉覆盖" | 防遗漏 |
+| [CRR1-chapter-entity-reflection](../CRR1-chapter-entity-reflection.md) | 25 | 按章实体标注反思：检测未闭合/空标注/错误嵌套，防止 AI 凭空标注不存在实体 | 防虚构实体 |
+| [RCH9-historical-evaluation-section](../RCH9-historical-evaluation-section.md) | 20 | 明确禁止捏造史料中未出现的历史评价，强制原文引注四段式结构 | 防虚构评价 |
 
 ---
 
@@ -72,10 +72,10 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 
 | 产生基因 | 推荐配套检测 | 说明 |
 |---------|------------|------|
-| QUO1-add-quote | COR9 → CHK8 | 每次补引文后必须做字符串验证 |
-| QUO2-add-pn-citations | QUO6 → QUO10 | 补 PN 后验证 PN 与引文语义一致 |
-| NEW1-create-page | FIX9 → KLG4 | 新建页面后做引文审计+准确率抽样 |
-| NEW8-quote-page | COR9 | 金句页专门做原文存在性验证 |
+| [QUO1-add-quote](../QUO1-add-quote.md) | COR9 → CHK8 | 每次补引文后必须做字符串验证 |
+| [QUO2-add-pn-citations](../QUO2-add-pn-citations.md) | QUO6 → QUO10 | 补 PN 后验证 PN 与引文语义一致 |
+| [NEW1-create-page](../NEW1-create-page.md) | FIX9 → KLG4 | 新建页面后做引文审计+准确率抽样 |
+| [NEW8-quote-page](../NEW8-quote-page.md) | COR9 | 金句页专门做原文存在性验证 |
 
 ---
 
@@ -102,7 +102,7 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
   CHK8（五维合法性门控）
       ↓ 通过
 存储阶段
-  QUO6（PN 格式）→ QUO10（PN 语义对齐）→ SCN15（批量漂移）
+  QUO6（PN 格式）→ QUO10（PN 语义对齐）→ QUO24（批量漂移）
       ↓
   FIX9（三层审计修复幻觉引文）
       ↓

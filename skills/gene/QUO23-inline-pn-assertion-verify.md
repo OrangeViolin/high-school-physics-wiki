@@ -14,9 +14,9 @@ born: 2026-05-19
 
 **定义**：提取 wiki 正文中**行内 PN 引注**（非 blockquote 中的 `（NNN-PPP）`），取其前文断言句，与 `pn-source.json` 中对应段落做关键词覆盖验证，检测"断言与 PN 原文无关"的错误引注。
 
-## 与 SCN15 的本质区别
+## 与 QUO24 的本质区别
 
-| | SCN15 pn-accuracy-audit | QUO23 inline-pn-assertion-verify |
+| | QUO24 pn-accuracy-audit | QUO23 inline-pn-assertion-verify |
 |--|------------------------|----------------------------------|
 | 检查对象 | blockquote 引文（原话引用） | 正文断言句（作者概括） |
 | 期望关系 | 引文 ≈ 原文（高字符相似度） | 断言 ⊆ 原文语义（关键词覆盖） |

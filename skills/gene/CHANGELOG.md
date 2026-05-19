@@ -234,7 +234,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [SCN12-volume-scan-discover.md](SCN12-volume-scan-discover.md)（shiji-kb）
 - [SCN13-theme-batch-discover.md](SCN13-theme-batch-discover.md)（shiji-kb）
 - [SCN14-premium-quality-matrix.md](SCN14-premium-quality-matrix.md)（shiji-kb）
-- [SCN15-pn-accuracy-audit.md](SCN15-pn-accuracy-audit.md)（shiji-kb）
+- [QUO24-pn-accuracy-audit.md](QUO24-pn-accuracy-audit.md)（shiji-kb）
 
 ---
 
