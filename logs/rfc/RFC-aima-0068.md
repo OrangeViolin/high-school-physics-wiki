@@ -24,3 +24,23 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/87
 
 ---
+
+## ADM2 实施（2026-05-19）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | .claude/skills/rfc/SKILL.md 新增 Step 1.5 编号验证 | ✅ | 在 Step 1 与 Step 2 之间插入，含 list→MAX→compare→rename/abort 完整逻辑 |
+
+**Commits**:
+- `6d9b4c8`: feat(skill/rfc): implement RFC-aima-0068 — Step 1.5 RFC 编号验证
+
+---
+
+## ADM3 Review（2026-05-19）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
