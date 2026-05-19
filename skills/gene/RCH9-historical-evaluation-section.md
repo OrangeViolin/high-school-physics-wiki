@@ -50,7 +50,13 @@ tags: [detect, rule, citation, hallucination]
 
 1. 读取页面，确认无已有 `## 历代评价` 节
 2. 收集材料：
-   - 史官原文：在 `corpus/archive/original_text/` 中搜索"X曰"评语
+   - 史官原文：用 `corpus_search.py` 搜索"X曰"评语，`X` 为词条名
+
+     ```bash
+     python3 wiki/scripts/butler/corpus_search.py "太史公曰" --max 5
+     python3 wiki/scripts/butler/corpus_search.py "X曰" --max 10
+     ```
+
    - 同代评价：其他史书、传记的相关记载
    - 后世争议：学术史上已知的主要分歧（不得编造）
    - 历史符号：与此人/事相关的成语典故（可 grep 词典或已有页面）

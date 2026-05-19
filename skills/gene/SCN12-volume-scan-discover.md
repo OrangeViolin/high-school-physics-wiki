@@ -26,44 +26,63 @@ tags: [discover, scan]
 ## 扫描流程
 
 ```python
-import pathlib, json, re
+import json, re, sys, time
+from pathlib import Path
 
-def scan_volume(vol_num: int, pages_json: dict, corpus_dir: str) -> list:
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
+from page_utils import get_wiki_root, get_pages, get_data_dir
+
+WIKI_ROOT = get_wiki_root()
+PAGES_DIR = get_pages(WIKI_ROOT)
+
+# pn-source.json 是全量语料的权威文本索引，格式：{"NNN-PPP": "段落文本"}
+pn_source: dict[str, str] = json.loads(
+    (get_data_dir(WIKI_ROOT) / 'pn-source.json').read_text(encoding='utf-8')
+)
+
+def count_corpus_hits(name: str, vol_num: int) -> int:
+    """统计实体名称在指定卷（按 PN 前缀过滤）的命中段落数。"""
+    prefix = f'{vol_num:03d}-'
+    return sum(
+        1 for pn, text in pn_source.items()
+        if pn.startswith(prefix) and name in text
+    )
+
+def scan_volume(vol_num: int, pages_json: dict) -> list:
     """
-    扫描指定卷号，返回缺失词条候选列表
+    扫描指定卷号，返回缺失词条候选列表。
     vol_num: 卷号（1-294）
     """
-    # 读取卷原文页
-    vol_page = pathlib.Path(f'docs/wiki/pages/第{vol_num:03d}卷.md')
+    # 读取卷原文页（wiki pages 中的章节页）
+    vol_page = PAGES_DIR / f'第{vol_num:03d}卷.md'
     if not vol_page.exists():
         return []
-    
-    content = vol_page.read_text()
-    
-    # 提取候选实体（从 wikilink 和未链接人名）
+
+    content = vol_page.read_text(encoding='utf-8')
+
     # 方法1：从卷页中的现有 wikilink 找到已链接实体
     linked = set(re.findall(r'\[\[([^\]|]+)', content))
-    
-    # 方法2：预先准备候选人名列表（从人名辞典/已有词条aliases反推）
+
+    # 方法2：预先准备候选人名列表（从人名辞典/已有词条 aliases 反推）
     candidate_names = load_candidate_names_for_volume(vol_num)
-    
+
     # 检查哪些候选名尚未建页
     missing = []
     for name in candidate_names:
         if name not in pages_json and f'{name}.md' not in linked:
-            # 统计在此卷的 PN 命中数
             hits = count_corpus_hits(name, vol_num)
             if hits >= 2:  # 最低命中门槛
                 missing.append({'name': name, 'vol': vol_num, 'hits': hits})
-    
+
     return sorted(missing, key=lambda x: x['hits'], reverse=True)
 
 def batch_scan(start_vol: int, end_vol: int, direction: str = 'desc') -> list:
     """逆序扫描（从高卷号开始），每次扫描 5 卷"""
+    pages_json = json.loads((get_data_dir(WIKI_ROOT) / 'pages.json').read_text(encoding='utf-8')).get('pages', {})
     vols = range(start_vol, end_vol - 1, -1) if direction == 'desc' else range(start_vol, end_vol + 1)
     results = []
     for vol in list(vols)[:5]:  # 每轮最多5卷
-        results.extend(scan_volume(vol, load_pages(), CORPUS_DIR))
+        results.extend(scan_volume(vol, pages_json))
     return results
 ```
 
@@ -79,7 +98,6 @@ def batch_scan(start_vol: int, end_vol: int, direction: str = 'desc') -> list:
 ## 扫描进度追踪
 
 ```python
-# 在 butler state 中记录已扫描卷
 SCAN_STATE_FILE = 'wiki/logs/butler/volume_scan_state.json'
 
 def update_scan_state(scanned_vols: list):
