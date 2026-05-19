@@ -160,3 +160,79 @@ def iter_pages(pages_root: Path, pattern: str = "*.md"):
     结果按路径字典序排列。
     """
     yield from sorted(pages_root.rglob(pattern))
+
+
+# ── 标注剥离（anti-annotation）────────────────────────────────────────────────
+
+import re as _re
+
+# 匹配顺序：先处理带 surface 的形式，再处理纯 bare 形式
+# 各语法形式及其期望输出：
+#   [[page]]            → "page"（保留显示名）
+#   [[page|surface]]    → "surface"（保留 surface）
+#   [[page#section]]    → "page"（去掉锚点）
+#   [[#section]]        → ""（纯锚点引用，整体删除）
+#   [[relation:page]]   → "page"（去掉关系前缀）
+#   [[relation:page|surface]] → "surface"
+
+_WIKILINK_RE = _re.compile(
+    r'\[\['
+    r'(?:[^|\]#:]+:)?'   # 可选的 relation: 前缀（贪婪，后接非特殊字符）
+    r'([^|\]#]*)'        # 捕获组1：page 部分（不含 # 和 |）
+    r'(?:#[^\]|]*)?'     # 可选的 #section（丢弃）
+    r'(?:\|([^\]]*?))?'  # 捕获组2：可选的 |surface
+    r'\]\]'
+)
+
+def _wikilink_replace(m: '_re.Match') -> str:
+    surface = m.group(2)
+    if surface is not None:
+        return surface
+    page = m.group(1).strip()
+    return page  # [[#section]] 时 page 为空串，自然返回 ""
+
+
+def strip_frontmatter(content: str) -> str:
+    """去除 YAML frontmatter（--- ... --- 块），返回正文。"""
+    m = _re.match(r'^---[ \t]*\r?\n.*?\n---[ \t]*\r?\n', content, _re.DOTALL)
+    if m:
+        return content[m.end():]
+    return content
+
+
+def strip_wikilinks(text: str) -> str:
+    """将正文中所有 wikilink 标注替换为纯文本（保留 PN、fenced block 不变）。
+
+    fenced block（``` 或 ~~~）内的内容原样保留。
+    PN 引注格式（(NNN-PPP) 或 （NNN-PPP））原样保留。
+    """
+    result = []
+    # 按 fenced block 分段，fenced 内不处理
+    fence_re = _re.compile(r'^(```|~~~)', _re.MULTILINE)
+    pos = 0
+    in_fence = False
+    fence_char = ''
+    for line in text.splitlines(keepends=True):
+        stripped = line.strip()
+        if not in_fence:
+            if fence_re.match(stripped):
+                in_fence = True
+                fence_char = stripped[:3]
+                result.append(line)
+            else:
+                result.append(_WIKILINK_RE.sub(_wikilink_replace, line))
+        else:
+            result.append(line)
+            if stripped == fence_char:
+                in_fence = False
+    return ''.join(result)
+
+
+def plain_text(content: str) -> str:
+    """输入带标注的完整页面内容，输出去掉 frontmatter 和所有 wikilink 标注的纯文本。
+
+    保留：正文段落、PN 引注、标题、fenced block、引文块（>）。
+    去除：YAML frontmatter、[[wikilink]] 标注符号。
+    """
+    body = strip_frontmatter(content)
+    return strip_wikilinks(body)
