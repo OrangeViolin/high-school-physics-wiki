@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # publish.sh — Wiki 发布脚本模板
 #
-# 放置位置：wiki 根目录（宪法 §0.2）
+# 放置位置：wiki/scripts/publish.sh（宪法 §0.2）
 # 用法：
-#   bash publish.sh           # 仅构建，不推送
-#   bash publish.sh --push    # 构建 + 推送到 gh-pages（Droplet 部署专用）
+#   bash wiki/scripts/publish.sh           # 仅构建，不推送
+#   bash wiki/scripts/publish.sh --push    # 构建 + 推送到 gh-pages（Droplet 部署专用）
 #
 # 目录约定（不再有 wiki/public/，docs/wiki/ 是唯一发布目录）：
 #   docs/wiki/pages/      ← 页面源文件（同时是构建输入和输出）
@@ -19,7 +19,8 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 WIKI_DIR="$ROOT/docs/wiki"
 MEMEX_ROOT="${MEMEX_ROOT:-$HOME/memex}"
 SCRIPTS="$MEMEX_ROOT/wiki/scripts"

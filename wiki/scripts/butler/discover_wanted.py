@@ -1,27 +1,21 @@
 #!/usr/bin/env python3
 """
-discover_wanted.py — 发现被引用但无对应页面的词条（broken wikilinks）。
+discover_wanted.py — 扫描 broken wikilinks，发现被引用但无对应页面的词条。
 
 数据依赖:
-  reads: wiki/public/pages/*.md — 扫描 [[wikilink]] 引用
-  reads: wiki/public/pages.json — 页面注册表
-  reads: 章节页面高频词（Phase 2 语料驱动）
-  writes: stdout（broken link 列表），不修改文件
-
-两阶段策略：
-  Phase 1: 扫描所有 [[wikilink]] 找无对应页的 broken links（引用驱动）
-  Phase 2: 若 Phase 1 结果不足，扫描章节页面高频词（语料驱动）
+  reads: pages/*.md — 扫描所有 [[wikilink]] 引用
+  writes: stdout，不修改文件
 
 用法:
     python3 discover_wanted.py --top 60
-    python3 discover_wanted.py [--top N]
     python3 discover_wanted.py --json
-    python3 discover_wanted.py --corpus-only
 输出:
     引用次数  词条名
-    8        深蓝
-    6        明斯基
+    8         deep-blue
+    6         minsky
     ...
+
+注：type:chapter 页面的 LLM 词条发现由 SCN28 gene 在执行时直接完成，不经本脚本。
 """
 from __future__ import annotations
 
@@ -36,9 +30,17 @@ try:
     import yaml
 except ImportError:
     yaml = None
+    print('[warn] pyyaml 未安装，label/alias 将无法加载，结果可能不准确', file=sys.stderr)
+
+try:
+    import jieba
+    _JIEBA_AVAILABLE = True
+except ImportError:
+    jieba = None
+    _JIEBA_AVAILABLE = False
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages, get_registry
+from page_utils import get_wiki_root, get_pages
 
 WIKI_ROOT = get_wiki_root()
 PAGES_DIR = get_pages(WIKI_ROOT)
@@ -46,15 +48,46 @@ PAGES_DIR = get_pages(WIKI_ROOT)
 WIKILINK_RE = re.compile(r'\[\[([^\[\]|]+?)(?:\|[^\[\]]+?)?\]\]')
 FRONTMATTER_RE = re.compile(r'\A---\s*\n.*?\n---\s*\n', re.DOTALL)
 
-# 人名/词条候选高频词的过滤：忽略通用词
 STOPWORDS = {
-    '他', '她', '它', '的', '了', '是', '在', '有', '不', '也', '都', '而',
-    '这', '那', '就', '被', '与', '对', '从', '为', '以', '上', '下', '中',
-    '大', '小', '来', '去', '说', '道', '看', '见', '听', '知', '如',
-    '其', '之', '或', '等', '自', '已', '又', '再', '更', '便', '却', '只',
-    '人工智能', '人工智能学', '机器学习', '深度学习',  # 已有页面的常见词
-    '人工智能简史', '石头记',
+    # 中文虚词——代词
+    '我', '你', '您', '他', '她', '它', '们',
+    # 助词/语气词
+    '的', '了', '着', '过', '吧', '呢', '啊', '嘛',
+    # 判断/存在
+    '是', '有', '无', '非',
+    # 副词
+    '不', '也', '都', '而', '就', '又', '再', '更', '便', '却', '只', '亦',
+    # 连词
+    '与', '及', '和', '或', '且', '但', '虽', '然', '若', '故', '因', '即',
+    # 介词
+    '在', '对', '从', '为', '以', '于', '由', '向', '将', '被', '并', '乃',
+    # 方位/方向
+    '上', '下', '中', '前', '后', '内', '外', '间', '来', '去',
+    # 指示词
+    '这', '那', '此', '该',
+    # 文言虚词
+    '其', '之', '乎', '者', '焉', '哉', '凡', '如',
+    # 程度/范围
+    '大', '小', '多', '少', '等', '各', '某',
+    # 动词（过于通用）
+    '说', '看', '见', '听', '知', '自',
+    # 时间/数量单位（单字不成词条）
+    '年', '月', '日', '时', '人', '事', '物',
+    # English function words
+    'the', 'a', 'an', 'and', 'or', 'but', 'of', 'in', 'on', 'at', 'to',
+    'for', 'with', 'by', 'from', 'is', 'are', 'was', 'were', 'be', 'been',
+    'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could',
+    'should', 'may', 'might', 'this', 'that', 'these', 'those', 'it', 'its',
+    'he', 'she', 'they', 'we', 'i', 'as', 'if', 'not', 'also', 'then',
+    'see', 'cf', 'via', 'per', 'vs', 'et', 'al',
 }
+
+_ZH_ONLY_RE = re.compile(r'^[一-鿿]+$')
+
+
+def _cjk_len(s: str) -> int:
+    """计算字符串的终端显示宽度（CJK 字符占两列）。"""
+    return sum(2 if '一' <= c <= '鿿' or '　' <= c <= '〿' else 1 for c in s)
 
 
 def _flatten_label(label):
@@ -69,13 +102,18 @@ def _flatten_label(label):
     return ''
 
 
-def load_page_ids(pages_root: Path) -> set[str]:
-    ids: set[str] = set()
+def load_pages(pages_root: Path) -> set[str]:
+    """
+    扫描页面目录，返回所有已知 id / label / alias 的集合（用于 broken-link 检测）。
+    """
+    existing: set[str] = set()
+
     for f in pages_root.rglob('*.md'):
         pid = str(f.relative_to(pages_root).with_suffix(''))
-        # 规范化：去除因 butler 历史 bug 产生的 [[ ]] 文件名包裹
         clean_pid = pid.replace('[[', '').replace(']]', '')
-        ids.add(clean_pid)
+        existing.add(clean_pid)
+        existing.add(clean_pid.lower())
+
         text = f.read_text(encoding='utf-8')
         m = re.match(r'\A---\s*\n(.*?)\n---\s*\n', text, re.DOTALL)
         if m and yaml:
@@ -83,80 +121,73 @@ def load_page_ids(pages_root: Path) -> set[str]:
                 front = yaml.safe_load(m.group(1)) or {}
                 label = front.get('label', '')
                 if label:
-                    ids.add(_flatten_label(label))
+                    flat = _flatten_label(label)
+                    existing.add(flat)
+                    existing.add(flat.lower())
                 for alias in (front.get('aliases') or []):
                     if isinstance(alias, str):
-                        ids.add(alias)
+                        existing.add(alias)
+                        existing.add(alias.lower())
             except Exception:
                 pass
-    return ids
+
+    return existing
 
 
-def scan_broken_links(pages_root: Path, top: int) -> list[tuple[str, int]]:
+def scan_broken_links(pages_root: Path, existing: set[str], top: int) -> list[tuple[str, int]]:
     """扫描所有页面的 broken wikilink，按引用次数排序。"""
-    existing = load_page_ids(pages_root)
     wanted: Counter = Counter()
     for f in pages_root.rglob('*.md'):
         text = f.read_text(encoding='utf-8')
         body = FRONTMATTER_RE.sub('', text)
         for m in WIKILINK_RE.finditer(body):
             target = m.group(1).strip()
-            if target not in existing and target not in STOPWORDS:
+            if target.lower() not in existing and target.lower() not in STOPWORDS:
                 wanted[target] += 1
     return wanted.most_common(top)
 
 
-def scan_chapter_entities(pages_root: Path, top: int, min_freq: int = 3) -> list[tuple[str, int]]:
-    """从章节页面提取高频人名/地名候选（章节页面中不含 wikilink，直接扫描文本）。"""
-    existing = load_page_ids(pages_root)
-    freq: Counter = Counter()
+def _validate_candidates(candidates: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    """
+    对候选词做完整性校验：jieba 将中文候选切成 3+ 片时丢弃（截断拼接的概率高）。
+    """
+    if not _JIEBA_AVAILABLE:
+        return candidates
 
-    # 扫描章节页面（第NNN回.md）
-    for f in sorted(pages_root.glob('第*.md')):
-        text = f.read_text(encoding='utf-8')
-        body = FRONTMATTER_RE.sub('', text)
-        # 简单的2-4字词提取（中文名字长度）
-        for word in re.findall(r'[一-鿿]{2,4}', body):
-            if word not in existing and word not in STOPWORDS:
-                freq[word] += 1
-
-    return [(w, c) for w, c in freq.most_common(top * 5) if c >= min_freq][:top]
+    valid = []
+    for word, count in candidates:
+        if not _ZH_ONLY_RE.match(word):
+            valid.append((word, count))
+            continue
+        tokens = [t for t in jieba.cut(word) if t.strip()]
+        if len(tokens) <= 2 or len(word) >= 6:
+            valid.append((word, count))
+    return valid
 
 
 def main():
-    ap = argparse.ArgumentParser(description='发现人工智能简史待创建词条')
-    ap.add_argument('--pages', default=str(PAGES_DIR))
-    ap.add_argument('--top', type=int, default=30)
-    ap.add_argument('--min-freq', type=int, default=3)
-    ap.add_argument('--json', action='store_true')
-    ap.add_argument('--corpus-only', action='store_true', help='只做章节频率扫描')
+    ap = argparse.ArgumentParser(description='扫描 broken wikilinks，发现待建词条')
+    ap.add_argument('--pages', default=str(PAGES_DIR), help='页面目录路径')
+    ap.add_argument('--top', type=int, default=30, help='返回结果数量上限')
+    ap.add_argument('--json', action='store_true', help='以 JSON 格式输出')
     args = ap.parse_args()
 
     pages_root = Path(args.pages)
+    existing = load_pages(pages_root)
 
-    results = []
-
-    if not args.corpus_only:
-        broken = scan_broken_links(pages_root, args.top)
-        for slug, count in broken:
-            results.append({'slug': slug, 'count': count, 'source': 'broken-link'})
-
-    if len(results) < args.top:
-        need = args.top - len(results)
-        existing_slugs = {r['slug'] for r in results}
-        corpus_cands = scan_chapter_entities(pages_root, need * 2, args.min_freq)
-        for slug, count in corpus_cands:
-            if slug not in existing_slugs:
-                results.append({'slug': slug, 'count': count, 'source': 'corpus-freq'})
-                if len(results) >= args.top:
-                    break
+    broken = _validate_candidates(scan_broken_links(pages_root, existing, args.top))
+    results = [{'slug': slug, 'count': count, 'source': 'broken-link'} for slug, count in broken]
 
     if args.json:
-        print(json.dumps(results[:args.top], ensure_ascii=False, indent=2))
+        print(json.dumps(results, ensure_ascii=False, indent=2))
     else:
-        print(f"{'引用次数':<6}  词条名")
-        for r in results[:args.top]:
-            print(f"  {r['count']:<6d}  {r['slug']}")
+        header = '引用次数'
+        pad = _cjk_len(header)
+        print(f"{header}  词条名")
+        for r in results:
+            count_str = str(r['count'])
+            spacing = ' ' * (pad - len(count_str))
+            print(f"  {count_str}{spacing}  {r['slug']}")
         print(f'\n[共 {len(results)} 个待建词条]', file=sys.stderr)
 
 
