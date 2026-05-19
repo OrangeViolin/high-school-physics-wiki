@@ -87,7 +87,7 @@
 
   如有额外脚本需要调用，在此步骤补充到 `allow` 列表。**原则：尽量细化，只加真正需要的。**
 
-- [ ] **Skill commit 门控**（skill-commit-gate）：只允许 `/rfc`、`/evolve`、`/wiki` 三个 skill 执行 `git commit`，其他 Claude 直接发起的提交一律拦截。
+- [ ] **Skill commit 门控**（skill-commit-gate）：只允许 `/rfc`、`/evolve`、`/wiki`、`ADM4-commit`（butler 定期提交基因）执行 `git commit`，其他 Claude 直接发起的提交一律拦截。
 
   原理：deny 规则拦截 `git commit*`，skill 通过包装脚本绕过（子进程不受 deny 约束）：
   ```
@@ -110,7 +110,7 @@
      "Bash(git add logs/evolve/*)",
      "Bash(git add .claude/skills/*)"
      ```
-  3. 为 `/rfc`、`/evolve`、`/wiki` skill 创建 symlink（0-B 已完成）。
+  3. 为 `/rfc`、`/evolve`、`/wiki`、`ADM4-commit` 创建 symlink（0-B 已完成）；`ADM4-commit` 通过 butler gene 调用，无需单独 symlink。
 
   详见 `$MEMEX_ROOT/ref/spec/skill-commit-gate.md`。
 

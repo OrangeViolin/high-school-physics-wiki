@@ -11,6 +11,8 @@ description: 一键发布当前 Wiki：重建注册表 → git commit。此 skil
 - ✅ 自动执行 `git commit`（无需用户二次确认）
 - ❌ 不自动 push——commit 完成后提示用户手动执行 `git push`
 
+> 同类授权：`ADM4-commit`（butler 定期提交基因，每 17 轮触发）享有相同的自动 commit 豁免权。
+
 ## 执行步骤
 
 ### Step 0 — 重建注册表

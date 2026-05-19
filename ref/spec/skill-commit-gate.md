@@ -1,6 +1,6 @@
 # skill-commit-gate — Skill 提交门控规范
 
-每个 wiki 实例只允许三个授权 skill（`/rfc`、`/evolve`、`/wiki`）执行 `git commit`。
+每个 wiki 实例只允许以下授权 skill 执行 `git commit`：`/rfc`、`/evolve`、`/wiki`、`ADM4-commit`（butler 定期提交基因）。
 Claude 直接发起的 `git commit` 会被 `settings.json` 的 deny 规则拦截。
 
 ---
@@ -49,7 +49,7 @@ Claude Bash 工具
 
 | 脚本 | 用途 | 调用方 |
 |------|------|--------|
-| `wiki/scripts/skill_commit.sh` | 通用 skill commit 包装器 | `/rfc`、`/evolve` |
+| `wiki/scripts/skill_commit.sh` | 通用 skill commit 包装器 | `/rfc`、`/evolve`、`ADM4-commit` |
 | `wiki/scripts/wiki_commit.sh` | commit + push 一体 | `/wiki` |
 
 `wiki_commit.sh` 内部调用 `git commit`，同样以子进程方式绕过 deny。
@@ -83,6 +83,21 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ```bash
 bash wiki/scripts/wiki_commit.sh "<生成的消息>"
 # 内部执行 git commit + git push
+```
+
+### ADM4-commit（butler 定期提交基因）
+
+```bash
+git add docs/wiki/pages/
+git add logs/butler/
+git add logs/gene-express/
+bash wiki/scripts/skill_commit.sh -m "wiki: butler R<R_start>–R<R_now> 新建<X>页 更新<Y>页
+
+Wiki:
+- 新增 词条A（type）
+- 更新 词条B（补充内容）
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ```
 
 ---

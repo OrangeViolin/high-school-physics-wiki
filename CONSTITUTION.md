@@ -146,7 +146,7 @@ Claude 在每次会话的**第一次响应前**，必须按顺序执行以下检
 以下命令**不得以任何理由执行**，且已在所有 wiki 的 `.claude/settings.json` deny 列表中强制拦截：
 
 ```bash
-❌ git commit*              — 直接提交须走 wiki/scripts/wiki_commit.sh（/wiki、/rfc 等已授权的 skill 除外）
+❌ git commit*              — 直接提交须走 wiki/scripts/wiki_commit.sh（/wiki、/rfc、ADM4-commit 等已授权的 skill 除外）
 ❌ git add -A / git add . / git add --all
 ❌ git push --force / git push -f
 ❌ git reset --hard
@@ -166,7 +166,7 @@ Claude 在每次会话的**第一次响应前**，必须按顺序执行以下检
 | `Bash(git restore*)` | restore 覆盖 |
 | `Bash(git add -A*)` / `Bash(git add .)` / `Bash(git add --all*)` | 批量暂存 |
 
-**授权提交路径**：`bash wiki/scripts/wiki_commit.sh "<msg>"` 在 allow 列表，供 `/wiki`、`/rfc` 等已授权的 skill 调用。
+**授权提交路径**：`bash wiki/scripts/wiki_commit.sh "<msg>"` 和 `bash wiki/scripts/skill_commit.sh "<msg>"` 在 allow 列表，供 `/wiki`、`/rfc`、`ADM4-commit`（butler 定期提交基因）等已授权的 skill 调用。
 
 恢复旧版内容的正确替代方案：
 ```bash
