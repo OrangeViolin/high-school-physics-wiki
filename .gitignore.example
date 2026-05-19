@@ -36,6 +36,7 @@ logs/butler/*.lock
 # 运行时日志
 *.log
 logs/butler/*.log
+logs/wiki-server.log
 
 # 私有内容（草稿、本地笔记等）
 private/
