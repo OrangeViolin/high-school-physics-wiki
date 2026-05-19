@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""record_revision.py — 为 wiki/public/pages/<page>.md 写入一条修订记录。
+"""record_revision.py — 为 docs/wiki/pages/<page>.md 写入一条修订记录。
 
 产出:
-  1. wiki/public/history/<page>.jsonl     (per-page 索引，JSONL 格式，flock 保护)
-  2. wiki/public/recent.lite.jsonl        (轻量全局修订日志，滚动窗口，不含 diff)
-  3. wiki/public/recent.diff.jsonl        (仅 page + rev_id + diff，滚动窗口)
-  4. wiki/logs/recent/recent.lite.{N}.jsonl / .diff.{N}.jsonl  (归档)
+  1. docs/wiki/history/<page>.jsonl        (per-page 索引，JSONL 格式，flock 保护；分桶时为 history/<bucket>/<page>.jsonl)
+  2. docs/wiki/recent.lite.jsonl           (轻量全局修订日志，滚动窗口，不含 diff)
+  3. docs/wiki/recent.diff.jsonl           (仅 page + rev_id + diff，滚动窗口)
+  4. logs/recent/recent.lite.{N}.jsonl / .diff.{N}.jsonl  (归档)
 
-rev_id 格式: YYYYMMDD-HHMMSS-<sha256[:6]>  (UTC)
+rev_id 格式（v2）: base62(sha256[:6])；v0 格式: YYYYMMDD-HHMMSS-<sha256[:6]>
 """
 from __future__ import annotations
 import argparse, difflib, fcntl, hashlib, json, os, re, sys
@@ -158,11 +158,12 @@ def _read_jsonl(path: Path) -> list[dict]:
 
 
 def _rotate_history(page: str, entries: list[dict], file_size: int,
-                    hist_dir: Path) -> tuple[list[dict], bool]:
+                    page_jsonl: Path) -> tuple[list[dict], bool]:
     """Size-based rotation: archive oldest entries when file exceeds HIST_MAX_BYTES."""
     if not entries or file_size <= HIST_MAX_BYTES:
         return entries, False
 
+    bucket_dir = page_jsonl.parent
     avg_bytes  = file_size / len(entries)
     batch_size = max(1, min(HIST_ARCHIVE_BATCH, int(HIST_MAX_BYTES / avg_bytes)))
     did_rotate = False
@@ -171,13 +172,14 @@ def _rotate_history(page: str, entries: list[dict], file_size: int,
         batch   = entries[:batch_size]
         entries = entries[batch_size:]
         nums = [int(p.stem.rsplit(".", 1)[1])
-                for p in hist_dir.glob(f"{page}.*.jsonl")
+                for p in bucket_dir.glob(f"{page}.*.jsonl")
                 if p.stem.rsplit(".", 1)[1].isdigit()]
         n = max(nums) + 1 if nums else 1
-        (hist_dir / f"{page}.{n}.jsonl").write_text(
+        archive = bucket_dir / f"{page}.{n}.jsonl"
+        archive.write_text(
             "\n".join(json.dumps(e, ensure_ascii=False) for e in batch) + "\n",
             encoding="utf-8")
-        print(f"  [hist-archive] {len(batch)} entries → history/{page}.{n}.jsonl")
+        print(f"  [hist-archive] {len(batch)} entries → history/{archive.relative_to(bucket_dir.parent)}")
         did_rotate = True
 
     return entries, did_rotate
@@ -285,7 +287,7 @@ def main() -> int:
                 print(f"= {page} 内容与 latest 相同，跳过")
                 return 0
 
-        entries, did_rotate = _rotate_history(page, entries, file_size, hist_dir)
+        entries, did_rotate = _rotate_history(page, entries, file_size, page_jsonl)
         last = entries[-1] if entries else None
 
         size_after    = len(content.encode("utf-8"))
