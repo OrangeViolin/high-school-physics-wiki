@@ -5,7 +5,7 @@ diff_limit: 每次edit后必须执行（非可选）
 sources: [shiji-kb]
 scope: general
 applicable: true
-origin: honglou SKILL_W4_Butler评估与检验.md 步骤0.5；enrich_quality 批量操作导致13页原文引文节丢失后固化为铁律
+origin: honglou SKILL_W4_Butler评估检验.md 步骤0.5；enrich_quality 批量操作导致13页原文引文节丢失后固化为铁律
 tags: [detect, gate, size, rollback]
 born: 2026-05-12
 ---

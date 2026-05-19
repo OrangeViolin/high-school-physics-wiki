@@ -1,6 +1,6 @@
 ---
 name: skill-butler-6
-description: 人工智能简史 Wiki 原文标注规范——PN引注使用规则、图片/表格块PN语法、Wikification链接规范、blockquote格式、ln2pn换算方法
+description: Butler 原文标注规范——PN引注使用规则、图片/表格块PN语法、Wikification链接规范、blockquote格式
 ---
 
 # SKILL W6: 原文标注规范
@@ -15,18 +15,16 @@ description: 人工智能简史 Wiki 原文标注规范——PN引注使用规�
 
 ```
 NNN-PPP
-├── NNN = 章号（三位零填充）
-│         001–016 = 第1章至第16章
-│         P01     = 第1版前言
-│         P02     = 第2版前言
-│         P03     = 第3版前言
-└── PPP = 章内自然段序号（三位零填充，001起）
+├── NNN = 章节标识（3–4位）
+│         正文章节：3–4位数字（如 001–999，超过时扩展为 4位）
+│         特殊章节：字母前缀（如 P01=前言、APP=附录），具体映射见各项目 local/butler/chapter-map.md
+└── PPP = 章内自然段序号（3–4位，001起；超过 999 段时扩展为 4位）
 ```
 
 **示例**：
 - `（005-023）` = 第5章第23段
 - `（001-007）` = 第1章第7段
-- `（P01-003）` = 第1版前言第3段
+- `（P01-003）` = 前言第3段（前缀定义见 chapter-map.md）
 
 ### PN 直接获取
 
@@ -36,13 +34,6 @@ NNN-PPP
 python3 wiki/scripts/butler/corpus_search.py "关键词" --max 5
 # 输出：[PN=005-023] ...snippet...
 # PN 即可直接用于引注
-```
-
-**若需要从语料行号换算 PN**（如已知语料行号 L），使用 ln2pn.py：
-
-```bash
-python3 wiki/scripts/butler/ln2pn.py --line 1234
-# 输出：005-023（通过 pn-source.json 前缀匹配）
 ```
 
 ---
@@ -59,7 +50,7 @@ python3 wiki/scripts/butler/ln2pn.py --line 1234
 
 - 紧贴段落第一个字符之前，无空格
 - 必须使用**半角方括号** `[NNN-PPP]`，不得使用全角括号 `（NNN-PPP）` 或半角圆括号
-- NNN 三位零填充章号，PPP 三位零填充段号（均从 001 起）
+- NNN 3–4位章号，PPP 3–4位段号（均从 001 起；超过 999 时自然扩展为 4位）
 - 标记本身不是正文，渲染时由 `injectChapterPNLabels()` 转换为 `.pn-label` span
 - 桌面宽屏（≥1200px）会浮动到左边距，不占用正文宽度
 
@@ -79,12 +70,7 @@ python3 wiki/scripts/butler/ln2pn.py --line 1234
 段落内容（001-001）  ← 放在段末，禁止（段末是实体页引注格式）
 ```
 
-**PN 换算方法**：用 `ln2pn.py` 从语料行号换算：
-
-```bash
-python3 wiki/scripts/butler/ln2pn.py --line 1234
-# 输出：001-001（第1章第1段）
-```
+**PN 获取方法**：用 `corpus_search.py` 搜索相关文字，从输出的 `[PN=NNN-PPP]` 直接读取。
 
 ---
 
@@ -125,7 +111,7 @@ python3 wiki/scripts/butler/ln2pn.py --line 1234
 ### 规则
 
 - `pn=` 必须与文字 PN 序列连续，不得跳跃或重复
-- 编号格式与文字段落相同：`NNN-PPP`（三位零填充）
+- 编号格式与文字段落相同：`NNN-PPP`（3–4位，同上）
 - 如无法确定正确编号，写 `pn=NNN-待考` 并注明原因
 - 宽屏下 PN 标签同样浮出左边距，与文字段落排版一致
 
@@ -238,31 +224,28 @@ The Dartmouth Conference is widely regarded as the founding event of AI. (001-00
 
 ### 必须链接的对象
 
-#### A1 — 人物
-- 全名或常用名：`[[约翰·麦卡锡]]`、`[[艾伦·图灵]]`、`[[马文·明斯基]]`
-- 首次出现时用全名；同段再次出现可用姓：`[[麦卡锡|麦卡锡]]`（不重复链接）
-- 中文名和英文名同时出现时，链接中文名：`[[约翰·麦卡锡]]（John McCarthy）`
+以下各类在正文**首次出现时**必须加 wikilink；同段再次出现不重复链接。
 
-#### A2 — 系统/程序/模型
-- AI 系统：`[[DENDRAL]]`、`[[GPS]]`、`[[SHRDLU]]`、`[[AlphaGo]]`
-- 重要模型：`[[GPT-3]]`、`[[BERT]]`、`[[Transformer]]`
-- 编程语言（AI 相关）：`[[Lisp]]`、`[[Prolog]]`
+#### A1 — 人物
+- 全名或常用名首次出现：`[[人物名]]`
+- 中文名和英文名同时出现时，链接中文名：`[[张三]]（Zhang San）`
+
+#### A2 — 系统/程序/模型/编程语言
+- wiki 中有独立词条的具名系统、模型、语言
 
 #### A3 — 机构/实验室/大学
-- `[[麻省理工学院]]`、`[[斯坦福大学]]`、`[[DeepMind]]`、`[[OpenAI]]`
-- `[[达特茅斯学院]]`、`[[贝尔实验室]]`
+- wiki 中有独立词条的具名机构
 
 #### A4 — 理论/概念（专有名称）
-- `[[感知机]]`、`[[反向传播]]`、`[[符号主义]]`、`[[联结主义]]`
-- `[[图灵测试]]`、`[[知识图谱]]`、`[[专家系统]]`
+- wiki 中有独立词条的具名理论或概念
 
 #### A5 — 事件/会议
-- `[[达特茅斯会议]]`、`[[第五代计算机计划]]`
-- `[[第一次AI冬天]]`、`[[第二次AI冬天]]`
+- wiki 中有独立词条的具名事件
 
-#### A6 — 著作/论文（重要的）
-- `[[计算机器与智能]]`（图灵1950年论文）
-- `[[感知机（书）]]`（明斯基和帕伯特）
+#### A6 — 著作/论文（有独立词条的）
+- wiki 中有独立词条的具名著作或论文
+
+> 具体词条列表由各 wiki 实例的页面库决定，不在本 skill 中硬编码。
 
 ### 不链接的对象
 
@@ -295,19 +278,18 @@ The Dartmouth Conference is widely regarded as the founding event of AI. (001-00
 ### 新建页面
 
 ```
-步骤 1  corpus_search.py 搜索词条，收集命中段落
-步骤 2  ln2pn.py 将行号换算为 PN
-步骤 3  撰写正文，在相应断言末尾加 PN 引注
-步骤 4  选取 1–3 条最能说明主题的原文做 blockquote
-步骤 5  做 Wikification（扫描应链未链的实体）
-步骤 6  python3 wiki/scripts/add_page.py 或 edit_page.py 写入
+步骤 1  corpus_search.py 搜索词条，收集命中段落，读取输出中的 [PN=NNN-PPP]
+步骤 2  撰写正文，在相应断言末尾加 PN 引注
+步骤 3  选取 1–3 条最能说明主题的原文做 blockquote
+步骤 4  做 Wikification（扫描应链未链的实体）
+步骤 5  python3 wiki/scripts/add_page.py 或 edit_page.py 写入
 ```
 
 ### 丰化已有页面
 
 ```
 步骤 1  读页面，找无引注的断言
-步骤 2  corpus_search.py 验证断言来源，换算 PN
+步骤 2  corpus_search.py 验证断言来源，读取 [PN=NNN-PPP]
 步骤 3  追加 PN 引注（不修改已有内容，只追加）
 步骤 4  补充 Wikification（只加链接，不删已有链接）
 ```
@@ -353,15 +335,14 @@ The Dartmouth Conference is widely regarded as the founding event of AI. (001-00
 ```markdown
 1956年夏，[[达特茅斯会议]]在新罕布什尔州举行，
 持续约两个月，参与者包括[[克劳德·香农]]等十余位科学家。
-（001-008, 001-009）
+（001-008）（001-009）
 ```
 
 ---
 
 ## 相关
 
-- [W0 总则](SKILL_W0_Butler总则.md)
-- [W7 引文真实性核验](SKILL_W7_引文真实性核验.md)
+- [W0 管家总则](SKILL_W0_Butler管家总则.md)
+- [W7 幻觉控制](SKILL_W7_Butler幻觉控制.md)
 - [W10 内务整理](SKILL_W10_Butler内务整理.md)
-- `wiki/scripts/butler/corpus_search.py` — 原文检索工具
-- `wiki/scripts/butler/ln2pn.py` — 行号转PN工具
+- `wiki/scripts/butler/corpus_search.py` — 原文检索工具（同时返回 PN）

@@ -315,6 +315,7 @@ print('\n'.join(issues) if issues else 'OK')
 | `ln2pn.py` | `corpus_search.py` 关键词直查 |
 | `D1 discover` | `SCN1-discover` |
 | `housekeeping_queue.md` | 已合并入单一 `queue.md` |
+| `create-page` / `enrich-page` | 已被对应 gene 取代（W2 A 组旧动作名） |
 | 动作代码 `A1`/`B2`/`C2` 等单字母+数字 | 三字母基因代码如 `ADD3`/`QUO1`/`LNK8` |
 
 ```python
@@ -324,6 +325,8 @@ STALE = [
     (r'\bln2pn\.py\b',            'ln2pn.py 已被 corpus_search.py 取代'),
     (r'\bD1\s+discover\b',        'D1 discover 旧命名，应为 SCN1-discover'),
     (r'\bhousekeeping_queue\.md\b','housekeeping_queue.md 已合并入 queue.md'),
+    (r'\bcreate-page\b',          'create-page 旧动作名，已被对应 gene 取代'),
+    (r'\benrich-page\b',          'enrich-page 旧动作名，已被对应 gene 取代'),
     (r'\b[A-Z]\d+\s+[\w-]+\s*\|', '疑似旧动作代码格式（如 A1/B2），应改用三字母基因代码'),
 ]
 issues = []
@@ -378,7 +381,7 @@ fi
 **对 gene/skill 文件：**
 
 ```
-genome-compliance: SKILL_W0_Butler总则.md
+genome-compliance: SKILL_W0_Butler管家总则.md
 层级: gene frontmatter + 内容时效
 
 ✓ G1 必填字段存在    （0 问题）

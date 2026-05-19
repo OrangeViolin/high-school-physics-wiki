@@ -46,7 +46,7 @@ PAGES_JSON = get_registry(WIKI_ROOT)   # docs/wiki/pages.json
 - Quality: `python3 wiki/scripts/compute_quality.py`
 - Discover wanted: `python3 wiki/scripts/butler/discover_wanted.py`
 - Corpus search: `python3 wiki/scripts/butler/corpus_search.py "QUERY"`
-- Record action: `python3 wiki/scripts/butler/record_action.py ROUND ACTION SLUG SCORE "NOTE"`
+- Record action: `python3 wiki/scripts/butler/record_action.py --round N --gene GENE-CODE --page SLUG --result accept|fail|skip --desc "NOTE"`
 
 ## Queue Files
 

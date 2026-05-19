@@ -1,6 +1,6 @@
 ---
 name: skill-butler-2
-description: 人工智能简史 Wiki Butler 基因执行框架——WU计费、执行模板、fail条件；具体动作定义在 skills/gene/ 目录
+description: Butler 基因执行框架——WU计费、执行模板、fail条件；具体动作定义在 skills/gene/ 目录
 ---
 
 # SKILL W2: 基因执行框架
@@ -11,7 +11,7 @@ description: 人工智能简史 Wiki Butler 基因执行框架——WU计费、�
 
 ## ⚠️ 页面写入铁律
 
-**禁止直接用 Write/Edit 工具写 `wiki/public/pages/` 下的文件。**
+**禁止直接用 Write/Edit 工具写 `docs/wiki/pages/` 下的文件。**
 所有页面操作必须通过以下脚本：
 
 ```bash
@@ -65,7 +65,7 @@ ls local/gene/*.md 2>/dev/null
 | `LNK` | 链接管理 | 存根、断链、别名、互链（部分含内务） |
 | `LNT` | 格式 lint | 段落格式、标点、列表标记、HTML 质量等源文本规范化修复 |
 | `NER` | 实体消歧 | 人名消歧、时间/地名/官职/邦国分类 |
-| `MTD` | 方法论 | 方法论页（honglou 专用，本项目不适用）|
+| `MTD` | 方法论 | 方法论页（古典中文 wiki 专用，各实例按 scope 判断是否适用）|
 | `NEW` | 新建内容 | 创建或扩充页面 |
 | `ONT` | 本体构造 | 分类树、OWL/RDF本体升格 |
 | `PRE` | 预处理 | 句子索引构建、实体标注流水线 |
@@ -87,7 +87,7 @@ ls local/gene/*.md 2>/dev/null
 
 ## WU 计费概览
 
-WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每轮目标 ≤ 1000 WU。
+WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每轮 WU 上限从 `local/config/butler.json` 读取。
 
 常用参考值（详情见各动作文件）：
 
@@ -131,6 +131,7 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 | RSN1-birth-death-infer | 60 |
 | RUL1-annotation-error-to-rule | 15 |
 | SCN1-discover | 50 |
+| SCN28-wanted-discover | 40 |
 | SCN2-chapter-scan | 120 |
 | STC1-verse-block-detect | 40 |
 
@@ -162,7 +163,7 @@ WU: 0 | skip reason: 目标页面已存在
 以下情况记 fail，**不写入页面文件**：
 
 - corpus_search.py 无命中（0 条）
-- PN 无法定位（ln2pn.py 报错）
+- PN 无法定位（corpus_search.py 无命中且无法确认段落位置）
 - 尝试覆盖已有正文
 - 页面 frontmatter 解析失败
 
@@ -179,8 +180,8 @@ WU: 0 | skip reason: 目标页面已存在
 
 ## 相关 Skill
 
-- [W0 总则](SKILL_W0_Butler总则.md)
-- [W1 探索与队列](SKILL_W1_Butler探索与队列.md)
+- [W0 管家总则](SKILL_W0_Butler管家总则.md)
+- [W1 探索队列](SKILL_W1_Butler探索队列.md)
 - [W3 质量标准](SKILL_W3_Butler质量标准.md)
 - [W10 内务整理](SKILL_W10_Butler内务整理.md)
 - [gene/README.md](gene/README.md) — 完整动作索引

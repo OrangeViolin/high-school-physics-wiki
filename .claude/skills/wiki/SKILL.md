@@ -15,78 +15,27 @@ description: 一键发布当前 Wiki：重建注册表 → git commit。此 skil
 
 ## 执行步骤
 
-### Step 0 — 重建注册表
-
-```bash
-python3 wiki/scripts/build_registry.py wiki/public/pages \
-  --out wiki/public/pages.json \
-  --out-lite wiki/public/pages.lite.json
-```
-
 ### Step 1 — 发布（publish.sh）
 
 ```bash
 bash wiki/scripts/publish.sh
 ```
 
-publish.sh 重建注册表后内容已就位（`wiki/public` → `site/wiki` 符号链接，无需 rsync）。
+publish.sh 内部已重建注册表并将产物同步到 `docs/wiki/`。
 
-### Step 2 — Stage
+### Step 2 — 执行 ADM4-commit
 
-```bash
-git add site/wiki wiki/logs/butler
-```
+publish.sh 完成后，**直接执行 ADM4-commit 基因的完整流程**（Stage → 生成消息 → Commit → 记账 → 提示 push）。
 
-确认缓存区非空（`git diff --cached --stat`）。若为空，输出"无变更，跳过"并终止。
+Stage 路径、消息格式、禁止事项均以 ADM4-commit 定义为准，不在此重复。
 
-### Step 3 — 生成提交消息
-
-1. `git diff --cached --stat` — 查看文件列表
-2. `git diff --cached` — 查看具体内容
-3. `git log --oneline -5` — 了解 commit 风格
-4. 撰写中文消息草稿
-
-消息格式：
-```
-wiki: <一句话总结>（≤50字）
-
-Wiki:
-- 新增 词条A（person）
-- 新增 词条B（concept）
-- 更新 词条C（补充内容）
-```
-
-### Step 4 — Commit
-
-```bash
-bash wiki/scripts/skill_commit.sh -m "<生成的消息>"
-```
-
-### Step 5 — 提示 push
-
-commit 完成后输出：
-
-```
-✓ 已提交：<commit hash> · <首行消息>
-→ 运行 git push 发布到远端
-```
-
-**不自动执行 push**，由用户决定时机。
+> 详见 `$MEMEX_ROOT/skills/gene/ADM4-commit.md`
 
 ## Butler 发布频率
 
-**每 17 轮 butler round 执行一次**（17 是质数）。
+**每 17 轮 butler round 执行一次**（`round % 17 == 0`），butler 直接调用 ADM4-commit，不经过本 skill。
 
 ## 禁止事项
 
-- ❌ `git add -A` / `git add .` / `git add --all`
-- ❌ `git push --force`
-- ❌ `git push`（push 由用户手动执行）
+继承 ADM4-commit 全部禁止事项（`git add -A`、`git push` 等）。额外禁止：
 - ❌ 修改 `corpus/` 下的原文
-
-## 输出格式
-
-```
-✓ 已提交：<commit hash> · <首行消息>
-→ 运行 git push 发布到远端
-```

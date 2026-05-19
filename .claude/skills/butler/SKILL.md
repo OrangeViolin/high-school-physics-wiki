@@ -20,15 +20,15 @@ local/butler/                ← butler 专属扩展（如目录存在）
 从 `local/config.md` 中读取 `MEMEX_ROOT`，然后依次读取：
 
 ```
-$MEMEX_ROOT/skills/SKILL_W0_Butler总则.md       — 角色、不变量、十步闭环、队列架构
-$MEMEX_ROOT/skills/SKILL_W1_Butler探索与队列.md  — 队列选取与发现策略
+$MEMEX_ROOT/skills/SKILL_W0_Butler管家总则.md       — 角色、不变量、十步闭环、队列架构
+$MEMEX_ROOT/skills/SKILL_W1_Butler探索队列.md  — 队列选取与发现策略
 $MEMEX_ROOT/skills/SKILL_W2_Butler基因表达.md    — 基因执行框架（动作目录、WU 计费）
 $MEMEX_ROOT/skills/SKILL_W3_Butler质量标准.md    — 质量评级（stub→premium）
-$MEMEX_ROOT/skills/SKILL_W4_Butler评估与检验.md  — 自评三问、accept/fail/skip
-$MEMEX_ROOT/skills/SKILL_W5_Butler反思与自改.md  — W5 反思触发与自改流程
-$MEMEX_ROOT/skills/SKILL_W6_Butler原文标注规范.md — PN 标注格式
+$MEMEX_ROOT/skills/SKILL_W4_Butler评估检验.md  — 自评三问、accept/fail/skip
+$MEMEX_ROOT/skills/SKILL_W5_Butler反思自改.md  — W5 反思触发与自改流程
+$MEMEX_ROOT/skills/SKILL_W6_Butler标注规范.md — PN 标注格式
 $MEMEX_ROOT/skills/SKILL_W7_引文真实性核验.md    — blockquote 核验
-$MEMEX_ROOT/skills/SKILL_W9_Butler页面图式反思.md — W9 图式反思
+$MEMEX_ROOT/skills/SKILL_W9_Butler图式反思.md — W9 图式反思
 $MEMEX_ROOT/skills/SKILL_W10_Butler内务整理.md   — 内务调度与健康指标
 ```
 

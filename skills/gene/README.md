@@ -802,6 +802,7 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 | [SCN23-entity-type-survey](SCN23-entity-type-survey.md) | 90 | 知识结构摸底：实体类型勘探（新 wiki 类型体系首次推导，输出 type-survey.md） | general | [aima] |
 | [SCN26-entity-insight-generate](SCN26-entity-insight-generate.md) | 30 | 实体关联洞察生成（主动提假设、检索证据，写入 insight_queue.md） | classical-chinese | [shiji-kb] |
 | [SCN27-type-pilot-build](SCN27-type-pilot-build.md) | 80 | 类型 Pilot 选页与建页（Phase 8-A：挑选 15 个候选页，逐页执行 add_page，触发 EVV5） | general | [memex] |
+| [SCN28-wanted-discover](SCN28-wanted-discover.md) | 40 | 红链与高频词条发现：Phase 1 broken wikilink 扫描 + Phase 2 语料频率补充，经 SCN6 质量门后写入 queue.md（SCN1 的具体实现） | general | [all] |
 
 ### STC · 结构分析
 

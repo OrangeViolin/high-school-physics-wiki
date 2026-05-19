@@ -243,6 +243,6 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 
 ## 相关 Skill
 
-- [W1 探索与队列](SKILL_W1_Butler探索与队列.md)
+- [W1 探索队列](SKILL_W1_Butler探索队列.md)
 - [W2 基因](SKILL_W2_Butler基因.md)
 - [W3 质量标准](SKILL_W3_Butler质量标准.md)

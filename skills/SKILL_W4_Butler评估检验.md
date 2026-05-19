@@ -19,13 +19,13 @@ Butler 只允许以下来源的内容进入 wiki：
 
 | 内容类型 | 必须来自 | 验证方法 |
 |---|---|---|
-| 直接引文（引号内文字）| `corpus/人工智能简史3版定.md` 原文 | `corpus_search.py "关键字"` 能命中 |
+| 直接引文（引号内文字）| 语料库原文（路径见 `local/config.md` 中的 `CORPUS_PATH`）| `corpus_search.py "关键字"` 能命中 |
 | 人物/事件事实 | 语料库原文中的对应段落 | 有对应 PN 章节编号 |
 | 分析性结论 | 原文事实的归纳 | 必须有原文依据，不可凭空推测 |
 
 **不允许**的内容来源：
-- ❌ 训练数据中的 AI 历史知识（即使"大概率正确"）
-- ❌ 维基百科等外部来源（除非特别标注且与语料一致）
+- ❌ 训练数据中的背景知识（即使"大概率正确"）
+- ❌ 外部网络来源（除非特别标注且与语料一致）
 - ❌ 无法在语料中找到对应出处的任何断言
 
 验证操作：
@@ -60,11 +60,11 @@ python3 wiki/scripts/butler/check_size_loss.py <slug>
 
 ### Q1：内容准确？
 
-- 写入的每条事实是否可在 `corpus/人工智能简史3版定.md` 中找到对应段落？
-- PN 编号是否通过 `ln2pn.py` 或 `corpus_search.py` 实际验证，而非推测？
-- 没有在原文中出现的"事实"是否已被排除？
+依次执行：
+- **QUO23**（行内 PN 断言核验）：写入的每条事实是否有 PN 支撑，或明确标注"（待考证）"？
+- **QUO24**（PN 引文准确性审计）：PN 编号是否经 `corpus_search.py` 实际验证、指向正确段落，而非推测？
 
-**判断标准**：所有具体陈述（人名、时间、机构、事件）都有 PN 支撑，或明确标注"（待考证）"。
+**判断标准**：QUO23 + QUO24 均通过；没有在原文中出现的"事实"写入页面。
 
 ### Q2：来源可验证？
 
@@ -130,8 +130,15 @@ from wiki.scripts.butler.compute_quality import compute_metrics, grade
 metrics = compute_metrics(text)
 new_grade = grade(metrics)
 old_grade = frontmatter.get('quality', 'stub')
+quality_cap = frontmatter.get('quality_cap')  # 见 W3 零节
 
 GRADE_ORDER = ['stub', 'basic', 'standard', 'featured', 'premium']
+
+# 若设有 quality_cap，升档不超过上限
+if quality_cap and GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(quality_cap):
+    new_grade = quality_cap
+    print(f'[封顶] quality_cap={quality_cap}，维持上限不再升档')
+
 if GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(old_grade):
     print(f'[升档] {old_grade} → {new_grade}，更新 quality 字段')
     # 写回 frontmatter quality 字段
@@ -156,7 +163,7 @@ if GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(old_grade):
 以下任一情况直接记 **fail**，不写入页面：
 
 1. **捏造内容**：写入了语料中未出现的具体人物、时间、地点、事件。
-2. **PN 错误**：PN 编号未经 `ln2pn.py` 验证，或指向错误段落。
+2. **PN 错误**：PN 编号未经 `corpus_search.py` 验证，或指向错误段落。
 3. **破坏现有内容**：Append-Only 原则被违反——删除或覆盖了已有正文节或段落。
 4. **Frontmatter 残缺**：`id`、`type`、`label` 三个必填字段有缺失。
 5. **wikilink 结构损坏**：出现未闭合的 `[[`，或将现有 `[[词条]]` 改写为纯文本。
@@ -166,7 +173,7 @@ if GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(old_grade):
 ```json
 {
   "round": 42,
-  "action": "create-page",
+  "action": "NEW1-create-page",
   "target": "感知机",
   "result": "fail",
   "reason": "PN 005-023 无法在语料中复现",
@@ -181,7 +188,7 @@ if GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(old_grade):
 ```json
 {
   "round": 43,
-  "action": "enrich",
+  "action": "RCH1-enrich-page",
   "target": "感知机",
   "result": "accept",
   "pn_added": ["005-012", "005-023"],
@@ -196,7 +203,7 @@ if GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(old_grade):
 
 ## 相关 Skill
 
-- [W0 总则](SKILL_W0_Butler总则.md)
-- [W1 探索与队列](SKILL_W1_Butler探索与队列.md)
-- [W5 反思与自改](SKILL_W5_Butler反思与自改.md)
-- [W9 页面图式反思](SKILL_W9_Butler页面图式反思.md)
+- [W0 管家总则](SKILL_W0_Butler管家总则.md)
+- [W1 探索队列](SKILL_W1_Butler探索队列.md)
+- [W5 反思自改](SKILL_W5_Butler反思自改.md)
+- [W9 图式反思](SKILL_W9_Butler图式反思.md)

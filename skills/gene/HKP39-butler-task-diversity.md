@@ -78,7 +78,7 @@ for task in priority_queue:
 
 ### 步骤四：更新 W1 技能说明
 
-在 `SKILL_W1_Butler探索与队列.md` 中明确：
+在 `SKILL_W1_Butler探索队列.md` 中明确：
 - 每轮最多连续执行同类型任务 N 次（N=2 推荐）
 - 每轮至少包含 1 个"内务/质检"类任务
 

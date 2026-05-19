@@ -1,11 +1,32 @@
 ---
 name: skill-butler-3
-description: 人工智能简史 Wiki 页面质量标准——五级评级定义、各类型页面图式、质量评估脚本路径
+description: Butler 页面质量标准——五级评级定义、quality_cap 上限字段、各类型页面图式、质量评估脚本路径
 ---
 
 # SKILL W3: 页面质量标准
 
 > 质量等级驱动 Butler 的内容生产优先级。本 skill 定义五级评级、各类型页面的标准结构（图式），以及评估脚本的使用方式。
+
+---
+
+## 零、quality_cap — 质量上限字段
+
+页面 frontmatter 可设置 `quality_cap` 字段，声明该页面的**质量天花板**：
+
+```yaml
+quality_cap: basic   # 原始语料不足，不需要提升到 standard 以上
+```
+
+**Butler 行为**：若页面当前 `quality` 已达到或超过 `quality_cap`，则跳过所有 enrich/RCH/QUO 类任务，不再安排提升。
+
+**适用场景**：
+- 语料中该词条出现次数极少（corpus 命中 ≤ 2 次），无法支撑更高等级内容
+- 次要人物/配角性事件，stub 或 basic 已足够
+- 有意保留为轻量占位页的词条
+
+**不设 quality_cap 时**：Butler 默认目标为 standard，按 W7 质量驱动策略逐步提升。
+
+**可选值**：`stub` / `basic` / `standard` / `featured` / `premium`（缺省 = 无上限）
 
 ---
 
@@ -29,7 +50,13 @@ description: 由弗兰克·罗森布拉特于1957年提出的单层神经网络�
 quality: stub
 ---
 
-<!-- stub：待扩写。语料命中：第5章 L1180 行。 -->
+<!-- stub：待扩写。语料命中：第5章。 -->
+```
+
+若语料不足，可加 `quality_cap` 封顶：
+```yaml
+quality: stub
+quality_cap: basic   # 语料仅 2 处命中，不宜继续扩写
 ```
 
 ---
@@ -120,6 +147,7 @@ born: 1927
 died: 2011
 tags: [人物, 人工智能先驱, 达特茅斯会议]
 quality: standard
+# quality_cap: basic   # 可选：语料不足时设置上限，Butler 不再安排提升任务
 ---
 
 ## 生平简介
@@ -406,7 +434,7 @@ quality: standard
 
 ## 五、质量自评检查清单
 
-Butler 每次 A1/A2/A3 动作后，按此清单自评：
+Butler 每次 NEW1/RCH1/RCH2/QUO 类基因执行后，按此清单自评：
 
 ```
 □ frontmatter 完整（id / type / label / description / tags）
@@ -463,10 +491,10 @@ python3 wiki/scripts/butler/compute_quality.py --allow-downgrade
 **PN 正则**（脚本内，同时匹配全角/半角括号，兼容 zh/en wiki）：
 
 ```python
-RE_PN = re.compile(r'[（(][P0][0-9][0-9]-[0-9]{3}[）)]')
+RE_PN = re.compile(r'[（(]\d{3,4}-\d{3,4}[）)]')
 ```
 
-匹配示例：`（001-023）`、`（P03-004）`、`(001-023)`、`(P03-004)`
+匹配示例：`（001-023）`、`（123-001）`、`（033-1000）`、`(001-023)`
 
 ---
 
@@ -476,19 +504,21 @@ Butler 根据当前质量分布调整工作重心（见 W1 第七节）：
 
 | featured+standard 占比 | 工作重心 |
 |------------------------|---------|
-| < 10% | 深度优先：60% enrich（A2/A3），40% create（A1/C1）|
+| < 10% | 深度优先：60% enrich（RCH1/RCH2），40% create（NEW1/LNK1）|
 | 10%–30% | 均衡：50% enrich，50% create |
 | > 30% | 广度优先：20% enrich，80% create |
 
-**PN 覆盖率**不足时（带PN页面 < 50%），优先插入 B2 任务：
+**选取 enrich 目标时，跳过已达 quality_cap 的页面。**
+
+**PN 覆盖率**不足时（带PN页面 < 50%），优先安排 QUO2-add-pn-citations：
 
 ```bash
 # 检查PN覆盖率
 python3 -c "
 from pathlib import Path
 import re
-pages = list(Path('wiki/public/pages').glob('*.md'))
-pn_re = re.compile(r'[（(][P0]\d\d-\d{3}[）)]')
+pages = list(Path('docs/wiki/pages').glob('*.md'))
+pn_re = re.compile(r'[（(]\d{3,4}-\d{3,4}[）)]')
 has_pn = sum(1 for p in pages if pn_re.search(p.read_text(encoding='utf-8')))
 print(f'PN覆盖率: {has_pn}/{len(pages)} = {has_pn/len(pages)*100:.1f}%')
 "
@@ -498,6 +528,6 @@ print(f'PN覆盖率: {has_pn}/{len(pages)} = {has_pn/len(pages)*100:.1f}%')
 
 ## 相关 Skill
 
-- [W0 总则](SKILL_W0_Butler总则.md)
+- [W0 管家总则](SKILL_W0_Butler管家总则.md)
 - [W2 基因](SKILL_W2_Butler基因.md)
-- [W1 探索与队列](SKILL_W1_Butler探索与队列.md)
+- [W1 探索队列](SKILL_W1_Butler探索队列.md)

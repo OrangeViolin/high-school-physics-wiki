@@ -53,15 +53,15 @@ skills/
 │   └── local/
 │       ├── README.md
 │       └── config.md       # 本项目路径与实例配置（需手动填写）
-├── SKILL_W0_Butler总则.md
-├── SKILL_W1_Butler探索与队列.md
+├── SKILL_W0_Butler管家总则.md
+├── SKILL_W1_Butler探索队列.md
 ├── SKILL_W2_Butler基因表达.md
 ├── SKILL_W3_Butler质量标准.md
-├── SKILL_W4_Butler评估与检验.md
-├── SKILL_W5_Butler反思与自改.md
-├── SKILL_W6_Butler原文标注规范.md
-├── SKILL_W7_引文真实性核验.md
-├── SKILL_W9_Butler页面图式反思.md
+├── SKILL_W4_Butler评估检验.md
+├── SKILL_W5_Butler反思自改.md
+├── SKILL_W6_Butler标注规范.md
+├── SKILL_W7_Butler幻觉控制.md
+├── SKILL_W9_Butler图式反思.md
 └── SKILL_W10_Butler内务整理.md
 ```
 
