@@ -22,3 +22,26 @@
 **规范预检**: OK — 修改 BIOS.spec.md，路径/格式符合项目规范。
 **安全预检**: OK — 无安全风险。
 **GitHub issue**: https://github.com/baojie/memex/issues/104
+
+---
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 语料处理流水线章节新增 doc_final.md 终稿约定 | ✅ | 在 Phase 4-D-final 节新增，含 cp 命令、唯一承诺语义、中间文件保留说明 |
+| 2 | Phase 3-A 加入 doc_final.md 前置检查 | ✅ | 不存在则停止 Phase 3，先完成流水线 |
+
+**Commits**:
+- `7b5f3b30ae093f62ccafc9f32a6742ce6f41bb21`: implement RFC-investor-0009: BIOS.spec 补充语料终稿命名约定
+
+---
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
