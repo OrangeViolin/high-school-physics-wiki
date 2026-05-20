@@ -10,7 +10,7 @@ import { CORE_FEATURED, PREFACE_IDS, APPENDIX_IDS, HOME_SECTIONS, SKIP_TYPES } f
 
 const QUALITY_RANK = { premium: 1000, featured: 500, standard: 100, basic: 10, stub: 0 };
 
-export function init(core) {
+function init(core) {
   core.renderHome = renderHome;
   core.buildHeroHtml ??= () => '';
   core.startHeroAnimation ??= () => {};
@@ -18,6 +18,8 @@ export function init(core) {
   core.bindHomeSearch ??= () => {};
   log('home-plugin loaded');
 }
+
+export default { init };
 
 // ── renderHome ────────────────────────────────────────────────────────────────
 
