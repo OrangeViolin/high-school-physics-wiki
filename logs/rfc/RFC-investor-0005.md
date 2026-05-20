@@ -22,3 +22,39 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/97
+
+---
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**（按 Evaluation Note 调整方向执行）：
+
+| # | RFC 要求（调整后） | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | investor/wiki-daemon.sh: (( i++ )) → i=$(( i + 1 )) | ✅ | commit be54a68 |
+| 2 | aima/wiki-daemon.sh: 同上 | ✅ | commit 700347f |
+| 3 | tongjian/wiki/wiki-daemon.sh: 同上 | ✅ | commit 13c00af |
+| 4 | ai-history/wiki/wiki-daemon.sh: 同上 | ✅ | commit 3a04e16e |
+| 5 | shiji-kb/wiki/wiki-daemon.sh: 同上 | ✅ | commit d88dec6b |
+| 6 | honglou/wiki/wiki-daemon.sh: 同上 | ✅ | commit c5e9a3ba |
+| 7 | three-body/wiki/wiki-daemon.sh: 同上 | ✅ | commit a68de30 |
+| 8 | memex/wiki-daemon.sh.example: 同上 | ✅ | commit 26d201d |
+
+**Commits**:
+- `26d201d`: memex 模板 + 日志
+- `be54a68`: investor
+- `700347f`: aima
+- `13c00af`: tongjian
+- `3a04e16e`: ai-history
+- `d88dec6b`: shiji-kb
+- `c5e9a3ba`: honglou
+- `a68de30`: three-body
+
+---
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无（所有 8 处均按 Evaluation Note 调整方向忠实实施）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
