@@ -119,6 +119,10 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 ```
 启动
   │
+  ├─Step 0  Session 检测（check_work.py --instance NAME）
+  │           stop-<id>.flag 存在 → exit，本轮跳过（不领锁）
+  │           否则 → 继续
+  │
   ├─Step 1  读状态（round_counter, queue.md, actions.jsonl tail）
   │
   ├─Step 2  W5 检查（若距上次 W5 > 50 轮 → 立即执行 W5）
@@ -133,7 +137,7 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
   ├─Step 4  队列选取（W1）
   │           queue.md P1 → 最高优先
   │           queue.md P2/P3
-  │           所有空 → empty_fallback（本文第七节）
+  │           所有空 → idle → stop_session.py → 本 session 停止
   │
   ├─Step 5  候选准备（corpus_search.py 验证，在领锁之前完成）
   │
@@ -194,6 +198,9 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 | 每 29 轮 | `round % 29 == 0` | W5 强制反思（含 SCN1-discover + HKP62-housekeeping-scan） | 120 |
 | 每 37 轮 | `round % 37 == 0` | SCN24 coverage-scan（16章覆盖扫描） | 100 |
 | 每 37 轮偏 | `round % 37 == 19` | QLT4 stub-triage（存根优先排序） | 50 |
+
+**注**：`round % N` 以实际有效轮次递增为前提。空闲时 butler 写入 stop flag 后不再领锁，
+计数器不递增，周期任务相应暂停，队列有新工作时由新 session 恢复。
 
 ---
 
