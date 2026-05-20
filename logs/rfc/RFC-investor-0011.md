@@ -22,3 +22,28 @@
 **规范预检**: OK — 修改 skills/gene/PRE6-corpus-linebreak-repair.md（RFC target 路径有笔误，实际路径已确认）。
 **安全预检**: OK — 无安全风险。
 **GitHub issue**: https://github.com/baojie/memex/issues/106
+
+---
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | is_table_boundary_truncation() 有条件检测 | ✅ | 末字符判断逻辑完整，HIGH/MED/LOW 分类 |
+| 2 | 迭代清理循环（最多3轮） | ✅ | shift_fragment() 调用，条件满足即终止 |
+| 3 | 可选 doc.json 页码置信度增强 | ✅ | 标注为可选，说明页码差判断逻辑 |
+| 4 | 报告分层输出格式 | ✅ | HIGH/MED/LOW 三层展示 |
+
+**Commits**:
+- `a0fbd671634ff285bdaf53fe1be493562c4a1f03`: implement RFC-investor-0011: PRE6 表格边界截断检测与二段式修复
+
+---
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
