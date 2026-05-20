@@ -144,7 +144,7 @@ function renderBookStrip(pages) {
   return `<div class="book-card"><div class="bc-body"><div class="bc-chapters">${prefaceHtml}${chapListHtml}${appendixHtml}</div></div></div>`;
 }
 
-function chipLabel(label, max = 5) {
+function chipLabel(label, max = 10) {
   return label.length > max ? label.slice(0, max) + '…' : label;
 }
 
