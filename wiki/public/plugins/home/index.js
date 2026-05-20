@@ -141,7 +141,7 @@ function renderBookStrip(pages) {
     `<a class="bc-chap bc-chap--app" href="#${encodeURIComponent(id)}" title="${escapeHtml(pages[id].label || id)}">${escapeHtml(chipLabel(pages[id].label || id))}</a>`
   ).join('');
 
-  return `<div class="book-strip">${prefaceHtml}${chapListHtml}${appendixHtml}</div>`;
+  return `<div class="book-card"><div class="bc-body"><div class="bc-chapters">${prefaceHtml}${chapListHtml}${appendixHtml}</div></div></div>`;
 }
 
 function chipLabel(label, max = 5) {
