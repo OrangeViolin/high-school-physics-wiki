@@ -22,3 +22,27 @@
 **规范预检**: OK — 修改 skills/gene/COR10-ocr-character-repair.md，路径/命名符合规范。
 **安全预检**: OK — 无配置文件、无密钥处理。
 **GitHub issue**: https://github.com/baojie/memex/issues/103
+
+---
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 修复原则节追加原则 6/7/8 | ✅ | 原文忠实性优先/不确定必查原始图/表格数据保守处理 |
+| 2 | 前置条件节补充语料类型区分 | ✅ | 扫描版/searchable PDF 核实路径说明 |
+| 3 | 步骤六前新增结构化反思提示词 | ✅ | 含抽象规律提炼要求和跨项目视角 |
+
+**Commits**:
+- `3f69521a93d883719c8a6e89334f8d185c242e86`: implement RFC-investor-0008: COR10 补充操作原则与反思提示词
+
+---
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
