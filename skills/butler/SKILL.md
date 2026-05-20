@@ -86,7 +86,7 @@ for SLUG in <全部候选>:
    — 每段 prose 最多 1 个 `——` 且不超过 200 字，违规会被 edit_page.py 硬拦截（退出码 7/8）
 
 for each SLUG:
-    执行（动作定义见 `skills/gene/<action>.md`）→ W4 评估 → accept/fail/skip
+    执行（动作定义见 `cat "$(bash wiki/scripts/gene_lookup.sh <action>)"`）→ W4 评估 → accept/fail/skip
     accept → git add site/wiki/pages/SLUG.md
     consec_fail ≥ 3 → 退出循环
     total_wu ≥ 1000 → 退出循环

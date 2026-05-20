@@ -27,11 +27,11 @@ description: Wiki 内务整理调度框架——内务任务优先级、触发�
 # 查看所有内务动作（HKP 保留动作 + 已重分类动作）
 ls skills/gene/HKP*.md 2>/dev/null | sort -V
 
-# 查看某任务的完整定义
-cat skills/gene/LNK2-fix-links.md
+# 读取某任务的完整定义（必须通过 gene_lookup.sh，勿直接 cat）
+cat "$(bash wiki/scripts/gene_lookup.sh LNK2-fix-links)"
 
 # 查看本项目专属设定
-cat skills/gene/local/HKP62-housekeeping-scan.md 2>/dev/null
+cat "$(bash wiki/scripts/gene_lookup.sh HKP62-housekeeping-scan)" 2>/dev/null
 ```
 
 当前内务动作覆盖 HKP13/HKP14/HKP20/HKP22/HKP31/HKP35/HKP40 + RCH8 等，按功能分类如下（完整定义见各动作文件，新增基因自动纳入）：

@@ -32,20 +32,29 @@ EOF
 
 ## 动作目录（运行时查找）
 
-**执行动作前，按优先级查找基因定义（后者覆盖前者）：**
+**执行动作前，必须通过 `gene_lookup.sh` 查找基因文件路径：**
 
 ```bash
-# 优先级 1：共享基因库（$MEMEX_ROOT/skills/gene/）
-ls skills/gene/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
+# 获取基因文件路径（自动按优先级查找）
+bash wiki/scripts/gene_lookup.sh <GENE-ID>
 
-# 优先级 2：本 wiki 对共享基因的覆盖（$MEMEX_ROOT/skills/gene/local/）
-cat skills/gene/local/NEW1-create-page.md 2>/dev/null
-
-# 优先级 3（最高）：本 wiki 独有的扩展基因（local/gene/，不在共享库中）
-ls local/gene/*.md 2>/dev/null
+# 示例：读取基因内容
+cat "$(bash wiki/scripts/gene_lookup.sh NEW1-create-page)"
 ```
 
-**读取某动作时，按优先级 3→2→1 查找，取第一个命中的文件。**
+优先级（高→低）：`local/gene/` > `skills/gene/local/` > `skills/gene/`
+
+> **禁止直接 `cat skills/gene/<ID>.md`**——会绕过本 wiki 在 `local/gene/` 或 `skills/gene/local/` 中定义的覆盖基因。
+
+若需列出所有可用基因（仅查阅用途）：
+
+```bash
+# 查看共享基因库
+ls skills/gene/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
+
+# 查看本 wiki 扩展/覆盖基因
+ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
+```
 
 **前缀含义**：
 

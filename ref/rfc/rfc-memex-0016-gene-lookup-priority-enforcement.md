@@ -1,6 +1,6 @@
 # RFC-memex-0016: gene-lookup 优先级强制执行
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-20
 - **Issue**: https://github.com/baojie/memex/issues/101
 - **Source wiki**: memex
