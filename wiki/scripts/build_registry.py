@@ -258,6 +258,21 @@ def main():
     write_json(out, registry)
     print(f"[ok] {len(registry['pages'])} pages → {out}")
 
+    # lint：chapter_map.json 键与 pn_prefix 一致性检查
+    chapter_map_path = out.parent / "chapter_map.json"
+    if chapter_map_path.exists():
+        import json as _json
+        chapter_map = _json.loads(chapter_map_path.read_text(encoding="utf-8"))
+        pages_pn = {e["pn_prefix"] for e in registry["pages"].values() if e.get("pn_prefix")}
+        map_keys = set(chapter_map.keys())
+        extra = map_keys - pages_pn
+        missing = pages_pn - map_keys
+        if extra or missing:
+            if extra:
+                print(f"[warn] chapter_map 多余键（无对应 pn_prefix 页面）: {sorted(extra)}", file=sys.stderr)
+            if missing:
+                print(f"[warn] chapter_map 缺失键（有 pn_prefix 页面未映射）: {sorted(missing)}", file=sys.stderr)
+
     # ── lite 输出 ──
     lite_path = Path(args.out_lite) if args.out_lite else out.with_name("pages.lite.json")
     lite_registry = {
