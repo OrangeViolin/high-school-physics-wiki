@@ -1,6 +1,6 @@
 # RFC-memex-0016: gene-lookup 优先级强制执行
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-20
 - **Issue**: https://github.com/baojie/memex/issues/101
 - **Source wiki**: memex
@@ -96,3 +96,10 @@ cat "$(bash wiki/scripts/gene_lookup.sh NEW1-create-page)"
 2. 修改 W0，加入铁律
 3. 修改 W2，替换示例片段
 4. （可选）扫描 W10、butler/SKILL.md 中的直接 `cat skills/gene/` 调用并替换
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-20
+**Commits**:
+- baojie/memex@6daab0739be6be453af69374df84e682a1004b22: implement RFC-memex-0016: gene-lookup 优先级强制执行

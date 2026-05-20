@@ -22,3 +22,24 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/101
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 `wiki/scripts/gene_lookup.sh` | ✅ | 三级查找逻辑，返回路径，测试通过 |
+| 2 | W0 加入铁律 | ✅ | 严禁行为表第 7 条 |
+| 3 | W2 示例片段替换 | ✅ | 旧三段 ls/cat 替换为 gene_lookup.sh 调用 |
+| 4 | W10、butler/SKILL.md 替换 | ✅ | 可选项也一并完成 |
+
+**Commits**:
+- `6daab07`: implement RFC-memex-0016: gene-lookup 优先级强制执行
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
