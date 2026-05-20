@@ -7,6 +7,30 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-20
+
+- `fix` home 修复插件缺少 `default.init` 时的控制台报警；替换未定义的 `log()` 为 `console.log`
+- `fix` footnote 补充遗漏的 markdown-it-footnote UMD 文件
+- `fix` server 可选资源缺失时返回空内容（`{}`）而非 404
+- `fix` html 抑制浏览器自动请求 `favicon.ico`
+- `fix` daemon 修复 `_stop` 中 `set -e + (( i++ ))` 导致 `restart` 失效
+- `fix` scripts 防止 `build_fts_index.py` 路径重复拼接 bug 再现
+- `fix` semantic-block 修复 `PH_PARA_RE` 跨段落吞内容 bug
+- `fix` i18n 全插件硬编码中文清零
+- `fix` gitignore 补充 `logs/wiki-server.log` 忽略规则
+- `refactor` scripts `discover_wanted.py` 简化 + `publish.sh` 路径修正
+- `refactor` gene CHK5/CHK6 职责重划 + CHK5 改名为 `genome-compliance`，确立"基因组"术语
+- `refactor` skills W0 全面合规更新；W skill 重构——CHK5 对齐、改名、新基因；CHK5 新增内容时效检查（S 组）
+- `feat` gene 新增 ADM4-commit 定期提交基因，并在 butler 各处声明豁免
+- `feat` gene RFC-aima-0071：新增 `wiki/session-init.md`，aima CLAUDE.md 加 edit rule
+- `chore` gitignore 模板（`.gitignore.example`）显式添加 `logs/wiki-server.log`
+- `docs` BIOS Phase 1-C 补充 `build_fts_index.py` 参数约定差异说明
+- `docs` BIOS Phase 2-C 补充 hero-cosmos 强约束 + Phase 0/1 提交检查点
+- `docs` BIOS corpus 默认纳入版本控制，禁止初始化时自动写入 gitignore 排除规则
+- `docs` BIOS 更新 `publish.sh` 路径约定与 `skill_commit` 配置步骤
+- `docs` rfc README 增加 wiki agent 提交 RFC 的操作指南
+- `skill` rfc-process 处理 RFC-investor-0005（faithful）、RFC-investor-0006（defer，目标文件有误）、RFC-tongjian-0003（implement Butler 总则 + ADM 日志）、RFC-aima-0069/0070/0071
+
 ## 2026-05-19
 
 - `refactor` pn PN 正则定义集中化，corpus_search 通用化改造，支持 NNNN-PPPP 格式
