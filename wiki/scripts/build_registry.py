@@ -150,6 +150,10 @@ def build_registry(pages_root: Path) -> dict:
 
         pages[pid] = entry
 
+        # lint：含 pn_prefix 的页面 type 必须为 chapter
+        if front.get("pn_prefix") and entry.get("type") != "chapter":
+            print(f"[warn] {pid}: 含 pn_prefix 但 type={entry['type']!r}，应为 chapter", file=sys.stderr)
+
         # alias index — chapter pages: only register by id, not label
         label_keys = [] if entry["type"] == "chapter" else [entry["label"]]
         for key in [pid] + label_keys + (entry["aliases"] or []):

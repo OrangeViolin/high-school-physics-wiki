@@ -550,6 +550,13 @@ description: One-line description
 
 > **目标**：Phase 3 结束后，`corpus/raw/<project>/doc_final.md` 存在且内容已通过质检，可作为 Phase 4 章节导入的唯一输入。
 > 本 Phase 所有语料处理步骤必须全部完成，才能进入 Phase 4。
+>
+> **⚠️ corpus/ 写入授权**：Phase 3 是唯一允许向 `corpus/` 写入内容的阶段。
+> epub 转换产物、校对中间文件、终稿 `doc_final.md` 均存放于 `corpus/raw/<project>/`。
+> Phase 3 完成后，`corpus/` 恢复只读——后续阶段（Phase 4 起）禁止修改语料文件。
+>
+> **提交规则**：3-B / 3-C / 3-E 各自结束时提交一次，**只 `git add corpus/`**。
+> Phase 3 过程中各基因（PRE/LNT 等）产生的其他变更由各基因自行提交，不在这三个节点合并。
 
 ---
 
@@ -647,8 +654,11 @@ description: One-line description
   - 数字版 PDF / epub：公式配对 + 标题层级 + 格式问题；跳过形近字和残留物扫描
 - [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/gene/PRE6-corpus-linebreak-repair.md)）：扫描三类错误分段（括号内英文名跨段、行尾逗号分段、跨页假分段），批量脚本修复 + 合并后英文边界检查；epub 来源通常跳过
 
-- [ ] 修复完成后 commit，再进入 4-D
-
+- [ ] **提交文本质检结果**：
+  ```bash
+  git add corpus/
+  bash wiki/scripts/skill_commit.sh "corpus: 3-C 文本质检完成"
+  ```
 
 ### 3-D Pre-PN Lint 检查
 
@@ -682,7 +692,11 @@ description: One-line description
   cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
   ```
 - [ ] 确认 `doc_final.md` 存在且内容完整
-
+- [ ] **提交语料终稿**：
+  ```bash
+  git add corpus/
+  bash wiki/scripts/skill_commit.sh "corpus: 3-E 语料终稿 doc_final.md"
+  ```
 
 ---
 
@@ -711,6 +725,11 @@ description: One-line description
     ```
   - **不插入 PN**，保留原文结构
   - 运行后更新 `docs/wiki/pages.json` + `pages.lite.json`
+
+  > ⚠️ **所有从语料切分的页面均使用 `type: chapter`**，包括前言、序言、目录、导言、后记、附录、参考文献、索引等任何位置的原文内容页。
+  > `type: overview` 仅用于 wiki 编辑者手工创建的综述/导引页，绝不用于书籍原文内容页。
+  > 违反此规则将导致 PN 显示、章节导航、book card 渲染异常。
+
 - [ ] 执行脚本，确认所有章节页面生成
 
 **epub 来源 wiki 的 post-import 规范化流水线（顺序固定）：**
@@ -937,8 +956,12 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - [ ] 在 wiki BIOS.md Phase 4-B 中确认本书选用的可选属性
 - [ ] 编写（或调用）批量更新脚本，按 `ref/chapter-order.md` 的 NNN 映射逐页更新 frontmatter
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
-- [ ] commit 更新后的章节页面
-- [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`（pn-citation 插件相对 wiki 根目录加载，路径必须在此处）
+- [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`
+- [ ] **提交章节 frontmatter 更新**：
+  ```bash
+  git add docs/wiki/pages/ ref/chapter-order.md data/
+  bash wiki/scripts/skill_commit.sh "feat: Phase 5-B 章节 NNN/pn_prefix 写入"
+  ```（pn-citation 插件相对 wiki 根目录加载，路径必须在此处）
 
 
 ### 5-C 按次序逐章赋号
@@ -1025,8 +1048,11 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 ### 5-E 验证与提交
 
 - [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
-- [ ] commit 所有章节页面
-
+- [ ] **提交全量 PN 标注结果**：
+  ```bash
+  git add docs/wiki/pages/ docs/wiki/pages.json docs/wiki/pages.lite.json
+  bash wiki/scripts/skill_commit.sh "feat: Phase 5 全书 PN 段落编号完成"
+  ```
 
 ### 5-F PN 检索源构建
 
