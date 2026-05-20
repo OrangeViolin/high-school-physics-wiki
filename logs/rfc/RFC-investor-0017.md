@@ -35,7 +35,7 @@
 | 3 | 测试文件更新 | N/A | `test_add_page.py` 不存在，跳过 |
 
 **Commits**:
-- TBD（待 commit 后填入）
+- `01f0151`: fix(add_page): 使用 page_bucket() 替代 slug[:2] 计算分桶目录
 
 ---
 
