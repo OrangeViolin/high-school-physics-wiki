@@ -20,4 +20,5 @@ wiki/public/recent.*.jsonl
 
 # Logs
 wiki/logs/
+logs/wiki-server.log
 
