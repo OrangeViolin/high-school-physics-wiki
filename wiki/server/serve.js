@@ -50,6 +50,26 @@ function resolveArgs() {
   return { root, port, fallback };
 }
 
+// 对"可选资源"路径返回空内容，避免浏览器控制台产生红色 404
+const OPTIONAL_CONFIG_RE = /^\/local\/config\/[^/]+\.config\.js$/;
+const OPTIONAL_DATA_RE   = /^(\/data\/[^/]+\.json|\/kb\.json)$/;
+const EMPTY_MODULE = 'export default {};\n';
+const EMPTY_JSON   = '{}\n';
+
+function serveOptional(urlPath, res) {
+  if (OPTIONAL_CONFIG_RE.test(urlPath)) {
+    res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(EMPTY_MODULE);
+    return true;
+  }
+  if (OPTIONAL_DATA_RE.test(urlPath)) {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(EMPTY_JSON);
+    return true;
+  }
+  return false;
+}
+
 function serveFile(filePath, urlPath, res) {
   let final = filePath;
   const ext  = path.extname(final).toLowerCase();
@@ -93,10 +113,12 @@ function makeHandler(root, fallback) {
             console.log(`  GET ${urlPath} → fallback`);
             return serveFile(final, urlPath, res);
           }
+          if (serveOptional(urlPath, res)) return;
           res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
           res.end(`404 Not Found: ${urlPath}`);
         });
       } else {
+        if (serveOptional(urlPath, res)) return;
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end(`404 Not Found: ${urlPath}`);
       }
