@@ -162,7 +162,7 @@
   bash wiki/scripts/skill_commit.sh "chore: Phase 0 初始化基础结构"
   ```
   > 提交范围：Phase 0-B 建立的所有目录与文件，以及 0-C 生成的安全配置。
-  > corpus/ 原始语料不提交（已在 .gitignore 排除）。
+  > corpus/ 目录此时通常为空，无需特殊处理；语料文件在 Phase 3 导入后默认纳入版本控制。
 
 ---
 
@@ -521,16 +521,19 @@ description: One-line description
 
 ### 2-D 验证
 
-**本地验证：**
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
 - [ ] 确认页面正常渲染（空 Wiki，无报错）
 - [ ] 点击 topnav「关于/About」，确认 About 页面正常显示
 - [ ] 打开浏览器开发者工具 → Network，确认无非预期 404（`*.config.js` 的 404 正常，可忽略）
 
-**提交内容（线上部署前必做）：**
-- [ ] 确认 `docs/wiki/pages.json` 和 `pages.lite.json` 已包含所有页面
-- [ ] commit 并 push `docs/wiki/` 目录（含 pages.json、pages.lite.json、pages/、local/、index.html）
-- [ ] 等待 Cloudflare Pages 部署完成，访问线上 URL 验证 About 页面可正常打开
+### 2-E Wiki 配置提交
+
+- [ ] 提交 Phase 2 建立的所有配置文件：
+  ```bash
+  git add docs/wiki/local/ docs/wiki/pages/ docs/wiki/pages.json docs/wiki/pages.lite.json
+  bash wiki/scripts/skill_commit.sh "chore: Phase 2 Wiki 配置与 About 页"
+  ```
+  > 提交范围：`local/` 下所有 JS 配置文件、`pages/About.md`、注册表 `pages.json` / `pages.lite.json`。
 
 ---
 
@@ -542,13 +545,67 @@ description: One-line description
 
 ### 3-A 确认语料结构
 
-- [ ] 查看 `corpus/raw/` 下的文件组织方式（单文件 or 按章拆分目录）
-- [ ] 确认导入范围：原文有内容的文件全部导入，无例外。
+- [ ] 列出 `corpus/raw/` 下所有文件：
+  ```bash
+  find corpus/raw -type f | sort
+  ```
+- [ ] **⚠️ 停下来问用户**：将文件列表展示给用户，询问：
+  - 哪个文件是正式导入的起点（主语料文件）？
+  - 是否有需要排除的文件（草稿、备份、临时文件等）？
+  - 如有多个文件，导入顺序或分组方式是什么？
+
+  > 不要假设。即使只有一个文件，也要确认它是正确的版本。
+
+- [ ] 确认导入范围（用户确认后记录）：
   - 正文章节（type=chapter，带 `chapter:` 编号）
   - 前言 / 序言、封面、目录、索引（type=chapter，无章节编号）
   - 附录、参考文献（type=chapter）
   - **原则**：宁多勿少，保留原书完整结构
 - [ ] 确认页面 ID 命名规则（如 `ch01-introduction`、`Preface`、`Appendix-A`、`Bibliography`）
+
+### 3-A2 epub 转换与校验（epub 来源专属，其他来源跳过）
+
+> 仅当用户在 3-A 选择了 epub 作为主语料时执行本节。PDF/已转换 MD 来源直接跳到 3-B。
+
+- [ ] **epub → MD 转换**：
+  ```bash
+  # 推荐用 pandoc，保留结构
+  pandoc -f epub -t markdown --wrap=none \
+    --extract-media=corpus/raw/images \
+    -o corpus/raw/book.md \
+    "corpus/raw/<book>.epub"
+  ```
+  或使用项目已有的转换工具（如有）。
+
+- [ ] **转换结果初步检查**：
+  - 文件大小合理（与 epub 正文体量匹配，非空非截断）
+  - 章节标题可识别（`grep -n "^#" corpus/raw/book.md | head -40`）
+  - 图片已提取到 `corpus/raw/images/`（如有图片）
+  - 无明显乱码或编码错误（中文字符正常显示）
+
+- [ ] **章节完整性核对**：
+  - 对照原书目录，逐一确认所有章节标题均出现
+  - 检查有无章节缺失、重复、顺序错误
+  - 记录异常章节（边界模糊、标题缺失等）需人工处理的位置
+
+- [ ] **内容抽样质检**：
+  - 随机抽取 3–5 个章节，对照原书核查正文是否完整
+  - 检查脚注、引用格式是否保留
+  - 检查表格是否破损（grid table 常见问题）
+  - 检查图注是否与图片对应
+
+- [ ] **⚠️ 停下来，将检查结果展示给用户，等待用户确认**：
+  - 说明发现的问题（章节缺失、乱码、格式异常等）
+  - 询问：是否接受当前转换质量，继续导入？
+  - 若有问题：讨论修复方案，修复后重新检查，再次确认
+  - **用户明确确认后才能继续**
+
+- [ ] **提交初步 MD 稿**（目标：锁定转换基线，后续处理有据可查）：
+  ```bash
+  git add corpus/raw/
+  bash wiki/scripts/skill_commit.sh "corpus: epub 转换初步 MD 稿"
+  ```
+  > corpus/ 原始语料默认纳入版本控制。如有版权顾虑需排除，由用户在 .gitignore 中手动添加规则，BIOS 不自动忽略。
 
 ### 3-B 编写章节导入脚本
 

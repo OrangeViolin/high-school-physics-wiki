@@ -21,6 +21,3 @@ wiki/public/recent.*.jsonl
 # Logs
 wiki/logs/
 
-# Corpus (usually not committed due to copyright)
-corpus/raw/*.txt
-corpus/raw/*.pdf
