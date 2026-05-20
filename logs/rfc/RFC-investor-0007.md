@@ -22,3 +22,25 @@
 **规范预检**: OK — 路径符合 skills/gene/ 约定，命名遵循 COR 系列规范，与现有基因不重叠。
 **安全预检**: OK — 无配置文件、无密钥处理、不引入执行权限。
 **GitHub issue**: https://github.com/baojie/memex/issues/102
+
+---
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 `skills/gene/COR10-ocr-character-repair.md`，含 6 条检测原则、强制运行日志格式、RFC 回馈机制 | ✅ | 按 RFC Proposed change 完整实施 |
+
+**Commits**:
+- `bf29861d46d343d95df300df25a8ba3163be12ae`: implement RFC-investor-0007: 新建 COR10 基因——中文 OCR 错字修复
+
+---
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
