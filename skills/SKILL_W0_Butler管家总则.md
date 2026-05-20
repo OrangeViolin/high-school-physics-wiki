@@ -119,7 +119,11 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 ```
 启动
   │
-  ├─Step 0  Session 检测（check_work.py --instance NAME）
+  ├─Step 0  Session 初始化（每次启动执行一次，不在循环内）
+  │           export BUTLER_SESSION_ID=$(date +%s)
+  │           同名多实例各持独立 ID，stop flag 互不干扰
+  │
+  ├─Step 0.5 Session 检测（check_work.py --instance NAME --session-id $BUTLER_SESSION_ID）
   │           stop-<id>.flag 存在 → exit，本轮跳过（不领锁）
   │           否则 → 继续
   │
