@@ -171,6 +171,68 @@ PRE6（断行修复）→ PRE7（PN段落编号全量标注）
 导致后续引用时 PN 指向的是半截句子。
 ```
 
+## 表格边界截断（第四类）
+
+扫描版 PDF 分页恰好落在表格之前时，句子被切断：句子前半残留在前表段末尾，句子后半漂移到表格之后的后表段开头。此类截断不属于上表三类，需单独处理。
+
+### 有条件检测（替代整体跳过）
+
+旧逻辑对"下段为表格"整体跳过，会遗漏大量真截断。改为按前表段末字符判断：
+
+```python
+def is_table_boundary_truncation(pre_line: str, next_line: str) -> bool:
+    """下段为表格时，根据前表段末字符判断是否截断"""
+    if not (next_line.startswith('表') or next_line.startswith('|')):
+        return False
+    last_char = pre_line.rstrip()[-1] if pre_line.rstrip() else ''
+    # 以句末标点结尾 → 正常引导表格，不截断
+    if last_char in '。？！：…"\'）)』」':
+        return False
+    # 以汉字、逗号、连接词结尾 → 高置信截断
+    return True
+```
+
+**结果分类**：
+
+| 置信度 | 条件 |
+|--------|------|
+| `HIGH` | 跨页（doc.json 验证前后段来自相邻页）且末无句末标点 |
+| `MED`  | 末无句末标点但未验证跨页 |
+| `LOW`  | 行短或其他不确定情况 |
+
+### 迭代清理：修复后对前表段重新检测
+
+片段的"开头连接词"可能残留在前表段末尾，需迭代检测直到满足条件（最多3轮防止死循环）：
+
+```python
+for _ in range(3):
+    if not is_table_boundary_truncation(pre_line, table_line):
+        break
+    # 将前表段末悬挂片段移到后表段开头
+    pre_line, post_line = shift_fragment(pre_line, post_line)
+```
+
+### 可选增强：doc.json 页码置信度
+
+若 wiki 提供了 `doc.json`，可查询前表段末文字块与后表段首文字块的页码差：
+- 页码差 = 1 → 跨页截断，置信度升为 `HIGH`
+- 页码差 > 1 或 = 0 → 保持 `MED`
+
+### 报告分层输出
+
+PRE6 生成的"待人工审阅"列表按置信度分层展示：
+
+```
+## 待人工审阅（HIGH，共 N 处）—— 强烈建议处理
+...
+## 待人工审阅（MED，共 N 处）
+...
+## 待人工审阅（LOW，共 N 处）—— 可暂跳过
+...
+```
+
+---
+
 ## WU 说明
 
 15 WU / 章（识别扫描 5 WU + 手工验证边界案例 5 WU + 双向同步写入 5 WU）。各 wiki 章节数不同，总 WU 按实际章节数计算。
