@@ -221,6 +221,140 @@ grep -nP '[一-鿿]{2,}[…\.]{2,}\s*\d+$' docs/wiki/pages/*.md
 - 无法确认的修改需人工二次审核
 ```
 
+## OCR 字符检测规则（扫描版 PDF 专项）
+
+以下规则仅适用于扫描版 PDF 语料，执行前确认 `BIOS.md` 4-C 节语料类型。
+
+### 英文单词粘连检测
+
+```python
+import re
+
+def detect_english_merge(text: str) -> list[tuple[int, str]]:
+    """
+    检测 CamelCase 式英文单词粘连（如 NationalGeneral → National General）
+    注意：[a-z][A-Z] 模式对专有名词、缩写存在误判，建议按项目验证后使用。
+    """
+    issues = []
+    # 连续英文序列中出现小写接大写（排除行首、数字后、已知缩写）
+    for m in re.finditer(r'\b([A-Za-z]{2,})([A-Z][a-z])', text):
+        span_start = m.start()
+        issues.append((span_start, m.group()))
+    return issues
+
+def detect_improper_hyphen(text: str) -> list[tuple[int, str]]:
+    """
+    检测词中不当连字符（如 In-dustries → Industries）
+    模式：大写开头-小写段-小写接大写，如 In-dustries
+    建议人工逐一确认，连字符可能是合法复合词。
+    """
+    issues = []
+    for m in re.finditer(r'[A-Z][a-z]+-[a-z]+[A-Z]?[a-z]*', text):
+        issues.append((m.start(), m.group()))
+    return issues
+```
+
+### 表格行首引号（OCR 误识注释字母）
+
+表格下方注释行（如 `a 数据来源：...`）中，OCR 常将行首字母 `a` 误识为引号 `"` 或 `"`。
+
+```python
+def detect_table_quote_annotation(paragraphs: list[str]) -> list[tuple[int, str]]:
+    """
+    检测表格后紧跟的行首引号（应为注释字母 a/b/c）
+    触发条件：前段是表格（含 | 或 表X-Y 标题），当前行以引号开头
+    """
+    issues = []
+    for i, para in enumerate(paragraphs):
+        if i == 0:
+            continue
+        prev = paragraphs[i - 1]
+        is_after_table = '|' in prev or re.match(r'^表\d', prev.strip())
+        if is_after_table and re.match(r'^["""“”]', para.strip()):
+            issues.append((i, para[:30]))
+    return issues
+```
+
+**修复方式**：将行首引号替换为 `a `（第一个注释标记），后续 `b `、`c ` 依序保持不变。
+
+### 表格标题编号后缺空格
+
+```python
+def detect_table_title_missing_space(text: str) -> list[tuple[int, str]]:
+    """
+    检测如 '表17-1LTV公司' 应为 '表17-1 LTV公司' 的缺空格情况
+    """
+    issues = []
+    for m in re.finditer(r'^表\d[\d\-]*(?:[A-Za-z])?(?=[^\s\-的由以：])', text, re.MULTILINE):
+        issues.append((m.start(), text[m.start():m.start()+20]))
+    return issues
+```
+
+**修复方式**：在编号末与标题文字间插入一个空格。此类修复风险极低，可批量执行。
+
+### 页码渗入正文
+
+页码渗入检测（段末孤立数字混入正文）已由 **COR10 检测原则 7** 覆盖，不在本技能重复实现。若执行 PRE9 时发现疑似页码渗入，记录至 QA 报告，待 COR10 阶段统一处理。
+
+---
+
+## 结构性 QA 检查（扫描版 PDF 专项）
+
+以下检查在步骤五报告中追加"结构性告警"节，仅产出告警，不自动修复。
+
+```python
+def check_annotation_continuity(paragraphs: list[str]) -> list[str]:
+    """检查注释标记连续性：b 前无 a 告警"""
+    warnings = []
+    prev_annotation = ''
+    for i, para in enumerate(paragraphs):
+        stripped = para.strip()
+        if re.match(r'^[a-z] ', stripped):
+            letter = stripped[0]
+            if letter == 'b' and prev_annotation != 'a':
+                warnings.append(f'第{i}段：b 前无 a（前一注释标记：{repr(prev_annotation) or "无"}）')
+            prev_annotation = letter
+        else:
+            if not stripped.startswith('|') and stripped:
+                prev_annotation = ''
+    return warnings
+
+def check_orphan_fragment(paragraphs: list[str]) -> list[str]:
+    """检查段落孤立开头词（可能是前文截断的悬挂尾段）"""
+    warnings = []
+    # 以这些字开头通常是前文截断
+    orphan_pattern = re.compile(r'^[了的地得着过价售]')
+    for i, para in enumerate(paragraphs):
+        stripped = para.strip()
+        if orphan_pattern.match(stripped) and len(stripped) > 2:
+            warnings.append(f'第{i}段：可能是悬挂尾段（开头：{stripped[:10]}）')
+    return warnings
+
+def check_unmatched_quotes(paragraphs: list[str]) -> list[str]:
+    """检查段落内引号不配对"""
+    warnings = []
+    for i, para in enumerate(paragraphs):
+        left = para.count('“')   # "
+        right = para.count('”')  # "
+        if left != right:
+            warnings.append(f'第{i}段：引号不配对（左{left}个，右{right}个）')
+    return warnings
+```
+
+结构性告警输出追加到步骤五 QA 报告末尾：
+
+```markdown
+### 结构性告警
+
+| 类型 | 数量 | 位置 |
+|------|------|------|
+| 注释连续性缺失 | N | 段落编号列表 |
+| 悬挂尾段 | N | 段落编号列表 |
+| 引号不配对 | N | 段落编号列表 |
+```
+
+---
+
 ## 版本管理
 
 - QA 检查不直接修改语料文件

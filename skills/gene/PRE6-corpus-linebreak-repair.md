@@ -171,7 +171,32 @@ PRE6（断行修复）→ PRE7（PN段落编号全量标注）
 导致后续引用时 PN 指向的是半截句子。
 ```
 
-## 表格边界截断（第四类）
+## 年份跨段截断（第四类：双空行）
+
+扫描版 PDF 中，年份数字（如 `1969`）有时因页内换行被双空行（段落分隔符）拆开，导致 `1969\n\n年市场下跌` 这样的错误分段。此类截断不在 `is_linebreak_continuation` 的单空行扫描范围内，需单独检测。
+
+```python
+def is_year_cross_paragraph(line: str, next_next_line: str, blank_count: int) -> bool:
+    """
+    检测双空行年份截断：上段末行纯四位数字，下下段开头为年/月/日等时间词
+    blank_count: 两段之间空行数（需 >= 2 才触发）
+    """
+    if blank_count < 2:
+        return False
+    if not re.match(r'^\d{4}$', line.rstrip()):
+        return False
+    if re.match(r'^[年月日季]', next_next_line.lstrip()):
+        return True
+    return False
+```
+
+**修复方式**：将孤立的年份数字与下段开头合并，消除中间空行，恢复为 `1969年市场下跌` 形式。
+
+> 注：逗号续行（`，` 结尾后跨单空行续接）已在 `is_linebreak_continuation` 的 CJK 规则中覆盖（`prev_line[-1] in '，、——'`），无需重复处理。
+
+---
+
+## 表格边界截断（第五类）
 
 扫描版 PDF 分页恰好落在表格之前时，句子被切断：句子前半残留在前表段末尾，句子后半漂移到表格之后的后表段开头。此类截断不属于上表三类，需单独处理。
 
