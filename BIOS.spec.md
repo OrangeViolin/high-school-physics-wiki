@@ -545,16 +545,20 @@ description: One-line description
 
 ### 3-A 确认语料结构
 
+- [ ] 确认 `corpus/raw/<project>/doc_final.md` 存在（校对流水线已完成的标志）：
+  ```bash
+  ls corpus/raw/*/doc_final.md 2>/dev/null || echo "NOT FOUND"
+  ```
+  若不存在，**停止 Phase 3**，先完成语料校对流水线（Phase 4-C/4-D），再执行 4-D-final 生成 `doc_final.md`。
 - [ ] 列出 `corpus/raw/` 下所有文件：
   ```bash
   find corpus/raw -type f | sort
   ```
-- [ ] **⚠️ 停下来问用户**：将文件列表展示给用户，询问：
-  - 哪个文件是正式导入的起点（主语料文件）？
+- [ ] **⚠️ 停下来问用户**：将文件列表展示给用户，确认：
+  - `doc_final.md` 是否为预期的导入版本？
   - 是否有需要排除的文件（草稿、备份、临时文件等）？
-  - 如有多个文件，导入顺序或分组方式是什么？
 
-  > 不要假设。即使只有一个文件，也要确认它是正确的版本。
+  > 不要假设。即使 doc_final.md 存在，也要确认它是正确的版本。
 
 - [ ] 确认导入范围（用户确认后记录）：
   - 正文章节（type=chapter，带 `chapter:` 编号）
@@ -881,6 +885,27 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
   grep -rn "^:::[a-z]" docs/wiki/pages/ --include="*.md"
   ```
   若有输出，用 `sed -i 's/^:::\([a-z]\)/::: \1/g'` 批量修复。
+
+### 4-D-final 生成语料终稿（流水线完成后必做）
+
+> **语料处理终稿约定**：语料处理流水线（PRE、COR、LNT 等基因）的**最后一步完成后**，须将产出文件复制为统一终稿：
+>
+> ```bash
+> cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
+> ```
+>
+> **`doc_final.md` 是语料处理流水线对下游的唯一承诺**：
+> - Phase 3（章节导入）及所有后续工序统一以 `doc_final.md` 为输入
+> - 在 `doc_final.md` 生成之前，Phase 3 不得启动
+> - 每次重新校对或补充处理完成后，须重新生成 `doc_final.md`
+>
+> **中间文件**（`doc_pre9.md`、`doc_footnotes.md` 等）保留用于追溯，但不作为下游入口。
+
+- [ ] 流水线全部步骤完成后，执行终稿复制：
+  ```bash
+  cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
+  ```
+- [ ] 确认 `doc_final.md` 存在且内容完整
 
 ### 4-E 按次序逐章赋号
 
