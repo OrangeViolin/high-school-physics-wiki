@@ -4,7 +4,7 @@
 >
 > **状态说明**：✅ implemented · ⚠️ partial-implemented · 🔄 accepted（待实施）
 >
-> 最近更新：2026-05-20 · 共 57 条 RFC（aima: 38 · memex: 12 · tongjian: 2 · investor: 5）
+> 最近更新：2026-05-20 · 共 58 条 RFC（aima: 38 · memex: 12 · tongjian: 3 · investor: 5）
 
 ---
 
@@ -249,6 +249,16 @@ CSS 模块化拆分与 dist 打包产物的构建规范。
 | RFC | 标题摘要 | 状态 |
 |-----|---------|------|
 | [RFC-tongjian-0001](RFC-tongjian-0001.md) | Line-Hash History v2 — 行级 hash 引入 memex 插件系统 | ✅ |
+
+---
+
+## 十三、Butler 调度与空闲管理
+
+Butler 轮次计数、空闲跳过、session 生命周期管理。
+
+| RFC | 标题摘要 | 状态 |
+|-----|---------|------|
+| [RFC-tongjian-0003](RFC-tongjian-0003.md) | 空闲轮次跳过 — stop-flag session 机制防止无产出轮次递增计数器 | ✅ |
 
 ---
 
