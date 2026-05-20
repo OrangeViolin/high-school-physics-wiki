@@ -4,7 +4,7 @@
 >
 > **状态说明**：✅ implemented · ⚠️ partial-implemented · 🔄 accepted（待实施）
 >
-> 最近更新：2026-05-20 · 共 58 条 RFC（aima: 38 · memex: 12 · tongjian: 3 · investor: 5）
+> 最近更新：2026-05-20 · 共 59 条 RFC（aima: 38 · memex: 12 · tongjian: 4 · investor: 5）
 
 ---
 
@@ -259,6 +259,7 @@ Butler 轮次计数、空闲跳过、session 生命周期管理。
 | RFC | 标题摘要 | 状态 |
 |-----|---------|------|
 | [RFC-tongjian-0003](RFC-tongjian-0003.md) | 空闲轮次跳过 — stop-flag session 机制防止无产出轮次递增计数器 | ✅ |
+| [RFC-tongjian-0004](RFC-tongjian-0004.md) | Session ID 按启动时间戳生成，支持同名多实例并发独立运行 | ✅ |
 
 ---
 
