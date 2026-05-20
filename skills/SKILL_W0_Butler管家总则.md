@@ -28,7 +28,7 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 | 4 | **整节/整页无差别覆盖** | 丢失已有内容，血泪教训多次重演 |
 | 5 | **捏造 PN 或原文** | 不确定时写「（待考证）」，不得伪造 |
 | 6 | **使用过时路径** `wiki/public/pages/` | 正确路径为 `docs/wiki/pages/`（`page_utils.get_pages()`） |
-| 7 | **直接 `cat skills/gene/<ID>.md` 查找基因** | 必须通过 `bash wiki/scripts/gene_lookup.sh <ID>` 获取路径，脚本保证优先级 `local/gene/ > skills/gene/local/ > skills/gene/`，直接 cat 绕过本 wiki 的覆盖基因 |
+| 7 | **直接 `cat skills/gene/<ID>.md` 查找基因** | 必须通过 `bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" <ID>` 获取路径，脚本保证优先级 `local/gene/ > skills/gene/local/ > skills/gene/`，支持前缀匹配（NEW1 → NEW1-create-page.md） |
 
 ---
 

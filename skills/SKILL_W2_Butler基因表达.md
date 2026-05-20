@@ -36,10 +36,11 @@ EOF
 
 ```bash
 # 获取基因文件路径（自动按优先级查找）
-bash wiki/scripts/gene_lookup.sh <GENE-ID>
+# 须在 wiki 实例根目录下执行，脚本从 local/config.md 读取路径
+bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" <GENE-ID>
 
-# 示例：读取基因内容
-cat "$(bash wiki/scripts/gene_lookup.sh NEW1-create-page)"
+# 示例：读取基因内容（GENE-ID 支持前缀，NEW1 可匹配 NEW1-create-page.md）
+cat "$(bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" NEW1)"
 ```
 
 优先级（高→低）：`local/gene/` > `skills/gene/local/` > `skills/gene/`
