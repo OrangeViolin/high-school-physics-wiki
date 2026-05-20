@@ -5,7 +5,7 @@
  */
 
 import { escapeHtml, TYPE_LABELS, hideSidebar } from '../../js/util.js';
-import { BOOK_META } from '@wiki/local/config/hero.js';
+import { BOOK_META, BOOK_DISPLAY } from '@wiki/local/config/hero.js';
 import { CORE_FEATURED, PREFACE_IDS, APPENDIX_IDS, HOME_SECTIONS, SKIP_TYPES } from '@wiki/local/config/home.js';
 
 const QUALITY_RANK = { premium: 1000, featured: 500, standard: 100, basic: 10, stub: 0 };
@@ -91,7 +91,9 @@ function buildHomeSections(pages) {
   });
 
   return {
-    bookCardsHtml: BOOK_META.map(m => renderBookCard(m, pages)).join(''),
+    bookCardsHtml: BOOK_DISPLAY === 'strip'
+      ? renderBookStrip(pages)
+      : BOOK_META.map(m => renderBookCard(m, pages)).join(''),
     sections,
     entityCount: allPages.filter(p => !SKIP_TYPES.has(p.type || '')).length,
     totalPages: ids.length,
@@ -119,6 +121,27 @@ function buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t = k => k) {
       <a href="#${encodeURIComponent('Special:Random')}"   class="home-link">${t('home_random')}</a>
     </nav>
     `;
+}
+
+function renderBookStrip(pages) {
+  const prefaceHtml = PREFACE_IDS.filter(id => pages[id]).map(id =>
+    `<a class="bc-chap bc-chap--pre" href="#${encodeURIComponent(id)}" title="${escapeHtml(pages[id].label || id)}">${escapeHtml(chipLabel(pages[id].label || id))}</a>`
+  ).join('');
+
+  const chapListHtml = Object.entries(pages)
+    .filter(([, m]) => m.type === 'chapter' && m.chapter != null)
+    .sort(([, a], [, b]) => +a.chapter - +b.chapter)
+    .map(([id, m]) => {
+      const n   = +m.chapter;
+      const tip = (m.description || '').replace(/^第\d+章[：:]?\s*/, '');
+      return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">第${n}章</a>`;
+    }).join('');
+
+  const appendixHtml = APPENDIX_IDS.filter(id => pages[id]).map(id =>
+    `<a class="bc-chap bc-chap--app" href="#${encodeURIComponent(id)}" title="${escapeHtml(pages[id].label || id)}">${escapeHtml(chipLabel(pages[id].label || id))}</a>`
+  ).join('');
+
+  return `<div class="book-strip">${prefaceHtml}${chapListHtml}${appendixHtml}</div>`;
 }
 
 function chipLabel(label, max = 5) {
