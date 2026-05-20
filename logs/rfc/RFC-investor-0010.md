@@ -22,3 +22,29 @@
 **规范预检**: OK — 修改 skills/gene/COR10-ocr-character-repair.md，路径/命名符合规范。
 **安全预检**: OK — 无配置文件、无密钥处理。
 **GitHub issue**: https://github.com/baojie/memex/issues/105
+
+---
+
+## ADM2 实施（2026-05-20）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 原则4末尾追加位置模式枚举 | ✅ | 含人/入动词位、缺一量词位、末/未来前位及 grep 策略 |
+| 2 | 步骤一重写为豁免词表建设约定 | ✅ | A部分字形对规则格式 + B部分豁免词表格式 + 执行要求 |
+| 3 | 检测原则7新增（页码/页眉残留）+ Prompt同步 | ✅ | 详述节 + Prompt框架检测原则列表均已追加 |
+| 4 | 步骤三追加medium决策树 | ✅ | 三叶完整：图片清晰/模糊-不通/模糊-可通/无图 |
+| 5 | 步骤二Prompt追加\-三种处理模式 | ✅ | 含判断依据，注入{LOCAL_RULES}后 |
+
+**Commits**:
+- `5e277628ac0f7e266b0ff3796597eba6ff56529b`: implement RFC-investor-0010: COR10 五项改进
+
+---
+
+## ADM3 Review（2026-05-20）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
