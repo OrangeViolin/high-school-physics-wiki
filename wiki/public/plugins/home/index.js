@@ -16,7 +16,7 @@ function init(core) {
   core.startHeroAnimation ??= () => {};
   core.stopHeroAnimation ??= () => {};
   core.bindHomeSearch ??= () => {};
-  log('home-plugin loaded');
+  console.log('[home] loaded');
 }
 
 export default { init };
