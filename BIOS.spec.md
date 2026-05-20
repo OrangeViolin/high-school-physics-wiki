@@ -166,6 +166,9 @@
 
 ---
 
+
+---
+
 ## Phase 1：引擎接通
 
 > **目标**：Phase 1 结束后，执行 `./wiki-daemon.sh start` 即可在浏览器打开一个可启动的 Wiki（页面可以空白或报错，但进程不崩溃）。
@@ -252,6 +255,9 @@
   bash wiki/scripts/skill_commit.sh "chore: Phase 1 引擎接通"
   ```
   > 提交范围：`docs/index.html`、`docs/wiki/index.html`、`docs/wiki/pages/`、`docs/wiki/local/`、`wiki-daemon.sh`。
+
+---
+
 
 ---
 
@@ -537,11 +543,15 @@ description: One-line description
 
 ---
 
-## Phase 3：章节导入与目录
 
-> **目标**：所有章节（含前言、附录、参考文献）以 `type: chapter` 页面形式进入 Wiki，
-> 首页出现书籍结构导航，读者可按部分/章节入口阅读。
-> **本 Phase 不做 PN**（段落编号）——内容原文导入即可，PN 留 Phase 4。
+---
+
+## Phase 3：语料准备（选择与校对）
+
+> **目标**：Phase 3 结束后，`corpus/raw/<project>/doc_final.md` 存在且内容已通过质检，可作为 Phase 4 章节导入的唯一输入。
+> 本 Phase 所有语料处理步骤必须全部完成，才能进入 Phase 4。
+
+---
 
 ### 3-A 确认语料结构
 
@@ -549,7 +559,7 @@ description: One-line description
   ```bash
   ls corpus/raw/*/doc_final.md 2>/dev/null || echo "NOT FOUND"
   ```
-  若不存在，**停止 Phase 3**，先完成语料校对流水线（Phase 4-C/4-D），再执行 4-D-final 生成 `doc_final.md`。
+  若不存在，表示语料处理流水线尚未完成——请继续执行本 Phase（3-C 文本质检 → 3-D Lint → 3-E 终稿生成）后再进入 Phase 4。
 - [ ] 列出 `corpus/raw/` 下所有文件：
   ```bash
   find corpus/raw -type f | sort
@@ -567,7 +577,8 @@ description: One-line description
   - **原则**：宁多勿少，保留原书完整结构
 - [ ] 确认页面 ID 命名规则（如 `ch01-introduction`、`Preface`、`Appendix-A`、`Bibliography`）
 
-### 3-A2 epub 转换与校验（epub 来源专属，其他来源跳过）
+
+### 3-B epub 转换与校验（epub 来源专属，其他来源跳过）
 
 > 仅当用户在 3-A 选择了 epub 作为主语料时执行本节。PDF/已转换 MD 来源直接跳到 3-B。
 
@@ -611,7 +622,79 @@ description: One-line description
   ```
   > corpus/ 原始语料默认纳入版本控制。如有版权顾虑需排除，由用户在 .gitignore 中手动添加规则，BIOS 不自动忽略。
 
-### 3-B 编写章节导入脚本
+
+### 3-C 文本质检
+
+> 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
+
+> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元。基因通过 BIOS（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
+>
+> 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
+> `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
+
+> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIOS.md 的 4-C 节，
+> 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
+
+**图像处理（仅 PDF 来源）：**
+
+- [ ] **PRE15**（[corpus-image-qa]($MEMEX_ROOT/skills/gene/PRE15-image-qa.md)）：检查图片旋转方向、分辨率（< 600px 标记）、内容截断；用 ImageMagick / pdftoppm 修复；epub 来源可跳过
+- [ ] **PRE16**（[image-table-transcription]($MEMEX_ROOT/skills/gene/PRE16-image-table-transcription.md)）：扫描 `:::image` 块，识别图片内容实为表格数据者，转录为 Markdown 表格附在图片后；含跨列合并的表格标记人工复查；epub 来源可跳过
+
+**文字质检：**
+
+- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/gene/PRE9-corpus-ocr-qa.md)）：按语料来源类型分层执行
+  - 扫描版 PDF：PDF 工具残留物扫描 + 中文形近字检查 + 英文单词/公式/标题层级
+  - 数字版 PDF / epub：公式配对 + 标题层级 + 格式问题；跳过形近字和残留物扫描
+- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/gene/PRE6-corpus-linebreak-repair.md)）：扫描三类错误分段（括号内英文名跨段、行尾逗号分段、跨页假分段），批量脚本修复 + 合并后英文边界检查；epub 来源通常跳过
+
+- [ ] 修复完成后 commit，再进入 4-D
+
+
+### 3-D Pre-PN Lint 检查
+
+- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
+- [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
+- [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
+- [ ] **`:::` 块语法扫描**（CONSTITUTION §2.2）：扫描页面目录中 `:::` 与块类型名之间缺少空格的情况：
+  ```bash
+  grep -rn "^:::[a-z]" docs/wiki/pages/ --include="*.md"
+  ```
+  若有输出，用 `sed -i 's/^:::\([a-z]\)/::: \1/g'` 批量修复。
+
+
+### 3-E 生成语料终稿（流水线完成后必做）
+
+> **语料处理终稿约定**：语料处理流水线（PRE、COR、LNT 等基因）的**最后一步完成后**，须将产出文件复制为统一终稿：
+>
+> ```bash
+> cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
+> ```
+>
+> **`doc_final.md` 是语料处理流水线对下游的唯一承诺**：
+> - Phase 3（章节导入）及所有后续工序统一以 `doc_final.md` 为输入
+> - 在 `doc_final.md` 生成之前，Phase 3 不得启动
+> - 每次重新校对或补充处理完成后，须重新生成 `doc_final.md`
+>
+> **中间文件**（`doc_pre9.md`、`doc_footnotes.md` 等）保留用于追溯，但不作为下游入口。
+
+- [ ] 流水线全部步骤完成后，执行终稿复制：
+  ```bash
+  cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
+  ```
+- [ ] 确认 `doc_final.md` 存在且内容完整
+
+
+---
+
+## Phase 4：章节导入与目录
+
+> **前置条件**：`corpus/raw/<project>/doc_final.md` 存在（Phase 3 完成的标志）。
+> **目标**：所有章节（含前言、附录、参考文献）以 `type: chapter` 页面形式进入 Wiki，首页出现书籍结构导航，读者可按部分/章节入口阅读。
+> **本 Phase 不做 PN**（段落编号）——内容原文导入即可，PN 留 Phase 5。
+
+---
+
+### 4-A 编写章节导入脚本
 
 - [ ] 创建 `wiki/scripts/build_chapter_pages.py`，参考 `$MEMEX_ROOT/wiki/scripts/build_chapter_pages.py` 的模式：
   - 读取语料文件，按章切分内容
@@ -691,11 +774,12 @@ SCRIPTS="$MEMEX_ROOT/wiki/scripts"
 
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 
-### 3-C 创建 Contents 目录页
+
+### 4-B 创建 Contents 目录页
 
 TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`），type=overview，tab 层级缩进，PN 前缀编号，锚点链接。详见 RFC-aima-0027。
 
-- [ ] 执行 `generate_toc.py` 生成 TOC 页（需先完成 3-B 构建 section_anchor_map）：
+- [ ] 执行 `generate_toc.py` 生成 TOC 页：
   ```bash
   python3 wiki/scripts/generate_toc.py --pn-prefix <PN> --lang <lang>
   # 可选：--parts-config parts.json 定义 Part 分组
@@ -707,7 +791,8 @@ TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`）�
   ```
 - [ ] 访问 `#TOC`（或 `#目录` / `#目次`）确认目录页可渲染，所有链接可跳转
 
-### 3-D 更新 home.js 接入章节导航
+
+### 4-C 更新 home.js 接入章节导航
 
 - [ ] 补充 `docs/wiki/local/config/home.js` 中的空数组：
   ```js
@@ -725,7 +810,8 @@ TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`）�
 
 - [ ] 确认 hero.js 的 `BOOK_META` 部分覆盖正确（min/max 与实际章节编号一致）
 
-### 3-E 验证与提交
+
+### 4-D 验证与提交
 
 - [ ] 验证 `pages.json` 中章节条目含 `chapter` 字段（否则 book card chip 不显示）：
   ```bash
@@ -748,12 +834,16 @@ TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`）�
 
 ---
 
-## Phase 4：PN 段落编号
 
+---
+
+## Phase 5：PN 段落编号
+
+> **前置条件**：Phase 4 章节导入完成（`docs/wiki/pages/` 下所有章节页面已生成）。
 > **目标**：所有章节页面（含非正文章节）按原书次序分配 `[NNN-PPP]` 段落编号，
 > 建立可供词条引用的 PN 体系。
 
-### 4-A 确定章节 NNN 编号（PN 前置必做）
+### 5-A 确定章节 NNN 编号（PN 前置必做）
 
 > ⚠️ **NNN 必须严格对应原书页面次序**，包括所有非正文章节。次序一经确定不得变更，否则已标注引用全部失效。
 
@@ -810,7 +900,8 @@ pn-citation 插件正则只接受两种 NNN：
 - [ ] **将完整表格打印到屏幕**，让用户逐行核对原书目录次序
 - [ ] **等待用户明确确认**次序表与原书一致后，方可进入 4-B
 
-### 4-B 更新章节 frontmatter（用户确认后执行）
+
+### 5-B 更新章节 frontmatter（用户确认后执行）
 
 > 执行条件：用户已确认 `ref/chapter-order.md` 次序正确。
 > 本步骤由 `/boot` 在具体 wiki 工作区执行；**BIOS.spec.md 只定义规范**，不写死具体字段值。
@@ -849,65 +940,8 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - [ ] commit 更新后的章节页面
 - [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`（pn-citation 插件相对 wiki 根目录加载，路径必须在此处）
 
-### 4-C PN 前文本质检
 
-> 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
-
-> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元。基因通过 BIOS（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
->
-> 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
-> `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
-
-> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIOS.md 的 4-C 节，
-> 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
-
-**图像处理（仅 PDF 来源）：**
-
-- [ ] **PRE15**（[corpus-image-qa]($MEMEX_ROOT/skills/gene/PRE15-image-qa.md)）：检查图片旋转方向、分辨率（< 600px 标记）、内容截断；用 ImageMagick / pdftoppm 修复；epub 来源可跳过
-- [ ] **PRE16**（[image-table-transcription]($MEMEX_ROOT/skills/gene/PRE16-image-table-transcription.md)）：扫描 `:::image` 块，识别图片内容实为表格数据者，转录为 Markdown 表格附在图片后；含跨列合并的表格标记人工复查；epub 来源可跳过
-
-**文字质检：**
-
-- [ ] **PRE9**（[corpus-ocr-qa]($MEMEX_ROOT/skills/gene/PRE9-corpus-ocr-qa.md)）：按语料来源类型分层执行
-  - 扫描版 PDF：PDF 工具残留物扫描 + 中文形近字检查 + 英文单词/公式/标题层级
-  - 数字版 PDF / epub：公式配对 + 标题层级 + 格式问题；跳过形近字和残留物扫描
-- [ ] **PRE6**（[corpus-linebreak-repair]($MEMEX_ROOT/skills/gene/PRE6-corpus-linebreak-repair.md)）：扫描三类错误分段（括号内英文名跨段、行尾逗号分段、跨页假分段），批量脚本修复 + 合并后英文边界检查；epub 来源通常跳过
-
-- [ ] 修复完成后 commit，再进入 4-D
-
-### 4-D PN 前 lint 检查
-
-- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
-- [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
-- [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
-- [ ] **`:::` 块语法扫描**（CONSTITUTION §2.2）：扫描页面目录中 `:::` 与块类型名之间缺少空格的情况：
-  ```bash
-  grep -rn "^:::[a-z]" docs/wiki/pages/ --include="*.md"
-  ```
-  若有输出，用 `sed -i 's/^:::\([a-z]\)/::: \1/g'` 批量修复。
-
-### 4-D-final 生成语料终稿（流水线完成后必做）
-
-> **语料处理终稿约定**：语料处理流水线（PRE、COR、LNT 等基因）的**最后一步完成后**，须将产出文件复制为统一终稿：
->
-> ```bash
-> cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
-> ```
->
-> **`doc_final.md` 是语料处理流水线对下游的唯一承诺**：
-> - Phase 3（章节导入）及所有后续工序统一以 `doc_final.md` 为输入
-> - 在 `doc_final.md` 生成之前，Phase 3 不得启动
-> - 每次重新校对或补充处理完成后，须重新生成 `doc_final.md`
->
-> **中间文件**（`doc_pre9.md`、`doc_footnotes.md` 等）保留用于追溯，但不作为下游入口。
-
-- [ ] 流水线全部步骤完成后，执行终稿复制：
-  ```bash
-  cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
-  ```
-- [ ] 确认 `doc_final.md` 存在且内容完整
-
-### 4-E 按次序逐章赋号
+### 5-C 按次序逐章赋号
 
 > **前置阅读（执行前必读）：**
 > - PN 格式规范：`$MEMEX_ROOT/ref/spec/data-pn.md`（哪些元素分配 PN、格式示例）
@@ -920,14 +954,14 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 > 流程：**先确认专属规则（4-E-0）→ 跑试验章 → 人工评估 → 有问题提 RFC → 通过后全量推进**。
 > 评估环节目前由人完成；待评估标准稳定后可迁移为 agent 自动评估。
 
-#### 4-E-0 Wiki 专属 PN 规则（必须在试验前在本地 BIOS.md 确认）
+#### 5-C-0 Wiki 专属 PN 规则（必须在试验前在本地 BIOS.md 确认）
 
 - [ ] 确认 `pn_prefix` 已写入所有目标章节（Phase 4-B 完成）
 - [ ] 阅读 `$MEMEX_ROOT/ref/spec/data-pn.md §2`，了解通用跳过规则
 - [ ] 记录本 wiki 的额外跳过元素（如 sidebar 注释、epub 脚注定义、特殊块类型等），写入 wiki 本地 `BIOS.md` 的 `4-E-0` 节
 - [ ] 确认或创建本地 PN 赋号脚本（可从 PRE7 代码示例适配）
 
-#### 4-E-1 试验章（pilot）
+#### 5-C-1 试验章（pilot）
 
 从 `ref/chapter-order.md` 中选一章作为试验对象——优先选**正文结构典型、有图表、有脚注**的章节，不选最短或最简单的章节。
 
@@ -938,7 +972,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
   - 表格块（`:::table`）的 PN 注释正确
   - 脚注区与正文 PN 不混淆
 
-#### 4-E-2 评估
+#### 5-C-2 评估
 
 > 当前由**人工**完成以下评估清单；未来迁移为 agent 时，此清单即为评估 prompt 的骨架。
 
@@ -953,7 +987,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 | 渲染无副作用 | `[NNN-PPP]` 标记不破坏正文 Markdown 渲染 | |
 | PN 引用可跳转 | 点击 PN 编号可定位到对应段落（如插件支持） | |
 
-#### 4-E-3 发现问题 → RFC
+#### 5-C-3 发现问题 → RFC
 
 评估若发现任何系统性问题（规则缺失、脚本 bug、PRE7 定义不完整等），**在继续全量赋号之前**提交 RFC：
 
@@ -966,7 +1000,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
-#### 4-E-4 全量赋号
+#### 5-C-4 全量赋号
 
 试验章评估通过、RFC 已处理后：
 
@@ -976,7 +1010,8 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的完整 post-PN lint 流程（PN 完整性、wikilink 有效性、frontmatter、渲染质量）
 
-### 4-F PN 后超长段落拆分（可选步骤，默认跳过）
+
+### 5-D PN 后超长段落拆分（可选步骤，默认跳过）
 
 > 目标：提升阅读体验（**可选步骤，默认跳过**）。此步骤在 PN 赋号**之后**执行，PN 已锚定作者原段落，拆分时首段保留 PN，子段不新增编号。
 >
@@ -986,12 +1021,14 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] **（可选）** 不增删任何字符，不新增 PN 编号
 - [ ] **（可选）** 参考各项目本地实现 `local/PRE2-split-long-paragraph.md`
 
-### 4-G 验证与提交
+
+### 5-E 验证与提交
 
 - [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
 - [ ] commit 所有章节页面
 
-### 4-H PN 检索源构建
+
+### 5-F PN 检索源构建
 
 **前置条件**：4-G 完成（所有章节 PN 已标注并提交）。
 
@@ -1016,14 +1053,17 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 
 **注意**：每次 PN 标注有修改（新增页面、调整 PN 编号），需重新执行本步骤使检索源保持同步。
 
-## Phase 5：基础数据建设
+
+---
+
+## Phase 6：基础数据建设
 
 > **目标**：建立句子库（Sentence Index）和全文索引（FTS Index），作为内容分析（butler SCN5、QUO20 等）和前端搜索的基础数据。
 > 本 Phase 两个任务各自独立，可并行执行。
 >
 > 注意：具体 Wiki 的 BIOS.md **做一步写一步**——BIOS.spec.md 定义完整步骤，具体 Wiki 执行时按需勾选。
 
-### 5-A 句子库（Sentence Index）
+### 6-A 句子库（Sentence Index）
 
 **前置条件**：Phase 4 PN 赋号完成（需要 `[NNN-PPP]` 段落编号作为句子的父级引用）。
 
@@ -1033,15 +1073,15 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 - [ ] 执行 PRE1 全量构建：
   ```bash
   python3 wiki/scripts/build_sentence_index.py \
-    --pages-dir wiki/public/pages \
-    --out-dir wiki/data/sentence_index
+    --pages-dir docs/wiki/pages \
+    --out-dir data/sentence_index
   ```
 - [ ] 验证输出：`wiki/data/sentence_index/` 下每章一个 `NNN.jsonl`，格式见 `$MEMEX_ROOT/ref/spec/data-sentence-index.md`
 - [ ] 确认识别总数合理（如 honglou 120 回约 5 万句，shiji-kb 130 篇约 4 万句）
 
-**产出验证**：`find wiki/data/sentence_index/ -name '*.jsonl' | wc -l` 应与已赋 PN 的章节数一致。
+**产出验证**：`find data/sentence_index/ -name '*.jsonl' | wc -l` 应与已赋 PN 的章节数一致。
 
-### 5-B 全文索引（FTS Index）
+### 6-B 全文索引（FTS Index）
 
 利用 **SRH1-build-fts-index** 基因，将章节页面构建为浏览器端搜索插件可消费的 `fts-index.json`。
 
@@ -1050,7 +1090,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
   ```
-- [ ] 验证输出：`wiki/public/data/fts-index.json` 结构正确（`{chapters, entries}`），entries 数 > 0
+- [ ] 验证输出：`docs/wiki/data/fts-index.json` 结构正确（`{chapters, entries}`），entries 数 > 0
 - [ ] 接入发布流水线：在 `publish.sh` 的 build_registry 之后、git add 之前插入：
   ```bash
   echo "→ build FTS index"
@@ -1058,15 +1098,15 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
   ```
 - [ ] 本地启动 Wiki，在搜索框中切换"全文检索"模式，确认能搜索到章节内容
 
-**产出验证**：`python3 -c "import json; d=json.load(open('wiki/public/data/fts-index.json')); print(f'章节 {len(d[\"chapters\"])}, 段落 {len(d[\"entries\"])}')"`
+**产出验证**：`python3 -c "import json; d=json.load(open('docs/wiki/data/fts-index.json')); print(f'章节 {len(d[\"chapters\"])}, 段落 {len(d[\"entries\"])}')"`
 
-### 5-C 新 Wiki 注意事项
+### 6-C 新 Wiki 注意事项
 
 - **句子库依赖 PN**：Phase 4 完成前不可构建句子库（SID 格式为 `NNN-PPP-sN`，需要 PN）
 - **FTS 不依赖 PN**：即使 PN 未完成亦可构建 FTS（仅依赖 `type: chapter` 页面和段落文本）
 - **管家集成**：句子库建成后，butler 的 W13 步骤自动包含 PRE1，W17/SCN5 依赖句子索引
 
-### 5-D 接入管家循环
+### 6-D 接入管家循环
 
 句子库和全文索引就绪后，进入 butler 日常建设循环：
 
@@ -1079,13 +1119,16 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 
 ---
 
-## Phase 6 — 知识结构摸底与类型体系调整
 
-**前置条件**：Phase 5 完成（基础数据就绪），**非章节词条建立之前**执行。
+---
+
+## Phase 7 — 知识结构摸底与类型体系调整
+
+**前置条件**：Phase 6 完成（基础数据就绪），**非章节词条建立之前**执行。
 
 **目标**：推导该 wiki 的实体类型体系，调整 `config/types.js` 配置，为后续批量建页和分类查询建立类型先验。
 
-### 6-A 实体类型勘探（SCN23）
+### 7-A 实体类型勘探（SCN23）
 
 ```
 SCN23-entity-type-survey
@@ -1097,14 +1140,14 @@ SCN23-entity-type-survey
 
 **输出验证**：`logs/butler/type-survey.md` 存在且包含至少 3 种类型及其估算数量。
 
-### 6-B 类型体系配置调整
+### 7-B 类型体系配置调整
 
 根据 type-survey.md 的结论：
 
 1. 审查 `wiki/local/config/types.js`，确认当前 `TYPE_LABELS` 覆盖所有主要类型
 2. 对缺失的类型补充 label（中文显示名 + 颜色）
 3. 对占比 < 1% 的边缘类型，决定合并到近似类型还是保留
-4. 更新 `BIOS.spec.md` 中 §Project-Specific Configuration 的类型表
+4. 更新本地 `BIOS.md` 中 Phase 7-B 节的类型表
 
 **完成条件**：
 - [ ] type-survey.md 已生成
@@ -1113,7 +1156,7 @@ SCN23-entity-type-survey
 
 > 此阶段仅在新 wiki 首次启动时执行一次；后续类型扩充通过 FIX8/FIX19 按需处理。
 
-### 6-C 类型图式模板设计（MTD3）
+### 7-C 类型图式模板设计（MTD3）
 
 类型确定后，为每个主要 type 设计基础组织结构和 metadata schema：
 
@@ -1143,9 +1186,12 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 
 ---
 
-## Phase 7 — Butler 准备期
 
-**前置条件**：Phase 6 完成（类型体系和图式模板就绪）。
+---
+
+## Phase 8 — Butler 准备期
+
+**前置条件**：Phase 7 完成（类型体系和图式模板就绪）。
 
 **目标**：在首次 `/butler` 启动之前，建立 butler 运行所需的全部文件骨架，确保 Step 1 读状态时不因缺文件而报错。
 
@@ -1153,7 +1199,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 >
 > **必须手动创建**：`logs/butler/queue.md`、`logs/butler/housekeeping_queue.md`、`logs/butler/quality_rules.md`、`local/butler/chapter-map.md`，以及 `local/config.md` 中的 `CORPUS_PATH` 字段。
 
-### 7-A 建立 logs/ 子目录结构
+### 8-A 建立 logs/ 子目录结构
 
 `logs/` 顶层目录在 Phase 0-B 已创建，但各子目录需在此处建立（见 `ref/spec/sys-directory.md §6`）：
 
@@ -1162,7 +1208,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
   mkdir -p logs/butler logs/daily logs/lint logs/build logs/reports/weekly logs/reports/monthly
   ```
 
-### 7-B 建立队列文件骨架
+### 8-B 建立队列文件骨架
 
 所有队列文件均位于 `logs/butler/`（由 `get_logs_butler()` 解析）：
 
@@ -1191,7 +1237,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 ## H-P3 — 扫描类（每11轮）
 ```
 
-### 7-C 配置章节映射表
+### 8-C 配置章节映射表
 
 在 `local/butler/chapter-map.md` 中建立人类可读的 NNN↔章节对应表，供 butler 运行时参考。
 **必须运行生成脚本**，禁止从其他 wiki 复制 chapter-map.md。
@@ -1215,7 +1261,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 > 支持 `--dry-run` 预览。附录检测默认识别 `# APPENDIX X` 格式；
 > 如需自定义，在 butler.json 中设置 `appendix_pattern`。
 
-### 7-D 补全 local/config.md
+### 8-D 补全 local/config.md
 
 Phase 0-A 已写入 `WIKI_LANG`，本步骤补全 butler 运行所需的其余字段：
 
@@ -1233,7 +1279,7 @@ PORT=（本地预览端口）
   python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "测试" --limit 3
   ```
 
-### 7-E 建立 quality_rules.md
+### 8-E 建立 quality_rules.md
 
 RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需要此文件存在：
 
@@ -1251,7 +1297,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 ## PN 引注规范
 ```
 
-### 7-F 验证核心脚本
+### 8-F 验证核心脚本
 
 - [ ] 验证 `ln2pn.py` 可用（PN 换算）：
   ```bash
@@ -1259,10 +1305,10 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
   ```
 - [ ] 验证 `wiki/public/pages.json` 存在且为合法 JSON：
   ```bash
-  python3 -c "import json; json.load(open('wiki/public/pages.json')); print('OK')"
+  python3 -c "import json; json.load(open('docs/wiki/pages.json')); print('OK')"
   ```
 
-### 7-G 首次试跑
+### 8-G 首次试跑
 
 - [ ] 启动 butler，确认 Step 1 读状态无报错：
   ```
@@ -1280,20 +1326,23 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ---
 
-## Phase 8 — 类型 Pilot（SCN27/EVV5 循环）
 
-**前置条件**：Phase 7 完成（butler 基础设施就绪、首轮试跑无报错）。
+---
+
+## Phase 9 — 类型 Pilot（SCN27/EVV5 循环）
+
+**前置条件**：Phase 8 完成（butler 基础设施就绪、首轮试跑无报错）。
 
 **目标**：在 butler 正式循环启动之前，为每个主要词条类型手建 1 个高质量示范页，以：
 1. 端到端验证每个类型的模板（frontmatter + 节结构 + PN 引注 + wikilink）是否可正常渲染
 2. 发现并修复工作流或模板问题，避免在大规模建页时重复犯错
 3. 为 butler 提供可参照的内容质量基线（butler 的 W4 评估和 enrich 扩充均参考同类已有页面）
 
-**执行机制**：Phase 8 分两阶段——**8-A 试建核验**（单页系统集成验证）和 **8-B 批量循环**（SCN27 → EVV5 → EVV6 三轮迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
+**执行机制**：Phase 9 分两阶段——**9-A 试建核验**（单页系统集成验证）和 **9-B 批量循环**（SCN27 → EVV5 → EVV6 三轮迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
 
 ---
 
-### 8-A 试建核验（进入循环前的一次性检验）
+### 9-A 试建核验（进入循环前的一次性检验）
 
 **目的**：在批量建页前，先手建 **1 个页面**（选择最有把握的类型，如 concept），端到端验证 wiki 引擎、插件、历史与最近变更全链路无断裂。
 
@@ -1320,19 +1369,21 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
    | S7 交叉验证 | Recent 与 History 时间戳一致，互相可导航 |
 
 3. **处置**：
-   - 全部通过 → 在 `local/BIOS.md` Phase 8-A 节记录"CHK7 通过"，进入 8-B 批量循环
+   - 全部通过 → 在 `local/BIOS.md` Phase 9-A 节记录"CHK7 通过"，进入 9-B 批量循环
    - 有失败项 → 提交 RFC 或修复内容，重跑 CHK7；**不得带未通过项进入批量循环**
 
 > CHK7 日志记录在 `logs/gene-express/YYYY-MM-DD-CHK7-{slug}-pass.md`（或 `blocked`）。
 
 ---
 
+> 以下为整个 Phase 9 的批量循环运作规则，适用于 9-B 的全部轮次。
+
 ### 轮次计数
 
-Phase 8 启动时在 `local/BIOS.md` Phase 8 节初始化轮次计数器：
+Phase 9 启动时在 `local/BIOS.md` Phase 9 节初始化轮次计数器：
 
 ```
-Phase 8 轮次：R=0
+Phase 9 轮次：R=0
 ```
 
 规则：
@@ -1342,7 +1393,7 @@ Phase 8 轮次：R=0
 - 每轮执行结束后写日志到 `logs/gene-express/`，格式见下文
 - 人工审核通过后才进入下一轮
 
-> 8-A 的试建页本身不计入 R，但若 CHK7 发现问题并触发 RFC，RFC 有自己的编号体系。
+> 9-A 的试建页本身不计入 R，但若 CHK7 发现问题并触发 RFC，RFC 有自己的编号体系。
 
 ---
 
@@ -1356,7 +1407,7 @@ Phase 8 轮次：R=0
 | 内容 | 每节有实质内容，无 `{placeholder}` 残留 |
 | PN 引注 | 至少 3 处，指向具体章节段落 |
 | Wikilink 目标 | Related 节的链接均指向已存在的页面 |
-| Wikilink 形式 | WIKI_LANG=en：label 形式 `[[Alan Turing]]`；WIKI_LANG=zh：id 形式 |
+| Wikilink 形式 | WIKI_LANG=en：label 形式 `[[Alan Turing]]`（英文 id 含连字符和小写，直接写可读性差）；WIKI_LANG=zh：id 形式（中文 wiki 的 id 通常即词条名本身，与 label 相同） |
 | Frontmatter | 类型专属字段全部填写（按对应 schema 模板） |
 | quality 字段 | `quality: standard` |
 
@@ -1364,12 +1415,12 @@ Phase 8 轮次：R=0
 
 ---
 
-### 8-B 批量循环流程
+### 9-B 批量循环流程
 
 每种类型执行独立的三轮迭代，三轮结束后做元反思，再进入下一种类型。
 
 ```
-Phase 8 开始：R=0，在 local/BIOS.md 记录
+Phase 9 开始：R=0，在 local/BIOS.md 记录
 
 对每个类型 T（按依赖顺序，先建基础类型）：
 
@@ -1416,7 +1467,7 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
               ↓  ⏸ 人工审核
               → 进入下一个类型（重复上述流程）
 
-所有类型完成 → Phase 8 结束
+所有类型完成 → Phase 9 结束
 ```
 
 每种类型共消耗 7 轮（SCN27×3 + EVV5×3 + EVV6×1），R 累加。若 EVV6 判断为 `needs-work`，可选择追加第4轮迭代，但通常 3 轮已足够收敛。
@@ -1425,7 +1476,7 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
 
 ### 轮次进度表
 
-在 `local/BIOS.md` Phase 8 节维护进度表，**只记录轮次状态，不记录具体页面**。
+在 `local/BIOS.md` Phase 9 节维护进度表，**只记录轮次状态，不记录具体页面**。
 
 具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIOS.md 只作为进度索引，日志文件才是建页的真实记录。
 
@@ -1442,14 +1493,14 @@ Phase 8 开始：R=0，在 local/BIOS.md 记录
 
 ---
 
-### 8-C 全章节 Wikify（Pilot 词条链接回填）
+### 9-C 全章节 Wikify（Pilot 词条链接回填）
 
 **前置条件**：所有类型的 EVV6 均已完成（8-B 全部通过）。  
 **目标**：将 Pilot 阶段建立的所有词条页面，在全部章节中建立 wikilink，使章节正文与词条互相导航。
 
 > **为何不纯用脚本**：字面匹配会产生大量错误链接——单词内部匹配、前缀/后缀误伤、同名不同义。本步骤脚本只负责发现候选，语义判断和决策由 LLM 逐条执行。
 
-#### 8-C-1 先跑 dry-run 确认候选
+#### 9-C-1 先跑 dry-run 确认候选
 
 ```bash
 # 预览：不写文件，打印各章将新增的链接
@@ -1467,7 +1518,7 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py" \
 - 跳过标题行、代码块、引文行（`>`）、脚注行（`<sup>`）
 - 幂等：已有 `[[...]]` 的实体不重复链接
 
-#### 8-C-2 逐章语义审查（核心步骤）
+#### 9-C-2 逐章语义审查（核心步骤）
 
 对 dry-run 输出逐章审查，**不可批量跳过**：
 
@@ -1491,7 +1542,7 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py" \
   defer:  "agent"×1（上下文含混，入队待 butler 复查）
 ```
 
-#### 8-C-3 应用链接
+#### 9-C-3 应用链接
 
 审查通过后正式写入：
 
@@ -1511,18 +1562,18 @@ Ada
 
 `defer` 的候选（语境含混、暂不确定）追加到 `logs/butler/queue.md` P2 节，由 butler 后续处理。
 
-#### 8-C-4 渲染验证与提交
+#### 9-C-4 渲染验证与提交
 
 - [ ] `./wiki-daemon.sh start`，随机抽查 3–5 个章节，链接可点击跳转，无误链
 - [ ] `defer` 条目已追加到 `logs/butler/queue.md` P2 节
 - [ ] 写入处理日志 `logs/gene-express/YYYY-MM-DD-8C-wikify-summary.md`：
   - 总候选数、accept/reject/defer 分布
   - 典型 reject 理由归类
-- [ ] commit：`wikify: Phase 8-C — link pilot pages in all chapters ({N} links added)`
+- [ ] commit：`wikify: Phase 9-C — link pilot pages in all chapters ({N} links added)`
 
 ---
 
-### 8-D 重建反向链接索引
+### 9-D 重建反向链接索引
 
 **前置条件**：8-C Wikify 全部章节链接已写入并 commit。
 
@@ -1537,11 +1588,11 @@ git add wiki/public/backlinks.json
 
 - [ ] 输出"覆盖 N 个被引用页，共 M 条反向链接"，N、M 均大于零
 - [ ] 本地启动 Wiki，打开任意 pilot 词条页面，确认"引用此页"区块正常显示
-- [ ] commit：`index: rebuild backlinks after Phase 8-C wikify`
+- [ ] commit：`index: rebuild backlinks after Phase 9-C wikify`
 
 ---
 
-### 8-E 首页建设（APP5）
+### 9-E 首页建设（APP5）
 
 **前置条件**：8-D backlinks 重建完成，pilot 词条已可正常渲染。
 
@@ -1588,45 +1639,48 @@ python3 wiki/scripts/build_registry.py
 - [ ] 用户已确认展示策略和图片选项（或接受默认）
 - [ ] `local/config/home.js` 按选择配置完毕
 - [ ] 本地首页渲染正常，无空白区块或报错
-- [ ] commit：`feat: Phase 8-E homepage setup via APP5`
+- [ ] commit：`feat: Phase 9-E homepage setup via APP5`
 
 ---
 
 ### 完成条件
 
-- [ ] **8-A**：CHK7 全部通过（7 项），试建页无遗留阻塞问题
+- [ ] **9-A**：CHK7 全部通过（7 项），试建页无遗留阻塞问题
 - [ ] 所有主要类型完成三轮 SCN27+EVV5 迭代及 EVV6 元反思
 - [ ] 每种类型有 15 个 quality ≥ standard 的 pilot 页
 - [ ] 所有类型模板已定稿（EVV6 状态为 converged 或 partial）
-- [ ] **8-C**：全章节 Wikify 完成，处理日志已写入，defer 条目已入队
-- [ ] **8-D**：backlinks 索引已重建，词条页面"引用此页"区块正常显示
-- [ ] **8-E**：首页已通过 APP5 配置，本地渲染正常
+- [ ] **9-C**：全章节 Wikify 完成，处理日志已写入，defer 条目已入队
+- [ ] **9-D**：backlinks 索引已重建，词条页面"引用此页"区块正常显示
+- [ ] **9-E**：首页已通过 APP5 配置，本地渲染正常
 - [ ] 首页各分区能展示对应类型词条，渲染无报错
 - [ ] 发现的工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列
 - [ ] 回填修订历史：
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
   ```
-- [ ] commit: `pilot: Phase 8 complete — {N} types × 15 pages, templates finalized`
+- [ ] commit: `pilot: Phase 9 complete — {N} types × 15 pages, templates finalized`
 
 ---
 
-## Phase 9 — 总结复盘与启动 Butler
 
-**前置条件**：Phase 8 全部类型的 EVV6 完成且人工审核通过。
+---
+
+## Phase 10 — 总结复盘与启动 Butler
+
+**前置条件**：Phase 9 全部类型的 EVV6 完成且人工审核通过。
 
 **目标**：系统性回顾整个 boot 过程，沉淀发现，提交必要的 RFC，正式宣告 boot 结束，并引导用户进入 butler 日常循环。
 
 ---
 
-### 9-A 全过程问题汇总
+### 10-A 全过程问题汇总
 
-读取以下来源，汇总整个 boot 过程（Phase 0–8）中发现的所有问题：
+读取以下来源，汇总整个 boot 过程（Phase 0–9）中发现的所有问题：
 
 - `ref/rfc/` 下所有已提交的 RFC 文件（按 status 分类：proposed / implemented / rejected）
 - `logs/gene-express/` 下所有 EVV5/EVV6 日志中标注的"遗留问题"和"待 EVV6 关注"条目
-- Phase 8 各轮 CHK7 日志中记录的失败项和修复记录
-- `logs/butler/housekeeping_queue.md` 中在 Phase 8 期间积累的内务条目
+- Phase 9 各轮 CHK7 日志中记录的失败项和修复记录
+- `logs/butler/housekeeping_queue.md` 中在 Phase 9 期间积累的内务条目
 
 此外，**必须读取每个类型最终的 EVV6 日志**，提取各类型的核心 pilot 结论，并在所有类型读完后做一次跨类型横向归纳：
 
@@ -1657,7 +1711,7 @@ RFC 汇总（共 N 个）：
 EVV Pilot 类型汇总：
   · {type}  均分 {N}/100  主要变更：{1句}  遗留：{若有}
   · {type}  均分 {N}/100  主要变更：{1句}  遗留：无
-  （每种类型一行，顺序按 Phase 8 执行顺序）
+  （每种类型一行，顺序按 Phase 9 执行顺序）
 
 EVV5/EVV6 遗留问题（共 N 条）：
   · {类型} {轮次}：{问题描述}
@@ -1667,9 +1721,9 @@ EVV5/EVV6 遗留问题（共 N 条）：
 ════════════════════════════════════════
 ```
 
-### 9-B Boot 过程复盘
+### 10-B Boot 过程复盘
 
-回顾 Phase 0–8 执行过程，针对以下三个层面分别判断是否需要修改：
+回顾 Phase 0–9 执行过程，针对以下三个层面分别判断是否需要修改：
 
 **层面 1：Pilot 流程相关基因**
 
@@ -1697,7 +1751,7 @@ EVV5/EVV6 遗留问题（共 N 条）：
 - 非阻塞性改进意见可放入 housekeeping 队列，不必开 RFC
 - 若无发现，明确写出"本次 boot 未发现需要修改的规范"
 
-### 9-C 提交复盘 RFC（按需）
+### 10-C 提交复盘 RFC（按需）
 
 对 9-B 中判定需要 RFC 的每个目标文件，执行：
 
@@ -1707,7 +1761,7 @@ EVV5/EVV6 遗留问题（共 N 条）：
 
 不同文件的修改意见对应不同 RFC，一次可连续提交多个。
 
-### 9-D 保存 Boot 复盘文档
+### 10-D 保存 Boot 复盘文档
 
 将整个 boot 过程的复盘结论写入 `local/memory/boot_summary.md`（文件不存在则新建，已存在则覆盖）。
 
@@ -1717,7 +1771,7 @@ EVV5/EVV6 遗留问题（共 N 条）：
 ---
 wiki: <wiki-name>
 boot_completed: YYYY-MM-DD
-phases: 0–8
+phases: 0–9
 ---
 
 # Boot 复盘总结
@@ -1762,7 +1816,7 @@ phases: 0–8
 
 ## EVV Pilot 类型汇总
 
-按 Phase 8 执行顺序，每种类型一行：
+按 Phase 9 执行顺序，每种类型一行：
 
 | 类型 | 全局均分 | 模板主要改动（1–2条结构性变更） | 遗留问题 |
 |------|---------|-------------------------------|---------|
@@ -1819,7 +1873,7 @@ git add local/memory/boot_summary.md
 bash wiki/scripts/skill_commit.sh "docs: boot summary for Phase 9 — <wiki-name>"
 ```
 
-### 9-E Boot 结束宣告
+### 10-E Boot 结束宣告
 
 所有 RFC 提交完毕、`boot_summary.md` 保存后，将以下内容打印到屏幕：
 
@@ -1852,7 +1906,7 @@ bash wiki/scripts/skill_commit.sh "docs: boot summary for Phase 9 — <wiki-name
 
 > `{}` 内的占位符均取自 9-A 汇总表与 `boot_summary.md` 中的数据，逐项填入真实值再打印。
 
-### 9-F Butler 实例命名（可选）
+### 10-F Butler 实例命名（可选）
 
 Butler 支持多实例并行，每个实例对应一个专注方向。进入 butler 之前，可以为各实例起有主题感的名字，让建设过程更有代入感。
 
@@ -1924,3 +1978,4 @@ Butler 支持多实例并行，每个实例对应一个专注方向。进入 but
 ---
 
 *完成后勾选上面的 checkbox，逐 phase 推进。*
+
