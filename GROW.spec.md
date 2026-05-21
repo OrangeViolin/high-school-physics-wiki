@@ -98,19 +98,19 @@
   | {{type2}} | ✓/✗ | {{n}} | {{total}} | {{%}} |
 
 - [ ] **确认 type 标签映射完整**：
-  对照 `docs/local/config/types.js` 中的 `TYPE_LABELS`，确认 `docs/pages.json` 中出现的每个 type 均有对应中文标签。缺失的立即补录，否则页面底部类型标签将显示为空白。
+  对照 `docs/wiki/local/config/types.js` 中的 `TYPE_LABELS`，确认 `docs/wiki/pages.json` 中出现的每个 type 均有对应中文标签。缺失的立即补录，否则页面底部类型标签将显示为空白。
   ```bash
   # 列出 pages.json 中所有出现的 type
   python3 -c "
   import json
-  d = json.load(open('docs/pages.json'))
+  d = json.load(open('docs/wiki/pages.json'))
   types = sorted(set(v.get('type','?') for v in d['pages'].values()))
   print(types)
   "
   # 对比 local/config/types.js 中已注册的 TYPE_LABELS key
-  grep -oP "(?<=  )\w+(?=:)" docs/local/config/types.js
+  grep -oP "(?<=  )\w+(?=:)" docs/wiki/local/config/types.js
   ```
-  不在 `TYPE_LABELS` 中的 type → 立即在 `docs/local/config/types.js` 补录，格式：`typeName: '中文标签'`
+  不在 `TYPE_LABELS` 中的 type → 立即在 `docs/wiki/local/config/types.js` 补录，格式：`typeName: '中文标签'`
 
 ---
 
@@ -416,7 +416,7 @@ Phase 0 完成的标志：
 - [ ] 所有主要类型完成后执行 Phase 9 EXIT-GATE（见 `BIRTH.spec.md §9-X`）
 - [ ] 完成后在 GROW.md 补写 Phase 1 记录（等同于 BIRTH Phase 9 记录）
 - [ ] **为 Pilot 阶段引入的所有 type 完善 TYPE_LABELS**：
-  参照 Phase 0-B 的检查方法，确认所有新增 type 均已在 `docs/local/config/types.js` 中注册中文标签。
+  参照 Phase 0-B 的检查方法，确认所有新增 type 均已在 `docs/wiki/local/config/types.js` 中注册中文标签。
 
 ---
 
