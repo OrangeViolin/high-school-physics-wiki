@@ -30,11 +30,13 @@ git diff --name-only HEAD docs/wiki/pages/
 
 | 结果 | 动作 |
 |------|------|
-| E1 FAIL | 终止序列，补调 `record_revision.py <slug>`，重新执行 E1 |
-| E2 critical | 终止序列，报告损失详情，**不修改文件**，由人工决定是否回滚 |
+| E1 FAIL | 终止序列，补调 `record_revision.py <slug>`，重新执行 E1；若仍失败 → **终止 butler 循环** |
+| E2 critical | 终止序列，报告损失详情，**不修改文件**，由人工决定是否回滚；**终止 butler 循环** |
 | E2 warning | 记录警告，继续检查，commit 时附注 `⚠ size-warning` |
-| E3–E4 FAIL | 进入修复循环：修改页面 → 重新执行失败步骤 → 通过后继续 |
-| E5 WARN | 写入本轮 action 日志，commit 正常进行 |
+| E3–E4 FAIL | 进入修复循环：修改页面 → 重新执行失败步骤 → 通过后继续；修复失败 → **终止 butler 循环** |
+| E5 WARN | 写入本轮 action 日志，循环正常继续 |
+
+> **EXIT-GATE 是硬终止门**：任何 FAIL 级别的问题若无法在本轮内修复，butler 循环必须终止，等待人工介入后才能重启。WARN 级别不阻断循环。
 
 ---
 

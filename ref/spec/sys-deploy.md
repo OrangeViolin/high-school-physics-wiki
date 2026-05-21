@@ -33,7 +33,7 @@
 ```
 开发机
   └── publish.sh → docs/wiki/
-       └── git subtree push --prefix=docs/wiki origin gh-pages
+       └── git subtree push --prefix=docs origin gh-pages
                                          │
                               GitHub gh-pages 分支（中转）
                                          │
@@ -76,7 +76,7 @@ wiki-root/
 └── ref/                     # 参考文档（不发布）
 ```
 
-**gh-pages 分支的根目录**（Droplet 方案）对应 `docs/wiki/` 的全部内容，服务器拉取后直接由 Nginx 服务。
+**gh-pages 分支的根目录**（Droplet 方案）对应 `docs/` 的全部内容，服务器拉取后直接由 Nginx 服务。
 
 ---
 
@@ -85,17 +85,17 @@ wiki-root/
 首次执行一次：
 
 ```bash
-# 1. 确保 docs/wiki/ 已有初始内容并已提交到 main
+# 1. 确保 docs/ 已有初始内容并已提交到 main
 bash publish.sh
-git add docs/wiki/
+git add docs/
 git commit -m "wiki: 初始构建产物"
 git push origin main
 
 # 2. 用 subtree 创建 gh-pages 分支
-git subtree push --prefix=docs/wiki origin gh-pages
+git subtree push --prefix=docs origin gh-pages
 ```
 
-完成后，GitHub `gh-pages` 分支的根目录即为 `docs/wiki/` 的内容。
+完成后，GitHub `gh-pages` 分支的根目录即为 `docs/` 的内容。
 
 ---
 
@@ -106,12 +106,12 @@ git subtree push --prefix=docs/wiki origin gh-pages
 bash publish.sh
 
 # 2. 提交到 main
-git add docs/wiki/
+git add docs/
 git commit -m "wiki: 更新页面"
 git push origin main
 
 # 3. 推送到 gh-pages 分支（供 wiki-1 拉取）
-git subtree push --prefix=docs/wiki origin gh-pages
+git subtree push --prefix=docs origin gh-pages
 ```
 
 可将步骤 3 写入 `publish.sh` 末尾（仅 Droplet 方案）：
@@ -137,7 +137,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" docs/wiki/pages \
   --out-lite docs/wiki/pages.lite.json
 
 git push origin main
-git subtree push --prefix=docs/wiki origin gh-pages
+git subtree push --prefix=docs origin gh-pages
 
 echo "发布完成"
 ```
@@ -153,14 +153,14 @@ echo "发布完成"
 **方式 A（推荐）**：强制重建 gh-pages 分支
 
 ```bash
-git push origin "$(git subtree split --prefix=docs/wiki main)":gh-pages --force
+git push origin "$(git subtree split --prefix=docs main)":gh-pages --force
 ```
 
 **方式 B**：先拉取再推
 
 ```bash
-git subtree pull --prefix=docs/wiki origin gh-pages
-git subtree push --prefix=docs/wiki origin gh-pages
+git subtree pull --prefix=docs origin gh-pages
+git subtree push --prefix=docs origin gh-pages
 ```
 
 `gh-pages` 由 subtree 单向生成，不在该分支上直接提交，方式 A 更省心。
@@ -180,7 +180,7 @@ git subtree push --prefix=docs/wiki origin gh-pages
 ```
 
 每个目录是 gh-pages 分支的完整 git 仓库（保留 `.git/`）。
-gh-pages 分支由 `git subtree push` 生成，根目录仅含 `docs/wiki/` 内容，**不含源码、语料、local/ 等**，保留 `.git/` 无安全风险（Nginx 已拦截 `/.` 路径）。
+gh-pages 分支由 `git subtree push` 生成，根目录即 `docs/` 的内容，**不含源码、语料、local/ 等**，保留 `.git/` 无安全风险（Nginx 已拦截 `/.` 路径）。
 
 ### 7.2 首次初始化（每个 wiki 执行一次）
 
@@ -236,8 +236,8 @@ server {
 | 保证项 | 实现方式 |
 |--------|---------|
 | `.git/` 不对外暴露 | Nginx `location ~ /\.` 拒绝所有点开头路径（含 `.git`） |
-| 服务器无脚本/语料 | gh-pages 分支天然只含 `docs/wiki/` 内容，`git subtree push` 单向生成 |
-| 历史与源码不外泄 | `corpus/`、`data/`、`local/` 不进 `docs/wiki/`，不进 gh-pages |
+| 服务器无脚本/语料 | gh-pages 分支天然只含 `docs/` 内容，`git subtree push` 单向生成 |
+| 历史与源码不外泄 | `corpus/`、`data/`、`local/` 不进 `docs/`，不进 gh-pages |
 | 更新原子性 | `git pull --ff-only` 仅快进，不产生 merge commit，失败自动回滚 |
 
 ---
@@ -247,7 +247,7 @@ server {
 | 场景 | 命令 |
 |------|------|
 | 日常发布（Droplet） | `bash publish.sh` |
-| 强制重建 gh-pages 分支 | `git push origin "$(git subtree split --prefix=docs/wiki main)":gh-pages --force` |
+| 强制重建 gh-pages 分支 | `git push origin "$(git subtree split --prefix=docs main)":gh-pages --force` |
 | 服务器首次初始化单个 wiki | `git clone --branch gh-pages --single-branch --depth 1 https://github.com/baojie/<name>.git /var/www/wikis/<name>` |
 | 服务器手动更新单个 wiki | `git -C /var/www/wikis/<name> pull --ff-only` |
 | 服务器手动更新所有 wiki | `for d in /var/www/wikis/*/; do git -C "$d" pull --ff-only; done` |
@@ -259,10 +259,10 @@ server {
 ## 十、注意事项
 
 1. **不要在 `gh-pages` 分支上直接 commit**——它应完全由 `git subtree push` 单向生成
-2. **`docs/wiki/` 路径不要改名**——`--prefix` 参数依赖固定路径
+2. **`docs/` 路径不要改名**——`--prefix` 参数依赖固定路径
 3. **首次推送历史较长时较慢**——subtree 会重写整段历史；后续增量很快
 4. **`publish.sh` 须先于 subtree push 执行**——确保 `pages.json` 等注册表文件已更新
-5. **`docs/wiki/` 不得包含敏感构建产物**——发布前在 `publish.sh` 里过滤 `.env`、调试日志等
+5. **`docs/` 不得包含敏感构建产物**——发布前在 `publish.sh` 里过滤 `.env`、调试日志等
 
 ---
 
