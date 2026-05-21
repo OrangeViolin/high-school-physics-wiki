@@ -230,6 +230,12 @@
   - `lang` 属性（`<html lang="zh-CN">`）由 i18n 插件在运行时动态更新，无需手动改
   - 架构要点：`css/main.css`、`js/core.js`、`plugins/` 本地由 serve.js `--fallback` 透明提供；生产由 CDN 提供
   - **⚠️ Footer 只保留一个**：`page-footer` 等引擎插件会在运行时向 `<footer>` 内注入分类标签。不要在此 `index.html` 中额外添加第二个 `<footer>`，否则页面底部会出现双 footer。
+- [ ] 验证 `index.html` JS/CSS 路径未偏离模板：
+  ```bash
+  grep -q 'href="css/main.css"'  docs/wiki/index.html || echo "❌ CSS路径错误，不得为 memex.min.css"
+  grep -q 'src="js/core.js"'     docs/wiki/index.html || echo "❌ JS路径错误，不得为 memex.min.js"
+  ```
+  两行均无输出 → 通过。有输出 → 立即修正后再继续。
 
 ### 1-C 适配 wiki-daemon.sh
 
