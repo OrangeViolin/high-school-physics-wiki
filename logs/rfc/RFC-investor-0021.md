@@ -22,3 +22,26 @@
 **规范预检**: 需注意 — RFC 路径 `docs/wiki/pages.json`、`docs/wiki/local/` 已过时，ADM2 改为 `docs/`
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/120
+
+---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | Phase 0-B 末尾增加 TYPE_LABELS 检查（含 bash 命令） | ✅ | 路径修正为 docs/ |
+| 2 | Phase 1-E 末尾增加 TYPE_LABELS 验证步骤 | ✅ | 引用 Phase 0-B 方法 |
+
+**Commits**:
+- `4a74e04`: implement RFC-investor-0021: GROW spec Phase 0-B/1-E 增加 TYPE_LABELS 完整性检查
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful
+**差异说明**: 路径 docs/wiki/ → docs/（规范预检修正，非偏离）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
