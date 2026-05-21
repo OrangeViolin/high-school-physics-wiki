@@ -3,7 +3,7 @@ id: RFT3-segment-paragraphs
 wu: 200
 diff_limit: 每章≤50行拆分变动；禁止删减任何字符
 sources: [shiji-kb]
-applicable: false
+applicable: true
 origin: honglou 对话记录分析，2026-05（120回章节段落切分经验）
 scope: general
 tags: [evolve, fix, format, content]

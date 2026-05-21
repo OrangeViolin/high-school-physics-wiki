@@ -5,7 +5,7 @@ wu: 50
 diff_limit: 基础设施层，不直接修改页面内容
 sources: [shiji-kb]
 scope: general
-applicable: false
+applicable: true
 origin: three-body 多实例Butler设计（监听员/破壁人/执剑人/广播员/幸存者五实例并发），fcntl轮号锁+页面级冲突检测，2026-04 实践
 tags: []
 born: 2026-05-12

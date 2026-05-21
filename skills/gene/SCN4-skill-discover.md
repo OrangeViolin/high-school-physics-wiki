@@ -5,7 +5,7 @@ wu: 60
 diff_limit: queue.md 10行
 sources: [shiji-kb]
 scope: general
-applicable: false
+applicable: true
 tags: [discover, scan]
 born: 2026-05-10
 ---

@@ -5,7 +5,7 @@ wu: 100
 diff_limit: 每页≤20行；全库一次性操作
 sources: [shiji-kb]
 scope: general
-applicable: false
+applicable: true
 origin: shiji-kb 对话记录分析，2026-05（HTML网站→wiki迁移经验）
 tags: []
 born: 2026-05-12

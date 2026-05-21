@@ -3,7 +3,7 @@ id: RFT4-chapter-cross-link
 wu: 30
 diff_limit: 每章节页面追加≤15行
 sources: [shiji-kb]
-applicable: false
+applicable: true
 origin: honglou 对话记录分析，2026-05（红楼梦120回互见法增强经验）
 scope: general
 tags: [evolve, fix, wikilink]

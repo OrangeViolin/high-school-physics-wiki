@@ -131,16 +131,16 @@ def check_gene_integrity(gene_dir: str) -> dict:
 
 ```bash
 # 检查所有技能/基因 frontmatter
-python scripts/lint_frontmatter.py --dir skills/
+python scripts/lint_gene_frontmatter.py --dir skills/
 
 # 仅检查基因
-python scripts/lint_frontmatter.py --dir skills/gene/ --type gene
+python scripts/lint_gene_frontmatter.py --dir skills/gene/ --type gene
 
 # 仅检查有问题的文件
-python scripts/lint_frontmatter.py --dir skills/ --only-issues
+python scripts/lint_gene_frontmatter.py --dir skills/ --only-issues
 
 # 输出填写率报告
-python scripts/lint_frontmatter.py --dir skills/ --report
+python scripts/lint_gene_frontmatter.py --dir skills/ --report
 ```
 
 ## 输出格式

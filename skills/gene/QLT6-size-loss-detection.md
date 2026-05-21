@@ -1,5 +1,6 @@
 ---
 id: QLT6-size-loss-detection
+group: QLT
 wu: 3
 diff_limit: 每次edit后必须执行（非可选）
 sources: [shiji-kb]
@@ -14,6 +15,8 @@ born: 2026-05-12
 
 **定义**：每次对 wiki 页面进行内容编辑（enrich/expand/restructure）后，强制运行字数损失检测脚本，按三级阈值决定是否回滚。这是防止批量操作无声删除重要内容的最后防线。
 
+**脚本位置**：`wiki/scripts/butler/check_size_loss.py`
+
 ## 为什么需要这个动作
 
 **honglou 事故**：enrich_quality 批量操作在 13 个页面中删除了 `## 原文引文` 节，字数骤降 30% 以上但无任何错误提示。事故发现前这些页面已被提交并发布。
@@ -25,98 +28,67 @@ born: 2026-05-12
 | 级别 | 字数变化 | 动作 |
 |------|---------|------|
 | **Safe** | 增加或缩减 < 10% | 正常提交 |
-| **Warning** | 缩减 10%–20% | 标注警告后提交；若步骤1同时发现其他问题则一并回滚 |
+| **Warning** | 缩减 10%–20% | 标注警告后提交；若同时发现其他问题则一并回滚 |
 | **Critical** | 缩减 ≥ 20%，**或**关键节丢失 | **无条件立即回滚** |
 
-**关键节铁律**：`## 原文引文`（或等效节名）丢失属于 Critical，不受字数比例限制。这是**不可妥协的强制条件**。
-
-## 执行步骤
-
-### 集成到编辑流程
-
-```bash
-# 伪代码：每次 edit_page.py 调用后自动触发
-python3 wiki/scripts/check_size_loss.py \
-    --before before_edit.txt \
-    --after after_edit.txt \
-    --critical-sections "原文引文,原文,引文"
-
-# 返回值：
-# exit 0 → Safe，继续
-# exit 1 → Warning，人工确认
-# exit 2 → Critical，自动回滚
-```
-
-### check_size_loss.py 核心逻辑
-
-```python
-import sys
-
-def check_size_loss(before_path, after_path, critical_sections=None):
-    before = open(before_path).read()
-    after = open(after_path).read()
-    
-    before_len = len(before)
-    after_len = len(after)
-    
-    # 关键节检查（最高优先级）
-    if critical_sections:
-        for section in critical_sections:
-            if f'## {section}' in before and f'## {section}' not in after:
-                print(f'CRITICAL: 关键节 "{section}" 丢失，立即回滚')
-                sys.exit(2)
-    
-    # 字数比例检查
-    if before_len == 0:
-        sys.exit(0)
-    
-    loss_ratio = (before_len - after_len) / before_len
-    
-    if loss_ratio >= 0.20:
-        print(f'CRITICAL: 字数减少 {loss_ratio:.1%}（≥20%），立即回滚')
-        sys.exit(2)
-    elif loss_ratio >= 0.10:
-        print(f'WARNING: 字数减少 {loss_ratio:.1%}（10-20%），请人工确认')
-        sys.exit(1)
-    else:
-        print(f'SAFE: 字数变化 {loss_ratio:+.1%}')
-        sys.exit(0)
-```
-
-### 集成到 butler 工作流
-
-```bash
-# butler 每次调用 edit_page.py 的模板
-git diff HEAD -- docs/wiki/pages/${SLUG}.md > /tmp/before_${SLUG}.txt
-python3 wiki/scripts/edit_page.py ${SLUG} ...
-python3 wiki/scripts/check_size_loss.py \
-    --before /tmp/before_${SLUG}.txt \
-    --after docs/wiki/pages/${SLUG}.md
-
-if [ $? -eq 2 ]; then
-    git checkout -- docs/wiki/pages/${SLUG}.md
-    echo "已回滚：${SLUG}"
-fi
-```
+**关键节铁律**：`CRITICAL_SECTIONS` 中任一节丢失属于 Critical，不受字数比例限制。
 
 ## 关键节白名单
 
-不同项目的"关键节"名称不同，应在项目配置中定义：
+各项目在 `local/config.md` 中配置，格式：
 
-```yaml
-# wiki/config/quality-gates.yaml
-critical_sections:
-  - 原文引文      # 各项目按自身关键节名配置
+```
+CRITICAL_SECTIONS=参考文献,引文
+```
+
+节名不含 `## ` 前缀，脚本读取时自动补全。未配置时使用默认值 `参考文献,引文`。
+
+`local/config.md` 是项目私有配置（不进主仓），各 wiki 独立维护。
+
+## 调用方式
+
+```bash
+# slug 为页面文件名（不含 .md），支持分桶路径
+python3 wiki/scripts/butler/check_size_loss.py <slug>
+python3 wiki/scripts/butler/check_size_loss.py <slug> --threshold 0.15
+python3 wiki/scripts/butler/check_size_loss.py <slug> --quiet   # 仅返回退出码
+```
+
+退出码：`0` safe / `1` warning / `2` critical
+
+脚本自动完成：
+1. 通过 `page_utils.get_wiki_root()` 解析项目路径（无需 cd）
+2. 在 `docs/wiki/history/**/` 查找 slug 的 history 文件（支持分桶）
+3. 读取当前页面内容（`docs/wiki/pages/**/<slug>.md`，支持分桶）
+4. 从 `git show HEAD:<rel>` 取上一提交版本作为对比基准
+5. 读取 `local/config.md` 中的 `CRITICAL_SECTIONS`
+
+## 集成到 butler 工作流（E2）
+
+每轮 W2 编辑完毕后，出口质量门 E2 对每个 diff 页面调用：
+
+```python
+import subprocess
+rc = subprocess.run(
+    ['python3', 'wiki/scripts/butler/check_size_loss.py', slug],
+    capture_output=True
+).returncode
+
+if rc == 2:
+    raise RuntimeError(f'E2 CRITICAL: {slug} 内容损失，文件保持原状，请人工决定是否回滚')
+elif rc == 1:
+    log_warning(f'E2 WARNING: {slug} 字数轻度缩减')
 ```
 
 ## 已知陷阱
 
 | 陷阱 | 说明 | 解决 |
 |------|------|------|
-| 首次建页误触发 | 新页面 before 为空，任何内容都是"增加" | 跳过 before 长度为 0 的情况 |
-| 合理精简被误判 | 删除冗余内容导致 Warning | 人工确认 Warning 级别即可 |
-| 关键节被重命名 | `## 原文引文` 改为 `## 引文` 触发误报 | 白名单支持多个等效节名 |
+| 首次建页 | 新页面 git 无前一版本，old_size=0 | 脚本已跳过（返回 skip / exit 0） |
+| 合理精简被误判 | 删除冗余导致 Warning | Warning 不阻断，commit 附注 `⚠ size-warning` 即可 |
+| 关键节被重命名 | `## 原文引文` 改为 `## 引文` 触发误报 | 更新 `local/config.md` 的 `CRITICAL_SECTIONS` |
+| 跨 wiki 差异 | 不同项目保护节名称不同 | 各项目独立维护 `local/config.md` |
 
 ## WU 说明
 
-3 WU（含配置关键节白名单 1 WU + 每次执行检测 1 WU + 处理 Warning/Critical 1 WU）。此动作是每次编辑的必要附加步骤，不计入基因的独立 WU。
+3 WU（读配置 + 执行检测 + 处理 Warning/Critical）。每次编辑的必要附加步骤，不计入调用方 gene 的独立 WU。

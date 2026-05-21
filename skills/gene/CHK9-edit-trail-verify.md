@@ -15,7 +15,7 @@ born: 2026-05-21
 1. **history** — `docs/wiki/history/**/<slug>.jsonl` 存在且含本轮写入的记录
 2. **recent** — `docs/wiki/recent.lite.jsonl` 含该页面本轮写入的条目
 
-**调用时机**：出口质量门 E6（每轮 W2 执行完毕后，commit 前）。
+**调用时机**：出口质量门 E1（每轮 W2 执行完毕后，commit 前）。
 
 **原则**：只报告，不修改文件。修复方式是补调 `record_revision.py`。
 
@@ -61,11 +61,10 @@ for line in result.stdout.splitlines():
 import sys
 from pathlib import Path
 sys.path.insert(0, 'wiki/scripts')
-from page_utils import get_wiki_root, get_public
+from page_utils import get_wiki_root, get_history
 
 wiki_root = get_wiki_root()
-public    = get_public(wiki_root)
-hist_dir  = public / 'history'
+hist_dir  = get_history(wiki_root)
 
 def find_history(slug: str) -> Path | None:
     """在 history/ 各子目录中查找 <slug>.jsonl（支持分桶）。"""
@@ -95,11 +94,10 @@ for slug in sorted(slugs):
 import json
 from pathlib import Path
 sys.path.insert(0, 'wiki/scripts')
-from page_utils import get_wiki_root, get_public
+from page_utils import get_wiki_root, get_recent_lite
 
 wiki_root   = get_wiki_root()
-public      = get_public(wiki_root)
-recent_file = public / 'recent.lite.jsonl'
+recent_file = get_recent_lite(wiki_root)
 
 # 读取 recent 中所有页面名
 recent_pages: set[str] = set()

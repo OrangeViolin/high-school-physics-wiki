@@ -5,7 +5,7 @@ wu: 120
 diff_limit: 80行
 sources: [shiji-kb]
 scope: general
-applicable: false
+applicable: true
 tags: []
 born: 2026-05-10
 ---

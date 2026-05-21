@@ -76,7 +76,7 @@ born: 2026-05-19
 import re, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'wiki/scripts'))
-from page_utils import get_wiki_root, get_pages, get_data_dir, strip_frontmatter
+from page_utils import get_wiki_root, get_pages, get_data_dir, strip_frontmatter, find_page_file
 from pn_patterns import PN_CITE_RE
 
 WIKI_ROOT = get_wiki_root()
@@ -301,8 +301,8 @@ def bulk_verify(
     def iter_targets():
         if slugs:
             for s in slugs:
-                p = PAGES_DIR / f'{s}.md'
-                if p.exists():
+                p = find_page_file(s, PAGES_DIR)
+                if p is not None and p.exists():
                     yield s, p.read_text(encoding='utf-8')
         else:
             for p in sorted(PAGES_DIR.rglob('*.md')):

@@ -5,7 +5,7 @@ wu: 200
 diff_limit: 每页≤80行；单次 ≤50页（超则分批）
 sources: [shiji-kb]
 scope: general
-applicable: false
+applicable: true
 origin: shiji-kb 对话记录分析，2026-05（侯国页355页批量建页经验）
 tags: []
 born: 2026-05-12

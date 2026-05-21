@@ -3,7 +3,7 @@ id: CRR2-cross-type-entity-migration
 wu: 35
 diff_limit: 每轮≤1个源类型
 sources: [shiji-kb]
-applicable: false
+applicable: true
 scope: classical-chinese
 origin: shiji-kb 史记实体标注跨类型迁移实践（v2.1-v2.5，14轮约15,400处），三阶段法（always/context/exclude），典型案例：〖;官职〗→〖#身份〗/〖=地名〗→〖◆邦国〗；2026-05 提炼
 tags: [evolve, fix, entity, batch]
