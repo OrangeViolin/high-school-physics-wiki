@@ -1,11 +1,11 @@
-# {{Wiki Name}} — 启动流程 (BIOS)
+# {{Wiki Name}} — 启动流程 (BIRTH)
 
 > 阅读顺序：
 > 1. `$MEMEX_ROOT/CONSTITUTION.md` — 宪法
 > 2. `LAW.md` — 本地法律
 > 3. 本文档 — 启动引导
 
-> **写作原则**：具体 wiki 的 BIOS.md **做一步写一步**。
+> **写作原则**：具体 wiki 的 BIRTH.md **做一步写一步**。
 > 未开始的步骤不预写——直到真正启动该 Phase 时，才从本模板复制对应内容并按实际参数填写。
 > 本文档是模板参考，不是执行清单。
 
@@ -41,7 +41,7 @@
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`，并验证合规：
   - **必须包含**（至少含以下模式）：`tmp/`、`private/`、`*.pyc`、`__pycache__/`、`.DS_Store`、`node_modules/`、`.claude/settings.local.json`
   - **禁止包含**（以下路径不得出现在 .gitignore 中）：
-    `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`corpus/`、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIOS.md`
+    `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`corpus/`、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIRTH.md`
   - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
@@ -160,7 +160,7 @@
 
 - [ ] 提交 Phase 0 建立的所有基础文件：
   ```bash
-  git add BIOS.md CLAUDE.md LAW.md README.md CHANGELOG.md .gitignore
+  git add BIRTH.md CLAUDE.md LAW.md README.md CHANGELOG.md .gitignore
   git add local/ ref/ logs/ data/ docs/ wiki/scripts/
   git add .claude/settings.json .claude/skills/ .claude/commands/
   bash wiki/scripts/skill_commit.sh "chore: Phase 0 初始化基础结构"
@@ -438,13 +438,13 @@
 **插件动态配置（`{id}.config.js`）：**
 
 每个插件在 `$MEMEX_ROOT/wiki/public/plugins.json` 中声明 `"localConfig"` 字段：
-- `"required"` — 配置文件必须存在，否则插件实质上不工作；**在具体 wiki 的 BIOS 2-A 中列出并逐一创建**
+- `"required"` — 配置文件必须存在，否则插件实质上不工作；**在具体 wiki 的 BIRTH 2-A 中列出并逐一创建**
 - `"optional"` — 有合理默认值，需定制时再创建
 - `"no"` — 不读取 localConfig，无需任何配置文件
 
-**具体 wiki 的 BIOS 操作指示：**
+**具体 wiki 的 BIRTH 操作指示：**
 
-> 执行以下命令查出当前所有 `required` 插件，在具体 wiki 的 BIOS.md 2-A 节逐一列出并创建 stub：
+> 执行以下命令查出当前所有 `required` 插件，在具体 wiki 的 BIRTH.md 2-A 节逐一列出并创建 stub：
 > ```bash
 > node -e "
 > const p = JSON.parse(require('fs').readFileSync('$MEMEX_ROOT/wiki/public/plugins.json'));
@@ -652,19 +652,19 @@ description: One-line description
   git add corpus/raw/
   bash wiki/scripts/skill_commit.sh "corpus: epub 转换初步 MD 稿"
   ```
-  > corpus/ 原始语料默认纳入版本控制。如有版权顾虑需排除，由用户在 .gitignore 中手动添加规则，BIOS 不自动忽略。
+  > corpus/ 原始语料默认纳入版本控制。如有版权顾虑需排除，由用户在 .gitignore 中手动添加规则，BIRTH 不自动忽略。
 
 
 ### 3-C 文本质检
 
 > 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
-> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元。基因通过 BIOS（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
+> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元。基因通过 BIRTH（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
 >
 > 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
 
-> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIOS.md 的 4-C 节，
+> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIRTH.md 的 4-C 节，
 > 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
 
 **图像处理（仅 PDF 来源）：**
@@ -918,7 +918,7 @@ pn-citation 插件正则只接受两种 NNN：
 - 书前置内容（封面、目录、前言、序言等）：按出现次序依次使用 `P01`–`P09`
 - 正文章节 NNN 尽量与章节编号对齐（ch01 → `001`，ch02 → `002`），方便引用时直觉对应
 - 附录、参考文献、索引等书后置内容：紧接正文章节顺延编号
-- 多书系列：在 wiki BIOS.md 中确定书号位数和章号位数，并记录进 LAW.md
+- 多书系列：在 wiki BIRTH.md 中确定书号位数和章号位数，并记录进 LAW.md
 
 **第三步：创建并展示 `ref/chapter-order.md`**
 
@@ -948,7 +948,7 @@ pn-citation 插件正则只接受两种 NNN：
 ### 5-B 更新章节 frontmatter（用户确认后执行）
 
 > 执行条件：用户已确认 `ref/chapter-order.md` 次序正确。
-> 本步骤由 `/boot` 在具体 wiki 工作区执行；**BIOS.spec.md 只定义规范**，不写死具体字段值。
+> 本步骤由 `/boot` 在具体 wiki 工作区执行；**BIRTH.spec.md 只定义规范**，不写死具体字段值。
 
 **必选属性：`pn_prefix`**
 
@@ -961,7 +961,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - 值为 NNN 字符串（`"001"`、`"P01"` 等），与 `ref/chapter-order.md` 中的 NNN 列一致
 - 所有已导入页面均加此字段，无例外
 
-**可选属性（按书籍结构决定，/boot 执行时在 wiki BIOS.md 中记录本书选择）：**
+**可选属性（按书籍结构决定，/boot 执行时在 wiki BIRTH.md 中记录本书选择）：**
 
 | 属性 | 类型 | 说明 | 适用场景 |
 |------|------|------|---------|
@@ -972,13 +972,13 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 
 > **判断原则**：原书目录有明确卷/部/编划分 → 加对应属性；纯单卷线性结构 → 只加 `pn_prefix`，可选属性留空。
 
-**具体 wiki 的 BIOS.md 应在此记录：**
+**具体 wiki 的 BIRTH.md 应在此记录：**
 - 本书选用了哪些可选属性
 - 各属性的值域范围（如 vol_num 的范围是 001–003）
 - 分配脚本的调用方式
 
 **执行步骤：**
-- [ ] 在 wiki BIOS.md Phase 4-B 中确认本书选用的可选属性
+- [ ] 在 wiki BIRTH.md Phase 4-B 中确认本书选用的可选属性
 - [ ] 编写（或调用）批量更新脚本，按 `ref/chapter-order.md` 的 NNN 映射逐页更新 frontmatter
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
 - [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`
@@ -995,18 +995,18 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 > - PN 格式规范：`$MEMEX_ROOT/ref/spec/data-pn.md`（哪些元素分配 PN、格式示例）
 > - 基因：`$MEMEX_ROOT/skills/gene/PRE7-chapter-pn-assign.md`
 >
-> **Wiki 专属适配**（在 wiki 本地 BIOS.md 4-E-0 中记录）：
+> **Wiki 专属适配**（在 wiki 本地 BIRTH.md 4-E-0 中记录）：
 > - 本 wiki 有哪些额外跳过元素（超出通用 PRE7 规则的部分）
 > - 本 wiki 使用的 PN 赋号脚本路径
 
 > 流程：**先确认专属规则（4-E-0）→ 跑试验章 → 人工评估 → 有问题提 RFC → 通过后全量推进**。
 > 评估环节目前由人完成；待评估标准稳定后可迁移为 agent 自动评估。
 
-#### 5-C-0 Wiki 专属 PN 规则（必须在试验前在本地 BIOS.md 确认）
+#### 5-C-0 Wiki 专属 PN 规则（必须在试验前在本地 BIRTH.md 确认）
 
 - [ ] 确认 `pn_prefix` 已写入所有目标章节（Phase 4-B 完成）
 - [ ] 阅读 `$MEMEX_ROOT/ref/spec/data-pn.md §2`，了解通用跳过规则
-- [ ] 记录本 wiki 的额外跳过元素（如 sidebar 注释、epub 脚注定义、特殊块类型等），写入 wiki 本地 `BIOS.md` 的 `4-E-0` 节
+- [ ] 记录本 wiki 的额外跳过元素（如 sidebar 注释、epub 脚注定义、特殊块类型等），写入 wiki 本地 `BIRTH.md` 的 `4-E-0` 节
 - [ ] 确认或创建本地 PN 赋号脚本（可从 PRE7 代码示例适配）
 
 #### 5-C-1 试验章（pilot）
@@ -1113,7 +1113,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 > **目标**：建立句子库（Sentence Index）和全文索引（FTS Index），作为内容分析（butler SCN5、QUO20 等）和前端搜索的基础数据。
 > 本 Phase 两个任务各自独立，可并行执行。
 >
-> 注意：具体 Wiki 的 BIOS.md **做一步写一步**——BIOS.spec.md 定义完整步骤，具体 Wiki 执行时按需勾选。
+> 注意：具体 Wiki 的 BIRTH.md **做一步写一步**——BIRTH.spec.md 定义完整步骤，具体 Wiki 执行时按需勾选。
 
 ### 6-A 句子库（Sentence Index）
 
@@ -1206,12 +1206,12 @@ SCN23-entity-type-survey
 1. 审查 `wiki/local/config/types.js`，确认当前 `TYPE_LABELS` 覆盖所有主要类型
 2. 对缺失的类型补充 label（中文显示名 + 颜色）
 3. 对占比 < 1% 的边缘类型，决定合并到近似类型还是保留
-4. 更新本地 `BIOS.md` 中 Phase 7-B 节的类型表
+4. 更新本地 `BIRTH.md` 中 Phase 7-B 节的类型表
 
 **完成条件**：
 - [ ] type-survey.md 已生成
 - [ ] types.js 中所有 type 均有对应 label
-- [ ] 类型表已同步到 CLAUDE.md / BIOS.spec.md
+- [ ] 类型表已同步到 CLAUDE.md / BIRTH.spec.md
 
 > 此阶段仅在新 wiki 首次启动时执行一次；后续类型扩充通过 FIX8/FIX19 按需处理。
 
@@ -1422,7 +1422,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
    > skip/warn 项需人工确认；fail 项须修复后重跑。
 
 3. **处置**：
-   - 全部通过 → 在 `local/BIOS.md` Phase 9-A 节记录"CHK7 通过"，进入 9-B 批量循环
+   - 全部通过 → 在 `local/BIRTH.md` Phase 9-A 节记录"CHK7 通过"，进入 9-B 批量循环
    - 有失败项 → 提交 RFC 或修复内容，重跑 CHK7；**不得带未通过项进入批量循环**
 
 > CHK7 日志记录在 `logs/gene-express/YYYY-MM-DD-CHK7-{slug}-pass.md`（或 `blocked`）。
@@ -1433,7 +1433,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ### 轮次计数
 
-Phase 9 启动时在 `local/BIOS.md` Phase 9 节初始化轮次计数器：
+Phase 9 启动时在 `local/BIRTH.md` Phase 9 节初始化轮次计数器：
 
 ```
 Phase 9 轮次：R=0
@@ -1473,7 +1473,7 @@ Phase 9 轮次：R=0
 每种类型执行独立的三轮迭代，三轮结束后做元反思，再进入下一种类型。
 
 ```
-Phase 9 开始：R=0，在 local/BIOS.md 记录
+Phase 9 开始：R=0，在 local/BIRTH.md 记录
 
 对每个类型 T（按依赖顺序，先建基础类型）：
 
@@ -1536,9 +1536,9 @@ Phase 9 开始：R=0，在 local/BIOS.md 记录
 
 ### 轮次进度表
 
-在 `local/BIOS.md` Phase 9 节维护进度表，**只记录轮次状态，不记录具体页面**。
+在 `local/BIRTH.md` Phase 9 节维护进度表，**只记录轮次状态，不记录具体页面**。
 
-具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIOS.md 只作为进度索引，日志文件才是建页的真实记录。
+具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIRTH.md 只作为进度索引，日志文件才是建页的真实记录。
 
 | 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | r3-EVV5 | EVV6 | EXIT-GATE | 状态 |
 |------|---------|---------|---------|---------|---------|---------|------|-----------|------|
@@ -1698,7 +1698,8 @@ python3 wiki/scripts/build_registry.py
 
 - [ ] 用户已确认展示策略和图片选项（或接受默认）
 - [ ] `local/config/home.js` 按选择配置完毕
-- [ ] 本地首页渲染正常，无空白区块或报错
+- [ ] 执行 **CHK11**（[homepage-deploy-check]($MEMEX_ROOT/skills/gene/CHK11-homepage-deploy-check.md)）L1–L5 自动化检查，全部 PASS
+- [ ] 人工执行 CHK11 L6 浏览器检查，无异常
 - [ ] commit：`feat: Phase 9-E homepage setup via APP5`
 
 ---
@@ -1792,7 +1793,7 @@ EVV5/EVV6 遗留问题（共 N 条）：
 | EVV6 | {若有} | 是/否 |
 | CHK7 | {若有} | 是/否 |
 
-**层面 2：Boot 流程本身**（BIOS.spec.md 各 Phase 的规范描述）
+**层面 2：Boot 流程本身**（BIRTH.spec.md 各 Phase 的规范描述）
 
 | Phase | 问题描述 | 是否需要 RFC |
 |-------|---------|------------|
