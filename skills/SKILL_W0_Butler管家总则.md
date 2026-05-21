@@ -154,12 +154,15 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
   │
   ├─Step 9  记账（record_action.py + queue 标记 + release_round.py）
   │
-  ├─Step 9.5 基本质量检查（对本轮处理的页面依次执行）
-  │           HKP13 — 结构健康检查
-  │           HKP31 — 格式合规检查
-  │           QUO23 — 行内 PN 断言核验
-  │           QUO24 — PN 引文准确性审计
-  │           任一检查不达标 → 立即停止循环，记 fail，等待人工介入
+  ├─Step 9.5 EXIT-GATE（对本轮产出执行完整出口质量门）
+  │           按 ref/spec/workflow-exit-gate.md 执行 E1–E5 序列
+  │           作用域：git diff --name-only HEAD docs/wiki/pages/ 的本轮页面
+  │           E1 CHK9 — 足迹核验（FAIL → 先补 record_revision.py）
+  │           E2 QLT6 — 字数损失检测（critical → 立即停止，人工决定是否回滚）
+  │           E3 CHK6 — 14 项结构合规（FAIL → 修复后重验）
+  │           E4 QUO23 — PN 断言语义核验（FAIL → 修复后重验）
+  │           E5 LNT14 — 空 wikilink 检测（WARN，记录不阻断）
+  │           任一 FAIL 未修复 → **终止 butler 整个循环**，记 fail，等待人工介入后才能重启
   │
   └─Step 10 → 回到 Step 1（永续）
 ```
@@ -237,7 +240,7 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 - 用户说"停止"/"pause"
 - W5 反思提案需要用户 review
 - 连续 5 轮全部 fail（执行层）
-- 任一轮质检（Step 9.5）不达标
+- EXIT-GATE（Step 9.5）有任一 FAIL 项未修复（**硬终止**，不得跳过继续下一轮）
 
 ---
 
