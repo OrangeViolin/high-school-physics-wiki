@@ -116,7 +116,7 @@ RFC-<wiki>-NNNN 当前状态为 <status>，跳过。
 
 1. 从 RFC Proposed change 建立实施清单
 2. 逐项检查：是否已存在 / 是否在范围内 / accept-modified 的调整方向
-3. 按 memex 规范落地（脚本、基因文件、BIOS.spec.md、ref/spec/ 等）
+3. 按 memex 规范落地（脚本、基因文件、BIRTH.spec.md、ref/spec/ 等）
 4. 每项完成后语法验证（Python 脚本 `python3 -m py_compile`）
 5. **commit 前**调用 ADM3 pre-commit review，不通过则补做，直到 faithful
 6. Git commit

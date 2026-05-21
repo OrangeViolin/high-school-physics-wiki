@@ -161,7 +161,7 @@ Chapter sampling coverage: N% (M chapters / T total)
 
 ```bash
 # 编辑 types.js，添加确认的 type 条目
-# 格式参考 BIOS.spec.md Phase 2-C
+# 格式参考 BIRTH.spec.md Phase 2-C
 vi docs/wiki/local/config/types.js
 ```
 

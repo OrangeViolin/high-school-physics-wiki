@@ -16,7 +16,7 @@ post: EVV5
 
 **定义**：Phase 8 循环的建页单元。每次执行针对**同一类型**从语料中选出 5 个代表性实体，按类型模板建立 `standard` 质量示范页，完成后触发 EVV5 对本批次进行反思。每种类型执行三轮（r1/r2/r3），每轮各建 5 页，三轮结束后触发 EVV6 元反思。
 
-对应 BIOS.spec.md Phase 8 循环中的建页环节。
+对应 BIRTH.spec.md Phase 8 循环中的建页环节。
 
 ## 触发条件
 
@@ -27,12 +27,12 @@ post: EVV5
 
 ### Step 1 — 确认当前类型与轮次
 
-读取 `local/BIOS.md` Phase 8 进度表，确认：
+读取 `local/BIRTH.md` Phase 8 进度表，确认：
 - 当前处理的类型 `{type}`
 - 当前轮次 `{round_in_type}`（r1 / r2 / r3）
 
 ```bash
-grep -A 20 "Phase 8 进度" local/BIOS.md | head -20
+grep -A 20 "Phase 8 进度" local/BIRTH.md | head -20
 ```
 
 若本轮日志文件已存在（中断续跑），跳至 Step 3 直接读日志执行。
@@ -53,7 +53,7 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "{类�
 
 选定后，**立即创建本轮日志文件**（路径见"执行日志"节），在"本轮建页计划"表中填写 5 个实体的 slug、词条名、主要 PN 来源、选页理由。
 
-> **日志先于执行**：具体建哪些页，记录在日志里，不写入 BIOS.md。BIOS.md 只更新轮次状态（R 编号 + 进行中/完成）。
+> **日志先于执行**：具体建哪些页，记录在日志里，不写入 BIRTH.md。BIRTH.md 只更新轮次状态（R 编号 + 进行中/完成）。
 
 ### Step 3 — 读日志并逐页建页
 
@@ -129,9 +129,9 @@ EOF
 
 验证通过后，在本轮日志文件的建页结果表中逐行填写验证结果（✓/✗）。
 
-### Step 5 — 更新 BIOS 进度并等待审核
+### Step 5 — 更新 BIRTH 进度并等待审核
 
-在 `local/BIOS.md` Phase 8 进度表中，将本轮状态从"进行中"更新为"待审核"，并填写日志文件路径（供人工审核时查阅）。
+在 `local/BIRTH.md` Phase 8 进度表中，将本轮状态从"进行中"更新为"待审核"，并填写日志文件路径（供人工审核时查阅）。
 
 **暂停，等待人工审核**。审核通过后由人工触发 EVV5。
 
@@ -141,7 +141,7 @@ EOF
 |------|------|
 | Pilot 页 ×5（standard） | `docs/wiki/pages/{bucket}/{slug}.md` |
 | 本轮执行日志（计划+结果） | `logs/gene-express/YYYY-MM-DD-R{R}-SCN27-{type}-r{n}.md` |
-| BIOS 进度状态更新 | `local/BIOS.md` Phase 8（仅状态，无页面详情） |
+| BIRTH 进度状态更新 | `local/BIRTH.md` Phase 8（仅状态，无页面详情） |
 
 ## 后置动作
 

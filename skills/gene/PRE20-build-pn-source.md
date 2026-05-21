@@ -74,9 +74,9 @@ print(list(d.items())[0])
 
 ---
 
-## BIOS.spec.md 集成
+## BIRTH.spec.md 集成
 
-在 BIOS.spec.md Phase 4-H 定义（PRE7 之后、butler 启动之前）：
+在 BIRTH.spec.md Phase 4-H 定义（PRE7 之后、butler 启动之前）：
 
 ```
 Phase 4-H: 构建 PN 检索源

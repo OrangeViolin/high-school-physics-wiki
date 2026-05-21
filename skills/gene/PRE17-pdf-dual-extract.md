@@ -25,7 +25,7 @@ born: 2026-05-18
 | 扫描 PDF（无文字层） | 全是图片，不可复制 | ⚠️ 需先 OCR（tesseract 等）再执行 |
 | 混合 PDF | 部分页有文字层，部分是图片 | ⚠️ 分段处理，记录混合区间 |
 
-在 wiki `BIOS.md` 的 4-C 节记录本书的 PDF 类型判断结果。
+在 wiki `BIRTH.md` 的 4-C 节记录本书的 PDF 类型判断结果。
 
 ## 工具准备
 
@@ -79,7 +79,7 @@ ppx 同时提取图片，按页码命名 `images/[页码]-[序号].png`。
 
 ## 步骤三：记录提取情况
 
-在 wiki `BIOS.md` 4-C 节补充记录：
+在 wiki `BIRTH.md` 4-C 节补充记录：
 - 使用的提取工具及版本
 - 已知提取缺陷（如某章提取失败、图片全部丢失等）
 - 扫描版 OCR 工具及质量评估
@@ -89,4 +89,4 @@ ppx 同时提取图片，按页码命名 `images/[页码]-[序号].png`。
 - [ ] `corpus/raw.txt` 存在，可搜索文字
 - [ ] `corpus/corpus.md` 存在，包含基本 Markdown 结构
 - [ ] `corpus/images/` 目录存在，有图片文件（若书含图）
-- [ ] BIOS.md 4-C 节已记录 PDF 类型和提取工具
+- [ ] BIRTH.md 4-C 节已记录 PDF 类型和提取工具

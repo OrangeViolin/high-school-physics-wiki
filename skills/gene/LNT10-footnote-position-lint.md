@@ -6,7 +6,7 @@ diff_limit: 每轮一个 wiki 全部章节页面
 sources: [aima, shiji-kb]
 scope: general
 applicable: true
-origin: BIOS Phase 4-D PN 前 lint 流水线——epub/Pandoc 导入后 <sup> 式脚注内容常散落在段间而非章末；原生 Markdown [^N] 脚注定义亦需验证位置与配对；2026-05 新建
+origin: BIRTH Phase 4-D PN 前 lint 流水线——epub/Pandoc 导入后 <sup> 式脚注内容常散落在段间而非章末；原生 Markdown [^N] 脚注定义亦需验证位置与配对；2026-05 新建
 tags: [detect, fix, format]
 born: 2026-05-16
 ---

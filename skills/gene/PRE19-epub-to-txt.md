@@ -67,4 +67,4 @@ PRE7（chapter-pn-assign，赋号）
 
 ## WU 说明
 
-5 WU（脚本执行 1 WU + 产出验证 2 WU + BIOS.md 记录 2 WU）。
+5 WU（脚本执行 1 WU + 产出验证 2 WU + BIRTH.md 记录 2 WU）。

@@ -1,7 +1,7 @@
 ---
-description: 执行 BIOS.md，推进 wiki 建设
+description: 执行 BIRTH.md，推进 wiki 建设
 ---
 
 # /boot
 
-Read `BIOS.md`, check current progress, advance to next incomplete phase.
+Read `BIRTH.md`, check current progress, advance to next incomplete phase.

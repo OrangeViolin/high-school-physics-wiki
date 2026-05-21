@@ -142,7 +142,7 @@ Wiki: <wiki_name>
   ref/rfc/rfc-<wiki>-000X-*.md（历史文件，保留原文）
 
 【受影响文件列表（前 10）】
-  - BIOS.md（3 处）
+  - BIRTH.md（3 处）
   - wiki/scripts/assign_pn.py（1 处）
   ...
 
@@ -231,7 +231,7 @@ for (旧, 新) in 替换规则:
 
 ## 受影响文件
 
-- `BIOS.md`（3 处）
+- `BIRTH.md`（3 处）
 - `wiki/scripts/assign_pn.py`（1 处）
 
 ## 验证结果
@@ -282,7 +282,7 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ✅ <wiki_name> 已同步（commit: <SHA>）
 
 变更摘要：
-- BIOS.md：3 处路径引用更新
+- BIRTH.md：3 处路径引用更新
 - wiki/scripts/assign_pn.py：注释更新
 
 执行报告：logs/evolve/YYYY-MM-DD-<来源slug>.md
@@ -316,7 +316,7 @@ memex 在 aima repo 创建 issue："skills/atomic/ → skills/gene/ 路径变更
 执行流程：
 1. 读取 issue #1
 2. 解析：路径重命名 `skills/atomic/` → `skills/gene/`，文本替换"原子动作"→"基因"
-3. 扫描：BIOS.md（3处），assign_pn.py（1处）
+3. 扫描：BIRTH.md（3处），assign_pn.py（1处）
 4. 展示预览，确认
 5. 应用替换，验证，提交
 6. 在 issue #1 留回复

@@ -29,7 +29,7 @@ born: 2026-05-15
 实施清单：
 □ 1. 创建脚本 wiki/scripts/xxx.py
 □ 2. 创建基因定义 skills/gene/XXX-yyy.md
-□ 3. 更新 BIOS.spec.md Phase N-X
+□ 3. 更新 BIRTH.spec.md Phase N-X
 □ 4. 更新 ref/spec/yyy.md
 □ ...
 ```
@@ -46,7 +46,7 @@ born: 2026-05-15
 
 | 检查项 | 说明 |
 |--------|------|
-| **路径约定** | 文件路径/默认值是否违反项目目录规范（BIOS.spec.md 使用 `docs/wiki/`，非 `site/wiki/`） |
+| **路径约定** | 文件路径/默认值是否违反项目目录规范（BIRTH.spec.md 使用 `docs/wiki/`，非 `site/wiki/`） |
 | **命名规范** | 提议的变量名、文件名、frontmatter 字段是否遵守项目约定 |
 | **重复/冲突** | 提议的新产物是否与现有基因、脚本、规范文档重复 |
 | **宪法合规** | 提案是否符合 CONSTITUTION.md 的核心原则 |
@@ -100,7 +100,7 @@ born: 2026-05-15
 - 按 RFC 的 Algorithm / Normalization rules 完整实现，不简化
 - 脚本顶部注释注明来源 RFC ID
 
-**BIOS.spec.md 更新**：
+**BIRTH.spec.md 更新**：
 - 严格按 RFC 指定的 Phase 和位置插入，不随意改 Phase 编号
 
 **其他文档更新**：按 RFC 逐字落实，不添加未经 RFC 提议的内容。
@@ -112,7 +112,7 @@ born: 2026-05-15
 每项实施完成后验证：
 - 新脚本：语法检查（`python3 -m py_compile`），空跑确认无 crash
 - 新基因文件：frontmatter 完整，描述准确
-- BIOS/文档更新：与 RFC Proposed change 逐条对照，无遗漏
+- BIRTH/文档更新：与 RFC Proposed change 逐条对照，无遗漏
 
 ---
 

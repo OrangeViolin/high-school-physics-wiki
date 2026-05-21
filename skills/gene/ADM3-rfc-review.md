@@ -42,7 +42,7 @@ born: 2026-05-15
 Review 清单：
 ✅ 1. 脚本 wiki/scripts/xxx.py — 创建，按 RFC Algorithm 完整实现
 ✅ 2. 基因 skills/gene/PRE12-xxx.md — 创建，命名符合规范
-⚠️ 3. BIOS.spec.md Phase 3-B — 已更新，但描述比 RFC 简化（说明差异）
+⚠️ 3. BIRTH.spec.md Phase 3-B — 已更新，但描述比 RFC 简化（说明差异）
 ❌ 4. ref/spec/yyy.md — RFC 要求更新，ADM2 未实施
 ```
 
@@ -95,7 +95,7 @@ baojie/memex@<full-sha>
 |---|---------|---------|------|
 | 1 | 创建脚本 xxx.py | ✅ | baojie/memex@<sha> |
 | 2 | 基因定义 | ✅ | baojie/memex@<sha> |
-| 3 | BIOS.spec.md 更新 | ⚠️ | 描述简化，见下 |
+| 3 | BIRTH.spec.md 更新 | ⚠️ | 描述简化，见下 |
 | 4 | ref/spec/yyy.md | ❌ | 未实施 |
 
 ### 差异说明
