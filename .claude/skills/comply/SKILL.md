@@ -1,275 +1,95 @@
 ---
 name: comply
-description: 对任意 wiki 页面执行全量合规检查，四大类共 22 项：K（违宪违法，K1–K6）、G（逻辑错误，G1–G3）、T（过时检查，T1–T3）、C（内容风格，C1–C8 原有）。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
+description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行C1–C8格式检查。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
 ---
 
-# /comply — Wiki 页面全量合规检查
+# /comply — 项目文件合规检查
 
 ## 用法
 
 ```
-/comply wiki/public/pages/turing.md
-/comply <任意 .md 文件路径>
+/comply skills/gene/PRE6-corpus-linebreak-repair.md
+/comply ref/spec/workflow-pdf-to-md.md
+/comply wiki/scripts/build_chapter_pages.py
+/comply docs/wiki/pages/turing.md
 ```
 
 ## 概述
 
-对 wiki 页面执行四大类共 22 项检查，**只报告，不修改文件**。
-
-| 类别 | 检查项 | 依据 |
-|------|--------|------|
-| K 违宪违法 | K1–K6 | CONSTITUTION.md + LAW.md |
-| G 逻辑错误 | G1–G3 | 内容自洽性 |
-| T 过时检查 | T1–T3 | 时效性 |
-| C 内容风格 | C1–C8 | CONSTITUTION §8–9 |
+对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查，**只报告，不修改文件**。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C8 格式检查。
 
 ---
 
-## 执行步骤
+## 第一类：过时错误
 
-### Step 0 — 读取上下文
+**目标**：找出文档中**不再符合项目当前实际状态**的内容。
 
-```python
-import re, sys, pathlib
+执行前建立项目现状快照（按需读取相关文件）：
+- `skills/gene/README.md` — 当前有效基因列表及编号
+- `wiki/scripts/` — 当前存在的脚本文件名及函数签名
+- `.claude/skills/` — 当前可用 skill 列表
+- `ref/spec/` — 当前 spec 文件列表
 
-path = sys.argv[1]
-txt = pathlib.Path(path).read_text()
-parts = txt.split('---', 2)
-fm_raw = parts[1] if len(parts) >= 3 else ''
-body = parts[2] if len(parts) >= 3 else txt
+对照快照，在被审文件中寻找：
 
-# 读取 frontmatter 字段
-def fm_get(key):
-    m = re.search(rf'^{key}:\s*(.+)$', fm_raw, re.M)
-    return m.group(1).strip() if m else ''
+- **引用了已不存在或已改名的基因**：如某 PRE/COR/CHK/SCN 编号已废弃、合并或重命名
+- **引用了已不存在或已迁移的脚本**：脚本文件名、函数名、参数签名已变更；或 import 的模块路径已变化
+- **引用了已不存在或已迁移的路径**：目录结构、配置文件路径已发生变化
+- **引用了已废弃的 skill**：调用方式、命令名、参数已变更
+- **引用了已被替代的 spec**：ref/spec/ 下已删除或重构的规范文件
+- **描述某功能"尚未实现"或"待完成"，但该功能实际上已存在**
+- **脚本文件本身**：调用了已不存在的函数、导入了已改名的模块、硬编码了已变更的路径
 
-page_type = fm_get('type')
-page_id = fm_get('id')
-page_label = fm_get('label')
-page_desc = fm_get('description')
-```
-
-同时：
-1. 读取项目根目录 `CONSTITUTION.md`（提取 §4.5 单字禁链表、§5.1 必填字段列表）
-2. 读取项目 `LAW.md`（提取允许的 `type` 列表、PN 范围映射）
+每处报告：文档写了什么 → 实际现状是什么 → 建议修正方向。
 
 ---
 
-## 第一类：K — 违宪违法检查（K1–K6）
+## 第二类：逻辑错误
 
-### K1 单字禁链（CONSTITUTION §4.5）
+**目标**：找出文档**自身内部的逻辑一致性问题**，不依赖外部文件判断。
 
-规则：`[[X]]` 中 X 为单个汉字（或 ≤2 字的通用词）时，禁止链接。
+寻找：
 
-```python
-single_wikilinks = re.findall(r'\[\[(.{1,2})\]\]', body)
-issues = []
-for w in single_wikilinks:
-    if len(w.replace(' ', '')) <= 2:
-        issues.append(f'  - 单字/双字禁链: [[{w}]]')
-print('\n'.join(issues) if issues else 'OK')
-```
+- **前后不一致**：同一文档中对同一对象（路径、变量名、参数、步骤编号）的描述相互矛盾
+- **步骤跳跃**：流程中某步骤依赖的前置条件在前文未被建立，或步骤间有隐含的依赖关系未说明
+- **条件与结论不匹配**：规则的触发条件与对应的处理结果之间存在逻辑断层
+- **示例与规则不符**：文档中的示例代码、示例输出或示例场景与正文描述的规则不一致
+- **范围声明与实际内容不符**：文档声称覆盖某范围，但实际只处理了其中一部分
 
-### K2 frontmatter 必填字段缺失（CONSTITUTION §5.1）
-
-规则：`id`、`type`、`label`、`description` 为必填字段，任一缺失即违规。
-
-```python
-required = ['id', 'type', 'label', 'description']
-missing = [f for f in required if not fm_get(f)]
-print('\n'.join(f'  - 缺少必填字段: {f}' for f in missing) if missing else 'OK')
-```
-
-### K3 YAML 特殊字符未转义（CONSTITUTION §5.3）
-
-规则：frontmatter 字段值含 `: ` 或未配对引号时必须加引号包裹。
-
-```python
-issues = []
-for i, line in enumerate(fm_raw.splitlines(), 1):
-    if ':' in line and not line.strip().startswith('#'):
-        key, _, val = line.partition(':')
-        val = val.strip()
-        if val and ': ' in val and not (val.startswith('"') or val.startswith("'")):
-            issues.append(f'  - frontmatter line {i}: 含 `: ` 未加引号: {line.strip()!r}')
-        if val.count('"') % 2 != 0 or val.count("'") % 2 != 0:
-            issues.append(f'  - frontmatter line {i}: 引号未配对: {line.strip()!r}')
-print('\n'.join(issues) if issues else 'OK')
-```
-
-### K4 页面类型不在 LAW.md 允许列表（LAW.md §页面类型）
-
-读取 `LAW.md` 中的 `type` 枚举表（通常以 Markdown 表格形式列出），检查 `page_type` 是否合法。
-
-```python
-# 读取 LAW.md，提取 type 列
-law_path = pathlib.Path(path).parents[
-    next(i for i, p in enumerate(pathlib.Path(path).parents) if (p / 'LAW.md').exists())
-] / 'LAW.md'
-law_txt = law_path.read_text() if law_path.exists() else ''
-allowed_types = re.findall(r'^\|\s*`?(\w+)`?\s*\|', law_txt, re.M)
-allowed_types = [t for t in allowed_types if t not in ('type', 'Type', '---')]
-
-if allowed_types and page_type and page_type not in allowed_types:
-    print(f'  - type "{page_type}" 不在 LAW.md 允许列表: {allowed_types}')
-else:
-    print('OK')
-```
-
-### K5 PN 引注超出 LAW.md 声明范围（LAW.md §PN 映射）
-
-读取 `LAW.md` 中的 PN 范围映射（章节号 → PN 区间），检查正文中的每个 PN 是否落在声明范围内。
-
-```python
-# 从 LAW.md 提取 PN 范围，格式如 "001–099 | 第一章"
-pn_ranges = []
-for m in re.finditer(r'(\d{3,4})[–\-~](\d{3,4})', law_txt):
-    pn_ranges.append((int(m.group(1)), int(m.group(2))))
-
-cited_pns = re.findall(r'[（(](\d{3,4})-(\d{3})[）)]', body)
-issues = []
-if pn_ranges:
-    for chap, para in cited_pns:
-        chap_n = int(chap)
-        in_range = any(lo <= chap_n <= hi for lo, hi in pn_ranges)
-        if not in_range:
-            issues.append(f'  - PN ({chap}-{para}) 超出 LAW.md 声明范围')
-print('\n'.join(issues) if issues else 'OK')
-```
-
-### K6 corpus 路径引用（CONSTITUTION §1.4）
-
-规则：wiki 页面内容中不得出现 `corpus/` 路径引用（原文应以 PN 引注，不得直链 corpus 文件）。
-
-```python
-corpus_refs = re.findall(r'corpus/[^\s\)】」]+', body)
-print('\n'.join(f'  - 不得直引 corpus 路径: {r!r}' for r in corpus_refs) if corpus_refs else 'OK')
-```
+每处报告：哪两处内容矛盾 → 矛盾点 → 哪一处表述更可能正确。
 
 ---
 
-## 第二类：G — 逻辑错误检查（G1–G3）
+## 第三类：违宪违法
 
-### G1 年份悖论
+**目标**：找出文档中违反 `CONSTITUTION.md` 或本项目 `LAW.md` 规范的内容。
 
-检测同页出现的生卒年、起止年是否逆序，以及年份之间的不可能关系。
+执行前读取 `CONSTITUTION.md` 全文，以及 `LAW.md`（若存在）。
 
-```python
-# 模式：生于X年…卒于Y年 / X年–Y年 / X至Y年
-issues = []
-# 检测生卒年倒置
-birth_death = re.findall(r'生于\s*([12][0-9]{3})年.*?[（(]?([12][0-9]{3})–([12][0-9]{3})[）)]?', body, re.S)
-for b, s, e in birth_death:
-    if int(s) > int(e):
-        issues.append(f'  - 年份悖论：起止年倒置 {s}–{e}')
-    if int(b) > int(s):
-        issues.append(f'  - 年份悖论：出生年 {b} 晚于起始年 {s}')
-# 检测 X–Y 格式中 X > Y
-for m in re.finditer(r'\b([12][0-9]{3})[–\-]([12][0-9]{3})\b', body):
-    y1, y2 = int(m.group(1)), int(m.group(2))
-    if y1 > y2:
-        ln = body[:m.start()].count('\n') + 1
-        issues.append(f'  - line {ln}: 年份区间倒置: {m.group()}')
-print('\n'.join(issues) if issues else 'OK')
-```
+检查文档中是否：
 
-### G2 同页自相矛盾断言（LLM 语义检查）
+- **描述或指导了违反核心铁律的操作**：如直接操作 memex 路径、绕过 hook、使用 `git add -A`、overwrite 已有内容（§1）
+- **违反命名规约**：如用"但丁"代替"管家"，或其他 §13 及 LAW.md 中的命名约定
+- **违反工具链约束**：如描述用 Edit/Write 直接写 wiki 页面（应用 add_page.py/edit_page.py，§2）
+- **违反 PN 或 wikilink 格式规定**：错误示范或错误指导（§3、§4）
+- **违反 LAW.md 专属规则**：本 wiki 特有的类型定义、范围约定、语言约定等
 
-逐段阅读正文，检测是否存在互相否定的实质性断言。重点关注：
-- 同一人物/事件的不同日期陈述
-- 同一命题的肯定与否定并存
-- 数据或度量值的前后不一致
+注意：若目标是 wiki 页面，C1–C8 已覆盖 §8（写作风格）和 §9（引文），违宪检查不重复报告这两节；但其他条款违规仍需列出。
 
-**执行方式**：将正文按节分组，逐节与其他节对比，输出可疑矛盾对。置信度 low 的不报告，只报告 medium/high。若正文少于 200 字，跳过本项（篇幅不足以产生内部矛盾）。
-
-输出格式：
-```
-  - 疑似矛盾：
-      节A（line X）: "…"
-      节B（line Y）: "…"
-      理由: [简短说明]
-```
-
-### G3 PN 引注指向空白区间
-
-若某 PN `(NNN-PPP)` 中的 NNN 章在 LAW.md 中已声明，但 PPP 段号明显超出该章合理范围（如段号 > 500），标记为可疑。
-
-```python
-# 粗筛：段号异常大（> 500 通常是笔误）
-issues = []
-for chap, para in re.findall(r'[（(](\d{3,4})-(\d{3})[）)]', body):
-    if int(para) > 500:
-        issues.append(f'  - PN ({chap}-{para}): 段号 {para} 异常大，疑似笔误')
-print('\n'.join(issues) if issues else 'OK')
-```
+每处报告：引用具体条款（§X.X）→ 原文写了什么 → 应如何修正。
 
 ---
 
-## 第三类：T — 过时检查（T1–T3）
+## 第四类：C1–C8 格式检查（仅限 wiki 页面）
 
-### T1 相对时间引用无年份锚定
-
-规则：「目前」「近年来」「当前」「最近」「今年」「去年」等词若未附具体年份，内容会随时间失效。
-
-```python
-REL_TIME = re.compile(
-    r'(目前|近年(来)?|当前|近期|最近|今年|去年|前年|近几年|近十年|当下|如今)'
-    r'(?![^\n。]*[12][0-9]{3}年)'   # 同句内没有具体年份
-)
-issues = []
-for i, line in enumerate(body.splitlines(), 1):
-    if REL_TIME.search(line) and not line.strip().startswith(('>', '#', '|')):
-        m = REL_TIME.search(line)
-        issues.append(f'  - line {i}: 相对时间词「{m.group(1)}」无年份锚定，建议加"（YYYY年）": {line.strip()[:70]!r}')
-print('\n'.join(issues) if issues else 'OK')
-```
-
-### T2 预测性语句已过期
-
-规则：含「将于 YYYY 年」「预计 YYYY 年」的预测，若 YYYY ≤ 当前年（2026），标记为"预测期已过，应改为陈述句或补充结果"。
-
-```python
-CURRENT_YEAR = 2026
-PREDICT = re.compile(r'(将于|预计|计划于|有望于|即将在)\s*([12][0-9]{3})\s*年')
-issues = []
-for i, line in enumerate(body.splitlines(), 1):
-    for m in PREDICT.finditer(line):
-        yr = int(m.group(2))
-        if yr <= CURRENT_YEAR:
-            issues.append(f'  - line {i}: 预测年份 {yr} 已过，应更新为结果陈述: {line.strip()[:70]!r}')
-print('\n'.join(issues) if issues else 'OK')
-```
-
-### T3 版本号锁定引用
-
-规则：「最新版」「当前版本」若同行有具体版本号（`v1.x`、`Python 3.x` 等），内容随版本迭代而过时。
-
-```python
-VERSION_LOCK = re.compile(
-    r'(最新(版本?)|当前版本|现行版本|目前版本)'
-    r'.*?'
-    r'(v?\d+\.\d+(\.\d+)?|第\s*\d+\s*版)',
-    re.S
-)
-INLINE_VERSION = re.compile(
-    r'(最新(版本?)|当前版本)[^。\n]{0,30}(v?\d+\.\d+|第\s*\d+\s*版)'
-)
-issues = []
-for i, line in enumerate(body.splitlines(), 1):
-    if INLINE_VERSION.search(line):
-        issues.append(f'  - line {i}: 版本号锁定引用，随版本迭代可能过时: {line.strip()[:70]!r}')
-print('\n'.join(issues) if issues else 'OK')
-```
-
----
-
-## 第四类：C — 内容风格检查（C1–C8，原有）
+仅当目标文件位于 `docs/wiki/pages/` 目录下时执行，按 `skills/gene/CHK6-wiki-page-compliance.md` 定义。
 
 ### C1 破折号滥用（CONSTITUTION §8.1）
 
-规则：`——` 只允许三种用法（强调插入语、声音延长、话题突转），禁止作句间连接符，禁止同行两个以上 `——` 串联。
-
 ```python
+import re, sys
+txt = open(sys.argv[1]).read()
+body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
 issues = []
 for i, line in enumerate(body.splitlines(), 1):
     dashes = [m.start() for m in re.finditer('——', line)]
@@ -284,9 +104,10 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### C2 巨型段落（CONSTITUTION §8.2）
 
-规则：段落超过 6 句必须拆分。
-
 ```python
+import re, sys
+txt = open(sys.argv[1]).read()
+body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
 issues = []
 for i, para in enumerate(re.split(r'\n{2,}', body)):
     s = para.strip()
@@ -300,9 +121,10 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### C3 AI 链式表达（CONSTITUTION §8.1）
 
-规则：禁止「深远影响」单独收尾、「不仅…而且…还…」串联、「具有重要意义」等空洞套话。
-
 ```python
+import re, sys
+txt = open(sys.argv[1]).read()
+body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
 PATTERNS = [
     (r'对.{2,10}产生了(深远|重要|深刻|重大|积极|广泛)的?(影响|意义|作用)', '空洞评价短语'),
     (r'不仅.{2,20}而且.{2,20}还.{2,20}', '「不仅…而且…还…」三重串联'),
@@ -322,9 +144,10 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### C4 无 PN 断言（CONSTITUTION §1.5）
 
-规则：含具体年份的事实句若无 PN 引注，标记为待核查。
-
 ```python
+import re, sys
+txt = open(sys.argv[1]).read()
+body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
 issues = []
 for i, line in enumerate(body.splitlines(), 1):
     s = line.strip()
@@ -339,10 +162,9 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### C5 语义块空行缺失（CONSTITUTION §2.1）
 
-规则：`::: query`、`::: infobox`、`::: image` 等块前必须空行。
-
 ```python
-lines = body.splitlines()
+import re, sys
+lines = open(sys.argv[1]).read().splitlines()
 issues = []
 for i, line in enumerate(lines):
     if re.match(r'^:::', line.strip()) and i > 0 and lines[i-1].strip() != '':
@@ -352,9 +174,10 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### C6 引文格式（CONSTITUTION §9）
 
-规则：blockquote 引文末应有独立 PN 行；PN 不得与引文正文同行。
-
 ```python
+import re, sys
+txt = open(sys.argv[1]).read()
+body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
 lines = body.splitlines()
 issues = []
 in_q, q_start, q_lines = False, 0, []
@@ -378,15 +201,11 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### C7 标题含 Wikilink（CONSTITUTION §4.2）
 
-规则：H1/H2/H3 标题禁止包含 `[[wikilink]]`。
-
 ```bash
 grep -n "^#{1,3} .*\[\[" <文件路径> | sed 's/^/  - /' || echo "OK"
 ```
 
 ### C8 截断 Wikilink（CONSTITUTION §4.6）
-
-规则：末尾带省略号的 wikilink 是编辑错误。
 
 ```bash
 grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || echo "OK"
@@ -394,43 +213,24 @@ grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || ec
 
 ---
 
-## Step 3 — 汇总输出
+## 汇总输出格式
 
 ```
 comply: <文件路径>
 
-=== K 违宪违法 ===
-✓ K1 单字禁链            （0 问题）
-✓ K2 frontmatter必填字段  （0 问题）
-✓ K3 YAML特殊字符         （0 问题）
-✓ K4 LAW页面类型          （0 问题）
-✓ K5 PN范围               （0 问题）
-✓ K6 corpus路径引用       （0 问题）
+=== 过时错误 ===
+（列出每处，或"无"）
 
-=== G 逻辑错误 ===
-✓ G1 年份悖论             （0 问题）
-✓ G2 自相矛盾断言          （0 问题）
-✓ G3 PN段号异常            （0 问题）
+=== 逻辑错误 ===
+（列出每处，或"无"）
 
-=== T 过时检查 ===
-✓ T1 相对时间词            （0 问题）
-✓ T2 预测语句过期          （0 问题）
-✓ T3 版本号锁定            （0 问题）
+=== 违宪违法 ===
+（列出每处，附条款引用，或"无"）
 
-=== C 内容风格 ===
-✓ C1 破折号滥用            （0 问题）
-✓ C2 巨型段落              （0 问题）
-✓ C3 AI链式表达            （0 问题）
-✓ C4 无PN断言              （0 问题）
-✓ C5 语义块空行            （0 问题）
-✓ C6 引文格式              （0 问题）
-✓ C7 标题wikilink          （0 问题）
-✓ C8 截断wikilink          （0 问题）
-
-总计：0 项需修复，22 项通过
+=== 格式检查（仅wiki页面）===
+✓/✗ C1 破折号滥用
+...
 ```
-
-有问题时对应行标记 `✗` 并缩进列出具体位置。
 
 ---
 
