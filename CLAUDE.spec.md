@@ -2,7 +2,7 @@
 
 > **首先阅读宪法：** `$MEMEX_ROOT/CONSTITUTION.md`（全局不可违背规则）
 > **其次阅读本地法律：** `LAW.md`（本 wiki 补充规则）
-> **然后启动 BIOS：** `BIOS.md`（引导建设流程）
+> **然后启动 BIRTH：** `BIRTH.md`（引导建设流程）
 > 如有冲突，宪法优先。本文档仅作入口说明。
 
 ---
@@ -18,11 +18,11 @@ export MEMEX_ROOT
 
 ## /boot
 
-定义在 `.claude/commands/boot.md`。执行 `BIOS.md`，推进下一个未完成的 phase。
+定义在 `.claude/commands/boot.md`。执行 `BIRTH.md`，推进下一个未完成的 phase。
 
 ## 启动
 
-BIOS.md 不存在时，从 `$MEMEX_ROOT/BIOS.spec.md` 复制并适配为本 wiki 的 BIOS，然后执行 `/boot`。
+BIRTH.md 不存在时，从 `$MEMEX_ROOT/BIRTH.spec.md` 复制并适配为本 wiki 的 BIRTH，然后执行 `/boot`。
 
 ## 初始化
 
@@ -32,7 +32,7 @@ BIOS.md 不存在时，从 `$MEMEX_ROOT/BIOS.spec.md` 复制并适配为本 wiki
 # 1. 创建基础文件（从 memex example 复制）
 cp "$MEMEX_ROOT/README.spec.md"     README.md
 cp "$MEMEX_ROOT/CHANGELOG.spec.md"  CHANGELOG.md
-cp "$MEMEX_ROOT/BIOS.spec.md"       BIOS.md
+cp "$MEMEX_ROOT/BIRTH.spec.md"       BIRTH.md
 cp "$MEMEX_ROOT/.gitignore.example"    .gitignore
 
 # 2. 编辑 README.md 填入 wiki 名称和描述

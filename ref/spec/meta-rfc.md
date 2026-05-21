@@ -7,10 +7,10 @@ RFC（Request For Change）是子 wiki 向 memex 主系统反馈问题或建议�
 ## 适用场景
 
 在子 wiki 工作中发现以下情况时，写 RFC：
-- memex 模板/规范文件有缺陷（如 `.gitignore.example`、`BIOS.spec.md`）
+- memex 模板/规范文件有缺陷（如 `.gitignore.example`、`BIRTH.spec.md`）
 - 引擎脚本（`wiki/scripts/`）存在 bug 或设计问题
 - 插件行为与文档不符
-- 某项 BIOS 流程造成重复踩坑，需要在 spec 层面修正
+- 某项 BIRTH 流程造成重复踩坑，需要在 spec 层面修正
 
 ---
 

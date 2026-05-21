@@ -12,7 +12,7 @@
 $MEMEX_ROOT/                      # 通常为 ~/work/knowledge/memex/
 ├── CONSTITUTION.md               # 全局宪法（最终权威）
 ├── CLAUDE.md                     # 引擎 Claude 规则
-├── BIOS.spec.md                  # 子 wiki 启动流程模板
+├── BIRTH.spec.md                  # 子 wiki 启动流程模板
 ├── README.md / CHANGELOG.md
 │
 ├── ref/                          # 全局规范与参考文档

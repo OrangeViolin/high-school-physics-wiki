@@ -22,7 +22,7 @@
 
 ```
 $MEMEX_ROOT/
-├── CONSTITUTION.md / CLAUDE.md / BIOS.spec.md / TODO.md
+├── CONSTITUTION.md / CLAUDE.md / BIRTH.spec.md / TODO.md
 ├── ref/
 │   ├── spec/        # 技术规范文档
 │   ├── rfc/         # RFC 文档

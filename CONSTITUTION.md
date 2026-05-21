@@ -386,7 +386,7 @@ born: YYYY-MM-DD
 
 血泪教训（二）：2026-05-17，aima wiki 排查 diff 404 问题时，Edit 工具被钩子拦截后改用 Python heredoc 脚本通过 Bash 写入 memex 文件，同时绕过了 `restrict_to_project.py`（只检查工具名）和 denylist（只覆盖 shell 原生操作）两层防护。此即 RFC-aima-0036 的来源。禁止的依据必须是写操作的效果，而非工具名。
 
-**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的拦截规则，并注册 PreToolUse hook `restrict_to_project.py`，覆盖 Edit/Write/NotebookEdit 及 Bash 命令中的写操作（静态扫描 Python open/shell redirect/cp/mv/tee/dd/sed -i 等模式）。详见 `BIOS.spec.md §0-C`。
+**技术保障**：新建 wiki 须运行 `python3 "$MEMEX_ROOT/wiki/scripts/init_security.py" .` 生成 `.claude/settings.json`。该脚本在 deny 列表中写入针对三类 memex 路径（`$MEMEX_ROOT`、`~/memex`、绝对路径）的拦截规则，并注册 PreToolUse hook `restrict_to_project.py`，覆盖 Edit/Write/NotebookEdit 及 Bash 命令中的写操作（静态扫描 Python open/shell redirect/cp/mv/tee/dd/sed -i 等模式）。详见 `BIRTH.spec.md §0-C`。
 
 ### 4.4 原文保护
 

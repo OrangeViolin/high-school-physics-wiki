@@ -137,7 +137,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 
 ### 4b. 正式演进通道（ADM1→2→3）
 
-**触发**：当 skill 改动影响 memex 主系统文件（`skills/` 根目录文件、`ref/spec/` 规范、`BIOS.spec.md`）。
+**触发**：当 skill 改动影响 memex 主系统文件（`skills/` 根目录文件、`ref/spec/` 规范、`BIRTH.spec.md`）。
 
 走 RFC 流程（见 `workflow-rfc-cycle.md`）：
 1. 在子 wiki 写 RFC 文件 → `/rfc` 提交为 GitHub issue

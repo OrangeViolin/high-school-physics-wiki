@@ -25,7 +25,7 @@ Memex is a **framework**, not an application. It provides:
 5. **A quality pipeline** — automatic scoring, reflection cycles, and convergence detection
 6. **Safety harness** — Claude Code hooks that enforce hard constraints at the tool-call layer
 
-Plug in any text corpus. Follow the BIOS setup guide. Run `/butler`. The wiki builds itself, reflects on its own errors, and improves over time.
+Plug in any text corpus. Follow the BIRTH setup guide. Run `/butler`. The wiki builds itself, reflects on its own errors, and improves over time.
 
 ---
 
@@ -102,7 +102,7 @@ memex/
 │   └── LocalSettings.js     # Config template for new wikis
 ├── ref/                     # Reference docs: workflows, specs, architecture history
 ├── CONSTITUTION.md          # Cross-wiki iron laws (append-only, git safety, PN format…)
-├── BIOS.spec.md             # New wiki setup guide (Phase 0–8)
+├── BIRTH.spec.md             # New wiki setup guide (Phase 0–8)
 ├── wiki-daemon.sh.example   # Dev server template for each wiki
 └── .claude/
     ├── settings.json        # Harness: deny list + PreToolUse/PostToolUse hooks
@@ -300,9 +300,9 @@ Dangerous operations blocked at harness level:
 
 ## Adapting to a New Corpus
 
-### Setup (BIOS Phase 0–2)
+### Setup (BIRTH Phase 0–2)
 
-See `BIOS.spec.md` for the full checklist. In short:
+See `BIRTH.spec.md` for the full checklist. In short:
 
 1. Clone or create a new wiki repo
 2. Copy base files from memex templates (`README.spec.md`, `CHANGELOG.spec.md`, `.gitignore.example`)
@@ -310,7 +310,7 @@ See `BIOS.spec.md` for the full checklist. In short:
 4. Symlink shared skills from `$MEMEX_ROOT/.claude/skills/`
 5. Set up `docs/wiki/` and `wiki-daemon.sh` (Phase 1-A through 1-F)
 
-### Content Build (BIOS Phase 3–5)
+### Content Build (BIRTH Phase 3–5)
 
 1. Put source texts in `corpus/raw/` (read-only from that point)
 2. Run PN assignment; generate chapter pages
@@ -323,7 +323,7 @@ See `BIOS.spec.md` for the full checklist. In short:
 
 ## Starting a New Wiki
 
-Follow `BIOS.spec.md` — it guides you through Phase 0–5:
+Follow `BIRTH.spec.md` — it guides you through Phase 0–5:
 
 - **Phase 0** — copy base files, create `LAW.md`, link shared skills
 - **Phase 1** — set up `docs/` structure, adapt `wiki-daemon.sh`, create local config files, About page

@@ -10,7 +10,7 @@
 |------|------|
 | [README.md](README.md) | 项目介绍：架构设计、Butler 系统、质量体系、方法论谱系 |
 | [CONSTITUTION.md](CONSTITUTION.md) | 跨 Wiki 铁律：append-only、PN 引文、git 安全、脚本操作等不可违背约定 |
-| [BIOS.spec.md](BIOS.spec.md) | 新 Wiki 启动流程（Phase 0–5）：从建库到 Butler 常态化的完整清单 |
+| [BIRTH.spec.md](BIRTH.spec.md) | 新 Wiki 启动流程（Phase 0–5）：从建库到 Butler 常态化的完整清单 |
 | [CLAUDE.md](CLAUDE.md) | Claude 行为规则：项目级约定，CONSTITUTION.md 之下 |
 | [rules.md](rules.md) | 累积规则库：Butler W5 反思周期沉淀的操作规则 |
 | [TODO.md](TODO.md) | 待办事项 |

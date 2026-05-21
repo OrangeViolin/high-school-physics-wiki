@@ -343,4 +343,4 @@
 
 ---
 
-*本文档由 `$MEMEX_ROOT/BIOS.example.md` Phase 1 端口建议步骤引用。*
+*本文档由 `$MEMEX_ROOT/BIRTH.example.md` Phase 1 端口建议步骤引用。*

@@ -156,7 +156,7 @@ grep -oP 'pn=NNN-\d+' <wiki>/docs/wiki/pages/<chapter-slug>.md | sort
 
 ## 6. 写入 wiki 页面
 
-各 wiki 的写入方式按其 LAW.md 或 BIOS.md 规定执行。常见方式：
+各 wiki 的写入方式按其 LAW.md 或 BIRTH.md 规定执行。常见方式：
 
 - 直接使用 Edit/Write 工具（大多数 wiki）
 - 通过专用写入脚本（如 ai-history wiki 的 `edit_page.py`）

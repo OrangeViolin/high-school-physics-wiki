@@ -171,7 +171,7 @@ corpus/
 
 ## 8. 初始化检查清单
 
-BIOS Phase 0-B（参见 `$MEMEX_ROOT/BIOS.spec.md`）：
+BIRTH Phase 0-B（参见 `$MEMEX_ROOT/BIRTH.spec.md`）：
 
 - [ ] 按宪法 §0.2 创建目录结构
 - [ ] 在 CLAUDE.md 中引用 `$MEMEX_ROOT/CONSTITUTION.md`（不 symlink）
@@ -185,4 +185,4 @@ BIOS Phase 0-B（参见 `$MEMEX_ROOT/BIOS.spec.md`）：
 
 - `CONSTITUTION.md §0.2` — 子 wiki 目录结构（最终权威）
 - [`sys-directory-memex.md`](sys-directory-memex.md) — 引擎目录结构
-- `BIOS.spec.md` Phase 0-B — 初始化流程
+- `BIRTH.spec.md` Phase 0-B — 初始化流程

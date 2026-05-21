@@ -4,7 +4,7 @@
 > 目标：对 PN 正确性、wikilink 有效性、frontmatter 完整性、Markdown 渲染质量
 > 做一次全量验收，确保知识库在结构和呈现层面均符合标准。
 >
-> 本工作流由 BIOS.spec.md Phase 4-E-4 引用，具体 wiki 的 BIOS.md 无需复制，直接指向本文件。
+> 本工作流由 BIRTH.spec.md Phase 4-E-4 引用，具体 wiki 的 BIRTH.md 无需复制，直接指向本文件。
 > 随基因积累，各步骤的自动化程度会逐步提高，本文件同步更新。
 
 > 技能定义：所有 `QUONN`/`LNTNN` 代码对应的完整操作规范在

@@ -30,7 +30,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → COR10 → LNT11 → PRE15 → PRE16 → LN
 
 - 生成 `corpus/raw.txt`（文字真值基准）
 - 生成 `corpus/corpus.md`（结构化底稿）+ `corpus/images/`
-- 记录 PDF 类型（数字/扫描/混合）到 BIOS.md 4-C 节
+- 记录 PDF 类型（数字/扫描/混合）到 BIRTH.md 4-C 节
 
 ---
 
@@ -39,7 +39,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → COR10 → LNT11 → PRE15 → PRE16 → LN
 **原子**：[PRE18-heading-structure-rebuild]($MEMEX_ROOT/skills/gene/PRE18-heading-structure-rebuild.md)
 
 - ppx 输出全为 `##`，对照 TXT 目录页逐章映射为 4 级结构
-- 记录本书标题层次决策到 BIOS.md 4-B 节
+- 记录本书标题层次决策到 BIRTH.md 4-B 节
 
 ---
 
@@ -47,7 +47,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → COR10 → LNT11 → PRE15 → PRE16 → LN
 
 **原子**：[PRE9-corpus-ocr-qa]($MEMEX_ROOT/skills/gene/PRE9-corpus-ocr-qa.md)
 
-执行前按 BIOS.md 4-C 节的来源类型选择分支：
+执行前按 BIRTH.md 4-C 节的来源类型选择分支：
 
 | 来源类型 | 执行内容 |
 |---------|---------|
@@ -152,8 +152,8 @@ PRE17 → PRE18 → PRE9 → PRE6 → COR10 → LNT11 → PRE15 → PRE16 → LN
 
 校勘全序列执行完毕后逐项确认：
 
-- [ ] PRE17：raw.txt 和 corpus.md 均存在，BIOS.md 4-C 已记录 PDF 类型
-- [ ] PRE18：标题层级已对照目录重建，BIOS.md 4-B 已记录层次决策
+- [ ] PRE17：raw.txt 和 corpus.md 均存在，BIRTH.md 4-C 已记录 PDF 类型
+- [ ] PRE18：标题层级已对照目录重建，BIRTH.md 4-B 已记录层次决策
 - [ ] PRE9：OCR 错误修正（形近字/英文拼写/公式/标题层级）
 - [ ] PRE6：三类错误分段已批量修复
 - [ ] COR10：OCR 字符错字修复完成（仅扫描版 PDF）；cor10_report.md 已生成；轮次反思已执行

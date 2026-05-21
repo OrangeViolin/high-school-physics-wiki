@@ -126,7 +126,7 @@ cite:
 
 ## 5. 新 Wiki 初始化
 
-BIOS Phase 4-B 中完成以下步骤：
+BIRTH Phase 4-B 中完成以下步骤：
 
 - [ ] 在 `ref/chapter-order.md` 列出所有页面及其 NNN
 - [ ] 为每个章节页 frontmatter 写入 `pn_prefix`
@@ -139,4 +139,4 @@ BIOS Phase 4-B 中完成以下步骤：
 
 - [Doug Engelbart Institute](https://www.dougengelbart.org/)
 - shiji-kb `doc/spec/SPEC_紫色编号设计.md`
-- BIOS.spec.md Phase 4
+- BIRTH.spec.md Phase 4

@@ -4,7 +4,7 @@
 > 目标：修复段落结构错误，确保每个自然段边界正确，脚注归位，
 > 使 PN 编号锚定在干净的正文段落上。
 >
-> 本工作流由 BIOS Phase 4-D 引用，具体 wiki 的 BIOS.md 无需复制，直接指向本文件。
+> 本工作流由 BIRTH Phase 4-D 引用，具体 wiki 的 BIRTH.md 无需复制，直接指向本文件。
 
 > 技能定义：所有 `LNTNN`/`PRENN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/gene/<LNTNN>-<slug>.md`，执行前先读该文件。
@@ -13,7 +13,7 @@
 
 ## 前提：图注/表格语义块规范化
 
-epub 来源 wiki 在 BIOS Phase 3-B 已完成此流水线，跳过。
+epub 来源 wiki 在 BIRTH Phase 3-B 已完成此流水线，跳过。
 非 epub 来源（或 3-B 未执行）的 wiki 在此补做：
 
 - [ ] **PRE13**（normalize-fig-blocks）：识别图注 caption，包装为 `:::image fig="N.M" caption="..."` 语义块
