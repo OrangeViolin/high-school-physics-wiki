@@ -41,7 +41,7 @@
 
 | 文件 | 说明 |
 |------|------|
-| `lint_frontmatter.py` | 检查 frontmatter 字段合规性 |
+| `lint_gene_frontmatter.py` | 检查 frontmatter 字段合规性 |
 | `lint_paragraph_format.py` | 检查段落格式（引文块规范） |
 | `lint_footnote_position.py` | 检查脚注位置 |
 | `lint_empty_wikilinks.py` | 检查空 wikilink `[[]]` |

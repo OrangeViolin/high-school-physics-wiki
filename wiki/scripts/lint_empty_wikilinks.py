@@ -14,7 +14,7 @@ lint_empty_wikilinks.py — 扫描并修复空 wikilink [[]] 及相关引用破�
 import re
 import sys
 from pathlib import Path
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, find_page_file
 
 WIKI_ROOT = get_wiki_root()
 PAGES = get_pages(WIKI_ROOT)
@@ -45,8 +45,8 @@ def scan_pages(pages_dir: Path) -> list[tuple[str, list[str]]]:
 
 
 def fix_page(pages_dir: Path, slug: str) -> bool:
-    path = pages_dir / f"{slug}.md"
-    if not path.exists():
+    path = find_page_file(slug, pages_dir)
+    if path is None or not path.exists():
         return False
 
     text = path.read_text(encoding="utf-8")
@@ -54,6 +54,8 @@ def fix_page(pages_dir: Path, slug: str) -> bool:
 
     # [[]][[词条]] → [[词条]]
     text = text.replace("[[]][[", "[[")
+    # 残留独立 [[]] → 删除
+    text = re.sub(r'\[\[\]\]', '', text)
 
     changed = text != original
     if changed:
@@ -80,13 +82,14 @@ def main():
 
     if specific:
         slug = specific.replace(".md", "")
-        path = PAGES / f"{slug}.md"
-        if not path.exists():
+        path = find_page_file(slug, PAGES)
+        if path is None or not path.exists():
             print(f"❌ {slug}.md not found")
             sys.exit(1)
         text = path.read_text(encoding="utf-8")
         original = text
         text = text.replace("[[]][[", "[[")
+        text = re.sub(r'\[\[\]\]', '', text)
         if text != original:
             path.write_text(text, encoding="utf-8")
             print(f"✓ {slug}: fixed")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-lint_frontmatter.py — Skill/Atomic 文件 Frontmatter 结构完整性检查
+lint_gene_frontmatter.py — Gene / Skill 基础设施文件 Frontmatter 结构完整性检查
 
 从 shiji-kb lint_skills.py / validate_skill_frontmatter.py 中提炼的通用规则：
 
@@ -11,12 +11,12 @@ lint_frontmatter.py — Skill/Atomic 文件 Frontmatter 结构完整性检查
   4. 值域合法性（scope、applicable 等）
 
 用法：
-  python3 wiki/scripts/lint_frontmatter.py                          # 全库扫描
-  python3 wiki/scripts/lint_frontmatter.py --type gene            # 仅基因
-  python3 wiki/scripts/lint_frontmatter.py --type skill             # 仅 skill
-  python3 wiki/scripts/lint_frontmatter.py --only-issues            # 仅显示问题
-  python3 wiki/scripts/lint_frontmatter.py --report                 # 填写率报告
-  python3 wiki/scripts/lint_frontmatter.py --format json            # JSON 输出
+  python3 wiki/scripts/lint_gene_frontmatter.py                          # 全库扫描
+  python3 wiki/scripts/lint_gene_frontmatter.py --type gene            # 仅基因
+  python3 wiki/scripts/lint_gene_frontmatter.py --type skill             # 仅 skill
+  python3 wiki/scripts/lint_gene_frontmatter.py --only-issues            # 仅显示问题
+  python3 wiki/scripts/lint_gene_frontmatter.py --report                 # 填写率报告
+  python3 wiki/scripts/lint_gene_frontmatter.py --format json            # JSON 输出
 """
 
 import argparse
