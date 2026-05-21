@@ -306,7 +306,13 @@
 
 - [ ] `docs/wiki/local/LocalSettings.js`
   - 模板：`$MEMEX_ROOT/docs/dist/LocalSettings.js`
-  - 必填：`wgSiteName`、`wgEnabledPlugins`、`wgDisabledPlugins`
+  - 必填：`wgSiteName`、`wgEnabledPlugins`
+  - **插件启用策略**（`wgEnabledPlugins` 应包含）：
+    - `localConfig: no` 的插件（24 个）→ **全部默认启用**，无需任何配置文件即可安全加载
+    - `localConfig: optional` 的插件 → 本步已创建对应配置文件的一并启用，否则保持注释
+    - `localConfig: required` 的插件 → 在本节创建对应 `.config.js` 后加入
+    - 地图插件（`place-map`、`route-map`、`geomap`）→ 保持注释，需专项地理数据
+  - ⚠️ 模板已内置推荐列表，直接复制即可，无需手动逐一填写
 
 - [ ] `docs/wiki/local/config/i18n.config.js`
 
