@@ -37,10 +37,10 @@
                                          │
                               GitHub gh-pages 分支（中转）
                                          │
-                              wiki-1 wiki-sync.sh（每 5 分钟 cron）
-                              git clone --depth 1 → rsync
+                              wiki-1 cron（每 5 分钟）
+                              git pull --ff-only
                                          │
-                              /var/www/wikis/<name>/ → Nginx → 浏览器
+                              /var/www/wikis/<name>/.git → Nginx → 浏览器
 ```
 
 ### Cloudflare Pages（方案三）
@@ -173,64 +173,38 @@ git subtree push --prefix=docs/wiki origin gh-pages
 
 ```
 /var/www/wikis/
-├── honglou/          ← honglou.memify.wiki
-├── tongjian/         ← tongjian.memify.wiki
-├── shiji/            ← shiji.memify.wiki
-└── threebody/        ← threebody.memify.wiki
+├── honglou/          ← honglou.memify.wiki（git clone 自 gh-pages）
+├── tongjian/         ← tongjian.memify.wiki（git clone 自 gh-pages）
+├── shiji/            ← shiji.memify.wiki（git clone 自 gh-pages）
+└── threebody/        ← threebody.memify.wiki（git clone 自 gh-pages）
 ```
 
-每个目录直接存放 wiki 的 HTML/MD 文件，**不含 `.git/`**。
+每个目录是 gh-pages 分支的完整 git 仓库（保留 `.git/`）。
+gh-pages 分支由 `git subtree push` 生成，根目录仅含 `docs/wiki/` 内容，**不含源码、语料、local/ 等**，保留 `.git/` 无安全风险（Nginx 已拦截 `/.` 路径）。
 
-### 7.2 同步脚本
-
-`/usr/local/bin/wiki-sync.sh`：
+### 7.2 首次初始化（每个 wiki 执行一次）
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-declare -A WIKIS=(
-  ["baojiexigua/wiki-honglou"]="/var/www/wikis/honglou"
-  ["baojiexigua/wiki-tongjian"]="/var/www/wikis/tongjian"
-  ["baojiexigua/wiki-shiji"]="/var/www/wikis/shiji"
-  ["baojiexigua/wiki-threebody"]="/var/www/wikis/threebody"
-)
-
-TMPROOT=$(mktemp -d)
-trap "rm -rf $TMPROOT" EXIT
-
-for repo in "${!WIKIS[@]}"; do
-  target="${WIKIS[$repo]}"
-  tmpdir="$TMPROOT/$(basename $repo)"
-
-  echo "[$(date -Iseconds)] Syncing $repo -> $target"
-
-  # 浅克隆 gh-pages 分支（--depth=1 只取最新快照，文件层级 100% 完整）
-  git clone \
-    --branch gh-pages \
-    --single-branch \
-    --depth 1 \
-    "https://github.com/${repo}.git" \
-    "$tmpdir"
-
-  rm -rf "$tmpdir/.git"
-
-  mkdir -p "$target"
-  rsync -a --delete "$tmpdir/" "$target/"
-
-  echo "[$(date -Iseconds)] 已更新 $target"
-done
+git clone --branch gh-pages --single-branch --depth 1 https://github.com/baojie/honglou.git /var/www/wikis/honglou
 ```
+
+替换 `honglou` 为目标 wiki 名称即可。
+
+### 7.3 手工更新（一行命令）
 
 ```bash
-chmod +x /usr/local/bin/wiki-sync.sh
+# 更新单个 wiki
+git -C /var/www/wikis/honglou pull --ff-only
+
+# 更新所有 wiki
+for d in /var/www/wikis/*/; do git -C "$d" pull --ff-only; done
 ```
 
-### 7.3 Cron 调度
+### 7.4 Cron 调度
 
 ```cron
-# 每 5 分钟同步一次所有 wiki
-*/5 * * * * /usr/local/bin/wiki-sync.sh >> /var/log/wiki-sync.log 2>&1
+# 每 5 分钟拉取所有 wiki
+*/5 * * * * for d in /var/www/wikis/*/; do git -C "$d" pull --ff-only; done >> /var/log/wiki-sync.log 2>&1
 ```
 
 ### 7.4 Nginx 配置
@@ -261,11 +235,10 @@ server {
 
 | 保证项 | 实现方式 |
 |--------|---------|
-| 服务器无 `.git/` | 同步脚本 `rm -rf "$tmpdir/.git"` 后再 rsync |
-| 服务器无脚本/语料 | gh-pages 分支天然只含 `docs/wiki/` 内容 |
-| 防御性兜底 | Nginx `location ~ /\.` 拒绝所有点开头路径 |
-| 原子更新 | 先克隆到临时目录，再 `rsync --delete` 替换 |
-| 历史与源码不外泄 | `corpus/`、`data/`、`local/` 不进 `docs/wiki/` |
+| `.git/` 不对外暴露 | Nginx `location ~ /\.` 拒绝所有点开头路径（含 `.git`） |
+| 服务器无脚本/语料 | gh-pages 分支天然只含 `docs/wiki/` 内容，`git subtree push` 单向生成 |
+| 历史与源码不外泄 | `corpus/`、`data/`、`local/` 不进 `docs/wiki/`，不进 gh-pages |
+| 更新原子性 | `git pull --ff-only` 仅快进，不产生 merge commit，失败自动回滚 |
 
 ---
 
@@ -275,7 +248,9 @@ server {
 |------|------|
 | 日常发布（Droplet） | `bash publish.sh` |
 | 强制重建 gh-pages 分支 | `git push origin "$(git subtree split --prefix=docs/wiki main)":gh-pages --force` |
-| 服务器手动触发同步 | `sudo /usr/local/bin/wiki-sync.sh` |
+| 服务器首次初始化单个 wiki | `git clone --branch gh-pages --single-branch --depth 1 https://github.com/baojie/<name>.git /var/www/wikis/<name>` |
+| 服务器手动更新单个 wiki | `git -C /var/www/wikis/<name> pull --ff-only` |
+| 服务器手动更新所有 wiki | `for d in /var/www/wikis/*/; do git -C "$d" pull --ff-only; done` |
 | 查看同步日志 | `tail -f /var/log/wiki-sync.log` |
 | 删除 gh-pages 分支重来 | `git push origin --delete gh-pages` |
 
