@@ -58,7 +58,7 @@ function buildTagsFooter(front, meta, t) {
       tags.map(tag =>
         `<a class="tag" rel="tag" data-kind="tag"` +
         ` href="#?tag=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`
-      ).join(' ');
+      ).join(', ');
   }
   html += '</div>';
   return html;
