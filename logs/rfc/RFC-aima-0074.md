@@ -22,3 +22,26 @@
 **规范预检**: OK（CHK11 命名连续一致）
 **安全预检**: OK（无权限/密钥/宽泛通配符风险）
 **GitHub issue**: https://github.com/baojie/memex/issues/118
+
+---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新增 CHK11-homepage-deploy-check.md 基因（L1–L6 六层检查） | ✅ | `skills/gene/CHK11-homepage-deploy-check.md` 创建，frontmatter 完整 |
+| 2 | BIRTH.spec.md Phase 9-E 更新，引用 CHK11 | ✅ | 第 1701-1702 行，替换原笼统验证步骤 |
+
+**Commits**:
+- `0bb9e398315b4b722bfd872627cc90a609640fe3`: implement RFC-aima-0074: 新增 CHK11 基因 — 首页/部署可访问性标准化核验
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful
+**差异说明**: 无（原提案 VER1 前缀按用户指示改为 CHK11，属合规调整）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
