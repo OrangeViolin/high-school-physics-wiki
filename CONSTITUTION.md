@@ -248,6 +248,24 @@ EOF
 
 原因：直接写文件绕过自动 revision 记录，`recent.lite.jsonl` 和 `history/<page>.jsonl` 将缺失条目。
 
+### 2.0 修订记录铁律
+
+**任何页面内容发生变更后，必须立即调用 `record_revision.py` 留下修订记录。** `add_page.py` 和 `edit_page.py` 已内置此步骤；若通过任何其他途径修改了页面文件（批量脚本、直接写入等），必须手动补调：
+
+```bash
+python3 "$MEMEX_ROOT/wiki/scripts/record_revision.py" SLUG \
+  --summary "操作描述（如：enrich: 补充生平年表）" \
+  --author butler
+```
+
+参数说明：
+- `SLUG`：页面文件名（不含 `.md`），如 `刘备`、`value-investing`
+- `--summary`：本次修改的一句话描述，写入修订历史，供 Recent Changes 展示
+- `--author`：操作者标识，默认 `butler`，人工操作可填 `human`
+- `--action`：`edit`（默认）或 `delete`
+
+`record_revision.py` 同时写入三处：`history/<bucket>/<slug>.jsonl`（页面级历史）、`recent.lite.jsonl`（全局最近修改）、`recent.diff.jsonl`（带 diff 的全局日志）。漏调导致的历史缺口可事后用 `backfill_recent.py` 批量回填，但应尽量避免。
+
 **正确 enrich 示例**（旧节必须完整保留，新内容追加在后）：
 
 ```markdown
