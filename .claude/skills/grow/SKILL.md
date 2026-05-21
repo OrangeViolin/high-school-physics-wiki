@@ -1,0 +1,166 @@
+---
+name: grow
+description: 启动或推进当前 Wiki 的 GROW 增长流程。读取 GROW.md 中的当前阶段，按 $MEMEX_ROOT/GROW.spec.md 执行下一个未完成的 Phase。BIRTH Phase 10 完成后调用。
+---
+
+# /grow — Wiki 增长流程推进器
+
+## 用法
+
+```
+/grow           → 读取当前阶段，执行下一步
+/grow phase0    → 强制执行 Phase 0（基线摸底）
+/grow status    → 只展示当前状态，不执行任何操作
+```
+
+## 前置条件
+
+- 当前目录为 wiki 根目录（含 `BIRTH.md`、`docs/wiki/pages.json`）
+- BIRTH Phase 10 已完成（`local/memory/boot_summary.md` 存在）
+- `$MEMEX_ROOT` 指向 `~/memex`，`GROW.spec.md` 存在
+
+## 执行逻辑
+
+### 第一步：定位当前状态
+
+```bash
+# 1. 确认处于 wiki 根目录
+ls BIRTH.md docs/wiki/pages.json local/memory/boot_summary.md
+
+# 2. 读取 GROW.md（如存在）
+# 3. 读取 local/memory/grow_baseline.md（如存在）
+```
+
+判断入口：
+
+| 条件 | 行动 |
+|------|------|
+| `GROW.md` 不存在 | 从 `$MEMEX_ROOT/GROW.spec.md` 创建本 wiki 的 `GROW.md` 骨架，然后执行 Phase 0 |
+| `GROW.md` 存在，Phase 0 未完成（无 `[x]` 在 0-X 验收标准）| 执行 Phase 0 |
+| Phase 0 已完成，`grow_baseline.md` 中 `grow_phase: Phase 2` | 执行 Phase 2 |
+| Phase 0 已完成，`grow_baseline.md` 中 `grow_phase: Phase 3` | 执行 Phase 3 |
+| Phase 0 已完成，`grow_baseline.md` 中 `grow_phase: Phase 4` | 执行 Phase 4 |
+
+### 第二步：执行对应 Phase
+
+读取 `$MEMEX_ROOT/GROW.spec.md` 对应 Phase 的步骤，逐步执行。
+执行完每个小节（0-A / 0-B / ...）后，在 `GROW.md` 中将对应条目标记为 `[x]`。
+
+### 第三步：写入基线快照（Phase 0 专属）
+
+Phase 0 的最终产出是 `local/memory/grow_baseline.md`，格式见 `GROW.spec.md §0-G`。
+写入后询问用户是否提交：
+
+```bash
+git add local/memory/grow_baseline.md GROW.md
+bash wiki/scripts/skill_commit.sh "docs: GROW Phase 0 基线摸底完成"
+```
+
+## Phase 0 详细步骤（内联）
+
+> Phase 2–4 规范持续完善中，执行前读 `$MEMEX_ROOT/GROW.spec.md` 对应章节。
+
+### 0-A 前置验证
+
+1. 确认以下文件存在，任一缺失报错并停止：
+   - `local/memory/boot_summary.md`
+   - `logs/butler/round_counter.txt`
+   - `docs/wiki/pages.json`
+   - `data/sentence_index/`
+   - `logs/butler/queue.md`
+   - `local/template/`
+
+2. 读取 butler 当前轮次：
+   ```bash
+   cat logs/butler/round_counter.txt
+   ```
+
+### 0-B 页面库扫描
+
+```python
+python3 -c "
+import json
+from collections import Counter
+d = json.load(open('docs/wiki/pages.json'))
+pages = d['pages']
+types = Counter(v.get('type','?') for v in pages.values())
+quals = Counter(v.get('quality','none') for v in pages.values())
+entries = {k:v for k,v in pages.items() if v.get('type') not in ('chapter','overview','list')}
+e_quals = Counter(v.get('quality','none') for v in entries.values())
+print(f'总页数: {len(pages)}')
+print(f'章节: {types.get(\"chapter\",0)}  词条类: {len(entries)}')
+print(f'类型分布: {dict(sorted(types.items()))}')
+print(f'词条质量: {dict(sorted(e_quals.items()))}')
+stub_pct = e_quals.get('stub',0) / max(len(entries),1) * 100
+feat_pct = (e_quals.get('featured',0) + e_quals.get('premium',0)) / max(len(entries),1) * 100
+print(f'stub%: {stub_pct:.1f}%  featured+%: {feat_pct:.1f}%')
+"
+```
+
+读取 `local/template/` 列出已有类型模板：
+```bash
+ls local/template/
+```
+
+对照 `logs/butler/type-survey.md`（如存在）计算各类型覆盖率。
+
+### 0-C Pilot 信息读取
+
+```bash
+grep -A 30 "Pilot EVV" local/memory/boot_summary.md 2>/dev/null || \
+  echo "boot_summary.md 无 EVV 汇总，跳过"
+```
+
+提取每种类型的均分趋势和遗留问题，判断是否有阻塞 Phase 2 的债务。
+
+### 0-D 候选池评估
+
+```bash
+grep -c "^\-" logs/butler/queue.md 2>/dev/null || echo "队列为空"
+cat logs/butler/type-survey.md 2>/dev/null | grep -A 2 "估算数量" || true
+```
+
+### 0-E 链接网络密度
+
+```bash
+grep -roh '\[\[[^\]]*\]\]' docs/wiki/pages/ --include="*.md" 2>/dev/null | wc -l
+```
+
+```python
+python3 -c "
+import json
+try:
+    d = json.load(open('wiki/public/backlinks.json'))
+    covered = len([k for k,v in d.items() if v])
+    print(f'backlinks: {covered}/{len(d)} 页被引用，{sum(len(v) for v in d.values())} 条')
+except FileNotFoundError:
+    print('backlinks.json 不存在，未构建')
+" 2>/dev/null
+```
+
+### 0-F 阶段定位
+
+根据以下规则确定 GROW 阶段并报告：
+
+| 条件 | GROW 阶段 |
+|------|----------|
+| BIRTH Phase 9 未完成 | ⛔ 返回 BIRTH |
+| 存在阻塞性遗留债务 | ⛔ 先修复 |
+| stub% = 0，N_entries < 80 | Phase 2（广度扩张）|
+| stub% 0–20%，featured% < 20% | Phase 2（广度扩张）|
+| stub% < 5%，featured% < 50% | Phase 3（深度提升）|
+| stub% < 5%，featured% > 50% | Phase 4（洞察层）|
+
+### 0-G 写入 grow_baseline.md
+
+按 `GROW.spec.md §0-G` 的模板写入 `local/memory/grow_baseline.md`，
+填写所有扫描结果（无 `{{占位符}}`），并确定「下一步优先动作 Top 3」。
+
+同步更新 `GROW.md` 中 Phase 0 各步骤的 `[x]` 状态。
+
+## 禁止事项
+
+- ❌ 禁止直接 `git commit`（通过 `skill_commit.sh` 提交）
+- ❌ 禁止写入 `$MEMEX_ROOT`（只读引用）
+- ❌ 禁止跳过 0-X 验收标准直接进入 Phase 2
+- ❌ 禁止在阻塞性债务未处理时推进

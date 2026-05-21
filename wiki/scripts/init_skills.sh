@@ -18,6 +18,7 @@ SHARED_SKILLS=(
   editor
   enrich
   evolve
+  grow
   msg
   rfc
   serendipity
