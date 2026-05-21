@@ -22,3 +22,26 @@
 **规范预检**: 需注意 — RFC 路径 `docs/wiki/pages/` 已过时，ADM2 改为 `docs/pages/`
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/119
+
+---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 禁止事项新增 Write/Edit 页面文件限制（3 条） | ✅ | 已加入禁止事项节 |
+| 2 | Phase 2 内联正确工作流（add_page/edit_page） | ✅ | 新增"Phase 2 页面操作规范"节 |
+
+**Commits**:
+- `957e672`: implement RFC-investor-0020: grow skill 禁止直接 Write/Edit wiki 页面文件
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful
+**差异说明**: 路径 docs/wiki/pages/ → docs/pages/（规范预检修正，非偏离）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
