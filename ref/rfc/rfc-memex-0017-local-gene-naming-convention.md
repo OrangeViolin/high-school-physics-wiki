@@ -1,6 +1,6 @@
 # RFC-memex-0017: 本地基因命名与覆盖规范
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-21
 - **Issue**: https://github.com/baojie/memex/issues/114
 - **Source wiki**: memex
@@ -101,6 +101,15 @@ born: YYYY-MM-DD
 ```markdown
 > 本基因已升格为 memex 通用基因，见 `skills/gene/<id>.md`。
 ```
+
+---
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-21
+**Commits**:
+- baojie/memex@85d1923: implement RFC-memex-0017: CONSTITUTION.md 新增 §16 本地基因规范
 
 ---
 
