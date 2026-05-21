@@ -7,6 +7,26 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-22
+
+- `refactor` spec BIOS → BIRTH 全局重命名，覆盖根目录文档、ref/spec/、skills/gene/、.claude/skills/
+- `docs` ref subtree prefix 由 `docs/wiki` 改为 `docs`；补充部署历史与 SquashFS 方案说明
+- `docs` ref 更新 AIMA 部署历史，补充 Cloudflare Pages 现行方案及向 GitHub Pages 的迁移计划
+- `feat` gene 新增 CHK11-homepage-deploy-check：首页/部署可访问性标准化核验（L1–L6 六层），BIRTH Phase 9-E 验证步骤引用（RFC-aima-0074）
+- `feat` skills Butler Step 9.5 升级为 EXIT-GATE；新增语料生命周期基因总览（summary/corpus-lifecycle.md）
+- `feat` grow 新增 GROW 增长流程规范（GROW.spec.md）及 /grow skill，用于 BIRTH Phase 10 完成后的增长阶段推进
+- `skill` rfc-process RFC-aima-0074 处理完成（accept/faithful，issue #118 已关闭）
+
+## 2026-05-21
+
+- `docs` ref 部署方案更新为 git subtree + git pull，新增各 wiki 部署历史文档
+- `docs` ref CONSTITUTION.md 章节重编号；新增 workflow-exit-gate.md（EXIT-GATE 完整序列 E1–E5）
+- `docs` spec BIOS.spec.md 多处更新：complement spec、workflow-exit-gate 集成
+- `chore` config settings.json 精确化 git commit 权限（需匹配具体参数模式）；local/config.md 新增 CRITICAL_SECTIONS 字段
+- `docs` rfc RFC-aima-0072 及 RFC-investor-0001~0004 补写 ADM 日志
+
+---
+
 ## 2026-05-20
 
 - `fix` home 修复插件缺少 `default.init` 时的控制台报警；替换未定义的 `log()` 为 `console.log`

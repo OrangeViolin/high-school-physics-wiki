@@ -65,7 +65,7 @@ Memex uses a **single shared engine** model: the JS/CSS engine lives in `wiki/pu
 ```
 memex (shared engine)                    each wiki project
 ─────────────────────                    ────────────────
-wiki/public/                             docs/wiki/
+wiki/public/                             docs/
   js/core.js   ← local dev fallback ──►   index.html   (onerror → CDN)
   css/main.css                             local/       ← wiki config
   plugins/                                 pages/       ← wiki content
@@ -76,7 +76,7 @@ docs/dist/     ← GitHub Pages CDN ──────► cdn-base meta tag
 
 **Local development:** `wiki-daemon.sh` starts `serve.js --fallback wiki/public/`, so engine files (js/css/plugins) are served transparently from memex without any CDN or copying.
 
-**Production:** `docs/wiki/index.html` has `onerror` fallback on `<link>` and `<script>` that loads from the CDN base URL. Swap the `cdn-base` meta tag to point at `https://baojie.github.io/memex/dist/` (or jsDelivr proxy of it).
+**Production:** `docs/index.html` has `onerror` fallback on `<link>` and `<script>` that loads from the CDN base URL. Swap the `cdn-base` meta tag to point at `https://baojie.github.io/memex/dist/` (or jsDelivr proxy of it).
 
 **Engine build:** `bash wiki/scripts/dist_build.sh` bundles `wiki/public/js/core.js` → `docs/dist/memex.min.js` via esbuild. Push to `main`; GitHub Pages serves it automatically.
 
@@ -308,7 +308,7 @@ See `BIRTH.spec.md` for the full checklist. In short:
 2. Copy base files from memex templates (`README.spec.md`, `CHANGELOG.spec.md`, `.gitignore.example`)
 3. Create `LAW.md` — your wiki's local rules (PN mapping, page types, corpus declaration)
 4. Symlink shared skills from `$MEMEX_ROOT/.claude/skills/`
-5. Set up `docs/wiki/` and `wiki-daemon.sh` (Phase 1-A through 1-F)
+5. Set up `docs/` and `wiki-daemon.sh` (Phase 1-A through 1-F)
 
 ### Content Build (BIRTH Phase 3–5)
 
@@ -343,7 +343,7 @@ Each wiki has its own `wiki-daemon.sh` with a unique port:
 ./wiki-daemon.sh log      # tail logs
 ```
 
-The daemon runs `serve.js docs/wiki <PORT> --fallback $MEMEX_ROOT/wiki/public/`, serving the wiki's content from `docs/wiki/` and transparently falling back to the shared engine in memex.
+The daemon runs `serve.js docs <PORT> --fallback $MEMEX_ROOT/wiki/public/`, serving the wiki's content from `docs/` and transparently falling back to the shared engine in memex.
 
 ## Publishing (per wiki)
 
@@ -353,9 +353,9 @@ The daemon runs `serve.js docs/wiki <PORT> --fallback $MEMEX_ROOT/wiki/public/`,
 
 Or manually:
 ```bash
-python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" docs/wiki/pages \
-  --out docs/wiki/pages.json --out-lite docs/wiki/pages.lite.json
-git add docs/wiki
+python3 "$MEMEX_ROOT/wiki/scripts/build_registry.py" docs/pages \
+  --out docs/pages.json --out-lite docs/pages.lite.json
+git add docs
 git commit -m "wiki: update"
 git push
 ```
@@ -391,6 +391,7 @@ Skills live in `.claude/skills/` and are invoked as slash commands. Each wiki sy
 | `comply/` | `/comply PAGE` | Full compliance check on a wiki page (CHK6: structure + prose) |
 | `rfc/` | `/rfc FILE` | Publish RFC doc as a GitHub issue and write back the URL |
 | `rfc-process/` | `/rfc-process [N]` | ADM1→ADM2→ADM3 full RFC processing cycle |
+| `grow/` | `/grow` | GROW growth pipeline — advance the current phase after BIRTH Phase 10 |
 
 Butler sub-skills (read by the butler agent, not invoked directly):
 
