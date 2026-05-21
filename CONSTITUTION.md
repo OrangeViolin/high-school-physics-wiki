@@ -839,4 +839,71 @@ export async function historyAll(page, registry) { /* ... */ }
 
 ---
 
+## 十六、本地基因规范
+
+> 适用于所有 wiki 实例的 `local/gene/` 目录。
+
+### 16.1 本地新基因命名
+
+本 wiki 独有、不打算升格为 memex 通用基因的新基因，文件名格式：
+
+```
+LOCAL-<wiki名><两位序号>-<kebab-case描述>.md
+```
+
+示例：
+- `LOCAL-investor01-table-proofread.md`
+- `LOCAL-aima03-hybrid-pn-verify.md`
+- `LOCAL-shijikb02-timeline-sanity.md`
+
+**规则**：
+- `<wiki名>` 取 `local/config.md` 中 `WIKI_NAME=` 的值，去除空格和特殊字符，全小写
+- 序号从 01 起，同 wiki 内不重用
+- `LOCAL-` 前缀大写，其余全小写
+- 不得使用 memex 已有的三字母前缀（ADM/CHK/PRE 等），以免被 `gene_lookup.sh` 误判为覆盖
+
+frontmatter 最低要求：
+
+```yaml
+---
+id: LOCAL-<wiki名><序号>-<描述>
+group: LOCAL
+wu: <预估 WU>
+scope: <wiki名>        # 明确声明只适用于本 wiki
+applicable: true
+born: YYYY-MM-DD
+---
+```
+
+### 16.2 覆盖 memex 基因
+
+若本 wiki 需要修改 memex 基因的行为，在 `local/gene/` 下放**与 memex 同名**的文件，`gene_lookup.sh` 优先级机制（§0.2 + RFC-memex-0016）自动生效。
+
+覆盖文件**必须**在 frontmatter 声明：
+
+```yaml
+---
+id: <memex-gene-id>        # 与被覆盖基因相同
+overrides: skills/gene/<memex-gene-id>.md
+override_reason: <一句话说明差异原因>
+born: YYYY-MM-DD
+---
+```
+
+正文只写与 memex 版本的**差异**，其余内容标注"同 memex 版本"。禁止整文复制 memex 基因再修改——必须用 `overrides:` 字段声明来源，便于同步 memex 上游更新。
+
+### 16.3 升格为 memex 基因
+
+当本地基因满足以下任一条件时，应通过 RFC 升格为 memex 通用基因：
+- 被 2 个或以上 wiki 独立使用
+- 覆盖基因的修改被确认适用于所有 wiki
+
+升格后，`local/gene/` 中原文件改为指向 memex 版本的单行 stub：
+
+```markdown
+> 本基因已升格为 memex 通用基因，见 `skills/gene/<id>.md`。
+```
+
+---
+
 *本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*

@@ -1,6 +1,6 @@
 # RFC-memex-0017: 本地基因命名与覆盖规范
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-21
 - **Issue**: https://github.com/baojie/memex/issues/114
 - **Source wiki**: memex
