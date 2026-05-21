@@ -13,9 +13,11 @@ born: 2026-05-12
 
 # PRE6 corpus-linebreak-repair — 语料库 PDF 伪换行修复
 
-**定义**：扫描 corpus 章节文本中因 PDF 排版换行产生的段落内伪分割，将被错误拆分为多段的同一自然段合并，同时同步修复 wiki 对应章节页。是 PRE7（PN全量标注）的前置步骤。
+**定义**：扫描 corpus 章节文本中因 PDF 排版换行产生的段落内伪分割，将被错误拆分为多段的同一自然段合并。**只修 corpus**，wiki 章节页留给 PRE7 之后的 `build_chapter_pages.py` 重建（PRE6 时章节页通常尚未存在）。是 PRE7（PN全量标注）的前置步骤。
 
 > 适用范围：PDF 来源 wiki（corpus 通过 pdftotext/OCR 提取）。epub 来源 wiki 的断行已在 PRE12-PRE14 处理，通常跳过 PRE6。
+
+> **执行顺序**：`PRE9（符号级修复）→ COR10（字级 OCR 修复）→ PRE6（断行修复）→ PRE7（PN 标注）`。COR10 必须在 PRE6 之前完成——行末字符错误（如丢失句末标点）会污染 PRE6 的合并判断，导致不该合并的段落被合并。
 
 ## 三类系统性错误分段（扫描版 PDF 特有）
 
@@ -77,8 +79,8 @@ def is_linebreak_continuation(prev_line: str, next_line: str, lang: str = 'cjk')
         if next_line[0].islower() or next_line[0] in '（(，':
             return True
     
-    # 通用规则：下行以小写字母或括号开头（明显是续文）
-    if next_line[0].islower():
+    # CJK 专用规则：下行以小写字母开头（明显是续文；英文新段落可合法以小写开头，不适用）
+    if lang == 'cjk' and next_line[0].islower():
         return True
     
     # CJK 专用规则：下行以常见续句词组开头
@@ -93,13 +95,22 @@ def is_linebreak_continuation(prev_line: str, next_line: str, lang: str = 'cjk')
 
 # 不合并的例外
 KEEP_SEPARATE_PATTERNS = [
-    r'^>', r'^#{1,6} ',  # blockquote 和标题
+    r'^>', r'^#{1,6} ',  # blockquote 和标题（含诗歌引语的 > 行）
     r'^\d+\.',  # 有序列表
     r'^[•\-\*] ',  # 无序列表
     r'^```',  # 代码块
     r'^:::',  # 语义块
     r'^\[^\d',  # 图片引用
 ]
+
+# 诗歌段落检测：连续3行以上均短于20字且无标点结尾，视为诗歌体裁，整块保持独立
+def is_poetry_block(paragraphs: list[str], idx: int) -> bool:
+    """检测 idx 处段落是否属于诗歌块（前后各一段也短，且当前段为短行）"""
+    def is_short_line(p: str) -> bool:
+        p = p.strip()
+        return p and len(p) < 20 and p[-1] not in '。！？.!?'
+    window = paragraphs[max(0, idx-1):idx+2]
+    return sum(1 for p in window if is_short_line(p)) >= 2
 
 def should_keep_separate(line: str) -> bool:
     return any(re.match(p, line) for p in KEEP_SEPARATE_PATTERNS)
@@ -120,11 +131,21 @@ def repair_chapter_linebreaks(chapter_text: str, lang: str = 'cjk') -> tuple[str
             i += 1
             continue
         
+        # 诗歌块跳过合并
+        if is_poetry_block(paragraphs, i):
+            merged.append(para)
+            i += 1
+            continue
+
         # 尝试与下一段合并
         while (i + 1 < len(paragraphs)
                and not should_keep_separate(paragraphs[i + 1].strip())
+               and not is_poetry_block(paragraphs, i + 1)
                and is_linebreak_continuation(para.rstrip(), paragraphs[i + 1].lstrip(), lang)):
-            para = para.rstrip() + paragraphs[i + 1].lstrip()
+            prev_end = para.rstrip()[-3:] if para.rstrip() else ''
+            next_start = paragraphs[i + 1].lstrip()[:3] if paragraphs[i + 1].lstrip() else ''
+            sep = ' ' if check_english_boundary(prev_end, next_start) else ''
+            para = para.rstrip() + sep + paragraphs[i + 1].lstrip()
             i += 1
             count += 1
         
@@ -134,38 +155,36 @@ def repair_chapter_linebreaks(chapter_text: str, lang: str = 'cjk') -> tuple[str
     return '\n\n'.join(merged), count
 ```
 
-## 双向同步修复
+## corpus 写入（只写 corpus）
 
 ```python
-def repair_chapter_with_sync(chapter_slug: str, corpus_path: str, wiki_pages_dir: str,
-                              lang: str = 'cjk'):
+def repair_corpus_chapter(corpus_path: str, chapter_slug: str, lang: str = 'cjk') -> int:
     """
-    修复 corpus 的同时同步更新 wiki 章节页
-    chapter_slug: wiki 章节页 slug（如 'Chapter-1' 或 '第01章'，按具体 wiki 命名）
-    corpus_path:  corpus 源文件路径
-    wiki_pages_dir: wiki 章节页目录
+    修复 corpus 中指定章节的伪换行，直接写回 corpus 文件。
+    不触及 wiki 章节页——章节页在 PRE7 之后由 build_chapter_pages.py 重建。
     """
-    # 1. 读取 corpus 章节范围
     corpus_content = pathlib.Path(corpus_path).read_text()
     chapter_range = extract_chapter_range(corpus_content, chapter_slug)
-    
-    # 2. 修复伪换行
     fixed_content, count = repair_chapter_linebreaks(chapter_range, lang)
-    
-    # 3. 更新 corpus（直接写入）
     update_corpus_chapter(corpus_path, chapter_slug, fixed_content)
-    
-    # 4. 同步更新 wiki 章节页
-    sync_wiki_chapter(chapter_slug, fixed_content, wiki_pages_dir)
-    
     print(f'{chapter_slug}：修复 {count} 处伪换行')
     return count
 ```
 
-## 与 PRE7 的顺序关系
+> **为什么不同步 wiki 章节页**：PRE6 执行时 wiki 章节页通常尚未生成（在 PRE7 之后由 `build_chapter_pages.py` 根据 corpus 重建）。如在 PRE6 阶段提前同步，PRE7 完成后重建会覆盖，形成无效操作；若章节页已存在（二次修复场景），同样应通过重建而非 PRE6 直接写来保持一致。
+
+## 与相邻步骤的顺序关系
 
 ```
-PRE6（断行修复）→ PRE7（PN段落编号全量标注）
+PRE9（符号级修复：\- 系列、HTML 残留）
+  ↓
+COR10（字级 OCR 修复：形近字、漏字——必须在 PRE6 之前）
+  ↓
+PRE6（断行修复：合并伪分段——只写 corpus）
+  ↓
+PRE7（PN 段落编号全量标注）
+  ↓
+build_chapter_pages.py（从 corpus 重建 wiki 章节页）
 
 必须先修复断行，否则 PN 编号会分配给伪段落，
 导致后续引用时 PN 指向的是半截句子。
