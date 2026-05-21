@@ -1,6 +1,6 @@
 ---
 name: comply
-description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行C1–C8格式检查。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
+description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行C1–C9格式检查。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
 ---
 
 # /comply — 项目文件合规检查
@@ -156,6 +156,21 @@ grep -n "^#{1,3} .*\[\[" <文件路径> | sed 's/^/  - /' || echo "OK"
 
 ```bash
 grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || echo "OK"
+```
+
+### C9 裸单字 Wikilink（CONSTITUTION §8.5）
+
+规则：`[[字]]`（双括号内仅一个汉字，无消歧义后缀）属于违规，须改为 `[[字_(类别)|字]]` 或去掉链接。
+
+```python
+import re, sys
+txt = open(sys.argv[1]).read()
+body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
+issues = []
+for i, line in enumerate(body.splitlines(), 1):
+    for m in re.finditer(r'\[\[([一-鿿])\]\]', line):
+        issues.append(f'  - line {i}: 裸单字链接 [[{m.group(1)}]]，须消歧义或去链')
+print('\n'.join(issues) if issues else 'OK')
 ```
 
 ---

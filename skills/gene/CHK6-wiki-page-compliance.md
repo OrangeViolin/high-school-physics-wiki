@@ -1,7 +1,7 @@
 ---
 id: CHK6-wiki-page-compliance
 group: CHK
-wu: 20
+wu: 21
 diff_limit: 仅报告，不修改文件
 scope: general
 applicable: true
@@ -40,7 +40,7 @@ born: 2026-05-18
 
 ## 第一组：文档结构检查（N1–N6）
 
-### N1 PN 引注格式（CONSTITUTION §3.2）
+### N1 PN 引注格式（CONSTITUTION §7.2）
 
 **规则**：
 - 章节页（`type: chapter`）：段首标注 `[NNN-PPP]`
@@ -74,7 +74,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### N2 Wikilink slug 形式（CONSTITUTION §4.1）
+### N2 Wikilink slug 形式（CONSTITUTION §8.1）
 
 **规则**：优先 label 形式 `[[词条名]]`，slug 形式 `[[alan-turing]]` 仅在无 label 或跨 wiki 时允许。
 
@@ -91,7 +91,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### N3 Frontmatter 完整性（CONSTITUTION §5.1）
+### N3 Frontmatter 完整性（CONSTITUTION §9.1）
 
 **规则**：必填字段 `id`、`type`、`label`、`quality`；`id` 与文件名一致。
 
@@ -149,7 +149,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### N5 节标题无 Wikilink（CONSTITUTION §4.2）
+### N5 节标题无 Wikilink（CONSTITUTION §8.2）
 
 **规则**：H1/H2/H3 标题禁止包含 `[[wikilink]]`。
 
@@ -159,7 +159,7 @@ grep -n "^#{1,3} .*\[\[" <文件路径> | sed 's/^/  - /' || echo "OK"
 
 ---
 
-### N6 YAML 特殊字符（CONSTITUTION §5.3）
+### N6 YAML 特殊字符（CONSTITUTION §9.3）
 
 **规则**：自由文本字段值含冒号或引号时，必须用单引号包裹。
 
@@ -179,9 +179,25 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
+### N7 裸单字 Wikilink（CONSTITUTION §8.5）
+
+**规则**：正文中双括号内仅含单个汉字（无消歧义后缀）属于违规，必须改为 `[[字_(类别)|字]]` 或去掉链接。
+
+```python
+import re, sys
+body = open(sys.argv[1]).read().split('---', 2)[-1]
+issues = []
+for i, line in enumerate(body.splitlines(), 1):
+    for m in re.finditer(r'\[\[([一-鿿])\]\]', line):
+        issues.append(f'  - line {i}: 裸单字链接 [[{m.group(1)}]]，须消歧义或去链')
+print('\n'.join(issues) if issues else 'OK')
+```
+
+---
+
 ## 第二组：文字内容检查（C1–C8）
 
-### C1 破折号滥用（CONSTITUTION §8.1）
+### C1 破折号滥用（CONSTITUTION §11.1）
 
 **规则**：禁止 `——` 作句间连接符；同行两个以上 `——` 必为链式文风。
 
@@ -200,7 +216,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### C2 巨型段落（CONSTITUTION §8.2）
+### C2 巨型段落（CONSTITUTION §11.2）
 
 **规则**：段落超过 6 句必须拆分。
 
@@ -219,7 +235,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### C3 AI 链式表达（CONSTITUTION §8.1）
+### C3 AI 链式表达（CONSTITUTION §11.1）
 
 **规则**：禁止「深远影响」「不仅…而且…还…」「具有重要意义」等空洞套话。
 
@@ -245,7 +261,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### C4 无 PN 断言（CONSTITUTION §1.5）
+### C4 无 PN 断言（CONSTITUTION §4.5）
 
 **规则**：含具体年份的事实句若无 PN 引注，标记待核查。
 
@@ -265,7 +281,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### C5 语义块空行缺失（CONSTITUTION §2.1）
+### C5 语义块空行缺失（CONSTITUTION §13.1）
 
 **规则**：`:::` 块前必须有空行。
 
@@ -281,7 +297,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### C6 引文格式（CONSTITUTION §9）
+### C6 引文格式（CONSTITUTION §十二）
 
 **规则**：blockquote 末应有独立 PN 行；PN 不得与引文正文同行。
 
@@ -309,7 +325,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### C7 标题含 Wikilink（CONSTITUTION §4.2）
+### C7 标题含 Wikilink（CONSTITUTION §8.2）
 
 ```bash
 grep -n "^#{1,3} .*\[\[" <文件路径> | sed 's/^/  - /' || echo "OK"
@@ -317,7 +333,7 @@ grep -n "^#{1,3} .*\[\[" <文件路径> | sed 's/^/  - /' || echo "OK"
 
 ---
 
-### C8 截断 Wikilink（CONSTITUTION §4.6）
+### C8 截断 Wikilink（CONSTITUTION §8.6）
 
 ```bash
 grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || echo "OK"
@@ -339,6 +355,7 @@ wiki-page-compliance: <文件路径>
 ✓ N4 Label 唯一性   （0 问题）
 ✓ N5 标题无wikilink （0 问题）
 ✓ N6 YAML 特殊字符  （0 问题）
+✓ N7 裸单字wikilink （0 问题）
 
 【文字内容】
 ✓ C1 破折号滥用     （0 问题）
@@ -351,7 +368,7 @@ wiki-page-compliance: <文件路径>
 ✓ C7 标题wikilink   （0 问题）
 ✓ C8 截断wikilink   （0 问题）
 
-总计：2 项需修复，12 项通过
+总计：2 项需修复，13 项通过
 ```
 
 ---
@@ -362,5 +379,5 @@ wiki-page-compliance: <文件路径>
 |------|------|
 | CHK1/CHK2 | 人物/参考页内容质量检查（节结构、内容深度） |
 | CHK5 | 非 wiki 页面合规检查（LAW、gene、脚本等） |
-| CHK6（本基因） | wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项） |
+| CHK6（本基因） | wiki 页面全量合规检查（结构 N1–N7 + 内容 C1–C8，共 15 项） |
 | /comply skill | CHK6 的 Claude 入口 |
