@@ -12,6 +12,23 @@ For wiki-specific configuration (PN format, page types, chapter range, etc.), bu
 - Edit existing pages: `python3 wiki/scripts/edit_page.py`
 - NEVER use Edit/Write tools directly on page files
 
+**任何页面内容变更后，必须留下 wiki 修订记录。** `add_page.py` 和 `edit_page.py` 已内置此步骤，自动调用 `record_revision.py`。
+
+**如果通过其他任何途径修改了页面文件（批量脚本、直接写入等），必须立即补调：**
+
+```bash
+python3 wiki/scripts/record_revision.py SLUG \
+  --summary "操作描述（如：enrich: 补充生平年表）" \
+  --author butler
+```
+
+- `SLUG`：页面文件名，不含 `.md`（中文 slug 直接用，如 `内在价值`）
+- `--summary`：本次修改的一句话描述，写入修订历史供 Recent Changes 展示
+- `--author`：操作者，默认 `butler`
+- 写入三处：`history/<bucket>/<slug>.jsonl`、`recent.lite.jsonl`、`recent.diff.jsonl`
+
+违反此规则会导致 Recent Changes 缺条目、页面 revision 历史断裂，CHK9 出口质量门会检测并报告。
+
 ## Wiki Revision vs Git History
 
 In wiki context, **"revision", "修改记录", "历史", "history" always refers to the wiki page revision system** — the `.jsonl` incremental chains under `wiki/history/` and `wiki/recent.lite.jsonl` / `wiki/recent.diff.jsonl` — NOT git history (`git log`).
