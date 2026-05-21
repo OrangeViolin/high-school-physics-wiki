@@ -1,12 +1,11 @@
 /**
- * page-footer — 页面底部分类标签插件
+ * page-footer — 页面分类标签插件
  *
- * 监听 wiki:pageRendered 事件，在 <footer> 内注入分类标签：
+ * 监听 wiki:pageRendered 事件，在 #article 末尾注入分类标签：
  *   - type 标签（突出样式，链接到 #?type=<type>）
  *   - tags[] 自由标签（链接到 #?tag=<tag>）
  *
- * 注入位置在 src-info / broken-info 之后、footer-license 之前，
- * 使所有页脚信息统一在一个 <footer> 元素内，避免视觉上的双 footer。
+ * 注入到文章区而非 <footer>，使标签继承正文字号和左对齐样式。
  */
 
 import { escapeHtml, TYPE_LABELS } from '../../js/util.js';
@@ -17,23 +16,17 @@ export default {
 
     document.addEventListener('wiki:pageRendered', ({ detail }) => {
       const { meta, front } = detail;
-      const footer = document.querySelector('footer');
-      if (!footer) return;
+      const article = document.getElementById('article');
+      if (!article) return;
 
       // 清除上一页的标签
-      const old = footer.querySelector('.entity-tags');
+      const old = article.querySelector('.entity-tags');
       if (old) old.remove();
 
       const html = buildTagsFooter(front, meta, t);
       if (!html) return;
 
-      // 注入到 footer-license 之前
-      const license = footer.querySelector('.footer-license');
-      if (license) {
-        license.insertAdjacentHTML('beforebegin', html);
-      } else {
-        footer.querySelector('small')?.insertAdjacentHTML('beforeend', html);
-      }
+      article.insertAdjacentHTML('beforeend', html);
     });
   },
 };
