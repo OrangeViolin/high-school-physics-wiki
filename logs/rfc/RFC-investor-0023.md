@@ -22,3 +22,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/121
+
+---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | index.html.template CSS 行加警告注释 | ✅ | 禁止 memex.min.css，说明后果 |
+| 2 | index.html.template JS 行加警告注释 | ✅ | 禁止 memex.min.js |
+| 3 | BIRTH.spec.md Phase 1-B 末尾加 bash 验收 | ✅ | grep 检查两行路径 |
+| 4 | 现有 wiki 实例排查建议 | ⚠️ 跳过 | 建议性操作，非规范文件修改 |
+
+**Commits**:
+- `b7359d2`: implement RFC-investor-0023: index.html 路径防误写保护
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful（第 4 项为建议性操作，非规范要求，合理跳过）
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
