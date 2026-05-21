@@ -11,9 +11,9 @@ born: 2026-05-18
 
 # CHK5 genome-compliance — 基因组合规检查
 
-**定义**：对基因组文件（gene、skill、law、spec 等定义系统行为的规范文件）执行合规检查，重点发现**内容时效问题**（过时路径、硬编码项目值、旧基因/工具引用）以及 **frontmatter 字段规范**问题。
+**定义**：对基因组文件（gene、skill、law、spec 等定义系统行为的规范文件）及项目 Python 脚本执行合规检查，发现**语义问题**（过时引用、逻辑矛盾、违宪违法）以及 **frontmatter 字段规范**问题。
 
-**适用对象**：`skills/gene/`、`skills/SKILL_*.md`、`local/`、`ref/spec/` 等基因组文件。Wiki 页面请使用 CHK6。
+**适用对象**：`skills/gene/`、`skills/SKILL_*.md`、`local/`、`ref/spec/` 等基因组文件，以及 `wiki/scripts/*.py` 等项目脚本。Wiki 页面请使用 CHK6。
 
 **原则**：只报告，不修改文件。
 
@@ -23,16 +23,78 @@ born: 2026-05-18
 
 | 文件 | 执行检查项 |
 |------|-----------|
+| 所有文件 | T 过时错误 + L 逻辑错误 + V 违宪违法（语义检查） |
 | `CLAUDE.md` | D1 必要节存在、D2 项目约定陈述、D3 命名规约 |
 | `LAW.md` | D4 必要章节存在、D2 项目约定陈述、D3 命名规约 |
 | gene/skill 文件（`skills/gene/*.md`、`skills/SKILL_*.md`） | G1–G6 frontmatter 规范 + S1–S5 内容时效 |
+| Python 脚本（`wiki/scripts/*.py` 等） | T 组重点检查函数签名、模块导入、硬编码路径 |
 | 其他 `.md` | D3 命名规约 |
+
+---
+
+## T 组：过时错误（语义检查）
+
+**目标**：找出文档中**不再符合项目当前实际状态**的内容。
+
+执行前建立项目现状快照（按需读取相关文件）：
+- `skills/gene/README.md` — 当前有效基因列表及编号
+- `wiki/scripts/` — 当前存在的脚本文件名及函数签名
+- `.claude/skills/` — 当前可用 skill 列表
+- `ref/spec/` — 当前 spec 文件列表
+
+对照快照，在被审文件中寻找：
+
+- **引用了已不存在或已改名的基因**：如某 PRE/COR/CHK/SCN 编号已废弃、合并或重命名
+- **引用了已不存在或已迁移的脚本**：脚本文件名、函数名、参数签名已变更；或 import 的模块路径已变化
+- **引用了已不存在或已迁移的路径**：目录结构、配置文件路径已发生变化
+- **引用了已废弃的 skill**：调用方式、命令名、参数已变更
+- **引用了已被替代的 spec**：ref/spec/ 下已删除或重构的规范文件
+- **描述某功能"尚未实现"或"待完成"，但该功能实际上已存在**
+- **脚本文件本身**：调用了已不存在的函数、导入了已改名的模块、硬编码了已变更的路径
+
+每处报告：文档写了什么 → 实际现状是什么 → 建议修正方向。
+
+> T 组与 S1–S3 的区别：S 组是可用正则/脚本自动检测的已知过时模式；T 组是需要 LLM 对照项目现状做语义判断的开放式过时问题。两者互补，不重复报告。
+
+---
+
+## L 组：逻辑错误（语义检查）
+
+**目标**：找出文档**自身内部的逻辑一致性问题**，不依赖外部文件判断。
+
+寻找：
+
+- **前后不一致**：同一文档中对同一对象（路径、变量名、参数、步骤编号）的描述相互矛盾
+- **步骤跳跃**：流程中某步骤依赖的前置条件在前文未被建立，或步骤间有隐含的依赖关系未说明
+- **条件与结论不匹配**：规则的触发条件与对应的处理结果之间存在逻辑断层
+- **示例与规则不符**：文档中的示例代码、示例输出或示例场景与正文描述的规则不一致
+- **范围声明与实际内容不符**：文档声称覆盖某范围，但实际只处理了其中一部分
+
+每处报告：哪两处内容矛盾 → 矛盾点 → 哪一处表述更可能正确。
+
+---
+
+## V 组：违宪违法（语义检查）
+
+**目标**：找出文档中违反 `CONSTITUTION.md` 或本项目 `LAW.md` 规范的内容。
+
+执行前读取 `CONSTITUTION.md` 全文，以及 `LAW.md`（若存在）。
+
+检查文档中是否：
+
+- **描述或指导了违反核心铁律的操作**：如直接操作 memex 路径、绕过 hook、使用 `git add -A`、overwrite 已有内容（§1）
+- **违反命名规约**：如用"但丁"代替"管家"，或其他 §13 及 LAW.md 中的命名约定（与 D3 互补：D3 做正则扫描，V 组做语义判断）
+- **违反工具链约束**：如描述用 Edit/Write 直接写 wiki 页面（应用 add_page.py/edit_page.py，§2）
+- **违反 PN 或 wikilink 格式规定**：错误示范或错误指导（§3、§4）
+- **违反 LAW.md 专属规则**：本 wiki 特有的类型定义、范围约定、语言约定等
+
+每处报告：引用具体条款（§X.X）→ 原文写了什么 → 应如何修正。
 
 ---
 
 ## D 组：项目文档检查
 
-### D1 CLAUDE.md 必要节（CONSTITUTION §0.5）
+### D1 CLAUDE.md 必要节（CONSTITUTION §1.5）
 
 **规则**：`CLAUDE.md` 必须说明以下内容（可用不同节标题，但内容须覆盖）：
 - `MEMEX_ROOT` 位置
@@ -59,26 +121,26 @@ print('\n'.join(issues) if issues else 'OK')
 ### D2 项目约定陈述完整性
 
 **规则**：`CLAUDE.md` 和 `LAW.md` 中的约定陈述须明确，不得仅凭指向其他文件含糊带过。具体检查：
-- 端口号已声明（CONSTITUTION §0.7）
-- 有 commit 消息规范说明（CONSTITUTION §6）
-- butler 中文名使用"管家"（CONSTITUTION §13.1）
+- 端口号已声明（CONSTITUTION §1.7）
+- 有 commit 消息规范说明（CONSTITUTION §五）
+- butler 中文名使用"管家"（CONSTITUTION §17.1）
 
 ```python
 import re, sys, pathlib
 txt = pathlib.Path(sys.argv[1]).read_text()
 issues = []
 if not re.search(r'端口|port|:\s*[0-9]{4,5}', txt, re.I):
-    issues.append('  - D2: 未声明本地预览端口（CONSTITUTION §0.7）')
+    issues.append('  - D2: 未声明本地预览端口（CONSTITUTION §1.7）')
 if not re.search(r'commit|提交', txt, re.I):
     issues.append('  - D2: 未说明 commit 消息规范')
 if re.search(r'但丁|但尔', txt):
-    issues.append('  - D2: 发现禁止用名"但丁/但尔"，中文语境应用"管家"（CONSTITUTION §13.1）')
+    issues.append('  - D2: 发现禁止用名"但丁/但尔"，中文语境应用"管家"（CONSTITUTION §17.1）')
 print('\n'.join(issues) if issues else 'OK')
 ```
 
 ---
 
-### D3 命名规约（CONSTITUTION §13.1）
+### D3 命名规约（CONSTITUTION §17.1）
 
 **规则**：中文文本中 butler 必须称"管家"，禁止"但丁"或"但尔"；代码/路径中保留英文 `butler`。
 
@@ -114,7 +176,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-### D5 目录结构约定（CONSTITUTION §0.2）
+### D5 目录结构约定（CONSTITUTION §1.2）
 
 **规则**：当检查 wiki 根目录时，验证宪法规定的关键目录/文件存在。
 
@@ -364,7 +426,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ### S5 `:::` 块开启行空格
 
-**规则**：`:::` 与块类型名之间必须有空格。`:::query`（无空格）会导致解析静默失效（CONSTITUTION §2.2）。
+**规则**：`:::` 与块类型名之间必须有空格。`:::query`（无空格）会导致解析静默失效（CONSTITUTION §13.2）。
 
 ```bash
 if grep -n "^:::[a-zA-Z]" "$1" 2>/dev/null; then
@@ -381,41 +443,45 @@ fi
 **对 gene/skill 文件：**
 
 ```
-genome-compliance: SKILL_W0_Butler管家总则.md
-层级: gene frontmatter + 内容时效
+genome-compliance: skills/gene/PRE6-corpus-linebreak-repair.md
+层级: 语义检查 + gene frontmatter + 内容时效
 
-✓ G1 必填字段存在    （0 问题）
-✓ G2 id 与文件名一致 （0 问题）
-✓ G3 scope 合法值    （0 问题）
-✓ G4 applicable 布尔 （0 问题）
-✓ G5 wu 为数字       （0 问题）
-✓ G6 tags 为列表     （0 问题）
-✗ S1 过时路径        （3 问题）
-  - S1: line 8: 使用了过时路径 wiki/public，应改为 docs/wiki/
-✗ S2 硬编码项目值    （1 问题）
-  - S2: 疑似硬编码 corpus 文件名，应从 local/config.md 读取 CORPUS_PATH
-✗ S3 过时引用        （2 问题）
+✗ T 过时错误          （1 问题）
+  - T: line 42: repair_chapter_with_sync 已不存在，应为 repair_corpus_chapter
+✓ L 逻辑错误          （0 问题）
+✓ V 违宪违法          （0 问题）
+✓ G1 必填字段存在     （0 问题）
+✓ G2 id 与文件名一致  （0 问题）
+✓ G3 scope 合法值     （0 问题）
+✓ G4 applicable 布尔  （0 问题）
+✓ G5 wu 为数字        （0 问题）
+✓ G6 tags 为列表      （0 问题）
+✓ S1 过时路径         （0 问题）
+✓ S2 硬编码项目值     （0 问题）
+✗ S3 过时引用         （1 问题）
   - S3: line 64: ln2pn.py 已被 corpus_search.py 取代
-  - S3: line 110: D1 discover 旧命名，应为 SCN1-discover
-✓ S4 PN 格式说明     （0 问题）
-✓ S5 ::: 块空格      （0 问题）
+✓ S4 PN 格式说明      （0 问题）
+✓ S5 ::: 块空格       （0 问题）
 
-总计：6 项需修复，5 项通过
+总计：2 项需修复，13 项通过
 ```
 
 **对 CLAUDE.md / LAW.md：**
 
 ```
 genome-compliance: CLAUDE.md
-层级: CONSTITUTION §0.2 §0.5 §0.7 §6 §13.1
+层级: 语义检查 + CONSTITUTION §1.2 §1.5 §1.7 §五 §17.1
 
-✓ D1 必要节存在      （0 问题）
-✗ D2 项目约定陈述    （1 问题）
-  - D2: 未声明本地预览端口（CONSTITUTION §0.7）
-✓ D3 命名规约        （0 问题）
-✓ D5 目录结构        （0 问题）
+✓ T 过时错误          （0 问题）
+✓ L 逻辑错误          （0 问题）
+✓ V 违宪违法          （0 问题）
+✓ D1 必要节存在       （0 问题）
+✗ D2 项目约定陈述     （1 问题）
+  - D2: 未声明本地预览端口（CONSTITUTION §1.7）
+✓ D3 命名规约         （0 问题）
+✓ D5 目录结构         （0 问题）
 
-总计：1 项需修复，3 项通过
+总计：1 项需修复，6 项通过
 ```
 
 ---
@@ -424,7 +490,7 @@ genome-compliance: CLAUDE.md
 
 | 工具 | 职责 |
 |------|------|
-| CHK5（本基因） | 基因组合规检查（frontmatter 格式 G1–G6 + 内容时效 S1–S5） |
+| CHK5（本基因） | 基因组合规检查（语义 T/L/V + frontmatter G1–G6 + 内容时效 S1–S5） |
 | CHK6 | wiki 页面全量合规（结构 N1–N6 + 内容 C1–C8） |
-| /comply skill | CHK6 的 Claude 入口 |
+| /comply skill | 三类语义检查的 Claude 入口（基因组文件对应 CHK5；wiki 页面额外执行 CHK6 的 C1–C8） |
 | SAF1 | 新项目安全配置（deny 列表、Git 安全） |
