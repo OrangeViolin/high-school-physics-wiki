@@ -32,7 +32,7 @@
 - ✅ `normalize_page_links.py:136` — glob→rglob
 - ✅ `normalize_xhtml_links.py:111` — glob→rglob
 - ✅ 全面审查：另发现 25 个脚本 35 处同类问题，全部修复
-- （跳过：lint_frontmatter.py 扫描 skills/gene/，fix_quote_breaks.py/lint_footnote_position.py 已递归）
+- （跳过：lint_gene_frontmatter.py 扫描 skills/gene/，fix_quote_breaks.py/lint_footnote_position.py 已递归）
 
 总计：28 个文件，38 处替换，全部语法验证通过
 
