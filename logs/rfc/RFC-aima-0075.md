@@ -22,3 +22,25 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/123
+
+---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | page-footer/index.js:61 `.join(' ')` → `.join(', ')` | ✅ | 精确一行修改 |
+
+**Commits**:
+- `3e3e851`: fix(page-footer): 标签拼接改为逗号分隔（RFC-aima-0075）
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
