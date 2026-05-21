@@ -70,7 +70,7 @@ python3 wiki/scripts/lint_partial_wikilinks.py docs/wiki/pages/
 确保所有页面元数据字段齐全，注册表可正常构建。
 
 ```bash
-python3 wiki/scripts/lint_frontmatter.py docs/wiki/pages/
+python3 wiki/scripts/lint_gene_frontmatter.py docs/wiki/pages/
 ```
 
 **检查项**：
@@ -82,7 +82,7 @@ python3 wiki/scripts/lint_frontmatter.py docs/wiki/pages/
 | `label` | 非空 |
 | `description` | 建议存在（非强制，但影响搜索质量） |
 
-**当前状态**：`lint_frontmatter.py` 已有，可自动化。
+**当前状态**：`lint_gene_frontmatter.py` 已有，可自动化。
 
 ---
 

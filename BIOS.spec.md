@@ -185,6 +185,23 @@
 - [ ] 根据 wiki 内容特点推荐一个有纪念意义的端口号，告知用户并等待确认
 - [ ] 用户确认后，将 `端口 | Wiki名 | 理由` 追加到 `ref/spec/sys-ports.md` 的「已分配」表
 
+### 1-A2 确认引擎 CDN 来源
+
+引擎静态资产（CSS/JS/插件）由 `<meta name="cdn-base">` 指定的 CDN 托管，生产环境通过该地址加载。
+
+**当前可用选项：**
+
+| 选项 | cdn-base | 说明 |
+|------|----------|------|
+| **A（默认）** | `https://baojie.github.io/memex/dist` | baojie/memex GitHub Pages，官方引擎托管，与本地 `$MEMEX_ROOT` 同源 |
+| B（自定义） | 用户自填 URL | 自建 CDN 或 fork 部署，需自行保证版本同步 |
+
+> ⚠️ **选项 A 是唯一经过验证的来源**。选项 B 仅供有自建引擎需求的高级用户使用；选错 CDN 会导致引擎版本与本地 `$MEMEX_ROOT` 不一致，页面行为难以预期。
+
+- [ ] 向用户展示上表，说明当前只有选项 A 经过验证
+- [ ] 等待用户确认（默认：选项 A）
+- [ ] 将选定的 `cdn-base` URL 写入 `local/config.md`（键：`CDN_BASE`）
+
 ### 1-B 建立 docs/ 结构
 
 - [ ] 在 `docs/` 根目录创建 `index.html`，内容为重定向到 `wiki/`：
@@ -204,6 +221,10 @@
   ```
 - [ ] 创建 `docs/wiki/index.html`：
   - 从 `$MEMEX_ROOT/wiki/public/index.html.template` 复制，替换 `{{Wiki Name}}` 和 `{{Footer text}}`
+  - 将 `<meta name="cdn-base">` 的 `content` 替换为 1-A2 确认的 `CDN_BASE` 值：
+    ```html
+    <meta name="cdn-base" content="https://baojie.github.io/memex/dist">
+    ```
   - **不要修改 import map 脚本**——它已正确处理本地/生产双环境
   - topnav 链接文字用 `data-i18n="key"` 标注，i18n 插件启动后自动替换
   - `lang` 属性（`<html lang="zh-CN">`）由 i18n 插件在运行时动态更新，无需手动改

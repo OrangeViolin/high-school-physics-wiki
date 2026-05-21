@@ -38,7 +38,7 @@ Markdown 渲染质量做一次全量验收，目前这一步完全靠人工逐�
 - 状态：脚本已有，需整合到工作流
 
 ## Step 3 — Frontmatter 完整性验证
-- 所有页面必须有 id / type / label（lint_frontmatter.py）
+- 所有页面必须有 id / type / label（lint_gene_frontmatter.py）
 - 状态：脚本已有
 
 ## Step 4 — Markdown 渲染质量检查（当前人工）

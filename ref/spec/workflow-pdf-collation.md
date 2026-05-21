@@ -15,10 +15,11 @@ type: workflow
 ## 执行序列
 
 ```
-PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LNT2(corpus)
-  ↑       ↑       ↑      ↑       ↑        ↑        ↑       ↑        ↑
-提取    标题    OCR   断行   脚注    图像    表格   非拉丁   标点
-双路径  重建    质量   修复   完整性   质量    转录    核验    规范化
+PRE17 → PRE18 → PRE9 → PRE6 → COR10 → LNT11 → PRE15 → PRE16 → LNT12 → LNT2(corpus)
+  ↑       ↑       ↑      ↑       ↑        ↑        ↑       ↑        ↑       ↑
+提取    标题    OCR   断行  OCR字符  脚注    图像    表格   非拉丁   标点
+双路径  重建    质量   修复  错字修复  完整性   质量    转录    核验    规范化
+                          (仅扫描版)
 ```
 
 ---
@@ -67,7 +68,22 @@ PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LN
 
 ---
 
-## 步骤五：脚注完整性
+## 步骤五：OCR 字符错字修复
+
+**原子**：[COR10-ocr-character-repair]($MEMEX_ROOT/skills/gene/COR10-ocr-character-repair.md)
+
+**条件执行**：仅适用扫描版 PDF；数字版 PDF / epub 跳过本步骤。
+
+- 前置条件：PRE9（符号级 OCR 修复）和 PRE6（断行修复）已完成
+- 加载本地规则文件 `local/gene/ocr-rules-<project>.md`（若存在）
+- 以章节为单位将语料送入 LLM，利用 6 条检测原则识别形近字替换、漏字、多字
+- 筛选置信度：high 直接合并或人工确认，medium 人工审核，low 暂存跳过
+- 每轮运行结束后**必须**在 `corpus/raw/<project>/cor10_report.md` 留运行日志
+- 每轮结束后执行轮次反思（见 COR10 步骤六前反思提示词），有新发现则提 RFC
+
+---
+
+## 步骤六：脚注完整性
 
 **原子**：[LNT11-footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)
 
@@ -91,7 +107,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LN
 
 ---
 
-## 步骤六：图像质量检查
+## 步骤七：图像质量检查
 
 **原子**：[PRE15-corpus-image-qa]($MEMEX_ROOT/skills/gene/PRE15-image-qa.md)
 
@@ -102,7 +118,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LN
 
 ---
 
-## 步骤七：图片即表格转录
+## 步骤八：图片即表格转录
 
 **原子**：[PRE16-image-table-transcription]($MEMEX_ROOT/skills/gene/PRE16-image-table-transcription.md)
 
@@ -112,7 +128,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LN
 
 ---
 
-## 步骤八：非拉丁字符 OCR 核验
+## 步骤九：非拉丁字符 OCR 核验
 
 **原子**：[LNT12-non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)
 
@@ -120,7 +136,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LN
 
 ---
 
-## 步骤九：标点规范化
+## 步骤十：标点规范化
 
 **原子**：[LNT2-punctuation-format-lint]($MEMEX_ROOT/skills/gene/LNT2-punctuation-format-lint.md)
 
@@ -140,6 +156,7 @@ PRE17 → PRE18 → PRE9 → PRE6 → LNT11 → PRE15 → PRE16 → LNT12 → LN
 - [ ] PRE18：标题层级已对照目录重建，BIOS.md 4-B 已记录层次决策
 - [ ] PRE9：OCR 错误修正（形近字/英文拼写/公式/标题层级）
 - [ ] PRE6：三类错误分段已批量修复
+- [ ] COR10：OCR 字符错字修复完成（仅扫描版 PDF）；cor10_report.md 已生成；轮次反思已执行
 - [ ] LNT11：脚注数量已与 TXT 比对，缺失脚注已插入
 - [ ] PRE15：图片旋转/分辨率/截断全部修复
 - [ ] PRE16：图片形式表格已转录为 Markdown

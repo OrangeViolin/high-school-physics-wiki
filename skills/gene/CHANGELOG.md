@@ -494,15 +494,15 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
   G 组：G1–G6 gene frontmatter 规范（必填字段、id 一致性、scope 合法值、applicable 布尔值、wu 数字、tags 列表）。
 
 - **[CHK6-wiki-page-compliance.md](CHK6-wiki-page-compliance.md)**（新建）：检查对象为**wiki 页面**（`pages/` 下 .md 文件）。（memex）
-  N 组（文档结构 6 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符；
+  N 组（文档结构 7 项）：N1 PN 引注格式、N2 Wikilink slug 形式、N3 Frontmatter 完整性、N4 Label 唯一性、N5 节标题无 wikilink、N6 YAML 特殊字符、N7 裸单字 wikilink；
   C 组（文字内容 8 项）：C1 破折号滥用、C2 巨型段落、C3 AI 链式表达、C4 无 PN 断言、C5 语义块空行缺失、C6 引文格式、C7 标题含 wikilink、C8 截断 wikilink。
-  覆盖 CONSTITUTION §1.5 §2.1 §3.2 §4 §5 §8 §9，共 14 项检查。
+  覆盖 CONSTITUTION §4.5 §13.1 §7.2 §八 §九 §十一 §十二，共 15 项检查。
 
 - ~~CHK5-wiki-page-compliance.md~~（旧文件）：已降级为废弃占位文件（`applicable: false`），后于 2026-05-18 由 commit `578ca14` 删除。（memex）
 
 **Skill 变更：**
 
-- **新增 `.claude/skills/comply/SKILL.md`**：`/comply <文件路径>` 入口，调用 CHK6，对任意 wiki 页面执行 14 项全量合规检查，只报告不修改。（memex）
+- **新增 `.claude/skills/comply/SKILL.md`**：`/comply <文件路径>` 入口，调用 CHK6，对任意 wiki 页面执行 15 项全量合规检查，只报告不修改。（memex）
 - **停用 `.claude/skills/wiki-page-compliance/SKILL.md`**：功能已被 CHK6 全量覆盖（CHK6 在原 N1–N6 基础上增加 C1–C8），skill 标记为 `disabled: true`。（memex）
 
 **同步更新**：
