@@ -14,7 +14,8 @@
       "Bash(cat wiki/logs/butler/*)",
       "Bash(echo * > wiki/logs/butler/round_counter.txt)",
       "Bash(git add .claude/settings.json)",
-      "Bash(git add CLAUDE.md)"
+      "Bash(git add CLAUDE.md)",
+      "Bash(git commit -F /tmp/gitmsg_*)"
     ],
     "deny": [
       "Bash(git commit --amend*)",

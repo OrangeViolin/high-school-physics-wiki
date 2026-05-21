@@ -3,7 +3,7 @@
     "allow": [
       "Bash(git status)",
       "Bash(git log*)",
-      "Bash(git commit*)",
+      "Bash(git commit -F /tmp/gitmsg_*)",
       "Bash(git diff*)",
       "Bash(git show*)",
       "Bash(git add wiki/public*)",
