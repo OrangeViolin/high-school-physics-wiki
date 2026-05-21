@@ -2,6 +2,10 @@
 
 > 前置：`BIRTH.md` Phase 0–10 全部完成，butler 日常循环已启动。
 > BIRTH Phase 9（类型 Pilot）等同于 GROW Phase 1（种子层），无需重复执行。
+>
+> **参考文献**：`$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md`
+> 本文档的分阶段策略、螺旋生长模型、Gene 库阶段映射和每轮质量门均源于此文件。
+> 执行前建议先读该文件，理解各决策背后的跨 wiki 数据依据。
 
 ---
 
@@ -93,6 +97,21 @@
   | {{type1}} | ✓/✗ | {{n}} | {{total}} | {{%}} |
   | {{type2}} | ✓/✗ | {{n}} | {{total}} | {{%}} |
 
+- [ ] **确认 type 标签映射完整**：
+  对照 `docs/local/config/types.js` 中的 `TYPE_LABELS`，确认 `docs/pages.json` 中出现的每个 type 均有对应中文标签。缺失的立即补录，否则页面底部类型标签将显示为空白。
+  ```bash
+  # 列出 pages.json 中所有出现的 type
+  python3 -c "
+  import json
+  d = json.load(open('docs/pages.json'))
+  types = sorted(set(v.get('type','?') for v in d['pages'].values()))
+  print(types)
+  "
+  # 对比 local/config/types.js 中已注册的 TYPE_LABELS key
+  grep -oP "(?<=  )\w+(?=:)" docs/local/config/types.js
+  ```
+  不在 `TYPE_LABELS` 中的 type → 立即在 `docs/local/config/types.js` 补录，格式：`typeName: '中文标签'`
+
 ---
 
 ### 0-C Pilot 信息读取
@@ -180,12 +199,13 @@
 
 | 条件 | 结论 |
 |------|------|
-| Pilot（Phase 9）未完成 | ⛔ 返回 BIRTH，完成 Phase 9 |
-| 存在阻塞扩张的遗留问题 | ⛔ 先修复遗留问题 |
-| stub% = 0，N_entries < 30 | 🌱 **GROW Phase 2**（广度扩张）— 候选充足时直接开始 |
-| stub% 0–20%，featured% < 20% | 🌱 **GROW Phase 2**（广度扩张）— 继续铺广度 |
-| stub% < 5%，featured% < 50% | 📈 **GROW Phase 3**（深度提升）— 广度基本到位 |
-| stub% < 5%，featured% > 50% | 💡 **GROW Phase 4**（洞察层）— 质量基线已高 |
+| Pilot（Phase 9）未完成，且 BIRTH Phase 9 从未执行 | 🌱 **GROW Phase 1**（种子层）— 执行 1-E 完整建设 |
+| Pilot（Phase 9）未完成，BIRTH Phase 9 正在进行中 | ⛔ 返回 BIRTH，完成 Phase 9 后重新做 Phase 0 |
+| Pilot（Phase 9）已完成，存在阻塞扩张的遗留问题 | ⛔ 先修复遗留问题，修复完成后重新做 Phase 0 |
+| Pilot 已完成，stub% = 0，N_entries < 80 | 🌱 **GROW Phase 2**（广度扩张）— 候选充足时直接开始 |
+| Pilot 已完成，stub% 0–20%，featured% < 20% | 🌱 **GROW Phase 2**（广度扩张）— 继续铺广度 |
+| Pilot 已完成，stub% < 5%，featured% < 50% | 📈 **GROW Phase 3**（深度提升）— 广度基本到位 |
+| Pilot 已完成，stub% < 5%，featured% > 50% | 💡 **GROW Phase 4**（洞察层）— 质量基线已高 |
 
 - [ ] 根据规则确认阶段：当前应从 **GROW Phase {{X}}** 开始
 - [ ] 记录定位理由（用于 grow_baseline.md）
@@ -264,4 +284,509 @@ Phase 0 完成的标志：
 ---
 
 > **Phase 0 完成后**：按 0-F 的阶段定位，跳转至对应 Phase 开始建设。
-> 各 Phase 的详细步骤见 GROW.spec.md 后续章节（待编写）。
+
+---
+
+## Phase 1：种子层（Seed，R1–R50）
+
+> **对应关系**：BIRTH Phase 9（类型 Pilot）即为 Phase 1 的执行体。
+> 已完成 BIRTH Phase 9 的 wiki **不重新执行**，只做核验（1-A / 1-B / 1-C）和补建（1-D）。
+> 未做过类型 Pilot 的 wiki（如直接从 BIRTH Phase 8 跳入 GROW）需完整执行 1-E。
+>
+> **目标**：每个主要类型有 2–5 个 standard 质量词条作为质量基线，图式模板稳定，
+> 首批纠错 gene 归档，可支撑 Phase 2 批量建设。
+>
+> **广度:深度 = 0:10**（先立质量标尺，不铺面）。
+> 参考 `$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §Phase 1`。
+
+---
+
+### 1-A 读取 Pilot 产出
+
+从 BIRTH Phase 9 / `local/memory/boot_summary.md` 提取种子层完成状态：
+
+- [ ] 确认 `boot_summary.md` 包含 Pilot EVV 汇总：
+  ```bash
+  grep -A 20 "Pilot EVV" local/memory/boot_summary.md
+  ```
+  提取并记录（填入 `grow_baseline.md` 如未填写）：
+
+  | 类型 | Pilot 页数 | EVV 均分（最终轮）| 模板稳定 | 遗留问题 |
+  |------|----------|----------------|---------|---------|
+  | {{type1}} | {{n}} | {{score}} | ✓/✗ | {{问题}} |
+  | {{type2}} | {{n}} | {{score}} | ✓/✗ | {{问题}} |
+
+- [ ] 确认每种已 Pilot 类型满足种子层最低标准：
+  - Pilot 页数 ≥ 2（至少有对比参照）
+  - EVV 最终轮均分 ≥ 75（低于此值说明语料不足或模板有问题，不可进入 Phase 2）
+  - 模板经 ≥ 2 轮 EVV 后无结构性变动（template frozen）
+
+  > 若某类型 EVV 均分 < 75 → 该类型不进入 Phase 2 批量建设，先定位根因：
+  > 语料不足（接受现状，Phase 2 筛候选）/ 模板问题（修模板后再跑 1 轮 EVV）。
+
+---
+
+### 1-B 确认图式模板
+
+每种已 Pilot 类型必须有对应图式模板文件，且内容已根据 EVV 反馈稳定：
+
+- [ ] 列出 `local/template/` 下已有模板：
+  ```bash
+  ls local/template/
+  ```
+  确认每个主要类型均有 `{type}-schema.md`，且文件内容反映了 EVV 最终轮的模板约定。
+
+- [ ] 对每个模板文件确认以下内容存在：
+  - `## frontmatter 字段`（含必填/可选标注）
+  - `## 标准节结构`（列出各 `## 节名`，注明必选/可选）
+  - `## 写作约束`（篇幅上限、引文密度、wikilink 要求等）
+  - `## 质量评分标准`（本类型的 EVV 评分维度，从 EVV6 日志提取）
+
+  > 若模板缺失上述任一部分 → 补全后再进入 Phase 2，Phase 2 批量建设的质量一致性依赖于此。
+
+- [ ] 识别 **type-survey 中有但尚无模板的类型**（新类型）：
+  ```bash
+  grep -E "^###|估算数量" logs/butler/type-survey.md 2>/dev/null
+  ```
+  对照 `local/template/`，列出：新类型 = {{type-A, type-B, …}}。
+  新类型在 Phase 2-A 开始时优先建立 Mini-Pilot（2–3 页 + 1 轮 EVV5）。
+
+---
+
+### 1-C 确认首批纠错 Gene 归档
+
+种子层的核心产出之一是从 Pilot 错误中提炼的纠错 gene。按纠错 gene 演化机制：
+
+> 发现批量错误 → 写 gene → 批量修复存量 → gene 归档 → 下轮 W4 加入检查
+> （详见 `$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §纠错 gene 演化机制`）
+
+- [ ] 检查是否有 EVV 日志记录的错误模式已转化为 gene 文件：
+  ```bash
+  ls local/gene/ 2>/dev/null || echo "local/gene/ 不存在"
+  ls ref/spec/ | grep -i "rule\|lint\|fix\|error" 2>/dev/null || true
+  ```
+
+- [ ] 对照 EVV6 各类型日志，列出已知批量错误模式：
+
+  | 错误模式 | 来源类型 | 已有 gene/规则 | 待归档 |
+  |---------|---------|-------------|--------|
+  | {{错误描述}} | {{type}} | ✓/✗ | {{file}} |
+
+  > 常见种子层错误（参考其他 wiki 数据）：
+  > - wikilink 系统性缺失（honglou / investor company 类）
+  > - PN 引注格式不一致（honglou / three-body）
+  > - AI 链式破折号表达（各 wiki 普遍）
+  > - 标题含 wikilink（investor Phase 9 EXIT-GATE E5 修复 17 处）
+
+- [ ] 每个已识别的批量错误模式，确认处理路径之一：
+  a. 已有 gene → 记录 gene 编号
+  b. 已有 `ref/spec/` 规则文件 → 记录文件路径
+  c. 未归档 → 在 Phase 2 开始前写入 `local/gene/` 或提 RFC
+
+---
+
+### 1-D 处理新类型（如有）
+
+若 1-B 发现 type-survey 中存在未 Pilot 的类型（event / index / place 等）：
+
+- [ ] 对每个新类型，在 Phase 2-A 开始时执行 **Mini-Pilot**（不阻塞 Phase 1 验收）：
+  1. 参考现有最相似类型的模板，起草新类型 `{type}-schema.md`
+  2. 建 2–3 个代表性词条（手选语料最丰富的候选）
+  3. 执行 1 轮 EVV5（schema 反思）
+  4. 根据 EVV5 结论更新模板，记录本类型质量上限
+  5. 若均分 ≥ 75 → 模板可用，可进入 Phase 2 批量建设
+  6. 若均分 < 75 → 分析根因（通常是语料稀薄），决定是否纳入 Phase 2
+
+- [ ] 记录新类型 Mini-Pilot 计划（写入 wiki 的 GROW.md Phase 2-A 节）：
+  - 新类型：{{type-A}}，计划建 {{n}} 页，计划 EVV5 轮次
+  - 语料来源：{{corpus_search 关键词}}
+
+---
+
+### 1-E 完整执行种子层（BIRTH Phase 9 未做时）
+
+> 仅当 wiki 未执行 BIRTH Phase 9 时需要此节。已完成 BIRTH Phase 9 的 wiki 跳过。
+
+- [ ] 对每个主要类型（按 type-survey.md 优先级顺序）执行：
+  1. `SCN27-type-pilot-build`：手选 3 个代表性候选，建 stub
+  2. `RCH2-enrich-quality`：逐页 enrich 至 standard
+  3. `EVV5-schema-reflect`：第 1 轮 schema 反思，更新模板
+  4. 再建 3 页 → 再跑 EVV5 → 再建 3 页 → `EVV6-schema-close`
+  5. 均分 ≥ 75 且模板无结构变动 → 本类型种子层完成
+- [ ] 所有主要类型完成后执行 Phase 9 EXIT-GATE（见 `BIRTH.spec.md §9-X`）
+- [ ] 完成后在 GROW.md 补写 Phase 1 记录（等同于 BIRTH Phase 9 记录）
+- [ ] **为 Pilot 阶段引入的所有 type 完善 TYPE_LABELS**：
+  参照 Phase 0-B 的检查方法，确认所有新增 type 均已在 `docs/local/config/types.js` 中注册中文标签。
+
+---
+
+### 1-X 退出条件
+
+Phase 1 完成的标志（全部满足方可进入 Phase 2）：
+
+- [ ] 所有主要类型各有 ≥ 2 个 standard 页面作为质量基准
+- [ ] 每种类型有稳定的 `local/template/{type}-schema.md`（EVV 后无结构变动）
+- [ ] `local/memory/boot_summary.md` 或 GROW.md 中记录了各类型 EVV 均分基线
+- [ ] 所有 Pilot 遗留的批量错误模式已分类（已归档 gene / 已记录待处理 / 已确认可接受）
+- [ ] `grow_baseline.md` 已填写 Phase 1 完成状态（通常在 Phase 0 已完成）
+- [ ] 新类型（如有）的 Mini-Pilot 计划已写入 GROW.md Phase 2-A
+
+> **关键判断**：若某类型语料本身稀薄（Pilot 后候选池已基本见底），
+> 无需强行凑够页数；在 1-A 确认均分 ≥ 75 且模板稳定后即可视为该类型种子层完成，
+> 直接进入 Phase 2 扩张其他类型。候选耗尽的判断规则在 Phase 2-B 中定义。
+
+---
+
+> **Phase 1 完成后**：进入 Phase 2（广度扩张）。
+> Phase 2 的第一步是处理新类型 Mini-Pilot（如有），再开始按类型批量建设。
+
+---
+
+## Phase 2：广度扩张（Expansion，R~50–500）
+
+> **目标**：按类型顺序逐一扩张，每种类型的主要候选耗尽后再推进下一种，
+> 最终 stub% < 20%，主要类型覆盖率 > 60%。
+>
+> **广度:深度 = 7:3**。建页为主，每类完成后立即提质一批，不让 stub 积压。
+> 参考 `$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §Phase 2` 和 `§每轮质量门`。
+
+---
+
+### 2-0 基本配置（Phase 2 开始前一次性执行）
+
+在进入批量建设前，与用户确认每轮工作量上限，写入 `local/config/butler.json`。
+
+#### 2-0-A 展示常用任务 WU 参考表
+
+向用户打印以下参考值（来源：`$MEMEX_ROOT/skills/SKILL_W2_Butler基因表达.md §WU计费概览`）：
+
+| 任务类型 | 代表 gene | WU | 说明 |
+|---------|----------|-----|------|
+| 新建词条（standard 档）| NEW1-create-page | **100** | 包含 corpus_search + 写作 + frontmatter |
+| 质量提升（basic→standard）| RCH2-enrich-quality | **50** | 补引文 + 扩散文 |
+| 发现候选 | SCN28-wanted-discover | **30** | 扫描红链 + LLM 候选发现 |
+| wikilink 注入（单页）| BLK3-wikilink-pass | **50** | 全页 plain text → `[[...]]` |
+| schema 反思 | EVV5-schema-reflect | **80** | 扫描全类型 + 输出反思报告 |
+| frontmatter 字段补全 | FLD1-update-description | **5** | 单字段批量写入 |
+| 格式修复（PN/wikilink）| FIX10/FIX11 | **2–10** | 逐条修复 |
+
+**典型轮次 WU 消耗**：
+
+| 轮次模式 | 包含操作 | 预估 WU |
+|---------|---------|---------|
+| 轻量轮 | 1 页新建 | ~100–130 |
+| 标准轮 | 1 页新建 + 1 页 enrich | ~150–180 |
+| 重型轮 | 2 页新建 | ~200–230 |
+| 发现轮 | discover + 队列整理 | ~50–80 |
+| wikify 轮 | 10 页 wikilink pass | ~200–300 |
+
+#### 2-0-B 与用户确认 WU quota
+
+询问用户：
+
+```
+每轮 WU 上限建议设为多少？
+
+  推荐选项：
+  A — 200 WU/轮（标准轮 × 1，适合稳健推进）
+  B — 300 WU/轮（可容纳重型轮，速度更快）
+  C — 500 WU/轮（批量建设模式，适合集中建站期）
+  D — 自定义
+
+  说明：WU 上限只是软约束，butler 在单轮内不会因为 WU 超限而中断；
+  超限时 W3 自评会记录超支，下轮优先选轻量任务补偿。
+```
+
+用户确认后，记录：`wu_quota_per_round = {{N}}`
+
+#### 2-0-C 写入 butler.json
+
+在现有 `local/config/butler.json` 中追加 `wu_quota_per_round` 字段：
+
+```json
+{
+  "corpus_file": "...",
+  "chapter_pattern": "...",
+  "wu_quota_per_round": {{N}},
+  "grow_phase": 2
+}
+```
+
+> `grow_phase` 字段供 butler 和 /grow skill 读取当前阶段，无需每次重新做 Phase 0 摸底。
+
+- [ ] 确认字段已写入且 JSON 合法：
+  ```bash
+  python3 -c "import json; print(json.load(open('local/config/butler.json')))"
+  ```
+- [ ] 提交配置变更：
+  ```bash
+  git add local/config/butler.json
+  bash wiki/scripts/skill_commit.sh "config: Phase 2 WU quota 配置（{{N}} WU/轮）"
+  ```
+
+---
+
+### 2-A 新类型 Mini-Pilot（如有）
+
+若 Phase 1 发现了尚无模板的新类型（type-survey 中有但未 Pilot）：
+
+**对每个新类型，在扩张该类型前执行 Mini-Pilot（2–3 页 + 1 轮 EVV5）**：
+
+- [ ] 参考最相近类型的 `*-schema.md`，起草 `local/template/{type}-schema.md`
+- [ ] 手选 2–3 个语料最丰富的候选，建页至 standard（走完整写作流程）
+- [ ] 执行 EVV5：扫描这 2–3 页，识别系统性问题，更新模板
+- [ ] 均分 ≥ 75 → 模板可用，**将该类型加入 2-B 串行扩张队列，后续建页全部走 2-B 标准流程**
+- [ ] 均分 < 75 → 分析根因后决定是否继续（接受 stub 档 / 暂不纳入 Phase 2 / 补语料后重测）
+
+> Mini-Pilot 同样须执行每轮 EXIT-GATE（见 §2-C），并写入日志（见 §2-D）。
+> Mini-Pilot 的 2–3 页计入 2-B 的建页总数，无需另行统计。
+
+---
+
+### 2-B 类型扩张顺序
+
+类型扩张采用**串行模式**：一种类型的主要候选耗尽后，再开始下一种。不同类型不混合建页。
+
+**顺序由以下原则决定（在具体 wiki 的 GROW.md 中记录实际顺序）**：
+
+1. **新类型优先**：Mini-Pilot 未做的类型先做，建立质量基准后再批量
+2. **基础实体在前**：对其他类型有高引用价值的类型先建（概念 > 人物 > 公司 > 事件）
+3. **候选充足优先**：剩余候选 < 5 条的类型跳到队列末尾，避免强行扩张枯竭类型
+
+**候选耗尽判断**：
+
+> 当某类型连续 3 轮 discover 发现的新候选 < 3 条时，判定该类型候选基本耗尽，
+> 停止扩张，转入下一类型。不要强行凑数。
+> 耗尽后的类型在 GROW.md 中标记「候选耗尽，已关闭」。
+
+**discover 轮次调度规则**：
+
+> discover 本身消耗一个完整轮次（`SCN28-wanted-discover`，约 30–50 WU），
+> 应在以下时机主动安排，而非等候选池见底才发现：
+>
+> - **触发条件 A**：当前类型队列有效候选 < 10 条（近三轮建页速率下此数量约够 5 轮）
+> - **触发条件 B**：每完成 10 轮建页轮次（定期刷新），不论候选是否充足
+>
+> discover 轮次同样须写日志（格式同 2-D），EXIT-GATE 只需执行 G4（记录完整性），
+> 跳过 G1/G2/G3/G5（本轮无新建/修改页）。
+
+---
+
+### 2-C 每轮 EXIT-GATE（必做，不可跳过）
+
+每轮建页完成后、写日志和 commit 之前，按以下顺序执行五道检查门。
+**G1 失败立即回滚，不继续后续检查。任一门未通过，当轮阻塞，修复后才能开启下一轮。**
+
+来源：`$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §每轮质量门`，
+以及 butler W2 执行框架（`$MEMEX_ROOT/skills/SKILL_W2_Butler基因表达.md`）。
+
+#### G1 · 内容完整性（对本轮所有修改页）
+
+| 条件 | 检测 | 处置 |
+|------|------|------|
+| 字数缩减 ≥ 20% | `QLT6-size-loss-detection` | **Critical**：`git checkout` 回滚，重新执行 |
+| 关键节丢失 | `QLT6` 关键节白名单 | **Critical**：同上 |
+| 字数缩减 10–20% | `QLT6` Warning | 人工确认合理后放行，否则回滚 |
+
+#### G2 · 格式与质量重点检查（对本轮新建/修改页）
+
+> 以下 **E1–E7** 直接来自 BIRTH Phase 9 EXIT-GATE，是每轮必须过的核心关卡。
+> 任一项未通过，当轮阻塞，修复后方可写日志和 commit。
+
+| 编号 | 检查项 | 检测 gene | 修复 gene |
+|------|--------|----------|----------|
+| **E1** | frontmatter 结构完整（所有 key 存在，无缺失字段）| `CHK9` | 补全所有字段；quality 按实际档位填写 |
+| **E2** | 质量档位达到本轮目标档 | `QLT6` | 补散文/引文/节直至达标 |
+| **E3** | 必填字段内容非空（id/type/label/description/quality 均有实际值）| `CHK6-N3` | `FLD1-update-description` |
+| **E4** | 标题行无 wikilink（`## [[...]]` 非法）| `CHK6-N5` | 移除标题内 `[[]]`，保留纯文字 |
+| **E5** | PN 引注有效性（引用的段落真实存在）| `QUO23` | 修正 PN 编号或删除无效引注 |
+| **E6** | 正文规范通过 | `LNT14` | 按 LNT14 逐项修复 |
+| **E7** | blockquote 均有 PN 标注 | 人工扫描 `^>` 行 / `QUO23` | 补 `[NNN-PPP]` 或确认来源 |
+
+**补充检查项**（E 项全部通过后执行）：
+
+| 条件 | 检测 gene | 修复 gene |
+|------|----------|----------|
+| PN 引注格式错误（括号类型/多PN合并）| `CHK6-N1` / `QUO7` | `FIX10-pn-format-repair` |
+| wikilink 截断或格式错误 | `CHK6-N2` / `LNT9` | `FIX11/15-wikilink-repair` |
+| label 与已有页面重名 | `CHK6-N4` | `NEW19-homonym-disambig` |
+| 段落超长（> 200 字无换行）| `LNT1` | `PRE2-split-long-paragraph` |
+| 破折号密度超标 | `LNT2` | `HKP31-fix-dash-density` |
+
+#### G3 · 写作质量（对本轮新建/修改页）
+
+| 条件 | 检测 gene | 修复 gene |
+|------|----------|----------|
+| 叙述段无 PN 支撑 | `CHK6-C4` / `QUO22` | 补引文或删无据叙述 |
+| 废话：复读引文 | `QLT11-T1` | 删叙述，留引文 |
+| 废话：主观评价语（"最X之一"）| `QLT11-T2` | 加 PN 或删除 |
+| AI 链式表达（"此外…不仅…还…"）| `CHK6-C3` | `FIX6-cot-text-repair` |
+
+#### G4 · 记录完整性（每轮必查）
+
+| 条件 | 说明 | 处置 |
+|------|------|------|
+| recent.jsonl 未更新 | 本轮新建/修改页未写入 | 补写 recent 条目（含时间戳和摘要）|
+| history 记录缺失 | 新建页无首次修订记录 | `FIX12-backfill-revision-history` |
+| 账本未记账 | actions.jsonl 本轮行动未写入 | 补写（动作类型/WU/slug）|
+| 队列未更新 | 本轮消费的任务仍留在队列 | 移除已处理条目 |
+
+#### G5 · 系统集成（新建页首次必查，或每 5 页抽查 1 页）
+
+对应 `CHK7-new-page-system-check` S1–S7：
+
+| 检查项 | 通过条件 |
+|--------|---------|
+| S1 页面渲染 | 能正常加载，无空白/崩溃 |
+| S2 PN 引注插件 | `[NNN-PPP]` 被插件识别并渲染 |
+| S3 Infobox | 字段无 undefined/null/空行 |
+| S4 Wikilink | `[[...]]` 渲染为可点击链接，已有目标无 404 |
+| S5 History 入口 | 有 History 入口且本次修订可见 |
+| S6 Recent 收录 | `Special:Recent` 中本页可见 |
+| S7 交叉验证 | Recent 与 History 时间戳一致 |
+
+**执行顺序**：G1 → G2 → G3 → G4 → G5（按频率）。G1 失败直接回滚，不继续。
+
+**stub% 控制规则（与 EXIT-GATE 并行执行）**：
+
+每轮 EXIT-GATE 通过后，检查当前 stub%：
+
+```python
+python3 -c "
+import json
+from collections import Counter
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k:v for k,v in d['pages'].items() if v.get('type') not in ('chapter','overview','list')}
+q = Counter(v.get('quality','?') for v in entries.values())
+stub_pct = q.get('stub',0) / max(len(entries),1) * 100
+print(f'stub%: {stub_pct:.1f}%  ({q.get(\"stub\",0)}/{len(entries)})')
+"
+```
+
+| stub% 触发条件 | 动作 |
+|--------------|------|
+| stub% ≥ 20% | ⚠️ 下一轮强制安排 enrich 批次（RCH2，2–3 页），暂停新建 |
+| stub% 15–20% | 下一轮安排 1 页 enrich + 1 页新建（标准轮）|
+| stub% < 15% | 正常建页节奏，无需特殊处置 |
+
+> **目的**：将 stub% 控制在 20% 以内是 Phase 2 退出条件之一。
+> 每轮轮次日志中记录当前 stub%，形成可追踪的趋势曲线。
+
+---
+
+### 2-D 每轮日志（必做，与 BIRTH Pilot 格式一致）
+
+每轮完成 EXIT-GATE 后，写入 `logs/gene-express/` 一个日志文件。
+
+**文件命名**：`{YYYY-MM-DD}-R{N}-{gene}-{type}-{slug或摘要}.md`
+
+例：`2026-05-22-R35-NEW1-concept-股息收益率.md`、`2026-05-22-R40-RCH2-concept-batch-enrich.md`
+
+**日志格式**：
+
+```markdown
+---
+round: {{N}}
+date: {{YYYY-MM-DD}}
+gene: {{gene-id}}
+pages: [{{slug1}}, {{slug2}}]
+type: {{type}}
+result: accept / reject / defer
+---
+
+## 执行摘要
+
+一段话描述本轮做了什么（建页/enrich/discover），输入是什么，产出是什么。
+
+## 页面处理记录
+
+| 页面 | 操作 | 结果 | 备注 |
+|------|------|------|------|
+| {{slug}} | create / enrich | accept | {{简短说明}} |
+
+## EXIT-GATE 检查
+
+**G1 优先检查（失败立即回滚，不继续后续检查）：**
+
+| 门 | 结果 | 问题与处置 |
+|----|------|---------|
+| G1 内容完整性 | PASS / FAIL | {{如 FAIL 说明回滚原因}} |
+
+**G2 核心格式检查（E1–E7，来自 BIRTH Phase 9 EXIT-GATE）：**
+
+| 编号 | 检查项 | 结果 | 问题与处置 |
+|------|--------|------|---------|
+| E1 | frontmatter 结构完整（所有 key 存在）| PASS / FAIL | |
+| E2 | 质量档位达标 | PASS / FAIL | |
+| E3 | 必填字段内容非空 | PASS / FAIL | |
+| E4 | 标题无 wikilink | PASS / 修复 N 处 | |
+| E5 | PN 引注有效性 | PASS / 修复 N 处 | |
+| E6 | 正文规范（LNT14）| PASS / 修复 N 处 | |
+| E7 | blockquote 有 PN | PASS / 修复 N 处 | |
+
+**G2 补充格式 / G3 写作质量 / G4 记录 / G5 系统集成：**
+
+| 门 | 结果 | 问题与处置 |
+|----|------|---------|
+| G2 补充格式检查 | PASS / 修复 N 处 | {{问题类型}} |
+| G3 写作质量 | PASS / 修复 N 处 | {{问题类型}} |
+| G4 记录完整性 | PASS | — |
+| G5 系统集成 | PASS / 抽查 {{slug}} | — |
+
+## 遗留问题
+
+{{本轮发现但未处理的问题，写入下轮待处理队列}}
+```
+
+> **日志是问责机制**：EXIT-GATE 结果必须如实记录，不得只写 PASS 略过检查。
+> 如某门发现问题并修复，在「问题与处置」栏写清楚修了什么。
+
+---
+
+### 2-E 类型完成后 Wikify
+
+每种类型的候选耗尽（扩张关闭）后，**立即执行一次该类型的 wikify pass**，不积压到最后。
+
+> 时机依据：`$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §Wikify 与断链补全的时机`
+> —— 首次 wikify 在每类批次建完后，命中率高；积压越久，后续修复代价越大。
+
+执行步骤：
+
+```bash
+# 1. 对该类型所有页面执行 wikilink 注入
+python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py" \
+  --type {{type}} --pages-dir docs/wiki/pages
+
+# 2. 扫描断链（断链 = gap 候选，直接入队）
+python3 "$MEMEX_ROOT/wiki/scripts/scan_broken_links.py" \
+  --pages-dir docs/wiki/pages >> logs/butler/queue.md
+
+# 3. 重建 backlinks
+python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats
+git add wiki/public/backlinks.json
+
+# 4. 写入日志（格式同 2-D）
+```
+
+> ⚠️ wikify **必须跳过标题行**（`^#{1,6}\s` 开头的行原样保留），否则会产生 `## [[...]]` 违规（RFC-investor-0018，Phase 9-C 曾手工修复 17 处）。
+> 断链条目入队前执行 SCN6 质量门（过滤通用词/过短词）。
+
+---
+
+### 2-X 退出条件
+
+以下全部满足，Phase 2 完成，进入 Phase 3：
+
+- [ ] 所有主要类型的候选均已耗尽或标记「关闭」
+- [ ] stub% < 20%（create:enrich 至少 2:1 保证）
+- [ ] 各主要类型覆盖率 > 60%（候选天然枯竭的类型除外）
+- [ ] 新类型（如有）Mini-Pilot 均分 ≥ 75，模板可用
+- [ ] 每种已关闭类型均已执行 wikify pass + 断链入队
+- [ ] backlinks.json 已重建，链接密度 > 5 条/词条
+- [ ] 所有轮次日志完整写入 `logs/gene-express/`
+
+**关键判断点**：
+
+> 当连续 3 轮 discover 全类型新候选合计 < 5 条时，
+> 不等候选彻底归零，立即关闭 Phase 2，进入 Phase 3。
+> tongjian 在 R8000 才转深度提升，stub 积压成巨额维护债务；提前转比强行铺面代价小得多。
