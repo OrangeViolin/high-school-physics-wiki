@@ -1,5 +1,5 @@
 ---
-id: CHK7-content-truthfulness-sampling
+id: CHK10-content-truthfulness-sampling
 group: CHK
 wu: 15
 diff_limit: 每次≤100句核验
@@ -10,7 +10,7 @@ tags: []
 born: 2026-05-21
 ---
 
-# CHK7 content-truthfulness-sampling — 维基内容真实性随机抽样核验
+# CHK10 content-truthfulness-sampling — 维基内容真实性随机抽样核验
 
 **定义**：从 wiki 页面池中随机抽取句子，通过 LLM 辅助 + 人工复审评估页面内容的事实性偏差率。是 QUO23（PN 断言覆盖核验）的互补手段，专门检测无 PN 锚点的自由句子和引文归因叙述。
 
@@ -182,7 +182,7 @@ LLM 评估 Prompt 框架：
 ### 步骤三：生成报告
 
 ```markdown
-## CHK7 真实性抽样报告：{wiki}
+## CHK10 真实性抽样报告：{wiki}
 
 执行日期：YYYY-MM-DD
 采样规模：N 句（有效 M 句，fragment N-M 句）
@@ -221,7 +221,7 @@ LLM 评估 Prompt 框架：
 
 ## 日志约定
 
-报告保存至 `logs/chk7/chk7-{wiki}-{YYYYMMDD}.md`。
+报告保存至 `logs/chk10/chk10-{wiki}-{YYYYMMDD}.md`。
 
 ## WU 说明
 

@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 329 个活跃基因（统计于 2026-05-19 · general: 221, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 2 个废弃基因（tags: [deprecated]）：FIX6、RFT6
+> 共 333 个活跃基因（统计于 2026-05-21 · general: 225, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -19,11 +19,11 @@
 
 | 前缀 | 全称 | 文件数 | 说明 |
 |------|------|--------|------|
-| [ADM](#adm--memex-治理) | **Adm**in | 3 | memex 治理（RFC 评审/实施/review） |
+| [ADM](#adm--memex-治理) | **Adm**in | 4 | memex 治理（RFC 评审/实施/review/定期提交） |
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 8 | 质检清单 |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 10 | 质检清单 |
 | [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
@@ -51,7 +51,7 @@
 | [RHT](#rht--修辞标注) | **R**he**t**oric | 1 | 修辞标注 |
 | [RUL](#rul--规则积累) | **R**u**l**e | 1 | 规则积累 |
 | [SAF](#saf--项目安全) | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
-| [SCN](#scn--扫描发现) | **Sc**a**n** | 27 | 扫描发现（SCN1-27） |
+| [SCN](#scn--扫描发现) | **Sc**a**n** | 28 | 扫描发现（SCN1-28） |
 | [SRH](#srh--搜索索引构建) | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | [STC](#stc--结构分析) | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 
@@ -99,7 +99,7 @@
 |------|------|
 | [FIX](#fix--错误修复p0-最高优先级) | 错误修复（P0 最高优先级） |
 | [QLT](#qlt--质量审计) | 质量审计（抽查、升档、废话检测） |
-| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性） |
+| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性；CHK9 编辑足迹核验；CHK10 内容真实性抽样） |
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
 | [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
@@ -157,6 +157,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [ADM1-rfc-evaluate](ADM1-rfc-evaluate.md) | 20 | RFC 五维评分与接受/拒绝决策，回复 issue | memex-admin | [aima] |
 | [ADM2-rfc-implement](ADM2-rfc-implement.md) | 30 | 忠实实施已接受 RFC（脚本+基因），调用 ADM3 pre-commit review | memex-admin | [aima] |
 | [ADM3-rfc-review](ADM3-rfc-review.md) | 20 | RFC 实施 review（pre-commit 输出结论/post-commit 写 Implementation 节+关闭 issue） | memex-admin | [aima] |
+| [ADM4-commit](ADM4-commit.md) | 15 | 定期提交 Wiki 变更（每17轮自动触发，通过 skill_commit.sh 打包页面/butler日志/基因表达日志，不自动 push） | general | [] |
 
 ### AFF · 机构关联管理
 
@@ -198,12 +199,14 @@ wiki 日常运维、重构、项目管理与治理。
 |------|-----|------|-------|---------|
 | [CHK1-person-page-checklist](CHK1-person-page-checklist.md) | 20 | 人物词条升档后质量核查（生平年表/人物关系/本书引用 PN 等） | general | [shiji-kb] |
 | [CHK2-reference-page-checklist](CHK2-reference-page-checklist.md) | 15 | 参考文献词条升档后 8 项核查 | academic-text | [shiji-kb] |
-| [CHK3-content-boundary-audit](CHK3-content-boundary-audit.md) | 25 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类） | general | [shiji-kb] |
+| [CHK3-content-boundary-audit](CHK3-content-boundary-audit.md) | 25 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类；句子级颗粒度，段落末尾兜底） | general | [shiji-kb] |
 | [CHK4-exhaustive-coverage-verify](CHK4-exhaustive-coverage-verify.md) | 20 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
-| [CHK5-genome-compliance](CHK5-genome-compliance.md) | 20 | 基因组合规检查（gene/skill/law/spec 等基因组文件；目录结构 D1–D5、gene frontmatter G1–G8） | general | [aima] |
+| [CHK5-genome-compliance](CHK5-genome-compliance.md) | 20 | 基因组合规检查（gene/skill/law/spec/SKILL_W*.md；目录结构 D1–D5、gene frontmatter G1–G6、内容时效 S1–S5） | general | [aima] |
 | [CHK6-wiki-page-compliance](CHK6-wiki-page-compliance.md) | 20 | Wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项，/comply skill 入口） | general | [aima] |
 | [CHK7-new-page-system-check](CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验（渲染、插件、历史、Recent Changes 端到端 checklist，Phase 8-A Pilot 专用） | general | [memex] |
 | [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
+| [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |
+| [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
 
 ### COR · 语料校勘
 

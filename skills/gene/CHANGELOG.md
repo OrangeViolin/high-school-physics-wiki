@@ -651,4 +651,86 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ---
 
+### 2026-05-20 · [memex] ADM4 提交基因 + SCN28 红链发现 + CHK5 S 组扩充，新增 2 个
+
+**新增基因（2 个）：**
+
+- [ADM4-commit.md](ADM4-commit.md)（memex）  （定期提交 Wiki 变更；每 17 轮自动触发，通过 `skill_commit.sh` 打包页面变更/butler 日志/基因表达日志；不自动 push；ADM 组 commit 门控的标准入口）
+- [SCN28-wanted-discover.md](SCN28-wanted-discover.md)（memex）  （红链与 LLM 词条发现；两阶段：Phase 1 封装 `discover_wanted.py` 扫描 broken wikilinks，Phase 2 读取 `type:chapter` 正文发现高频实体；经 SCN6 质量门后写入 queue.md；SCN1-discover 的具体实现，W1 源A/源B 标准执行基因）
+
+**废弃占位（1 个）：**
+
+- [CMT1-commit.md](CMT1-commit.md)（memex）  （废弃占位，无 frontmatter；指向 ADM4；CMT 前缀已废弃，编号不再复用）
+
+**更新（1 个）：**
+
+- [CHK5-genome-compliance.md](CHK5-genome-compliance.md)（memex）
+  - **新增 S 组**（内容时效检查）：S1 过时路径、S2 硬编码项目值、S3 过时基因/工具引用、S4 PN 格式描述合规、S5 :::块空格；适用对象扩展至 `skills/SKILL_*.md`
+  - **G 组精简**：原 G7/G8 职能移入 S1/S5，保留 G1–G6 frontmatter 基本检查
+  - WU 不变（20）；检查维度从 11 项扩充为 16 项（D1–D5 / G1–G6 / S1–S5）
+
+**同步更新：**
+- gene/README.md：ADM 文件数 3→4，SCN 文件数 27→28，活跃基因 329→331，废弃基因 2→3，统计日期更新至 2026-05-20
+- gene/README.md：ADM 动作索引补录 ADM4，CHK5 描述更新
+
+当前总量：**334 个**基因文件（其中 **331 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 README.md 和 CHANGELOG.md）。
+
+---
+
+### 2026-05-21 · [memex] RFC investor/aima 批量落地 + CHK3 颗粒度修正 + CHK9/CHK10 新增
+
+#### RFC 实施（7 个）
+
+**RFC-investor-0012**（PRE6 + PRE9 扩充）：
+
+- [PRE6-corpus-linebreak-repair.md](PRE6-corpus-linebreak-repair.md)（investor）
+  - 新增**第四类截断**：年份跨段截断（`is_year_cross_paragraph()`）——年份行后双空行 + 下一非空行以年月日季开头；第四类"表格边界截断"顺延为第五类
+
+- [PRE9-corpus-ocr-qa.md](PRE9-corpus-ocr-qa.md)（investor）
+  - **OCR 字符检测规则**新增三条：`detect_english_merge()`（`[a-z][A-Z]` 英文单词粘连）、`detect_improper_hyphen()`（混合大小写词中连字符）、`detect_table_quote_annotation()`（表格末尾引号→批注字母）、`detect_table_title_missing_space()`（`^表\d` 与正文间缺空格）
+  - **结构性 QA 检查**新增三条：`check_annotation_continuity()`（批注字母 b 无前置 a）、`check_orphan_fragment()`（孤立语法词开头的碎片行）、`check_unmatched_quotes()`（引号 `"` `"` 不平衡）
+
+**RFC-investor-0013**（首页 chip 标签截断）：
+
+- [APP5-homepage-featured-curation.md](APP5-homepage-featured-curation.md)（investor）— 无文件改动，变更在 wiki 脚本/插件层（`chipLabel(max=10)` helper、`renderBookStrip()` strip 模式）
+
+**RFC-investor-0014**（book-strip 单行横排模式）：
+
+- [APP5-homepage-featured-curation.md](APP5-homepage-featured-curation.md)（investor）— 无文件改动，变更在插件层（`BOOK_DISPLAY='strip'` feature flag 及 `renderBookStrip()` 新渲染函数）
+
+**RFC-aima-0073**（内容真实性抽样核验）：
+
+- [CHK10-content-truthfulness-sampling.md](CHK10-content-truthfulness-sampling.md)（aima）  （新增；加权采样 + LLM 初判 + 人工复审；4 类标签 correct/minor_inaccuracy/hallucination/fragment；hallucination 率统计；原创建为 CHK7 但与 CHK7-new-page-system-check 冲突，本次更名为 CHK10）
+
+**RFC-investor-0015**（type:chapter 宪法规范 + build_registry lint）：
+
+- 无 gene 文件新增；变更在 `BIOS.spec.md`（type:chapter 警告框）和 `wiki/scripts/build_registry.py`（pn_prefix lint + chapter_map lint）
+
+**RFC-investor-0016**（build_chapter_pages pn_prefix 文档注释）：
+
+- 无 gene 文件新增；变更在 `wiki/scripts/build_chapter_pages.py`（正确模式注释 + 禁止 enumerate 模式说明）和 `wiki/scripts/build_registry.py`（chapter_map 键一致性 lint）
+
+**RFC-investor-0017**（add_page.py 使用 page_bucket()）：
+
+- 无 gene 文件新增；变更在 `wiki/scripts/add_page.py`（`from page_bucket import page_bucket` + 替换 `slug[:2].lower()` 调用）
+
+#### 直接修正
+
+- [CHK3-content-boundary-audit.md](CHK3-content-boundary-audit.md)（memex）
+  - **审计颗粒度从页面级改为句子级**：步骤 1 对每页每个**句子**判定三类（句子边界不清晰时退化到段落末尾）；步骤 5 清单标注"具体句子位置"；steps 2/3 的标记触发条件从"页面含书外/洞察"→"含书外/洞察**句子**的页面"
+
+#### 新增基因（2 个）
+
+- [CHK9-edit-trail-verify.md](CHK9-edit-trail-verify.md)（memex）  （编辑足迹核验：T1 验证 history/.jsonl 存在且含本轮写入、T2 验证 recent.lite.jsonl 含该页；出口质量门 E6，commit 前触发，仅报告不修复，修复命令为 `record_revision.py`）
+- [CHK10-content-truthfulness-sampling.md](CHK10-content-truthfulness-sampling.md)（aima）  （见 RFC-aima-0073 实施项）
+
+**同步更新：**
+- gene/README.md：CHK 文件数 8→10，活跃基因 331→333，统计日期更新至 2026-05-21
+- gene/README.md：CHK3 说明补充"句子级颗粒度"；CHK9/CHK10 动作索引新增行；前缀表 CHK 简介扩充
+- CHK7-content-truthfulness-sampling.md → CHK10-content-truthfulness-sampling.md（更名 + 内部 id/标题/日志路径同步更新）
+
+当前总量：**336 个**基因文件（其中 **333 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 README.md 和 CHANGELOG.md）。
+
+---
+
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
