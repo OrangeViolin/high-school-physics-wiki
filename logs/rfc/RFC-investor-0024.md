@@ -22,3 +22,27 @@
 **规范预检**: OK（core:true 插件写入 wgEnabledPlugins 为冗余但无害，保持可见性）
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/122
+
+---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | LocalSettings.js 填入 localConfig:no 非地图插件（24个） | ✅ | 含分组注释 |
+| 2 | optional 插件 category/chapter/hero 启用，地图保持注释 | ✅ | |
+| 3 | BIRTH.spec.md 2-A 补充插件启用策略说明 | ✅ | 4 条分层规则 |
+
+**Commits**:
+- `f47de3b`: implement RFC-investor-0024: LocalSettings.js 模板补全插件启用列表
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
