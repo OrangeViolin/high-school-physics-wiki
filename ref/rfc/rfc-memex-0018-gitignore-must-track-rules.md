@@ -1,6 +1,6 @@
 # RFC-memex-0018: .gitignore 必须跟踪列表与 BIOS 初始化验证
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-21
 - **Issue**: https://github.com/baojie/memex/issues/117
 - **Source wiki**: memex

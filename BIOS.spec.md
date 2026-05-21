@@ -38,7 +38,11 @@
 
 - [ ] 从 `$MEMEX_ROOT/README.spec.md` 复制并编辑 `README.md`
 - [ ] 从 `$MEMEX_ROOT/CHANGELOG.spec.md` 复制并编辑 `CHANGELOG.md`
-- [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`
+- [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`，并验证合规：
+  - **必须包含**（至少含以下模式）：`tmp/`、`private/`、`*.pyc`、`__pycache__/`、`.DS_Store`、`node_modules/`、`.claude/settings.local.json`
+  - **禁止包含**（以下路径不得出现在 .gitignore 中）：
+    `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`corpus/`、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIOS.md`
+  - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
 - [ ] 共享 skills 链接（运行脚本自动建立 symlink）：
@@ -665,7 +669,7 @@ description: One-line description
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
 - [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
 - [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
-- [ ] **`:::` 块语法扫描**（CONSTITUTION §2.2）：扫描页面目录中 `:::` 与块类型名之间缺少空格的情况：
+- [ ] **`:::` 块语法扫描**（CONSTITUTION §13.2）：扫描页面目录中 `:::` 与块类型名之间缺少空格的情况：
   ```bash
   grep -rn "^:::[a-z]" docs/wiki/pages/ --include="*.md"
   ```
@@ -1058,7 +1062,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 **前置条件**：4-G 完成（所有章节 PN 已标注并提交）。
 
-**目标**：将所有 chapter/preface 页面的 `[NNN-PPP]` 标注合并为 `data/pn-source.json`，作为 `ln2pn.py` 和 corpus search 的唯一权威 PN 检索入口。
+**目标**：将所有 chapter/preface 页面的 `[NNN-PPP]` 标注合并为 `data/pn-source.json`。这是全项目唯一的 PN 检索入口，所有需要 PN 换算的脚本均读此文件，包括 `corpus_search.py`。
 
 ```bash
 python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
@@ -1071,11 +1075,12 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
   python3 -c "import json; d=json.load(open('data/pn-source.json')); print(f'{len(d)} PN entries')"
   ```
 - [ ] 抽样核查：从 pn-source.json 取 2-3 条，与对应 wiki chapter 页面核对内容
-- [ ] 验证 ln2pn.py 可用：
-  ```bash
-  WIKI_ROOT=. python3 "$MEMEX_ROOT/wiki/scripts/butler/ln2pn.py" --line 1
-  ```
 - [ ] `data/pn-source.json` 加入 `.gitignore`（构建产物，不进版本控制）
+- [ ] **提交 PN 检索源构建结果**：
+  ```bash
+  git add .gitignore
+  bash wiki/scripts/skill_commit.sh "feat: Phase 5-F PN 检索源构建完成"
+  ```
 
 **注意**：每次 PN 标注有修改（新增页面、调整 PN 编号），需重新执行本步骤使检索源保持同步。
 
@@ -1107,6 +1112,11 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 
 **产出验证**：`find data/sentence_index/ -name '*.jsonl' | wc -l` 应与已赋 PN 的章节数一致。
 
+```bash
+git add data/sentence_index/
+bash wiki/scripts/skill_commit.sh "feat: Phase 6-A 句子库构建完成"
+```
+
 ### 6-B 全文索引（FTS Index）
 
 利用 **SRH1-build-fts-index** 基因，将章节页面构建为浏览器端搜索插件可消费的 `fts-index.json`。
@@ -1122,9 +1132,21 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
   echo "→ build FTS index"
   python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
   ```
-- [ ] 本地启动 Wiki，在搜索框中切换"全文检索"模式，确认能搜索到章节内容
+- [ ] 本地启动 Wiki（`bash wiki-daemon.sh start`），运行自动验证脚本：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/verify_fts.py" \
+    --base-url http://localhost:${PORT} \
+    --query 关键词1 关键词2
+  ```
+  退出码 0 = 通过，1 = 无命中或报错。
+  > 首次运行需安装依赖：`pip install playwright && playwright install chromium`
 
 **产出验证**：`python3 -c "import json; d=json.load(open('docs/wiki/data/fts-index.json')); print(f'章节 {len(d[\"chapters\"])}, 段落 {len(d[\"entries\"])}')"`
+
+```bash
+git add docs/wiki/data/fts-index.json local/config/srh1.config.json wiki/scripts/publish.sh
+bash wiki/scripts/skill_commit.sh "feat: Phase 6-B 全文索引构建完成"
+```
 
 ### 6-C 新 Wiki 注意事项
 
@@ -1132,16 +1154,6 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 - **FTS 不依赖 PN**：即使 PN 未完成亦可构建 FTS（仅依赖 `type: chapter` 页面和段落文本）
 - **管家集成**：句子库建成后，butler 的 W13 步骤自动包含 PRE1，W17/SCN5 依赖句子索引
 
-### 6-D 接入管家循环
-
-句子库和全文索引就绪后，进入 butler 日常建设循环：
-
-```
-/butler --instance explorer  --focus discover
-/butler --instance creator   --focus create
-/butler --instance enricher  --focus enrich
-/butler --instance publisher --focus publish
-```
 
 ---
 
@@ -1251,18 +1263,6 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 ## P3 — 发现型（每11轮触发）
 ```
 
-- [ ] 创建 `logs/butler/housekeeping_queue.md`：
-
-```markdown
-# 内务整理任务队列
-
-## H-P1 — 立即内务
-
-## H-P2 — 常规内务
-
-## H-P3 — 扫描类（每11轮）
-```
-
 ### 8-C 配置章节映射表
 
 在 `local/butler/chapter-map.md` 中建立人类可读的 NNN↔章节对应表，供 butler 运行时参考。
@@ -1300,7 +1300,7 @@ WIKI_NAME=（wiki 显示名称）
 PORT=（本地预览端口）
 ```
 
-- [ ] 验证 `CORPUS_PATH` 所指文件确实存在：
+- [ ] 验证 `CORPUS_PATH` 所指文件确实存在（**前置条件**：5-F `data/pn-source.json` 已构建）：
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "测试" --limit 3
   ```
@@ -1325,10 +1325,6 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ### 8-F 验证核心脚本
 
-- [ ] 验证 `ln2pn.py` 可用（PN 换算）：
-  ```bash
-  python3 "$MEMEX_ROOT/wiki/scripts/butler/ln2pn.py" --line 1
-  ```
 - [ ] 验证 `wiki/public/pages.json` 存在且为合法 JSON：
   ```bash
   python3 -c "import json; json.load(open('docs/wiki/pages.json')); print('OK')"
@@ -1382,17 +1378,27 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
    EOF
    ```
 
-2. 执行 **CHK7**（new-page-system-check）——由观察者（当前为人工）逐项核验：
+2. 执行 **CHK7**（new-page-system-check）——运行自动化验证脚本：
+
+   ```bash
+   python3 "$MEMEX_ROOT/wiki/scripts/chk7.py" \
+     --base-url http://localhost:${PORT} \
+     --slug {slug}
+   ```
+
+   脚本逐项检查（退出码 0 = 全部 pass/skip，1 = 有 fail）：
 
    | 检查项 | 内容 |
    |--------|------|
-   | S1 页面渲染 | 页面能正常加载，正文各节可见，无崩溃 |
-   | S2 PN 引注 | `(NNN-PPP)` 格式被插件正确识别渲染 |
-   | S3 Infobox | 字段全部呈现，无 `undefined`/空白行 |
-   | S4 Wikilink/Anchor | 链接可点击，anchor 跳转正确，无 404 |
-   | S5 页面 History | 本次修订出现在 History 列表，格式正确 |
-   | S6 Recent 收录 | 建页操作出现在 `Special:Recent`，label 正确 |
-   | S7 交叉验证 | Recent 与 History 时间戳一致，互相可导航 |
+   | S1 页面渲染 | `#article` 有内容，无崩溃 |
+   | S2 PN 引注 | `a.pn-citation` 可见（有引注时） |
+   | S3 Infobox | `#infobox` 字段可见，无 `undefined` |
+   | S4 Wikilink | `.wikilink` 存在（有链接时） |
+   | S5 History | `#?history={slug}` 有修订记录 |
+   | S6 Recent 收录 | `#Special:Recent` 收录本词条 |
+   | S7 交叉验证 | History 与 Recent 最新时间戳一致 |
+
+   > skip/warn 项需人工确认；fail 项须修复后重跑。
 
 3. **处置**：
    - 全部通过 → 在 `local/BIOS.md` Phase 9-A 节记录"CHK7 通过"，进入 9-B 批量循环
@@ -1491,12 +1497,19 @@ Phase 9 开始：R=0，在 local/BIOS.md 记录
   │  写日志 logs/gene-express/*-R{R}-EVV6-{T}-{状态}.md    │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
+  ┌── EXIT-GATE 出口质量门（必做，不可跳过）──────────────────┐
+  │  按 ref/spec/workflow-exit-gate.md 执行完整 E1–E5 序列   │
+  │  作用域：本类型本轮所有 pilot 页面                        │
+  │  FAIL 项就地修正后重验，直到全序列通过                    │
+  │  全序列通过，本类型方可结束                               │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
               → 进入下一个类型（重复上述流程）
 
 所有类型完成 → Phase 9 结束
 ```
 
-每种类型共消耗 7 轮（SCN27×3 + EVV5×3 + EVV6×1），R 累加。若 EVV6 判断为 `needs-work`，可选择追加第4轮迭代，但通常 3 轮已足够收敛。
+每种类型共消耗 8 轮（SCN27×3 + EVV5×3 + EVV6×1 + QUO23×1），R 累加。若 EVV6 判断为 `needs-work`，可选择追加第4轮迭代，但通常 3 轮已足够收敛。
 
 ---
 
@@ -1506,10 +1519,10 @@ Phase 9 开始：R=0，在 local/BIOS.md 记录
 
 具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIOS.md 只作为进度索引，日志文件才是建页的真实记录。
 
-| 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | r3-EVV5 | EVV6 | 状态 |
-|------|---------|---------|---------|---------|---------|---------|------|------|
-| concept | R3 ✓ | R4 ✓ | R5 ✓ | R6 ✓ | R7 ✓ | R8 ✓ | R9 ✓ | converged |
-| person | R10 进行中 | — | — | — | — | — | — | in-progress |
+| 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | r3-EVV5 | EVV6 | EXIT-GATE | 状态 |
+|------|---------|---------|---------|---------|---------|---------|------|-----------|------|
+| concept | R3 ✓ | R4 ✓ | R5 ✓ | R6 ✓ | R7 ✓ | R8 ✓ | R9 ✓ | — | converged |
+| person | R10 进行中 | — | — | — | — | — | — | — | in-progress |
 
 单元格填写规则：
 - 未开始：空白
@@ -1673,6 +1686,7 @@ python3 wiki/scripts/build_registry.py
 
 - [ ] **9-A**：CHK7 全部通过（7 项），试建页无遗留阻塞问题
 - [ ] 所有主要类型完成三轮 SCN27+EVV5 迭代及 EVV6 元反思
+- [ ] 所有主要类型在 EVV6 之后完成 EXIT-GATE 完整序列（E1–E5，见 `ref/spec/workflow-exit-gate.md`），无未修正 FAIL 项
 - [ ] 每种类型有 15 个 quality ≥ standard 的 pilot 页
 - [ ] 所有类型模板已定稿（EVV6 状态为 converged 或 partial）
 - [ ] **9-C**：全章节 Wikify 完成，处理日志已写入，defer 条目已入队
@@ -1706,7 +1720,6 @@ python3 wiki/scripts/build_registry.py
 - `ref/rfc/` 下所有已提交的 RFC 文件（按 status 分类：proposed / implemented / rejected）
 - `logs/gene-express/` 下所有 EVV5/EVV6 日志中标注的"遗留问题"和"待 EVV6 关注"条目
 - Phase 9 各轮 CHK7 日志中记录的失败项和修复记录
-- `logs/butler/housekeeping_queue.md` 中在 Phase 9 期间积累的内务条目
 
 此外，**必须读取每个类型最终的 EVV6 日志**，提取各类型的核心 pilot 结论，并在所有类型读完后做一次跨类型横向归纳：
 
@@ -1742,8 +1755,6 @@ EVV Pilot 类型汇总：
 EVV5/EVV6 遗留问题（共 N 条）：
   · {类型} {轮次}：{问题描述}
 
-内务队列积压（共 N 条）：
-  · {条目}
 ════════════════════════════════════════
 ```
 
@@ -1810,7 +1821,6 @@ phases: 0–9
 | PN 赋号段落 | N 段 |
 | Pilot 页面 | N 个（M 种类型） |
 | 提交 RFC（boot 期间） | N 个 |
-| 内务队列积压 | N 条 |
 
 ## RFC 清单
 
