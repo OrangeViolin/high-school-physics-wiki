@@ -158,9 +158,30 @@ except FileNotFoundError:
 
 同步更新 `GROW.md` 中 Phase 0 各步骤的 `[x]` 状态。
 
+## Phase 2 页面操作规范（不可违背）
+
+所有 wiki 页面的新建和编辑，**必须**通过脚本完成，严禁使用 Claude 内置的 Write/Edit 工具直接操作页面文件。
+
+**新建页面**：将内容写入临时文件，然后调用：
+```bash
+python3 $MEMEX_ROOT/wiki/scripts/add_page.py "<slug>" /tmp/page_content.md \
+    --author grow --summary "GROW 2-X: 新建 <slug>，<quality> 档"
+```
+
+**编辑页面**：将完整新内容写入临时文件，然后调用：
+```bash
+python3 $MEMEX_ROOT/wiki/scripts/edit_page.py "<slug>" /tmp/page_content.md \
+    --author grow --summary "GROW 2-X: 编辑 <slug>"
+```
+
+这两个脚本会自动调用 `record_revision.py`，写入修订历史，并执行所有合规检查（防内容缩减、PN 有效性等）。
+
 ## 禁止事项
 
 - ❌ 禁止直接 `git commit`（通过 `skill_commit.sh` 提交）
 - ❌ 禁止写入 `$MEMEX_ROOT`（只读引用）
 - ❌ 禁止跳过 0-X 验收标准直接进入 Phase 2
 - ❌ 禁止在阻塞性债务未处理时推进
+- ❌ 禁止用 Write 工具直接写入 `docs/pages/**/*.md`（违反 EXIT-GATE G4，绕过安全检查）
+- ❌ 禁止用 Edit 工具直接修改 `docs/pages/**/*.md`（同上）
+- ❌ 任何对 wiki 页面文件的增删改，必须且只能通过 `add_page.py` / `edit_page.py`
