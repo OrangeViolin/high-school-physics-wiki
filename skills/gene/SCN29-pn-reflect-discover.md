@@ -58,18 +58,14 @@ promoted_from: tongjian LOCAL-pn-reflect
 
 ### Phase 1 — 读取目标 PN
 
-选取本轮处理的 chapter 页面和 PN 范围：
+选取本轮处理的 chapter 页面，直接读取原文（**保留 wikilink 标注**，不做任何预处理）：
 ```python
-import sys; sys.path.insert(0, '$MEMEX_ROOT/wiki/scripts')
+import os, sys
+sys.path.insert(0, os.path.join(os.environ['MEMEX_ROOT'], 'wiki/scripts'))
 from page_utils import get_pages, find_page_file
-pages_dir = get_pages()
-page_path = find_page_file('<chapter-slug>', pages_dir)
-print(page_path.read_text()[:500])  # 预览确认
-```
-
-直接读取原文（**保留 wikilink 标注**，不做任何预处理）：
-```python
+page_path = find_page_file('<chapter-slug>', get_pages())
 text = page_path.read_text()
+print(text[:500])  # 预览确认
 ```
 
 ### Phase 2 — 逐 PN 语义反思
@@ -93,7 +89,7 @@ text = page_path.read_text()
 ## NNN-PPP 反思 — YYYY-MM-DD
 
 ### 原文
-（去除 wikilink 后的纯原文文本）
+（保留 wikilink 标注的原文，[[foo]] 原样记录）
 
 ### 应链未链
 - 实体名（备注，如消歧信息）
