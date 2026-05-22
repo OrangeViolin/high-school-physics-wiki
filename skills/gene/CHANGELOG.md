@@ -733,4 +733,35 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ---
 
+## 2026-05-22
+
+#### 新增基因（3 个）
+
+- [CHK11-homepage-deploy-check.md](CHK11-homepage-deploy-check.md)（memex-admin）  （见 RFC-aima-0074 实施项；首页/部署可访问性核验：L1 DNS、L2 TLS、L3 HTTP 200、L4 内容特征、L5 静态资源、L6 浏览器人工确认；BIRTH Phase 9-E 专用门控）
+- [LNT14-empty-wikilink-lint.md](LNT14-empty-wikilink-lint.md)  （空 wikilink 检查与修复：`[[]]` 空链及 `[[]][[词条]]` 粘连两类；支持分桶目录扫描）
+- [SCN29-pn-reflect-discover.md](SCN29-pn-reflect-discover.md)（tongjian）  （见 RFC-tongjian-0005 实施项；PN 颗粒度反思发现：逐段语义阅读，发现应链未链实体及 mislink；覆盖单字名/官职/别名等机械匹配盲区；每 PN 停顿 5 秒防遗漏）
+
+**同步更新：**
+- gene/README.md：CHK 文件数 10→11，LNT 文件数 13→14，SCN 文件数 28→29
+- gene/README.md：活跃基因 333→337，general 225→230，memex-admin 4→5，统计日期更新至 2026-05-22
+- gene/README.md：CHK11、LNT14、SCN29 动作索引新增行
+
+#### CHK5 全库合规修复（commit 541413f）
+
+对全库 342 个基因文件执行 CHK5-genome-compliance 系统性扫描，修复 155 个文件：
+
+- **G1 frontmatter 补全**：65 个文件补加 `applicable: true`；20 个文件补加 `tags: []`；2 个废弃基因（FIX6、RFT6）补加 `wu: 0` + `scope: general`
+- **G3/G4 字段规范化**：12 个文件将 `applicable` 从字符串改为布尔值 `true`；1 个文件（CHK11）修正 `scope: 'wiki'` → `scope: memex-admin`
+- **S1 过时路径**：ADM4 中 `wiki/public/pages.json` → `docs/wiki/pages.json`
+- **S2 硬编码项目值**：IMG6 书稿文件名改为 `$CORPUS_FILE`；RFT4 去除绝对 WU 数值
+- **S3 过时引用名**：7 个文件 `housekeeping_queue.md` → `queue.md`；多个文件 `A1 create-page` → `NEW1-create-page`、`A2 enrich-page` → `RCH1-enrich-page`
+- **S4 PN 括号 WIKI_LANG 说明**：36 个文件在首处 PN 格式说明旁追加多语言注解
+- **S5 ::: 空格**：RCH7 中 `:::query` → `::: query`
+- **V 违宪修复**：PRE5 中 `git add -A` 改为指定路径 `git add docs/wiki/pages/`
+- **YAML 语法修复**：RFT7、RFT8 的 `origin` 字段含 `:::` 导致解析失败，加引号修复
+
+当前总量：**340 个**基因文件（其中 **337 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 README.md 和 CHANGELOG.md）。
+
+---
+
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |

@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 333 个活跃基因（统计于 2026-05-21 · general: 225, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 337 个活跃基因（统计于 2026-05-22 · general: 230, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -23,7 +23,7 @@
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 10 | 质检清单 |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 11 | 质检清单 |
 | [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
@@ -33,7 +33,7 @@
 | [IMG](#img--配图) | **Im**a**g**e | 11 | 配图（IMG1-10） |
 | [KLG](#klg--知识库管驭) | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | [LNK](#lnk--链接管理) | **L**i**n**K | 19 | 链接管理 |
-| [LNT](#lnt--格式检查) | **L**i**n**t** | 13 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
+| [LNT](#lnt--格式检查) | **L**i**n**t** | 14 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
 | [MEA](#mea--度量统计) | **Mea**sure | 4 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | [MTD](#mtd--方法论) | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | [NER](#ner--实体消歧与分类) | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
@@ -51,7 +51,7 @@
 | [RHT](#rht--修辞标注) | **R**he**t**oric | 1 | 修辞标注 |
 | [RUL](#rul--规则积累) | **R**u**l**e | 1 | 规则积累 |
 | [SAF](#saf--项目安全) | **S****a****f**ety | 1 | 项目安全配置（deny 列表、Git 安全） |
-| [SCN](#scn--扫描发现) | **Sc**a**n** | 28 | 扫描发现（SCN1-28） |
+| [SCN](#scn--扫描发现) | **Sc**a**n** | 29 | 扫描发现（SCN1-29） |
 | [SRH](#srh--搜索索引构建) | **S**ea**r**c**h** | 1 | 搜索索引构建（SRH1-build-fts-index） |
 | [STC](#stc--结构分析) | S**t**ru**c**ture | 8 | 结构分析（篇章关系、词法、指代消解等） |
 
@@ -207,6 +207,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
 | [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |
 | [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
+| [CHK11-homepage-deploy-check](CHK11-homepage-deploy-check.md) | 20 | 首页/部署可访问性标准化核验（L1–L6 六层检查体系；L1–L5 可 curl 自动化，L6 人工浏览器确认；BIRTH Phase 9-E 专用） | memex-admin | [aima] |
 
 ### COR · 语料校勘
 
@@ -456,6 +457,7 @@ LNT 对 wiki 页面和语料做格式合规性检查，按检查对象分三类�
 | [LNT10-footnote-position-lint](LNT10-footnote-position-lint.md) | 12 | 脚注位置与配对检查（epub散落脚注→章末；[^N]配对验证） | general | [aima, shiji-kb] |
 | [LNT11-footnote-completeness](LNT11-footnote-completeness.md) | 10 | 脚注完整性验证（TXT 路径脚注标记总数 vs MD 脚注定义数对比） | general | [aima] |
 | [LNT12-non-latin-ocr](LNT12-non-latin-ocr.md) | 15 | 非拉丁字符 OCR 核验（CJK/数学/特殊符号误识别检测） | general | [aima] |
+| [LNT14-empty-wikilink-lint](LNT14-empty-wikilink-lint.md) | 4 | 空 wikilink 检查与修复（`[[]]` 空链及 `[[]][[词条]]` 粘连两类；支持分桶目录） | general | [memex] |
 
 **③ 古籍与标注符号**（classical-chinese 专项）
 
@@ -766,6 +768,7 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 | [SCN13-theme-batch-discover](SCN13-theme-batch-discover.md) | 100 | 主题域穷举式批量发现（领域专家词汇表，≥2 命中入队） | general | [shiji-kb] |
 | [SCN21-idiom-discover](SCN21-idiom-discover.md) | 120 | 语料成语系统性发现（二字/四字/典故三层扫描） | general | [shiji-kb] |
 | [SCN22-entity-scan-pipeline](SCN22-entity-scan-pipeline.md) | 200 | 多类型实体全量扫描管线（批量 Agent 并发，覆盖率追踪） | general | [shiji-kb] |
+| [SCN29-pn-reflect-discover](SCN29-pn-reflect-discover.md) | 50 | PN 颗粒度反思发现——逐段语义阅读发现应链未链实体及 mislink；覆盖单字名/官职/别名等机械匹配盲区；每 PN 停顿 5 秒防遗漏 | general | [tongjian] |
 
 **② 覆盖度量化**
 
