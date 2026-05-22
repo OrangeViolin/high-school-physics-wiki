@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "wiki": "{{wiki-name}}",
+  "grow_phase": "2.1",
+  "phase2_iteration": 1,
+  "phase2_closed": false,
+
+  "current_type": "{{第一个扩张类型}}",
+  "type_queue": ["{{type1}}", "{{type2}}", "{{type3}}"],
+  "closed_types": [],
+
+  "counters": {
+    "current_round": 0,
+    "type_round": 0,
+    "rounds_since_last_evv5": 0,
+    "rounds_since_last_discover": 0,
+    "discover_streak_low": 0
+  },
+
+  "thresholds": {
+    "evv5_interval": 10,
+    "discover_queue_threshold": 10,
+    "type_close_streak": 3,
+    "type_close_new_candidate_min": 3
+  },
+
+  "pending_new_types": [],
+  "last_updated_round": 0
+}

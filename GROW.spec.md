@@ -18,6 +18,69 @@
 
 ---
 
+## grow_state.json — Phase 2 显式状态机
+
+> Phase 2 是三层嵌套循环（外层 Phase 2.N、中层类型轮次、内层单轮 butler），控制状态以机读 JSON 文件存储，避免 butler 每轮扫描历史日志重建上下文。
+>
+> **reconciliation 规则**：`grow_state.json` 是缓存，`pages.json` 是 ground truth。pre-flight check 发现两者不一致时，以 `pages.json` 为准，自动修正 state，在本轮日志写 `WARN: state reconciled`，不阻塞本轮执行。
+
+**文件路径**：`<wiki根目录>/local/state/grow_state.json`
+
+**初始化模板**（见 `$MEMEX_ROOT/templates/grow_state.template.json`）：
+
+```json
+{
+  "schema_version": 1,
+  "wiki": "{{wiki-name}}",
+  "grow_phase": "2.1",
+  "phase2_iteration": 1,
+  "phase2_closed": false,
+
+  "current_type": "concept",
+  "type_queue": ["concept", "person", "company", "strategy"],
+  "closed_types": [
+    {
+      "type": "fund_type",
+      "closed_at_round": 28,
+      "final_count": 12,
+      "evv6_score": 82
+    }
+  ],
+
+  "counters": {
+    "current_round": 47,
+    "type_round": 12,
+    "rounds_since_last_evv5": 7,
+    "rounds_since_last_discover": 4,
+    "discover_streak_low": 1
+  },
+
+  "thresholds": {
+    "evv5_interval": 10,
+    "discover_queue_threshold": 10,
+    "type_close_streak": 3,
+    "type_close_new_candidate_min": 3
+  },
+
+  "pending_new_types": [],
+  "last_updated_round": 47
+}
+```
+
+**字段说明**：
+
+| 字段 | 说明 |
+|------|------|
+| `grow_phase` / `phase2_iteration` | 外层循环位置（"2.1"/"2.2"/"3"）|
+| `current_type` / `type_queue` / `closed_types` | 中层循环位置 |
+| `counters.discover_streak_low` | 连续 discover 新候选 < 阈值的次数，中层退出的核心计数器 |
+| `counters.rounds_since_last_evv5` | 距上次 EVV5 轮数，≥ `thresholds.evv5_interval` 时触发 |
+| `thresholds` | 所有阈值集中管理，调整无需改 spec |
+| `pending_new_types` | 2.N-Z-B 总结写入；非空 → 必须启动 Phase 2.N+1 |
+| `last_updated_round` | 最后写入轮次，不记时间戳（butler 不是实时系统）|
+
+---
+
 ## Phase 0：基线摸底
 
 > **目标**：在进入任何建设阶段之前，准确掌握当前 wiki 的页面库现状、候选池深度、
@@ -54,6 +117,18 @@
   ls local/template/              # 各类型图式模板
   ```
   以上任一缺失说明 BIRTH 未完成，不可进入 GROW。
+
+- [ ] （Phase 2 及以后）state 文件存在且 schema 合法：
+  ```python
+  import json
+  try:
+      s = json.load(open('local/state/grow_state.json'))
+      assert s['schema_version'] == 1
+      print(f'phase={s["grow_phase"]}  type={s["current_type"]}  round={s["counters"]["current_round"]}')
+  except FileNotFoundError:
+      print('state 文件不存在——Phase 2 开始前在 2.1-A 末尾初始化')
+  ```
+  若文件不存在但已处于 Phase 2 → 按改动 2 的初始化脚本补建，从当前 pages.json 重建 closed_types。
 
 ---
 
@@ -541,6 +616,50 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 > Mini-Pilot 同样须执行每轮 EXIT-GATE（见 §2.1-C），并写入日志（见 §2.1-D）。
 > Mini-Pilot 的 2–3 页计入 2.1-B 的建页总数，无需另行统计。
 
+- [ ] mini-pilot 完成后，初始化 state 文件：
+  ```python
+  import json, os
+  os.makedirs('local/state', exist_ok=True)
+  state = {
+    "schema_version": 1,
+    "wiki": "{{wiki-name}}",
+    "grow_phase": "2.1",
+    "phase2_iteration": 1,
+    "phase2_closed": False,
+    "current_type": "{{第一个扩张类型}}",
+    "type_queue": ["{{type1}}", "{{type2}}", "{{type3}}"],  # 按 2.1-B 确认的顺序
+    "closed_types": [],
+    "counters": {
+      "current_round": {{当前轮次}},
+      "type_round": 0,
+      "rounds_since_last_evv5": 0,
+      "rounds_since_last_discover": 0,
+      "discover_streak_low": 0
+    },
+    "thresholds": {
+      "evv5_interval": 10,
+      "discover_queue_threshold": 10,
+      "type_close_streak": 3,
+      "type_close_new_candidate_min": 3
+    },
+    "pending_new_types": [],
+    "last_updated_round": {{当前轮次}}
+  }
+  json.dump(state, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+  print('state 初始化完成')
+  ```
+
+- [ ] 验证文件合法：
+  ```bash
+  python3 -c "import json; s=json.load(open('local/state/grow_state.json')); print(s['grow_phase'], s['current_type'])"
+  ```
+
+- [ ] 提交（与 mini-pilot 同批或单独提交）：
+  ```bash
+  git add local/state/grow_state.json
+  bash wiki/scripts/skill_commit.sh "config: 初始化 GROW state 文件（Phase 2.1 起点）"
+  ```
+
 ---
 
 ### 2.1-B 类型扩张顺序
@@ -579,6 +698,104 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 > - EVV5 轮次写日志（格式同 2.1-D，`gene: EVV5`，`type: 当前类型`）
 >
 > EVV5 与 discover 可合并为同一轮（约 110–130 WU），避免两个轻量轮占据两个日志。
+
+---
+
+### 2.1-B-pre · 每轮 pre-flight check（强制，每轮第一步）
+
+butler 启动每一轮前，必须先读 state，决定本轮任务类型，再执行任何操作。
+
+**第一步：读 state**
+
+```bash
+python3 -c "
+import json
+s = json.load(open('local/state/grow_state.json'))
+print(f'phase={s[\"grow_phase\"]}  type={s[\"current_type\"]}  type_round={s[\"counters\"][\"type_round\"]}')
+print(f'evv5_due_in={s[\"thresholds\"][\"evv5_interval\"]-s[\"counters\"][\"rounds_since_last_evv5\"]} 轮')
+print(f'discover_streak_low={s[\"counters\"][\"discover_streak_low\"]}')
+print(f'pending_new_types={s[\"pending_new_types\"]}')
+"
+```
+
+同时检查 state 与 pages.json 一致性（reconciliation）：
+```python
+import json
+from collections import Counter
+s = json.load(open('local/state/grow_state.json'))
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k:v for k,v in d['pages'].items() if v.get('type') not in ('chapter','overview','list')}
+actual_count = Counter(v['type'] for v in entries.values()).get(s['current_type'], 0)
+# 若与 closed_types 记录的 final_count 有偏差，以 pages.json 为准并输出 WARN
+```
+
+**第二步：决定本轮任务类型**（按优先级，第一个命中即决定）
+
+| 优先级 | 条件 | 本轮任务 |
+|--------|------|---------|
+| 1 | `rounds_since_last_evv5 >= evv5_interval` | EVV5（对 current_type 反思）|
+| 2 | `discover_streak_low >= type_close_streak` | 关闭 current_type + 本轮同时执行 discover（切换后立即补充新类型候选）|
+| 3 | `queue_size < discover_queue_threshold` | SCN28 discover |
+| 4 | `stub% >= 20%` | RCH2 enrich 批次（2–3 页），暂停新建 |
+| 5 | `stub% in [15%, 20%)` | 标准轮（1 新建 + 1 enrich）|
+| 6 | 默认 | NEW1 新建 |
+
+> **优先级 2 说明**：关闭当前类型与 discover 合并在同一轮执行，避免新类型启动时队列为空。
+> 关闭动作（写 closed_types、更新 current_type、重置计数器）先于 discover 执行。
+
+**第三步：本轮日志 frontmatter 扩展**（在 2.1-D 格式基础上新增 4 个字段）
+
+```yaml
+---
+round: 47
+date: 2026-05-22
+type_round: 12          # 该类型内第几轮
+phase: "2.1"
+current_type: concept
+discover_streak_low: 1  # 仅 discover 轮次必填，其余轮可省略
+gene: NEW1
+pages: [...]
+result: accept
+---
+```
+
+**第四步：EXIT-GATE 通过后更新 state**
+
+```python
+import json
+
+s = json.load(open('local/state/grow_state.json'))
+gene = "{{本轮 gene}}"
+new_candidates = {{本轮 discover 发现的新候选数，非 discover 轮填 None}}
+
+s['counters']['current_round'] += 1
+s['counters']['type_round'] += 1
+
+if gene == 'EVV5':
+    s['counters']['rounds_since_last_evv5'] = 0
+else:
+    s['counters']['rounds_since_last_evv5'] += 1
+
+if gene == 'SCN28':
+    s['counters']['rounds_since_last_discover'] = 0
+    if new_candidates is not None:
+        if new_candidates < s['thresholds']['type_close_new_candidate_min']:
+            s['counters']['discover_streak_low'] += 1
+        else:
+            s['counters']['discover_streak_low'] = 0
+
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+```
+
+**第五步：state 与页面文件同批 commit**
+
+```bash
+git add local/state/grow_state.json docs/wiki/pages.json logs/gene-express/{{本轮日志}}
+bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
+```
+
+> state 更新必须与页面变更同批 commit，不拆分两步，避免 session 中断导致 state 滞后。
 
 ---
 
@@ -781,6 +998,30 @@ git add wiki/public/backlinks.json
 > ⚠️ wikify **必须跳过标题行**（`^#{1,6}\s` 开头的行原样保留），否则会产生 `## [[...]]` 违规（RFC-investor-0018，Phase 9-C 曾手工修复 17 处）。
 > 断链条目入队前执行 SCN6 质量门（过滤通用词/过短词）。
 
+- [ ] wikify 完成后，关闭该类型并更新 state：
+  ```python
+  import json
+  s = json.load(open('local/state/grow_state.json'))
+  closed_type = s['current_type']
+  d = json.load(open('docs/wiki/pages.json'))
+  final_count = sum(1 for v in d['pages'].values() if v.get('type') == closed_type)
+
+  s['closed_types'].append({
+      'type': closed_type,
+      'closed_at_round': s['counters']['current_round'],
+      'final_count': final_count,
+      'evv6_score': None   # Phase 2.N-Z-0 时填写
+  })
+  s['type_queue'] = [t for t in s['type_queue'] if t != closed_type]
+  s['current_type'] = s['type_queue'][0] if s['type_queue'] else None
+  s['counters']['type_round'] = 0
+  s['counters']['discover_streak_low'] = 0
+  json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+  print(f'{closed_type} 已关闭，下一类型：{s["current_type"]}，剩余队列：{s["type_queue"]}')
+  ```
+
+- [ ] 若 `type_queue` 已空（`current_type == None`）→ 触发 Phase 2.N 全局退出检查（见 2.1-X），不再启动新的类型轮次
+
 ---
 
 ### 2.1-X 退出条件
@@ -847,6 +1088,20 @@ PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级�
 
 > EVV6 是 Phase 2 的质量封存点，相当于 BIRTH Phase 9 EVV6 的角色。
 > Phase 2 期间每 10 轮的 EVV5 是「过程检查」，2.1-Z EVV6 是「阶段关闭评审」，两者互补。
+
+- [ ] 每种类型 EVV6 完成后，将均分回填至 state：
+  ```python
+  import json
+  s = json.load(open('local/state/grow_state.json'))
+  evv6_results = {
+      "{{type1}}": {{score1}},
+      "{{type2}}": {{score2}},
+  }
+  for entry in s['closed_types']:
+      if entry['type'] in evv6_results:
+          entry['evv6_score'] = evv6_results[entry['type']]
+  json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+  ```
 
 ---
 
@@ -930,6 +1185,17 @@ grep -h "新类型\|未知类型\|type.*未知\|建议新增.*type" logs/gene-ex
 同时检查 Phase 2 期间 discover 发现的候选中，是否有不属于现有任何 type 的词条（如「基金」「ETF」「指数基金」等若未归类则可能是新 type 信号）：
 - 发现 ≥ 3 个同类未归类候选 → 考虑新类型，写入 `logs/butler/type-survey.md`，Phase 3 建立 Mini-Pilot
 - 发现 1–2 个 → 暂归入最近似类型，在候选备注中标记
+
+- [ ] 将本节发现的新类型写入 state（无新类型则写空数组）：
+  ```python
+  import json
+  s = json.load(open('local/state/grow_state.json'))
+  s['pending_new_types'] = [
+      # 示例：{'type': 'fund', 'candidate_count': 5, 'corpus_check': 'ok'}
+      # 无新类型时留空数组 []
+  ]
+  json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+  ```
 
 ---
 
@@ -1076,6 +1342,25 @@ butler_round_end: R{{N_end}}
 | 2.1-Z-B 发现新类型（候选 ≥ 3 条）| **启动 Phase 2.N**（N = 上一轮序号 + 1，从 2.2 开始）|
 | 无新类型，2-X 全部满足 | **进入 Phase 3**（深度提升）|
 | 无新类型，2-X 部分未满足 | **修复后进入 Phase 3** |
+
+- [ ] 按判断结论更新 state 的 `grow_phase`：
+  ```python
+  import json
+  s = json.load(open('local/state/grow_state.json'))
+  if s['pending_new_types']:                        # 有新类型
+      s['phase2_iteration'] += 1
+      s['grow_phase'] = f"2.{s['phase2_iteration']}"
+      s['type_queue'] = [t['type'] for t in s['pending_new_types']]
+      s['current_type'] = s['type_queue'][0]
+      s['pending_new_types'] = []
+      s['counters']['type_round'] = 0
+      s['counters']['discover_streak_low'] = 0
+  else:                                             # 无新类型 → Phase 3
+      s['grow_phase'] = "3"
+      s['phase2_closed'] = True
+  json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+  ```
+  同步更新 `local/config/butler.json` 的 `grow_phase` 字段。
 
 **Phase 2.N 命名规则与结构**：
 
