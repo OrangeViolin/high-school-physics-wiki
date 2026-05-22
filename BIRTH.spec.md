@@ -695,6 +695,19 @@ description: One-line description
   bash wiki/scripts/skill_commit.sh "corpus: 3-C 文本质检完成"
   ```
 
+### 3-C2 重建章节结构（文字校勘完成后必做）
+
+- [ ] **PRE18**（[corpus-rebuild-chapter-structure]($MEMEX_ROOT/skills/gene/PRE18-corpus-rebuild-chapter-structure.md)）：在文字校勘（PRE9/PRE6/COR 系列）完成后，重建语料的章节结构——修复因校勘操作导致的章节边界偏移、标题层级错乱、跨章节合并等问题。
+- [ ] 验证重建结果：章节数量与 `ref/chapter-order.md` 一致，各章标题行可被 `chapter_pattern` 正确匹配：
+  ```bash
+  python3 "$MEMEX_ROOT/wiki/scripts/build_chapter_map.py" --dry-run
+  ```
+- [ ] 提交：
+  ```bash
+  git add corpus/
+  bash wiki/scripts/skill_commit.sh "corpus: 3-C2 PRE18 章节结构重建完成"
+  ```
+
 ### 3-D Pre-PN Lint 检查
 
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 Phase 4。
