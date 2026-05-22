@@ -6,6 +6,7 @@ diff_limit: 每轮≤10个年份页
 sources: [shiji-kb]
 scope: general
 applicable: true
+tags: []
 origin: ai-history wiki type=year的年度进展页，含出生/逝世/事件/出版物四类:::query动态块+书中提及手写节；已建179个年份页；与tongjian的年份页（干支纪年，NEW18）完全不同；2026-05 实践
 ---
 
@@ -79,6 +80,9 @@ fields: [label, year, description]
 ## 书中提及
 
 [对该年在书中重要内容的手写摘要，附 PN 引注]（NNN-PPP）
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
 
 - 达特茅斯会议召开，约翰·麦卡锡等人首次提出"人工智能"一词（001-042）
 - [[约翰·麦卡锡]]、[[马文·明斯基]]、[[克劳德·香农]]等10人参会（001-043）

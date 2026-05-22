@@ -3,6 +3,7 @@ name: PRJ5-skill-engineering
 description: Skill工程化——将工作经验提炼为标准化SKILL文档，管理SKILL质量检查和版本演化。
 wu: 30
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

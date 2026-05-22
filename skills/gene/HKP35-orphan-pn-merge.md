@@ -15,6 +15,9 @@ born: 2026-05-12
 
 **定义**：检测 blockquote 引文块内部**独占一行**的 PN 引注（`（NNN-PPP）` 单独成行），将其合并到紧前一行的末尾，消除格式噪声。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 问题现象
 
 ```markdown

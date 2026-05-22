@@ -1,7 +1,7 @@
 ---
 id: QLT4-stub-triage
 wu: 30
-diff_limit: 只写 queue.md / housekeeping_queue.md
+diff_limit: 只写 queue.md / queue.md
 sources: [shiji-kb]
 applicable: true
 priority: H-P3（每37轮偏移）

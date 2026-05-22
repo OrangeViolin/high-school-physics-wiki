@@ -3,6 +3,7 @@ name: ADM3-rfc-review
 description: review ADM2 的实施结果是否忠实于原始 RFC，然后在 RFC 文件和 GitHub issue 回复 review 结论与 commit 链接，关闭 issue，更新 RFC status 为 implemented 或 partial。
 wu: 20
 scope: memex-admin
+applicable: true
 sources: [memex]
 tags: []
 born: 2026-05-15

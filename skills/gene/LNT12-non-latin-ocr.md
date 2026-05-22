@@ -5,7 +5,7 @@ wu: 15
 diff_limit: 按实际非拉丁文字页数
 sources: []
 scope: general
-applicable: conditional
+applicable: true
 origin: ai-history PN分配前预处理工作记录第十轮（俄文OCR校对292页）；2026-05 实践
 tags: [detect, audit]
 born: 2026-05-17

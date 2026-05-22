@@ -3,6 +3,7 @@ name: PRJ3-changelog-maintain
 description: CHANGELOG维护——编写和维护CHANGELOG文档，记录版本间的核心变更和里程碑。
 wu: 15
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

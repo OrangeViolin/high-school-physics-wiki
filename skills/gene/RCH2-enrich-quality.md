@@ -39,6 +39,9 @@ RCH2 **绝对禁止**只修改 frontmatter 的 `quality:` 字段而不添加实�
 - **直接引用（原文复述）**：`>` blockquote 包裹，末行单独一行 `> (NNN-PPP)`
 - **禁止**：`[NNN-PPP]` 是章节页段落锚点格式，非章节页不得使用
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 后置检查
 
 - 质量等级从 X 升为 X+1

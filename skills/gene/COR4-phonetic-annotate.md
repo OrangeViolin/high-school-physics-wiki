@@ -3,6 +3,7 @@ name: COR4-phonetic-annotate
 description: 正音与拼音标注——为古籍特殊读音字词标注拼音（含多音字消歧、特殊读音词表维护），使用HTML \<ruby\> 标注。
 wu: 30
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

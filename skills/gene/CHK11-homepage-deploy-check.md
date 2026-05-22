@@ -2,7 +2,8 @@
 name: CHK11-homepage-deploy-check
 description: 首页/部署可访问性标准化核验（L1–L6 六层检查体系）。L1–L5 可用 curl 自动完成，L6 人工浏览器确认。用于 BIRTH Phase 9-E 本地验证和部署后回归验证。
 wu: 20
-scope: wiki
+scope: memex-admin
+applicable: true
 sources: [memex]
 tags: [verification, deployment, homepage]
 born: 2026-05-22

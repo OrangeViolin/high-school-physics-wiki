@@ -3,6 +3,7 @@ name: RSN3-contradiction-detect
 description: 矛盾/反常检测——批量扫描事件和事实数据，识别违反常识/制度的反常事实和跨版本矛盾。
 wu: 40
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: [detect, audit, content, hallucination]
 born: 2026-05-14

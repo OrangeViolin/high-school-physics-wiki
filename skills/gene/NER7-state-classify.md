@@ -3,6 +3,7 @@ name: NER7-state-classify
 description: 邦国二级分类——为古籍中的邦国/政权实体分配邦国类分类（11类体系）。
 wu: 20
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

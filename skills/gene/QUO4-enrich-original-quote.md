@@ -14,6 +14,9 @@ born: 2026-05-10
 
 **定义**：将页面中"总结式 PN"（`总结文字（NNN-PPP）`）改造为"总结 + 原文 blockquote + PN"格式，提升可读性和可核验性。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 前置条件
 
 - 页面存在

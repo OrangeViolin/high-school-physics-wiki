@@ -4,7 +4,7 @@ group: BLK
 wu: 50
 diff_limit: batch 5页
 sources: [honglou]
-applicable: partial
+applicable: true
 scope: general
 tags: []
 born: 2026-05-10

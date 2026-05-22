@@ -58,6 +58,9 @@ def should_use_full_citation(text_length: int, text_type: str,
 
 ::: full-citation
 > **〔诏令名称/题目〕**（NNN-PPP）
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
 >
 > 第一段原文……
 >

@@ -46,6 +46,9 @@ editions:
 > 引文内容。（NNN-PPP，[版本简称]）
 ```
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ### 有版本差异时（完整标注）
 
 ```markdown

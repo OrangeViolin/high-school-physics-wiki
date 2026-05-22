@@ -39,6 +39,9 @@ born: 2026-05-10
 - **直接引用（原文复述）**：`>` blockquote 包裹，末行单独一行 `> (NNN-PPP)`
 - **禁止**：`[NNN-PPP]` 是章节页段落锚点格式，非章节页不得使用
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 后置检查
 
 - diff 只有追加行，无删除已有正文

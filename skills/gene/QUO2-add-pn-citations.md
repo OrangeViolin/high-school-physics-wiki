@@ -27,6 +27,9 @@ born: 2026-05-10
 4. 在陈述末尾（句号前）插入 PN：`（NNN-PPP）`
 5. 若无法定位原文，保留陈述不变，不伪造 PN
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 示例
 
 ```

@@ -28,6 +28,9 @@ born: 2026-05-17
 }
 ```
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 - `chapters`：章节列表，`n` 为排序序号（1-based），`f` 为 page ID，`t` 为章节标题
 - `entries`：段落条目，`c` 为 `chapters` 数组的 0-based 索引，`p` 为 PN 编号，`x` 为纯文本
 

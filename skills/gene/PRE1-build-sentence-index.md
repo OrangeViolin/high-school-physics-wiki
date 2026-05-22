@@ -30,6 +30,9 @@ born: 2026-05-10
 | table 块数据行 | `NNN-PPP-rN`（N≥1） | 每个非分隔数据行一条 |
 | image 块 caption | `NNN-PPP-s1` | caption 行作为一个句子单元；无 caption 则跳过 |
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 输出格式
 
 每行一个 JSON，字段：

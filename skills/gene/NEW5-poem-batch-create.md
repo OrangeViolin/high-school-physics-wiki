@@ -5,6 +5,7 @@ wu: 150
 diff_limit: 每首诗页面≤60行
 sources: [shiji-kb]
 applicable: true
+tags: []
 born: 2026-05-12
 origin: honglou 对话记录分析，2026-05（好了歌/芦雪广联句批量建页经验）
 scope: literary-fiction
@@ -54,6 +55,9 @@ python3 wiki/scripts/butler/discover_poems.py --output poem_candidates.json
 - **全文**（非摘录）：用户反馈"好了歌不全，所有诗歌都要全文引用"
 - **精确 PN 范围**：`（NNN-PPP）至（NNN-PPP）`（而非 `NNN-PPP至NNN-PPP`，注意半角括号和空格）
 - **联句标注**：多人联句须在每句诗后标注说话人
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
 
 **frontmatter 规范**：
 ```yaml

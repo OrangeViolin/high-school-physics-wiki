@@ -88,6 +88,9 @@ print(text[:500])  # 预览确认
 ```markdown
 ## NNN-PPP 反思 — YYYY-MM-DD
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ### 原文
 （保留 wikilink 标注的原文，[[foo]] 原样记录）
 

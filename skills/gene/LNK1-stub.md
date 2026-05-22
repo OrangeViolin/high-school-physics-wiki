@@ -10,7 +10,7 @@ tags: []
 born: 2026-05-10
 ---
 
-# C1 stub — 建存根
+# LNK1-stub — 建存根
 
 **定义**：为 broken wikilink 或低频词条建立最小化存根，让断链变为有效页面。
 
@@ -47,7 +47,7 @@ quality: stub
 
 ## 关键规则
 
-- 正文 < 100 字（超出则改用 A1 create-page）
+- 正文 < 100 字（超出则改用 NEW1-create-page）
 - 描述必须有语料依据，不得凭空编造
 - 不得写总结式 blockquote（应是真实原文引用）
 

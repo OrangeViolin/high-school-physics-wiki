@@ -6,6 +6,7 @@ diff_limit: 每套纪元年表
 sources: [three-body, honglou]
 scope: literary-fiction
 applicable: true
+tags: []
 origin: three-body 宇宙时间线 + 大事年表 + 15 个纪元页，honglou 红楼梦纪年 + 红楼梦时间线 + 30+ 人物年表，2026-05 综合移植
 ---
 

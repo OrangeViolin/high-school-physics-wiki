@@ -116,6 +116,9 @@ born: 2026-05-11
 |----|------|------|
 | [NNN-PPP] | 超长(NNN字) | 在 XXX 处拆为 N 段 |
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 特殊处理
 ```
 

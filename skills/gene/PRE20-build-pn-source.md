@@ -15,6 +15,9 @@ born: 2026-05-19
 
 **前置条件**：`docs/wiki/pages/ch/` 中所有 chapter/preface 页面的 `[NNN-PPP]` 标注已完成（PRE7 输出）。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ---
 
 ## 输出格式

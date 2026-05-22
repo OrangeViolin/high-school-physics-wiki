@@ -14,6 +14,9 @@ born: 2026-05-10
 
 **定义**：验证 wiki 页面 blockquote 中 `（NNN-PPP）` 引注的 PN 值是否与语料中的实际段落一致，不一致则自动修正。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 前置条件
 
 - 页面存在 `> 引文（NNN-PPP）` 格式的引文块

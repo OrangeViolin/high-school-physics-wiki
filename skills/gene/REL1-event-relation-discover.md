@@ -3,6 +3,7 @@ name: REL1-event-relation-discover
 description: 事件关系发现——识别已提取事件之间的关联（因果/先后/并置/对比等9种关系类型）。
 wu: 60
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

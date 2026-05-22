@@ -6,6 +6,7 @@ diff_limit: 每轮≤2个群体页
 sources: [shiji-kb]
 scope: general
 applicable: true
+tags: []
 born: 2026-05-12
 origin: honglou 丫鬟体系、门客体系、金陵十二钗等人物群体总结页实践；当同类型人物页达到阈值时自动触发
 ---

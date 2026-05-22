@@ -2,8 +2,11 @@
 id: RFT6-concept-taxonomy-decompose
 deprecated: true
 replaced_by: EVV4-taxonomy-decompose
+wu: 0
+scope: general
 tags: [deprecated, detect, entity]
 born: 2026-05-12
+applicable: true
 ---
 
 # RFT6 已迁移

@@ -3,6 +3,7 @@ name: STC2-commentary-align
 description: 注释对齐标注——将古籍注释（三家注等）与原文逐句精确对齐，建立注释↔原文映射层。
 wu: 60
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

@@ -3,6 +3,7 @@ name: ADM1-rfc-evaluate
 description: 巡检 memex GitHub issues 中待评审的 RFC，逐一按规范与安全预检 + 五维标准评审并输出决策（accept/accept-modified/defer/reject）；也可指定单个 RFC 文件直接评审。ADM1 只负责评审和在 issue 留评论，不做任何实施。实施由 ADM2 执行，review 与关闭由 ADM3 执行。
 wu: 30
 scope: memex-admin
+applicable: true
 sources: [memex]
 tags: []
 born: 2026-05-15

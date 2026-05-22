@@ -84,6 +84,9 @@ CONCEPT_TYPES = {
 > [书中最重要的原文段落]（NNN-PPP）
 ```
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## PN 密度要求
 
 ```

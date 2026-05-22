@@ -13,7 +13,7 @@ born: 2026-05-12
 
 # IMG6 extract-corpus-portrait — 从书稿提取人物肖像注入
 
-**定义**：扫描 `corpus/人工智能简史3版定.md` 中的图片标记，识别人物肖像图片，将图片路径/URL 注入对应 `type=person` 词条的 `image` 字段。
+**定义**：扫描 `$CORPUS_FILE`（`local/config.md` 中 `CORPUS_PATH` 字段）中的图片标记，识别人物肖像图片，将图片路径/URL 注入对应 `type=person` 词条的 `image` 字段。
 
 ## 书稿图片标记格式
 

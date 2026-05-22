@@ -5,7 +5,7 @@ wu: 15
 diff_limit: "无（插图为外部资源引用，不改页面结构）"
 sources: [aima]
 scope: academic-text
-applicable: partial
+applicable: true
 tags: [figure, illustration, image]
 born: 2026-05-19
 ---

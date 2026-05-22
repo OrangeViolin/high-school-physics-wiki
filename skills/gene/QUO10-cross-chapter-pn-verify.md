@@ -24,6 +24,9 @@ born: 2026-05-12
 | 工具依赖 | 正则 | corpus_search（需要访问原文语料）|
 | 修复方式 | 改格式 | 改 PN 编号 或 改引文内容 |
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 错误类型
 
 ```

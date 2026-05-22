@@ -13,7 +13,7 @@ born: 2026-05-10
 
 # R5 audit-repair-queue — 内容损失扫描
 
-**定义**：对最近 N 轮 expand/enrich 操作的页面批量运行 `check_size_loss.py`，将 critical 结果写入 housekeeping_queue.md 的 `[repair]` 队列。
+**定义**：对最近 N 轮 expand/enrich 操作的页面批量运行 `check_size_loss.py`，将 critical 结果写入 queue.md 的 `[repair]` 队列。
 
 ## 触发条件
 
@@ -24,7 +24,7 @@ born: 2026-05-10
 
 1. 从 actions.jsonl 找最近 N 轮的写入操作页面列表
 2. 对每页运行 `check_size_loss.py`
-3. critical 结果 → 追加到 housekeeping_queue.md：
+3. critical 结果 → 追加到 queue.md：
    ```markdown
    - [ ] [repair] R3 revert-expand-loss | [[页面名]] | check_size_loss: critical
    ```
@@ -32,5 +32,5 @@ born: 2026-05-10
 
 ## 后置检查
 
-- `housekeeping_queue.md` 有新增 `[repair]` 条目（若有 critical）
+- `queue.md` 有新增 `[repair]` 条目（若有 critical）
 - 没有修改任何 wiki 页面

@@ -3,6 +3,7 @@ name: REL3-person-relation-build
 description: 人物关系构建——从古籍中构建人物关系网（共现→家族推理→政治社会关系三层递进）。
 wu: 80
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

@@ -41,6 +41,9 @@ pn_source: dict[str, str] = json.loads(
     (get_data_dir(WIKI_ROOT) / 'pn-source.json').read_text(encoding='utf-8')
 )
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 def count_corpus_hits(name: str, vol_num: int) -> int:
     """统计实体名称在指定卷（按 PN 前缀过滤）的命中段落数。"""
     prefix = f'{vol_num:03d}-'

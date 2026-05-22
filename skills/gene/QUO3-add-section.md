@@ -17,7 +17,7 @@ born: 2026-05-10
 ## 与 B1/A2 的区别
 
 - B1 add-quote：追加单条 blockquote 到已有节
-- A2 enrich-page：追加一个完整叙述性新节
+- RCH1-enrich-page：追加一个完整叙述性新节
 - B3 add-section：追加一个以引文为主体的新节（引文 + 简短叙述）
 
 ## 前置条件

@@ -88,6 +88,9 @@ def scan_and_fix_all(pages_dir: str = 'docs/wiki/pages') -> dict:
 
 此动作对所有使用 PN 引注系统的 wiki 项目均适用，只需根据项目的 PN 格式（tongjian 的 `（NNN-PPP）` vs ai-history 的其他格式）调整正则表达式。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## WU 说明
 
 30 WU（含全库扫描 10 WU + 批量修复 15 WU + 验证 5 WU）。

@@ -3,6 +3,7 @@ name: PRJ1-issue-track
 description: Issue管理——建立7类Issue分类体系（bug/feature/enhancement/refactor/docs/research/other），跟踪需求和问题。
 wu: 20
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

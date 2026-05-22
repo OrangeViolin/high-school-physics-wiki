@@ -56,7 +56,7 @@ git diff HEAD --stat          # 变更文件统计
 git add docs/wiki/pages/
 git add logs/butler/
 git add logs/gene-express/
-git add wiki/public/pages.json wiki/public/pages.lite.json 2>/dev/null || true
+git add docs/wiki/pages.json docs/wiki/pages.lite.json 2>/dev/null || true
 ```
 
 确认缓存区非空：

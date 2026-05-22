@@ -3,6 +3,7 @@ name: PRJ4-file-org-standardize
 description: 文件组织规范——定义和维护项目目录结构、文件分类决策树和文件流转路径。
 wu: 15
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

@@ -5,7 +5,7 @@ wu: 50
 diff_limit: queue.md 25行
 sources: [three-body]
 scope: literary-fiction
-applicable: partial
+applicable: true
 tags: [discover, scan, content]
 born: 2026-05-10
 ---
@@ -34,6 +34,9 @@ D1/D2 依赖工具统计或语料检索，D3 依赖**叙事记忆或主题判断
    ```markdown
    - [ ] P1 create | 场景名 | event | 关键场景：...（NNN-PPP）
    ```
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
 
 ## 本项目适用性
 

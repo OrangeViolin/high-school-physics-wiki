@@ -326,7 +326,7 @@ def score_candidate(name, freq, chapter_count, etype):
 
 步骤6：验证
   ├── 对每个候选用 corpus_search 验证原文引用
-  ├── 命中 ≥3 → A1 create-page
+  ├── 命中 ≥3 → NEW1-create-page
   ├── 命中 2  → C1 stub
   └── 命中 1  → C3 add-alias 或跳过
 
@@ -344,7 +344,7 @@ def score_candidate(name, freq, chapter_count, etype):
 
 | 优先级 | 名称 | 频次 | 章节 | corpus命中 | 建议动作 |
 |--------|------|------|------|-----------|---------|
-| 87.5 | XX | 45 | 12 | 8 | P1 create-page |
+| 87.5 | XX | 45 | 12 | 8 | P1 NEW1-create-page |
 | ... | ... | ... | ... | ... | ... |
 
 ### 地点（N 条）

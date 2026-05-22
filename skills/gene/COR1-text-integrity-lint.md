@@ -3,6 +3,7 @@ name: COR1-text-integrity-lint
 description: 标注文本完整性验证——确保标注文件去除所有标注符号后与原始底本逐字逐句相同。适用于古籍标注后的P0质量门禁。
 wu: 30
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

@@ -3,6 +3,7 @@ name: ONT1-entity-to-class
 description: 实体→本体升格——将已分类的实体词表转化为OWL/RDF本体类定义，建立分类层次和约束。
 wu: 60
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: [evolve, entity, batch]
 born: 2026-05-14

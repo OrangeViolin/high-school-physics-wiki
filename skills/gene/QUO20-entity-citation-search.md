@@ -79,6 +79,9 @@ def get_existing_pns(wiki_content: str) -> set[str]:
 > 出自 [[NNN_章节名]] （NNN-PPP）：原文……（150字以内）
 ```
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ### 第四步：记录修订
 
 ```bash

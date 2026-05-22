@@ -3,6 +3,7 @@ name: STC7-domain-glossary
 description: 领域词表构建——从古籍中提取19类专项词表（官职/地名/人名/器物等），建立结构化词汇库。
 wu: 40
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

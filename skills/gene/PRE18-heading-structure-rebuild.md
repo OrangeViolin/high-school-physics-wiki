@@ -5,7 +5,7 @@ wu: 25
 diff_limit: 一次性完成全书标题层级映射
 sources: []
 scope: general
-applicable: conditional
+applicable: true
 origin: ai-history PDF corpus 准备实践；ppx 工具将所有标题扁平化为 ##，需在 PN 赋号前恢复四级结构；2026-05 沉淀
 tags: []
 born: 2026-05-18
@@ -30,23 +30,29 @@ born: 2026-05-18
 
 ## 执行步骤
 
+> **执行前**：在 BIRTH.md 3-C 节确认本项目的语料底稿路径，赋值给 `CORPUS_FILE`。
+> 底稿文件名因书而异，以下命令中的 `$CORPUS_FILE` 均指该路径。
+
 ### 步骤一：提取 PDF 目录页
 
-从 `corpus/raw.txt` 中找到目录页区域，提取所有标题条目和缩进层级：
+从语料底稿中找到目录页区域，提取所有标题条目和缩进层级：
 
 ```bash
-# 在 raw.txt 中定位目录页（通常含大量数字和缩进）
-grep -n "目录\|Contents\|CONTENTS" corpus/raw.txt
+# 确认底稿路径（BIRTH.md 3-C 节已记录）
+CORPUS_FILE="corpus/raw/<project>/<底稿文件名>"
+
+# 在底稿中定位目录页（通常含大量数字和缩进）
+grep -n "目录\|Contents\|CONTENTS" "$CORPUS_FILE"
 
 # 手动复制目录区域到临时文件
 # 目录格式通常为：  章节名称 ... 页码
 ```
 
-### 步骤二：在 corpus.md 中定位所有现有标题
+### 步骤二：定位底稿中所有现有标题
 
 ```bash
 # 列出所有 ## 标题及行号
-grep -n "^#" corpus/corpus.md | head -100
+grep -n "^#" "$CORPUS_FILE" | head -100
 ```
 
 ### 步骤三：逐章映射并替换
@@ -55,7 +61,10 @@ grep -n "^#" corpus/corpus.md | head -100
 
 ```python
 # 半自动映射辅助脚本
-import re
+# CORPUS_FILE 在执行前由操作者填写（对应 BIRTH.md 3-C 节记录的底稿路径）
+import re, os
+
+CORPUS_FILE = os.environ.get('CORPUS_FILE', 'corpus/raw/<project>/<底稿文件名>')
 
 HEADING_MAP = {
     # '原标题文字': 目标层级（1-4）
@@ -65,7 +74,7 @@ HEADING_MAP = {
     # ... 逐章填写
 }
 
-with open('corpus/corpus.md', 'r') as f:
+with open(CORPUS_FILE, 'r') as f:
     content = f.read()
 
 def replace_heading(m):
@@ -77,7 +86,7 @@ def replace_heading(m):
 
 content = re.sub(r'^(#{1,6}) (.+)$', replace_heading, content, flags=re.MULTILINE)
 
-with open('corpus/corpus.md', 'w') as f:
+with open(CORPUS_FILE, 'w') as f:
     f.write(content)
 ```
 
@@ -85,17 +94,17 @@ with open('corpus/corpus.md', 'w') as f:
 
 ```bash
 # 检查各级标题数量是否合理
-grep -c "^## " corpus/corpus.md    # 应等于书中章数
-grep -c "^### " corpus/corpus.md   # 应等于节数
-grep -c "^#### " corpus/corpus.md  # 应等于小节数
+grep -c "^## " "$CORPUS_FILE"    # 应等于书中章数
+grep -c "^### " "$CORPUS_FILE"   # 应等于节数
+grep -c "^#### " "$CORPUS_FILE"  # 应等于小节数
 
 # 检查是否有遗漏（仍为 ## 但应为更低层级的标题）
-grep -n "^## " corpus/corpus.md
+grep -n "^## " "$CORPUS_FILE"
 ```
 
 ### 步骤五：记录映射决策
 
-在 wiki `BIRTH.md` 4-B 节记录：
+在 wiki `BIRTH.md` 3-C 节记录：
 - 本书的实际标题层次数（2级/3级/4级）
 - 各层级的典型格式（如"第X章"/"X.X"/"X.X.X"）
 - 特殊情况（如附录单独处理）

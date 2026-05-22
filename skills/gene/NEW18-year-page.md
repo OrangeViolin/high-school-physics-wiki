@@ -6,6 +6,7 @@ diff_limit: 每轮≤20个年份词条（普通年份）或≤5个（重要年�
 sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
+tags: []
 born: 2026-05-12
 origin: tongjian wiki 为前403年至公元959年每一年建立独立词条（1363个年份页），含干支纪年/年号纪年/西元三重对照表格和年度大事记；2026-05 实践
 ---

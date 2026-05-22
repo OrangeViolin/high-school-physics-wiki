@@ -78,6 +78,9 @@ def check_missing_tables(refs: list[dict]) -> list[dict]:
 :::image fig="87-1" caption="赫布兰奖历届获奖者" pn=NNN-PPP
 :::
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 | 年份 | 获奖者 | 所属机构 |
 |------|--------|---------|
 | 1992 | … | … |

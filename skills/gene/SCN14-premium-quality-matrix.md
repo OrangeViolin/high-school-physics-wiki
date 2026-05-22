@@ -29,6 +29,9 @@ born: 2026-05-12
 | P6 类型必填 | 该 type 的所有必要节均存在 | 按 type 检查节名清单 |
 | P7 配图 | 有 `![]()` 或 `::: image` 块 | 模式搜索 |
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ### 项目特有维度（tongjian）
 
 | 维度 | 评分标准 | 说明 |

@@ -34,6 +34,9 @@ born: 2026-05-10
 > （NNN-PPP）
 ```
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 **多条 blockquote 之间必须有空行**。
 
 ## 后置检查

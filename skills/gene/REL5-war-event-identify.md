@@ -3,6 +3,7 @@ name: REL5-war-event-identify
 description: 战争事件专项识别——从古籍中专门识别和提取战争/战役事件，形成战争知识子图。
 wu: 40
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

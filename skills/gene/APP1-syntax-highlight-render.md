@@ -3,6 +3,7 @@ name: APP1-syntax-highlight-render
 description: 语法高亮渲染——将标注文本渲染为可视化HTML，支持实体配色/语法高亮/段落锚点/交互式阅读。
 wu: 40
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

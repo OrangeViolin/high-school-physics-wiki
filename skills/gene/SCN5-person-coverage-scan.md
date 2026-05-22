@@ -26,6 +26,9 @@ born: 2026-05-10
 
 从词条页面的所有 blockquote 末尾提取 `（NNN-PPP）` 格式的 PN，构成**已收录集合**。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ### Step B — 检索句子库
 
 在句子库中检索涉及该人物的所有句子单元。检索方式：

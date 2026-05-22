@@ -3,6 +3,7 @@ name: STC8-anaphora-resolve
 description: 指代消解——解析古籍中的人称代词/身份指代（美人→虞姬、上→帝王等），建立指代链。
 wu: 50
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

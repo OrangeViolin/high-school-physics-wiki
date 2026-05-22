@@ -23,6 +23,9 @@ born: 2026-05-12
 - **链接格式变更**：内联外链格式 → wikilink 格式
 - **内容格式约定**：如"节标题必须用 ##，不用 ###"的全库统一
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 **shiji 案例**：动词标注格式 `⟦◈击⟧`（v2.7 旧格式）→ `〖[击〗`（v2.8 新格式），5章共431处旧格式残留，分批处理。
 
 ## 执行步骤
@@ -89,7 +92,7 @@ python3 wiki/scripts/migrate_schema.py --dry-run --rule type-rename
 
 ```bash
 # 自动备份（脚本应内置）
-git add -A && git commit -m "PRE5: 迁移前快照，schema v2.x→v3.x"
+git add docs/wiki/pages/ && git commit -m "PRE5: 迁移前快照，schema v2.x→v3.x"
 
 # 分批执行（每批 50 页，避免单次改动太大）
 python3 wiki/scripts/migrate_schema.py --apply --rule type-rename --batch-size 50

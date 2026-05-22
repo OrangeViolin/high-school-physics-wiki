@@ -6,6 +6,7 @@ diff_limit: 每轮≤3条时间线
 sources: [shiji-kb]
 scope: general
 applicable: true
+tags: []
 born: 2026-05-12
 origin: ai-history wiki type=timeline的技术领域发展时间线页；bullet+PN格式；已建28条技术领域时间线（神经网络/NLP/强化学习等）；2026-05 实践
 ---
@@ -50,6 +51,9 @@ field: 神经网络
 ```markdown
 - **YYYY** — [[事件页|事件描述]]（NNN-PPP）
 ```
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
 
 完整示例：
 

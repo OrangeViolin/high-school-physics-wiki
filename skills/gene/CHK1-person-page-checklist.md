@@ -105,6 +105,9 @@ print('quality:', d.get('quality'))
 6. **跨人物链接**：子节正文中出现的相关人物必须用 `[[wikilink]]` 链接
 7. **内容深度**：每节须有分析层面（来源、意义、争议、影响），不是事件陈列
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ```bash
 # 检测节名和子节数量
 grep "^## 学术思想" docs/wiki/pages/<页面名>.md

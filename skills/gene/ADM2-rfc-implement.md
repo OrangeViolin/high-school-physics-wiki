@@ -3,6 +3,7 @@ name: ADM2-rfc-implement
 description: 忠实实施一份已 accepted 的 RFC。先做规范检查与安全检查，再逐条落实 Proposed change 的每项要求，按 memex 规范命名新产物（基因文件、脚本等），评估是否需要全部改动，commit 后移交 ADM3 review。
 wu: 50
 scope: memex-admin
+applicable: true
 sources: [memex]
 tags: []
 born: 2026-05-15

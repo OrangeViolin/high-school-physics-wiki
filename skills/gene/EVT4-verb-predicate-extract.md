@@ -3,6 +3,7 @@ name: EVT4-verb-predicate-extract
 description: 动词标注/谓词提取——从古籍文本中标注动词（谓词），提取动作/行为/状态变化，为事件关系和事实提取提供基础。
 wu: 50
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

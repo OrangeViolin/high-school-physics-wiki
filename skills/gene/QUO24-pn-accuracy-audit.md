@@ -17,6 +17,9 @@ born: 2026-05-12
 
 不限定特定节名（"本书引用"等），适用于任何在 blockquote 中使用 `（NNN-PPP）` 格式引注的 wiki。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 审计维度
 
 | 维度 | 检查内容 | 阈值 |

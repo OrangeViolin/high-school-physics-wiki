@@ -7,7 +7,7 @@ wu: 15
 diff_limit: 每轮 ≤30 处修复，diff ≤50行
 sources: []
 scope: general
-applicable: conditional
+applicable: true
 priority: P-P2
 tags: [ocr, llm, repair, scan-pdf]
 born: 2026-05-20

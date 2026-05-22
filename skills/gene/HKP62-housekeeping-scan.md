@@ -1,7 +1,7 @@
 ---
 id: HKP62-housekeeping-scan
 wu: 60
-diff_limit: 只写 housekeeping_queue.md
+diff_limit: 只写 queue.md
 sources: [shiji-kb]
 applicable: true
 priority: H-P3（每11轮）
@@ -12,7 +12,7 @@ born: 2026-05-10
 
 # HKP62 housekeeping-scan — 全库健康扫描
 
-**定义**：全库健康检查，发现质量问题并写入 housekeeping_queue.md。不修改任何页面。
+**定义**：全库健康检查，发现质量问题并写入 queue.md。不修改任何页面。
 
 ## 触发时机
 
@@ -35,9 +35,9 @@ born: 2026-05-10
 
 1. 运行 discover_wanted.py 找 broken links
 2. 运行 compute_quality.py --report 看质量分布
-3. 检查各问题类型，去重写入 housekeeping_queue.md
+3. 检查各问题类型，去重写入 queue.md
 
 ## 后置检查
 
-- housekeeping_queue.md 有更新
+- queue.md 有更新
 - 没有修改任何 wiki 页面

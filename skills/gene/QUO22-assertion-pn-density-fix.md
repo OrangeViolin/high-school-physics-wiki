@@ -52,6 +52,9 @@ for f in glob.glob('docs/wiki/pages/*.md'):
 
 ## PN 格式规范
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 | 场景 | 格式 | 示例 |
 |------|------|------|
 | 行内简洁 | `（NNN-NN）` | `（069-15）` |

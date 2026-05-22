@@ -2,7 +2,9 @@
 id: FIX6-fix-emdash
 deprecated: true
 superseded_by: HKP31-fix-dash-density
+wu: 0
 scope: general
+applicable: true
 tags: [deprecated]
 born: 2026-05-11
 ---

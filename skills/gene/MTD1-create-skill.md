@@ -30,3 +30,5 @@ skill 页面包含：
 - 核心原文 blockquote
 
 所有数据以表格呈现，引文必须 blockquote + PN 格式。
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。

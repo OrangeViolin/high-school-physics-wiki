@@ -3,6 +3,7 @@ name: STC6-table-semantic-analyze
 description: 表格结构语义分析——解析古籍年表/世系表的维度定义、行/列关系，挖掘表格中的隐含知识。
 wu: 60
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

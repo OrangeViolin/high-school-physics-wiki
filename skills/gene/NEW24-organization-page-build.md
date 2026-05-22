@@ -6,6 +6,7 @@ diff_limit: 每轮≤3个机构页
 sources: [shiji-kb]
 scope: academic-text
 applicable: true
+tags: []
 born: 2026-05-12
 origin: ai-history wiki 按docs/组织词条建设工作流.md建设type=organization机构词条；三种叙事策略；含AFF4双向query注入；nationality/year/affiliation特有字段；2026-05 实践
 ---
@@ -101,6 +102,9 @@ fields: [label, aliases, field, era]
 ## 原文引用
 
 > [重要原文段落，corpus_search 找到的最佳引用]（NNN-PPP）
+
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
 
 ## 参见
 

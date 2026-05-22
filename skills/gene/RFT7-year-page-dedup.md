@@ -5,7 +5,7 @@ diff_limit: 每轮全库扫描一次
 sources: [shiji-kb]
 scope: general
 applicable: true
-origin: ai-history wiki year页面存在三层冗余：born/died/event三个::: query块重复展示同一人物事件，清理为单一聚合视图；2026-05 实践
+origin: "ai-history wiki year页面存在三层冗余：born/died/event三个::: query块重复展示同一人物事件，清理为单一聚合视图；2026-05 实践"
 tags: [evolve, fix, entity, batch]
 born: 2026-05-12
 ---

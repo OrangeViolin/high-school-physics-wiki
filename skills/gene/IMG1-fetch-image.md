@@ -5,7 +5,7 @@ wu: 5
 diff_limit: 3-4行 frontmatter
 sources: [shiji-kb]
 scope: general
-applicable: partial
+applicable: true
 tags: []
 born: 2026-05-10
 ---

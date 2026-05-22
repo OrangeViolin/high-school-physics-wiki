@@ -48,6 +48,9 @@ EVV（Evolution）组记录 wiki 通过反思-发现-修正循环实现结构性
 
 **A. PN 格式**（CHK6 N1 / pn_format_lint）
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ```bash
 for slug in <slug1> <slug2> ...; do
   echo "── $slug ──"

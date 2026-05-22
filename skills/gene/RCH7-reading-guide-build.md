@@ -81,7 +81,7 @@ description: 从感知机到 Transformer 的技术演进深度阅读路径
 
 ### 第二阶段：里程碑论文
 
-:::query
+::: query
 type=reference AND tags包含[深度学习] ORDER BY year ASC
 :::
 

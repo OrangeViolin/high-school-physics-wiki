@@ -37,6 +37,9 @@ python3 wiki/scripts/butler/pn_format_lint.py <页面slug>
 
 **规则**：页面中每个 PN 引注（NNN-PPP）的锚点 `[NNN-PPP]` 必须真实存在于对应章节页中。PN 编号正确但锚点不存在，说明该段尚未标注或编号错填。
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ```python
 import re, sys, pathlib, yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'wiki/scripts'))

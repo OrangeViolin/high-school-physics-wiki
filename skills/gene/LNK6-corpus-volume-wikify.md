@@ -137,6 +137,9 @@ def apply_volume_wikilinks(content: str, pages_set: set) -> str:
 ✅ 只在实体名称外侧加 [[]]
 ```
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## WU 说明
 
 30 WU / 5卷（含安全验证 10 WU + Wikify 执行 15 WU + Append-Only 验证 5 WU）。

@@ -82,6 +82,9 @@ for f in sorted(PAGES_DIR.glob('*.md')):
 - 只替换引文内容，不修改 PN 号和格式
 - 修复后该行仍保持 `**出自…（NNN-NN）：** 正确引文` 格式
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 后置检查
 
 - 修复页面中 slug 出现在引文句内

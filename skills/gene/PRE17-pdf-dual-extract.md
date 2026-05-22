@@ -5,7 +5,7 @@ wu: 20
 diff_limit: 一次性完成，产出 raw.txt 和 corpus.md 两个文件
 sources: []
 scope: general
-applicable: conditional
+applicable: true
 origin: ai-history PDF corpus 准备实践；双路径提取是所有 PDF 来源校勘流程的起点；2026-05 沉淀
 tags: []
 born: 2026-05-18

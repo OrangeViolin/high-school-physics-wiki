@@ -17,7 +17,7 @@ born: 2026-05-10
 
 ## 与 A2 的区别
 
-- A2 enrich-page：主动内容扩充，目标质量 ≤ standard
+- RCH1-enrich-page：主动内容扩充，目标质量 ≤ standard
 - HKP2 enrich-stub：被动内务补充，专门针对 stub 页，优先处理语料命中多的 stub
 
 ## 前置条件
@@ -28,7 +28,7 @@ born: 2026-05-10
 
 ## 执行步骤
 
-同 A2 enrich-page，但来源是 housekeeping_queue.md 的 H-P2 队列。
+同 RCH1-enrich-page，但来源是 queue.md 的 H-P2 队列。
 
 ## 后置检查
 

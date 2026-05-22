@@ -47,6 +47,9 @@ born: 2026-05-18
 - [ ] 点击或悬浮 PN 引注有正确响应（若插件支持）
 - [ ] 无原始括号字符串残留未被处理
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 #### S3 Infobox
 
 - [ ] Infobox 区域正常显示，字段无 `undefined` / `null`

@@ -3,6 +3,7 @@ name: COR2-multi-version-collation
 description: 多版本互校——对照多个权威版本确定定本文字。当底本与异体字/通假字/疑难处存疑时，参照多个校对版本进行考订。
 wu: 50
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

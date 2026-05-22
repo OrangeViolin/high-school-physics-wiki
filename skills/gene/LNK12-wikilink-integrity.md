@@ -4,6 +4,7 @@ wu: 30
 diff_limit: 自动修复
 priority: H-P2
 scope: general
+applicable: true
 sources: [shiji-kb]
 tags: [detect, fix, wikilink]
 born: 2026-05-11

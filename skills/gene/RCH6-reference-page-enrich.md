@@ -88,6 +88,9 @@ born: 2026-05-12
 
 > [原文引用段落]（NNN-PPP）
 
+> **PN 括号**：`WIKI_LANG=zh` 用全角 `（NNN-PPP）`，`WIKI_LANG=en` 用半角 `(NNN-PPP)`。
+
+
 ## 关联页面
 
 - [[人物A]]（作者）

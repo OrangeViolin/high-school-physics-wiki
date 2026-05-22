@@ -3,6 +3,7 @@ name: RSN4-source-trace
 description: 史源溯源推理——追溯史料来源和传播链（太史公如何得知？），评估信息可靠性。
 wu: 50
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: [detect, audit, content]
 born: 2026-05-14

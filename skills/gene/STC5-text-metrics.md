@@ -3,6 +3,7 @@ name: STC5-text-metrics
 description: 文本统计——计算古籍文本的字数、句长、词频、实体密度、篇章对比等统计指标，用于质量监测和进度追踪。
 wu: 15
 scope: classical-chinese
+applicable: true
 sources: [shiji-kb]
 tags: []
 born: 2026-05-14

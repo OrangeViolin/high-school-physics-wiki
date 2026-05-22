@@ -4,6 +4,7 @@ wu: 120
 diff_limit: 每页≤80行
 sources: [three-body]
 applicable: true
+tags: []
 born: 2026-05-12
 origin: three-body 对话记录分析，2026-05（纪元生活指南/跨册婚恋制度变迁综合页建设经验）
 scope: general

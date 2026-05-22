@@ -5,6 +5,7 @@ wu: 60
 diff_limit: 每页≤40行
 sources: [three-body]
 applicable: true
+tags: []
 born: 2026-05-12
 origin: three-body 对话记录分析，2026-05（三体金句独立词条页建设经验）
 scope: general
@@ -113,4 +114,4 @@ EOF
 
 ## WU 说明
 
-60 WU（含 corpus 搜索定位 + 建页撰写），比 A1 create-page 100 WU 低，因为内容量较小。
+60 WU（含 corpus 搜索定位 + 建页撰写），比 NEW1-create-page 100 WU 低，因为内容量较小。

@@ -4,7 +4,7 @@ group: IMG
 wu: 2
 diff_limit: 1-2行 frontmatter
 sources: [shiji-kb]
-applicable: full
+applicable: true
 scope: general
 tags: []
 born: 2026-05-12
