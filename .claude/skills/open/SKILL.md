@@ -1,0 +1,91 @@
+---
+name: open
+description: 用系统编辑器打开文件。无参数时打开上一次对话产生或修改的文件；带参数时打开指定文件。编辑器优先级：$VISUAL > $EDITOR > cursor > code > nvim > vim > nano。
+---
+
+# /open — 用编辑器打开文件
+
+## 调用方式
+
+| 调用 | 说明 |
+|------|------|
+| `/open` | 打开上一次对话中产生或修改的文件 |
+| `/open <路径>` | 打开指定文件（支持相对路径、绝对路径、模糊描述） |
+
+## 步骤 1 · 检测可用编辑器
+
+```bash
+# 按优先级检测，取第一个可用的
+_detect_editor() {
+  for candidate in "$VISUAL" "$EDITOR" subl code zed nvim vim nano pico micro; do
+    [ -z "$candidate" ] && continue
+    if command -v "$candidate" &>/dev/null; then
+      echo "$candidate"; return
+    fi
+  done
+  echo ""
+}
+EDITOR_CMD=$(_detect_editor)
+```
+
+若没有找到任何可用编辑器，向用户报告并退出。
+
+## 步骤 2 · 确定要打开的文件
+
+### 无参数模式
+
+回顾**当前对话**中自己使用过的工具调用历史，找出最近一次通过 `Edit`、`Write`、`NotebookEdit` 工具操作的文件路径，即为目标文件。
+
+- 只看当前对话，不看 git 状态
+- 取最后一次操作的文件（时间上最近的那个）
+- 若当前对话中没有编辑过任何文件，告知用户并退出
+
+若找到多个候选（同一对话中编辑了多个文件），展示列表让用户选择，默认选最后一个并告知用户。
+
+### 带参数模式
+
+参数可以是：
+- **明确路径**（绝对或相对）：直接使用
+- **文件名片段**（如 `config`、`SKILL`）：在当前目录递归搜索
+  ```bash
+  find . -not -path '*/.git/*' -name "*${PARAM}*" -type f | head -10
+  ```
+- **模糊描述**（如 `上次改的 wiki 页面`）：结合 git log 和 git status 推断
+
+## 步骤 3 · 打开文件
+
+确定文件路径后，用检测到的编辑器打开：
+
+```bash
+"$EDITOR_CMD" "$FILE_PATH"
+```
+
+- 对于 GUI 编辑器（`cursor`、`code`、`gedit`）：后台启动，不等待进程退出
+- 对于终端编辑器（`nvim`、`vim`、`nano`）：前台运行，等待用户退出
+
+**判断是否为 GUI 编辑器：**
+
+```bash
+case "$EDITOR_CMD" in
+  cursor|code|gedit|subl|atom)
+    "$EDITOR_CMD" "$FILE_PATH" &
+    echo "已用 $EDITOR_CMD 打开：$FILE_PATH"
+    ;;
+  *)
+    "$EDITOR_CMD" "$FILE_PATH"
+    ;;
+esac
+```
+
+## 输出
+
+向用户报告：
+1. 使用的编辑器
+2. 打开的文件路径
+3. 若为无参数模式，说明是从哪个来源（暂存区 / 最近 commit / 文件系统）找到的
+
+## 铁律
+
+- **不修改任何文件**：只负责打开，不写入
+- **不猜测内容**：若无法确定文件，向用户列出候选，让用户决定
+- **不打开目录**：确保打开的是文件，不是目录
