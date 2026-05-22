@@ -66,11 +66,10 @@ Memex is not a static framework — it is a **living genome** that evolves acros
 | **Birth** | BIRTH — instantiating a new wiki from the genome |
 | **Growth** | GROW — the wiki developing and filling in after birth |
 | **RFC** | Refine Fitness of Chromosome — a proposed chromosomal change |
-| **ADM** | natural selection — evaluating whether a change gets fixed into the genome |
 
 The evolutionary loop:
 
-> A wiki discovers a fitness defect → proposes an RFC (chromosomal refinement) → ADM applies selection pressure → if accepted, the change is expressed back into the memex genome → all future wikis inherit the improved chromosome.
+> A wiki discovers a fitness defect → proposes an RFC (chromosomal refinement) → if accepted, the change is expressed back into the memex genome → all future wikis inherit the improved chromosome.
 
 RFC-investor-0025 is a concrete example: investor wiki identified that `page-footer` injected entity-tags into `<footer>` (low fitness), proposed the RFC, ADM fixed it in memex — and now every wiki benefits.
 
