@@ -170,9 +170,6 @@
 
 ---
 
-
----
-
 ## Phase 1：引擎接通
 
 > **目标**：Phase 1 结束后，执行 `./wiki-daemon.sh start` 即可在浏览器打开一个可启动的 Wiki（页面可以空白或报错，但进程不崩溃）。
@@ -286,9 +283,6 @@
   bash wiki/scripts/skill_commit.sh "chore: Phase 1 引擎接通"
   ```
   > 提交范围：`docs/index.html`、`docs/wiki/index.html`、`docs/wiki/pages/`、`docs/wiki/local/`、`wiki-daemon.sh`。
-
----
-
 
 ---
 
@@ -446,6 +440,13 @@
   ```
 
 - [ ] `docs/wiki/local/config/variables.js`：`VARIABLES`（无语言限制，按需填写）
+  ```js
+  export const VARIABLES = {
+    AUTHOR: '作者名',
+    YEAR: '2024',
+    // 任意键值对，在页面正文中以 {{AUTHOR}} 等形式引用
+  };
+  ```
 
 **插件动态配置（`{id}.config.js`）：**
 
@@ -526,7 +527,7 @@ description: One-line description
 …
 ```
 
-> 此文件直接创建（`Write` 工具），无需经过 `add_page.py`——About 页是初始设置的一次性操作，不需要修订历史记录。
+> 此文件须通过 `add_page.py` 创建，保留修订历史记录。
 
 > ⚠️ **创建后必须重建注册表**：`./wiki-daemon.sh start` 会自动重建 `pages.json` + `pages.lite.json`。
 > 这两个文件需要 commit 到 repo，线上静态部署才能找到页面。
@@ -577,9 +578,6 @@ description: One-line description
   bash wiki/scripts/skill_commit.sh "chore: Phase 2 Wiki 配置与 About 页"
   ```
   > 提交范围：`local/` 下所有 JS 配置文件、`pages/About.md`、注册表 `pages.json` / `pages.lite.json`。
-
----
-
 
 ---
 
@@ -833,7 +831,7 @@ SCRIPTS="$MEMEX_ROOT/wiki/scripts"
 
 ### 4-B 创建 Contents 目录页
 
-TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`），type=overview，tab 层级缩进，PN 前缀编号，锚点链接。详见 RFC-aima-0027。
+TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`，`ja` → `目次.md`），type=overview，tab 层级缩进，PN 前缀编号，锚点链接。
 
 - [ ] 执行 `generate_toc.py` 生成 TOC 页：
   ```bash
@@ -887,9 +885,6 @@ TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`）�
   ```
   确认输出显示所有章节页面均有 1 条初始修订记录（`共 N 个页面，N 条修订记录`）。
 - [ ] commit `docs/wiki/pages/`、`pages.json`、`pages.lite.json`、`local/config/home.js`、`docs/wiki/images/` 及修订历史文件
-
----
-
 
 ---
 
@@ -990,7 +985,7 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - 分配脚本的调用方式
 
 **执行步骤：**
-- [ ] 在 wiki BIRTH.md Phase 4-B 中确认本书选用的可选属性
+- [ ] 在 wiki BIRTH.md Phase 5-B 中确认本书选用的可选属性
 - [ ] 编写（或调用）批量更新脚本，按 `ref/chapter-order.md` 的 NNN 映射逐页更新 frontmatter
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
 - [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`
@@ -998,7 +993,8 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
   ```bash
   git add docs/wiki/pages/ ref/chapter-order.md data/
   bash wiki/scripts/skill_commit.sh "feat: Phase 5-B 章节 NNN/pn_prefix 写入"
-  ```（pn-citation 插件相对 wiki 根目录加载，路径必须在此处）
+  ```
+  > `data/chapter_map.json` 须在此提交——pn-citation 插件相对 wiki 根目录加载此文件。
 
 
 ### 5-C 按次序逐章赋号
@@ -1131,7 +1127,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
 
 **前置条件**：Phase 4 PN 赋号完成（需要 `[NNN-PPP]` 段落编号作为句子的父级引用）。
 
-利用 **PRE1-build-sentence-index** 基因，将章节原文按自然句子边界切分，生成 `wiki/data/sentence_index/` 下的 JSONL 文件。
+利用 **PRE1-build-sentence-index** 基因，将章节原文按自然句子边界切分，生成 `data/sentence_index/` 下的 JSONL 文件。
 
 - [ ] 在 `skills/gene/local/PRE1-build-sentence-index.md` 中配置项目特定的 `CHAPTER_DIR` 和 `OUT_DIR`
 - [ ] 执行 PRE1 全量构建：
@@ -1140,7 +1136,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
     --pages-dir docs/wiki/pages \
     --out-dir data/sentence_index
   ```
-- [ ] 验证输出：`wiki/data/sentence_index/` 下每章一个 `NNN.jsonl`，格式见 `$MEMEX_ROOT/ref/spec/data-sentence-index.md`
+- [ ] 验证输出：`data/sentence_index/` 下每章一个 `NNN.jsonl`，格式见 `$MEMEX_ROOT/ref/spec/data-sentence-index.md`
 - [ ] 确认识别总数合理（如 honglou 120 回约 5 万句，shiji-kb 130 篇约 4 万句）
 
 **产出验证**：`find data/sentence_index/ -name '*.jsonl' | wc -l` 应与已赋 PN 的章节数一致。
@@ -1186,9 +1182,6 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 6-B 全文索引构建完成"
 - **句子库依赖 PN**：Phase 4 完成前不可构建句子库（SID 格式为 `NNN-PPP-sN`，需要 PN）
 - **FTS 不依赖 PN**：即使 PN 未完成亦可构建 FTS（仅依赖 `type: chapter` 页面和段落文本）
 - **管家集成**：句子库建成后，butler 的 W13 步骤自动包含 PRE1，W17/SCN5 依赖句子索引
-
-
----
 
 
 ---
@@ -1252,11 +1245,8 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 
 **完成条件**：
 - [ ] 所有占比 ≥ 5% 的 type 均有对应模板文件
-- [ ] 模板中的 frontmatter 字段已同步到 `CLAUDE.md §Frontmatter Fields`
-- [ ] `wiki/local/config/types.js` 中的 label 与模板文件的 type 值一一对应
-
----
-
+- [ ] 模板中的 frontmatter 字段已同步到 wiki 本地 `CLAUDE.md §Frontmatter Fields`
+- [ ] `docs/wiki/local/config/types.js` 中的 label 与模板文件的 type 值一一对应
 
 ---
 
@@ -1276,7 +1266,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 
 - [ ] 创建完整 logs 子目录：
   ```bash
-  mkdir -p logs/butler logs/daily logs/lint logs/build logs/reports/weekly logs/reports/monthly
+  mkdir -p logs/butler logs/daily logs/lint logs/build logs/reports/weekly logs/reports/monthly logs/gene-express
   ```
 
 ### 8-B 建立队列文件骨架
@@ -1388,7 +1378,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ### 8-F 验证核心脚本
 
-- [ ] 验证 `wiki/public/pages.json` 存在且为合法 JSON：
+- [ ] 验证 `docs/wiki/pages.json` 存在且为合法 JSON：
   ```bash
   python3 -c "import json; json.load(open('docs/wiki/pages.json')); print('OK')"
   ```
@@ -1406,11 +1396,8 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 - [ ] `logs/butler/quality_rules.md` 存在
 - [ ] `local/butler/chapter-map.md` 存在
 - [ ] `local/config.md` 包含 `WIKI_LANG` 和 `CORPUS_PATH` 字段
-- [ ] `wiki/public/pages.json` 合法
+- [ ] `docs/wiki/pages.json` 合法
 - [ ] 首轮 butler 输出 `[R1]` 行且 `actions.jsonl` 有记录
-
----
-
 
 ---
 
@@ -1423,7 +1410,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 2. 发现并修复工作流或模板问题，避免在大规模建页时重复犯错
 3. 为 butler 提供可参照的内容质量基线（butler 的 W4 评估和 enrich 扩充均参考同类已有页面）
 
-**执行机制**：Phase 9 分两阶段——**9-A 试建核验**（单页系统集成验证）和 **9-B 批量循环**（SCN27 → EVV5 → EVV6 三轮迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
+**执行机制**：Phase 9 分两阶段——**9-A 试建核验**（单页系统集成验证）和 **9-B 批量循环**（SCN27 → QUO23 → EVV5 → EVV6 迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
 
 ---
 
@@ -1435,8 +1422,8 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 1. 手动执行一次建页（选语料信息最丰富的 concept 类实体）：
    ```bash
-   WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
-     --summary "pilot: 8-A trial page — {label}" << 'EOF'
+   WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {{slug}} - \
+     --summary "pilot: 8-A trial page — {{label}}" << 'EOF'
    [frontmatter + content]
    EOF
    ```
@@ -1483,6 +1470,7 @@ Phase 9 轮次：R=0
 
 规则：
 - 每次执行 **SCN27**（处理 1 个类型）：`R += 1`
+- 每次执行 **QUO23**（仅 r3 轮 SCN27 之后执行一次）：`R += 1`
 - 每次执行 **EVV5**：`R += 1`
 - 每次执行 **EVV6**：`R += 1`
 - 每轮执行结束后写日志到 `logs/gene-express/`，格式见下文
@@ -1548,6 +1536,11 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
   │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r3.md      │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
+  ┌── QUO23 配额核查 ──────────────────────────────────────┐
+  │  R+=1：核查本类型三轮累计页面的覆盖配额                   │
+  │  写日志 logs/gene-express/*-R{R}-QUO23-{T}.md          │
+  └───────────────────────────────────────────────────────┘
+              ↓  ⏸ 人工审核
   ┌── EVV5 r3 ────────────────────────────────────────────┐
   │  R+=1：第三轮反思，重点检查模板是否趋于收敛              │
   │  写日志 logs/gene-express/*-R{R}-EVV5-{T}-r3-{发现}.md │
@@ -1582,10 +1575,10 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
 
 具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIRTH.md 只作为进度索引，日志文件才是建页的真实记录。
 
-| 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | r3-EVV5 | EVV6 | EXIT-GATE | 状态 |
-|------|---------|---------|---------|---------|---------|---------|------|-----------|------|
-| concept | R3 ✓ | R4 ✓ | R5 ✓ | R6 ✓ | R7 ✓ | R8 ✓ | R9 ✓ | — | converged |
-| person | R10 进行中 | — | — | — | — | — | — | — | in-progress |
+| 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | QUO23 | r3-EVV5 | EVV6 | EXIT-GATE | 状态 |
+|------|---------|---------|---------|---------|---------|-------|---------|------|-----------|------|
+| concept | R3 ✓ | R4 ✓ | R5 ✓ | R6 ✓ | R7 ✓ | R8 ✓ | R9 ✓ | R10 ✓ | — | converged |
+| person | R11 进行中 | — | — | — | — | — | — | — | — | in-progress |
 
 单元格填写规则：
 - 未开始：空白
@@ -1597,7 +1590,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
 
 ### 9-C 全章节 Wikify（Pilot 词条链接回填）
 
-**前置条件**：所有类型的 EVV6 均已完成（8-B 全部通过）。  
+**前置条件**：所有类型的 EVV6 均已完成（9-B 全部通过）。  
 **目标**：将 Pilot 阶段建立的所有词条页面，在全部章节中建立 wikilink，使章节正文与词条互相导航。
 
 > **为何不纯用脚本**：字面匹配会产生大量错误链接——单词内部匹配、前缀/后缀误伤、同名不同义。本步骤脚本只负责发现候选，语义判断和决策由 LLM 逐条执行。
@@ -1763,9 +1756,6 @@ python3 wiki/scripts/build_registry.py
   python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
   ```
 - [ ] commit: `pilot: Phase 9 complete — {N} types × 15 pages, templates finalized`
-
----
-
 
 ---
 
@@ -2050,7 +2040,7 @@ Butler 支持多实例并行，每个实例对应一个专注方向。进入 but
 
 ---
 
-**Phase 9 完成条件**：
+**Phase 10 完成条件**：
 
 - [ ] 问题汇总表已打印到屏幕
 - [ ] 复盘分析已完成，需要修改的规范已提交 RFC
