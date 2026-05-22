@@ -37,13 +37,13 @@
   "phase2_closed": false,
 
   "current_type": "concept",
-  "type_queue": ["concept", "person", "company", "strategy"],
+  "type_queue": ["{{type1}}", "{{type2}}", "{{type3}}"],
   "closed_types": [
     {
-      "type": "fund_type",
-      "closed_at_round": 28,
-      "final_count": 12,
-      "evv6_score": 82
+      "type": "{{已关闭类型示例}}",
+      "closed_at_round": {{N}},
+      "final_count": {{N}},
+      "evv6_score": {{score}}
     }
   ],
 
@@ -303,7 +303,7 @@ grow_phase: Phase {{X}}（{{阶段名}}）
 ## 页面库现状
 
 总页数: {{N}}（含章节 {{N_chapter}} 个）
-词条类页面: {{N_entries}}（concept {{n}} / strategy {{n}} / person {{n}} / company {{n}}）
+词条类页面: {{N_entries}}（{{type1}} {{n}} / {{type2}} {{n}} / {{type3}} {{n}} / …）
 质量分布: standard {{n}} / basic {{n}} / stub {{n}} / featured {{n}}
 stub 比率: {{%}}
 featured+ 比率: {{%}}
@@ -448,10 +448,10 @@ Phase 0 完成的标志：
   | {{错误描述}} | {{type}} | ✓/✗ | {{file}} |
 
   > 常见种子层错误（参考其他 wiki 数据）：
-  > - wikilink 系统性缺失（honglou / investor company 类）
-  > - PN 引注格式不一致（honglou / three-body）
+  > - wikilink 系统性缺失（某类型全部词条均无内链）
+  > - PN 引注格式不一致（括号类型/多PN合并/段落号偏移）
   > - AI 链式破折号表达（各 wiki 普遍）
-  > - 标题含 wikilink（investor Phase 9 EXIT-GATE E5 修复 17 处）
+  > - 标题含 wikilink（`## [[...]]` 非法，批量出现时需 gene 修复）
 
 - [ ] 每个已识别的批量错误模式，确认处理路径之一：
   a. 已有 gene → 记录 gene 编号
@@ -907,7 +907,7 @@ print(f'stub%: {stub_pct:.1f}%  ({q.get(\"stub\",0)}/{len(entries)})')
 
 **文件命名**：`{YYYY-MM-DD}-R{N}-{gene}-{type}-{slug或摘要}.md`
 
-例：`2026-05-22-R35-NEW1-concept-股息收益率.md`、`2026-05-22-R40-RCH2-concept-batch-enrich.md`
+例：`2026-05-22-R35-NEW1-{{type}}-{{slug}}.md`、`2026-05-22-R40-RCH2-{{type}}-batch-enrich.md`
 
 **日志格式**：
 
@@ -995,7 +995,7 @@ git add wiki/public/backlinks.json
 # 4. 写入日志（格式同 2.1-D）
 ```
 
-> ⚠️ wikify **必须跳过标题行**（`^#{1,6}\s` 开头的行原样保留），否则会产生 `## [[...]]` 违规（RFC-investor-0018，Phase 9-C 曾手工修复 17 处）。
+> ⚠️ wikify **必须跳过标题行**（`^#{1,6}\s` 开头的行原样保留），否则会产生 `## [[...]]` 违规，需批量回修。
 > 断链条目入队前执行 SCN6 质量门（过滤通用词/过短词）。
 
 - [ ] wikify 完成后，关闭该类型并更新 state：
@@ -1026,7 +1026,7 @@ git add wiki/public/backlinks.json
 
 ### 2.1-X 退出条件
 
-以下全部满足，Phase 2 完成，进入 Phase 3：
+以下全部满足，Phase 2.1 完成，进入 2.1-Z 总结报告（由 2.1-Z 决定下一步进入 Phase 2.2 还是 Phase 3）：
 
 - [ ] 所有主要类型的候选均已耗尽或标记「关闭」
 - [ ] stub% < 20%（create:enrich 至少 2:1 保证）
@@ -1038,17 +1038,19 @@ git add wiki/public/backlinks.json
 
 **关键判断点**：
 
+> **外层提前退出触发器**（与 2.1-B 的单类型耗尽判断互补）：
 > 当连续 3 轮 discover 全类型新候选合计 < 5 条时，
-> 不等候选彻底归零，立即关闭 Phase 2，进入 Phase 3。
-> tongjian 在 R8000 才转深度提升，stub 积压成巨额维护债务；提前转比强行铺面代价小得多。
+> 不等候选彻底归零，立即关闭 Phase 2.1，直接进入 2.1-Z 总结。
+> （对比：2.1-B 的「某类型连续 3 轮 < 3 条」是关闭单个类型；此处是所有类型同时枯竭的全局信号。）
+> 经验：强行等候选彻底归零往往导致 stub 积压成巨额维护债务；提前转比强行铺面代价小得多。
 
 ---
 
-### 2.1-Z Phase 2 总结报告
+### 2.1-Z Phase 2.1 总结报告
 
-> 类比 BIRTH Phase 10（boot_summary），在 2-X 验收通过后立即执行。
+> 类比 BIRTH Phase 10（boot_summary），在 2.1-X 验收通过后立即执行。
 > **产出文件**：`local/memory/grow_phase2_summary.md`
-> 此文件是 Phase 3 启动的前置依据，butler `/grow` skill 读取它确认广度扩张已结案。
+> 此文件是下一阶段（Phase 2.N+1 或 Phase 3）启动的前置依据，butler `/grow` skill 读取它确认本轮广度扩张已结案。
 
 ---
 
@@ -1062,10 +1064,10 @@ PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级�
 
 ---
 
-#### 2.1-Z-0 EVV6 全库评审（Phase 2 关闭前唯一一次）
+#### 2.1-Z-0 EVV6 全库评审（Phase 2.1 关闭前唯一一次）
 
-在汇总日志和写总结之前，对 Phase 2 期间扩张的每种类型执行一次 `EVV6-schema-close`。
-这是 Phase 2 的质量基线封存，为 Phase 3 的 enrich 优先级提供数据依据。
+在汇总日志和写总结之前，对 Phase 2.1 期间扩张的每种类型执行一次 `EVV6-schema-close`。
+这是 Phase 2.1 的质量基线封存，为下一阶段的 enrich 优先级提供数据依据。
 
 - 对每种已关闭类型（含 Mini-Pilot 新类型）各执行一轮 EVV6：
 
@@ -1086,8 +1088,8 @@ PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级�
 - 均分 ≥ 75 且 < 85 → 正常进入 Phase 3 enrich 队列
 - 均分 ≥ 85 → Phase 3 可降低优先级，资源优先分配给低分类型
 
-> EVV6 是 Phase 2 的质量封存点，相当于 BIRTH Phase 9 EVV6 的角色。
-> Phase 2 期间每 10 轮的 EVV5 是「过程检查」，2.1-Z EVV6 是「阶段关闭评审」，两者互补。
+> EVV6 是 Phase 2.1 的质量封存点，相当于 BIRTH Phase 9 EVV6 的角色。
+> Phase 2.1 期间每 10 轮的 EVV5 是「过程检查」，2.1-Z-0 EVV6 是「阶段关闭评审」，两者互补。
 
 - [ ] 每种类型 EVV6 完成后，将均分回填至 state：
   ```python
@@ -1107,11 +1109,12 @@ PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级�
 
 #### 2.1-Z-A 汇总轮次日志与 RFC
 
-从 `logs/gene-express/` 汇总 Phase 2 期间的所有轮次数据：
+从 `logs/gene-express/` 汇总 Phase 2.1 期间的所有轮次数据：
 
 ```bash
-# 统计 Phase 2 期间的轮次日志数量
-ls logs/gene-express/ | grep -E "R(3[2-9]|[4-9][0-9]|[0-9]{3})" | wc -l  # 按实际 R 起始轮调整
+# 统计 Phase 2.1 期间的轮次日志数量（将 N_start 替换为实际起始轮次）
+ls logs/gene-express/ | grep -E "^[0-9]{4}-[0-9]{2}-[0-9]{2}-R[0-9]+" | \
+  awk -F'-R' '{n=$2+0; if(n>=N_start) print}' | wc -l  # N_start = Phase 2.1 实际起始轮
 
 # 统计各类型建页数（从日志 frontmatter 中 gene: NEW1 的条目）
 grep -l "gene: NEW1" logs/gene-express/*.md 2>/dev/null | wc -l
@@ -1120,9 +1123,9 @@ grep -l "gene: NEW1" logs/gene-express/*.md 2>/dev/null | wc -l
 grep -l "gene: RCH2" logs/gene-express/*.md 2>/dev/null | wc -l
 ```
 
-汇总 Phase 2 期间的 RFC：
+汇总 Phase 2.1 期间的 RFC：
 ```bash
-# 列出 Phase 2 期间提交的 RFC（按日期过滤）
+# 列出 Phase 2.1 期间提交的 RFC（按日期过滤）
 ls ref/rfc/ | xargs -I{} head -5 ref/rfc/{} 2>/dev/null | grep -A4 "status:"
 ```
 
@@ -1137,10 +1140,10 @@ grep -h "FAIL\|修复" logs/gene-express/*.md 2>/dev/null | sort | uniq -c | sor
 
 回顾五个层面，判断是否需要提 RFC 或更新文档：
 
-**1. Gene 层**：Phase 2 期间新增或修改了哪些 gene？
+**1. Gene 层**：Phase 2.1 期间新增或修改了哪些 gene？
 
 ```bash
-# 列出 Phase 2 期间新增的 gene 文件（按 git log 过滤）
+# 列出 Phase 2.1 期间新增的 gene 文件（按 git log 过滤）
 git log --since="{{phase2_start_date}}" --name-only --diff-filter=A -- 'local/gene/**' 'ref/spec/**' \
   | grep -E "\.(md|json)$"
 ```
@@ -1182,7 +1185,7 @@ grep -h -i "模板\|schema\|节结构\|新增节\|删除节\|字段" logs/gene-e
 grep -h "新类型\|未知类型\|type.*未知\|建议新增.*type" logs/gene-express/*.md 2>/dev/null
 ```
 
-同时检查 Phase 2 期间 discover 发现的候选中，是否有不属于现有任何 type 的词条（如「基金」「ETF」「指数基金」等若未归类则可能是新 type 信号）：
+同时检查 Phase 2.1 期间 discover 发现的候选中，是否有不属于现有任何 type 的词条（若某类候选词条反复出现但无对应 type，可能是新 type 信号）：
 - 发现 ≥ 3 个同类未归类候选 → 考虑新类型，写入 `logs/butler/type-survey.md`，Phase 3 建立 Mini-Pilot
 - 发现 1–2 个 → 暂归入最近似类型，在候选备注中标记
 
@@ -1191,7 +1194,7 @@ grep -h "新类型\|未知类型\|type.*未知\|建议新增.*type" logs/gene-ex
   import json
   s = json.load(open('local/state/grow_state.json'))
   s['pending_new_types'] = [
-      # 示例：{'type': 'fund', 'candidate_count': 5, 'corpus_check': 'ok'}
+      # 示例：{'type': '{{new_type}}', 'candidate_count': {{N}}, 'corpus_check': 'ok'}
       # 无新类型时留空数组 []
   ]
   json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
@@ -1237,19 +1240,19 @@ butler_round_start: R{{N_start}}
 butler_round_end: R{{N_end}}
 ---
 
-# Phase 2 广度扩张总结
+# Phase 2.1 广度扩张总结
 
 ## 基本统计
 
 | 指标 | 数值 |
 |------|------|
-| Phase 2 总轮次 | {{N}} 轮（R{{start}}–R{{end}}）|
+| Phase 2.1 总轮次 | {{N}} 轮（R{{start}}–R{{end}}）|
 | 新建词条数 | {{N}} 页 |
 | enrich 轮次 | {{N}} 轮（{{N}} 页提质）|
 | discover 轮次 | {{N}} 轮 |
 | wikify 轮次 | {{N}} 轮（覆盖 {{N}} 页）|
-| 提交 RFC（Phase 2 期间）| {{N}} 个 |
-| 词条总数（Phase 2 结束）| {{N}} 页（含 Pilot 61 页）|
+| 提交 RFC（Phase 2.1 期间）| {{N}} 个 |
+| 词条总数（Phase 2.1 结束）| {{N}} 页（含 Pilot {{N_pilot}} 页）|
 | stub% 变化 | {{start%}} → {{end%}} |
 
 ## 类型扩张数据
@@ -1268,9 +1271,9 @@ butler_round_end: R{{N_end}}
 
 | 时间节点 | 词条总数 | stub 数 | stub% |
 |---------|---------|--------|-------|
-| Phase 2 开始（R{{N}}）| {{n}} | {{n}} | {{%}} |
+| Phase 2.1 开始（R{{N}}）| {{n}} | {{n}} | {{%}} |
 | 中期检查（R{{N}}）| {{n}} | {{n}} | {{%}} |
-| Phase 2 结束（R{{N}}）| {{n}} | {{n}} | {{%}} |
+| Phase 2.1 结束（R{{N}}）| {{n}} | {{n}} | {{%}} |
 
 ## EXIT-GATE 高频问题汇总
 
@@ -1280,7 +1283,7 @@ butler_round_end: R{{N_end}}
 |--------|---------|---------|------------|
 | {{E/G 编号}} | {{N}} 次 | {{修复方式}} | ✓/✗ |
 
-**纠错 gene 演化（Phase 2 期间新增）**：
+**纠错 gene 演化（Phase 2.1 期间新增）**：
 
 | gene 文件 | 触发来源 | 归档状态 |
 |----------|---------|---------|
@@ -1288,11 +1291,11 @@ butler_round_end: R{{N_end}}
 
 ## 链接网络成效
 
-| 指标 | Phase 2 开始 | Phase 2 结束 | 变化 |
+| 指标 | Phase 2.1 开始 | Phase 2.1 结束 | 变化 |
 |------|-----------|-----------|------|
-| wikilink 总数 | 195 条 | {{N}} 条 | +{{N}} |
-| 平均每词条链接数 | 3.2 条 | {{N}} 条 | +{{N}} |
-| backlinks 覆盖率 | 0% | {{%}} | +{{%}} |
+| wikilink 总数 | {{N_start}} 条 | {{N_end}} 条 | +{{N}} |
+| 平均每词条链接数 | {{avg_start}} 条 | {{avg_end}} 条 | +{{N}} |
+| backlinks 覆盖率 | {{%_start}} | {{%_end}} | +{{%}} |
 
 ## 模板修订意见（来自日志分析）
 
@@ -1312,7 +1315,7 @@ butler_round_end: R{{N_end}}
 
 > 无新类型候选 → 本节填「Phase 2 discover 未发现新类型，现有 type 体系完整」。
 
-## RFC 清单（Phase 2 期间）
+## RFC 清单（Phase 2.1 期间）
 
 | 编号 | slug | status | 目标文件 | 描述 |
 |------|------|--------|---------|------|
@@ -1335,13 +1338,13 @@ butler_round_end: R{{N_end}}
 
 ## 下一阶段判断
 
-> **规则**：Phase 2 结束后，下一步取决于是否发现了新类型。
+> **规则**：Phase 2.1 结束后，下一步取决于是否发现了新类型。
 
 | 条件 | 下一步 |
 |------|--------|
 | 2.1-Z-B 发现新类型（候选 ≥ 3 条）| **启动 Phase 2.N**（N = 上一轮序号 + 1，从 2.2 开始）|
-| 无新类型，2-X 全部满足 | **进入 Phase 3**（深度提升）|
-| 无新类型，2-X 部分未满足 | **修复后进入 Phase 3** |
+| 无新类型，2.1-X 全部满足 | **进入 Phase 3**（深度提升）|
+| 无新类型，2.1-X 部分未满足 | **修复后进入 Phase 3** |
 
 - [ ] 按判断结论更新 state 的 `grow_phase`：
   ```python
@@ -1364,7 +1367,7 @@ butler_round_end: R{{N_end}}
 
 **Phase 2.N 命名规则与结构**：
 
-> Phase 2 是广度扩张系列。首次扩张为 Phase 2（子节 2.1-A / 2.1-B / … / 2.1-X / 2.1-Z）。
+> Phase 2 是广度扩张系列。首次扩张为 Phase 2.1（子节 2.1-A / 2.1-B / … / 2.1-X / 2.1-Z）。
 > 每发现一批新类型，启动下一个子阶段：Phase 2.2 / Phase 2.3 / …，各自拥有独立的子节编号：
 >
 > ```

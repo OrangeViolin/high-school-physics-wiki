@@ -5,9 +5,9 @@
 > 2. `LAW.md` — 本地法律
 > 3. 本文档 — 启动引导
 
-> **写作原则**：具体 wiki 的 BIRTH.md **做一步写一步**。
-> 未开始的步骤不预写——直到真正启动该 Phase 时，才从本模板复制对应内容并按实际参数填写。
-> 本文档是模板参考，不是执行清单。
+> **使用方式**：本文档是通用执行规范。具体 wiki 建立自己的 `BIRTH.md`，做一步从此处复制对应内容、按实际参数填写，做完打勾；未开始的 Phase 不预先复制。
+>
+> **Phase 实例化反思**：每个 Phase 完成后，wiki agent 须对照本 spec 检查该 Phase 的实例化是否忠实——步骤有无遗漏、参数有无填错、完成条件是否逐项满足。发现偏差应立即补做或提 RFC。
 
 ---
 
@@ -590,7 +590,7 @@ description: One-line description
 >
 > **⚠️ corpus/ 写入授权**：Phase 3 是唯一允许向 `corpus/` 写入内容的阶段。
 > epub 转换产物、校对中间文件、终稿 `doc_final.md` 均存放于 `corpus/raw/<project>/`。
-> Phase 3 完成后，`corpus/` 恢复只读——后续阶段（Phase 4 起）禁止修改语料文件。
+> Phase 3 最后一次提交（3-E）完成后，`corpus/` 进入只读——后续阶段（Phase 4 起）禁止修改语料文件。
 >
 > **提交规则**：3-B / 3-C / 3-E 各自结束时提交一次，**只 `git add corpus/`**。
 > Phase 3 过程中各基因（PRE/LNT 等）产生的其他变更由各基因自行提交，不在这三个节点合并。
@@ -624,7 +624,7 @@ description: One-line description
 
 ### 3-B epub 转换与校验（epub 来源专属，其他来源跳过）
 
-> 仅当用户在 3-A 选择了 epub 作为主语料时执行本节。PDF/已转换 MD 来源直接跳到 3-B。
+> 仅当用户在 3-A 选择了 epub 作为主语料时执行本节。PDF/已转换 MD 来源直接跳到 3-C。
 
 - [ ] **epub → MD 转换**：
   ```bash
@@ -676,7 +676,7 @@ description: One-line description
 > 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
 
-> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIRTH.md 的 4-C 节，
+> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIRTH.md 的 3-C 节，
 > 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
 
 **图像处理（仅 PDF 来源）：**
@@ -699,7 +699,7 @@ description: One-line description
 
 ### 3-D Pre-PN Lint 检查
 
-- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 4-E。
+- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 Phase 4。
 - [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
 - [ ] **LNT12**（[non-latin-ocr]($MEMEX_ROOT/skills/gene/LNT12-non-latin-ocr.md)）—— **条件执行**：扫描 MD 文件中是否存在俄文/希腊文/阿拉伯文等非拉丁字符；有则对照 PDF 图片逐字核验，无则跳过
 - [ ] **`:::` 块语法扫描**（CONSTITUTION §13.2）：扫描页面目录中 `:::` 与块类型名之间缺少空格的情况：
@@ -881,12 +881,12 @@ TOC 页面标准：文件名按语言（`TOC.md` / `目录.md` / `目次.md`）�
 - [ ] `./wiki-daemon.sh restart` 后章节 chip 仍然显示（daemon 重建注册表不应丢失 chapter 字段）
 - [ ] 访问 `#Contents`，确认目录页所有 wikilink 可点击跳转
 - [ ] 确认章节页面正文渲染无乱码
-- [ ] commit `docs/wiki/pages/`、`pages.json`、`pages.lite.json`、`local/config/home.js`、`docs/wiki/images/`
 - [ ] 回填修订历史：运行 `backfill_recent.py --public docs/wiki`
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
   ```
   确认输出显示所有章节页面均有 1 条初始修订记录（`共 N 个页面，N 条修订记录`）。
+- [ ] commit `docs/wiki/pages/`、`pages.json`、`pages.lite.json`、`local/config/home.js`、`docs/wiki/images/` 及修订历史文件
 
 ---
 
@@ -954,7 +954,7 @@ pn-citation 插件正则只接受两种 NNN：
 - [ ] 确认 `LAW.md` 中 NNN 方案与插件格式一致（无 `PRE`/`APP`/`REF`/`IDX` 等非法格式）
 - [ ] 创建 `ref/chapter-order.md`，完整列出所有页面及其 NNN
 - [ ] **将完整表格打印到屏幕**，让用户逐行核对原书目录次序
-- [ ] **等待用户明确确认**次序表与原书一致后，方可进入 4-B
+- [ ] **等待用户明确确认**次序表与原书一致后，方可进入 5-B
 
 
 ### 5-B 更新章节 frontmatter（用户确认后执行）
@@ -1007,18 +1007,18 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 > - PN 格式规范：`$MEMEX_ROOT/ref/spec/data-pn.md`（哪些元素分配 PN、格式示例）
 > - 基因：`$MEMEX_ROOT/skills/gene/PRE7-chapter-pn-assign.md`
 >
-> **Wiki 专属适配**（在 wiki 本地 BIRTH.md 4-E-0 中记录）：
+> **Wiki 专属适配**（在 wiki 本地 BIRTH.md 5-C-0 中记录）：
 > - 本 wiki 有哪些额外跳过元素（超出通用 PRE7 规则的部分）
 > - 本 wiki 使用的 PN 赋号脚本路径
 
-> 流程：**先确认专属规则（4-E-0）→ 跑试验章 → 人工评估 → 有问题提 RFC → 通过后全量推进**。
+> 流程：**先确认专属规则（5-C-0）→ 跑试验章 → 人工评估 → 有问题提 RFC → 通过后全量推进**。
 > 评估环节目前由人完成；待评估标准稳定后可迁移为 agent 自动评估。
 
 #### 5-C-0 Wiki 专属 PN 规则（必须在试验前在本地 BIRTH.md 确认）
 
 - [ ] 确认 `pn_prefix` 已写入所有目标章节（Phase 4-B 完成）
 - [ ] 阅读 `$MEMEX_ROOT/ref/spec/data-pn.md §2`，了解通用跳过规则
-- [ ] 记录本 wiki 的额外跳过元素（如 sidebar 注释、epub 脚注定义、特殊块类型等），写入 wiki 本地 `BIRTH.md` 的 `4-E-0` 节
+- [ ] 记录本 wiki 的额外跳过元素（如 sidebar 注释、epub 脚注定义、特殊块类型等），写入 wiki 本地 `BIRTH.md` 的 `5-C-0` 节
 - [ ] 确认或创建本地 PN 赋号脚本（可从 PRE7 代码示例适配）
 
 #### 5-C-1 试验章（pilot）
@@ -1093,7 +1093,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 ### 5-F PN 检索源构建
 
-**前置条件**：4-G 完成（所有章节 PN 已标注并提交）。
+**前置条件**：5-E 完成（所有章节 PN 已标注并提交）。
 
 **目标**：将所有 chapter/preface 页面的 `[NNN-PPP]` 标注合并为 `data/pn-source.json`。这是全项目唯一的 PN 检索入口，所有需要 PN 换算的脚本均读此文件，包括 `corpus_search.py`。
 
@@ -1262,13 +1262,13 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 
 ## Phase 8 — Butler 准备期
 
-**前置条件**：Phase 7 完成（类型体系和图式模板就绪）。
+**前置条件**：Phase 7 完成（类型体系和图式模板就绪），且 5-F `data/pn-source.json` 已构建。
 
 **目标**：在首次 `/butler` 启动之前，建立 butler 运行所需的全部文件骨架，确保 Step 1 读状态时不因缺文件而报错。
 
 > **自动创建（无需手动）**：`logs/butler/`、`round_counter.txt`、`actions.jsonl`、`wiki/public/pages.lite.json` 均由脚本首次调用时自动生成。
 >
-> **必须手动创建**：`logs/butler/queue.md`、`logs/butler/housekeeping_queue.md`、`logs/butler/quality_rules.md`、`local/butler/chapter-map.md`，以及 `local/config.md` 中的 `CORPUS_PATH` 字段。
+> **必须手动创建**：`local/config/butler.json`、`logs/butler/queue.md`、`logs/butler/housekeeping_queue.md`、`logs/butler/quality_rules.md`、`local/butler/chapter-map.md`，以及 `local/config.md` 中的 `CORPUS_PATH` 字段。
 
 ### 8-A 建立 logs/ 子目录结构
 
@@ -1296,12 +1296,42 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 ## P3 — 发现型（每11轮触发）
 ```
 
+### 8-B2 创建 local/config/butler.json
+
+`build_chapter_map.py` 及 butler 运行时均依赖此文件。在 8-C 之前必须创建。
+
+- [ ] 创建 `local/config/` 目录（若不存在）：
+  ```bash
+  mkdir -p local/config
+  ```
+- [ ] 创建 `local/config/butler.json`，按本 wiki 实际填写：
+  ```json
+  {
+    "corpus_file": "corpus/raw/<book>.md",
+    "chapter_pattern": "^# Chapter \\d+",
+    "preface_pattern": "^# (Preface|Introduction|Foreword)",
+    "preface_nnn": "000",
+    "appendix_pattern": "^# APPENDIX [A-Z]"
+  }
+  ```
+  字段说明：
+  - `corpus_file`：Phase 3-E 生成的语料终稿路径（相对 wiki 根目录）
+  - `chapter_pattern`：正则，匹配正文章节标题行
+  - `preface_pattern`：正则，匹配前言/序章类标题行
+  - `preface_nnn`：前言的 NNN 编号（通常为 `000`）
+  - `appendix_pattern`：正则，匹配附录标题行（无附录可省略）
+
+- [ ] 验证 JSON 格式合法：
+  ```bash
+  python3 -m json.tool local/config/butler.json
+  ```
+
 ### 8-C 配置章节映射表
 
 在 `local/butler/chapter-map.md` 中建立人类可读的 NNN↔章节对应表，供 butler 运行时参考。
 **必须运行生成脚本**，禁止从其他 wiki 复制 chapter-map.md。
 
-前提条件：`local/config/butler.json` 已配置 `corpus_file`、`chapter_pattern`、`preface_pattern`、`preface_nnn`（见 7-D）。
+前提条件：`local/config/butler.json` 已配置（见 8-B2）。
 
 - [ ] 创建 `local/butler/` 目录（若不存在）：
   ```bash

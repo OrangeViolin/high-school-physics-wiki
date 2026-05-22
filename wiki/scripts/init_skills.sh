@@ -20,6 +20,7 @@ SHARED_SKILLS=(
   evolve
   grow
   msg
+  open
   rfc
   serendipity
   why
