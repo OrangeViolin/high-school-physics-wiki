@@ -21,8 +21,8 @@ promoted_from: tongjian LOCAL-pn-reflect
 
 | | SCN28-wanted-discover | SCN29-pn-reflect-discover |
 |---|---|---|
-| 方法 | 字符串匹配（pages.json + 红链统计） | 语义阅读（逐 PN 常识判断） |
-| 发现范围 | 已注册实体的 broken link | 未注册但应建实体 + mislink |
+| 方法 | 字符串匹配（pages.json + 红链统计） | 语义阅读（逐 PN 常识判断，保留原文标注） |
+| 发现范围 | 已注册实体的 broken link | 未标注实体（应建词条）+ 已标注实体（mislink 检查）|
 | 单字名（秦/齐/赵）| ❌ len<2 过滤 | ✅ 自然发现 |
 | 别名/简称消歧 | ❌ 匹配到错误页面 | ✅ 上下文消歧 |
 | 官职名 | ❌ 不在注册表 | ✅ 视为独立实体 |
@@ -46,9 +46,9 @@ promoted_from: tongjian LOCAL-pn-reflect
 | 规则 | 内容 |
 |------|------|
 | **颗粒度** | 严格按 PN（段落编号）逐个处理，禁止跨 PN 合并 |
-| **输入** | 去除现有 wikilink 标记后的纯原文（`[[foo]]` → `foo`） |
+| **输入** | 保留 wikilink 标注的原文（`[[foo]]` 原样保留） |
 | **方法** | 用历史常识/领域知识判断哪些实体值得建链，不依赖 pages.json |
-| **禁止** | 不读 pages.json，不批量/合并 PN，不预判"肯定没页面"而跳过 |
+| **禁止** | 不读 pages.json，不预处理去除 wikilink，不批量/合并 PN，不预判"肯定没页面"而跳过 |
 | **节奏** | 每 PN 处理后至少停顿 5 秒（防止疲劳遗漏，实测效果显著） |
 | **发现范围** | 人物/官职/事件/战役/地点/概念/国家/典籍/太岁纪年术语 |
 
@@ -59,30 +59,31 @@ promoted_from: tongjian LOCAL-pn-reflect
 ### Phase 1 — 读取目标 PN
 
 选取本轮处理的 chapter 页面和 PN 范围：
-```bash
-# 确认目标 chapter 页面和 PN 范围
-cat docs/wiki/pages/<chapter-slug>.md | grep "^## " | head -5
+```python
+import sys; sys.path.insert(0, '$MEMEX_ROOT/wiki/scripts')
+from page_utils import get_pages, find_page_file
+pages_dir = get_pages()
+page_path = find_page_file('<chapter-slug>', pages_dir)
+print(page_path.read_text()[:500])  # 预览确认
 ```
 
-去除现有 wikilink 标记，得到纯文本：
+直接读取原文（**保留 wikilink 标注**，不做任何预处理）：
 ```python
-import re
-text = open('docs/wiki/pages/<chapter-slug>.md').read()
-pure = re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]', r'\1', text)
+text = page_path.read_text()
 ```
 
 ### Phase 2 — 逐 PN 语义反思
 
 对每个 PN 逐段执行：
-1. 阅读纯原文，不参考 pages.json
-2. 识别所有可能值得建链/建页的实体
-3. 对每个候选实体判断：
-   - 是否已有 wikilink（跳过）
+1. 阅读原文（含 `[[wikilink]]` 标注），不参考 pages.json
+2. 对**未标注**的词：识别是否值得建链/建页
+3. 对**已标注**的 `[[X]]`：判断链接指向是否正确（mislink 检查）
+4. 对未标注候选实体，逐一判断：
    - 是否单字名（需消歧，仍可建链）
    - 是否官职名（视为独立实体，非人物）
    - 是否事件/战役（需常识判断重要性）
    - 是否别名（需上下文确认指向）
-4. 停顿 5 秒，再处理下一 PN
+5. 停顿 5 秒，再处理下一 PN
 
 ### Phase 3 — 写入反思日志
 
@@ -104,7 +105,7 @@ pure = re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]', r'\1', text)
 上下文说明、消歧判断依据
 ```
 
-日志追加到 `wiki/logs/gene-express/pn_reflect_discover.md`。
+日志写入 `logs/gene-express/YYYY-MM-DD-R<N>-SCN29-<chapter-slug>.md`（每轮一个文件，路径由 `get_logs()` 获取）。
 
 ### Phase 4 — Batch 汇总（可选）
 
