@@ -56,22 +56,14 @@ Plug in any text corpus. Follow the BIRTH setup guide. Run `/butler`. The wiki b
 
 ### memex as an Evolutionary System
 
-Memex is not a static framework — it is a **living genome** that evolves across wikis.
+Memex is a **living genome**. Each derived wiki is an individual instantiated from it. The evolutionary mechanisms:
 
-| Biology | memex |
-|---------|-------|
-| **Genome** | memex — the complete genetic blueprint shared by all wikis |
-| **Chromosome** | a plugin or core module — one functional unit of the genome |
-| **Gene** | a GENE skill file — the encoded instruction within a chromosome |
-| **Birth** | BIRTH — instantiating a new wiki from the genome |
-| **Growth** | GROW — the wiki developing and filling in after birth |
-| **RFC** | Refine Fitness of Chromosome — a proposed chromosomal change |
+- **Natural selection** — page usability exposes fitness defects in the genome
+- **Variation** — a wiki proposes an RFC (*Refine Fitness of Chromosome*): a targeted fix to a specific plugin or module
+- **Artificial selection** — ADM evaluates the RFC (scored on problem validity, root cause accuracy, solution correctness, impact, risk) and decides whether to fix it into the genome
+- **Inheritance** — BIRTH passes the updated genome to new wikis; `/evolve` propagates it to existing ones
 
-The evolutionary loop:
-
-> A wiki discovers a fitness defect → proposes an RFC (chromosomal refinement) → if accepted, the change is expressed back into the memex genome → all future wikis inherit the improved chromosome.
-
-RFC-investor-0025 is a concrete example: investor wiki identified that `page-footer` injected entity-tags into `<footer>` (low fitness), proposed the RFC, ADM fixed it in memex — and now every wiki benefits.
+Every wiki is an active contributor to the genome's evolution, not a passive consumer. See `ref/summary/进化系统.md` for the full mechanism description.
 
 ---
 
