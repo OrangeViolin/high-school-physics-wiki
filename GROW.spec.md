@@ -349,7 +349,7 @@ Phase 0 完成的标志：
   grep -E "^###|估算数量" logs/butler/type-survey.md 2>/dev/null
   ```
   对照 `local/template/`，列出：新类型 = {{type-A, type-B, …}}。
-  新类型在 Phase 2-A 开始时优先建立 Mini-Pilot（2–3 页 + 1 轮 EVV5）。
+  新类型在 Phase 2.1-A 开始时优先建立 Mini-Pilot（2–3 页 + 1 轮 EVV5）。
 
 ---
 
@@ -389,7 +389,7 @@ Phase 0 完成的标志：
 
 若 1-B 发现 type-survey 中存在未 Pilot 的类型（event / index / place 等）：
 
-- [ ] 对每个新类型，在 Phase 2-A 开始时执行 **Mini-Pilot**（不阻塞 Phase 1 验收）：
+- [ ] 对每个新类型，在 Phase 2.1-A 开始时执行 **Mini-Pilot**（不阻塞 Phase 1 验收）：
   1. 参考现有最相似类型的模板，起草新类型 `{type}-schema.md`
   2. 建 2–3 个代表性词条（手选语料最丰富的候选）
   3. 执行 1 轮 EVV5（schema 反思）
@@ -397,7 +397,7 @@ Phase 0 完成的标志：
   5. 若均分 ≥ 75 → 模板可用，可进入 Phase 2 批量建设
   6. 若均分 < 75 → 分析根因（通常是语料稀薄），决定是否纳入 Phase 2
 
-- [ ] 记录新类型 Mini-Pilot 计划（写入 wiki 的 GROW.md Phase 2-A 节）：
+- [ ] 记录新类型 Mini-Pilot 计划（写入 wiki 的 GROW.md Phase 2.1-A 节）：
   - 新类型：{{type-A}}，计划建 {{n}} 页，计划 EVV5 轮次
   - 语料来源：{{corpus_search 关键词}}
 
@@ -429,11 +429,11 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 - [ ] `local/memory/boot_summary.md` 或 GROW.md 中记录了各类型 EVV 均分基线
 - [ ] 所有 Pilot 遗留的批量错误模式已分类（已归档 gene / 已记录待处理 / 已确认可接受）
 - [ ] `grow_baseline.md` 已填写 Phase 1 完成状态（通常在 Phase 0 已完成）
-- [ ] 新类型（如有）的 Mini-Pilot 计划已写入 GROW.md Phase 2-A
+- [ ] 新类型（如有）的 Mini-Pilot 计划已写入 GROW.md Phase 2.1-A
 
 > **关键判断**：若某类型语料本身稀薄（Pilot 后候选池已基本见底），
 > 无需强行凑够页数；在 1-A 确认均分 ≥ 75 且模板稳定后即可视为该类型种子层完成，
-> 直接进入 Phase 2 扩张其他类型。候选耗尽的判断规则在 Phase 2-B 中定义。
+> 直接进入 Phase 2 扩张其他类型。候选耗尽的判断规则在 Phase 2.1-B 中定义。
 
 ---
 
@@ -442,7 +442,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 ---
 
-## Phase 2：广度扩张（Expansion，R~50–500）
+## Phase 2：广度扩张（Phase 2.1 起）（Expansion，R~50–500）
 
 > **目标**：按类型顺序逐一扩张，每种类型的主要候选耗尽后再推进下一种，
 > 最终 stub% < 20%，主要类型覆盖率 > 60%。
@@ -452,11 +452,11 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 ---
 
-### 2-0 基本配置（Phase 2 开始前一次性执行）
+### 2.1-0 基本配置（Phase 2 开始前一次性执行）
 
 在进入批量建设前，与用户确认每轮工作量上限，写入 `local/config/butler.json`。
 
-#### 2-0-A 展示常用任务 WU 参考表
+#### 2.1-0-A 展示常用任务 WU 参考表
 
 向用户打印以下参考值（来源：`$MEMEX_ROOT/skills/SKILL_W2_Butler基因表达.md §WU计费概览`）：
 
@@ -480,7 +480,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 | 发现轮 | discover + 队列整理 | ~50–80 |
 | wikify 轮 | 10 页 wikilink pass | ~200–300 |
 
-#### 2-0-B 与用户确认 WU quota
+#### 2.1-0-B 与用户确认 WU quota
 
 询问用户：
 
@@ -499,7 +499,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 用户确认后，记录：`wu_quota_per_round = {{N}}`
 
-#### 2-0-C 写入 butler.json
+#### 2.1-0-C 写入 butler.json
 
 在现有 `local/config/butler.json` 中追加 `wu_quota_per_round` 字段：
 
@@ -526,7 +526,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 ---
 
-### 2-A 新类型 Mini-Pilot（如有）
+### 2.1-A 新类型 Mini-Pilot（如有）
 
 若 Phase 1 发现了尚无模板的新类型（type-survey 中有但未 Pilot）：
 
@@ -535,15 +535,15 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 - [ ] 参考最相近类型的 `*-schema.md`，起草 `local/template/{type}-schema.md`
 - [ ] 手选 2–3 个语料最丰富的候选，建页至 standard（走完整写作流程）
 - [ ] 执行 EVV5：扫描这 2–3 页，识别系统性问题，更新模板
-- [ ] 均分 ≥ 75 → 模板可用，**将该类型加入 2-B 串行扩张队列，后续建页全部走 2-B 标准流程**
+- [ ] 均分 ≥ 75 → 模板可用，**将该类型加入 2.1-B 串行扩张队列，后续建页全部走 2.1-B 标准流程**
 - [ ] 均分 < 75 → 分析根因后决定是否继续（接受 stub 档 / 暂不纳入 Phase 2 / 补语料后重测）
 
-> Mini-Pilot 同样须执行每轮 EXIT-GATE（见 §2-C），并写入日志（见 §2-D）。
-> Mini-Pilot 的 2–3 页计入 2-B 的建页总数，无需另行统计。
+> Mini-Pilot 同样须执行每轮 EXIT-GATE（见 §2.1-C），并写入日志（见 §2.1-D）。
+> Mini-Pilot 的 2–3 页计入 2.1-B 的建页总数，无需另行统计。
 
 ---
 
-### 2-B 类型扩张顺序
+### 2.1-B 类型扩张顺序
 
 类型扩张采用**串行模式**：一种类型的主要候选耗尽后，再开始下一种。不同类型不混合建页。
 
@@ -567,12 +567,22 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 > - **触发条件 A**：当前类型队列有效候选 < 10 条（近三轮建页速率下此数量约够 5 轮）
 > - **触发条件 B**：每完成 10 轮建页轮次（定期刷新），不论候选是否充足
 >
-> discover 轮次同样须写日志（格式同 2-D），EXIT-GATE 只需执行 G4（记录完整性），
+> discover 轮次同样须写日志（格式同 2.1-D），EXIT-GATE 只需执行 G4（记录完整性），
 > 跳过 G1/G2/G3/G5（本轮无新建/修改页）。
+
+**EVV5 周期检查节奏**：每完成 10 轮建页轮次，安排一次 EVV5（`EVV5-schema-reflect`，约 80 WU）。
+
+> - 对当前正在扩张的类型执行：扫描该类型全部已建页面，反思模板是否需要调整
+> - EXIT-GATE：仅执行 G4（记录完整性），跳过 G1/G2/G3/G5（本轮无新建/修改页）
+> - **若发现结构性问题**（某节约束不清、字段普遍缺失等）→ 更新 `local/template/{type}-schema.md`，对存量页执行 backfill，写 RFC
+> - **若无结构变动** → 日志记录「模板稳定，无需更新」，继续建页节奏
+> - EVV5 轮次写日志（格式同 2.1-D，`gene: EVV5`，`type: 当前类型`）
+>
+> EVV5 与 discover 可合并为同一轮（约 110–130 WU），避免两个轻量轮占据两个日志。
 
 ---
 
-### 2-C 每轮 EXIT-GATE（必做，不可跳过）
+### 2.1-C 每轮 EXIT-GATE（必做，不可跳过）
 
 每轮建页完成后、写日志和 commit 之前，按以下顺序执行五道检查门。
 **G1 失败立即回滚，不继续后续检查。任一门未通过，当轮阻塞，修复后才能开启下一轮。**
@@ -674,7 +684,7 @@ print(f'stub%: {stub_pct:.1f}%  ({q.get(\"stub\",0)}/{len(entries)})')
 
 ---
 
-### 2-D 每轮日志（必做，与 BIRTH Pilot 格式一致）
+### 2.1-D 每轮日志（必做，与 BIRTH Pilot 格式一致）
 
 每轮完成 EXIT-GATE 后，写入 `logs/gene-express/` 一个日志文件。
 
@@ -743,7 +753,7 @@ result: accept / reject / defer
 
 ---
 
-### 2-E 类型完成后 Wikify
+### 2.1-E 类型完成后 Wikify
 
 每种类型的候选耗尽（扩张关闭）后，**立即执行一次该类型的 wikify pass**，不积压到最后。
 
@@ -765,7 +775,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/scan_broken_links.py" \
 python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats
 git add wiki/public/backlinks.json
 
-# 4. 写入日志（格式同 2-D）
+# 4. 写入日志（格式同 2.1-D）
 ```
 
 > ⚠️ wikify **必须跳过标题行**（`^#{1,6}\s` 开头的行原样保留），否则会产生 `## [[...]]` 违规（RFC-investor-0018，Phase 9-C 曾手工修复 17 处）。
@@ -773,7 +783,7 @@ git add wiki/public/backlinks.json
 
 ---
 
-### 2-X 退出条件
+### 2.1-X 退出条件
 
 以下全部满足，Phase 2 完成，进入 Phase 3：
 
@@ -790,3 +800,332 @@ git add wiki/public/backlinks.json
 > 当连续 3 轮 discover 全类型新候选合计 < 5 条时，
 > 不等候选彻底归零，立即关闭 Phase 2，进入 Phase 3。
 > tongjian 在 R8000 才转深度提升，stub 积压成巨额维护债务；提前转比强行铺面代价小得多。
+
+---
+
+### 2.1-Z Phase 2 总结报告
+
+> 类比 BIRTH Phase 10（boot_summary），在 2-X 验收通过后立即执行。
+> **产出文件**：`local/memory/grow_phase2_summary.md`
+> 此文件是 Phase 3 启动的前置依据，butler `/grow` skill 读取它确认广度扩张已结案。
+
+---
+
+#### 2.1-Z-PHQ Phase 级综合质检（分析开始前必须完成）
+
+> 执行 Phase 级综合质检：`$MEMEX_ROOT/ref/spec/workflow-phase-quality-check.md`
+> 产出：`logs/phase-quality-check/{YYYY-MM-DD}-phase2-phq.md`
+
+PHQ-A FAIL（注册不一致）→ 先修复，再继续后续步骤。
+PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级记录后可继续。
+
+---
+
+#### 2.1-Z-0 EVV6 全库评审（Phase 2 关闭前唯一一次）
+
+在汇总日志和写总结之前，对 Phase 2 期间扩张的每种类型执行一次 `EVV6-schema-close`。
+这是 Phase 2 的质量基线封存，为 Phase 3 的 enrich 优先级提供数据依据。
+
+- 对每种已关闭类型（含 Mini-Pilot 新类型）各执行一轮 EVV6：
+
+  ```
+  EVV6-schema-close → type: {{type}}
+  输入：该类型全部页面
+  输出：综合质量均分（0–100）+ 主要扣分模式（1–3 条）
+  ```
+
+- 每种类型写独立日志（`gene: EVV6`，`type: {{type}}`），EXIT-GATE 只需 G4
+- 记录结果：
+
+  | 类型 | EVV6 均分 | 主要扣分模式 | Phase 3 优先级 |
+  |------|---------|-----------|-------------|
+  | {{type}} | {{score}} | {{模式描述}} | 高（< 75）/ 中（75–85）/ 低（> 85）|
+
+- 均分 < 75 → 该类型列为 Phase 3 最高 enrich 优先级，Phase 3 开始前先批量 enrich 至 75+
+- 均分 ≥ 75 且 < 85 → 正常进入 Phase 3 enrich 队列
+- 均分 ≥ 85 → Phase 3 可降低优先级，资源优先分配给低分类型
+
+> EVV6 是 Phase 2 的质量封存点，相当于 BIRTH Phase 9 EVV6 的角色。
+> Phase 2 期间每 10 轮的 EVV5 是「过程检查」，2.1-Z EVV6 是「阶段关闭评审」，两者互补。
+
+---
+
+#### 2.1-Z-A 汇总轮次日志与 RFC
+
+从 `logs/gene-express/` 汇总 Phase 2 期间的所有轮次数据：
+
+```bash
+# 统计 Phase 2 期间的轮次日志数量
+ls logs/gene-express/ | grep -E "R(3[2-9]|[4-9][0-9]|[0-9]{3})" | wc -l  # 按实际 R 起始轮调整
+
+# 统计各类型建页数（从日志 frontmatter 中 gene: NEW1 的条目）
+grep -l "gene: NEW1" logs/gene-express/*.md 2>/dev/null | wc -l
+
+# 统计 enrich 轮次
+grep -l "gene: RCH2" logs/gene-express/*.md 2>/dev/null | wc -l
+```
+
+汇总 Phase 2 期间的 RFC：
+```bash
+# 列出 Phase 2 期间提交的 RFC（按日期过滤）
+ls ref/rfc/ | xargs -I{} head -5 ref/rfc/{} 2>/dev/null | grep -A4 "status:"
+```
+
+提取每轮日志中 EXIT-GATE 发现的问题（跨轮统计高频错误类型）：
+```bash
+grep -h "FAIL\|修复" logs/gene-express/*.md 2>/dev/null | sort | uniq -c | sort -rn | head -20
+```
+
+---
+
+#### 2.1-Z-B Phase 2 过程复盘
+
+回顾五个层面，判断是否需要提 RFC 或更新文档：
+
+**1. Gene 层**：Phase 2 期间新增或修改了哪些 gene？
+
+```bash
+# 列出 Phase 2 期间新增的 gene 文件（按 git log 过滤）
+git log --since="{{phase2_start_date}}" --name-only --diff-filter=A -- 'local/gene/**' 'ref/spec/**' \
+  | grep -E "\.(md|json)$"
+```
+
+对每个新增 gene：确认触发来源（哪轮 EXIT-GATE）、覆盖的错误模式、是否已在 W4 门控中注册。
+
+---
+
+**2. 流程层**：EXIT-GATE 高频 FAIL 分析
+
+从 2.1-Z-A 的汇总结果中，找出触发次数 ≥ 3 的检查项，逐一回答：
+- 该项频繁 FAIL 的根本原因是什么？（写作习惯？模板约束不够清晰？）
+- 现有 gene 是否足够覆盖这个错误？还是需要新增或加强？
+
+---
+
+**3. 模板层**：各类型 schema 是否需要修订？
+
+从所有 Phase 2 轮次日志中提取模板相关的反馈：
+```bash
+# 搜索日志中出现"模板""schema""结构""节"相关讨论
+grep -h -i "模板\|schema\|节结构\|新增节\|删除节\|字段" logs/gene-express/*.md 2>/dev/null \
+  | grep -v "^|" | sort -u
+```
+
+对每种类型逐一判断：
+- 有无词条反复在同一节扣分（说明该节约束描述不清）
+- 有无词条因某节「可选」但实际上每个 standard 词条都有（说明应改为「建议」甚至「必选」）
+- 有无词条某节内容持续偏薄（说明模板的写作示例或字数下限不够指导）
+
+结论之一的格式：`{{type}}-schema.md：{{建议改动}} → 是否提 RFC`
+
+---
+
+**4. 新类型发现**：Phase 2 discover 轮次中有无新类型候选？
+
+```bash
+# 从 discover 轮次日志中提取「新类型」相关记录
+grep -h "新类型\|未知类型\|type.*未知\|建议新增.*type" logs/gene-express/*.md 2>/dev/null
+```
+
+同时检查 Phase 2 期间 discover 发现的候选中，是否有不属于现有任何 type 的词条（如「基金」「ETF」「指数基金」等若未归类则可能是新 type 信号）：
+- 发现 ≥ 3 个同类未归类候选 → 考虑新类型，写入 `logs/butler/type-survey.md`，Phase 3 建立 Mini-Pilot
+- 发现 1–2 个 → 暂归入最近似类型，在候选备注中标记
+
+---
+
+**5. 规范层**：`GROW.spec.md` 有无歧义或缺失？
+
+执行 Phase 2 过程中遇到的规范不明确之处（如 discover 节奏边界、stub% 控制阈值合理性、wikify 时机判断），
+整理后判断是否需要提 RFC 更新 spec。
+
+---
+
+#### 2.1-Z-C 提交复盘 RFC（按需）
+
+基于 2.1-Z-B 五层分析，汇总需要提 RFC 的变更：
+
+| 变更来源 | 目标文件 | 变更描述 | 优先级 |
+|---------|---------|---------|--------|
+| 模板层 | `local/template/{{type}}-schema.md` | {{改动描述}} | 高/中/低 |
+| Gene 层 | `local/gene/{{gene-id}}.md` | {{改动描述}} | 高/中/低 |
+| 规范层 | `$MEMEX_ROOT/GROW.spec.md` | {{改动描述}} | 高/中/低 |
+| 新类型 | `logs/butler/type-survey.md` | {{新类型名称及候选数}} | 中/低 |
+
+- 高优先级：Phase 3 启动前必须处理（阻塞正确执行）
+- 中优先级：Phase 3 期间处理（影响质量但不阻塞）
+- 低优先级：写入 housekeeping 队列，不阻塞 Phase 3
+
+对每个高/中优先级变更，用 `/rfc` 提交并记录 issue URL。
+
+---
+
+#### 2.1-Z-D 写入总结文档
+
+将以下内容写入 `local/memory/grow_phase2_summary.md`：
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase2_completed: {{YYYY-MM-DD}}
+butler_round_start: R{{N_start}}
+butler_round_end: R{{N_end}}
+---
+
+# Phase 2 广度扩张总结
+
+## 基本统计
+
+| 指标 | 数值 |
+|------|------|
+| Phase 2 总轮次 | {{N}} 轮（R{{start}}–R{{end}}）|
+| 新建词条数 | {{N}} 页 |
+| enrich 轮次 | {{N}} 轮（{{N}} 页提质）|
+| discover 轮次 | {{N}} 轮 |
+| wikify 轮次 | {{N}} 轮（覆盖 {{N}} 页）|
+| 提交 RFC（Phase 2 期间）| {{N}} 个 |
+| 词条总数（Phase 2 结束）| {{N}} 页（含 Pilot 61 页）|
+| stub% 变化 | {{start%}} → {{end%}} |
+
+## 类型扩张数据
+
+| 类型 | 起始页数 | 新建页数 | 结束页数 | enrich 页 | wikify 状态 | 关闭日期 |
+|------|---------|---------|---------|----------|-----------|---------|
+| {{type}} | {{n}} | {{n}} | {{n}} | {{n}} | ✓/✗ | {{date}} |
+
+## EVV6 全库评审结果（Phase 2 关闭评审）
+
+| 类型 | 页数 | EVV6 均分 | 主要扣分模式 | Phase 3 优先级 |
+|------|------|---------|-----------|-------------|
+| {{type}} | {{n}} | {{score}} | {{模式}} | 高/中/低 |
+
+## 质量演化（stub% 趋势）
+
+| 时间节点 | 词条总数 | stub 数 | stub% |
+|---------|---------|--------|-------|
+| Phase 2 开始（R{{N}}）| {{n}} | {{n}} | {{%}} |
+| 中期检查（R{{N}}）| {{n}} | {{n}} | {{%}} |
+| Phase 2 结束（R{{N}}）| {{n}} | {{n}} | {{%}} |
+
+## EXIT-GATE 高频问题汇总
+
+> 跨 Phase 2 所有轮次，哪些检查项最常 FAIL，说明写作流程中的系统性弱点。
+
+| 检查项 | 触发次数 | 处置模式 | 是否新增 gene |
+|--------|---------|---------|------------|
+| {{E/G 编号}} | {{N}} 次 | {{修复方式}} | ✓/✗ |
+
+**纠错 gene 演化（Phase 2 期间新增）**：
+
+| gene 文件 | 触发来源 | 归档状态 |
+|----------|---------|---------|
+| {{gene-id}} | {{错误模式}} | ✓ 已归档 |
+
+## 链接网络成效
+
+| 指标 | Phase 2 开始 | Phase 2 结束 | 变化 |
+|------|-----------|-----------|------|
+| wikilink 总数 | 195 条 | {{N}} 条 | +{{N}} |
+| 平均每词条链接数 | 3.2 条 | {{N}} 条 | +{{N}} |
+| backlinks 覆盖率 | 0% | {{%}} | +{{%}} |
+
+## 模板修订意见（来自日志分析）
+
+> 对每种类型的 schema 文件，记录 Phase 2 实践中发现的改进点。
+
+| 类型 | schema 文件 | 问题描述 | 建议改动 | 优先级 | RFC 编号 |
+|------|-----------|---------|---------|--------|---------|
+| {{type}} | `{{type}}-schema.md` | {{频繁扣分的节/字段}} | {{具体改动}} | 高/中/低 | {{RFC-N 或 —}} |
+
+## 新类型发现（Phase 2 discover 产出）
+
+> discover 轮次中发现的、不属于现有 type 的候选词条归纳。
+
+| 候选词条群 | 建议新 type 名 | 候选数 | 语料充足性 | 处理决策 |
+|----------|-------------|--------|---------|---------|
+| {{词条1/词条2/词条3}} | {{type-name}} | {{N}} | ✓/△/✗ | Phase 3 Mini-Pilot / 暂归入 {{existing-type}} / 搁置 |
+
+> 无新类型候选 → 本节填「Phase 2 discover 未发现新类型，现有 type 体系完整」。
+
+## RFC 清单（Phase 2 期间）
+
+| 编号 | slug | status | 目标文件 | 描述 |
+|------|------|--------|---------|------|
+| {{RFC-N}} | {{slug}} | proposed/implemented | {{file}} | {{一句话}} |
+
+## 对 Phase 3 的启示
+
+**质量偏低词条**（优先 enrich 目标）：
+- {{slug}}（{{原因：语料薄/引文少/节不完整}}）
+
+**类型间质量差异**：
+- {{type1}} 词条整体偏弱，原因：{{}}
+- {{type2}} 词条质量稳定，Phase 3 可降低优先级
+
+**高频 EXIT-GATE 问题的根因**：
+- {{问题}} → Phase 3 开始前先修复存量，再制定预防 gene
+
+**butler 建页建议（对 Phase 3）**：
+- {{1–3 条最有价值的操作建议，来自 Phase 2 实践}}
+
+## 下一阶段判断
+
+> **规则**：Phase 2 结束后，下一步取决于是否发现了新类型。
+
+| 条件 | 下一步 |
+|------|--------|
+| 2.1-Z-B 发现新类型（候选 ≥ 3 条）| **启动 Phase 2.N**（N = 上一轮序号 + 1，从 2.2 开始）|
+| 无新类型，2-X 全部满足 | **进入 Phase 3**（深度提升）|
+| 无新类型，2-X 部分未满足 | **修复后进入 Phase 3** |
+
+**Phase 2.N 命名规则与结构**：
+
+> Phase 2 是广度扩张系列。首次扩张为 Phase 2（子节 2.1-A / 2.1-B / … / 2.1-X / 2.1-Z）。
+> 每发现一批新类型，启动下一个子阶段：Phase 2.2 / Phase 2.3 / …，各自拥有独立的子节编号：
+>
+> ```
+> Phase 2.2：
+>   2.2-A  新类型 Mini-Pilot
+>   2.2-B  扩张顺序
+>   2.2-C  每轮 EXIT-GATE
+>   2.2-D  每轮日志
+>   2.2-E  类型完成后 Wikify
+>   2.2-X  退出条件
+>   2.2-Z  总结报告（PHQ + EVV6 + 汇总 + 分析）
+>         └ 2.2-Z 的「下一阶段判断」：
+>             有新类型 → Phase 2.3
+>             无新类型 → Phase 3
+> ```
+>
+> 所有 Phase 2.N 复用 Phase 2 的所有规范（2-C EXIT-GATE、2-D 日志格式、2-E Wikify、PHQ workflow），
+> 子节编号只是加了版本前缀，执行逻辑完全相同。
+> GROW.md 中为每个 Phase 2.N 新增独立章节，参数速查表的「当前阶段」字段同步更新。
+
+**结论**：{{进入 Phase 3 / 发现新类型 N 种，启动 Phase 2.2（新类型：{{type-list}}）}}
+```
+
+- [ ] 写入完成，提交：
+  ```bash
+  git add local/memory/grow_phase2_summary.md
+  bash wiki/scripts/skill_commit.sh "docs: GROW Phase 2 总结报告完成"
+  ```
+
+---
+
+### 2.1-Z-X 验收标准
+
+- [ ] PHQ 日志存在（`logs/phase-quality-check/{date}-phase2-phq.md`），高优先级问题已修复
+- [ ] 所有类型均有 EVV6 均分记录（2-Z-0 完成）
+- [ ] `local/memory/grow_phase2_summary.md` 存在且无 `{{占位符}}`
+- [ ] 所有类型在文件中均标记「已关闭」且有关闭日期
+- [ ] EXIT-GATE 高频问题已分析根因（非简单列举）
+- [ ] 各类型 schema 修订意见已填写（无需修改则明确注明「无」）
+- [ ] 新类型发现已填写（无发现则明确注明「无」）
+- [ ] 高/中优先级 RFC 均已提交或记录到 housekeeping
+- [ ] 下一阶段判断结论明确（进入 Phase 3 / 启动 Phase 2.2）
+- [ ] `local/config/butler.json` 中 `grow_phase` 已按判断结论更新
+
+> **2.1-Z 完成后**：凭总结报告的「下一阶段判断」结论：
+> - 无新类型 → 正式启动 Phase 3，`butler.json` 中 `grow_phase` 更新为 `3`
+> - 发现新类型 → 启动 Phase 2.2，GROW.md 新增 Phase 2.2 章节，`grow_phase` 保持 `2`
+>
+> 每个 Phase 2.N 完成后重复此判断，直到无新类型为止，再进入 Phase 3。
