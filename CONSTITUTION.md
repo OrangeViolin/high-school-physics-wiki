@@ -284,6 +284,12 @@ born: YYYY-MM-DD
 > 本基因已升格为 memex 通用基因，见 `skills/gene/<id>.md`。
 ```
 
+**已升格的 memex 通用 gene（按升格时间）**：
+
+| Gene ID | 升格来源 | 说明 | RFC |
+|---------|---------|------|-----|
+| `SCN29-pn-reflect-discover` | tongjian | PN 颗粒度语义反思发现，覆盖单字名/官职名/别名等机械匹配盲区 | RFC-tongjian-0005 |
+
 ---
 
 **▌ Part B — 安全铁律**
