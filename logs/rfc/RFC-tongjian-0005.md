@@ -24,3 +24,27 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/126
 
 ---
+
+## ADM2 实施（2026-05-22）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 新建 PN 反思 gene 规范文件 | ✅ | `skills/gene/SCN29-pn-reflect-discover.md`（RFC 提议 SKILL_W11，按 SCN 前缀规范纠正） |
+| 2 | CONSTITUTION.md gene 规范新增 | ✅ | §3.3 追加"已升格 memex 通用 gene"表 |
+| 3 | butler 规范新增 pn-reflect 行动类型及 WU 成本 | ✅ | SKILL_W2 WU 成本表新增 SCN29 50 WU/PN |
+
+**Commits**:
+- `868c9c923fe7840e67e38ccfe33167338a7064d3`: implement RFC-tongjian-0005: PN 颗粒度反思发现 gene 标准化（SCN29）
+
+---
+
+## ADM3 Review（2026-05-22）
+
+**结论**: faithful（含规范纠正：SKILL_W11 → skills/gene/SCN29，SKILL_W 系列为 butler 框架文件，gene 定义应在 skills/gene/ 目录）
+**差异说明**: 路径纠正有据，按项目规范落地
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
+
+---
