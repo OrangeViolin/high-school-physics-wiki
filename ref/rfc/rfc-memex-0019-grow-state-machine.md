@@ -1,6 +1,6 @@
 # RFC-memex-0019: GROW Phase 2 显式状态机（grow_state.json）
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-22
 - **Issue**: https://github.com/baojie/memex/issues/125
 - **Source wiki**: memex
@@ -410,3 +410,12 @@ bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
 在下一个进入 Phase 2 的 wiki（尚未启动 Phase 2）上先试点，跑 20–30 轮验证字段设计，
 再回填已在 Phase 2 中的 wiki（如 investor，需从 pages.json 重建 closed_types）。
 investor 可在 Phase 2.1-Z 执行时一并建立 state 文件，用历史轮次数据反向填充。
+
+---
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-22
+**Commits**:
+- baojie/memex@f1ea843d8dd98cd726bfd6a83167958e1c85cc61: implement RFC-memex-0019: GROW Phase 2 显式状态机（grow_state.json）
