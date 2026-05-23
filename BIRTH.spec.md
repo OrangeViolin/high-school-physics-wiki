@@ -15,13 +15,12 @@
 
 ### 0-0 Bootstrap（第一步，无依赖）
 
-> ⚠️ **必须最先执行**：共享 skill（包括 `/boot`）在此步骤链接后才可用。新 wiki 目录中无任何 skill 时，先在 memex 目录下手动运行此命令，或由用户在 shell 中直接执行：
-
-- [ ] **链接共享 skills**：
-  ```bash
-  bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh" .
-  ```
-  完成后，`/boot`、`/butler`、`/commit` 等 skill 在此 wiki 工作区即可使用。
+> ℹ️ **共享 skills 已全局生效**：`init_skills.sh` 将 memex skills 链接到 `~/.claude/skills/`，对所有项目自动可见，无需 per-wiki 配置。
+> 若在新机器上首次使用，或 memex 新增了 skill，运行一次：
+> ```bash
+> bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh"
+> ```
+> 此后新建任何 wiki 实例无需再执行此步骤。`/boot`、`/butler`、`/commit` 等 skill 自动可用。
 
 ---
 

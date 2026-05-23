@@ -1,32 +1,12 @@
 #!/usr/bin/env bash
-# 为 wiki 实例创建共享 skill symlink，统一指向 ~/memex/.claude/skills/
-# 用法：bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh" [WIKI_ROOT]
-# WIKI_ROOT 默认为当前目录
+# 将 memex 共享 skills 链接到 ~/.claude/skills/（全局生效，无需 per-wiki 配置）
+# 用法：bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh"
+# 每台机器只需运行一次；新增/删除 memex skill 后重新运行即可同步。
 
 set -euo pipefail
 
-WIKI_ROOT="${1:-$(pwd)}"
 MEMEX_SKILLS="$HOME/memex/.claude/skills"
-TARGET_DIR="$WIKI_ROOT/.claude/skills"
-
-SHARED_SKILLS=(
-  boot
-  butler
-  chapter-scan
-  commit
-  comply
-  daily
-  editor
-  enrich
-  evolve
-  grow
-  msg
-  open
-  rfc
-  serendipity
-  why
-  wiki
-)
+TARGET_DIR="$HOME/.claude/skills"
 
 if [ ! -d "$MEMEX_SKILLS" ]; then
   echo "ERROR: $MEMEX_SKILLS 不存在，请确认 ~/memex symlink 已设置" >&2
@@ -35,32 +15,32 @@ fi
 
 mkdir -p "$TARGET_DIR"
 
-for skill in "${SHARED_SKILLS[@]}"; do
-  src="$MEMEX_SKILLS/$skill"
-  dst="$TARGET_DIR/$skill"
+linked=0 updated=0 skipped=0
 
-  if [ ! -e "$src" ]; then
-    echo "SKIP  $skill（memex 中不存在）"
-    continue
-  fi
+for src in "$MEMEX_SKILLS"/*/; do
+  [ -d "$src" ] || continue
+  skill=$(basename "$src")
+  dst="$TARGET_DIR/$skill"
 
   if [ -L "$dst" ]; then
     current=$(readlink "$dst")
     if [ "$current" = "$src" ]; then
-      echo "OK    $skill（已是正确 symlink）"
-      continue
+      echo "OK     $skill"
+      (( skipped++ )) || true
     else
-      echo "UPDATE $skill（$current → $src）"
-      ln -sf "$src" "$dst"
+      ln -sfn "$src" "$dst"
+      echo "UPDATE $skill  ($current → $src)"
+      (( updated++ )) || true
     fi
   elif [ -e "$dst" ]; then
-    echo "WARN  $skill（$dst 是本地文件/目录，跳过覆盖）"
+    echo "WARN   $skill  ($dst 是本地文件/目录，跳过覆盖)"
+    (( skipped++ )) || true
   else
     ln -s "$src" "$dst"
-    echo "LINK  $skill"
+    echo "LINK   $skill"
+    (( linked++ )) || true
   fi
 done
 
 echo ""
-echo "完成。当前 .claude/skills/ 状态："
-ls -la "$TARGET_DIR"
+echo "完成：新建 $linked，更新 $updated，跳过 $skipped"
