@@ -88,6 +88,41 @@ async function boot() {
 }
 
 async function loadPlugins(core) {
+  // bundle 模式：插件已由 memex.min.js 静态打包，直接初始化，跳过网络请求
+  const preloaded = window.__wikiPreloadedPlugins;
+  if (preloaded) {
+    const disabledSet = new Set(wgDisabledPlugins);
+    for (const entry of preloaded.entries) {
+      if (disabledSet.has(entry.id)) {
+        console.debug(`[plugin] ${entry.id} 已在 wgDisabledPlugins 中，跳过`);
+        continue;
+      }
+      const mod = preloaded.modules[entry.entry];
+      if (!mod) continue;
+      const localConfig = await import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}));
+      const p = mod.default;
+      if (!p || typeof p.init !== 'function') {
+        console.warn(`[plugin] ${entry.id} 缺少 default.init`);
+        continue;
+      }
+      try {
+        await p.init(core, localConfig);
+        core.plugins.push({
+          id:          entry.id,
+          name:        entry.name        || entry.id,
+          version:     entry.version     || '?',
+          description: entry.description || '',
+          core:        !!entry.core,
+        });
+        log(`plugin ${entry.id} v${entry.version || '?'} loaded`);
+      } catch (e) {
+        console.error(`[plugin] ${entry.id} init 失败:`, e);
+      }
+    }
+    return;
+  }
+
+  // 动态加载模式（本地开发）
   let manifest;
   try {
     const bust = '?t=' + Date.now();

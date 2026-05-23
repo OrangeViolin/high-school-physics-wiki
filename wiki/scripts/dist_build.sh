@@ -6,7 +6,6 @@
 #
 # 产物 (docs/dist/):
 #   js/memex.min.js         — 核心引擎 bundle（ES Module，@wiki/local/* 和 @wiki/plugins/* 为外部依赖）
-#   js/memex.min.js.map     — Source map
 #   css/memex.min.css       — 样式表
 #   plugins/*/index.js — 所有插件（逐个 minify，不含 README）
 #   plugins.json       — 插件清单
@@ -32,8 +31,7 @@ npx esbuild "$PUBLIC_DIR/js/core.js" \
   --external:'./test/*' \
   --external:vitest \
   --outfile="$DIST_DIR/js/memex.min.js" \
-  --minify \
-  --sourcemap 2>&1
+  --minify 2>&1
 
 echo "→ 构建 css/memex.min.css ..."
 # 先 bundle 到临时文件，计算内容哈希后再写入
