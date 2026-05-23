@@ -75,6 +75,43 @@ _WRITE_PATTERNS: list[tuple[re.Pattern, int, str]] = [
 ]
 
 
+def _validate_gene_naming(file_path: str) -> list[str]:
+    """检查基因文件命名是否符合 CONSTITUTION §3.1。返回警告列表（warn-level，不 block）。
+
+    规则：
+    1. local/gene/ 下的文件名必须匹配 LOCAL-<wiki><NN>-<slug>.md
+    2. LOCAL- 前缀的文件必须位于 local/gene/ 目录下
+    """
+    from pathlib import PurePosixPath
+    warnings = []
+    p = PurePosixPath(file_path.replace("\\", "/"))
+    parts = p.parts
+
+    if p.suffix != ".md":
+        return warnings
+    if "gene" not in parts:
+        return warnings
+
+    filename = p.name
+    in_local_gene = "local" in parts and "gene" in parts and (
+        parts.index("gene") == parts.index("local") + 1
+    )
+    has_local_prefix = filename.startswith("LOCAL-")
+
+    if in_local_gene and not has_local_prefix:
+        warnings.append(
+            f"[gene-naming] local/gene/ 下的文件必须使用 LOCAL-<wiki><NN>- 前缀，"
+            f"当前文件名: {filename}。详见 CONSTITUTION §3.1"
+        )
+    if has_local_prefix and not in_local_gene:
+        warnings.append(
+            f"[gene-naming] LOCAL- 前缀的基因文件必须放在 local/gene/ 目录下，"
+            f"当前路径: {file_path}。详见 CONSTITUTION §3.1"
+        )
+
+    return warnings
+
+
 def _is_external(path: str) -> bool:
     if not path:
         return False
@@ -125,6 +162,15 @@ def main() -> int:
     path = tool_input.get("file_path") or tool_input.get("notebook_path", "")
     if not path:
         return 0
+
+    # 基因命名校验（warn-level，不 block）
+    gene_warnings = _validate_gene_naming(path)
+    if gene_warnings:
+        print(
+            "[restrict_to_project] 基因命名警告（操作未被阻止，请确认后继续）：\n"
+            + "\n".join(f"  {w}" for w in gene_warnings),
+            file=sys.stderr,
+        )
 
     if not _is_external(path):
         return 0
