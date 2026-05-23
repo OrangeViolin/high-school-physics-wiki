@@ -23,3 +23,27 @@
 **规范预检**: OK（编号 PRE21，位置 skills/gene/）
 **安全预检**: OK（只读扫描，不修改文件）
 **GitHub issue**: https://github.com/baojie/memex/issues/130
+
+---
+
+## ADM2 实施（2026-05-23）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建共享基因 PRE21 | ✅ | `skills/gene/PRE21-corpus-final-format-qa.md` |
+| 2 | ggs LOCAL-ggs01 精简为 stub | ✅ | 指向 PRE21，保留 ggs 路径配置说明 |
+
+**Commits**:
+- `9c2f616`: implement RFC-ggs-0004（memex）
+- `1820b8e`: rfc(ggs-0004): LOCAL-ggs01 精简为 stub（ggs）
+
+---
+
+## ADM3 Review（2026-05-23）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
