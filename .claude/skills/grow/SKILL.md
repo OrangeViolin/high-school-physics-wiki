@@ -8,10 +8,55 @@ description: 启动或推进当前 Wiki 的 GROW 增长流程。读取 GROW.md �
 ## 用法
 
 ```
-/grow           → 读取当前阶段，执行下一步
-/grow phase0    → 强制执行 Phase 0（基线摸底）
-/grow status    → 只展示当前状态，不执行任何操作
+/grow                   # 读取当前阶段，执行下一步
+/grow phase0            # 强制执行 Phase 0（基线摸底）
+/grow status            # 只展示当前状态，不执行任何操作
+/grow init phaseN       # 初始化模式：N 为数字（如 /grow init phase2）
 ```
+
+## `init phaseN` 模式
+
+**触发条件**：参数为 `init phaseN`，N 为整数（如 `phase0`、`phase2`）。
+
+执行以下三步，顺序不可调换：
+
+### Step 1 — 补全 Phase 0 至 Phase N-1
+
+读取本地 `GROW.md`，对每个 Phase（0 到 N-1）：
+- 若该 Phase 已有完整实例化内容（非 `> 状态：未开始`），跳过
+- 若该 Phase 仅有占位行，从 `$MEMEX_ROOT/GROW.spec.md` 复制对应 Phase 的规范内容，用本项目已知参数填写具体值，所有 `[ ]` 改为 `[x]`（视为已完成），写入 `GROW.md`
+- 补全时保留本地已有的 `grow_baseline.md` 数据、commit hash、日期等具体记录，不用模板占位符覆盖
+- **Phase 1 特例**：Phase 1 对应 BIRTH Phase 9（种子层），补全时从 `local/memory/boot_summary.md` 提取 Pilot EVV 数据填入，而非生成虚构数据
+
+### Step 2 — 实例化 Phase N
+
+从 `$MEMEX_ROOT/GROW.spec.md` 复制 Phase N 的完整规范内容，写入本地 `GROW.md` 的对应节（替换原有的 `> 状态：未开始`），执行以下替换：
+- 所有 `{{...}}` 占位符用本项目实际参数填写
+- 所有 `[ ]` 保持 `[ ]`（待执行）
+- `WIKI_NAME`、`PORT` 等从 `local/config.md` 读取
+- 章节结构、类型体系从 `LAW.md` 读取
+- 基线指标（页数、质量分布）从 `grow_baseline.md` 读取（若存在）
+
+**Phase 特定初始化**：
+
+| Phase N | 额外初始化动作 |
+|---------|--------------|
+| `phase0` | 无（Phase 0 本身产出 `grow_baseline.md`，执行时生成）|
+| `phase2` | 若 `grow_state.json` 不存在，按 `GROW.spec.md §grow_state.json` 的 schema 初始化骨架文件（`status: pending`，`closed_types: []`，从 `pages.json` 重建当前状态）|
+| `phase3`、`phase4` | 确认 `grow_baseline.md` 存在，否则提示先执行 Phase 0 |
+
+### Step 3 — 合规检查
+
+对刚写入的 Phase N 内容执行合规检查：
+- 检查内容是否忠实于 `GROW.spec.md`（无遗漏步骤、无错误参数）
+- 检查占位符是否全部替换（不得有 `{{...}}` 残留）
+- 检查与本项目 `LAW.md`、`CONSTITUTION.md` 是否一致
+- **Phase 2 专项**：检查 `grow_state.json` schema 是否符合 `GROW.spec.md §grow_state.json`（字段名、类型、必填项）
+- 发现偏差直接在当前对话中修正，不另起 RFC
+
+完成后输出摘要：已补全哪些 Phase、Phase N 实例化了哪些内容、comply 发现了什么（若无问题则写"无发现"）。
+
+---
 
 ## 前置条件
 
