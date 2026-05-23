@@ -20,3 +20,24 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/135
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIRTH Phase 0-D 方案 B/C 完成后新增创建 publish.sh 步骤 | ✅ | 新增 "方案 B/C 完成后" checkbox，含 cat heredoc + chmod +x |
+| 2 | 脚本内容为 exec 包装，透明传参 | ✅ | 原样落地 exec "$(dirname "$0")/wiki/scripts/publish.sh" "$@" |
+| 3 | chmod +x | ✅ | 已包含 |
+| 4 | 纳入版本控制 | ✅ | 0-E 提交步骤追加 git add publish.sh（方案 A 兼容处理） |
+
+**Commits**:
+- `636801a6e50d416f3cef2661baeed21910991633`: implement RFC-memex-0020: BIRTH Phase 0-D 新增根目录 publish.sh 快捷方式
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

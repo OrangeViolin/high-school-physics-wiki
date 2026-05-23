@@ -1,6 +1,6 @@
 # RFC-memex-0020: BIRTH 初始化 publish 脚本时在 wiki 根目录创建 publish.sh 快捷方式
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/135
 - **Source wiki**: memex
@@ -37,3 +37,10 @@ chmod +x "$WIKI_ROOT/publish.sh"
 ```
 
 同时确保该文件被加入 `.gitignore` 或纳入版本控制，视项目策略而定（建议纳入版本控制，方便协作者直接使用）。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-24
+**Commits**:
+- baojie/memex@636801a6e50d416f3cef2661baeed21910991633: implement RFC-memex-0020: BIRTH Phase 0-D 新增根目录 publish.sh 快捷方式
