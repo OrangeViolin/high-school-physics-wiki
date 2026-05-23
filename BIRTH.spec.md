@@ -13,6 +13,18 @@
 
 ## Phase 0：前置决策与基础文件
 
+### 0-0 Bootstrap（第一步，无依赖）
+
+> ⚠️ **必须最先执行**：共享 skill（包括 `/boot`）在此步骤链接后才可用。新 wiki 目录中无任何 skill 时，先在 memex 目录下手动运行此命令，或由用户在 shell 中直接执行：
+
+- [ ] **链接共享 skills**：
+  ```bash
+  bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh" .
+  ```
+  完成后，`/boot`、`/butler`、`/commit` 等 skill 在此 wiki 工作区即可使用。
+
+---
+
 ### 0-A 两个前置决策（其余步骤均依赖）
 
 - [ ] **确认 WIKI_LANG**：询问用户此 Wiki 的默认界面语言（`zh` 中文 / `en` English）
@@ -45,15 +57,8 @@
   - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
-- [ ] 共享 skills 链接（运行脚本自动建立 symlink）：
-  ```bash
-  bash "$MEMEX_ROOT/wiki/scripts/init_skills.sh" .
-  ```
-  脚本将为以下 skill 在 `.claude/skills/` 创建指向 `~/memex/.claude/skills/` 的 symlink：
-  `butler` `chapter-scan` `commit` `daily` `editor` `enrich` `evolve` `msg` `rfc` `serendipity` `why` `wiki` `comply`
-
-  - 已存在且正确的 symlink 跳过（幂等）
-  - 本地已有同名文件/目录时打印警告、不覆盖
+- [ ] 共享 skills 链接（已在 0-0 完成，幂等可重跑）：
+  `boot` `butler` `chapter-scan` `commit` `comply` `daily` `editor` `enrich` `evolve` `grow` `msg` `open` `rfc` `serendipity` `why` `wiki`
 - [ ] docs submodule 初始化
 - [ ] 创建 `local/gene/_context.md`（butler 读取的 wiki 专属执行上下文）：
   - PN 格式与章节范围
