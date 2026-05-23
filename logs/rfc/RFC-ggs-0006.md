@@ -23,3 +23,37 @@
 **规范预检**: OK（IMG11 编号可用）
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/132
+
+---
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| 项 | 内容 | 状态 |
+|----|------|------|
+| 1 | 新增 `skills/gene/IMG11-image-caption-qa.md` | ✅ 完成 |
+| 2 | 更新 `.claude/skills/comply/SKILL.md` 追加 IMG11 节 | ✅ 完成 |
+| 3 | 创建日志 `logs/rfc/RFC-ggs-0006.md` | ✅ 完成 |
+
+**修正**（accept-modified 调整）：
+- RFC 草稿 frontmatter 用 `id:` → 改为 `name:`
+- C2 代码中 `m.group(1)` 未定义 → 改为正确提取 `fig_id`
+- C3 标记为可选，C5/C6 标注为全 wiki 级（不集成单文件 comply）
+
+**commit**: `0071813ff6556043eb4adae146525187e606bc4e`
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**对照 RFC Proposed change 逐项核查**：
+
+| RFC 要求 | 实施 | 结论 |
+|----------|------|------|
+| 建立 IMG11 基因（C1–C6 六类检查） | `skills/gene/IMG11-image-caption-qa.md` 含全部 6 项 | ✅ |
+| 在 /comply 中集成（CHK6 之后）| comply SKILL.md 追加 IMG11 节，条件：wiki 页面且含 ::: image | ✅ |
+| 修正代码 bug + frontmatter | `name:` 字段、C2 fix 均已落地 | ✅ |
+
+**结论**: faithful
+**issue**: #132 → 已关闭
