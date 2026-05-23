@@ -23,3 +23,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/127
+
+---
+
+## ADM2 实施（2026-05-23）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 对非 wiki 文件完全省略 CHK6 章节 | ✅ | 更新 `.claude/skills/comply/SKILL.md` 汇总输出格式节 |
+| 2 | 对 wiki 页面保留完整 CHK6 章节 | ✅ | wiki 页面模板保留 CHK5+CHK6 |
+| 3 | 新增禁止说明防止歧义 | ✅ | 追加 `> **重要**` 说明 |
+
+**Commits**:
+- `f070665`: implement RFC-ggs-0001: comply skill 非 wiki 页面完全省略 CHK6 章节
+
+---
+
+## ADM3 Review（2026-05-23）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
