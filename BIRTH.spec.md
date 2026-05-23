@@ -258,6 +258,7 @@
   - `PUBLIC_DIR`：`docs/wiki`
   - 添加 `ENGINE_DIR="$MEMEX_ROOT/wiki/public"`
   - 启动命令改为 `node "$SERVE_SCRIPT" "$PUBLIC_DIR" "$PORT" --fallback "$ENGINE_DIR"`
+- [ ] `chmod +x wiki-daemon.sh`
 
   > ⚠️ **参数约定差异**：daemon 中两个构建脚本的参数含义不同，勿混淆：
   > | 脚本 | 参数 | 含义 |
