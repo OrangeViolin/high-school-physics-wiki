@@ -23,3 +23,23 @@
 **规范预检**: RFC 缺少 `## Test case` 节，ADM2 实施时需补充验证记录（S 扣 1 分）
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/134
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIRTH.spec.md Phase 5-B 新增约束 | ✅ | 铁律 + 代码示例写入 Phase 5-B"编写批量脚本"步骤 |
+| 2 | 审查 memex 共享脚本并修复 | ✅ | `chapter_integrity.py` C07 改为读 `pages[pid]['path']`，兜底保留旧逻辑 |
+| 3 | CONSTITUTION.md 加技术约定（可选） | ✅ | 新增 §十九 |
+
+**Commits**:
+- `dc0cf7fae97e7cba0f33b35ab51004406a9c6ce5`: implement RFC-ggs-0008: 批量脚本必须通过 pages.json path 定位页面文件
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful ✅
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
