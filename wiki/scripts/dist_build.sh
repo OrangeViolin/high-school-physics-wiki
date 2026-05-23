@@ -5,11 +5,15 @@
 #   bash wiki/scripts/dist_build.sh
 #
 # 产物 (docs/dist/):
-#   js/memex.min.js         — 核心引擎 bundle（ES Module，@wiki/local/* 和 @wiki/plugins/* 为外部依赖）
-#   css/memex.min.css       — 样式表
-#   plugins/*/index.js — 所有插件（逐个 minify，不含 README）
-#   plugins.json       — 插件清单
+#   js/memex.min.{hash}.js  — core + 所有插件 bundle（带内容哈希，用于缓存破坏）
+#   js/memex.min.js         — 同上无版本名副本（本地 fallback 用）
+#   css/memex.min.{hash}.css — 样式表（带内容哈希）
+#   css/memex.min.css        — 同上无版本名副本
+#   plugins.json       — 插件清单（供工具链读取）
 #   LocalSettings.js   — 本地配置模板（新 wiki 复制到 docs/wiki/local/ 后修改）
+#
+# CDN 部署只需 js/ 和 css/ 两个目录，无需 plugins/ 目录。
+# 本地开发（localhost）由 serve.js 提供源文件，走动态 import 路径，不使用此 bundle。
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -19,19 +23,55 @@ PUBLIC_DIR="$WIKI_DIR/public"
 DIST_DIR="$ROOT/docs/dist"
 
 mkdir -p "$DIST_DIR/js" "$DIST_DIR/css"
+# 清理旧构建产物
+rm -rf "$DIST_DIR/plugins"
+rm -f "$DIST_DIR/js/"*.js
 
-echo "→ 构建 js/memex.min.js ..."
-npx esbuild "$PUBLIC_DIR/js/core.js" \
+echo "→ 构建 js/memex.min.js (core + all plugins bundle) ..."
+BUNDLE_ENTRY=$(python3 - "$PUBLIC_DIR" <<'PYEOF'
+import json, re, sys, tempfile
+
+pub = sys.argv[1]
+with open(pub + '/plugins.json') as f:
+    plugins = json.load(f)['plugins']
+
+lines = ['// Auto-generated bundle entry — do not edit']
+for p in plugins:
+    var = '_p_' + re.sub(r'[^a-zA-Z0-9]', '_', p['id'])
+    lines.append(f"import * as {var} from '{pub}/{p['entry']}';")
+
+lines += [
+    '',
+    'window.__wikiPreloadedPlugins = {',
+    '  entries: ' + json.dumps(plugins, ensure_ascii=False, separators=(',', ':')) + ',',
+    '  modules: {',
+]
+for p in plugins:
+    var = '_p_' + re.sub(r'[^a-zA-Z0-9]', '_', p['id'])
+    lines.append(f"    '{p['entry']}': {var},")
+lines += ['  }', '};', f"import '{pub}/js/core.js';"]
+
+tf = tempfile.NamedTemporaryFile(mode='w', suffix='.js', delete=False, prefix='memex_bundle_')
+tf.write('\n'.join(lines))
+tf.close()
+print(tf.name)
+PYEOF
+)
+
+TMP_JS=$(mktemp --suffix=.js)
+npx esbuild "$BUNDLE_ENTRY" \
   --bundle \
   --format=esm \
   --external:'@wiki/local/*' \
-  --external:'@wiki/plugins/*' \
-  --external:'../*.html' \
-  --external:'../pages/*' \
-  --external:'./test/*' \
   --external:vitest \
-  --outfile="$DIST_DIR/js/memex.min.js" \
+  --outfile="$TMP_JS" \
   --minify 2>&1
+rm -f "$BUNDLE_ENTRY"
+
+JS_HASH=$(md5sum "$TMP_JS" | cut -c1-10)
+cp "$TMP_JS" "$DIST_DIR/js/memex.min.$JS_HASH.js"
+cp "$TMP_JS" "$DIST_DIR/js/memex.min.js"   # 无版本名：本地 fallback 用
+rm "$TMP_JS"
 
 echo "→ 构建 css/memex.min.css ..."
 # 先 bundle 到临时文件，计算内容哈希后再写入
@@ -46,23 +86,7 @@ cp "$TMP_CSS" "$DIST_DIR/css/memex.min.$CSS_HASH.css"
 cp "$TMP_CSS" "$DIST_DIR/css/memex.min.css"
 rm "$TMP_CSS"
 # 写入版本清单（供 index.html CDN fallback 读取）
-echo "{\"css\":\"memex.min.$CSS_HASH.css\"}" > "$DIST_DIR/dist-version.json"
-
-echo "→ 构建 plugins/ ..."
-rm -rf "$DIST_DIR/plugins"
-for src in "$PUBLIC_DIR/plugins"/*/index.js; do
-  plugin_name="$(basename "$(dirname "$src")")"
-  out="$DIST_DIR/plugins/$plugin_name/index.js"
-  mkdir -p "$(dirname "$out")"
-  npx esbuild "$src" \
-    --bundle \
-    --format=esm \
-    --external:'@wiki/local/*' \
-    --external:'@wiki/plugins/*' \
-    --external:vitest \
-    --outfile="$out" \
-    --minify 2>&1
-done
+echo "{\"css\":\"memex.min.$CSS_HASH.css\",\"js\":\"memex.min.$JS_HASH.js\"}" > "$DIST_DIR/dist-version.json"
 
 echo "→ 复制 plugins.json ..."
 cp "$PUBLIC_DIR/plugins.json" "$DIST_DIR/plugins.json"
@@ -88,6 +112,5 @@ SETTINGS
 
 echo ""
 echo "✓ 构建完成："
-echo "  js/memex.min.js   $(du -sh "$DIST_DIR/js/memex.min.js" | cut -f1)"
-echo "  css/memex.min.css $(du -sh "$DIST_DIR/css/memex.min.css" | cut -f1)"
-echo "  plugins/     $(ls "$DIST_DIR/plugins" | wc -l | tr -d ' ') 个插件"
+echo "  js/memex.min.$JS_HASH.js   $(du -sh "$DIST_DIR/js/memex.min.$JS_HASH.js" | cut -f1)"
+echo "  css/memex.min.$CSS_HASH.css $(du -sh "$DIST_DIR/css/memex.min.$CSS_HASH.css" | cut -f1)"
