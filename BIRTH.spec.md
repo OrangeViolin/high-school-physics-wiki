@@ -893,10 +893,12 @@ TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`
   python3 wiki/scripts/chapter_integrity.py
   ```
   确认 C01–C07 全部通过（type/label/book_seq 正确，frontmatter 一致，语料 H2 全覆盖）。
-- [ ] `./wiki-daemon.sh start`，访问首页，确认 book card 中章节 chip（Ch.1、Ch.2…）正常显示
-- [ ] `./wiki-daemon.sh restart` 后章节 chip 仍然显示（daemon 重建注册表不应丢失 chapter 字段）
-- [ ] 访问 `#Contents`，确认目录页所有 wikilink 可点击跳转
-- [ ] 确认章节页面正文渲染无乱码
+- [ ] **CHK13**（deploy-verify）：执行部署验证检查（前置：`./wiki-daemon.sh start` 已运行）：
+  ```bash
+  python3 wiki/scripts/verify_deploy.py
+  ```
+  确认 D01–D07 全部通过（章节数据完整性、配置字段存在、首页可达、编码洁净、TOC wikilink 可解析、导航配置连续）。
+  若 D06 提示重启持久化需验证，手动执行 `./wiki-daemon.sh restart` 后重跑确认。
 - [ ] 回填修订历史：运行 `backfill_recent.py --public docs/wiki`
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
