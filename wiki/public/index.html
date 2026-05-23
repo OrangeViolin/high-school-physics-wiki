@@ -92,10 +92,20 @@
 <script type="module" id="main-js" src="js/memex.min.js"
         onerror="
           var cdn = document.querySelector('meta[name=cdn-base]').content;
-          var s = document.createElement('script');
-          s.type = 'module';
-          s.src = cdn + '/js/memex.min.js';
-          document.head.appendChild(s);
+          fetch(cdn + '/dist-version.json')
+            .then(function(r){ return r.json(); })
+            .then(function(v){
+              var s = document.createElement('script');
+              s.type = 'module';
+              s.src = cdn + '/js/' + (v.js || 'memex.min.js');
+              document.head.appendChild(s);
+            })
+            .catch(function(){
+              var s = document.createElement('script');
+              s.type = 'module';
+              s.src = cdn + '/js/memex.min.js';
+              document.head.appendChild(s);
+            });
         "></script>
 
 <!-- Settings panel toggle -->

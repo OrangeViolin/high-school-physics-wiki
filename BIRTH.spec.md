@@ -109,8 +109,9 @@
   1. 创建目录并复制包装脚本：
      ```bash
      mkdir -p wiki/scripts
-     cp "$MEMEX_ROOT/wiki/scripts/skill_commit.sh" wiki/scripts/skill_commit.sh
-     cp "$MEMEX_ROOT/wiki/scripts/wiki_commit.sh"  wiki/scripts/wiki_commit.sh
+     cp "$MEMEX_ROOT/wiki/scripts/skill_commit.sh"   wiki/scripts/skill_commit.sh
+     cp "$MEMEX_ROOT/wiki/scripts/wiki_commit.sh"    wiki/scripts/wiki_commit.sh
+     cp "$MEMEX_ROOT/wiki/scripts/upgrade-engine.sh" wiki/scripts/upgrade-engine.sh
      ```
   2. 在 `.claude/settings.json` 的 `deny` 中确认有 `"Bash(git commit*)"` ，`allow` 中加入：
      ```json
