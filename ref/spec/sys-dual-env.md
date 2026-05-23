@@ -29,10 +29,10 @@
 线上部署
   浏览器 → Cloudflare Pages (wiki repo)
               └── docs/wiki/                   ← wiki 内容（同上）
-                    ↓ js/memex.min.js 404
-              → 动态 fetch dist-version.json → 加载带哈希的 bundle
-                    └── baojie.github.io/memex/dist/js/memex.min.{hash}.js
-                        （core + 所有插件已内联，无需单独 plugins/ 目录）
+                    ↓ js/memex.min.js 404（wiki 本身无此文件）
+              → 直接加载固定版本
+                    └── baojie.github.io/memex/dist/js/memex.min.a71f7cc6d5.js
+                        （版本号硬编码在 index.html，运行 upgrade-engine.sh 手动升级）
 ```
 
 ---
@@ -57,37 +57,51 @@ node serve.js <PUBLIC_DIR> <PORT> --fallback <ENGINE_DIR>
 
 ---
 
-### 2. JS 加载与版本降级（线上）
+### 2. JS 加载与版本控制
 
-`docs/wiki/index.html` 中，JS 先尝试本地路径，失败则经 `dist-version.json` 获取当前版本并加载：
+#### wiki 实例（aima、investor、ggs 等）
+
+各 wiki 在 `index.html` 中**硬编码**固定版本，本地走 `core.js`，线上直接加载该版本：
 
 ```html
-<!-- 本地：serve.js fallback 提供 /js/core.js；线上：动态加载带哈希的 bundle -->
+<!-- 升级引擎时手动更新下方哈希（运行 upgrade-engine.sh） -->
 <script>
 (function () {
   var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   var cdn = document.querySelector('meta[name=cdn-base]').content;
-  if (local) {
-    var s = document.createElement('script');
-    s.type = 'module'; s.src = '/js/core.js';
-    document.head.appendChild(s);
-  } else {
-    fetch(cdn + '/dist-version.json')
-      .then(function(r){ return r.json(); })
-      .then(function(v){
-        var s = document.createElement('script');
-        s.type = 'module';
-        s.src = cdn + '/js/' + (v.js || 'memex.min.js');
-        document.head.appendChild(s);
-      })
-      .catch(function(){
-        var s = document.createElement('script');
-        s.type = 'module'; s.src = cdn + '/js/memex.min.js';
-        document.head.appendChild(s);
-      });
-  }
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = local ? '/js/core.js' : (cdn + '/js/memex.min.a71f7cc6d5.js');
+  document.head.appendChild(s);
 }());
 </script>
+```
+
+CDN 更新不会自动影响已部署的 wiki；版本升级需显式执行 `upgrade-engine.sh`（见"版本升级流程"）。
+
+#### memex 模板（`wiki/public/index.html`）
+
+模板使用 `dist-version.json` 动态查询，始终跟随 CDN 最新版，供新 wiki 初始化参考：
+
+```html
+<!-- 模板：动态 fetch dist-version.json，取最新哈希后加载 -->
+<script type="module" src="js/memex.min.js"
+        onerror="
+          var cdn = document.querySelector('meta[name=cdn-base]').content;
+          fetch(cdn + '/dist-version.json')
+            .then(function(r){ return r.json(); })
+            .then(function(v){
+              var s = document.createElement('script');
+              s.type = 'module';
+              s.src = cdn + '/js/' + (v.js || 'memex.min.js');
+              document.head.appendChild(s);
+            })
+            .catch(function(){
+              var s = document.createElement('script');
+              s.type = 'module'; s.src = cdn + '/js/memex.min.js';
+              document.head.appendChild(s);
+            });
+        "></script>
 ```
 
 CSS 降级逻辑相同，同样经 `dist-version.json` 获取带哈希的 CSS 文件名。
@@ -232,11 +246,26 @@ cd docs/
 git add wiki/pages/NewPage.md wiki/pages.json wiki/pages.lite.json
 git commit -m "feat: 新增 NewPage"
 git push
+```
 
-# 修改引擎后，重建 CDN bundle 并推送 memex
+### 引擎版本升级流程
+
+```bash
+# Step 1：在 memex — 构建新 bundle 并推送到 CDN
 bash wiki/scripts/dist_build.sh
-# 产物：docs/dist/js/memex.min.{hash}.js + dist-version.json（哈希自动更新）
-cd ~/memex
-git add docs/dist/ wiki/public/
+# 输出：docs/dist/js/memex.min.{newhash}.js + dist-version.json 已更新
+git add docs/dist/
+git commit -m "build(dist): 升级引擎到 memex.min.{newhash}.js"
+git push   # GitHub Pages 自动发布
+
+# Step 2：在各 wiki 实例 — 等 CDN 部署完成后，逐个升级
+bash wiki/scripts/upgrade-engine.sh          # 从 CDN 读新哈希，更新 index.html
+# 或先预览：
+bash wiki/scripts/upgrade-engine.sh --dry-run
+
+git add docs/wiki/index.html
+git commit -m "chore: 升级引擎到 memex.min.{newhash}.js"
 git push
 ```
+
+各 wiki 独立控制升级时机；未执行 `upgrade-engine.sh` 的 wiki 继续使用旧版本。
