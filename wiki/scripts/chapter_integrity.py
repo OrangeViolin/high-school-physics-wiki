@@ -177,8 +177,11 @@ def main():
     # ── C07 ──────────────────────────────────────────────────────────────────
     fm_mismatch = []
     for pid in sorted(all_expected_ids):
-        prefix = pid[:2].lower()
-        page_file = PAGES_DIR / prefix / f'{pid}.md'
+        entry = pages.get(pid)
+        if entry and 'path' in entry:
+            page_file = PAGES_DIR / entry['path']
+        else:
+            page_file = PAGES_DIR / pid[:2].lower() / f'{pid}.md'
         if not page_file.exists():
             fm_mismatch.append(f"{pid}: 页面文件不存在")
             continue

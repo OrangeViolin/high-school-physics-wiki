@@ -987,4 +987,24 @@ Butler（编辑自动化系统）在中文语境中一律称**管家**，禁止�
 
 ---
 
+## 十九、pages.json 作为页面路径的唯一可信来源
+
+所有访问 wiki 页面文件的脚本，**必须以 `pages.json` 的 `path` 字段为唯一可信来源**获取文件路径，不得从 page id 自行推导路径。
+
+**禁止的模式**（对 CJK id 失效）：
+```python
+prefix = pid[:2]            # 禁止：中文 id 截取无意义
+page_file = PAGES_DIR / prefix / f'{pid}.md'
+```
+
+**正确的模式**：
+```python
+pages = json.loads((WIKI_ROOT / 'docs/wiki/pages.json').read_text())['pages']
+page_file = PAGES_DIR / pages[pid]['path']
+```
+
+此约定适用于 memex 共享脚本和所有 wiki 本地脚本（`wiki/scripts/`、`ref/` 下的辅助脚本等）。
+
+---
+
 *本文档适用于所有 Wiki 项目。各 Wiki 项目通过 `$MEMEX_ROOT` 引用本文件，本地补充见各项目的 `LAW.md` 和 `CLAUDE.md`。*

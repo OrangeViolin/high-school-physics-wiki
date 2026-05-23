@@ -1007,6 +1007,12 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 **执行步骤：**
 - [ ] 在 wiki BIRTH.md Phase 5-B 中确认本书选用的可选属性
 - [ ] 编写（或调用）批量更新脚本，按 `ref/chapter-order.md` 的 NNN 映射逐页更新 frontmatter
+  > **铁律**：脚本定位页面文件时，**必须读取 `pages.json` 的 `path` 字段**，不得自行从 page id 推导路径（`pid[:2]` 等方式对 CJK id 失效）。
+  > ```python
+  > pages = json.loads((WIKI_ROOT / 'docs/wiki/pages.json').read_text())['pages']
+  > page_file = PAGES_DIR / pages[pid]['path']   # 正确
+  > # page_file = PAGES_DIR / pid[:2] / f'{pid}.md'  # 禁止
+  > ```
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
 - [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`
 - [ ] **提交章节 frontmatter 更新**：
