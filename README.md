@@ -76,20 +76,30 @@ Memex uses a **single shared engine** model: the JS/CSS engine lives in `wiki/pu
 ```
 memex (shared engine)                    each wiki project
 ─────────────────────                    ────────────────
-wiki/public/                             docs/
-  js/core.js   ← local dev fallback ──►   index.html   (onerror → CDN)
+wiki/public/                             docs/wiki/
+  js/core.js   ← local dev fallback ──►   index.html   (fetch dist-version.json → CDN)
   css/main.css                             local/       ← wiki config
   plugins/                                 pages/       ← wiki content
-                                           images/
+
 docs/dist/     ← GitHub Pages CDN ──────► cdn-base meta tag
-  memex.min.js   https://baojie.github.io/memex/dist/
+  js/memex.min.{hash}.js                   https://baojie.github.io/memex/dist/
+  dist-version.json  {"js":"memex.min.{hash}.js","css":"..."}
 ```
 
 **Local development:** `wiki-daemon.sh` starts `serve.js --fallback wiki/public/`, so engine files (js/css/plugins) are served transparently from memex without any CDN or copying.
 
-**Production:** `docs/index.html` has `onerror` fallback on `<link>` and `<script>` that loads from the CDN base URL. Swap the `cdn-base` meta tag to point at `https://baojie.github.io/memex/dist/` (or jsDelivr proxy of it).
+**Production:** `docs/wiki/index.html` loads the engine JS by first fetching `dist-version.json` from CDN to get the current content-hashed filename, then loading that file. Each wiki pins its own engine version and upgrades explicitly.
 
-**Engine build:** `bash wiki/scripts/dist_build.sh` bundles `wiki/public/js/core.js` → `docs/dist/memex.min.js` via esbuild. Push to `main`; GitHub Pages serves it automatically.
+**Engine build:** `bash wiki/scripts/dist_build.sh` bundles core + all plugins into a single `memex.min.{hash}.js` via esbuild, and writes `dist-version.json`. Push to `main`; GitHub Pages serves it automatically.
+
+**Upgrading a wiki's engine version:**
+```bash
+# In the wiki repo — fetches latest hash from CDN and updates index.html
+bash wiki/scripts/upgrade-engine.sh
+
+# Or check what version is available without applying:
+bash wiki/scripts/upgrade-engine.sh --dry-run
+```
 
 ### Repository Layout
 
@@ -374,10 +384,18 @@ git push
 ## Building the Engine (memex only)
 
 ```bash
-bash wiki/scripts/dist_build.sh   # → docs/dist/memex.min.js
+# Build: bundles core + all plugins, computes content hash
+bash wiki/scripts/dist_build.sh
+# Output: docs/dist/js/memex.min.{hash}.js + docs/dist/dist-version.json
+
 git add docs/dist
-git commit -m "build: update engine"
+git commit -m "build: update engine to memex.min.{hash}.js"
 git push   # GitHub Pages auto-publishes docs/dist/
+
+# Then in each wiki that should adopt the new version:
+bash wiki/scripts/upgrade-engine.sh
+git add docs/wiki/index.html
+git commit -m "chore: upgrade engine to memex.min.{hash}.js"
 ```
 
 ---
