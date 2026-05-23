@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 337 个活跃基因（统计于 2026-05-22 · general: 230, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 339 个活跃基因（统计于 2026-05-23 · general: 232, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -23,7 +23,7 @@
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 11 | 质检清单 |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 12 | 质检清单 |
 | [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
@@ -40,7 +40,7 @@
 | [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | [ONT](#ont--本体构造) | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
-| [PRE](#pre--预处理) | **Pre**processing | 20 | 数据库构建等原子预处理步骤（PRE1-20） |
+| [PRE](#pre--预处理) | **Pre**processing | 21 | 数据库构建等原子预处理步骤（PRE1-21） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 质量审计 |
 | [QUO](#quo--引文标注) | **Quo**tation | 23 | 引文标注（QUO1-23） |
 | [RCH](#rch--深化丰富) | **e**n**R**i**ch** | 9 | 深化丰富（从 NEW 迁出） |
@@ -99,7 +99,7 @@
 |------|------|
 | [FIX](#fix--错误修复p0-最高优先级) | 错误修复（P0 最高优先级） |
 | [QLT](#qlt--质量审计) | 质量审计（抽查、升档、废话检测） |
-| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性；CHK9 编辑足迹核验；CHK10 内容真实性抽样） |
+| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性；CHK9 编辑足迹核验；CHK10 内容真实性抽样；CHK11 首页部署核验；CHK12 章节完整性检查） |
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
 | [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
@@ -208,6 +208,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |
 | [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
 | [CHK11-homepage-deploy-check](CHK11-homepage-deploy-check.md) | 20 | 首页/部署可访问性标准化核验（L1–L6 六层检查体系；L1–L5 可 curl 自动化，L6 人工浏览器确认；BIRTH Phase 9-E 专用） | memex-admin | [aima] |
+| [CHK12-chapter-integrity-check](CHK12-chapter-integrity-check.md) | 3 | Phase 4 章节导入后完整性检查（C01–C07：注册/type/label/book_seq/frontmatter/语料覆盖；支持 --fix 自动修复 pages.json） | general | [ggs] |
 
 ### COR · 语料校勘
 
@@ -579,6 +580,7 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [PRE7-chapter-pn-assign](PRE7-chapter-pn-assign.md) | 40 | 章节段落 PN 编号全量标注 | general | [shiji-kb] |
 | [PRE20-build-pn-source](PRE20-build-pn-source.md) | 3 | PN 统一检索源构建（pn-source.json，PRE7 后执行） | general | [aima] |
 | [PRE9-corpus-ocr-qa](PRE9-corpus-ocr-qa.md) | 40 | 语料 OCR 质量保证 | general | [shiji-kb] |
+| [PRE21-corpus-final-format-qa](PRE21-corpus-final-format-qa.md) | 5 | 语料终稿 9 维格式质检（标题空格/编码/括号配对/中英边界/断行/数字/工具残留/序号跳跃/标题层级；只报告，人工修正） | general | [ggs] |
 
 **② 结构化标注**
 

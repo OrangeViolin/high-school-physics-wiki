@@ -766,6 +766,16 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ## 2026-05-23
 
+#### 新增基因（2 个）
+
+- [CHK12-chapter-integrity-check.md](CHK12-chapter-integrity-check.md)（ggs）  （RFC-ggs-0005 落地；Phase 4 章节导入后执行章节完整性检查 C01–C07：注册完整性、type/label/book_seq 正确性、frontmatter 一致性、语料 H2 全覆盖；支持 `--fix` 自动修复 pages.json；各 wiki 须在 `local/chapter_list.py` 中定义 `EXPECTED_CHAPTERS`）
+
+- [PRE21-corpus-final-format-qa.md](PRE21-corpus-final-format-qa.md)（ggs）  （RFC-ggs-0004 落地；对语料终稿执行 9 维全自动格式扫描：标题内嵌空格、编码完整性、括号配对、中英边界、断行异常、数字异常、工具残留、序号跳跃、标题层级；只报告，不修改；适用于 epub/数字版 PDF/扫描版 PDF 所有语料来源）
+
+**同步更新：**
+- gene/README.md：CHK 文件数 11→12，PRE 文件数 20→21，活跃基因 337→339，general 230→232，统计日期更新至 2026-05-23
+- gene/README.md：CHK12、PRE21 动作索引新增行；CHK 前缀简介补录 CHK11、CHK12
+
 #### CHK6 功能完善 + 合规自修（/comply CHK6 自查结果）
 
 **更新（1 个）：**
@@ -780,7 +790,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - `.claude/skills/comply/SKILL.md`：C9 定义从"裸单字 Wikilink"（已移至 N7）同步为"语义块空格缺失（§13.2）"；全文"C1–C8"→"C1–C9"；description 补充"N1–N7 + C1–C9，共 16 项"
 - gene/README.md：CHK6 说明从"N1–N6 + C1–C8，共 14 项"更新为"N1–N7 + C1–C9，共 16 项"，WU 20→21
 
-当前总量：**340 个**基因文件（其中 **337 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 README.md 和 CHANGELOG.md）。
+当前总量：**342 个**基因文件（其中 **339 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 README.md 和 CHANGELOG.md）。
 
 ---
 
