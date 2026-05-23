@@ -1,6 +1,6 @@
 # RFC-memex-0020: BIRTH 初始化 publish 脚本时在 wiki 根目录创建 publish.sh 快捷方式
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/135
 - **Source wiki**: memex

@@ -160,6 +160,16 @@
 - [ ] **方案 A**：在 1-B 中将 `docs/` 初始化为 git submodule
 - [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh`），保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
 - [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh`），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
+- [ ] **方案 B/C 完成后**：在 wiki 根目录创建 `publish.sh` 快捷方式（RFC-memex-0020）：
+  ```bash
+  cat > publish.sh << 'EOF'
+  #!/usr/bin/env bash
+  # Shortcut: delegates to wiki/scripts/publish.sh
+  exec "$(dirname "$0")/wiki/scripts/publish.sh" "$@"
+  EOF
+  chmod +x publish.sh
+  ```
+  将 `publish.sh` 纳入版本控制（不加入 `.gitignore`）。
 
 ### 0-E 初始提交
 
@@ -168,6 +178,7 @@
   git add BIRTH.md CLAUDE.md LAW.md README.md CHANGELOG.md .gitignore
   git add local/ ref/ logs/ data/ docs/ wiki/scripts/
   git add .claude/settings.json .claude/skills/ .claude/commands/
+  git add publish.sh 2>/dev/null || true  # 方案 B/C 创建，方案 A 无此文件
   bash wiki/scripts/skill_commit.sh "chore: Phase 0 初始化基础结构"
   ```
   > 提交范围：Phase 0-B 建立的所有目录与文件，以及 0-C 生成的安全配置。
