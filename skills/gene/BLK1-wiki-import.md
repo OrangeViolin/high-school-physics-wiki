@@ -10,7 +10,7 @@ tags: []
 born: 2026-05-10
 ---
 
-# E1 wiki-import — 外部百科导入
+# BLK1 wiki-import — 外部百科导入
 
 **定义**：从 Wikipedia 等外部来源广度优先爬取相关词条，导入 wiki。
 
