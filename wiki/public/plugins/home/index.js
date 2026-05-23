@@ -91,7 +91,7 @@ function buildHomeSections(pages) {
   });
 
   return {
-    bookCardsHtml: BOOK_DISPLAY === 'strip'
+    bookCardsHtml: BOOK_DISPLAY !== 'card'
       ? renderBookStrip(pages)
       : BOOK_META.map(m => renderBookCard(m, pages)).join(''),
     sections,
