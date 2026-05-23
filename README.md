@@ -113,13 +113,18 @@ memex/
 │   │   └── plugins.json     # Plugin manifest
 │   ├── server/serve.js      # Dev server with --fallback support
 │   └── scripts/             # Build and maintenance scripts
-│       ├── dist_build.sh    # esbuild: wiki/public/js/core.js → docs/dist/memex.min.js
+│       ├── dist_build.sh    # esbuild: core + all plugins → docs/dist/js/memex.min.{hash}.js
+│       ├── upgrade-engine.sh # update wiki's index.html to latest CDN engine version
 │       ├── build_registry.py
 │       ├── add_page.py      # Create wiki page (with revision history)
 │       ├── edit_page.py     # Edit wiki page (append-only enforced)
 │       └── compute_quality.py
 ├── docs/dist/               # GitHub Pages source — built engine artifacts
-│   ├── memex.min.js         # Bundled engine (ES Module)
+│   ├── js/memex.min.{hash}.js  # Bundled engine: core + all 34 plugins (content-hashed)
+│   ├── js/memex.min.js         # Same, unversioned fallback copy
+│   ├── css/memex.min.{hash}.css
+│   ├── dist-version.json    # {"js":"memex.min.{hash}.js","css":"..."} — version manifest
+│   ├── plugins.json         # Plugin manifest (tooling only; browser uses bundle)
 │   └── LocalSettings.js     # Config template for new wikis
 ├── ref/                     # Reference docs: workflows, specs, architecture history
 ├── CONSTITUTION.md          # Cross-wiki iron laws (append-only, git safety, PN format…)

@@ -7,6 +7,19 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-23
+
+- `feat` dist 全插件 bundle：`dist_build.sh` 用 Python 动态生成入口，将 core + 34 个插件打包为单一 `memex.min.js`，不再生成 `dist/plugins/` 目录，CDN 部署简化为 js/ + css/ 两个目录
+- `feat` dist JS/CSS 内容哈希版本机制：产物改名为 `memex.min.{hash}.js`，写入 `dist-version.json`，彻底解决浏览器缓存问题
+- `feat` engine `core.js` 新增 `window.__wikiPreloadedPlugins` 检测：bundle 模式下跳过网络请求直接初始化插件，动态 import 路径保留用于本地开发
+- `feat` scripts 新增 `wiki/scripts/upgrade-engine.sh`：wiki 实例一键从 CDN 读取最新哈希并更新 `index.html`
+- `skill` /open 增加编辑器检测缓存（`~/.cache/claude_open_editor`），更新优先级列表（subl > atom > zed > ...）
+- `gene` CHK5 新增 P 组 Spec 上位法检查（P1–P4）
+- `skill` comply RFC-ggs-0001：非 wiki 页面完全省略 CHK6 章节检查
+- `skill` boot/grow 新增 `phaseN` 和 `init phaseN` 语法
+- `docs` BIRTH.spec.md 新增 0-0 Bootstrap 步骤，初始化脚本加入 `upgrade-engine.sh` 复制步骤
+- `docs` ref/spec/sys-dual-env.md 全面重写：bundle 架构、版本机制、升级流程
+
 ## 2026-05-22
 
 - `refactor` spec BIOS → BIRTH 全局重命名，覆盖根目录文档、ref/spec/、skills/gene/、.claude/skills/
