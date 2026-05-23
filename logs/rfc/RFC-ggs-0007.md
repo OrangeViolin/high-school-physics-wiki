@@ -23,3 +23,37 @@
 **规范预检**: OK（CHK13 编号可用）
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/133
+
+---
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| 项 | 内容 | 状态 |
+|----|------|------|
+| 1 | 新增 `skills/gene/CHK13-deploy-verify.md` | ✅ 完成 |
+| 2 | 新增 `wiki/scripts/verify_deploy.py` | ✅ 完成 |
+| 3 | 更新 `BIRTH.spec.md §4-D`：4 项人工检查 → CHK13 | ✅ 完成 |
+
+**修正**（accept-modified 调整）：
+- D06 标注为可选（不自动执行 daemon restart），全部消息视为信息性
+- 配置文件路径修正：RFC 说 `local/config/` → 实际为 `docs/wiki/local/config/`
+- 脚本支持 daemon 未运行时降级为文件系统检查
+
+**commit**: `764e36c`
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**对照 RFC Proposed change 逐项核查**：
+
+| RFC 要求 | 实施 | 结论 |
+|----------|------|------|
+| 建立 CHK13 基因（D01–D07） | `skills/gene/CHK13-deploy-verify.md` 含全部 7 项 | ✅ |
+| 创建共享脚本 `verify_deploy.py` | 已创建，ggs 实测全部 PASS | ✅ |
+| 更新 BIRTH.spec.md Phase 4-D | 4 项人工检查 → CHK13 一条命令 | ✅ |
+
+**结论**: faithful
+**issue**: #133 → 已关闭
