@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基因表达网络</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #070b14;
+  --panel: rgba(7, 11, 20, 0.94);
+  --border: rgba(80, 120, 180, 0.1);
+  --muted: #2d3a50;
+  --dim: #1a2438;
+  --text: #c8d8f0;
+  --sub: #4a6080;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+}
+
+/* ── SVG Canvas ── */
+#graph {
+  position: fixed;
+  inset: 0;
+  width: calc(100vw - 340px);
+  height: 100vh;
+  cursor: grab;
+}
+#graph:active { cursor: grabbing; }
+
+.grid-line {
+  stroke: rgba(40, 80, 140, 0.07);
+  stroke-width: 1;
+}
+
+.link {
+  fill: none;
+  stroke: rgba(160, 190, 240, 0.22);
+  stroke-width: 1.4;
+  transition: stroke 0.15s;
+}
+.link.highlighted {
+  stroke: rgba(200, 220, 255, 0.7);
+  stroke-width: 2.2;
+}
+
+.node { cursor: pointer; }
+
+.node .halo-ring {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-opacity: 0.18;
+}
+.node .body {
+  stroke-width: 1.8;
+  stroke-opacity: 0.7;
+  fill-opacity: 0.82;
+  transition: fill-opacity 0.15s;
+}
+.node:hover .body { fill-opacity: 1; }
+
+.node .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  letter-spacing: 0.03em;
+}
+
+.cluster-halo {
+  pointer-events: none;
+}
+
+/* ── Header ── */
+#header {
+  position: fixed;
+  top: 0; left: 0;
+  width: calc(100vw - 340px);
+  padding: 14px 20px 40px;
+  background: linear-gradient(to bottom, rgba(7,11,20,0.97) 55%, transparent);
+  z-index: 50;
+  pointer-events: none;
+}
+#header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7090b0;
+}
+#header .sub {
+  font-size: 13px;
+  color: var(--sub);
+  letter-spacing: 0.1em;
+  margin-top: 5px;
+}
+
+/* ── Legend panel ── */
+#legend {
+  position: fixed;
+  top: 0; right: 0;
+  width: 340px;
+  height: 100vh;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+#legend::-webkit-scrollbar { width: 3px; }
+#legend::-webkit-scrollbar-track { background: transparent; }
+#legend::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+
+#legend-header {
+  padding: 16px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+#legend-header h2 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+
+.lg {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+  transition: background 0.1s;
+}
+.lg:hover { background: rgba(80,120,180,0.06); }
+.lg-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.lg-code {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lg-name {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 400;
+  margin-left: 4px;
+}
+.lg-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ── Stats bar ── */
+#stats {
+  position: fixed;
+  bottom: 12px; left: 16px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  z-index: 50;
+  pointer-events: none;
+}
+
+#controls {
+  position: fixed;
+  bottom: 12px;
+  right: 356px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ── Tooltip ── */
+#tip {
+  position: fixed;
+  background: rgba(8, 14, 26, 0.97);
+  border: 1px solid rgba(80, 130, 200, 0.3);
+  border-radius: 8px;
+  padding: 16px 20px;
+  pointer-events: none;
+  z-index: 1000;
+  display: none;
+  min-width: 230px;
+  box-shadow: 0 8px 36px rgba(0,0,0,0.7);
+}
+#tip .t-id {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 7px;
+}
+#tip .t-desc {
+  font-size: 17px;
+  color: #7090b0;
+}
+#tip .t-grp {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Reset button ── */
+#btn-reset {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  z-index: 50;
+  transition: color 0.15s, border-color 0.15s;
+}
+#btn-reset:hover { color: #6090c0; border-color: rgba(80,130,200,0.3); }
+
+/* scanline */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<svg id="graph"></svg>
+
+<div id="header">
+  <h1>基因表达网络</h1>
+  <div class="sub">Memex · 知识库自动化系统 · 基因依赖关系图谱 · 2026-05-22</div>
+</div>
+
+<div id="legend">
+  <div id="legend-header"><h2>Gene 组别索引</h2></div>
+</div>
+
+<div id="tip"></div>
+<div id="stats"></div>
+<div id="controls">滚轮缩放 · 拖拽平移 · 节点可拖动</div>
+<button id="btn-reset">↺ 重置布局</button>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+// ═══════════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════════
+
+const GROUPS = {
+  ADM: { label: '行政管理', color: '#4f8ef7', desc: 'RFC处理 · 版本提交' },
+  PRE: { label: '预处理',   color: '#f97316', desc: 'PDF提取 · PN标注 · OCR' },
+  COR: { label: '校勘',     color: '#d97706', desc: 'OCR修复 · 文本质检' },
+  LNT: { label: '格式',     color: '#7ea8c4', desc: '格式检查 · 批量修复' },
+  NEW: { label: '新建页面', color: '#34d399', desc: '单页 · 批量 · 事件页' },
+  BLK: { label: '批量操作', color: '#10b981', desc: '链接化 · 数据源扩展' },
+  NER: { label: '命名实体', color: '#22d3ee', desc: '识别 · 分类 · 消歧' },
+  LNK: { label: '链接',     color: '#60a5fa', desc: 'wikilink · 成键 · 孤页' },
+  QUO: { label: '引文PN',   color: '#c084fc', desc: 'PN标注 · 验证 · 密度' },
+  REL: { label: '关系提取', color: '#e879f9', desc: 'SPO三元组 · 验证' },
+  CHK: { label: '检查',     color: '#f87171', desc: '内容 · 类型 · 合规' },
+  QLT: { label: '质量',     color: '#ef4444', desc: '质量评分 · 门控 · 报告' },
+  MEA: { label: '度量',     color: '#fb7185', desc: '覆盖度 · 缺口优先级' },
+  KLG: { label: '知识评估', color: '#fda4af', desc: '覆盖 · 准确度 · 报告' },
+  SCN: { label: '扫描',     color: '#facc15', desc: '发现 · 质量门 · 缺页' },
+  CRR: { label: '实体纠正', color: '#fb923c', desc: '反思 · 迁移 · 边界修复' },
+  EVV: { label: '概念演化', color: '#fbbf24', desc: '演化分析 · 试点 · 元模板' },
+  RUL: { label: '规则',     color: '#a16207', desc: '从错误提取规则' },
+  RCH: { label: '充实',     color: '#86efac', desc: '内容充实 · 历史评价' },
+  RFT: { label: '重构',     color: '#4ade80', desc: '去重 · 分段 · 分类重建' },
+  HKP: { label: '家务',     color: '#94a3b8', desc: '日常维护 · 扫描 · 发布' },
+  AFF: { label: '机构关联', color: '#f97316', desc: '机构回填 · 推断 · 修复' },
+  FIX: { label: '修复',     color: '#fdba74', desc: '修复队列审计' },
+  APP: { label: '应用',     color: '#7dd3fc', desc: '游戏化 · 搜索体验' },
+  PRJ: { label: '项目管理', color: '#64748b', desc: '法律更新跟踪' },
+};
+
+// Relative cluster positions [0..1] on the canvas
+const CLUSTER_POS = {
+  ADM:  [0.07, 0.08],
+  PRE:  [0.10, 0.36],
+  COR:  [0.10, 0.62],
+  LNT:  [0.20, 0.84],
+  AFF:  [0.24, 0.22],
+  BLK:  [0.30, 0.52],
+  NEW:  [0.28, 0.30],
+  NER:  [0.42, 0.22],
+  REL:  [0.53, 0.14],
+  LNK:  [0.40, 0.46],
+  QUO:  [0.32, 0.72],
+  CRR:  [0.46, 0.66],
+  EVV:  [0.56, 0.78],
+  RUL:  [0.38, 0.86],
+  CHK:  [0.60, 0.32],
+  SCN:  [0.55, 0.50],
+  QLT:  [0.66, 0.52],
+  MEA:  [0.76, 0.34],
+  KLG:  [0.78, 0.55],
+  RCH:  [0.68, 0.72],
+  RFT:  [0.76, 0.84],
+  HKP:  [0.50, 0.92],
+  FIX:  [0.36, 0.94],
+  APP:  [0.90, 0.18],
+  PRJ:  [0.92, 0.07],
+};
+
+const RAW_NODES = [
+  // ADM
+  { id:'ADM1', g:'ADM', d:'RFC评审' },
+  { id:'ADM2', g:'ADM', d:'RFC实施' },
+  { id:'ADM3', g:'ADM', d:'RFC验收' },
+  { id:'ADM4', g:'ADM', d:'自动提交' },
+  // PRE
+  { id:'PRE6',  g:'PRE', d:'行分割修复' },
+  { id:'PRE7',  g:'PRE', d:'PN全量标注' },
+  { id:'PRE9',  g:'PRE', d:'OCR质检' },
+  { id:'PRE11', g:'PRE', d:'实体标注管道' },
+  { id:'PRE17', g:'PRE', d:'PDF双提取' },
+  { id:'PRE20', g:'PRE', d:'构建PN源' },
+  // COR
+  { id:'COR1',  g:'COR', d:'OCR逐行修复' },
+  { id:'COR9',  g:'COR', d:'引文完整性检查' },
+  { id:'COR10', g:'COR', d:'语料QA' },
+  // LNT
+  { id:'LNT1',  g:'LNT', d:'格式检查' },
+  { id:'LNT5',  g:'LNT', d:'批量修复' },
+  { id:'LNT14', g:'LNT', d:'格式最终检查' },
+  // NEW
+  { id:'NEW1',  g:'NEW', d:'单页新建' },
+  { id:'NEW26', g:'NEW', d:'批量人物建页' },
+  { id:'NEW28', g:'NEW', d:'国家页建设' },
+  { id:'NEW30', g:'NEW', d:'事件页建设' },
+  // BLK
+  { id:'BLK2',  g:'BLK', d:'章节链接化' },
+  { id:'BLK3',  g:'BLK', d:'增量链接' },
+  { id:'BLK4',  g:'BLK', d:'语义链接' },
+  { id:'BLK5',  g:'BLK', d:'结构化数据建页' },
+  { id:'BLK6',  g:'BLK', d:'扩展数据源' },
+  { id:'BLK8',  g:'BLK', d:'参考文献建页' },
+  { id:'BLK10', g:'BLK', d:'人物批量初始化' },
+  // NER
+  { id:'NER1', g:'NER', d:'实体识别' },
+  { id:'NER3', g:'NER', d:'类型分类' },
+  { id:'NER7', g:'NER', d:'实体消歧' },
+  // LNK
+  { id:'LNK1',  g:'LNK', d:'wikilink修复' },
+  { id:'LNK13', g:'LNK', d:'链接成键' },
+  { id:'LNK19', g:'LNK', d:'孤立页链接' },
+  // QUO
+  { id:'QUO2',  g:'QUO', d:'PN标注' },
+  { id:'QUO6',  g:'QUO', d:'PN验证' },
+  { id:'QUO20', g:'QUO', d:'PN密度检查' },
+  { id:'QUO22', g:'QUO', d:'PN密度修复' },
+  // REL
+  { id:'REL1', g:'REL', d:'关系提取' },
+  { id:'REL3', g:'REL', d:'SPO三元组' },
+  { id:'REL5', g:'REL', d:'关系验证' },
+  // CHK
+  { id:'CHK1',  g:'CHK', d:'内容检查' },
+  { id:'CHK7',  g:'CHK', d:'类型检查' },
+  { id:'CHK10', g:'CHK', d:'内容真实性采样' },
+  { id:'CHK11', g:'CHK', d:'综合合规' },
+  // QLT
+  { id:'QLT1',  g:'QLT', d:'质量评分' },
+  { id:'QLT5',  g:'QLT', d:'质量门控' },
+  { id:'QLT12', g:'QLT', d:'质量报告' },
+  // MEA
+  { id:'MEA1', g:'MEA', d:'覆盖度统计' },
+  { id:'MEA2', g:'MEA', d:'覆盖度映射' },
+  { id:'MEA3', g:'MEA', d:'缺口优先级' },
+  { id:'MEA4', g:'MEA', d:'成本追踪' },
+  // KLG
+  { id:'KLG1', g:'KLG', d:'知识覆盖评估' },
+  { id:'KLG3', g:'KLG', d:'准确度检查' },
+  { id:'KLG7', g:'KLG', d:'综合知识报告' },
+  // SCN
+  { id:'SCN1',  g:'SCN', d:'通用发现扫描' },
+  { id:'SCN6',  g:'SCN', d:'质量门扫描' },
+  { id:'SCN7',  g:'SCN', d:'缺页扫描' },
+  { id:'SCN27', g:'SCN', d:'类型试点扫描' },
+  // CRR
+  { id:'CRR1', g:'CRR', d:'章节实体反思' },
+  { id:'CRR2', g:'CRR', d:'跨类型迁移' },
+  { id:'CRR3', g:'CRR', d:'边界修复' },
+  { id:'CRR4', g:'CRR', d:'类型内多轮反思' },
+  { id:'CRR5', g:'CRR', d:'分类法审计' },
+  // EVV
+  { id:'EVV1', g:'EVV', d:'概念演化分析' },
+  { id:'EVV5', g:'EVV', d:'类型试点反思' },
+  { id:'EVV6', g:'EVV', d:'元模板反思' },
+  // RUL
+  { id:'RUL1', g:'RUL', d:'规则提取' },
+  // RCH
+  { id:'RCH1', g:'RCH', d:'内容充实' },
+  { id:'RCH9', g:'RCH', d:'历史评价补充' },
+  // RFT
+  { id:'RFT1',  g:'RFT', d:'去重重构' },
+  { id:'RFT5',  g:'RFT', d:'分段重构' },
+  { id:'RFT10', g:'RFT', d:'分类重建' },
+  // HKP
+  { id:'HKP2',  g:'HKP', d:'充实stub' },
+  { id:'HKP3',  g:'HKP', d:'添加引文' },
+  { id:'HKP7',  g:'HKP', d:'添加章节' },
+  { id:'HKP10', g:'HKP', d:'去重' },
+  { id:'HKP13', g:'HKP', d:'格式检查' },
+  { id:'HKP14', g:'HKP', d:'格式修复' },
+  { id:'HKP27', g:'HKP', d:'发布' },
+  { id:'HKP35', g:'HKP', d:'合并孤立PN' },
+  { id:'HKP38', g:'HKP', d:'批量操作触发' },
+  { id:'HKP44', g:'HKP', d:'加锁' },
+  { id:'HKP45', g:'HKP', d:'解锁' },
+  { id:'HKP48', g:'HKP', d:'去重缓存' },
+  { id:'HKP62', g:'HKP', d:'全库健康扫描' },
+  // AFF
+  { id:'AFF1', g:'AFF', d:'人物机构回填' },
+  { id:'AFF2', g:'AFF', d:'参考文献机构推断' },
+  { id:'AFF3', g:'AFF', d:'机构错误修复' },
+  { id:'AFF4', g:'AFF', d:'语义查询注入' },
+  // FIX
+  { id:'FIX5', g:'FIX', d:'修复队列审计' },
+  // APP
+  { id:'APP1', g:'APP', d:'游戏化功能' },
+  { id:'APP5', g:'APP', d:'搜索体验' },
+  // PRJ
+  { id:'PRJ8', g:'PRJ', d:'法律更新跟踪' },
+];
+
+const RAW_LINKS = [
+  // ADM 流程链
+  ['ADM1','ADM2'], ['ADM2','ADM3'], ['ADM3','ADM4'],
+  // PRE 预处理管道
+  ['PRE17','PRE6'], ['PRE6','PRE7'], ['PRE7','PRE20'],
+  ['PRE17','PRE9'], ['PRE9','COR10'],
+  ['PRE20','QUO6'], ['PRE20','QUO20'],
+  ['PRE11','NER1'], ['PRE11','CRR1'], ['PRE7','CHK10'],
+  // COR 校勘
+  ['COR10','COR1'], ['COR1','COR9'], ['COR9','QUO6'],
+  // 页面建设管道
+  ['NEW1','BLK2'], ['NEW26','BLK2'], ['BLK10','BLK2'], ['BLK5','BLK2'],
+  ['BLK8','AFF2'],
+  ['BLK2','BLK3'], ['BLK3','BLK4'],
+  ['BLK3','LNK13'], ['BLK4','LNK13'],
+  ['BLK4','SCN7'], ['BLK5','SCN7'], ['BLK6','SCN7'],
+  // 链接流程
+  ['LNK13','LNK1'], ['LNK1','LNK19'],
+  ['SCN7','NEW1'], ['SCN1','NEW1'],
+  ['SCN6','BLK5'], ['SCN6','NEW30'], ['SCN6','HKP38'],
+  // 引文PN流程
+  ['QUO2','QUO22'], ['QUO6','QUO20'], ['QUO20','QUO22'],
+  // NER → REL
+  ['NER1','NER3'], ['NER3','NER7'], ['NER7','REL1'],
+  ['NER1','REL1'],
+  ['REL1','REL3'], ['REL3','REL5'],
+  // 质量检查
+  ['CHK1','CHK11'], ['CHK7','CHK11'], ['CHK10','CHK11'],
+  ['CHK11','QLT1'],
+  ['QLT1','QLT5'], ['QLT5','SCN6'], ['QLT5','QLT12'],
+  ['QLT12','MEA1'], ['QLT12','HKP27'],
+  // MEA / KLG 度量
+  ['MEA1','MEA2'], ['MEA2','MEA3'], ['MEA3','MEA4'],
+  ['KLG1','KLG3'], ['KLG3','KLG7'], ['KLG7','MEA2'],
+  // 实体纠正 / 概念演化
+  ['RUL1','CRR1'],
+  ['CRR1','CRR2'], ['CRR4','CRR2'], ['CRR2','CRR3'],
+  ['CRR3','CRR5'], ['CRR5','EVV1'],
+  ['EVV1','EVV5'], ['EVV5','EVV6'], ['EVV5','SCN27'],
+  ['SCN27','CHK7'], ['SCN27','EVV5'],
+  // AFF 机构关联
+  ['AFF2','AFF1'], ['AFF1','NEW28'],
+  ['AFF1','AFF3'], ['AFF3','AFF4'],
+  // HKP 家务流程
+  ['HKP62','HKP2'], ['HKP62','HKP13'], ['HKP62','FIX5'], ['HKP62','HKP44'],
+  ['HKP2','HKP3'], ['HKP2','RCH9'],
+  ['HKP3','QUO2'],
+  ['HKP10','HKP35'], ['HKP10','RFT1'],
+  ['HKP13','HKP14'], ['HKP14','LNT1'],
+  ['HKP44','HKP45'],
+  ['HKP48','HKP10'],
+  // LNT 格式链
+  ['LNT1','LNT5'], ['LNT5','LNT14'], ['LNT14','HKP27'],
+  // 充实 / 重构
+  ['RCH1','RCH9'], ['RCH9','QLT1'],
+  ['RFT1','RFT5'], ['RFT5','RFT10'], ['RFT10','QLT1'],
+  // 发布流程
+  ['ADM4','HKP27'],
+  // 扫描触发充实
+  ['SCN1','RCH1'],
+  // 知识评估触发
+  ['CHK11','KLG1'],
+  // APP 输入（QLT → APP）
+  ['QLT12','APP5'],
+];
+
+// ═══════════════════════════════════════════════════════════
+//  CANVAS SETUP
+// ═══════════════════════════════════════════════════════════
+
+const LEGEND_W = 340;
+const W = window.innerWidth - LEGEND_W;
+const H = window.innerHeight;
+const R = 22; // node radius
+
+const svg = d3.select('#graph');
+
+// Defs
+const defs = svg.append('defs');
+
+// Arrow marker (white)
+defs.append('marker')
+  .attr('id','arr')
+  .attr('viewBox','0 -4 9 8')
+  .attr('refX', R + 10)
+  .attr('refY', 0)
+  .attr('markerWidth', 6)
+  .attr('markerHeight', 6)
+  .attr('orient','auto')
+  .append('path')
+  .attr('d','M0,-4L9,0L0,4Z')
+  .attr('fill','rgba(160,200,255,0.35)');
+
+// Highlighted arrow marker
+defs.append('marker')
+  .attr('id','arr-hi')
+  .attr('viewBox','0 -4 9 8')
+  .attr('refX', R + 10)
+  .attr('refY', 0)
+  .attr('markerWidth', 6)
+  .attr('markerHeight', 6)
+  .attr('orient','auto')
+  .append('path')
+  .attr('d','M0,-4L9,0L0,4Z')
+  .attr('fill','rgba(200,230,255,0.75)');
+
+// Glow filter
+const flt = defs.append('filter').attr('id','glow')
+  .attr('x','-60%').attr('y','-60%')
+  .attr('width','220%').attr('height','220%');
+flt.append('feGaussianBlur').attr('stdDeviation','4').attr('result','blur');
+const fm = flt.append('feMerge');
+fm.append('feMergeNode').attr('in','blur');
+fm.append('feMergeNode').attr('in','SourceGraphic');
+
+// Soft glow filter for halos
+const flt2 = defs.append('filter').attr('id','soft')
+  .attr('x','-30%').attr('y','-30%')
+  .attr('width','160%').attr('height','160%');
+flt2.append('feGaussianBlur').attr('stdDeviation','18').attr('result','b2');
+
+// Grid
+const gridG = svg.append('g');
+const GS = 55;
+for (let x = 0; x < W; x += GS)
+  gridG.append('line').attr('class','grid-line')
+    .attr('x1',x).attr('y1',0).attr('x2',x).attr('y2',H);
+for (let y = 0; y < H; y += GS)
+  gridG.append('line').attr('class','grid-line')
+    .attr('x1',0).attr('y1',y).attr('x2',W).attr('y2',y);
+
+// Zoomable layer
+const g = svg.append('g');
+
+svg.call(d3.zoom()
+  .scaleExtent([0.15, 5])
+  .on('zoom', ev => g.attr('transform', ev.transform))
+);
+
+// ═══════════════════════════════════════════════════════════
+//  CLUSTER CENTRES
+// ═══════════════════════════════════════════════════════════
+
+const clusterCx = {};
+Object.entries(CLUSTER_POS).forEach(([k,[rx,ry]]) => {
+  clusterCx[k] = { x: rx * W, y: ry * H };
+});
+
+// ═══════════════════════════════════════════════════════════
+//  NODES + LINKS
+// ═══════════════════════════════════════════════════════════
+
+const nodeById = new Map();
+const nodes = RAW_NODES.map(n => {
+  const c = clusterCx[n.g];
+  const obj = {
+    id: n.id, group: n.g, desc: n.d,
+    x: c.x + (Math.random() - 0.5) * 90,
+    y: c.y + (Math.random() - 0.5) * 90,
+  };
+  nodeById.set(n.id, obj);
+  return obj;
+});
+
+const links = RAW_LINKS
+  .filter(([s,t]) => nodeById.has(s) && nodeById.has(t))
+  .map(([source,target]) => ({ source, target }));
+
+// ═══════════════════════════════════════════════════════════
+//  CLUSTER HALOS
+// ═══════════════════════════════════════════════════════════
+
+const haloLayer = g.append('g');
+const haloEls = {};
+Object.keys(GROUPS).forEach(grp => {
+  haloEls[grp] = haloLayer.append('ellipse')
+    .attr('class','cluster-halo')
+    .attr('fill', GROUPS[grp].color)
+    .attr('fill-opacity', 0.045)
+    .attr('stroke', GROUPS[grp].color)
+    .attr('stroke-opacity', 0.09)
+    .attr('stroke-width', 1)
+    .attr('stroke-dasharray', '4 3')
+    .attr('filter','url(#soft)');
+});
+
+// ═══════════════════════════════════════════════════════════
+//  LINKS
+// ═══════════════════════════════════════════════════════════
+
+const linkLayer = g.append('g');
+const linkEls = linkLayer.selectAll('path')
+  .data(links).join('path')
+  .attr('class','link')
+  .attr('marker-end','url(#arr)');
+
+// ═══════════════════════════════════════════════════════════
+//  NODES
+// ═══════════════════════════════════════════════════════════
+
+const nodeLayer = g.append('g');
+const nodeEls = nodeLayer.selectAll('g.node')
+  .data(nodes).join('g')
+  .attr('class','node')
+  .call(d3.drag()
+    .on('start', (ev,d) => { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx=d.x; d.fy=d.y; })
+    .on('drag',  (ev,d) => { d.fx=ev.x; d.fy=ev.y; })
+    .on('end',   (ev,d) => { if (!ev.active) sim.alphaTarget(0); d.fx=null; d.fy=null; })
+  )
+  .on('mouseover', onNodeOver)
+  .on('mousemove', onNodeMove)
+  .on('mouseout',  onNodeOut);
+
+// Glow halo ring
+nodeEls.append('circle')
+  .attr('class','halo-ring')
+  .attr('r', R + 7)
+  .attr('stroke', d => GROUPS[d.group].color)
+  .attr('fill', 'none')
+  .attr('filter','url(#glow)');
+
+// Main body
+nodeEls.append('circle')
+  .attr('class','body')
+  .attr('r', R)
+  .attr('fill', d => GROUPS[d.group].color)
+  .attr('stroke', d => GROUPS[d.group].color);
+
+// Label
+nodeEls.append('text')
+  .attr('class','label')
+  .text(d => d.id);
+
+// ═══════════════════════════════════════════════════════════
+//  SIMULATION
+// ═══════════════════════════════════════════════════════════
+
+function clusterForce(alpha) {
+  const str = 0.18;
+  nodes.forEach(d => {
+    const c = clusterCx[d.group];
+    if (!c) return;
+    d.vx -= (d.x - c.x) * str * alpha;
+    d.vy -= (d.y - c.y) * str * alpha;
+  });
+}
+
+const sim = d3.forceSimulation(nodes)
+  .force('link', d3.forceLink(links).id(d=>d.id).distance(72).strength(0.28))
+  .force('charge', d3.forceManyBody().strength(-260).distanceMax(320))
+  .force('collide', d3.forceCollide(R + 14))
+  .force('cluster', clusterForce)
+  .on('tick', tick);
+
+function tick() {
+  // Update link paths (arc curves)
+  linkEls.attr('d', d => {
+    const sx = d.source.x, sy = d.source.y;
+    const tx = d.target.x, ty = d.target.y;
+    const dx = tx - sx, dy = ty - sy;
+    const len = Math.sqrt(dx*dx + dy*dy);
+    if (len < 1) return '';
+    // Slight curve to distinguish parallel edges
+    const dr = len * 1.5;
+    return `M${sx},${sy}A${dr},${dr} 0 0,1 ${tx},${ty}`;
+  });
+
+  // Update node positions
+  nodeEls.attr('transform', d => `translate(${d.x},${d.y})`);
+
+  // Update cluster halos
+  const bounds = {};
+  nodes.forEach(d => {
+    (bounds[d.group] = bounds[d.group] || {xs:[],ys:[]}).xs.push(d.x);
+    bounds[d.group].ys.push(d.y);
+  });
+  Object.entries(bounds).forEach(([grp, b]) => {
+    const cx = d3.mean(b.xs), cy = d3.mean(b.ys);
+    const rx = Math.max((d3.max(b.xs)-d3.min(b.xs))/2 + 42, 36);
+    const ry = Math.max((d3.max(b.ys)-d3.min(b.ys))/2 + 42, 36);
+    haloEls[grp]?.attr('cx',cx).attr('cy',cy).attr('rx',rx).attr('ry',ry);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  HOVER: highlight neighbourhood
+// ═══════════════════════════════════════════════════════════
+
+const tip = document.getElementById('tip');
+
+function onNodeOver(ev, d) {
+  const nbr = new Set([d.id]);
+  links.forEach(l => {
+    const s = typeof l.source === 'object' ? l.source.id : l.source;
+    const t = typeof l.target === 'object' ? l.target.id : l.target;
+    if (s === d.id) nbr.add(t);
+    if (t === d.id) nbr.add(s);
+  });
+  linkEls
+    .classed('highlighted', l => {
+      const s = typeof l.source === 'object' ? l.source.id : l.source;
+      const t = typeof l.target === 'object' ? l.target.id : l.target;
+      return s === d.id || t === d.id;
+    })
+    .attr('marker-end', l => {
+      const s = typeof l.source === 'object' ? l.source.id : l.source;
+      const t = typeof l.target === 'object' ? l.target.id : l.target;
+      return (s === d.id || t === d.id) ? 'url(#arr-hi)' : 'url(#arr)';
+    });
+  nodeEls.select('.body')
+    .attr('fill-opacity', n => nbr.has(n.id) ? 1 : 0.2)
+    .attr('stroke-opacity', n => nbr.has(n.id) ? 0.9 : 0.15);
+  nodeEls.select('.halo-ring')
+    .attr('stroke-opacity', n => nbr.has(n.id) ? 0.4 : 0.04);
+
+  const grp = GROUPS[d.group];
+  tip.innerHTML = `
+    <div class="t-id" style="color:${grp.color}">${d.id}</div>
+    <div class="t-desc">${d.desc}</div>
+    <div class="t-grp">${grp.label} · ${d.group}</div>
+  `;
+  tip.style.display = 'block';
+  positionTip(ev);
+}
+
+function onNodeMove(ev) { positionTip(ev); }
+
+function onNodeOut() {
+  linkEls.classed('highlighted', false).attr('marker-end','url(#arr)');
+  nodeEls.select('.body').attr('fill-opacity', 0.82).attr('stroke-opacity', 0.7);
+  nodeEls.select('.halo-ring').attr('stroke-opacity', 0.18);
+  tip.style.display = 'none';
+}
+
+function positionTip(ev) {
+  const x = ev.clientX + 16, y = ev.clientY - 8;
+  tip.style.left = Math.min(x, window.innerWidth - LEGEND_W - 200) + 'px';
+  tip.style.top  = Math.min(y, window.innerHeight - 90) + 'px';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  LEGEND
+// ═══════════════════════════════════════════════════════════
+
+const legendEl = document.getElementById('legend');
+Object.entries(GROUPS).forEach(([code, info]) => {
+  const count = nodes.filter(n => n.group === code).length;
+  const div = document.createElement('div');
+  div.className = 'lg';
+  div.innerHTML = `
+    <div class="lg-dot" style="background:${info.color};box-shadow:0 0 7px ${info.color}60"></div>
+    <div>
+      <div>
+        <span class="lg-code" style="color:${info.color}">${code}</span>
+        <span class="lg-name">${info.label}</span>
+        <span style="font-size:12px;color:#2d3a50;margin-left:6px">${count}</span>
+      </div>
+      <div class="lg-desc">${info.desc}</div>
+    </div>
+  `;
+  legendEl.appendChild(div);
+});
+
+// ═══════════════════════════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════════════════════════
+
+document.getElementById('stats').textContent =
+  `${nodes.length} 节点  ·  ${links.length} 依赖边  ·  ${Object.keys(GROUPS).length} 组别`;
+
+// ═══════════════════════════════════════════════════════════
+//  RESET BUTTON
+// ═══════════════════════════════════════════════════════════
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  nodes.forEach(d => {
+    const c = clusterCx[d.group];
+    d.x = c.x + (Math.random()-0.5)*90;
+    d.y = c.y + (Math.random()-0.5)*90;
+    d.vx = 0; d.vy = 0;
+    d.fx = null; d.fy = null;
+  });
+  sim.alpha(0.8).restart();
+});
+
+</script>
+</body>
+</html>

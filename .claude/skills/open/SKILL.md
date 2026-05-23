@@ -1,6 +1,6 @@
 ---
 name: open
-description: 用系统编辑器打开文件。无参数时打开上一次对话产生或修改的文件；带参数时打开指定文件。编辑器优先级：$VISUAL > $EDITOR > cursor > code > nvim > vim > nano。
+description: 用系统编辑器打开文件。无参数时打开上一次对话产生或修改的文件；带参数时打开指定文件。编辑器优先级：subl >  atom > zed > geditor > ghostwriter >  glow > micro > nano > pico > marktext > typora > nvim > vim。
 ---
 
 # /open — 用编辑器打开文件
@@ -14,21 +14,35 @@ description: 用系统编辑器打开文件。无参数时打开上一次对话�
 
 ## 步骤 1 · 检测可用编辑器
 
+优先读取缓存，缓存未命中时才遍历候选列表：
+
 ```bash
-# 按优先级检测，取第一个可用的
-_detect_editor() {
-  for candidate in "$VISUAL" "$EDITOR" subl code zed nvim vim nano pico micro; do
-    [ -z "$candidate" ] && continue
-    if command -v "$candidate" &>/dev/null; then
-      echo "$candidate"; return
-    fi
-  done
-  echo ""
-}
-EDITOR_CMD=$(_detect_editor)
+CACHE_FILE="$HOME/.cache/claude_open_editor"
+
+if [ -f "$CACHE_FILE" ]; then
+  EDITOR_CMD=$(cat "$CACHE_FILE")
+else
+  _detect_editor() {
+    for candidate in subl atom zed geditor ghostwriter glow micro nano pico marktext typora nvim vim ; do
+      [ -z "$candidate" ] && continue
+      if command -v "$candidate" &>/dev/null; then
+        echo "$candidate"; return
+      fi
+    done
+    echo ""
+  }
+  EDITOR_CMD=$(_detect_editor)
+  [ -n "$EDITOR_CMD" ] && mkdir -p "$HOME/.cache" && echo "$EDITOR_CMD" > "$CACHE_FILE"
+fi
 ```
 
 若没有找到任何可用编辑器，向用户报告并退出。
+
+缓存刷新：若用户在参数中指定了编辑器（如 `use subl`），以指定值为准并更新缓存：
+
+```bash
+echo "$EDITOR_CMD" > "$CACHE_FILE"
+```
 
 ## 步骤 2 · 确定要打开的文件
 
