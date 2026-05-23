@@ -23,3 +23,29 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/129
+
+---
+
+## ADM2 实施（2026-05-23）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 增加 validate_gene_naming() 函数 | ✅ | `_validate_gene_naming()` 实现两条规则 |
+| 2 | local/gene/ 下文件必须用 LOCAL- 前缀 | ✅ | 规则 1 实现 |
+| 3 | LOCAL- 前缀文件必须在 local/gene/ | ✅ | 规则 2 实现 |
+| 4 | warn-level 不 block | ✅ | stderr 输出，exit 0 |
+| 5 | 提示引用 CONSTITUTION §3.1 | ✅ | 警告消息含 §3.1 引用 |
+
+**Commits**:
+- `eddb102`: implement RFC-ggs-0003: hook 增加基因命名校验（warn-level）
+
+---
+
+## ADM3 Review（2026-05-23）
+
+**结论**: faithful
+**差异说明**: RFC 伪代码有逻辑冲突，ADM2 以更清晰的两条规则重写，语义完全一致
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
