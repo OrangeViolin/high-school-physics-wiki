@@ -10,13 +10,13 @@ tags: []
 born: 2026-05-10
 ---
 
-# E3 wikilink-pass — 增量自动链接化
+# BLK3 wikilink-pass — 增量自动链接化
 
 **定义**：扫描最近修改的页面，自动将正文中出现的实体名补充为 `[[wikilink]]`。
 
 ## 与 E2 的区别
 
-E2 是对语料/章节原文的全量链接化；E3 是对 wiki 页面的**增量**链接化，每次只处理近期修改的页面，成本低。
+BLK2 是对语料/章节原文的全量链接化；BLK3 是对 wiki 页面的**增量**链接化，每次只处理近期修改的页面，成本低。
 
 ## 前置条件
 
@@ -72,7 +72,7 @@ python3 wiki/scripts/record_revision.py <slug> \
 
 ```bash
 # 找出被修改的页面（与 HEAD 对比）
-git diff --name-only HEAD -- 'site/wiki/pages/*.md' | while read f; do
+git diff --name-only HEAD -- 'docs/wiki/pages/*.md' | while read f; do
   slug=$(basename "$f" .md)
   python3 wiki/scripts/record_revision.py "$slug" \
     --summary "wikify: BLK3 增量自动链接化" --author butler
