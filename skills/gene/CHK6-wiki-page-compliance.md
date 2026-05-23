@@ -18,7 +18,7 @@ born: 2026-05-18
 | 过时错误 | 所有文档 | 引用了已不存在/已改名的基因、脚本、skill、spec、路径 |
 | 逻辑错误 | 所有文档 | 文档内部前后矛盾、步骤跳跃、示例与规则不符 |
 | 违宪违法 | 所有文档 | 违反 CONSTITUTION.md 或 LAW.md 规定的操作或描述 |
-| C1–C8 格式 | 仅 wiki 页面 | 破折号、段落、AI套话、PN断言、语义块、引文、wikilink |
+| C1–C9 格式 | 仅 wiki 页面 | 破折号、段落、AI套话、PN断言、语义块、引文、wikilink、语义块空格 |
 
 **调用形式**：`/comply <文件路径>` 或作为其他 skill 的内嵌步骤。
 
@@ -30,7 +30,7 @@ born: 2026-05-18
 
 | 层级 | 文件 | 适用检查项 |
 |------|------|-----------|
-| L1 | `CONSTITUTION.md` | N1–N6、C1–C8 全部 |
+| L1 | `CONSTITUTION.md` | N1–N6、C1–C9 全部 |
 | L2 | `CLAUDE.md`（含 `local/config.md`） | N3 类型表、WIKI_LANG |
 | L3 | `LAW.md` | N4 label 唯一性 |
 
@@ -134,7 +134,7 @@ label = fm.get('label', '')
 aliases = fm.get('aliases', []) or []
 slug = path.stem
 try:
-    pages = json.loads(pathlib.Path('wiki/data/pages.json').read_text()).get('pages', {})
+    pages = json.loads(pathlib.Path('docs/wiki/pages.json').read_text()).get('pages', {})
 except Exception:
     print('  - pages.json 不可读，跳过'); exit()
 issues = []
@@ -195,7 +195,7 @@ print('\n'.join(issues) if issues else 'OK')
 
 ---
 
-## 第二组：文字内容检查（C1–C8）
+## 第二组：文字内容检查（C1–C9）
 
 ### C1 破折号滥用（CONSTITUTION §11.1）
 
@@ -341,6 +341,16 @@ grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || ec
 
 ---
 
+### C9 语义块空格缺失（CONSTITUTION §13.2）
+
+**规则**：`:::` 与块类型名之间必须有空格。`:::query`（无空格）导致解析静默失效。
+
+```bash
+grep -n "^:::[a-zA-Z]" <文件路径> | sed 's/^/  - /' || echo "OK"
+```
+
+---
+
 ## 输出格式
 
 ```
@@ -367,8 +377,9 @@ wiki-page-compliance: <文件路径>
 ✓ C6 引文格式       （0 问题）
 ✓ C7 标题wikilink   （0 问题）
 ✓ C8 截断wikilink   （0 问题）
+✓ C9 语义块空格     （0 问题）
 
-总计：2 项需修复，13 项通过
+总计：2 项需修复，14 项通过
 ```
 
 ---
@@ -379,5 +390,5 @@ wiki-page-compliance: <文件路径>
 |------|------|
 | CHK1/CHK2 | 人物/参考页内容质量检查（节结构、内容深度） |
 | CHK5 | 非 wiki 页面合规检查（LAW、gene、脚本等） |
-| CHK6（本基因） | wiki 页面全量合规检查（结构 N1–N7 + 内容 C1–C8，共 15 项） |
+| CHK6（本基因） | wiki 页面全量合规检查（结构 N1–N7 + 内容 C1–C9，共 16 项） |
 | /comply skill | CHK6 的 Claude 入口 |

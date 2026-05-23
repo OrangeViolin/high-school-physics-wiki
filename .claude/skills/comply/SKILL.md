@@ -1,6 +1,6 @@
 ---
 name: comply
-description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行C1–C9格式检查。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
+description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行N1–N7结构检查+C1–C9内容检查（共16项）。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
 ---
 
 # /comply — 项目文件合规检查
@@ -16,18 +16,18 @@ description: 对任意项目文件（gene、spec、skill、script、wiki页面�
 
 ## 概述
 
-对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查，**只报告，不修改文件**。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C8 格式检查。
+对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查，**只报告，不修改文件**。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C9 格式检查。
 
 | 检查层 | 适用对象 | 对应基因 |
 |--------|---------|---------|
 | T 过时 / L 逻辑 / V 违宪 | 所有文件（含 Python 脚本） | **CHK5** genome-compliance（T/L/V 组） |
-| C1–C8 格式 | 仅 wiki 页面 | **CHK6** wiki-page-compliance |
+| C1–C9 格式 | 仅 wiki 页面 | **CHK6** wiki-page-compliance |
 
-非 wiki 文件按 CHK5 的 T/L/V 组执行（详见 `skills/gene/CHK5-genome-compliance.md`）；wiki 页面在此基础上额外执行以下 C1–C8。
+非 wiki 文件按 CHK5 的 T/L/V 组执行（详见 `skills/gene/CHK5-genome-compliance.md`）；wiki 页面在此基础上额外执行以下 C1–C9。
 
 ---
 
-## C1–C8 格式检查（仅限 wiki 页面）
+## C1–C9 格式检查（仅限 wiki 页面）
 
 仅当目标文件位于 `docs/wiki/pages/` 目录下时执行，按 `skills/gene/CHK6-wiki-page-compliance.md` 定义。
 
@@ -158,19 +158,12 @@ grep -n "^#{1,3} .*\[\[" <文件路径> | sed 's/^/  - /' || echo "OK"
 grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || echo "OK"
 ```
 
-### C9 裸单字 Wikilink（CONSTITUTION §8.5）
+### C9 语义块空格缺失（CONSTITUTION §13.2）
 
-规则：`[[字]]`（双括号内仅一个汉字，无消歧义后缀）属于违规，须改为 `[[字_(类别)|字]]` 或去掉链接。
+规则：`:::` 与块类型名之间必须有空格。`:::query`（无空格）导致解析静默失效。
 
-```python
-import re, sys
-txt = open(sys.argv[1]).read()
-body = txt.split('---', 2)[-1] if txt.startswith('---') else txt
-issues = []
-for i, line in enumerate(body.splitlines(), 1):
-    for m in re.finditer(r'\[\[([一-鿿])\]\]', line):
-        issues.append(f'  - line {i}: 裸单字链接 [[{m.group(1)}]]，须消歧义或去链')
-print('\n'.join(issues) if issues else 'OK')
+```bash
+grep -n "^:::[a-zA-Z]" <文件路径> | sed 's/^/  - /' || echo "OK"
 ```
 
 ---
