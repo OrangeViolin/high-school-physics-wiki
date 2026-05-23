@@ -886,14 +886,14 @@ TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`
 
 ### 4-D 验证与提交
 
-- [ ] 验证 `pages.json` 中章节条目含 `chapter` 字段（否则 book card chip 不显示）：
+- [ ] **CHK12**（chapter-integrity-check）：执行章节完整性检查（前置：`local/chapter_list.py` 已定义 `EXPECTED_CHAPTERS`）：
   ```bash
-  python3 -c "
-  import json; d=json.load(open('docs/wiki/pages.json'))
-  ch = next((v for v in d['pages'].values() if v.get('type')=='chapter' and v.get('chapter')), None)
-  print('chapter field OK:', ch['chapter'] if ch else 'MISSING — 检查 build_chapter_pages.py 是否写入 chapter 字段')
-  "
+  python3 wiki/scripts/chapter_integrity.py
+  # 如有错误，自动修复后再检查：
+  python3 wiki/scripts/chapter_integrity.py --fix
+  python3 wiki/scripts/chapter_integrity.py
   ```
+  确认 C01–C07 全部通过（type/label/book_seq 正确，frontmatter 一致，语料 H2 全覆盖）。
 - [ ] `./wiki-daemon.sh start`，访问首页，确认 book card 中章节 chip（Ch.1、Ch.2…）正常显示
 - [ ] `./wiki-daemon.sh restart` 后章节 chip 仍然显示（daemon 重建注册表不应丢失 chapter 字段）
 - [ ] 访问 `#Contents`，确认目录页所有 wikilink 可点击跳转
