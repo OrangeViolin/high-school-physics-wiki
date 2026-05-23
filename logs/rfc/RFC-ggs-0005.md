@@ -23,3 +23,29 @@
 **规范预检**: 需注意：RFC 中 CHK7 编号已被占用，ADM2 实施时改为 CHK12
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/131
+
+---
+
+## ADM2 实施（2026-05-23）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | wiki/scripts/chapter_integrity.py | ✅ | 参数化，从 local/chapter_list.py 加载章节列表 |
+| 2 | 共享基因（CHK7→CHK12） | ✅ | skills/gene/CHK12-chapter-integrity-check.md |
+| 3 | BIRTH.spec.md Phase 4-D 更新 | ✅ | 弱验证替换为 CHK12 调用（含 --fix） |
+| 4 | ggs local/chapter_list.py | ✅ | ggs 专属章节列表迁入 local/ |
+
+**Commits**:
+- `7af72d2`: implement RFC-ggs-0005（memex）
+- `c34aeb6`: rfc(ggs-0005): 创建 local/chapter_list.py（ggs）
+
+---
+
+## ADM3 Review（2026-05-23）
+
+**结论**: faithful
+**差异说明**: RFC 命名 CHK7 与现有基因冲突，ADM2 修正为 CHK12（规范预检指出的问题）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
