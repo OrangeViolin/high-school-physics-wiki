@@ -202,7 +202,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK3-content-boundary-audit](CHK3-content-boundary-audit.md) | 25 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类；句子级颗粒度，段落末尾兜底） | general | [shiji-kb] |
 | [CHK4-exhaustive-coverage-verify](CHK4-exhaustive-coverage-verify.md) | 20 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
 | [CHK5-genome-compliance](CHK5-genome-compliance.md) | 20 | 基因组合规检查（gene/skill/law/spec/SKILL_W*.md；目录结构 D1–D5、gene frontmatter G1–G6、内容时效 S1–S5） | general | [aima] |
-| [CHK6-wiki-page-compliance](CHK6-wiki-page-compliance.md) | 20 | Wiki 页面全量合规检查（结构 N1–N6 + 内容 C1–C8，共 14 项，/comply skill 入口） | general | [aima] |
+| [CHK6-wiki-page-compliance](CHK6-wiki-page-compliance.md) | 21 | Wiki 页面全量合规检查（结构 N1–N7 + 内容 C1–C9，共 16 项，/comply skill 入口） | general | [aima] |
 | [CHK7-new-page-system-check](CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验（渲染、插件、历史、Recent Changes 端到端 checklist，Phase 8-A Pilot 专用） | general | [memex] |
 | [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
 | [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |

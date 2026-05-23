@@ -764,4 +764,24 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ---
 
+## 2026-05-23
+
+#### CHK6 功能完善 + 合规自修（/comply CHK6 自查结果）
+
+**更新（1 个）：**
+
+- [CHK6-wiki-page-compliance.md](CHK6-wiki-page-compliance.md)（memex）
+  - **新增 C9 检查**：`语义块空格缺失`（CONSTITUTION §13.2）——`grep -n "^:::[a-zA-Z]"` 检测 `:::` 后紧跟字母（无空格）导致解析静默失效的情况
+  - **N4 路径修复**：`wiki/data/pages.json` → `docs/wiki/pages.json`（过时路径修复，运行时 FileNotFoundError）
+  - C1–C8 → C1–C9，共 **16 项**（N1–N7 + C1–C9）
+  - WU 20 → 21
+
+**同步更新：**
+- `.claude/skills/comply/SKILL.md`：C9 定义从"裸单字 Wikilink"（已移至 N7）同步为"语义块空格缺失（§13.2）"；全文"C1–C8"→"C1–C9"；description 补充"N1–N7 + C1–C9，共 16 项"
+- gene/README.md：CHK6 说明从"N1–N6 + C1–C8，共 14 项"更新为"N1–N7 + C1–C9，共 16 项"，WU 20→21
+
+当前总量：**340 个**基因文件（其中 **337 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 README.md 和 CHANGELOG.md）。
+
+---
+
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
