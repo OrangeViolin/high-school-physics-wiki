@@ -10,6 +10,7 @@ MEMEX_SKILLS="$HOME/memex/.claude/skills"
 TARGET_DIR="$WIKI_ROOT/.claude/skills"
 
 SHARED_SKILLS=(
+  boot
   butler
   chapter-scan
   commit
