@@ -33,11 +33,12 @@ Butler 在大量执行 enrich 时，产生典型链式文风：
 
 | 场景 | 处理 |
 |------|------|
-| prose 层任何 `——` | **必须全部清零** |
+| 单段含 ≥2 个 `——` | **需修复**，替换为正确标点 |
+| 单段含 1 个 `——` | **保留**，无需修改 |
 | blockquote / 标题行内 | **绝对不处理** |
 | 生卒年 `（1903—1957）` | 保留（单破折号 `—`，非双 `——`） |
 
-**目标**：处理后 prose 层 `——` 数量 = 0，不允许任何例外。
+**目标**：处理后任何段落中 `——` 数量 ≤ 1。链式多 `——` 清零，单 `——` 允许保留。
 
 ## 替换规则（语义优先）
 
@@ -95,20 +96,22 @@ def scan_violations(pages_dir='docs/wiki/pages'):
     results = []
     for f in pathlib.Path(pages_dir).rglob('*.md'):
         text = f.read_text()
-        dash_count = 0
+        violation_dashes = 0
         long_paras = 0
         for para in text.split('\n\n'):
             if para.startswith('>') or para.startswith('#'):
                 continue
-            dash_count += len(re.findall('——', para))
+            para_dashes = len(re.findall('——', para))
+            if para_dashes >= 2:
+                violation_dashes += para_dashes
             if len(para) > 150:
                 long_paras += 1
-        if dash_count >= 2 or long_paras >= 1:
-            results.append((dash_count, long_paras, f.name))
+        if violation_dashes > 0 or long_paras >= 1:
+            results.append((violation_dashes, long_paras, f.name))
     return sorted(results, reverse=True)
 
 for dashes, longs, name in scan_violations():
-    print(f'破折号:{dashes:3d}  长段:{longs}  {name}')
+    print(f'违规破折号:{dashes:3d}  长段:{longs}  {name}')
 ```
 
 单页模式直接跳到步骤二。
@@ -132,8 +135,18 @@ EOF
 ### 步骤四：验证
 
 ```bash
-grep "——" docs/wiki/pages/<SLUG>.md | grep -v "^>"
-# 必须返回空。有任何输出 = 修复不完整，需继续处理。
+# 检查是否还有段落含 ≥2 个破折号
+python3 -c "
+import re, sys, pathlib
+text = pathlib.Path(sys.argv[1]).read_text()
+for i, para in enumerate(text.split('\n\n'), 1):
+    if para.startswith('>') or para.startswith('#'):
+        continue
+    dashes = len(re.findall('——', para))
+    if dashes >= 2:
+        print(f'段落{i}: {dashes} 个破折号，需继续处理')
+" docs/wiki/pages/<SLUG>.md
+# 无输出 = 所有段落破折号 ≤ 1，验证通过
 ```
 
 ## 注意事项
