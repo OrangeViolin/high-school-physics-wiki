@@ -116,10 +116,24 @@ export default {
         article[data-type="chapter"] blockquote .pn-label {
           margin-left: calc(-6.8em - (1em / 0.72) - 3px);
         }
+        /* ── chapter 页面：重置浏览器默认 figure 边距 ── */
+        article[data-type="chapter"] .wiki-figure {
+          margin-left: 0;
+          margin-right: 0;
+        }
+        /* ── chapter 页面：图片/表格 PN 与段落 PN 一致左对齐 ── */
+        article[data-type="chapter"] .wiki-figure .pn-label,
+        article[data-type="chapter"] .wiki-table  .pn-label {
+          float: left;
+          margin-left: -6.8em;
+          width: 6.2em;
+          text-align: right;
+          clear: both;
+        }
       }
 
       .wiki-figure .pn-label,
-      .wiki-table  .pn-label { display: block; margin-bottom: .3em; }
+      .wiki-table  .pn-label { margin-bottom: .3em; }
     `;
     document.head.appendChild(style);
 
