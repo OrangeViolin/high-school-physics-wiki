@@ -486,10 +486,10 @@
 
 > 命名约定：`{id}.config.js`，由引擎以 `import('../local/config/' + id + '.config.js')` 动态加载。
 
-### 2-B 创建 About 页面
+### 2-B 使用 NEW1 创建 About 页面
 
 topnav 的「关于/About」链接指向 `#About`，若页面不存在则显示 404。
-在 `docs/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
+使用 NEW1 在 `docs/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
 
 **询问用户以下信息后创建文件（语言必须与 `WIKI_LANG` 一致）：**
 - Wiki 主题一句话介绍
@@ -543,7 +543,7 @@ description: One-line description
 …
 ```
 
-> 此文件须通过 `add_page.py` 创建，保留修订历史记录。
+> 此文件须通过 NEW1（add_page.py）创建，保留修订历史记录。
 
 > ⚠️ **创建后必须重建注册表**：`./wiki-daemon.sh start` 会自动重建 `pages.json` + `pages.lite.json`。
 > 这两个文件需要 commit 到 repo，线上静态部署才能找到页面。
@@ -1233,7 +1233,7 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 6-B 全文索引构建完成"
 
 **前置条件**：Phase 6 完成（基础数据就绪），**非章节词条建立之前**执行。
 
-**目标**：推导该 wiki 的实体类型体系，调整 `config/types.js` 配置，为后续批量建页和分类查询建立类型先验。
+**目标**：推导该 wiki 的实体类型体系，调整 `config/types.js` 配置，为后续通过 NEW1 批量建页和分类查询建立类型先验。
 
 ### 7-A 实体类型勘探（SCN23）
 
@@ -1448,9 +1448,9 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 **前置条件**：Phase 8 完成（butler 基础设施就绪、首轮试跑无报错）。
 
-**目标**：在 butler 正式循环启动之前，为每个主要词条类型手建 1 个高质量示范页，以：
+**目标**：在 butler 正式循环启动之前，通过 NEW1 为每个主要词条类型手建 1 个高质量示范页，以：
 1. 端到端验证每个类型的模板（frontmatter + 节结构 + PN 引注 + wikilink）是否可正常渲染
-2. 发现并修复工作流或模板问题，避免在大规模建页时重复犯错
+2. 发现并修复工作流或模板问题，避免在大规模通过 NEW1 建页时重复犯错
 3. 为 butler 提供可参照的内容质量基线（butler 的 W4 评估和 enrich 扩充均参考同类已有页面）
 
 **执行机制**：Phase 9 分两阶段——**9-A 试建核验**（单页系统集成验证）和 **9-B 批量循环**（SCN27 → QUO23 → EVV5 → EVV6 迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
@@ -1459,11 +1459,11 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ### 9-A 试建核验（进入循环前的一次性检验）
 
-**目的**：在批量建页前，先手建 **1 个页面**（选择最有把握的类型，如 concept），端到端验证 wiki 引擎、插件、历史与最近变更全链路无断裂。
+**目的**：在通过 NEW1 批量建页前，先使用 NEW1 手建 **1 个页面**（选择最有把握的类型，如 concept），端到端验证 wiki 引擎、插件、历史与最近变更全链路无断裂。
 
 **执行**：
 
-1. 手动执行一次建页（选语料信息最丰富的 concept 类实体）：
+1. 使用 NEW1 手动执行一次建页（选语料信息最丰富的 concept 类实体）：
    ```bash
    WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {{slug}} - \
      --summary "pilot: 8-A trial page — {{label}}" << 'EOF'
@@ -1471,7 +1471,24 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
    EOF
    ```
 
-2. 执行 **CHK7**（new-page-system-check）——运行自动化验证脚本：
+2. 执行 **QUO7**（pn-format-lint）——对新建页面执行 PN 格式检查并自动修复，拦截逗号合并、半角括号等违规格式（CONSTITUTION §7.1）：
+
+   ```bash
+   python3 "$MEMEX_ROOT/wiki/scripts/butler/pn_format_lint.py" {{slug}} --fix
+   ```
+
+   若有自动修复（脚本输出 `Fixed:`），重新记录修订历史：
+
+   ```bash
+   REVISION_LOG="docs/wiki/history/{{bucket}}/{{slug}}.md"
+   if [ -f "$REVISION_LOG" ]; then
+     python3 "$MEMEX_ROOT/wiki/scripts/record_revision.py" \
+       docs/wiki/pages/{{bucket}}/{{slug}}.md \
+       --summary "fix: QUO7 auto-fix PN format"
+   fi
+   ```
+
+3. 执行 **CHK7**（new-page-system-check）——运行自动化验证脚本：
 
    ```bash
    python3 "$MEMEX_ROOT/wiki/scripts/chk7.py" \
@@ -1493,7 +1510,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
    > skip/warn 项需人工确认；fail 项须修复后重跑。
 
-3. **处置**：
+4. **处置**：
    - 全部通过 → 在 `local/BIRTH.md` Phase 9-A 节记录"CHK7 通过"，进入 9-B 批量循环
    - 有失败项 → 提交 RFC 或修复内容，重跑 CHK7；**不得带未通过项进入批量循环**
 
@@ -1519,7 +1536,7 @@ Phase 9 轮次：R=0
 - 每轮执行结束后写日志到 `logs/gene-express/`，格式见下文
 - 人工审核通过后才进入下一轮
 
-> 9-A 的试建页本身不计入 R，但若 CHK7 发现问题并触发 RFC，RFC 有自己的编号体系。
+> 9-A 的 NEW1 试建页本身不计入 R，但若 CHK7 发现问题并触发 RFC，RFC 有自己的编号体系。
 
 ---
 
@@ -1551,7 +1568,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
 对每个类型 T（按依赖顺序，先建基础类型）：
 
   ┌── 第 r1 轮 ───────────────────────────────────────────┐
-  │  SCN27（R+=1）：从语料选 5 个 T 类实体，建 standard 页  │
+  │  SCN27（R+=1）：从语料选 5 个 T 类实体，用 NEW1 建 standard 页  │
   │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r1.md      │
   └───────────────────────────────────────────────────────┘
               ↓  ⏸ 人工审核
@@ -1562,7 +1579,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
               ↓  ⏸ 人工审核
 
   ┌── 第 r2 轮 ───────────────────────────────────────────┐
-  │  SCN27（R+=1）：再选 5 个 T 类实体（不同子领域），建页  │
+  │  SCN27（R+=1）：再选 5 个 T 类实体（不同子领域），用 NEW1 建页  │
   │  使用 EVV5 r1 更新后的模板                              │
   │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r2.md      │
   └───────────────────────────────────────────────────────┘
@@ -1574,7 +1591,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
               ↓  ⏸ 人工审核
 
   ┌── 第 r3 轮 ───────────────────────────────────────────┐
-  │  SCN27（R+=1）：再选 5 个 T 类实体（边缘/复杂案例），建页│
+  │  SCN27（R+=1）：再选 5 个 T 类实体（边缘/复杂案例），用 NEW1 建页│
   │  使用 EVV5 r2 更新后的模板                              │
   │  写日志 logs/gene-express/*-R{R}-SCN27-{T}-r3.md      │
   └───────────────────────────────────────────────────────┘
@@ -1616,7 +1633,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
 
 在 `local/BIRTH.md` Phase 9 节维护进度表，**只记录轮次状态，不记录具体页面**。
 
-具体建哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIRTH.md 只作为进度索引，日志文件才是建页的真实记录。
+具体通过 NEW1 建了哪些页、选页理由、PN 来源，全部记录在各轮 SCN27 日志文件中（`logs/gene-express/`）。BIRTH.md 只作为进度索引，日志文件才是使用 NEW1 建页的真实记录。
 
 | 类型 | r1-SCN27 | r1-EVV5 | r2-SCN27 | r2-EVV5 | r3-SCN27 | QUO23 | r3-EVV5 | EVV6 | EXIT-GATE | 状态 |
 |------|---------|---------|---------|---------|---------|-------|---------|------|-----------|------|
@@ -1831,7 +1848,7 @@ python3 wiki/scripts/build_registry.py
   · 跨类型共同收敛的结构规律
   · 最频繁被调整的内容维度
   · 类型间共性与最大差异点
-  · 对 butler 日常建页最重要的 1–3 条启示
+  · 对 butler 日常使用 NEW1 建页最重要的 1–3 条启示
 ```
 
 输出汇总表（打印到屏幕）：
@@ -1975,10 +1992,10 @@ phases: 0–9
 
 **最易忽略的内容维度**
 - {EVV5 跨类型最常被扣分的节/字段}
-- {butler 建页时最需要主动补充的部分}
+- {butler 使用 NEW1 建页时最需要主动补充的部分}
 
-**对 butler 建页的启示**
-- {1–3 条对日常建页最有价值的操作建议}
+**对 butler 使用 NEW1 建页的启示**
+- {1–3 条对日常使用 NEW1 建页最有价值的操作建议}
 
 ## EVV5/EVV6 遗留问题
 

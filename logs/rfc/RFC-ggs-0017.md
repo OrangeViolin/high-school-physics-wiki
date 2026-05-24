@@ -31,6 +31,31 @@
 
 | # | RFC 要求 | 状态 | 说明 |
 |---|---------|------|------|
+| 1 | 建页后增加 QUO7 PN 格式质检步骤 | ✅ | 插入 BIRTH.spec.md §9-A Step 2（原流程 Step 1→CHK7 之间） |
+| 2 | 有修复时 record_revision | ✅ | 检测 Fixed: 输出后重新记录修订 |
+
+> 实施位置从 RFC 原定的 NEW1-create-page.md 调整为 BIRTH.spec.md Phase 9-A。**原因**：gene 应只做一件事，编排逻辑归属 BIRTH.spec.md（用户指令）。
+
+**Commits**:
+- （待 commit）
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: RFC 指定 target 为 `NEW1-create-page.md`，实际实施于 `BIRTH.spec.md §9-A`——由用户指令驱动，核心语义（QUO7 步骤插入建页流程）完全一致。
+**Issue 关闭**: 是（#151 closed）
+**RFC Status 更新**: implemented
+
+---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
 | 1 | NEW1 增加 QUO7 步骤 | ✅ | Step 5：pn_format_lint.py {slug} --fix |
 | 2 | 有修复时 record_revision | ✅ | 检测 Fixed: 输出后重新记录修订 |
 
