@@ -2299,4 +2299,295 @@ butler_round_end: R{{N_end}}
 
 ---
 
-> **Phase 3 完成后**：凭总结报告的「下一阶段判断」决定进入 Phase 4（洞察层）或 Phase 3.2（集中提质）。
+> **Phase 3 完成后**：凭总结报告的「下一阶段判断」决定进入 Phase 4（全库体检）或 Phase 3.2（集中提质）。
+
+---
+
+## Phase 4：全库体检与体系固化（Quality Audit）
+
+> **目标**：消化 Phase 3 积累的质量债，固化类型体系，整合链接结构。
+> **本 Phase 不扩页面数量**——所有操作以发现、修复、反思、链接为主。
+> 无滚动窗口计数器（不建新页，比例控制机制不适用）。
+>
+> **启动前提**：Phase 3 总结报告（`local/memory/grow_phase3_summary.md`）存在，
+> 各类型 EVV6 均分已记录，Phase 3 退出原因明确。
+
+---
+
+### 4-A 全库 Lint 扫描（体检）
+
+**目标**：对全库所有非 chapter 词条执行覆盖式扫描，产出优先级分级问题清单。
+所有 gene 以报告/dry-run 模式运行，**本节不修改任何文件**。
+
+#### 4-A-1 固定套件（所有 wiki 必跑）
+
+按序执行，产出追加至 `logs/phase4/lint-audit.md`：
+
+| Gene | 检查内容 | 关键输出 |
+|------|---------|---------|
+| `QUO7` | PN 引注格式（半角括号、合并 PN） | 违规行列表 |
+| `FIX24` | PN 定义格式与不当赋号 | 异常章节列表 |
+| `LNT3` | Frontmatter 完整性 | 缺字段页面列表 |
+| `LNT14` | 空 wikilink | 断链列表 |
+| `LNT2` | 标点格式 | 问题行列表 |
+| `HKP22` | 基础格式巡检 | 汇总 |
+| `CHK6` | wiki 页面全量合规（C1–C9） | 合规报告 |
+
+```bash
+# 统一产出目录
+mkdir -p logs/phase4
+echo "# Phase 4 Lint Audit — $(date +%F)" > logs/phase4/lint-audit.md
+```
+
+#### 4-A-2 语料自适应套件（按语料性质选择）
+
+从 `local/config.md` 读取 `CORPUS_TYPE`（若无则人工判断），按下表追加运行：
+
+| 语料类型 | 追加 Gene | 触发原因 |
+|---------|----------|---------|
+| 史书 / 历史叙事 | `FIX6`（链式推理文字检测）、`QUO22`（断言 PN 密度）| 幻觉高发区，断言密度不足 |
+| 科技 / 学术 | `LNT1`（段落格式）、`QUO22` | 概念精确度要求高 |
+| 文学 / 人文 | `HKP31`（破折号滥用）、`LNT2`（扩展标点）| 文风问题集中 |
+| 多语混合 | `LNT12`（非拉丁字符 OCR 核验）| 字符误认风险 |
+
+> 如不确定语料类型，**史书 / 历史叙事套件为最保守的默认选择**，覆盖幻觉和引注两个主要风险。
+
+#### 4-A-3 问题汇总与优先级分级
+
+扫描完成后，对 `logs/phase4/lint-audit.md` 进行分级：
+
+| 优先级 | 标准 | 处理 |
+|--------|------|------|
+| P1 | 影响正确性（幻觉、PN 错误引用、断言无据）| 4-B 优先修复，不可带入 Phase 5 |
+| P2 | 影响完整性（frontmatter 缺字段、空 wikilink）| 4-B 修复 |
+| P3 | 影响格式（标点、破折号、段落格式）| 4-B 酌情修复，可降级至 housekeeping |
+
+- [ ] `logs/phase4/lint-audit.md` 已生成，包含各 gene 输出摘要
+- [ ] P1/P2/P3 问题数已统计并写入审计日志头部
+
+---
+
+### 4-B 问题归类与系统性修复（Fix 轮）
+
+**核心判断**：问题是个案还是系统性？
+
+```
+问题清单
+  ├── 个案（同类 < 3 处）→ 当轮直接修复
+  └── 系统性（同类 ≥ 3 处）→ 判断根因
+        ├── 模板 / 约定问题 → 修改 local/template/<type>-schema.md + LAW.md → 批量修复
+        └── memex 框架问题 → 提交 RFC，等 ADM2 落地后再修复（记录为 blocked）
+```
+
+#### 4-B-1 幻觉强制停轮规则
+
+若 `FIX6` 或 `QUO22` 发现**大量**（P1 幻觉问题 ≥ 5 处）无 PN 支撑断言：
+
+1. **立即暂停 Fix 轮**，不继续修其他问题
+2. 定位对应类型的模板（`local/template/<type>-schema.md`）
+3. 检查模板是否缺少"每句有据"铁律约束（RCH1/RCH2 铁律节）
+4. 补充模板约束后，**重新执行 4-A-2 扫描确认收敛**
+5. 收敛后继续修复
+
+#### 4-B-2 Fix 轮执行记录
+
+每轮 Fix 写入 `logs/phase4/fix-YYYY-MM-DD-NNN.md`，frontmatter：
+
+```yaml
+---
+phase: "4-B"
+date: YYYY-MM-DD
+gene: FIX
+p1_fixed: N
+p2_fixed: N
+p3_fixed: N
+template_revised: true/false   # 是否触发模板修订
+rfc_filed: true/false          # 是否提交 RFC
+blocked_items: N               # 待 RFC 落地才能修复的问题数
+---
+```
+
+#### 4-B-3 完成条件
+
+- [ ] 所有 P1 问题已修复或记录为 blocked（附 RFC 编号）
+- [ ] 所有触发模板修订的系统性问题已更新对应 `local/template/`
+- [ ] 触发 RFC 的 memex 问题已提交，编号记入 `logs/phase4/lint-audit.md`
+- [ ] `logs/phase4/fix-summary.md` 存在，记录修复前后 P1/P2 数量对比
+
+---
+
+### 4-C 分类型深度反思
+
+**强制规则**：本 wiki **所有已建立的类型**（包括 Phase 1–3 全程建立的类型），无论 EVV6 均分高低，全部执行。
+（均分高的类型可快速过，但不可跳过。）
+
+#### 4-C-1 执行顺序
+
+按 Phase 3 总结报告中 EVV6 均分**升序**排列，低分类型优先：
+
+```python
+# 从 Phase 3 summary 读取类型均分，升序排列
+import json
+with open('local/memory/grow_phase3_summary.md') as f:
+    # 提取各类型 EVV6 均分，排序
+    pass
+```
+
+#### 4-C-2 每种类型执行流程
+
+```
+EVV6（类型模板元反思）
+  → 记录均分、主要扣分模式
+  → 若发现 schema 缺失 → 更新 local/template/<type>-schema.md
+  → EVV1（页面 schema 逐页复查，随机抽 3–5 页样本）
+  → 若抽检发现系统性内容问题 → 返回 4-B Fix 轮
+  → 写入类型反思日志 logs/phase4/evv6-<type>-YYYY-MM-DD.md
+```
+
+均分参考基准（来自 Phase 3 EVV6）：
+
+| 均分范围 | 处理深度 |
+|---------|---------|
+| < 70 | 深度抽检（≥ 5 页），逐条列举扣分模式，模板必须修订 |
+| 70–84 | 标准抽检（3 页），视扣分模式决定是否修订模板 |
+| ≥ 85 | 快速过（2 页），确认无退化即可 |
+
+#### 4-C-3 完成条件
+
+- [ ] 所有已建立类型均有 `logs/phase4/evv6-<type>-*.md` 日志
+- [ ] 所有均分 < 70 的类型模板已修订
+- [ ] 类型反思汇总表填写完整：
+
+| 类型 | Phase 3 EVV6 | Phase 4 EVV6 | 模板修订 | 主要扣分模式 |
+|------|-------------|-------------|---------|------------|
+| {{type}} | {{score}} | {{score}} | 是/否 | {{描述}} |
+
+---
+
+### 4-D 新类型勘探
+
+**时机**：4-C 反思完成后执行——此时对各类型的边界最为清晰。
+
+执行 `SCN23`（type-survey 勘探）：
+
+- 扫描全库所有词条，重点关注被归入 concept/overview 但结构上更接近独立类型的实体
+- **新类型成立标准**：候选数 ≥ 10，且现有类型无法准确表达其语义结构
+
+决策分支：
+
+```
+发现候选 ≥ 10，语义明确
+  → 执行 FIX19（类型体系演进）
+  → 补建 local/template/<new-type>-schema.md
+  → 更新 types.js TYPE_LABELS（按 WIKI_LANG）
+  → 现有词条按需重新分类（type 字段更新）
+  → 新类型的页面建设：留 Phase 5 执行，不在本 Phase 新建
+
+候选 < 10 或语义模糊
+  → 记入 logs/butler/queue.md P3 节，Phase 5 持续观察
+```
+
+- [ ] `SCN23` 扫描已执行，结果写入 `logs/phase4/type-discovery.md`
+- [ ] 所有新类型决策（新建 or 搁置）有明确记录
+
+---
+
+### 4-E 全面 Wikify + 断链修复
+
+**顺序**：先修断链（避免 wikify 引入更多断链），再做 wikify，最后重建索引。
+
+#### 4-E-1 断链修复
+
+```bash
+# 基于 4-A LNT14 产出的断链列表
+python3 "$MEMEX_ROOT/wiki/scripts/lint_empty_wikilinks.py" --fix
+```
+
+使用 `LNK2`（fix-links）处理其他类型断链。
+
+#### 4-E-2 全库 Wikify
+
+```bash
+# BLK3：增量自动链接化（4-C 后 alias 有更新，需重跑）
+WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py"
+
+# BLK4（可选）：语义实体补链，适合实体密度高的 wiki
+# WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/semantic_wikify.py"
+```
+
+Wikify 前执行 dry-run 审查，同 Phase 9-C 的逐章语义审查规则（不可批量跳过）。
+
+#### 4-E-3 重建反向链接索引
+
+```bash
+python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats
+git add docs/wiki/backlinks.json
+```
+
+- [ ] 断链列表清零（或记录无法修复的残留）
+- [ ] Wikify dry-run 审查完成，误链已加入 `local/wikify_deny.txt`
+- [ ] backlinks.json 已重建，词条"引用此页"区块正常显示
+
+---
+
+### 4-Z 验收与状态固化
+
+#### 4-Z-A 量化验收
+
+```python
+import json
+from collections import Counter
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+quals = Counter(v.get('quality', '?') for v in entries.values())
+print(f'词条总数: {len(entries)}（与 Phase 3 结束时相同，无扩张）')
+print(f'按质量: {dict(quals)}')
+print(f'stub%: {quals.get("stub", 0) / len(entries) * 100:.1f}%')
+print(f'featured%: {(quals.get("featured", 0) + quals.get("premium", 0)) / len(entries) * 100:.1f}%')
+```
+
+#### 4-Z-B 退出条件（全部满足方可进入 Phase 5）
+
+- [ ] `logs/phase4/lint-audit.md` 所有 P1 问题已修复或有明确 RFC 编号
+- [ ] 所有活跃类型完成 EVV6 + EVV1 抽检，日志存在
+- [ ] 均分 < 70 的类型模板已修订
+- [ ] 新类型勘探结论明确（type-discovery.md 存在）
+- [ ] Wikify 完成，backlinks 索引已重建
+- [ ] 页面总数未增加（验证无误建页）
+- [ ] `grow_phase4_summary.md` 存在，包含质量提升前后对比数据
+- [ ] `butler.json` 中 `grow_phase` 已更新为 `5`
+
+#### 4-Z-C 总结文档格式
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase4_completed: {{YYYY-MM-DD}}
+p1_issues_found: N
+p1_issues_fixed: N
+p1_blocked_rfc: N
+templates_revised: [type1, type2]
+new_types_discovered: [type3]   # 空则 []
+new_types_deferred_to_phase5: [type3]
+wikify_links_added: N
+backlinks_rebuilt: true
+featured_pct_before: {{%}}
+featured_pct_after: {{%}}
+stub_pct_before: {{%}}
+stub_pct_after: {{%}}
+---
+
+# Phase 4 深度体检总结
+
+## Lint 体检结果
+## 系统性问题与模板修订
+## 分类型 EVV6 汇总
+## 新类型勘探结论
+## Wikify 与链接整合
+## Phase 5 启动建议
+```
+
+---
+
+> **Phase 4 完成后**：进入 Phase 5（扩张层 II，含 List 与洞察页面）。
