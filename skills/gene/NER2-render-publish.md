@@ -1,5 +1,6 @@
 ---
 name: NER2-render-publish
+group: NER
 description: 实体标注渲染与发布——将标注文本渲染为可视化HTML（含实体着色/语法高亮/段落锚点），并部署到GitHub Pages。
 wu: 30
 scope: classical-chinese

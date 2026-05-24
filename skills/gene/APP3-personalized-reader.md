@@ -1,5 +1,6 @@
 ---
 name: APP3-personalized-reader
+group: APP
 description: 个性化阅读配置——为阅读者提供可定制的阅读体验（语法高亮开关/繁简切换/拼音显示/段落编号）。
 wu: 30
 scope: general

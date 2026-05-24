@@ -1,5 +1,6 @@
 ---
 name: PRJ2-git-version-control
+group: PRJ
 description: Git版本管理规范——实施原子提交、规范的commit message格式、分支策略和pre-commit hook管理。
 wu: 10
 scope: general

@@ -1,5 +1,6 @@
 ---
 name: CHK12-chapter-integrity-check
+group: CHK
 description: Phase 4 章节导入后执行章节完整性检查（C01–C07）：注册完整性、type/label/book_seq 正确性、frontmatter 一致性、语料 H2 全覆盖。支持 --fix 自动修复 pages.json。各 wiki 须在 local/chapter_list.py 中定义 EXPECTED_CHAPTERS。
 wu: 3
 scope: all-wikis

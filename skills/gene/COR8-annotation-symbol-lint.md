@@ -1,5 +1,6 @@
 ---
 name: COR8-annotation-symbol-lint
+group: COR
 description: 标注符号合规检查——确保标注符号（〖〗〘〙⟦⟧等）使用符合规范，与标点符号和Markdown格式完全分离。
 wu: 20
 scope: classical-chinese

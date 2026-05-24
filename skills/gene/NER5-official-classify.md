@@ -1,5 +1,6 @@
 ---
 name: NER5-official-classify
+group: NER
 description: 官职二级分类——为古籍官职实体分配职类分类（三公/九卿/军职/爵位/王号等21类）。
 wu: 30
 scope: classical-chinese

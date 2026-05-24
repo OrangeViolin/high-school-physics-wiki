@@ -1,5 +1,6 @@
 ---
 name: APP4-semantic-explorer
+group: APP
 description: 语义搜索探索——基于知识图谱构建语义搜索引擎，支持自然语言查询、实体关系探索、知识发现。
 wu: 100
 scope: general

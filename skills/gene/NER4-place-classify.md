@@ -1,5 +1,6 @@
 ---
 name: NER4-place-classify
+group: NER
 description: 地名二级分类——为古籍地名实体分配地段分类（水域/山脉/郡/县/城邑/国都等14类）。
 wu: 30
 scope: classical-chinese

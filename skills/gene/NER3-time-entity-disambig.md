@@ -1,5 +1,6 @@
 ---
 name: NER3-time-entity-disambig
+group: NER
 description: 时间实体消歧——将古籍中的相对年份/纪年（如"元年"王莽纪年）映射为绝对公元年份。
 wu: 50
 scope: classical-chinese

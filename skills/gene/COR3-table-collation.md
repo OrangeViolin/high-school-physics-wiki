@@ -1,5 +1,6 @@
 ---
 name: COR3-table-collation
+group: COR
 description: 表格校勘——年表/世家类章节的表格结构校勘，确保表格数据（时间/事件/人物）与原文一致。
 wu: 50
 scope: classical-chinese

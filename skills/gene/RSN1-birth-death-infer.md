@@ -1,5 +1,6 @@
 ---
 name: RSN1-birth-death-infer
+group: RSN
 description: 人物生卒年推断——基于古籍中年谱信息、在位年数、亲属关系等线索推断人物生卒年区间。
 wu: 60
 scope: classical-chinese

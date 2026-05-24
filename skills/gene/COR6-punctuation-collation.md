@@ -1,5 +1,6 @@
 ---
 name: COR6-punctuation-collation
+group: COR
 description: 句读和标点校勘——古籍断句与标点符号校勘。包括无标点文本的AI自动断句、已标点版本的质量反思、标点符号规范确定。
 wu: 50
 scope: classical-chinese

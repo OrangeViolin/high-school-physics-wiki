@@ -1,5 +1,6 @@
 ---
 name: PRJ8-law-update
+group: PRJ
 description: 安全更新 wiki 本地法律（LAW.md）——定义触发条件、允许的操作类型、宪法合规检查和提交规范，防止章节内容被意外覆盖。
 wu: 10
 scope: general

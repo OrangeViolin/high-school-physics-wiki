@@ -1,5 +1,6 @@
 ---
 name: EVT1-event-extract
+group: EVT
 description: 事件识别与提取——从古籍文本中识别事件，按预定Schema提取事件类型/时间/地点/参与者等要素。
 wu: 80
 scope: classical-chinese

@@ -1,5 +1,6 @@
 ---
 name: PRE21-corpus-final-format-qa
+group: PRE
 description: 对语料终稿（doc_final.md）执行 9 维全自动格式扫描：标题内嵌空格、编码完整性、括号配对、中英边界、断行异常、数字异常、工具残留、序号跳跃、标题层级。只报告，不修改文件。适用于 epub/数字版 PDF/扫描版 PDF 的语料终稿。
 wu: 5
 scope: all-wikis

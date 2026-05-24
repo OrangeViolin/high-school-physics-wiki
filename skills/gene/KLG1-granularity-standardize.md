@@ -1,5 +1,6 @@
 ---
 name: KLG1-granularity-standardize
+group: KLG
 description: 知识颗粒度标准化——设计SKU（Standard Knowledge Unit）体系，统一知识单元的切分粒度、结构模板和元数据规范。
 wu: 80
 scope: general

@@ -1,5 +1,6 @@
 ---
 name: RSN4-source-trace
+group: RSN
 description: 史源溯源推理——追溯史料来源和传播链（太史公如何得知？），评估信息可靠性。
 wu: 50
 scope: classical-chinese

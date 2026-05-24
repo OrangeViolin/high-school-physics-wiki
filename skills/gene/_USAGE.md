@@ -54,8 +54,8 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 35 | 5 | QUO | QUO8-citation-relevance-audit | 引文相关性逐页审查 |
 | 36 | 5 | RUL | RUL1-annotation-error-to-rule | 标注错误→规则反向积累 |
 | 37 | 5 | SCN | SCN29-pn-reflect-discover | PN 颗粒度反思发现 |
-| 38 | 4 |  | ADM1-rfc-evaluate | 巡检 memex GitHub issues 中待评审的 RFC，逐一按… |
-| 39 | 4 |  | CHK11-homepage-deploy-check | 首页/部署可访问性标准… |
+| 38 | 4 | ADM | ADM1-rfc-evaluate | 巡检 memex GitHub issues 中待评审的 RFC，逐一按… |
+| 39 | 4 | CHK | CHK11-homepage-deploy-check | 首页/部署可访问性标准… |
 | 40 | 4 | CHK | CHK4-exhaustive-coverage-verify | 穷举覆盖验证 |
 | 41 | 4 | CHK | CHK8-citation-validity | 引用合法性核验 |
 | 42 | 4 | COR | COR9-offline-citation-integrity | 离线引文真实性检测 |
@@ -68,7 +68,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 49 | 4 | HKP | HKP13-format-check | 基础格式修复 |
 | 50 | 4 | HKP | HKP22-page-format-check | 基础格式巡检 |
 | 51 | 4 | IMG | IMG1-fetch-image | 获取配图 |
-| 52 | 4 |  | KLG4-accuracy-evaluate | 正确性评估——设计评估指… |
+| 52 | 4 | KLG | KLG4-accuracy-evaluate | 正确性评估——设计评估指… |
 | 53 | 4 | LNK | LNK1-stub | 建存根 |
 | 54 | 4 | LNK | LNK2-fix-links | 修复断链 |
 | 55 | 4 | LNT | LNT12-non-latin-ocr | 非拉丁字符 OCR 核验 |
@@ -112,12 +112,12 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 93 | 3 | MTD | MTD3-page-schema-template | 页面细分类型图式反思… |
 | 94 | 3 | MTD | MTD4-practice-distill | 实践知识持续沉淀 |
 | 95 | 3 | NEW | NEW14-category-index-build | 分类索引页构建 |
-| 96 | 3 |  | ONT1-entity-to-class | 实体→本体升格——将已分类… |
+| 96 | 3 | ONT | ONT1-entity-to-class | 实体→本体升格——将已分类… |
 | 97 | 3 | PRE | PRE13-normalize-fig-blocks | 图注语义块规范化 |
 | 98 | 3 | PRE | PRE14-normalize-table-blocks | 表格语义块规范化 |
 | 99 | 3 | PRE | PRE15-image-qa | 语料图片质量检查 |
 | 100 | 3 | PRE | PRE3-entity-count-aggregate | 实体出现次数三层聚合… |
-| 101 | 3 |  | PRJ7-build-dist | 构建引擎 CDN bundle——运行 dist_build.sh，验证产物… |
+| 101 | 3 | PRJ | PRJ7-build-dist | 构建引擎 CDN bundle——运行 dist_build.sh，验证产物… |
 | 102 | 3 | QLT | QLT12-random-sample-diagnosis | 随机抽样诊断 |
 | 103 | 3 | QLT | QLT9-editorial-quality-gate | 编辑质量治理/废话检测 |
 | 104 | 3 | QUO | QUO23-inline-pn-assertion-verify | 行内 PN 断言语义核验 |
@@ -127,8 +127,8 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 108 | 3 | RFT | RFT1-deduplicate | 去重合并 |
 | 109 | 3 | RFT | RFT2-restructure-sections | 章节重组 |
 | 110 | 3 | RFT | RFT3-segment-paragraphs | 章节长段落语义切分 |
-| 111 | 3 |  | RSN3-contradiction-detect | 矛盾/反常检测——批量扫描… |
-| 112 | 3 |  | RSN5-fact-credibility | 事实可信度评估——运用七… |
+| 111 | 3 | RSN | RSN3-contradiction-detect | 矛盾/反常检测——批量扫描… |
+| 112 | 3 | RSN | RSN5-fact-credibility | 事实可信度评估——运用七… |
 | 113 | 3 | SCN | SCN11-corpus-coverage-quantify | 语料覆盖率量化 |
 | 114 | 3 | SCN | SCN12-volume-scan-discover | 逐卷系统扫描补全词条 |
 | 115 | 3 | SCN | SCN13-theme-batch-discover | 主题域穷举式批量发现 |
@@ -137,8 +137,8 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 118 | 3 | SCN | SCN5-person-coverage-scan | 人物未收录内容普查 |
 | 119 | 3 | SCN | SCN6-source-quality-gate | 入队前数据源质量门 |
 | 120 | 3 | SCN | SCN7-wanted-pages-scan | 红链频率扫描（WantedPages） |
-| 121 | 2 |  | ADM2-rfc-implement | 忠实实施一份已 accepted 的 RFC。先做… |
-| 122 | 2 |  | ADM3-rfc-review | review ADM2 的实施结果是否忠实于… |
+| 121 | 2 | ADM | ADM2-rfc-implement | 忠实实施一份已 accepted 的 RFC。先做… |
+| 122 | 2 | ADM | ADM3-rfc-review | review ADM2 的实施结果是否忠实于… |
 | 123 | 2 | ADM | ADM5-serial-exec | ADM5: 串行执行器 |
 | 124 | 2 | AFF | AFF1-person-affiliation-backfill | 人物词条 affiliation 批量推断 |
 | 125 | 2 | AFF | AFF4-org-semantic-query-inject | 机构页双向语义查询注… |
@@ -147,10 +147,10 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 128 | 2 | BLK | BLK5-batch-from-datasource | 结构化数据源批量建页 |
 | 129 | 2 | BLK | BLK6-external-link-migrate | 外部链接批量迁移为 wikilink |
 | 130 | 2 | CHK | CHK2-reference-page-checklist | 参考文献词条质量核查 |
-| 131 | 2 |  | COR1-text-integrity-lint | 标注文本完整性验证——确… |
-| 132 | 2 |  | COR8-annotation-symbol-lint | 标注符号合规检查——确保… |
+| 131 | 2 | COR | COR1-text-integrity-lint | 标注文本完整性验证——确… |
+| 132 | 2 | COR | COR8-annotation-symbol-lint | 标注符号合规检查——确保… |
 | 133 | 2 | CRR | CRR2-cross-type-entity-migration | 跨类型实体迁移 |
-| 134 | 2 |  | EVT1-event-extract | 事件识别与提取——从古籍… |
+| 134 | 2 | EVT | EVT1-event-extract | 事件识别与提取——从古籍… |
 | 135 | 2 | EVV | EVV4-taxonomy-decompose | 类型分类体系审计与分… |
 | 136 | 2 | EVV | EVV6-type-template-meta-reflect | 类型模板元反思 |
 | 137 | 2 | FIX | FIX1-restore-lost-section | 恢复丢失节 |
@@ -178,8 +178,8 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 159 | 2 | IMG | IMG2-fetch-book-cover | 获取书籍封面 |
 | 160 | 2 | IMG | IMG4-design-svg | 为页面设计 SVG 配图 |
 | 161 | 2 | IMG | IMG8-batch-image-quality | 批量插图质量修复 |
-| 162 | 2 |  | KLG2-coverage-gap-analysis | 知识覆盖度缺口分析——评… |
-| 163 | 2 |  | KLG6-confidence-calibrate | 置信度函数标定——设计通… |
+| 162 | 2 | KLG | KLG2-coverage-gap-analysis | 知识覆盖度缺口分析——评… |
+| 163 | 2 | KLG | KLG6-confidence-calibrate | 置信度函数标定——设计通… |
 | 164 | 2 | KLG | KLG7-content-gap-analysis | 内容缺口智能分析 |
 | 165 | 2 | LNK | LNK12-wikilink-integrity | 单词内部 wikilink 检测与修复 |
 | 166 | 2 | LNK | LNK13-wikilink-bonding | Wikilink 词边界审计修复 |
@@ -192,17 +192,17 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 173 | 2 | LNT | LNT7-quote-break-repair | 段首引号碎片修复 |
 | 174 | 2 | LNT | LNT9-partial-wikilink-lint | 英文单词内部 wikilink 检查 |
 | 175 | 2 | MTD | MTD1-create-skill | 创建方法论页 |
-| 176 | 2 |  | NER1-person-disambig | 人名消歧——处理古籍中同… |
+| 176 | 2 | NER | NER1-person-disambig | 人名消歧——处理古籍中同… |
 | 177 | 2 | NEW | NEW10-entity-ontology-build | 实体分类本体构建（迭代… |
 | 178 | 2 | NEW | NEW17-ruler-list-page | 政权君主列表页构建 |
 | 179 | 2 | NEW | NEW27-timeline-page-build | 技术领域发展时间线页… |
 | 180 | 2 | NEW | NEW8-quote-page | 独立金句词条页 |
-| 181 | 2 |  | ONT2-bottom-up-taxonomy | Bottom-Up概念分类树构建——从实例… |
+| 181 | 2 | ONT | ONT2-bottom-up-taxonomy | Bottom-Up概念分类树构建——从实例… |
 | 182 | 2 | PRE | PRE10-dialogue-visual-format | 对话/引文视觉格式标准… |
 | 183 | 2 | PRE | PRE12-normalize-pandoc-spans | Pandoc span 规范化 |
 | 184 | 2 | PRE | PRE17-pdf-dual-extract | PDF 双路径提取 |
 | 185 | 2 | PRE | PRE18-heading-structure-rebuild | 标题层级重建 |
-| 186 | 2 |  | PRE21-corpus-final-format-qa | 对语料终稿（doc_final.md）执行 9 维全自… |
+| 186 | 2 | PRE | PRE21-corpus-final-format-qa | 对语料终稿（doc_final.md）执行 9 维全自… |
 | 187 | 2 | PRE | PRE5-schema-migrate | Schema 版本迁移 |
 | 188 | 2 | PRE | PRE8-chapter-semantic-sectioning | 章节语义分节 |
 | 189 | 2 | QLT | QLT11-editorial-fluff-detection | 废话三类检测 |
@@ -236,15 +236,15 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 217 | 1 | BLK | BLK8-reference-batch-create | 参考文献批量建页 |
 | 218 | 1 | BLK | BLK9-book-paper-tag-classify | 参考文献书/论文标签批… |
 | 219 | 1 | CHK | CHK10-content-truthfulness-sampling | 维基内容真实性随机抽… |
-| 220 | 1 |  | CHK12-chapter-integrity-check | Phase 4 章节导入后执行章节完… |
-| 221 | 1 |  | CHK13-deploy-verify | wiki 部署验证（D01–D07）：章节完整性、配… |
+| 220 | 1 | CHK | CHK12-chapter-integrity-check | Phase 4 章节导入后执行章节完… |
+| 221 | 1 | CHK | CHK13-deploy-verify | wiki 部署验证（D01–D07）：章节完整性、配… |
 | 222 | 1 | CHK | CHK9-edit-trail-verify | 编辑足迹核验 |
-| 223 | 1 |  | COR2-multi-version-collation | 多版本互校——对照多个权… |
-| 224 | 1 |  | COR3-table-collation | 表格校勘——年表/世家类章… |
-| 225 | 1 |  | COR4-phonetic-annotate | 正音与拼音标注——为古籍… |
-| 226 | 1 |  | COR5-orthography-convert | 繁简体/异体字处理——古籍… |
-| 227 | 1 |  | COR6-punctuation-collation | 句读和标点校勘——古籍断… |
-| 228 | 1 |  | COR7-classical-translate | 文言白话翻译——将古籍文… |
+| 223 | 1 | COR | COR2-multi-version-collation | 多版本互校——对照多个权… |
+| 224 | 1 | COR | COR3-table-collation | 表格校勘——年表/世家类章… |
+| 225 | 1 | COR | COR4-phonetic-annotate | 正音与拼音标注——为古籍… |
+| 226 | 1 | COR | COR5-orthography-convert | 繁简体/异体字处理——古籍… |
+| 227 | 1 | COR | COR6-punctuation-collation | 句读和标点校勘——古籍断… |
+| 228 | 1 | COR | COR7-classical-translate | 文言白话翻译——将古籍文… |
 | 229 | 1 | EVV | EVV2-skeleton-synthesize | 骨架合成与更新 |
 | 230 | 1 | FIX | FIX22-git-lost-found-extract | Git 丢失 blob 救援 |
 | 231 | 1 | FIX | FIX23-bracket-removal-repair | 【】括号去除修复 |
@@ -259,12 +259,12 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 240 | 1 | HKP | HKP3-add-quote | 补引文（内务版） |
 | 241 | 1 | HKP | HKP38-soft-delete | 页面软删除 |
 | 242 | 1 | HKP | HKP48-evaluation-dedup-cache | 评估结果去重缓存 |
-| 243 | 1 |  | IMG11-image-caption-qa | 对 wiki 页面的 ::: image 块执行六类检… |
+| 243 | 1 | IMG | IMG11-image-caption-qa | 对 wiki 页面的 ::: image 块执行六类检… |
 | 244 | 1 | IMG | IMG2-gen-image-prompt | 生成配图提示词 |
 | 245 | 1 | IMG | IMG3-add-war-map | 添加战役地图 |
 | 246 | 1 | IMG | IMG6-extract-corpus-portrait | 从书稿提取人物肖像注… |
-| 247 | 1 |  | KLG1-granularity-standardize | 知识颗粒度标准化——设计SKU（Standard Knowledge Unit）… |
-| 248 | 1 |  | KLG5-table-reflective-extract | 表格数据反思迭代提取——… |
+| 247 | 1 | KLG | KLG1-granularity-standardize | 知识颗粒度标准化——设计SKU（Standard Knowledge Unit）… |
+| 248 | 1 | KLG | KLG5-table-reflective-extract | 表格数据反思迭代提取——… |
 | 249 | 1 | LNK | LNK10-add-redirect | 建重定向页 |
 | 250 | 1 | LNK | LNK17-inline-disambig-note | 行内消歧注注入 |
 | 251 | 1 | LNK | LNK19-backlinks-rebuild | 重建反向链接索引 |
@@ -296,10 +296,10 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 277 | 1 | NEW | NEW9-era-page | 纪元页面构建 |
 | 278 | 1 | PRE | PRE19-epub-to-txt | epub 语料文本提取 |
 | 279 | 1 | PRE | PRE4-temporal-anchor | 叙事年份锚定（叙事年→公… |
-| 280 | 1 |  | PRJ1-issue-track | Issue管理——建立7类Issue分类体系（bug/feature/enhancement/refactor/docs/research/other），跟… |
-| 281 | 1 |  | PRJ2-git-version-control | Git版本管理规范——实施原子… |
-| 282 | 1 |  | PRJ5-skill-engineering | Skill工程化——将工作经验提炼… |
-| 283 | 1 |  | PRJ8-law-update | 安全更新 wiki 本地法律（LAW.md）——定义… |
+| 280 | 1 | PRJ | PRJ1-issue-track | Issue管理——建立7类Issue分类体系（bug/feature/enhancement/refactor/docs/research/other），跟… |
+| 281 | 1 | PRJ | PRJ2-git-version-control | Git版本管理规范——实施原子… |
+| 282 | 1 | PRJ | PRJ5-skill-engineering | Skill工程化——将工作经验提炼… |
+| 283 | 1 | PRJ | PRJ8-law-update | 安全更新 wiki 本地法律（LAW.md）——定义… |
 | 284 | 1 | QLT | QLT10-quality-assessment-7d | 7 维质量评分 |
 | 285 | 1 | QUO | QUO12-poly-genres-annotate | 多文体韵文差异化注析 |
 | 286 | 1 | QUO | QUO13-gloss-citation | 传统注疏引文标注 |
@@ -311,58 +311,58 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 292 | 1 | RCH | RCH4-multi-perspective | 多视角深化（他人视角 + 作… |
 | 293 | 1 | RCH | RCH5-thematic-synthesis | 对主题的每个维度分别… |
 | 294 | 1 | RCH | RCH6-reference-page-enrich | 参考文献词条标准化升… |
-| 295 | 1 |  | REL1-event-relation-discover | 事件关系发现——识别已提… |
-| 296 | 1 |  | REL4-spo-triple-extract | 原子事实SPO抽取——从古籍文… |
+| 295 | 1 | REL | REL1-event-relation-discover | 事件关系发现——识别已提… |
+| 296 | 1 | REL | REL4-spo-triple-extract | 原子事实SPO抽取——从古籍文… |
 | 297 | 1 | RFT | RFT10-dedup-wiki-pages | 页面去重合并 |
 | 298 | 1 | RFT | RFT9-narrative-restructure | 段落/叙事逻辑深度重组 |
-| 299 | 1 |  | RSN1-birth-death-infer | 人物生卒年推断——基于古… |
-| 300 | 1 |  | RSN4-source-trace | 史源溯源推理——追溯史料… |
+| 299 | 1 | RSN | RSN1-birth-death-infer | 人物生卒年推断——基于古… |
+| 300 | 1 | RSN | RSN4-source-trace | 史源溯源推理——追溯史料… |
 | 301 | 1 | SCN | SCN20-chapter-scan-progress | 逐章扫描进度追踪 |
 | 302 | 1 | SCN | SCN21-idiom-discover | 语料成语系统性发现 |
 | 303 | 1 | SCN | SCN25-scene-discover | 名场面事件发现 |
 | 304 | 1 | SCN | SCN9-external-wiki-gap | 外部 Wiki 对比缺口分析 |
-| 305 | 1 |  | STC1-verse-block-detect | 语义区块与韵文检测——识… |
-| 306 | 0 |  | APP1-syntax-highlight-render | 语法高亮渲染——将标注文… |
-| 307 | 0 |  | APP2-kb-gamify | 知识库游戏化——将知识库… |
-| 308 | 0 |  | APP3-personalized-reader | 个性化阅读配置——为阅读… |
-| 309 | 0 |  | APP4-semantic-explorer | 语义搜索探索——基于知识… |
+| 305 | 1 | STC | STC1-verse-block-detect | 语义区块与韵文检测——识… |
+| 306 | 0 | APP | APP1-syntax-highlight-render | 语法高亮渲染——将标注文… |
+| 307 | 0 | APP | APP2-kb-gamify | 知识库游戏化——将知识库… |
+| 308 | 0 | APP | APP3-personalized-reader | 个性化阅读配置——为阅读… |
+| 309 | 0 | APP | APP4-semantic-explorer | 语义搜索探索——基于知识… |
 | 310 | 0 | BLK | BLK7-ext-person-import | 外延引用人物建页 |
-| 311 | 0 |  | CMT1-commit | 请使用 ADM4-commit.md |
-| 312 | 0 |  | EVT2-table-event-process | 十表专用事件处理——从古… |
-| 313 | 0 |  | EVT3-event-date-review | 事件年代审查——Agent驱动的年… |
-| 314 | 0 |  | EVT4-verb-predicate-extract | 动词标注/谓词提取——从古… |
+| 311 | 0 | CMT | CMT1-commit | 请使用 ADM4-commit.md |
+| 312 | 0 | EVT | EVT2-table-event-process | 十表专用事件处理——从古… |
+| 313 | 0 | EVT | EVT3-event-date-review | 事件年代审查——Agent驱动的年… |
+| 314 | 0 | EVT | EVT4-verb-predicate-extract | 动词标注/谓词提取——从古… |
 | 315 | 0 | FLD | FLD4-books-field | 补出场书册字段 |
 | 316 | 0 | HKP | HKP49-cleanup-orphan-files | 孤立文件清理 |
 | 317 | 0 | IMG | IMG5-fetch-book-cover | 书封图片获取注入 |
 | 318 | 0 | IMG | IMG7-batch-fetch-portrait | Wikimedia 人物肖像批量获取 |
 | 319 | 0 | IMG | IMG9-historical-map | 历史地图裁切 |
-| 320 | 0 |  | KLG3-token-cost-optimize | Token成本优化——分析LLM成本结构，… |
+| 320 | 0 | KLG | KLG3-token-cost-optimize | Token成本优化——分析LLM成本结构，… |
 | 321 | 0 | LNK | LNK18-create-missing-redirects | 缺失页面重定向创建 |
 | 322 | 0 | LNK | LNK4-disambig-link-fix | 消歧义驱动的断链修复 |
 | 323 | 0 | MEA | MEA4-knowledge-k-metric | Wiki 知识量 K 值快照计算 |
-| 324 | 0 |  | NER2-render-publish | 实体标注渲染与发布——将… |
-| 325 | 0 |  | NER3-time-entity-disambig | 时间实体消歧——将古籍中… |
-| 326 | 0 |  | NER4-place-classify | 地名二级分类——为古籍地… |
-| 327 | 0 |  | NER5-official-classify | 官职二级分类——为古籍官… |
-| 328 | 0 |  | NER6-person-classify | 人物二级分类——为古籍人… |
-| 329 | 0 |  | NER7-state-classify | 邦国二级分类——为古籍中… |
+| 324 | 0 | NER | NER2-render-publish | 实体标注渲染与发布——将… |
+| 325 | 0 | NER | NER3-time-entity-disambig | 时间实体消歧——将古籍中… |
+| 326 | 0 | NER | NER4-place-classify | 地名二级分类——为古籍地… |
+| 327 | 0 | NER | NER5-official-classify | 官职二级分类——为古籍官… |
+| 328 | 0 | NER | NER6-person-classify | 人物二级分类——为古籍人… |
+| 329 | 0 | NER | NER7-state-classify | 邦国二级分类——为古籍中… |
 | 330 | 0 | NEW | NEW35-fictional-chronology-build | 虚构纪元年表构建 |
 | 331 | 0 | NEW | NEW5-poem-batch-create | 批量诗词页面建页 |
 | 332 | 0 | PRE | PRE11-entity-annotation-pipeline | 实体标注五阶段流水线 |
-| 333 | 0 |  | PRJ3-changelog-maintain | CHANGELOG维护——编写和维护CHANGELOG文档，记… |
-| 334 | 0 |  | PRJ4-file-org-standardize | 文件组织规范——定义和维… |
-| 335 | 0 |  | PRJ6-cost-time-track | 成本与时间统计——统计Token消… |
+| 333 | 0 | PRJ | PRJ3-changelog-maintain | CHANGELOG维护——编写和维护CHANGELOG文档，记… |
+| 334 | 0 | PRJ | PRJ4-file-org-standardize | 文件组织规范——定义和维… |
+| 335 | 0 | PRJ | PRJ6-cost-time-track | 成本与时间统计——统计Token消… |
 | 336 | 0 | RCH | RCH3-add-explanation | 新增通俗解释节 |
-| 337 | 0 |  | REL2-entity-relation-build | 实体关系构建——构建非人… |
-| 338 | 0 |  | REL3-person-relation-build | 人物关系构建——从古籍中… |
-| 339 | 0 |  | REL5-war-event-identify | 战争事件专项识别——从古… |
-| 340 | 0 |  | RSN2-surname-reason | 姓氏推理——先秦人物姓/氏… |
+| 337 | 0 | REL | REL2-entity-relation-build | 实体关系构建——构建非人… |
+| 338 | 0 | REL | REL3-person-relation-build | 人物关系构建——从古籍中… |
+| 339 | 0 | REL | REL5-war-event-identify | 战争事件专项识别——从古… |
+| 340 | 0 | RSN | RSN2-surname-reason | 姓氏推理——先秦人物姓/氏… |
 | 341 | 0 | SAF | SAF1-project-safety-settings | 新项目安全配置 |
-| 342 | 0 |  | STC2-commentary-align | 注释对齐标注——将古籍注… |
-| 343 | 0 |  | STC3-discourse-relation | 篇章语义关系分析——识别… |
-| 344 | 0 |  | STC4-pos-tag | 词法分析/POS标注——为古籍文… |
-| 345 | 0 |  | STC5-text-metrics | 文本统计——计算古籍文本… |
-| 346 | 0 |  | STC6-table-semantic-analyze | 表格结构语义分析——解析… |
-| 347 | 0 |  | STC7-domain-glossary | 领域词表构建——从古籍中… |
-| 348 | 0 |  | STC8-anaphora-resolve | 指代消解——解析古籍中的… |
+| 342 | 0 | STC | STC2-commentary-align | 注释对齐标注——将古籍注… |
+| 343 | 0 | STC | STC3-discourse-relation | 篇章语义关系分析——识别… |
+| 344 | 0 | STC | STC4-pos-tag | 词法分析/POS标注——为古籍文… |
+| 345 | 0 | STC | STC5-text-metrics | 文本统计——计算古籍文本… |
+| 346 | 0 | STC | STC6-table-semantic-analyze | 表格结构语义分析——解析… |
+| 347 | 0 | STC | STC7-domain-glossary | 领域词表构建——从古籍中… |
+| 348 | 0 | STC | STC8-anaphora-resolve | 指代消解——解析古籍中的… |
 

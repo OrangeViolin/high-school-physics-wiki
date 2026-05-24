@@ -1,5 +1,6 @@
 ---
 name: PRJ7-build-dist
+group: PRJ
 description: 构建引擎 CDN bundle——运行 dist_build.sh，验证产物完整性、注释剥离、版本清单。
 wu: 10
 scope: memex-admin

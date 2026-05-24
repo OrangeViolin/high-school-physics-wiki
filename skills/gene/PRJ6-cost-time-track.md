@@ -1,5 +1,6 @@
 ---
 name: PRJ6-cost-time-track
+group: PRJ
 description: 成本与时间统计——统计Token消耗、工时投入、生成效率分析报告。
 wu: 10
 scope: general

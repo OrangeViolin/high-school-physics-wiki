@@ -1,5 +1,6 @@
 ---
 name: KLG2-coverage-gap-analysis
+group: KLG
 description: 知识覆盖度缺口分析——评估知识库在实体/事件/关系等维度的覆盖完整度，识别缺失的知识领域。
 wu: 60
 scope: general

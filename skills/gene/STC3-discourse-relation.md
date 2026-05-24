@@ -1,5 +1,6 @@
 ---
 name: STC3-discourse-relation
+group: STC
 description: 篇章语义关系分析——识别句子/段落/区块之间的语义关系（因果、并列、递进、转折、对举、总结），建立篇章逻辑结构。
 wu: 80
 scope: classical-chinese

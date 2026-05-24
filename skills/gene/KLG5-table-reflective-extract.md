@@ -1,5 +1,6 @@
 ---
 name: KLG5-table-reflective-extract
+group: KLG
 description: 表格数据反思迭代提取——从结构化的表格数据（年表/世系表等）中通过多轮反思迭代提取知识。
 wu: 50
 scope: general

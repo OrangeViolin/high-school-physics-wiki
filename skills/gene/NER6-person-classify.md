@@ -1,5 +1,6 @@
 ---
 name: NER6-person-classify
+group: NER
 description: 人物二级分类——为古籍人物实体分配身份类分类（帝王/将相/谋臣/学者/刺客等16类）+ alias 合并。
 wu: 40
 scope: classical-chinese

@@ -1,5 +1,6 @@
 ---
 name: CHK13-deploy-verify
+group: CHK
 description: wiki 部署验证（D01–D07）：章节完整性、配置字段、HTTP/文件可达、编码洁净度、TOC wikilink 解析、导航字段连续性。替代 BIRTH.spec.md Phase 4-D 的 4 项人工浏览器检查。
 wu: 3
 scope: all-wikis

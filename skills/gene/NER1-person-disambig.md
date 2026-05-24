@@ -1,5 +1,6 @@
 ---
 name: NER1-person-disambig
+group: NER
 description: 人名消歧——处理古籍中同名异人（如名"喜"者多人）和异名同人（名/字/号/谥号），建立唯一实体映射。
 wu: 80
 scope: classical-chinese

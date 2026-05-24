@@ -1,5 +1,6 @@
 ---
 name: STC1-verse-block-detect
+group: STC
 description: 语义区块与韵文检测——识别古籍中的太史公曰/赞/策论/韵文等特殊区块，标注区块类型并提取韵文标题。
 wu: 40
 scope: classical-chinese

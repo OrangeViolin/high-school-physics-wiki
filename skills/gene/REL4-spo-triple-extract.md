@@ -1,5 +1,6 @@
 ---
 name: REL4-spo-triple-extract
+group: REL
 description: 原子事实SPO抽取——从古籍文本中抽取原子事实三元组（Subject-Predicate-Object），构成知识图谱的事实层。
 wu: 100
 scope: classical-chinese

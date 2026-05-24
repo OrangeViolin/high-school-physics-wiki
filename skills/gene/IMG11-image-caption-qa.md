@@ -1,5 +1,6 @@
 ---
 name: IMG11-image-caption-qa
+group: IMG
 description: 对 wiki 页面的 ::: image 块执行六类检查：C1 冒号数（3 非 4）、C2 caption 存在性、C3 原书可查（可选/epub）、C4 图片文件存在、C5 孤立图检、C6 epub 覆盖缺口（可选）。只报告，不修改。
 wu: 10
 scope: all-wikis

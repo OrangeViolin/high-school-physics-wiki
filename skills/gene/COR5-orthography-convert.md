@@ -1,5 +1,6 @@
 ---
 name: COR5-orthography-convert
+group: COR
 description: 繁简体/异体字处理——古籍繁简转换与异体字统一，建立规范化映射表并确保底本一致性。
 wu: 40
 scope: classical-chinese
