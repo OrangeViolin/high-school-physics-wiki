@@ -1576,7 +1576,7 @@ Phase 9 轮次：R=0
 
 | 要求 | 标准 |
 |------|------|
-| 语言 | 所有用户可见文字必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言 |
+| 语言 | 所有用户可见文字（含 tags）必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言；`type` 字段保持英文 |
 | 内容 | 每节有实质内容，无 `{placeholder}` 残留 |
 | PN 引注 | 至少 3 处，指向具体章节段落 |
 | Wikilink 目标 | Related 节的链接均指向已存在的页面 |
