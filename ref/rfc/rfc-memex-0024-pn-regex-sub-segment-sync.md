@@ -1,6 +1,6 @@
 # RFC-memex-0024: 同步 PN 正则支持 NNN-PPP-SSS 子段格式
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/140
 - **Source wiki**: memex
@@ -70,3 +70,10 @@ RFC-memex-0023 只更新了规范文档（`data-pn.md`）和基因定义（`FIX2
 - 不修改引注相关模式（`RE_PN_FULL`、lint patterns 等）——子段 PN 当前无引注场景
 - 不修改 `fix_bad_pn.py`、`pn_verify.py`、`pn_format_lint.py`——均为引注格式，无关
 - 不影响 `data-pn.md` 和 `FIX26.md`——规范层面已在 RFC-0023 完成
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-24
+**Commits**:
+- baojie/memex@df6b33833dd35289e4d46516eae31d097aba1bb7: feat — 同步 PN 正则支持 NNN-PPP-SSS 子段格式（RFC-memex-0024）
