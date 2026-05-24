@@ -1,6 +1,6 @@
 # RFC-memex-0025: ADM5-serial-exec — 通用串行执行器基因
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/141
 - **Source wiki**: memex
