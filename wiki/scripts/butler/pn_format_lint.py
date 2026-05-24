@@ -58,7 +58,7 @@ def get_pages_dir(project_root: Path = PROJECT_ROOT) -> Path:
     return get_pages(project_root)
 
 
-def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
+def check_page(md_file: Path, is_cjk: bool = True) -> list[tuple[str, int, str, str]]:
     """返回 [(pattern_id, lineno, matched_text, description)]"""
     text = md_file.read_text(encoding="utf-8")
     issues = []
@@ -110,10 +110,11 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
         if m:
             issues.append(('D', lineno, m.group(), '"至"在括号内，应改为（001-NNN）至（002-NNN）'))
 
-        # ── E: 半角括号 ──
-        m = RE_HALFWIDTH_PAREN.search(stripped)
-        if m:
-            issues.append(('E', lineno, m.group(), '半角括号，应改为全角（NNN-PPP）'))
+        # ── E: 半角括号（仅 WIKI_LANG=zh 时报告）──
+        if is_cjk:
+            m = RE_HALFWIDTH_PAREN.search(stripped)
+            if m:
+                issues.append(('E', lineno, m.group(), '半角括号，应改为全角（NNN-PPP）'))
 
         # ── F: 位数错误 ──
         for pattern_id, regex, desc in [
@@ -132,12 +133,14 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
         # ── H: 表格中裸 PN ──
         m = RE_TABLE_BARE_PN.search(stripped)
         if m:
-            issues.append(('H', lineno, m.group(), '表格中 PN 缺少全角括号，应为 | （NNN-PPP） |'))
+            h_msg = '表格中 PN 缺少括号，应为 | (NNN-PPP) |' if not is_cjk else '表格中 PN 缺少全角括号，应为 | （NNN-PPP） |'
+            issues.append(('H', lineno, m.group(), h_msg))
 
         # ── J: 裸 PN 独立成行 ──
         m = RE_BARE_PN_LINE.search(stripped)
         if m:
-            issues.append(('J', lineno, m.group(), '裸 PN 独立成行，缺少全角括号'))
+            j_msg = '裸 PN 独立成行，缺少括号' if not is_cjk else '裸 PN 独立成行，缺少全角括号'
+            issues.append(('J', lineno, m.group(), j_msg))
 
         # ── K: 非章节页中的方括号 PN ──
         if not is_chapter:
@@ -200,13 +203,15 @@ def check_page(md_file: Path) -> list[tuple[str, int, str, str]]:
 
 # ── 自动修复 ──
 
-def fix_issue(pattern_id: str, text: str) -> str:
+def fix_issue(pattern_id: str, text: str, is_cjk: bool = True) -> str:
     if pattern_id == 'A':
         # （001-038，003-001） → （001-038）（003-001）
         text = RE_COMMA_IN_PAREN.sub(r'（\1）（\2）', text)
     elif pattern_id == 'D':
         text = RE_RANGE_IN_PAREN.sub(lambda m: m.group().replace('至', '）至（', 1), text)
     elif pattern_id == 'E':
+        if not is_cjk:
+            return text  # en: 半角是正确格式，跳过
         text = RE_HALFWIDTH_PAREN.sub(lambda m: '（' + m.group()[1:-1] + '）', text)
     elif pattern_id == 'F1':
         def fix_f1(m):
@@ -221,14 +226,15 @@ def fix_issue(pattern_id: str, text: str) -> str:
             return f'（{ch}-{para.zfill(3)}）'
         text = RE_SHORT_PARAGRAPH.sub(fix_f2, text)
     elif pattern_id == 'H':
-        text = RE_TABLE_BARE_PN.sub(lambda m: m.group()[:1] + '（' + m.group().strip(' |') + '）' + m.group()[-1:], text)
+        paren_left, paren_right = ('（', '）') if is_cjk else ('(', ')')
+        text = RE_TABLE_BARE_PN.sub(lambda m: m.group()[:1] + paren_left + m.group().strip(' |') + paren_right + m.group()[-1:], text)
     elif pattern_id == 'K':
         # [NNN-PPP] → (NNN-PPP)（半角；zh wiki 的全角转换由 Pattern E 接力处理）
         text = RE_SQUARE_BRACKET_PN.sub(r'(\1)', text)
     return text
 
 
-def fix_page(md_file: Path, issues: list) -> tuple[int, list[str]]:
+def fix_page(md_file: Path, issues: list, is_cjk: bool = True) -> tuple[int, list[str]]:
     """对自动可修的模式做全文替换"""
     text = md_file.read_text(encoding="utf-8")
     original = text
@@ -241,7 +247,7 @@ def fix_page(md_file: Path, issues: list) -> tuple[int, list[str]]:
             continue
         seen_patterns.add(pattern_id)
 
-        new_text = fix_issue(pattern_id, text)
+        new_text = fix_issue(pattern_id, text, is_cjk)
         if new_text != text:
             fixes.append(f'{pattern_id}: 全文替换 → {new_text[:40]}...')
             text = new_text
@@ -255,10 +261,10 @@ def fix_page(md_file: Path, issues: list) -> tuple[int, list[str]]:
 
 # ── 扫描 ──
 
-def scan_all(pages_dir: Path) -> dict[str, list]:
+def scan_all(pages_dir: Path, is_cjk: bool = True) -> dict[str, list]:
     results = {}
     for md_file in sorted(pages_dir.rglob("*.md")):
-        issues = check_page(md_file)
+        issues = check_page(md_file, is_cjk)
         if issues:
             results[md_file.stem] = issues
     return results
@@ -294,6 +300,18 @@ def print_report(results: dict[str, list], fix_mode: bool = False):
         print(f"\n自动修复完成。")
 
 
+# ── WIKI_LANG 检测 ──
+
+def _detect_lang(wiki_root: Path) -> str:
+    """从 local/config.md 读取 WIKI_LANG，默认 'zh'"""
+    config = wiki_root / 'local' / 'config.md'
+    if config.exists():
+        for line in config.read_text(encoding='utf-8').splitlines():
+            if line.startswith('WIKI_LANG='):
+                return line.split('=', 1)[1].strip()
+    return 'zh'
+
+
 def main():
     args = sys.argv[1:]
     do_fix = "--fix" in args
@@ -308,6 +326,8 @@ def main():
             else:
                 specific = a.replace(".md", "")
 
+    lang = _detect_lang(project_root)
+    is_cjk = lang == 'zh'
     pages_dir = get_pages_dir(project_root)
     if not pages_dir.is_dir():
         print(f"[error] pages 目录未找到: {pages_dir}")
@@ -318,13 +338,13 @@ def main():
         if not path.exists():
             print(f"❌ {specific}.md not found in {pages_dir}")
             sys.exit(1)
-        issues = check_page(path)
+        issues = check_page(path, is_cjk)
         if issues:
             print(f"{specific}.md — {len(issues)} 个问题：")
             for pattern_id, lineno, matched, desc in issues:
                 print(f"  L{lineno:4d} [{pattern_id}] {matched} — {desc}")
             if do_fix:
-                n, fixes = fix_page(path, issues)
+                n, fixes = fix_page(path, issues, is_cjk)
                 if n:
                     print(f"\n已修复 {n} 处:")
                     for f in fixes:
@@ -336,12 +356,12 @@ def main():
         return
 
     if do_stats:
-        results = scan_all(pages_dir)
+        results = scan_all(pages_dir, is_cjk)
         print_report(results)
         return
 
     print("正在扫描 PN 格式问题...")
-    results = scan_all(pages_dir)
+    results = scan_all(pages_dir, is_cjk)
 
     if not results:
         print("✓ 所有页面无 PN 格式问题")
@@ -354,14 +374,14 @@ def main():
         total_fixed = 0
         for slug, issues in results.items():
             path = pages_dir / f"{slug}.md"
-            n, fixes = fix_page(path, issues)
+            n, fixes = fix_page(path, issues, is_cjk)
             if n:
                 total_fixed += n
                 print(f"  ✓ {slug}: 修复 {n} 处")
         print(f"\n共计修复 {total_fixed} 处")
 
         # 再扫描确认
-        remaining = scan_all(pages_dir)
+        remaining = scan_all(pages_dir, is_cjk)
         if remaining:
             rem_total = sum(len(v) for v in remaining.values())
             print(f"\n⚠ 仍有 {rem_total} 处残留（需手工处理）：")
