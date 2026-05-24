@@ -17,7 +17,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 
 | # | 引用文件数 | 分组 | 基因 ID |
 |---|-----------|------|---------|
-| 1 | 19 | NEW | NEW1-create-page |
+| 1 | 20 | NEW | NEW1-create-page |
 | 2 | 15 | SCN | SCN1-discover |
 | 3 | 12 | ADM | ADM4-commit |
 | 4 | 12 | HKP | HKP31-fix-dash-density |

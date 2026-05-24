@@ -2,7 +2,7 @@
 """
 gen_gene_usage.py — 生成 skills/gene/_USAGE.md
 
-统计每个基因在全项目中（.md / .py，排除自身及 README/_CHANGELOG/_USAGE）
+统计每个基因在全项目中（.md / .py / .sh，排除自身及 README/_CHANGELOG/_USAGE）
 被引用的文件数量，按降序输出表格。
 
 用法：
@@ -42,7 +42,7 @@ def main():
         cmd = [
             "grep", "-rl", gid,
             str(PROJECT_ROOT),
-            "--include=*.md", "--include=*.py",
+            "--include=*.md", "--include=*.py", "--include=*.sh",
         ]
         cp = subprocess.run(cmd, capture_output=True, text=True)
         files = [f for f in cp.stdout.splitlines() if f]
