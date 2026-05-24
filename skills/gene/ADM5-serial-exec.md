@@ -190,14 +190,26 @@ ADM5 自身**不定义**：
 
 ## 调用示例
 
-### 示例 1：对 diff 出的文件逐一执行 comply
+### 示例 1：对一批文件逐一执行 frontmatter 检查
 
 ```bash
-# objects: git diff 列出的修改文件
-# action: python3 skills/gene/CHK5-genome-compliance.py {target} --fix
+# objects: skills/gene/ 下所有基因文件
+# action: python3 -c "check frontmatter of {target}"
 
-git diff --name-only HEAD | while read f; do
-    python3 skills/gene/CHK5-genome-compliance.py "$f" --fix
+find skills/gene/ -name "*.md" | sort | while read f; do
+    python3 -c "
+import yaml, sys
+with open('$f') as fh:
+    raw = fh.read()
+if not raw.startswith('---'):
+    print('✗ 缺少 frontmatter')
+    sys.exit(1)
+parts = raw.split('---', 2)
+meta = yaml.safe_load(parts[1])
+for field in ['id', 'group', 'wu', 'scope']:
+    if field not in meta:
+        print(f'✗ 缺少 {field}')
+"
     sleep 5
 done
 ```

@@ -29,7 +29,7 @@ born: 2026-05-20
 
 ## 前置条件
 
-- 当前 butler round 无 fail 状态的未完成锁（`logs/butler/round_counter.txt` 可读）
+- [butler 环境] 若但尔正在运行，检查 `logs/butler/round_counter.txt` 可读且无 fail 状态的未完成锁（非 butler 环境跳过此条件）
 - `git diff --cached --stat` 或 `git status --short` 显示有实质变更
 
 ## 执行步骤
