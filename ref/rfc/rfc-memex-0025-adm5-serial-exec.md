@@ -1,6 +1,6 @@
 # RFC-memex-0025: ADM5-serial-exec — 通用串行执行器基因
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/141
 - **Source wiki**: memex
@@ -76,3 +76,10 @@ ADM5 是串行执行的控制抽象，不包含领域逻辑。具体领域基因
 ### 向后兼容
 
 ADM5 完全 additive，与现有基因无冲突。现有 SCN29 等基因不会因此变更，而是未来迭代时可选择引用 ADM5 协议。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-24
+**Commits**:
+- baojie/memex@8e8a3d65dc2fe57d054e8c56703838f4f69c4eb1: feat: ADM5-serial-exec — 通用串行执行器基因（RFC-memex-0025）

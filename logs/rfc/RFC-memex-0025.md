@@ -22,3 +22,29 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/141
+
+---
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | skills/gene/ADM5-serial-exec.md — 输入格式 | ✅ | objects（文件/PN）+ action（{target}）完整定义 |
+| 2 | 执行铁律（4 条） | ✅ | 严格串行、5 秒间隔、不可重排、失败继续 |
+| 3 | 执行步骤（Step 0-3） | ✅ | 解析→展开→循环→报告，含 shell 模板 |
+| 4 | 禁止事项（4 条） | ✅ | 合并、并行、跳过间隔、重排序 |
+| 5 | 关系说明 | ✅ | ADM5 为控制抽象，不包含领域逻辑 |
+
+**规范检查**: OK
+**安全检查**: OK — 完全 additive
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
