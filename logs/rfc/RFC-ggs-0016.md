@@ -22,3 +22,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/150
+
+---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | Step 4 交互模式：`git commit -F` → `skill_commit.sh -F` | ✅ | SKILL.md 交互模式描述 + 示例输出 |
+| 2 | Step 3-AUTO 自动模式：`git commit -F` → `skill_commit.sh -F` | ✅ | SKILL.md 自动模式描述 |
+| 3 | 输出示例同步更新 | ✅ | 命令行示例已更新 |
+
+**Commits**:
+- `d311d85`: implement RFC-ggs-0016 (memex)
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
