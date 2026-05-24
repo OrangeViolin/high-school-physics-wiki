@@ -1025,6 +1025,32 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
   > # page_file = PAGES_DIR / pid[:2] / f'{pid}.md'  # 禁止
   > ```
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
+- [ ] 确认 `data/chapter_map.json` 格式正确——必须为 **`nnn → page_id`** 映射：
+  ```json
+  {
+    "P03": "Preface",
+    "001": "ch01-up-to-the-starting-line",
+    "002": "ch02-natural-experiment-of-history"
+  }
+  ```
+  > **禁止**使用 `page_id → {nnn, label, ...}` 格式——pn-citation 插件以 NNN 为 key 查询 page_id，格式反转导致所有 PN 引注静默失效。
+- [ ] 执行格式验证：
+  ```bash
+  python3 - <<'EOF'
+  import json, sys
+  from pathlib import Path
+  cm = json.loads(Path('data/chapter_map.json').read_text())
+  errors = []
+  for k, v in cm.items():
+      if not isinstance(v, str):
+          errors.append(f'  key {k!r}: value 应为 str（page_id），实为 {type(v).__name__}')
+  if errors:
+      print('✗ chapter_map.json 格式错误：')
+      for e in errors: print(e)
+      sys.exit(1)
+  print(f'✓ chapter_map.json 格式正确（{len(cm)} 条目，nnn→page_id）')
+  EOF
+  ```
 - [ ] 将 `data/chapter_map.json` 复制到 `docs/wiki/data/chapter_map.json`
 - [ ] **提交章节 frontmatter 更新**：
   ```bash
