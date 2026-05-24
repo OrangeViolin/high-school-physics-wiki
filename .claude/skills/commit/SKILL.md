@@ -23,7 +23,7 @@ description: 把项目当前所有变更按内容分组，一组一组地调用 
 3. 将变更按**内容领域**分组（见"分组策略"）
 4. 展示完整分组计划（首次）或当前剩余组（后续调用）
 5. 取**第一组**，执行 `/msg` 流程（stage → 生成消息 → 写临时文件）
-6. 输出 `git commit -F <tmpfile>` 命令
+6. 输出 `bash wiki/scripts/skill_commit.sh -F <tmpfile>` 命令
 7. 告知用户执行该命令后再次调用 `/commit` 处理下一组
 
 用户工作流：`/commit` → 执行命令 → `/commit` → 执行命令 → … 直到所有组完成。
@@ -39,7 +39,7 @@ description: 把项目当前所有变更按内容分组，一组一组地调用 
    a. `git add <该组所有文件路径>`
    b. `git diff --cached` 生成提交消息草稿
    c. 写入 `/tmp/gitmsg_*.txt`
-   d. 执行 `git commit -F <tmpfile>`
+   d. 执行 `bash wiki/scripts/skill_commit.sh -F <tmpfile>`
    e. 输出该组提交结果（commit hash + 消息首行）
 5. 所有组完成后输出汇总
 
@@ -126,7 +126,7 @@ git status --short
 <消息草稿全文>
 
 执行：
-  git commit -F /tmp/gitmsg_20260427_143521_a3f8c1.txt
+  bash wiki/scripts/skill_commit.sh -F /tmp/gitmsg_20260427_143521_a3f8c1.txt
 
 完成后再次运行 /commit 处理下一组 [2/N] skills
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -141,7 +141,7 @@ git status --short
 1. `git add <该组所有文件路径>`（逐个显式路径，**禁止** `-A`/`.`）
 2. `git diff --cached` 查看内容，撰写中文提交消息草稿
 3. 写入 `/tmp/gitmsg_*.txt`
-4. **直接执行** `git commit -F <msgfile>`
+4. **直接执行** `bash wiki/scripts/skill_commit.sh -F <msgfile>`
 5. 输出该组结果：
    ```
    ✅ [1/N] scripts — <commit hash 短码> <消息首行>
