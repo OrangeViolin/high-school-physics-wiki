@@ -25,7 +25,7 @@ python3 wiki/scripts/butler/corpus_search.py "词条名" --max 15
 - corpus 命中 ≥ 5 次但无 wiki 页 → P1 create
 - 现有页面内容稀薄（< 15 行正文）+ corpus 有多个命中 → enrich
 
-**消化**：NEW1-create-page / RCH1-enrich-page
+**消化**：NEW1-create-page / RCH1-enrich-content
 
 ### 源 B · Broken Wikilinks（链接驱动）
 

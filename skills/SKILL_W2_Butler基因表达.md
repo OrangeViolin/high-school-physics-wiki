@@ -131,8 +131,8 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 | QUO1-add-quote | 20 |
 | QUO2-add-pn-citations | 15 |
 | QUO3-add-section | 30 |
-| RCH1-enrich-page | 50 |
-| RCH2-enrich-quality | 30 |
+| RCH1-enrich-content | 50 |
+| RCH2-enrich-grade | 30 |
 | RCH5-thematic-synthesis | 120 |
 | REL1-event-relation-discover | 60 |
 | RFT1-deduplicate | 50 |

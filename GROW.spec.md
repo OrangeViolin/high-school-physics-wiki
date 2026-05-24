@@ -479,7 +479,7 @@ Phase 0 完成的标志：
 
 - [ ] 对每个主要类型（按 type-survey.md 优先级顺序）执行：
   1. `SCN27-type-pilot-build`：手选 3 个代表性候选，使用 NEW1 建 stub
-  2. `RCH2-enrich-quality`：逐页 enrich 至 standard
+  2. `RCH2-enrich-grade`：逐页 enrich 至 standard
   3. `EVV5-schema-reflect`：第 1 轮 schema 反思，更新模板
   4. 使用 NEW1 再建 3 页 → 再跑 EVV5 → 使用 NEW1 再建 3 页 → `EVV6-schema-close`
   5. 均分 ≥ 75 且模板无结构变动 → 本类型种子层完成
@@ -533,7 +533,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 | 任务类型 | 代表 gene | WU | 说明 |
 |---------|----------|-----|------|
 | 新建词条（standard 档）| NEW1-create-page | **100** | 包含 corpus_search + 写作 + frontmatter |
-| 质量提升（basic→standard）| RCH2-enrich-quality | **50** | 补引文 + 扩散文 |
+| 质量提升（basic→standard）| RCH2-enrich-grade | **50** | 补引文 + 扩散文 |
 | 发现候选 | SCN28-wanted-discover | **30** | 扫描红链 + LLM 候选发现 |
 | wikilink 注入（单页）| BLK3-wikilink-pass | **50** | 全页 plain text → `[[...]]` |
 | schema 反思 | EVV5-schema-reflect | **80** | 扫描全类型 + 输出反思报告 |
@@ -1463,9 +1463,10 @@ butler_round_end: R{{N_end}}
 
 > **目标**：在 Phase 2 广度覆盖的基础上，持续大规模建设新页面，
 > 直至候选自然枯竭或页面规模达到 Phase 2 的 10 倍。
-> 新建:提质 = 6:4，滚动纠偏确保比例不偏差。
+> 新建:提质 = 6:4，滚动纠偏确保比例不偏差。提质轮内 RCH1:RCH2 = 1:1。
 >
 > **广度:深度 = 6:4**（建页为主，提质随行，与 Phase 2 的 7:3 不同但框架一致）。
+> 提质 4 槽中：RCH1（内容增补）2 槽 + RCH2（质量升档）2 槽，滚动窗口内各不超 2。
 > 参考 `$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §Phase 3`。
 >
 > **启动前提**：Phase 2 已全部完成，`local/memory/grow_phase2_summary.md` 存在且包含各类型 EVV6 均分。
@@ -1585,7 +1586,8 @@ Phase 3 的 WU 消耗模式与 Phase 2 不同：
 |---------|---------|---------|
 | 轻量轮 | 1 页 NEW1（basic）| ~80–100 |
 | 标准轮 | 1 页 NEW1（basic）+ 1 页 enrich | ~130–160 |
-| enrich 轮 | 1–2 页 RCH2 | ~80–120 |
+| RCH1 轮 | 1–2 页 RCH1（内容增补）| ~80–120 |
+| RCH2 轮 | 1–2 页 RCH2（质量升档）| ~60–100 |
 | 发现轮 | SCN28 discover + 队列整理 | ~50–80 |
 | W5 反思轮 | 全类型质量扫描 + 分析 | ~100–150 |
 | wikify 轮 | 单类型 wikilink 注入 | ~100–200 |
@@ -1628,6 +1630,7 @@ state = {
         "discover_streak_low": 0,
         "rounds_since_last_w5": 0,
         "new1_count_window": 0,
+        "rch1_count_window": 0,
         "rch2_count_window": 0,
         "window_start_round": s['counters']['current_round'] + 1,
     },
@@ -1640,7 +1643,9 @@ state = {
         "type_close_new_candidate_min": 3,
         "w5_interval": 29,
         "rolling_window_size": 10,
-        "rolling_new1_max": 7,
+        "rolling_new1_max": 6,
+        "rolling_rch1_max": 2,
+        "rolling_rch2_max": 2,
     },
 
     "last_10_genes": [],
@@ -1670,8 +1675,9 @@ Phase 3 运行参数
 
   ┌────────────────────────────────────────────────────────────┐
   │ 框架: 类型串行扩张 + 每类型完成后关闭                        │
-  │ 建页:提质 = 6:4（NEW1 basic + RCH2 enrich）                │
-  │ 滚动窗口: 最近 10 轮，NEW1 ≥ 7 轮时强制 RCH2               │
+  │ 建页:提质 = 6:4（NEW1 6 : RCH1 2 : RCH2 2）                │
+  │ 滚动窗口: 最近 10 轮，NEW1 ≥ 6 时强制 enrich；              │
+  │           enrich 内 RCH1:RCH2 = 1:1，各不超 2              │
   │ EVV5 间隔: 15 轮  │  Discover 间隔: 10 轮               │
   │ W5 反思: 每 29 轮强制 │  Wikify: 类型关闭时执行             │
   │ 退出条件: 候选枯竭（3 轮 < 5 条）或                    │
@@ -1723,7 +1729,7 @@ s = json.load(open('local/state/grow_state.json'))
 print(f'phase={s[\"grow_phase\"]}  type={s[\"current_type\"]}  type_round={s[\"counters\"][\"type_round\"]}')
 print(f'evv5_due_in={s[\"thresholds\"][\"evv5_interval\"]-s[\"counters\"][\"rounds_since_last_evv5\"]} 轮')
 print(f'w5_due_in={s[\"thresholds\"][\"w5_interval\"]-s[\"counters\"][\"rounds_since_last_w5\"]} 轮')
-print(f'window: NEW1={s[\"counters\"][\"new1_count_window\"]}  RCH2={s[\"counters\"][\"rch2_count_window\"]}  (max NEW1={s[\"thresholds\"][\"rolling_new1_max\"]}/{s[\"thresholds\"][\"rolling_window_size\"]})')
+print(f'window: NEW1={s[\"counters\"][\"new1_count_window\"]}  RCH1={s[\"counters\"][\"rch1_count_window\"]}  RCH2={s[\"counters\"][\"rch2_count_window\"]}  (max NEW1={s[\"thresholds\"][\"rolling_new1_max\"]}, RCH1/RCH2≤{s[\"thresholds\"][\"rolling_rch1_max\"]}/{s[\"thresholds\"][\"rolling_window_size\"]})')
 "
 ```
 
@@ -1759,18 +1765,23 @@ if limit > 0:
 | 1b | `rounds_since_last_evv5 >= evv5_interval` | `EVV5` | schema 周期检查 |
 | 2 | `rounds_since_last_discover >= discover_periodic_interval` 或 `queue_size < discover_queue_threshold` | `SCN28` | 候选补充 |
 | 3 | `rounds_since_last_w5 >= w5_interval` | `W5-REFLECT` | 强制质量反思 |
-| 4 | 滚动窗口内 `new1_count_window > rolling_new1_max` | `RCH2` | 比例纠偏强制 enrich |
-| 5 | `stub% >= 20%` | `RCH2` | 强制 enrich 2–3 页 |
+| 4 | 滚动窗口内 `new1_count_window > rolling_new1_max` | `RCH1` 或 `RCH2` | 比例纠偏强制 enrich（见注） |
+| 5 | `stub% >= 20%` | `RCH1` 或 `RCH2` | 强制 enrich 2–3 页（见注） |
 | 6 | 默认 | `NEW1` | 新建 1 页（basic 档）|
 
-> **gene 枚举**（Phase 3）：`NEW1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`。
+> **gene 枚举**（Phase 3）：`NEW1` / `RCH1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`。
 > 日志 frontmatter 的 `gene` 字段必须是以上枚举值之一。
+>
+> **enrich 内 RCH1/RCH2 子决策**（优先级 4/5 触发时）：
+> - `rch1_count_window <= rch2_count_window` → 本轮用 `RCH1`（内容增补）
+> - `rch1_count_window > rch2_count_window` → 本轮用 `RCH2`（质量升档）
+> - 单类不超 `rolling_rch1_max`（默认 2）/ `rolling_rch2_max`（默认 2）
 >
 > **W5-REFLECT 轮**（优先级 3）：W5 不抢占 EVV5 和 discover，仅在前两者均未到期时触发。
 > W5 轮独立于 6:4 比例之外，不计入窗口计数。
 >
 > **RFT（restructure）轮**：不作为独立轮次优先级触发。
-> 在 RCH2 轮内，若当前 enrich 的页面 enrich 次数 ≥ 3，附带执行 restructure。
+> 在 RCH1/RCH2 轮内，若当前 enrich 的页面 enrich 次数 ≥ 3，附带执行 restructure。
 >
 > **BLK3（wikify）轮**：不计入 6:4 比例，在类型关闭时触发（见 3.1-E），
 > 不在此决策矩阵中作为独立优先级。
@@ -1790,15 +1801,19 @@ current_round = s['counters']['current_round']
 s['last_10_genes'].append(gene)
 if len(s['last_10_genes']) > window_size:
     removed = s['last_10_genes'].pop(0)
-    # 被移出窗口的如果是 NEW1/RCH2，对应计数减 1
+    # 被移出窗口的如果是 NEW1/RCH1/RCH2，对应计数减 1
     if removed == 'NEW1':
         s['counters']['new1_count_window'] = max(0, s['counters']['new1_count_window'] - 1)
+    elif removed == 'RCH1':
+        s['counters']['rch1_count_window'] = max(0, s['counters']['rch1_count_window'] - 1)
     elif removed == 'RCH2':
         s['counters']['rch2_count_window'] = max(0, s['counters']['rch2_count_window'] - 1)
 
-# 将本轮 gene 加入窗口计数（仅 NEW1/RCH2 计入比例）
+# 将本轮 gene 加入窗口计数（仅 NEW1/RCH1/RCH2 计入比例）
 if gene == 'NEW1':
     s['counters']['new1_count_window'] += 1
+elif gene == 'RCH1':
+    s['counters']['rch1_count_window'] += 1
 elif gene == 'RCH2':
     s['counters']['rch2_count_window'] += 1
 

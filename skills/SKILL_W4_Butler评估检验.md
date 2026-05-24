@@ -188,7 +188,7 @@ if GRADE_ORDER.index(new_grade) > GRADE_ORDER.index(old_grade):
 ```json
 {
   "round": 43,
-  "action": "RCH1-enrich-page",
+  "action": "RCH1-enrich-content",
   "target": "感知机",
   "result": "accept",
   "pn_added": ["005-012", "005-023"],

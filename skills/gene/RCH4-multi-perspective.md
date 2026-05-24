@@ -14,9 +14,9 @@ born: 2026-05-12---
 
 **定义**：为重要人物页面追加两个固定节：`## 他人眼中的XX`（不同人物对目标人物的评价/观察）和 `## 作者笔法`（作者塑造该人物的叙事技法），系统性地丰富页面的文学分析维度。
 
-## 与 RCH1-enrich-page 的区别
+## 与 RCH1-enrich-content 的区别
 
-| | RCH1-enrich-page | RCH4-multi-perspective |
+| | RCH1-enrich-content | RCH4-multi-perspective |
 |---|---|---|
 | 追加内容 | 任意节（情节/背景/关系等）| 固定双节格式（他人视角 + 作者笔法）|
 | 适用质量 | stub/basic（稀薄页）| standard/featured（已有基础内容）|

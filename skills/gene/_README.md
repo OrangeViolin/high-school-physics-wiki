@@ -733,8 +733,8 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 
 | 文件 | WU | 引用数 | 说明 | scope | sources |
 |------|-----|--------|-------|-------|---------|
-| [RCH1-enrich-page](RCH1-enrich-page.md) | 50 | 11 | 追加内容到已有页面 | general | [shiji-kb] |
-| [RCH2-enrich-quality](RCH2-enrich-quality.md) | 30 | 3 | 质量升档（禁止纯标签升级） | general | [shiji-kb] |
+| [RCH1-enrich-content](RCH1-enrich-content.md) | 50 | 11 | 追加内容到已有页面 | general | [shiji-kb] |
+| [RCH2-enrich-grade](RCH2-enrich-grade.md) | 30 | 3 | 质量升档（禁止纯标签升级） | general | [shiji-kb] |
 | [RCH3-add-explanation](RCH3-add-explanation.md) | 40 | 0 | 补充解释性段落（概念/背景） | general | [ai-history, external] |
 | [RCH4-multi-perspective](RCH4-multi-perspective.md) | 50 | 1 | 多视角深化：他人视角 + 作者笔法双节 | general | [honglou] |
 | [RCH5-thematic-synthesis](RCH5-thematic-synthesis.md) | 120 | 1 | 跨章主题综合页（纪元生活指南/制度变迁等） | general | [three-body] |

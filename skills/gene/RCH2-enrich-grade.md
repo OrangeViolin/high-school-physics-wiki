@@ -1,5 +1,5 @@
 ---
-id: RCH2-enrich-quality
+id: RCH2-enrich-grade
 group: RCH
 wu: 30
 diff_limit: 40行（升幅大时可放宽至60行）
@@ -7,9 +7,10 @@ sources: [shiji-kb]
 applicable: true
 scope: general
 tags: []
-born: 2026-05-10---
+born: 2026-05-10
+---
 
-# RCH2 enrich-quality — 质量升档
+# RCH2 enrich-grade — 质量升档
 
 **定义**：专项提升质量等级（stub→basic→standard→featured→premium），针对明确质量缺口补写。
 

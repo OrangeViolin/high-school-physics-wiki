@@ -3,10 +3,10 @@ id: RCH7-reading-guide-build
 group: RCH
 wu: 80
 diff_limit: 每次创建1个导读体系
-sources: [shiji-kb]
+sources: [shiji-kb, ai-history]
 scope: general
 applicable: true
-origin: ai-history wiki 为《人工智能简史》构建"进阶阅读指南"子页体系，含主题方向页+枢纽索引页；2026-05 实践
+origin: 为覆盖度成熟的 wiki 构建"进阶阅读指南"子页体系，含主题方向页+枢纽索引页；2026-05 实践
 tags: []
 born: 2026-05-12---
 
@@ -25,10 +25,10 @@ born: 2026-05-12---
 ```
 wiki/pages/
 ├── 进阶阅读指南.md          # 枢纽页（索引所有方向子页）
-├── 深度阅读-神经网络.md      # 方向子页示例
-├── 深度阅读-逻辑AI.md
-├── 深度阅读-认知科学.md
-└── 深度阅读-AI哲学.md
+├── 深度阅读-方向A.md      # 方向子页示例
+├── 深度阅读-方向B.md
+├── 深度阅读-方向C.md
+└── 深度阅读-方向D.md
 ```
 
 ## 枢纽页结构
@@ -38,7 +38,7 @@ wiki/pages/
 id: 进阶阅读指南
 type: overview
 label: 进阶阅读指南
-description: 《人工智能简史》配套深度阅读导引，按主题方向分类整理关键词条和延伸资源
+description: 配套深度阅读导引，按主题方向分类整理关键词条和延伸资源
 ---
 
 ## 阅读路径
@@ -49,49 +49,49 @@ description: 《人工智能简史》配套深度阅读导引，按主题方向�
 
 | 方向 | 核心词条数 | 入口 |
 |------|-----------|------|
-| 神经网络与深度学习 | 45 | [[深度阅读-神经网络]] |
-| 搜索与规划算法 | 28 | [[深度阅读-搜索规划]] |
-| 知识表示与推理 | 32 | [[深度阅读-知识表示]] |
+| 方向 A（技术向） | NN | [[深度阅读-方向A]] |
+| 方向 B（技术向） | NN | [[深度阅读-方向B]] |
 
 ### 人文向路径
 
 | 方向 | 核心词条数 | 入口 |
 |------|-----------|------|
-| AI 哲学与伦理 | 20 | [[深度阅读-AI哲学]] |
-| 认知科学交叉 | 18 | [[深度阅读-认知科学]] |
+| 方向 C（人文向） | NN | [[深度阅读-方向C]] |
+| 方向 D（人文向） | NN | [[深度阅读-方向D]] |
 ```
 
 ## 方向子页结构
 
 ```markdown
 ---
-id: 深度阅读-神经网络
+id: 深度阅读-方向A
 type: overview
-label: 深度阅读：神经网络与深度学习
-description: 从感知机到 Transformer 的技术演进深度阅读路径
+label: 深度阅读：方向A
+description: 方向 A 的深度阅读路径
 ---
 
 ## 阅读路径
 
-### 第一阶段：基础概念（约2小时）
+### 第一阶段：基础概念
 
-1. **[[感知机]]**（001-042）—— 最早的可学习模型
-2. **[[反向传播]]**（006-089）—— 训练深层网络的关键算法
-...
+1. **[[词条A]]**（NNN-PPP）—— 核心概念说明
+2. **[[词条B]]**（NNN-PPP）—— 相关概念说明
 
-### 第二阶段：里程碑论文
+### 第二阶段：拓展阅读
 
 ::: query
-type=reference AND tags包含[深度学习] ORDER BY year ASC
+type=reference AND tags包含[主题标签] ORDER BY year ASC
 :::
 
-### 第三阶段：延伸阅读
+### 第三阶段：延伸资源
 
-- 推荐原著章节：第6、9、12章
-- 关键人物：[[辛顿]]、[[本吉奥]]、[[勒丘恩]]
+- 推荐章节：第 X、Y 章
+- 关键人物：[[人物A]]、[[人物B]]
 ```
 
 ## 构建流程
+
+> **页面命名**：示例使用中文名 `进阶阅读指南` / `深度阅读-{Name}`，英文 wiki 应替换为对应英文命名（如 `Reading Guide` / `Deep Read-{Name}`）。按 wiki 的 `WIKI_LANG` 约定调整。
 
 ```python
 def build_reading_guide_system(
@@ -137,7 +137,7 @@ def build_reading_guide_system(
 def sort_by_first_pn(slugs: list, pages_dir: str) -> list:
     """按词条在书中首次出现的PN顺序排序"""
     pn_map = {}
-    PN_PATTERN = re.compile(r'（(\d{3})-(\d{3})）')
+    PN_PATTERN = re.compile(r'[（(](\d{3})-(\d{3})[）)]')
     for slug in slugs:
         content_path = pathlib.Path(f'{pages_dir}/{slug}.md')
         if content_path.exists():

@@ -21,7 +21,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 2 | 14 | SCN | SCN1-discover | 发现词条 |
 | 3 | 11 | ADM | ADM4-commit | 定期提交 Wiki 变更 |
 | 4 | 11 | HKP | HKP31-fix-dash-density | 破折号滥用修复 |
-| 5 | 11 | RCH | RCH1-enrich-page | 丰富页面内容 |
+| 5 | 11 | RCH | RCH1-enrich-content | 丰富页面内容 |
 | 6 | 8 | PRE | PRE2-split-long-paragraph | 超长段落语义拆分 |
 | 7 | 8 | PRE | PRE6-corpus-linebreak-repair | 语料库 PDF 伪换行修复 |
 | 8 | 8 | QUO | QUO7-pn-format-lint | PN 引注格式全库巡检 |
@@ -82,7 +82,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 63 | 3 | QUO | QUO2-add-pn-citations | 补 PN 行内引注 |
 | 64 | 3 | QUO | QUO22-assertion-pn-density-fix | 断言PN密度修复 |
 | 65 | 3 | QUO | QUO6-pn-verify | 核验 PN 引注正确性 |
-| 66 | 3 | RCH | RCH2-enrich-quality | 质量升档 |
+| 66 | 3 | RCH | RCH2-enrich-grade | 质量升档 |
 | 67 | 3 | RCH | RCH8-chapter-overview | 章节概览表建设 |
 | 68 | 3 | SCN | SCN14-premium-quality-matrix | 旗舰页质量评分矩阵 |
 | 69 | 2 | ADM | ADM2-rfc-implement | 忠实实施一份已 accepted 的 RFC。先做… |

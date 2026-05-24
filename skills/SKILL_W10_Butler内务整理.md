@@ -59,7 +59,7 @@ cat "$(bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" HKP62)" 2>/dev/null
 | HKP3-add-quote | P2 | 补 blockquote 引文 |
 | HKP7-add-section | P2 | 补类型必要节（如 person 的"生平"节） |
 | LNK11-see-also | P2 | 详细参见增补 |
-| RCH1-enrich-page | P2 | stub 补内容，提升到 basic+ |
+| RCH1-enrich-content | P2 | stub 补内容，提升到 basic+ |
 | RCH8-chapter-overview | P2 | 章节概览表建设（scope: classical-chinese） |
 
 ### 🔗 链接与导航

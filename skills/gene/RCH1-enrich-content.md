@@ -1,5 +1,5 @@
 ---
-id: RCH1-enrich-page
+id: RCH1-enrich-content
 group: RCH
 wu: 50
 diff_limit: 25行
@@ -10,7 +10,7 @@ tags: []
 born: 2026-05-10
 ---
 
-# RCH1 enrich-page — 丰富页面内容
+# RCH1 enrich-content — 内容增补
 
 **定义**：对已有页面追加新节或扩充内容，提升深度。
 

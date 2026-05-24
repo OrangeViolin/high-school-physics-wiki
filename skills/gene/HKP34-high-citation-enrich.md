@@ -19,9 +19,9 @@ born: 2026-05-12
 
 高引用页面是读者最常访问的词条。wiki 在大量建页后，这些高引用词条往往仍是 stub 或 basic 级（因为建页初期只是先解除 broken link）。定期做一次"高引用页面集中深化"可以快速提升 wiki 的整体质量体验。
 
-## 与 RCH1-enrich-page 的区别
+## 与 RCH1-enrich-content 的区别
 
-| | RCH1-enrich-page | HKP34-high-citation-enrich |
+| | RCH1-enrich-content | HKP34-high-citation-enrich |
 |---|---|---|
 | 对象 | 单页，随机或队列选取 | **按引用频率排序**的 top-N 页 |
 | 执行方式 | 单轮单页 | **多 Agent 并发**，同时处理 N 页 |

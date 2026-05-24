@@ -173,8 +173,8 @@
 
 ### 3.3 深化丰富
 
-- **RCH1** enrich-page — 通用页面内容丰富：扩写各节、补充细节、提升段落密度
-- **RCH2** enrich-quality — 质量升档：对照质量标准将页面从低档升至高档（禁止纯标签升级）
+- **RCH1** enrich-content — 内容增补：追加新节或扩充内容，提升深度（append-only）
+- **RCH2** enrich-grade — 质量升档：诊断质量缺口并升档（禁止纯标签升级）
 - **RCH3** add-explanation — 新增通俗解释节：为专业内容补充面向普通读者的解释
 - **RCH4** multi-perspective — 多视角深化：补充他人视角、作者笔法分析等二阶内容
 - **RCH5** thematic-synthesis — 建立跨章主题综合页：汇总分散在各章的同一主题内容
