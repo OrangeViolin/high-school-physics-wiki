@@ -2,7 +2,7 @@
 """
 gen_gene_usage.py — 生成 skills/gene/_USAGE.md
 
-统计每个基因在全项目中（.md / .py / .sh，排除自身及 README/_CHANGELOG/_USAGE）
+统计每个基因在全项目中（.md / .py / .sh，排除自身、元文件及 summary 目录）
 被引用的文件数量，按降序输出表格。
 
 用法：
@@ -94,6 +94,12 @@ def main():
             # Skip gene README, _CHANGELOG, _USAGE
             if p.parent == GENE_DIR and p.stem in EXCLUDE_STEMS:
                 continue
+            # Skip root CHANGELOG.md (project-level log, same nature as _CHANGELOG)
+            if p == (PROJECT_ROOT / "CHANGELOG.md").resolve():
+                continue
+            # Skip gene summary files (gene catalogs, not real references)
+            if p.parent == (GENE_DIR / "summary"):
+                continue
             n += 1
         grp = get_group(g)
         desc = get_desc(g)
@@ -113,7 +119,7 @@ def main():
         "",
         "# Gene Usage Index",
         "",
-        "按基因在本项目中（`.md` / `.py` / `.sh`，排除自身及元文件）被引用的文件数量降序排列。",
+        "按基因在本项目中（`.md` / `.py` / `.sh`，排除自身/元文件/summary目录）被引用的文件数量降序排列。",
         "",
         "引用数 = 项目内直接引用该基因 ID 的文件个数。",
         "仅统计完整 ID 匹配（如 `CHK5-genome-compliance`），避免三字母前缀误报。",
