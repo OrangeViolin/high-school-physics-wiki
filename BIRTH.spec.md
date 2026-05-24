@@ -1120,8 +1120,8 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的全量 PN 验收工作流：
 
 - [ ] **Step 1 — 语料预检查复核**：运行 PRE22，确认 corpus 预处理无残留问题
-- [ ] **Step 2 — PN 定义格式与编号完整性验证**：检查 `[NNN-PPP]` 和 `pn=NNN-PPP` 语法正确、无不当赋号、编号连续
-- [ ] **Step 3 — PN 索引完整性检查**：确认父子关系完整、PN→页面映射无缺失
+- [ ] **Step 2 — PN 定义格式与编号完整性验证**：运行 `FIX24-pn-structure-verify`（`pn_structure_verify.py`），检查 `[NNN-PPP]` 和 `pn=NNN-PPP` 语法正确、无不当赋号、编号连续
+- [ ] **Step 3 — PN 索引完整性检查**：参照 `FIX26-pn-index-repair`，确认父子关系完整、PN→页面映射无缺失
 - [ ] **Step 4 — Wikilink 有效性验证**：无空/残缺 wikilink
 - [ ] **Step 5 — Frontmatter 完整性验证**：所有页面元数据齐全
 - [ ] **Step 6 — Markdown 渲染质量检查**：人工抽检

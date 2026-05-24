@@ -41,9 +41,17 @@
 
 ---
 
-## Step 2 — PN 定义格式与编号完整性验证（FIX-PN-STRUCTURE）
+## Step 2 — PN 定义格式与编号完整性验证（FIX24-pn-structure-verify）
 
-检查章节页面中已分配的 `[NNN-PPP]` 和 `pn=NNN-PPP` 定义是否符合规范，以及是否对不当元素赋号。当前以 grep 手工检查为主，待 FIX-PN-STRUCTURE 基因落地后统一自动化。
+检查章节页面中已分配的 `[NNN-PPP]` 和 `pn=NNN-PPP` 定义是否符合规范，以及是否对不当元素赋号。优先使用 `pn_structure_verify.py` 脚本自动化检查，无脚本时用 grep 手工检查。
+
+```bash
+# 全量自动检查（推荐）
+python3 wiki/scripts/pn_structure_verify.py --dir docs/wiki/pages/
+
+# 自动修复机械性问题（A1/A3/A7/B1/C1/C3）
+python3 wiki/scripts/pn_structure_verify.py --dir docs/wiki/pages/ --fix
+```
 
 ### 2A 行内定义 `[NNN-PPP]` 格式
 
@@ -82,21 +90,23 @@
 | 每章起始 001 | `grep '\[xxx-001\]' pages/*.md` | 每章第一个 PN 为 xxx-001 |
 | prefix 与 chapter-order 一致 | 对照 `ref/chapter-order.md` | 所有 prefix 匹配 |
 
-**修复工具**：发现问题后使用 `FIX10-pn-format-repair`（格式修复）或手动修正。
+**修复工具**：发现问题后使用 `FIX24-pn-structure-verify --fix`（自动修复机械性问题）或 `FIX10-pn-format-repair`（格式修复），复杂情况手动修正。
 
 ---
 
-## Step 3 — PN 索引完整性检查（FIX-PN-INDEX）
+## Step 3 — PN 索引完整性检查（FIX26-pn-index-repair）
 
 检查 PN 映射索引是否存在父子关系断裂、编号错误等结构问题。
 
+### 检查项
+
 | 检查 | 工具 | 合格标准 |
 |------|------|---------|
-| 父子 PN 关系完整 | `lint_pn_parent_child.py` / 人工 | 无缺少父编号 |
-| PN → 页面映射无缺失 | 对照 `data/pn-source.json` | 所有章节 PN 均在索引中 |
-| NNN 与 pn_prefix 一致 | 对照 `ref/chapter-order.md` | 无错配 |
+| 父子 PN 关系完整 | 参照 `FIX26-pn-index-repair` A 类 | 无缺少父编号 |
+| PN → 页面映射无缺失 | 参照 `FIX26-pn-index-repair` B 类 | 所有章节 PN 均在索引中 |
+| NNN 与 pn_prefix 一致 | 参照 `FIX26-pn-index-repair` C 类 | 无错配 |
 
-**当前状态**：待 FIX-PN-INDEX 基因定义。临时通过人工对照 `section_pn_index.json` 或 `pn-source.json` 检查。
+**当前状态**：FIX26 已定义（A 类父子关系 / B 类映射完整性 / C 类 pn_prefix 一致性），执行方法见基因文件。配套脚本待各 wiki 按需实现。
 
 ---
 
