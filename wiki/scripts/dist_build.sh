@@ -49,7 +49,7 @@ lines += [
 for p in plugins:
     var = '_p_' + re.sub(r'[^a-zA-Z0-9]', '_', p['id'])
     lines.append(f"    '{p['entry']}': {var},")
-lines += ['  }', '};', f"import '{pub}/js/core.js';"]
+lines += ['  }', '};', f"import('{pub}/js/core.js');"]
 
 tf = tempfile.NamedTemporaryFile(mode='w', suffix='.js', delete=False, prefix='memex_bundle_')
 tf.write('\n'.join(lines))
