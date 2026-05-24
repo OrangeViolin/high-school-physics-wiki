@@ -1,6 +1,6 @@
 # RFC-memex-0026: 导出按钮从 topnav 移至页面 h1 工具栏
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/148
 - **Source wiki**: memex
@@ -33,3 +33,15 @@
 4. **注入方式**（两种备选）：
    - 方案 A：export 插件导出 `enhanceH1` 函数，renderer.js 在 `mkTab` 追加后调用
    - 方案 B：renderer.js 新增 `plugins` 钩子点，export 插件注册自己的 h1 按钮
+
+## Test case
+
+1. 打开任意 wiki 页面，确认：
+   - 导出按钮出现在 h1 标题区，与 Source/History 相邻
+   - 按钮样式与 Source/History 一致（小字号 pill 按钮）
+   - 导航栏（topnav）不再有导出按钮
+2. 点击导出按钮，确认下拉菜单显示 JSON / RDF/Turtle / Markdown 三项
+3. 选择 JSON，下载的文件名应为 `<pid>.json`（非 `export.json`）
+4. 选择 RDF/Turtle，文件名应为 `<pid>.ttl`
+5. 选择 Markdown，文件名应为 `<pid>.md`
+6. 导航到不同页面，确认导出按钮刷新到新页面的 h1 位置，不残留

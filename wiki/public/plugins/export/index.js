@@ -1,10 +1,11 @@
 /**
  * export — 页面及区块元数据多格式导出插件
  *
- * 在 topnav 添加"⬇ 导出"下拉按钮，支持 JSON / RDF/Turtle / Markdown 三种格式。
+ * 在页面 h1 工具栏添加"⬇ 导出"下拉按钮，与 Source/History 并列。
+ * 支持 JSON / RDF/Turtle / Markdown 三种格式。
  * 监听 wiki:pageRendered 获取当前页 frontmatter、PN 区块和 wikilink 数据。
  *
- * RFC: https://github.com/baojie/memex/issues/38
+ * RFC-memex-0026: 导出按钮从 topnav 移至页面 h1 工具栏
  */
 
 const NS_RDF = 'https://memium.com/rdf/';
@@ -26,13 +27,15 @@ function addExportButton(core, pid, front, articleEl) {
   const data = collectData(pid, front, articleEl);
   if (!data) return;
 
+  const h1 = articleEl.querySelector('h1');
+  if (!h1) return;
+
   const wrap = document.createElement('span');
   wrap.id = 'export-btn-wrap';
-  wrap.className = 'settings-wrap';
-  wrap.style.cssText = 'position:relative;display:inline-block';
+  wrap.style.cssText = 'position:relative;display:inline-flex;align-items:baseline';
 
   const btn = document.createElement('button');
-  btn.className = 'topnav-link topnav-btn';
+  btn.className = 'src-tab';
   btn.textContent = '⬇ 导出';
   btn.title = '导出页面元数据';
 
@@ -55,8 +58,8 @@ function addExportButton(core, pid, front, articleEl) {
     item.addEventListener('click', (e) => {
       e.stopPropagation();
       menu.hidden = true;
-      fn();
-      download(data, ext);
+      const content = fn();
+      download(content, pid + ext);
     });
     menu.appendChild(item);
   });
@@ -69,12 +72,7 @@ function addExportButton(core, pid, front, articleEl) {
 
   wrap.appendChild(btn);
   wrap.appendChild(menu);
-
-  // 插入到 topnav 的 spacer 之后、settings 之前
-  const spacer = document.querySelector('.topnav .spacer');
-  if (spacer && spacer.parentNode) {
-    spacer.parentNode.insertBefore(wrap, spacer.nextSibling);
-  }
+  h1.appendChild(wrap);
 }
 
 function collectData(pid, front, articleEl) {
@@ -199,12 +197,12 @@ function exportMarkdown(data) {
   return lines.join('\n');
 }
 
-function download(content, ext) {
+function download(content, filename) {
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'export' + ext;
+  a.download = filename;
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
