@@ -235,7 +235,6 @@ async function injectKPanel(core) {
     panel.innerHTML = `
       <h3>
         <a href="#Special:Statistics" class="k-title-link">${escapeHtml(title)}</a>
-        <span class="k-value">${(latest.K ?? '?').toLocaleString()}</span>
         ${sparkline}
       </h3>
       <div class="k-row">
