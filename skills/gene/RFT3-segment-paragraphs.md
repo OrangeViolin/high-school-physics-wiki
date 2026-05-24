@@ -74,7 +74,8 @@ print('\n'.join(f'{n}: {c} 处长段落' for n,c in results[:20]))
 # 验证原文字符无损（切分前后字数应完全相同）
 python3 -c "
 before = open('backup/第001回.md').read().replace('\n\n', '\n').replace('\n', '')
-after = open('docs/wiki/pages/第001回.md').read().replace('\n\n', '\n').replace('\n', '')
+path = next(pathlib.Path('docs/wiki/pages').rglob('第001回.md'), None)
+after = path.read_text().replace('\n\n', '\n').replace('\n', '') if path else ''
 assert before == after, '字符损失！'
 print('验证通过')
 "

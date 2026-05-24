@@ -43,7 +43,7 @@ born: 2026-05-15
 
 ```bash
 python3 wiki/scripts/normalize_pandoc_spans.py docs/wiki/pages/
-python3 wiki/scripts/normalize_pandoc_spans.py docs/wiki/pages/Chapter-1.md
+python3 wiki/scripts/normalize_pandoc_spans.py $(find docs/wiki/pages -name "Chapter-1.md" | head -1)
 ```
 
 ## 在流水线中的位置

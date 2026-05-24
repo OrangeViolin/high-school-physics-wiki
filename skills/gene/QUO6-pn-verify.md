@@ -25,7 +25,7 @@ born: 2026-05-10
 ## 执行步骤
 
 ```bash
-python3 wiki/scripts/butler/pn_verify.py docs/wiki/pages/<slug>.md
+python3 wiki/scripts/butler/pn_verify.py $(find docs/wiki/pages -name "<slug>.md" | head -1)
 ```
 
 单页模式（推荐，原子操作）：

@@ -66,7 +66,7 @@ for name in found[:20]:
 
 ```bash
 # 查看某页的问题段落
-grep -n "→" docs/wiki/pages/页面名.md | head -20
+grep -n "→" "$(find docs/wiki/pages -name "页面名.md" | head -1)" | head -20
 ```
 
 **修复原则**：

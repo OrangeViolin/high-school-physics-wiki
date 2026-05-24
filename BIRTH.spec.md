@@ -508,7 +508,7 @@
 ### 2-B 使用 NEW1 创建 About 页面
 
 topnav 的「关于/About」链接指向 `#About`，若页面不存在则显示 404。
-使用 NEW1 在 `docs/wiki/pages/About.md` 创建初始 About 页，让空 Wiki 开箱即用。
+使用 NEW1 在 `docs/wiki/pages/（对应分桶）/About.md` 创建初始 About 页（实际路径取决于分桶），让空 Wiki 开箱即用。
 
 **询问用户以下信息后创建文件（语言必须与 `WIKI_LANG` 一致）：**
 - Wiki 主题一句话介绍

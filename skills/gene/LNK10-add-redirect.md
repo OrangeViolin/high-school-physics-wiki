@@ -27,11 +27,17 @@ born: 2026-05-10---
 ## 执行步骤
 
 1. 确认别名对应的规范页面 id
-2. 新建 `docs/wiki/pages/{别名}.md`：
-   ```markdown
+2. 新建重定向页面（路径取决于分桶，脚本自动处理）：
+
+   ```bash
+   python3 wiki/scripts/add_page.py 别名 - --summary "redirect: → 规范页id" --author butler << 'EOF'
+   ---
+   id: 别名
+   type: redirect
+   ---
    #REDIRECT [[规范页id]]
+   EOF
    ```
-3. 更新 pages.json 的 alias_index
 
 ## 后置检查
 

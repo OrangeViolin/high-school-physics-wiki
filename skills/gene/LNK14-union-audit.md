@@ -55,8 +55,8 @@ for src, dst in redirects[:20]:
 
 ```bash
 # 查看该页面在改为 REDIRECT 前的最后一个实质版本
-git log --all --oneline -- docs/wiki/pages/来源页.md | head -5
-git show COMMIT_HASH:docs/wiki/pages/来源页.md | head -50
+git log --all --oneline -- ':(glob)docs/wiki/pages/**/来源页.md' | head -5
+git show COMMIT_HASH:$(find docs/wiki/pages -name "来源页.md" | head -1) | head -50
 ```
 
 判断：来源页的以下内容是否已在目标页中：

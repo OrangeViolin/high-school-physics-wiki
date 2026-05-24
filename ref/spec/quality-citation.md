@@ -120,7 +120,7 @@ cited PN ≠ actual PN → ⚠️ WRONG_PN（警告，修复 PN）
 
 ```bash
 # 扫描单个页面
-python3 wiki/scripts/butler/check_citations.py docs/wiki/pages/页面名.md
+python3 wiki/scripts/butler/check_citations.py "$(find docs/wiki/pages -name "页面名.md" | head -1)"
 
 # 扫描全部精品页
 python3 wiki/scripts/butler/check_citations.py --featured

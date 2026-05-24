@@ -52,7 +52,7 @@ Accessibility description paragraph.
 
 ```bash
 python3 wiki/scripts/normalize_fig_blocks.py docs/wiki/pages/
-python3 wiki/scripts/normalize_fig_blocks.py docs/wiki/pages/Chapter-1.md
+python3 wiki/scripts/normalize_fig_blocks.py $(find docs/wiki/pages -name "Chapter-1.md" | head -1)
 ```
 
 ## 在流水线中的位置

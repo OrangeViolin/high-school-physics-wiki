@@ -31,7 +31,7 @@ born: 2026-05-15
 
 ```bash
 python3 wiki/scripts/lint_list_spacing.py docs/wiki/pages/
-python3 wiki/scripts/lint_list_spacing.py docs/wiki/pages/Chapter-1.md
+python3 wiki/scripts/lint_list_spacing.py $(find docs/wiki/pages -name "Chapter-1.md" | head -1)
 ```
 
 ## 在流水线中的位置

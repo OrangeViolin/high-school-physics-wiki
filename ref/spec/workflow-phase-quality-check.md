@@ -230,9 +230,9 @@ for slug, meta in d['pages'].items():
     if t in ('chapter','overview','list'): continue
     if q not in ('standard','featured','premium'): continue  # stub/basic 免检
 
-    page_path = f'docs/wiki/pages/{slug}.md'
-    if not os.path.exists(page_path): continue
-    page_text = open(page_path).read()
+    page_paths = list(glob.glob(f'docs/wiki/pages/**/{slug}.md', recursive=True))
+    if not page_paths: continue
+    page_text = open(page_paths[0]).read()
     page_sections = set(re.findall(r'^## (.+)', page_text, re.MULTILINE))
 
     for req in required_sections(t):

@@ -164,8 +164,10 @@ def bulk_pn_audit(
 python3 -c "
 from skills.gene.quo24_impl import audit_pn_citations
 from pathlib import Path
-content = Path('docs/wiki/pages/韩王信.md').read_text()
-for issue in audit_pn_citations('韩王信', content):
+path = next(Path('docs/wiki/pages').rglob('韩王信.md'), None)
+if path:
+    content = path.read_text()
+    for issue in audit_pn_citations('韩王信', content):
     print(issue)
 "
 

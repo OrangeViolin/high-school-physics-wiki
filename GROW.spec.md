@@ -1021,7 +1021,7 @@ result: accept / reject / defer
 python3 wiki/scripts/butler/bulk_wikilink.py --type {{type}}
 
 # wikify 完成后立即补录历史（bulk_wikilink.py 绕过了 record_revision.py）
-git diff --name-only HEAD -- 'docs/wiki/pages/*.md' | while read f; do
+git diff --name-only HEAD -- ':(glob)docs/wiki/pages/**/*.md' | while read f; do
   slug=$(basename "$f" .md)
   python3 wiki/scripts/record_revision.py "$slug" \
     --summary "wikify: BLK3 wikilink 注入（{{type}}）" --author butler
@@ -1933,9 +1933,10 @@ for slug in {{本轮页面列表}}:
 ```bash
 # 对比 enrich 前后版本中节标题的差异
 # 旧版节标题必须在新版中都有对应位置
-git diff HEAD -- 'docs/wiki/pages/{{slug}}.md' | grep "^\+## " | while read line; do
+page_file=$(find docs/wiki/pages -name "{{slug}}.md" | head -1)
+git diff HEAD -- "$page_file" | grep "^\+## " | while read line; do
   section=$(echo "$line" | sed 's/^\+//')
-  if ! git show HEAD:"docs/wiki/pages/{{slug}}.md" | grep -q "$section"; then
+  if ! git show HEAD:"$page_file" | grep -q "$section"; then
     echo "FAIL: 新增节标题 '$section' 不在旧版中"
   fi
 done
@@ -2081,7 +2082,7 @@ for slug, ec in candidates:
 **restructure 操作步骤**：
 
 1. `git stash` 创建当前工作区快照
-2. 备份目标页面（`cp docs/wiki/pages/{slug}.md docs/wiki/pages/{slug}.md.rft.bak`）
+2. 备份目标页面（`page_file=$(find docs/wiki/pages -name "{slug}.md" | head -1); cp "$page_file" "$page_file.rft.bak"`）
 3. 执行 restructure：
    - 合并重复内容（多次 enrich 追加的同义段落）
    - 按模板重排节的顺序

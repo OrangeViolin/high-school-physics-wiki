@@ -15,16 +15,16 @@ born: 2026-05-18
 
 **定义**：清理 wiki 页面正文中从 KG 标注文件泄漏的标注符号（`〖◆〗`、`〖;〗`、`⟦⟧`、`〘〙` 等），将其还原为干净文本（可顺手转为 wikilink）。每次处理一页，diff ≤ 20 行。
 
-与 LNT8（古籍格式专项检查）的区别：LNT8 检查的是**标注文件**（chapter_md/*.tagged.md）的格式规范；LNT13 处理的是**wiki 页面**（docs/wiki/pages/*.md）中的标注符号泄漏——两者检查对象不同。
+与 LNT8（古籍格式专项检查）的区别：LNT8 检查的是**标注文件**（chapter_md/*.tagged.md）的格式规范；LNT13 处理的是**wiki 页面**（docs/wiki/pages/（含分桶子目录）/*.md）中的标注符号泄漏——两者检查对象不同。
 
 ## 残留符号识别
 
 ```bash
 # 全库扫描
-grep -rl '〖\|⟦\|〘' docs/wiki/pages/ | head -20
+find docs/wiki/pages -name "*.md" -exec grep -rl '〖\|⟦\|〘' {} + | head -20
 
 # 定位具体行
-grep -n '〖\|⟦\|〘' docs/wiki/pages/问题页.md
+grep -n '〖\|⟦\|〘' "$(find docs/wiki/pages -name "问题页.md" | head -1)"
 ```
 
 ## 符号清理规则
@@ -72,7 +72,7 @@ if __name__ == '__main__':
 1. 扫描发现含标注符号的页面
 2. 运行清理脚本生成清理后内容：
    ```bash
-   python3 wiki/scripts/butler/clean_annotations.py docs/wiki/pages/问题页.md > /tmp/cleaned.md
+   python3 wiki/scripts/butler/clean_annotations.py $(find docs/wiki/pages -name "问题页.md" | head -1) > /tmp/cleaned.md
    ```
 3. **验证全角引号未被破坏**（关键！）：
    ```bash

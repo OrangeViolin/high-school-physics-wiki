@@ -160,10 +160,10 @@ Wiki 中对应格式（加 pn）：
 检查命令（路径按各 wiki 的章节页目录调整）：
 ```bash
 # 查看所有 PN 标签（NNN 替换为实际章节编号）
-grep -oP '\[NNN-\d+\]' <wiki>/docs/wiki/pages/<chapter-slug>.md | sort
+grep -oP '\[NNN-\d+\]' <wiki>/docs/wiki/pages/*/<chapter-slug>.md | sort
 
 # 查看图片 PN
-grep -oP 'pn=NNN-\d+' <wiki>/docs/wiki/pages/<chapter-slug>.md | sort
+grep -oP 'pn=NNN-\d+' <wiki>/docs/wiki/pages/*/<chapter-slug>.md | sort
 ```
 
 ---

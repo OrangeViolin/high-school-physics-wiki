@@ -27,7 +27,9 @@ cat wiki/logs/chapter_scan_progress.json 2>/dev/null || echo '{"next": 1, "done"
 步骤 2 · 读当前章节页
 ──────────────────────────────────
 CHAPTER_NUM=$(printf "%02d" $NEXT)
-cat docs/wiki/pages/第${CHAPTER_NUM}章.md 2>/dev/null || echo "[章节页不存在，将从全文提取]"
+# 兼容平铺和分桶：用 find 定位页面文件
+chapter_page=$(find docs/wiki/pages -name "第${CHAPTER_NUM}章.md" | head -1)
+cat "$chapter_page" 2>/dev/null || echo "[章节页不存在，将从全文提取]"
 
 步骤 3 · 用 corpus_search 识别实体
 ──────────────────────────────────

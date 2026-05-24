@@ -40,7 +40,7 @@ born: 2026-05-10
 ## 后置检查
 
 ```bash
-grep -c "（[0-9P][0-9][0-9]-[0-9]\{3\}）" docs/wiki/pages/词条名.md
+grep -c "（[0-9P][0-9][0-9]-[0-9]\{3\}）" "$(find docs/wiki/pages -name "词条名.md" | head -1)"
 ```
 
 PN 数量增加；不得出现捏造 PN。

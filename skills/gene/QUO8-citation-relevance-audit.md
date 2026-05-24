@@ -49,7 +49,7 @@ born: 2026-05-12
 
 ```bash
 # 查看页面的所有 blockquote
-grep -A 5 "^>" docs/wiki/pages/词条名.md
+grep -A 5 "^>" "$(find docs/wiki/pages -name "词条名.md" | head -1)"
 ```
 
 对每条引文判断：

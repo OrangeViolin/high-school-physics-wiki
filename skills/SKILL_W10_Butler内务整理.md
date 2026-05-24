@@ -114,7 +114,7 @@ cat "$(bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" HKP62)" 2>/dev/null
 
 | 指标 | 计算方式 | 目标值 |
 |------|----------|--------|
-| 总页面数 | `ls docs/wiki/pages/*.md \| wc -l` | 持续增长 |
+| 总页面数 | `find docs/wiki/pages -name "*.md" \| wc -l` | 持续增长 |
 | stub 占比 | stub 页 / 总页面数 | < 15% |
 | 有 blockquote 的页面占比 | 含 `> ` 行的页面 / 总数 | > 40% |
 | 有 PN 引注的页面占比 | 含 `（NNN-` 或 `(NNN-` 模式的页面 / 总数 | > 50% |
@@ -125,7 +125,7 @@ cat "$(bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" HKP62)" 2>/dev/null
 ```bash
 # 快速健康度快照
 echo "=== Wiki 健康度快照 $(date +%Y-%m-%d) ==="
-echo "总页面数: $(ls docs/wiki/pages/*.md | wc -l)"
+echo "总页面数: $(find docs/wiki/pages -name "*.md" | wc -l)"
 echo "Stub 页面: $(python3 -c "
 import json
 d = json.load(open('docs/wiki/pages.json'))

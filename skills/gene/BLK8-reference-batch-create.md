@@ -29,7 +29,7 @@ origin: ai-history wiki refman.py解析书末参考文献章节批量建立type=
 ```bash
 # 步骤1：解析参考文献章节（章节 wiki 页为源）
 python3 wiki/scripts/refman.py parse \
-    --source docs/wiki/pages/参考文献.md \
+    --source $(find docs/wiki/pages -name "参考文献.md" | head -1) \
     --output /tmp/refs.json
 
 # 步骤2：批量建立 stub 页面

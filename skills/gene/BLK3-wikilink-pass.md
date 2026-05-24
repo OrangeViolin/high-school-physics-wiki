@@ -46,7 +46,7 @@ python3 wiki/scripts/butler/bulk_wikilink.py --dry-run
 
 ## ⚠️ 作用范围：仅限 pages/*.md
 
-wikify 标注**只允许**发生在 `docs/wiki/pages/*.md`（即 wiki 词条页面）上。  
+wikify 标注**只允许**发生在 `docs/wiki/pages/（含分桶子目录）/*.md`（即 wiki 词条页面）上。  
 其他一切文件均不得被 wikify，包括但不限于：
 
 - `wiki/data/sentence_index/` — 书本原始语料
@@ -72,7 +72,7 @@ python3 wiki/scripts/record_revision.py <slug> \
 
 ```bash
 # 找出被修改的页面（与 HEAD 对比）
-git diff --name-only HEAD -- 'docs/wiki/pages/*.md' | while read f; do
+git diff --name-only HEAD -- ':(glob)docs/wiki/pages/**/*.md' | while read f; do
   slug=$(basename "$f" .md)
   python3 wiki/scripts/record_revision.py "$slug" \
     --summary "wikify: BLK3 增量自动链接化" --author butler

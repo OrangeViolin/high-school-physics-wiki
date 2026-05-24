@@ -43,7 +43,7 @@ pn_source = json.loads(Path("data/pn-source.json").read_text(encoding="utf-8"))
 ### Step 1：提取页面所有引文
 
 ```bash
-python3 wiki/scripts/butler/check_citations.py docs/wiki/pages/<slug>.md
+python3 wiki/scripts/butler/check_citations.py $(find docs/wiki/pages -name "<slug>.md" | head -1)
 ```
 
 脚本提取：
@@ -90,7 +90,7 @@ def verify_citation(quote: str, min_chars: int = 10) -> dict:
 ### Step 4：自动修复 critical 级
 
 ```bash
-python3 wiki/scripts/butler/check_citations.py --fix-critical docs/wiki/pages/<slug>.md
+python3 wiki/scripts/butler/check_citations.py --fix-critical $(find docs/wiki/pages -name "<slug>.md" | head -1)
 ```
 
 修复行为：

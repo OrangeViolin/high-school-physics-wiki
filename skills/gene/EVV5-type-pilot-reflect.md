@@ -72,7 +72,7 @@ python3 wiki/scripts/scan_dash_density.py docs/wiki/pages/
 ```bash
 for slug in <slug1> <slug2> ...; do
   echo "── $slug ──"
-  python3 wiki/scripts/gene/run_chk8.py "docs/wiki/pages/$slug.md"
+  python3 wiki/scripts/gene/run_chk8.py "$(find docs/wiki/pages -name "$slug.md" | head -1)"
 done
 ```
 

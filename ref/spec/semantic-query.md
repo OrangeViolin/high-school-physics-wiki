@@ -315,4 +315,4 @@ npx vitest run wiki/public/plugins/semantic-query/semantic-query.test.js
 
 - `wiki/public/plugins/semantic-query/README.md`
 - `wiki/public/plugins/semantic-block/README.md`
-- honglou `docs/wiki/pages/荣国府.md`（group_by 实际用例）
+- honglou `docs/wiki/pages/（荣国府分桶）/荣国府.md`（group_by 实际用例）

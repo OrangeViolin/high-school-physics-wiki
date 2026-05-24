@@ -59,7 +59,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/record_revision.py" SLUG \
 
 | 绕过方式 | 禁止原因 |
 |---------|---------|
-| 直接 Edit/Write `docs/wiki/pages/*.md` | 不触发 revision 记录 |
+| 直接 Edit/Write `docs/wiki/pages/**/*.md` | 不触发 revision 记录 |
 | 脚本写入页面但不调用 record_revision.py | 同上 |
 | Python `open(path, 'w')` 直接写页面 | 同上 |
 

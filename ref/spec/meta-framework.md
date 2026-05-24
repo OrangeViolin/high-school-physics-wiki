@@ -61,7 +61,7 @@ $MEMEX_ROOT/
 
 ### 3.2 页面注册表
 
-`build_registry.py` 扫描 `docs/wiki/pages/*.md`，读取 frontmatter，生成：
+`build_registry.py` 扫描 `docs/wiki/pages/（含分桶子目录）/*.md`，读取 frontmatter，生成：
 - `pages.json` — 完整注册表（含所有字段）
 - `pages.lite.json` — 轻量版（id / label / type / aliases），用于快速自动补全
 
@@ -69,7 +69,7 @@ $MEMEX_ROOT/
 
 ### 3.3 脚本铁律
 
-**禁止直接用 Write/Edit 工具操作 `docs/wiki/pages/*.md`。**
+**禁止直接用 Write/Edit 工具操作 `docs/wiki/pages/（含分桶子目录）/*.md`。**
 
 必须使用：
 - `python3 wiki/scripts/add_page.py SLUG - --summary "MESSAGE" << 'EOF' ... EOF` — 创建

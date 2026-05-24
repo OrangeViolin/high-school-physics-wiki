@@ -88,7 +88,7 @@ head -50 plan.txt
 python3 wiki/scripts/butler/migrate_external_links.py --batch-size 100
 
 # 每批后补录修订历史
-git diff --name-only HEAD -- 'docs/wiki/pages/*.md' | while read f; do
+git diff --name-only HEAD -- ':(glob)docs/wiki/pages/**/*.md' | while read f; do
   slug=$(basename "$f" .md)
   python3 wiki/scripts/record_revision.py "$slug" \
     --summary "migrate: BLK6 外链转wikilink" --author butler

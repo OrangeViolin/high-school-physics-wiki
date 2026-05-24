@@ -186,7 +186,7 @@ python3 wiki/scripts/lint_footnote_position.py docs/wiki/pages/ --check-only
 python3 wiki/scripts/lint_footnote_position.py docs/wiki/pages/
 
 # 仅处理单章节
-python3 wiki/scripts/lint_footnote_position.py docs/wiki/pages/Chapter-1.md
+python3 wiki/scripts/lint_footnote_position.py $(find docs/wiki/pages -name "Chapter-1.md" | head -1)
 
 # 仅检查配对
 python3 wiki/scripts/lint_footnote_position.py docs/wiki/pages/ --pairing-only

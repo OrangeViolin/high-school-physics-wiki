@@ -35,7 +35,7 @@ BLK3 先跑可减少 BLK4 工作量，但 BLK4 可单独运行。
 ### Step 1 — 读取页面
 
 ```bash
-cat docs/wiki/pages/<slug>.md
+cat $(find docs/wiki/pages -name "<slug>.md" | head -1)
 ```
 
 ### Step 2 — 确定 prose 行范围

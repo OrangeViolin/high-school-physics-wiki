@@ -141,7 +141,7 @@ python3 wiki/scripts/edit_page.py <SLUG> - --summary "<一句话说明>" --autho
 EOF
 ```
 
-每页写入后：`git add docs/wiki/pages/<SLUG>.md`
+每页写入后：`git add $(find docs/wiki/pages -name "<SLUG>.md" | head -1)`
 
 ---
 

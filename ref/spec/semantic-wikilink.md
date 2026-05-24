@@ -187,6 +187,6 @@
 ## 参考来源
 
 - honglou `docs/wiki/js/wikilink.js`
-- honglou `docs/wiki/pages/贾宝玉.md`、`怡红院.md`
+- honglou `docs/wiki/pages/（分桶子目录）/贾宝玉.md`、`/怡红院.md`
 - ai-history `site/wiki/js/wikilink.js`
 - honglou `README.md`（§语义推理）

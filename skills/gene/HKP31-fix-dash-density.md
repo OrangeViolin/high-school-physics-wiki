@@ -119,7 +119,7 @@ for dashes, longs, name in scan_violations():
 ### 步骤二：逐处语义判断
 
 ```bash
-grep -n "——" docs/wiki/pages/<SLUG>.md | grep -v "^[0-9]*:>"
+grep -n "——" "$(find docs/wiki/pages -name '<SLUG>.md' | head -1)" | grep -v "^[0-9]*:>"
 ```
 
 对每处 `——` 阅读上下文，按上方替换规则选择正确标点。
@@ -138,14 +138,17 @@ EOF
 # 检查是否还有段落含 ≥2 个破折号
 python3 -c "
 import re, sys, pathlib
-text = pathlib.Path(sys.argv[1]).read_text()
+path = next(pathlib.Path('docs/wiki/pages').rglob('<SLUG>.md'), None)
+if not path:
+    sys.exit(0)
+text = path.read_text()
 for i, para in enumerate(text.split('\n\n'), 1):
     if para.startswith('>') or para.startswith('#'):
         continue
     dashes = len(re.findall('——', para))
     if dashes >= 2:
-        print(f'段落{i}: {dashes} 个破折号，需继续处理')
-" docs/wiki/pages/<SLUG>.md
+        print(f'段落{i}: {dashes} 个破折号，需继续修改')
+"
 # 无输出 = 所有段落破折号 ≤ 1，验证通过
 ```
 

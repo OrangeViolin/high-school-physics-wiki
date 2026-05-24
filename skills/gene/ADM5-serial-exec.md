@@ -218,11 +218,11 @@ done
 
 ```bash
 # objects: PN 列表
-# action: grep -n '\[{target}\]' docs/wiki/pages/*/*.md
+# action: grep -n '\[{target}\]' docs/wiki/pages/**/*.md
 
 for pn in 001-042 001-043 001-044; do
     echo "=== $pn ==="
-    grep -n "\\[$pn\\]" docs/wiki/pages/*/*.md
+    grep -n "\\[$pn\\]" docs/wiki/pages/**/*.md
     sleep 5
 done
 ```

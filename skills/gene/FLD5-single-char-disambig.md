@@ -107,8 +107,8 @@ python3 wiki/scripts/build_registry.py
 
 ```bash
 # 确认新页存在，原页已变为 REDIRECT
-ls docs/wiki/pages/丈_*.md
-grep "REDIRECT" docs/wiki/pages/丈.md
+find docs/wiki/pages -name "丈_*.md"
+grep "REDIRECT" "$(find docs/wiki/pages -name "丈.md" | head -1)"
 
 # 确认注册表更新
 python3 -c "import json; d=json.load(open('docs/wiki/pages.json')); print('丈_(度量)' in d['pages'])"

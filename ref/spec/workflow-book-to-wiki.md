@@ -121,7 +121,7 @@ PN 分配规则（详见 `ref/spec/pn-operation.md`）：
 
 ```bash
 python3 wiki/scripts/build_chapter_pages.py
-# 为每章生成 docs/wiki/pages/第NNN章.md
+# 为每章生成 docs/wiki/pages/（对应分桶）/第NNN章.md
 ```
 
 章节页是 **只读参考页**，不由 butler 编辑，供语料搜索和 PN 核查使用。
@@ -129,7 +129,7 @@ python3 wiki/scripts/build_chapter_pages.py
 **DoD 1**：
 - `corpus/raw/<书名>.md` 校对完成，无严重错误
 - `wiki/data/sentence_index/` 下每章有 `.jsonl` 文件
-- `docs/wiki/pages/第NNN章.md` 已生成
+- `docs/wiki/pages/（对应分桶）/第NNN章.md` 已生成
 - `python3 wiki/scripts/butler/corpus_search.py "关键词"` 能返回结果
 
 ---

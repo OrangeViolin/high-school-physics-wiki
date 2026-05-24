@@ -21,10 +21,10 @@ born: 2026-05-18
 
 ```bash
 # Linux
-ls docs/wiki/pages/*.md | shuf | head -5
+find docs/wiki/pages -name "*.md" | shuf | head -5
 
 # macOS
-ls docs/wiki/pages/*.md | sort -R | head -5
+find docs/wiki/pages -name "*.md" | sort -R | head -5
 ```
 
 **排除**：`type: list`、`type: redirect` 页面（无实质内容）。
@@ -60,7 +60,7 @@ ls docs/wiki/pages/*.md | sort -R | head -5
 ## 执行步骤
 
 1. 抽取 5 个随机页面
-2. `head -50 docs/wiki/pages/页面名.md` 快速浏览
+2. `page_file=$(find docs/wiki/pages -name "页面名.md" | head -1); head -50 "$page_file"` 快速浏览
 3. 逐项执行 D1–D8 检查（每页约 2 分钟）
 4. 选取优先级最高的 ≤3 个发现写入队列
 5. 本轮不执行任何修复

@@ -148,7 +148,9 @@ grep -n "regex\|RegExp\|\\\d{3}" "$(find . -name 'pn-citation' -type d | head -1
 
 ```bash
 # 检查 PN 行前是否有空行（以 honglou 格式为例，按项目调整正则）
-grep -n "^\[" docs/wiki/pages/PAGE.md | head -20
+# find 兼容平铺和分桶
+page_file=$(find docs/wiki/pages -name "PAGE.md" | head -1)
+grep -n "^\[" "$page_file" | head -20
 ```
 
 **修复**：在所有标注行前补空行。
@@ -173,7 +175,8 @@ grep -n "^\[" docs/wiki/pages/PAGE.md | head -20
 
 ```bash
 # 检查页面是否同时存在多种数据来源
-grep -l "query\|手工" docs/wiki/pages/year-*.md 2>/dev/null | head -5
+# find 兼容平铺和分桶
+find docs/wiki/pages -name "year-*.md" -exec grep -l "query\|手工" {} \; 2>/dev/null | head -5
 ```
 
 **修复**：只保留一种数据来源（优先动态 query 块）；删除冗余层。
@@ -184,7 +187,8 @@ grep -l "query\|手工" docs/wiki/pages/year-*.md 2>/dev/null | head -5
 
 ```bash
 # 检查页面结构（以 H2/H3 为骨架）
-grep -n "^#" docs/wiki/pages/PAGE.md
+page_file=$(find docs/wiki/pages -name "PAGE.md" | head -1)
+grep -n "^#" "$page_file"
 ```
 
 **修复**：对照项目模板（`local/template/`）确认正确顺序。
@@ -201,7 +205,8 @@ grep -n "^#" docs/wiki/pages/PAGE.md
 
 ```bash
 # 检查页面是否有引文
-grep -c "^>" docs/wiki/pages/PAGE.md
+page_file=$(find docs/wiki/pages -name "PAGE.md" | head -1)
+grep -c "^>" "$page_file"
 # 在 sentence_index 中搜索相关内容（路径按项目调整）
 grep -r "关键词" wiki/data/sentence_index/ 2>/dev/null | head -5
 ```
@@ -214,7 +219,8 @@ grep -r "关键词" wiki/data/sentence_index/ 2>/dev/null | head -5
 
 ```bash
 # 检查页面是否有 PN
-grep -c "（[0-9P][0-9][0-9]-[0-9]" docs/wiki/pages/PAGE.md 2>/dev/null || echo "0"
+page_file=$(find docs/wiki/pages -name "PAGE.md" | head -1)
+grep -c "（[0-9P][0-9][0-9]-[0-9]" "$page_file" 2>/dev/null || echo "0"
 ```
 
 **修复**：
@@ -226,7 +232,8 @@ grep -c "（[0-9P][0-9][0-9]-[0-9]" docs/wiki/pages/PAGE.md 2>/dev/null || echo 
 
 ```bash
 # 检查 frontmatter 完整性
-head -20 docs/wiki/pages/PAGE.md
+page_file=$(find docs/wiki/pages -name "PAGE.md" | head -1)
+head -20 "$page_file"
 ```
 
 **修复**：对照项目 CLAUDE.md 中定义的 frontmatter 字段补全。

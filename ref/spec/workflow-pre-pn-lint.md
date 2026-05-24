@@ -19,7 +19,7 @@ epub 来源 wiki 在 BIRTH Phase 3-B 已完成此流水线，跳过。
 - [ ] **PRE13**（normalize-fig-blocks）：识别图注 caption，包装为 `:::image fig="N.M" caption="..."` 语义块
 - [ ] **PRE14**（normalize-table-blocks）：grid table → pipe table，含 caption 的包装为 `:::table caption="..."` 语义块
 
-验证：`grep -c ':::image\|:::table' docs/wiki/pages/*.md` 有输出。
+验证：`find docs/wiki/pages -name "*.md" -exec grep -c ':::image\|:::table' {} + | head -5` 有输出。
 
 ---
 
