@@ -7,7 +7,7 @@ sources: [honglou]
 applicable: true
 priority: D-P1
 scope: general
-tags: [detect, audit, scan]
+tags: [detect, audit, scan, edit]
 born: 2026-05-14
 ---
 
