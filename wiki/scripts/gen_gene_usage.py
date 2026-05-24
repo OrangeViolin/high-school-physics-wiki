@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""
+gen_gene_usage.py — 生成 skills/gene/_USAGE.md
+
+统计每个基因在全项目中（.md / .py，排除自身及 README/_CHANGELOG/_USAGE）
+被引用的文件数量，按降序输出表格。
+
+用法：
+  python3 wiki/scripts/gen_gene_usage.py
+
+输出直接写入 skills/gene/_USAGE.md。
+"""
+import re, subprocess, sys
+from pathlib import Path
+
+GENE_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "gene"
+PROJECT_ROOT = GENE_DIR.parent.parent
+
+EXCLUDE_STEMS = {"README", "_CHANGELOG", "_USAGE", "CHANGELOG"}
+
+
+def get_group(path: Path) -> str:
+    txt = path.read_text()
+    if not txt.startswith("---"):
+        return ""
+    raw = txt.split("---", 2)[1]
+    for line in raw.splitlines():
+        if line.startswith(("group:", "groups:")):
+            val = line.split(":", 1)[1].strip().lstrip("- ").strip()
+            return val.split(",")[0].strip()
+    return ""
+
+
+def main():
+    genes = sorted(
+        g for g in GENE_DIR.glob("*.md") if g.stem not in EXCLUDE_STEMS
+    )
+    results: list[tuple[int, str, str]] = []
+
+    for g in genes:
+        gid = g.stem
+        cmd = [
+            "grep", "-rl", gid,
+            str(PROJECT_ROOT),
+            "--include=*.md", "--include=*.py",
+        ]
+        cp = subprocess.run(cmd, capture_output=True, text=True)
+        files = [f for f in cp.stdout.splitlines() if f]
+        # Exclude own file and gene meta files
+        n = 0
+        for f in files:
+            if "/.git/" in f:
+                continue
+            p = Path(f).resolve()
+            # Skip the gene's own file
+            if p == g.resolve():
+                continue
+            # Skip gene README, _CHANGELOG, _USAGE
+            if p.parent == GENE_DIR and p.stem in EXCLUDE_STEMS:
+                continue
+            n += 1
+        grp = get_group(g)
+        results.append((n, gid, grp))
+
+    results.sort(key=lambda x: (-x[0], x[1]))
+
+    date = subprocess.run(
+        ["date", "+%Y-%m-%d"], capture_output=True, text=True
+    ).stdout.strip()
+
+    lines = [
+        "---",
+        "id: _USAGE",
+        "description: Gene 引用次数索引，按全项目引用文件数降序排列",
+        "---",
+        "",
+        "# Gene Usage Index",
+        "",
+        "按基因在本项目中（`.md` / `.py`，排除自身及元文件）被引用的文件数量降序排列。",
+        "",
+        "引用数 = 项目内直接引用该基因 ID 的文件个数。",
+        "仅统计完整 ID 匹配（如 `CHK5-genome-compliance`），避免三字母前缀误报。",
+        "",
+        f"共 {len(results)} 个基因（统计日期：{date}）",
+        "",
+        "自动生成脚本：`wiki/scripts/gen_gene_usage.py`",
+        "需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。",
+        "",
+        "| # | 引用文件数 | 分组 | 基因 ID |",
+        "|---|-----------|------|---------|",
+    ]
+    for i, (n, gid, grp) in enumerate(results, 1):
+        lines.append(f"| {i} | {n} | {grp} | {gid} |")
+    lines.append("")
+
+    out = GENE_DIR / "_USAGE.md"
+    out.write_text("\n".join(lines) + "\n")
+    print(f"Written: {out} ({len(results)} genes)")
+
+
+if __name__ == "__main__":
+    main()
