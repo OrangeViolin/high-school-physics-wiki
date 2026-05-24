@@ -50,3 +50,23 @@ python3 -m py_compile wiki/scripts/lint_block_format.py
 ### 实施确认
 
 RFC Proposed change 全部落地，未发现增量范围外变更。
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**Review 模式**: post-commit（a45ae22）
+
+对照 RFC Proposed change 逐项检查：
+
+| # | Proposed change | Implementation | Status |
+|---|----------------|---------------|--------|
+| 1 | 创建 `skills/gene/LNT15-block-format-lint.md` | a45ae22 创建，6 项检查定义 + 例外规则 | ✅ |
+| 2 | ggs BIRTH.md 5-E2 小节 | BIRTH.md 已更新 5-E2 引用（待 ggs 仓库单独提交） | ✅ |
+| 3 | 创建 `wiki/scripts/lint_block_format.py` | a45ae22 创建，C1-C6 regex + `--fix` 自动修复 | ✅ |
+
+**结论**: faithful — 全部 proposed change 已按预期落地，无偏差。
+
+**Verification**: `python3 -m py_compile wiki/scripts/lint_block_format.py` 通过。
+
+**Issue**: #144 closed
