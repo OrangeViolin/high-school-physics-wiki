@@ -207,7 +207,7 @@
 
 ### 0-D 候选池评估
 
-评估还有多少可建词条，判断候选池是否充足：
+评估还有多少可通过 NEW1 建词条，判断候选池是否充足：
 
 - [ ] **查看当前队列**：
   ```bash
@@ -461,14 +461,14 @@ Phase 0 完成的标志：
 
 - [ ] 对每个新类型，在 Phase 2.1-A 开始时执行 **Mini-Pilot**（不阻塞 Phase 1 验收）：
   1. 参考现有最相似类型的模板，起草新类型 `{type}-schema.md`
-  2. 建 2–3 个代表性词条（手选语料最丰富的候选）
+  2. 使用 NEW1 建 2–3 个代表性词条（手选语料最丰富的候选）
   3. 执行 1 轮 EVV5（schema 反思）
   4. 根据 EVV5 结论更新模板，记录本类型质量上限
   5. 若均分 ≥ 75 → 模板可用，可进入 Phase 2 批量建设
   6. 若均分 < 75 → 分析根因（通常是语料稀薄），决定是否纳入 Phase 2
 
 - [ ] 记录新类型 Mini-Pilot 计划（写入 wiki 的 GROW.md Phase 2.1-A 节）：
-  - 新类型：{{type-A}}，计划建 {{n}} 页，计划 EVV5 轮次
+  - 新类型：{{type-A}}，计划使用 NEW1 建 {{n}} 页，计划 EVV5 轮次
   - 语料来源：{{corpus_search 关键词}}
 
 ---
@@ -478,10 +478,10 @@ Phase 0 完成的标志：
 > 仅当 wiki 未执行 BIRTH Phase 9 时需要此节。已完成 BIRTH Phase 9 的 wiki 跳过。
 
 - [ ] 对每个主要类型（按 type-survey.md 优先级顺序）执行：
-  1. `SCN27-type-pilot-build`：手选 3 个代表性候选，建 stub
+  1. `SCN27-type-pilot-build`：手选 3 个代表性候选，使用 NEW1 建 stub
   2. `RCH2-enrich-quality`：逐页 enrich 至 standard
   3. `EVV5-schema-reflect`：第 1 轮 schema 反思，更新模板
-  4. 再建 3 页 → 再跑 EVV5 → 再建 3 页 → `EVV6-schema-close`
+  4. 使用 NEW1 再建 3 页 → 再跑 EVV5 → 使用 NEW1 再建 3 页 → `EVV6-schema-close`
   5. 均分 ≥ 75 且模板无结构变动 → 本类型种子层完成
 - [ ] 所有主要类型完成后执行 Phase 9 EXIT-GATE（见 `BIRTH.spec.md §9-X`）
 - [ ] 完成后在 GROW.md 补写 Phase 1 记录（等同于 BIRTH Phase 9 记录）
@@ -544,9 +544,9 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 | 轮次模式 | 包含操作 | 预估 WU |
 |---------|---------|---------|
-| 轻量轮 | 1 页新建 | ~100–130 |
-| 标准轮 | 1 页新建 + 1 页 enrich | ~150–180 |
-| 重型轮 | 2 页新建 | ~200–230 |
+| 轻量轮 | 1 页 NEW1 新建 | ~100–130 |
+| 标准轮 | 1 页 NEW1 新建 + 1 页 enrich | ~150–180 |
+| 重型轮 | 2 页 NEW1 新建 | ~200–230 |
 | 发现轮 | discover + 队列整理 | ~50–80 |
 | wikify 轮 | 10 页 wikilink pass | ~200–300 |
 
@@ -603,9 +603,9 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 **对每个新类型，在扩张该类型前执行 Mini-Pilot（2–3 页 + 1 轮 EVV5）**：
 
 - [ ] 参考最相近类型的 `*-schema.md`，起草 `local/template/{type}-schema.md`
-- [ ] 手选 2–3 个语料最丰富的候选，建页至 standard（走完整写作流程）
+- [ ] 手选 2–3 个语料最丰富的候选，使用 NEW1 建页至 standard（走完整写作流程）
 - [ ] 执行 EVV5：扫描这 2–3 页，识别系统性问题，更新模板
-- [ ] 均分 ≥ 75 → 模板可用，**将该类型加入 2.1-B 串行扩张队列，后续建页全部走 2.1-B 标准流程**
+- [ ] 均分 ≥ 75 → 模板可用，**将该类型加入 2.1-B 串行扩张队列，后续使用 NEW1 建页全部走 2.1-B 标准流程**
 - [ ] 均分 < 75 → 分析根因后决定是否继续（接受 stub 档 / 暂不纳入 Phase 2 / 补语料后重测）
 
 > Mini-Pilot 同样须执行每轮 EXIT-GATE（见 §2.1-C），并写入日志（见 §2.1-D）。
@@ -684,12 +684,12 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 > - **触发条件 B**：每完成 10 轮建页轮次（定期刷新），不论候选是否充足
 >
 > discover 轮次同样须写日志（格式同 2.1-D），EXIT-GATE 只需执行 G4（记录完整性），
-> 跳过 G1/G2/G3/G5（本轮无新建/修改页）。
+> 跳过 G1/G2/G3/G5（本轮无 NEW1 新建/修改页）。
 
 **EVV5 周期检查节奏**：每完成 10 轮建页轮次，安排一次 EVV5（`EVV5-schema-reflect`，约 80 WU）。
 
 > - 对当前正在扩张的类型执行：扫描该类型全部已建页面，反思模板是否需要调整
-> - EXIT-GATE：仅执行 G4（记录完整性），跳过 G1/G2/G3/G5（本轮无新建/修改页）
+> - EXIT-GATE：仅执行 G4（记录完整性），跳过 G1/G2/G3/G5（本轮无 NEW1 新建/修改页）
 > - **若发现结构性问题**（某节约束不清、字段普遍缺失等）→ 更新 `local/template/{type}-schema.md`，对存量页执行 backfill，写 RFC
 > - **若无结构变动** → 日志记录「模板稳定，无需更新」，继续建页节奏
 > - EVV5 轮次写日志（格式同 2.1-D，`gene: EVV5`，`type: 当前类型`）
@@ -762,7 +762,7 @@ if s['current_type'] is None:
 | 1b | `rounds_since_last_evv5 >= evv5_interval` | `EVV5` |
 | 2 | `discover_streak_low >= type_close_streak` | `CLOSE+SCN28`（关闭当前类型 + discover） |
 | 3 | `queue_size < discover_queue_threshold` 或 `rounds_since_last_discover >= discover_periodic_interval` | `SCN28` |
-| 4 | `stub% >= 20%` | `RCH2`（强制 enrich 2–3 页，暂停新建）|
+| 4 | `stub% >= 20%` | `RCH2`（强制 enrich 2–3 页，暂停 NEW1 新建）|
 | 5 | `stub% in [15%, 20%)` | `NEW1+RCH2`（标准轮：1 新建 + 1 enrich）|
 | 6 | 默认 | `NEW1` |
 
@@ -830,7 +830,7 @@ bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
 
 ### 2.1-C 每轮 EXIT-GATE（必做，不可跳过）
 
-每轮建页完成后、写日志和 commit 之前，按以下顺序执行五道检查门。
+每轮使用 NEW1 建页完成后、写日志和 commit 之前，按以下顺序执行五道检查门。
 **G1 失败立即回滚，不继续后续检查。任一门未通过，当轮阻塞，修复后才能开启下一轮。**
 
 来源：`$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §每轮质量门`，
@@ -844,7 +844,7 @@ bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
 | 关键节丢失 | `QLT6` 关键节白名单 | **Critical**：同上 |
 | 字数缩减 10–20% | `QLT6` Warning | 人工确认合理后放行，否则回滚 |
 
-#### G2 · 格式与质量重点检查（对本轮新建/修改页）
+#### G2 · 格式与质量重点检查（对本轮 NEW1 新建/修改页）
 
 > 以下 **E1–E7** 直接来自 BIRTH Phase 9 EXIT-GATE，是每轮必须过的核心关卡。
 > 任一项未通过，当轮阻塞，修复后方可写日志和 commit。
@@ -869,7 +869,7 @@ bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
 | 段落超长（> 200 字无换行）| `LNT1` | `PRE2-split-long-paragraph` |
 | 破折号密度超标 | `LNT2` | `HKP31-fix-dash-density` |
 
-#### G3 · 写作质量（对本轮新建/修改页）
+#### G3 · 写作质量（对本轮 NEW1 新建/修改页）
 
 | 条件 | 检测 gene | 修复 gene |
 |------|----------|----------|
@@ -882,12 +882,12 @@ bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
 
 | 条件 | 说明 | 处置 |
 |------|------|------|
-| recent.jsonl 未更新 | 本轮新建/修改页未写入 | 补写 recent 条目（含时间戳和摘要）|
-| history 记录缺失 | 新建页无首次修订记录 | `FIX12-backfill-revision-history` |
+| recent.jsonl 未更新 | 本轮 NEW1 新建/修改页未写入 | 补写 recent 条目（含时间戳和摘要）|
+| history 记录缺失 | NEW1 新建页无首次修订记录 | `FIX12-backfill-revision-history` |
 | 账本未记账 | actions.jsonl 本轮行动未写入 | 补写（动作类型/WU/slug）|
 | 队列未更新 | 本轮消费的任务仍留在队列 | 移除已处理条目 |
 
-#### G5 · 系统集成（新建页首次必查，或每 5 页抽查 1 页）
+#### G5 · 系统集成（NEW1 新建页首次必查，或每 5 页抽查 1 页）
 
 对应 `CHK7-new-page-system-check` S1–S7：
 
@@ -921,8 +921,8 @@ print(f'stub%: {stub_pct:.1f}%  ({q.get(\"stub\",0)}/{len(entries)})')
 
 | stub% 触发条件 | 动作 |
 |--------------|------|
-| stub% ≥ 20% | ⚠️ 下一轮强制安排 enrich 批次（RCH2，2–3 页），暂停新建 |
-| stub% 15–20% | 下一轮安排 1 页 enrich + 1 页新建（标准轮）|
+| stub% ≥ 20% | ⚠️ 下一轮强制安排 enrich 批次（RCH2，2–3 页），暂停 NEW1 新建 |
+| stub% 15–20% | 下一轮安排 1 页 enrich + 1 页 NEW1 新建（标准轮）|
 | stub% < 15% | 正常建页节奏，无需特殊处置 |
 
 > **目的**：将 stub% 控制在 20% 以内是 Phase 2 退出条件之一。
@@ -1370,7 +1370,7 @@ butler_round_end: R{{N_end}}
 **高频 EXIT-GATE 问题的根因**：
 - {{问题}} → Phase 3 开始前先修复存量，再制定预防 gene
 
-**butler 建页建议（对 Phase 3）**：
+**butler 使用 NEW1 建页建议（对 Phase 3）**：
 - {{1–3 条最有价值的操作建议，来自 Phase 2 实践}}
 
 ## 下一阶段判断
