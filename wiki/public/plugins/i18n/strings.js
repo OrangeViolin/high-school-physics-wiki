@@ -285,6 +285,13 @@ export const STRINGS = {
   type_work:         { zh: '作品',   en: 'Work',         ja: '作品' },
   type_topic:        { zh: '主题',   en: 'Topic',        ja: 'トピック' },
 
+  // ── export plugin ─────────────────────────────────────────────────────────
+  export_button:        { zh: '⬇ 导出',             en: '⬇ Export',                ja: '⬇ エクスポート' },
+  export_title:         { zh: '导出页面元数据',      en: 'Export page metadata',     ja: 'ページメタデータをエクスポート' },
+  export_json:          { zh: 'JSON',                en: 'JSON',                    ja: 'JSON' },
+  export_turtle:        { zh: 'RDF/Turtle',          en: 'RDF/Turtle',              ja: 'RDF/Turtle' },
+  export_markdown:      { zh: 'Markdown',            en: 'Markdown',                ja: 'Markdown' },
+
   // ── 错误 / 系统 ───────────────────────────────────────────────────────────
   error_title:          { zh: '错误',               en: 'Error',                   ja: 'エラー' },
 

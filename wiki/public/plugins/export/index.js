@@ -20,6 +20,8 @@ export default {
 };
 
 function addExportButton(core, pid, front, articleEl) {
+  const t = k => core.t?.(k) ?? k;
+
   // 避免重复注入
   const existing = document.getElementById('export-btn-wrap');
   if (existing) existing.remove();
@@ -36,8 +38,8 @@ function addExportButton(core, pid, front, articleEl) {
 
   const btn = document.createElement('button');
   btn.className = 'src-tab';
-  btn.textContent = '⬇ 导出';
-  btn.title = '导出页面元数据';
+  btn.textContent = t('export_button');
+  btn.title = t('export_title');
 
   const menu = document.createElement('div');
   menu.className = 'settings-panel';
@@ -45,16 +47,16 @@ function addExportButton(core, pid, front, articleEl) {
   menu.style.cssText = 'right:0;min-width:140px;white-space:nowrap';
 
   const formats = [
-    { label: 'JSON', ext: '.json', fn: () => exportJSON(data) },
-    { label: 'RDF/Turtle', ext: '.ttl', fn: () => exportTurtle(data) },
-    { label: 'Markdown', ext: '.md', fn: () => exportMarkdown(data) },
+    { key: 'export_json',  ext: '.json', fn: () => exportJSON(data) },
+    { key: 'export_turtle', ext: '.ttl', fn: () => exportTurtle(data) },
+    { key: 'export_markdown', ext: '.md', fn: () => exportMarkdown(data) },
   ];
 
-  formats.forEach(({ label, ext, fn }) => {
+  formats.forEach(({ key, ext, fn }) => {
     const item = document.createElement('div');
     item.className = 'setting-item';
     item.style.cssText = 'cursor:pointer;padding:4px 8px';
-    item.textContent = label;
+    item.textContent = t(key);
     item.addEventListener('click', (e) => {
       e.stopPropagation();
       menu.hidden = true;

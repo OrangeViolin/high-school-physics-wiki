@@ -454,8 +454,8 @@
       "version": "1.0.0",
       "core": false,
       "localConfig": "no",
-      "description_en": "Adds an export dropdown to topnav; supports JSON, RDF/Turtle, and Markdown formats for page frontmatter, PN blocks, and wikilinks.",
-      "description_zh": "在 topnav 新增「⬇ 导出」下拉按钮，支持 JSON / RDF/Turtle / Markdown 三种格式导出页面 frontmatter、PN 区块与 wikilink 元数据。"
+      "description_en": "Adds an export dropdown to the page h1 toolbar; supports JSON, RDF/Turtle, and Markdown formats for page frontmatter, PN blocks, and wikilinks.",
+      "description_zh": "在页面 h1 工具栏新增「⬇ 导出」下拉按钮，支持 JSON / RDF/Turtle / Markdown 三种格式导出页面 frontmatter、PN 区块与 wikilink 元数据。"
     }
   ]
 }
