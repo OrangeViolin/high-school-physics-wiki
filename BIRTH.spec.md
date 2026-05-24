@@ -1101,7 +1101,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 每章完成后验证编号连续性（无跳号），再推进下一章
 - [ ] 非正文章节（前言、附录、参考文献等）同样赋号，不得跳过
 - [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
-- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的完整 post-PN lint 流程（PN 完整性、wikilink 有效性、frontmatter、渲染质量）
+- [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的全量 PN 验收工作流（语料复核、PN 格式与编号完整性、wikilink 有效性、frontmatter、渲染质量）
 
 
 ### 5-D PN 后超长段落拆分（可选步骤，默认跳过）
@@ -1117,12 +1117,21 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 ### 5-E 验证与提交
 
-- [ ] 全书 PN 连续性验证（跨章检查 NNN 序号无缺失）
-- [ ] **提交全量 PN 标注结果**：
-  ```bash
-  git add docs/wiki/pages/ docs/wiki/pages.json docs/wiki/pages.lite.json
-  bash wiki/scripts/skill_commit.sh "feat: Phase 5 全书 PN 段落编号完成"
-  ```
+执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的全量 PN 验收工作流：
+
+- [ ] **Step 1 — 语料预检查复核**：运行 PRE22，确认 corpus 预处理无残留问题
+- [ ] **Step 2 — PN 定义格式与编号完整性验证**：检查 `[NNN-PPP]` 和 `pn=NNN-PPP` 语法正确、无不当赋号、编号连续
+- [ ] **Step 3 — PN 索引完整性检查**：确认父子关系完整、PN→页面映射无缺失
+- [ ] **Step 4 — Wikilink 有效性验证**：无空/残缺 wikilink
+- [ ] **Step 5 — Frontmatter 完整性验证**：所有页面元数据齐全
+- [ ] **Step 6 — Markdown 渲染质量检查**：人工抽检
+
+全部通过后提交：
+
+```bash
+git add docs/wiki/pages/ docs/wiki/pages.json docs/wiki/pages.lite.json
+bash wiki/scripts/skill_commit.sh "feat: Phase 5 全书 PN 段落编号完成"
+```
 
 ### 5-F PN 检索源构建
 

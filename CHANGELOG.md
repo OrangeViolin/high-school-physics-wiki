@@ -7,6 +7,11 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-24
+
+- `docs` BIRTH.spec.md 修复 0-C 与 0-0 矛盾：移除 0-B per-wiki skill symlink 步骤；0-C allow 列表补入 `git commit -F /tmp/gitmsg_*`（CONSTITUTION §4.2 授权）；0-C 第三步改述为"skill 已全局链接，无需 per-wiki symlink"
+- `docs` gene README 设计原则补充 LOCAL 基因命名（§3.1）和本地覆盖机制（§3.2）；FIX 节开头改写为三层清晰分类
+
 ## 2026-05-23
 
 - `feat` dist 全插件 bundle：`dist_build.sh` 用 Python 动态生成入口，将 core + 34 个插件打包为单一 `memex.min.js`，不再生成 `dist/plugins/` 目录，CDN 部署简化为 js/ + css/ 两个目录
