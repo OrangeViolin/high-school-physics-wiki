@@ -51,6 +51,19 @@ ls local/template/{type}*.md 2>/dev/null || echo "使用 fallback: concept-schem
 
 ### Step 3 — 起草页面内容
 
+> **铁律：每句有据**。正文中的每一句断言必须满足以下条件之一：
+> 1. 直接来自 corpus_search.py 命中的某个段落（可转述/拼接）
+> 2. 是多个命中段落之间的逻辑推理（须标注推理所依赖的 PN）
+> 3. 是 frontmatter 中已填写的元信息（如 origin_region、domestication_date）
+>
+> **禁止**：
+> - 以训练数据中的"常识"替代原文依据
+> - 在原文没有给出具体数字时自行填写产量、日期、百分比等数据
+> - 编写任何无法标记 PN 来源的断言
+>
+> 每条断言写完后，在括号中标注其来源 PN。若一段话整合了多处来源，按顺序标注：
+> `安第斯山脉独立驯化了马铃薯（005-021），其传播受南北轴线限制（010-036）。`
+
 依据模板和语料，提炼：身份/定义、关键事件/作用、关联词条。
 
 **最低要求（basic 档）**：frontmatter + 1 段导语 + 2 个 h2 节 + ≥2 处 PN + ≥3 个 wikilink
@@ -76,7 +89,8 @@ EOF
 ## 后置检查
 
 - frontmatter 含 id/type/label/description/quality
-- 无捏造内容（每个断言可在语料中找到依据）
+- **无捏造检查（逐句验证）**：正文中的每个断言，都可在 corpus_search.py 命中的段落中找到明确依据。不确定的依据标注 `[citation needed]` 而非假装有 PN
+- 每段 prose 至少关联 1 个 PN 引用（导语段落除外）
 - ≥ 2 条 wikilink 指向已有页面
 - 注册表已更新
 
