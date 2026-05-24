@@ -794,4 +794,45 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ---
 
+## 2026-05-24
+
+#### 法源体系规范建立
+
+正式建立项目六层法源体系（宪法 > 本地法律 > 实施条例 > 技术规范 > 基因/技能 > 配置/规则/脚本），创建 `ref/spec/sys-norm-hierarchy.md`，同步更新 CONSTITUTION §1.5、CLAUDE.md、CHK5/CHK6、BIRTH.spec、comply/SKILL.md 中所有冲突描述。
+
+#### 新增基因（6 个）
+
+- [ADM5-serial-exec.md](ADM5-serial-exec.md)（memex）  （通用串行执行器，RFC-memex-0025）
+- [CHK13-deploy-verify.md](CHK13-deploy-verify.md)（ggs）  （部署验证核验，RFC-ggs-0007）
+- [FIX24-pn-structure-verify.md](FIX24-pn-structure-verify.md)（memex）  （PN 段落结构验证与自动修复）
+- [FIX26-pn-index-repair.md](FIX26-pn-index-repair.md)（memex）  （PN 索引一致性修复）
+- [IMG11-image-caption-qa.md](IMG11-image-caption-qa.md)（aima）  （插图 caption 完整性 QA，集成至 /comply，RFC-ggs-0006）
+- [PRE22-corpus-pre-lint.md](PRE22-corpus-pre-lint.md)（aima）  （语料预处理前 7 维格式扫描）
+
+#### 脚本与工具
+
+- **gen_gene_usage.py**（新建）：自动生成 _USAGE.md，统计全项目引用数降序排列；新增中文描述列（≤10 字），统计范围扩展至 .sh 文件
+- **pn_patterns.py 回归测试**：`wiki/tests/test_pn_patterns.py`，72 测试覆盖全部 20 模式 + 3 fragments
+- **comply --fix 功能**：支持 C5（`:::` 前补空行）、C9（`:::` 后补空格）、D3（禁用名替换）、S1/S3（过时路径/引用替换）自动修复
+- **edit_page.py 强制化**：data-pn.md §6 修正——所有 wiki 必须通过 edit_page.py 写入，禁止直接 Edit/Write
+
+#### 结构性变更
+
+- **114 基因补全 group frontmatter**：从 ID 前缀推断分组（如 CHK1 → CHK），批量注入
+- **README.md → _README.md**、**CHANGELOG.md → _CHANGELOG.md**：统一元文件下划线前缀命名
+- **RCH5** 修正 scope: general--- → general
+
+#### 存量修复
+
+- **COR10 补录**：2026-05-20 已新增但 _README 动作索引缺漏，补入 COR 段
+- **CHK12/PRE21 范围修正**：scope 从 general 更正为 all-wikis（与基因文件一致）
+
+**同步更新：**
+- _README.md：前缀文件数、FIX ② 细分为三子组（格式修复/Wikilink 修复/内容专项修复）、新增基因动作索引行、scope 范围全部与基因文件对齐
+- _README.md：header 统计更新——345 活跃基因 + 3 废弃，scope 分布增加 all-wikis: 4
+
+当前总量：**348 个**基因文件（其中 **345 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。
+
+---
+
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |

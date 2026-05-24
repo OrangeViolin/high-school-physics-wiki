@@ -16,7 +16,7 @@ from pathlib import Path
 GENE_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "gene"
 PROJECT_ROOT = GENE_DIR.parent.parent
 
-EXCLUDE_STEMS = {"README", "_CHANGELOG", "_USAGE", "CHANGELOG"}
+EXCLUDE_STEMS = {"README", "_README", "_CHANGELOG", "_USAGE", "CHANGELOG"}
 
 
 def get_group(path: Path) -> str:

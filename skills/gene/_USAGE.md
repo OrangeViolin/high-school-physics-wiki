@@ -309,7 +309,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 290 | 1 | QUO | QUO19-genre-deep-annotation | 特殊文体深度解析 |
 | 291 | 1 | QUO | QUO3-add-section | 补主题节 |
 | 292 | 1 | RCH | RCH4-multi-perspective | 多视角深化（他人视角 + 作… |
-| 293 | 1 | RCH | RCH5-thematic-synthesis | 跨章主题综合页 |
+| 293 | 1 | RCH | RCH5-thematic-synthesis | 对主题的每个维度分别… |
 | 294 | 1 | RCH | RCH6-reference-page-enrich | 参考文献词条标准化升… |
 | 295 | 1 |  | REL1-event-relation-discover | 事件关系发现——识别已提… |
 | 296 | 1 |  | REL4-spo-triple-extract | 原子事实SPO抽取——从古籍文… |

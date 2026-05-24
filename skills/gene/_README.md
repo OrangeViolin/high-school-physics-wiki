@@ -1,8 +1,8 @@
 # gene/ — 基因库
 
-> 共 339 个活跃基因（统计于 2026-05-23 · general: 232, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 345 个活跃基因（统计于 2026-05-24 · general: 231, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, all-wikis: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
-> 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v README`
+> 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
@@ -20,28 +20,28 @@
 
 | 前缀 | 全称 | 文件数 | 说明 |
 |------|------|--------|------|
-| [ADM](#adm--memex-治理) | **Adm**in | 4 | memex 治理（RFC 评审/实施/review/定期提交） |
+| [ADM](#adm--memex-治理) | **Adm**in | 5 | memex 治理（RFC 评审/实施/review/定期提交/串行执行） |
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 12 | 质检清单 |
-| [COR](#cor--语料校勘) | **Cor**pus | 9 | 语料校勘（古籍文本校正、句读、翻译等） |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 13 | 质检清单（内容质量、基因组合规、wiki 合规、新页集成、引用合法性、编辑足迹、真实性抽样、首页部署、章节完整性、部署验证） |
+| [COR](#cor--语料校勘) | **Cor**pus | 10 | 语料校勘（古籍文本校正、句读、翻译、引文真实性等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
-| [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 23 | 错误修复（FIX1-25，含间隙） |
+| [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 25 | 错误修复（FIX1-26，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 8 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 内务运维 |
-| [IMG](#img--配图) | **Im**a**g**e | 11 | 配图（IMG1-10） |
+| [IMG](#img--配图) | **Im**a**g**e | 12 | 配图（IMG1-11） |
 | [KLG](#klg--知识库管驭) | **K**now**L**ed**G**e | 7 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | [LNK](#lnk--链接管理) | **L**i**n**K | 19 | 链接管理 |
-| [LNT](#lnt--格式检查) | **L**i**n**t** | 14 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR） |
+| [LNT](#lnt--格式检查) | **L**i**n**t** | 15 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR/空 wikilink） |
 | [MEA](#mea--度量统计) | **Mea**sure | 4 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | [MTD](#mtd--方法论) | **M**e**th**o**d** | 3 | 方法论（MTD1-4） |
 | [NER](#ner--实体消歧与分类) | **N**amed **E**ntity **R**ecognition | 7 | 实体消歧与分类（人名消歧、地名/官职分类等） |
 | [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 28 | 新建页面（不含 enrich 类）|
 | [ONT](#ont--本体构造) | **Ont**ology | 2 | 本体构造（分类树、OWL/RDF本体升格） |
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
-| [PRE](#pre--预处理) | **Pre**processing | 21 | 数据库构建等原子预处理步骤（PRE1-21） |
+| [PRE](#pre--预处理) | **Pre**processing | 22 | 数据库构建等原子预处理步骤（PRE1-22） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 质量审计 |
 | [QUO](#quo--引文标注) | **Quo**tation | 23 | 引文标注（QUO1-23） |
 | [RCH](#rch--深化丰富) | **e**n**R**i**ch** | 9 | 深化丰富（从 NEW 迁出） |
@@ -100,7 +100,7 @@
 |------|------|
 | [FIX](#fix--错误修复p0-最高优先级) | 错误修复（P0 最高优先级） |
 | [QLT](#qlt--质量审计) | 质量审计（抽查、升档、废话检测） |
-| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性；CHK9 编辑足迹核验；CHK10 内容真实性抽样；CHK11 首页部署核验；CHK12 章节完整性检查） |
+| [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性；CHK9 编辑足迹核验；CHK10 内容真实性抽样；CHK11 首页部署核验；CHK12 章节完整性检查；CHK13 部署验证） |
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
 | [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
@@ -159,6 +159,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [ADM2-rfc-implement](ADM2-rfc-implement.md) | 30 | 忠实实施已接受 RFC（脚本+基因），调用 ADM3 pre-commit review | memex-admin | [aima] |
 | [ADM3-rfc-review](ADM3-rfc-review.md) | 20 | RFC 实施 review（pre-commit 输出结论/post-commit 写 Implementation 节+关闭 issue） | memex-admin | [aima] |
 | [ADM4-commit](ADM4-commit.md) | 15 | 定期提交 Wiki 变更（每17轮自动触发，通过 skill_commit.sh 打包页面/butler日志/基因表达日志，不自动 push） | general | [] |
+| [ADM5-serial-exec](ADM5-serial-exec.md) | 15 | 通用串行执行器（按 sequence 字段顺序执行子任务，单线程） | general | [memex] |
 
 ### AFF · 机构关联管理
 
@@ -209,7 +210,8 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |
 | [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
 | [CHK11-homepage-deploy-check](CHK11-homepage-deploy-check.md) | 20 | 首页/部署可访问性标准化核验（L1–L6 六层检查体系；L1–L5 可 curl 自动化，L6 人工浏览器确认；BIRTH Phase 9-E 专用） | memex-admin | [aima] |
-| [CHK12-chapter-integrity-check](CHK12-chapter-integrity-check.md) | 3 | Phase 4 章节导入后完整性检查（C01–C07：注册/type/label/book_seq/frontmatter/语料覆盖；支持 --fix 自动修复 pages.json） | general | [ggs] |
+| [CHK12-chapter-integrity-check](CHK12-chapter-integrity-check.md) | 3 | Phase 4 章节导入后完整性检查（C01–C07：注册/type/label/book_seq/frontmatter/语料覆盖；支持 --fix 自动修复 pages.json） | all-wikis | [ggs] |
+| [CHK13-deploy-verify](CHK13-deploy-verify.md) | 5 | 部署验证核验（域名/TLS/HTTP 状态/内容特征/静态资源，替代 Phase 4-D 人工检查） | all-wikis | [ggs] |
 
 ### COR · 语料校勘
 
@@ -224,6 +226,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [COR7-classical-translate](COR7-classical-translate.md) | 60 | 文言白话翻译——按 PN 段落翻译 | classical-chinese | [shiji-kb] |
 | [COR8-annotation-symbol-lint](COR8-annotation-symbol-lint.md) | 20 | 标注符号合规检查——标点/标注/Markdown 分离 | classical-chinese | [shiji-kb] |
 | [COR9-offline-citation-integrity](COR9-offline-citation-integrity.md) | 50 | 离线引文真实性检测（blockquote/引号文字与干净原文字符串验证，输出疑似幻觉引文） | classical-chinese | [shiji-kb] |
+| [COR10-ocr-character-repair](COR10-ocr-character-repair.md) | 15 | 扫描 PDF 上下文感知 OCR 形近字/漏字/多字修复，diff 报告 + 置信度评分 | general | [] |
 
 ### EVV · 进化反思
 
@@ -269,18 +272,32 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 
 **② 结构与格式修复**（通常批量处理）
 
+**格式修复**（PN/公式/括号/结构验证）
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| [FIX10-pn-format-repair](FIX10-pn-format-repair.md) | 30 | PN 格式错误批量修复（顿号合并/斜线/全形斜线/括号内空格四类） | general | [shiji-kb] |
+| [FIX21-formula-qa](FIX21-formula-qa.md) | 15 | 公式/数学排版 QA | general | [shiji-kb] |
+| [FIX23-bracket-removal-repair](FIX23-bracket-removal-repair.md) | 15 | 【】括号去除修复（中文方括号清除） | general | [shiji-kb] |
+| [FIX24-pn-structure-verify](FIX24-pn-structure-verify.md) | 15 | PN 段落结构验证与自动修复（跳跃编号/孤儿 PN/多段同号） | general | [aima] |
+| [FIX26-pn-index-repair](FIX26-pn-index-repair.md) | 12 | PN 索引一致性修复（修复后执行 build_pn_source.py 重建索引） | general | [aima] |
+
+**Wikilink 修复**
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| [FIX11-compound-wikilink-merge](FIX11-compound-wikilink-merge.md) | 40 | 复合词 Wikilink 合并修复（迭代 5 轮） | general | [shiji-kb] |
+| [FIX14-bibtex-wikilink-repair](FIX14-bibtex-wikilink-repair.md) | 10 | BibTeX 块内 Wikilink 污染修复 | academic-text | [shiji-kb] |
+| [FIX15-frontmatter-wikilink-repair](FIX15-frontmatter-wikilink-repair.md) | 10 | Frontmatter 纯文本字段 Wikilink 污染修复 | general | [shiji-kb] |
+| [FIX16-wikilink-false-positive-purge](FIX16-wikilink-false-positive-purge.md) | 30 | 自动链接化误链批量清除（三道防线：黑名单/CJK 边界/英文边界） | general | [shiji-kb] |
+
+**内容专项修复**
+
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | [FIX4-fix-timeline-entry](FIX4-fix-timeline-entry.md) | 2 | 修复年表错误归属（shiji 专用） | classical-chinese | [shiji-kb] |
 | [FIX5-audit-repair-queue](FIX5-audit-repair-queue.md) | 1 | 扫描内容损失，填充 repair 队列 | general | [shiji-kb] |
-| [FIX10-pn-format-repair](FIX10-pn-format-repair.md) | 30 | PN 格式错误批量修复（顿号合并/斜线/全形斜线/括号内空格四类） | general | [shiji-kb] |
-| [FIX11-compound-wikilink-merge](FIX11-compound-wikilink-merge.md) | 40 | 复合词 Wikilink 合并修复（迭代 5 轮） | general | [shiji-kb] |
 | [FIX13-office-table-duplicate-scan](FIX13-office-table-duplicate-scan.md) | 35 | 官职历任表重复/伪标题诊断（6 种误提取模式） | classical-chinese | [shiji-kb] |
-| [FIX14-bibtex-wikilink-repair](FIX14-bibtex-wikilink-repair.md) | 10 | BibTeX 块内 Wikilink 污染修复 | academic-text | [shiji-kb] |
-| [FIX15-frontmatter-wikilink-repair](FIX15-frontmatter-wikilink-repair.md) | 10 | Frontmatter 纯文本字段 Wikilink 污染修复 | general | [shiji-kb] |
-| [FIX16-wikilink-false-positive-purge](FIX16-wikilink-false-positive-purge.md) | 30 | 自动链接化误链批量清除（三道防线：黑名单/CJK 边界/英文边界） | general | [shiji-kb] |
-| [FIX21-formula-qa](FIX21-formula-qa.md) | 15 | 公式/数学排版 QA | general | [shiji-kb] |
-| [FIX23-bracket-removal-repair](FIX23-bracket-removal-repair.md) | 15 | 【】括号去除修复（中文方括号清除） | general | [shiji-kb] |
 | [FIX25-section-position-repair](FIX25-section-position-repair.md) | 15 | 古籍分节位置修复 | classical-chinese | [shiji-kb] |
 
 **③ 语义与分类修复**（语义迭代阶段执行）
@@ -376,6 +393,7 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，按阶段分五类。
 | [IMG8-batch-image-quality](IMG8-batch-image-quality.md) | 15 | 批量插图质量修复 | general | [shiji-kb] |
 | [IMG9-historical-map](IMG9-historical-map.md) | 15 | 从历史地图集裁切地图截图（place/state 页面） | classical-chinese | [shiji-kb] |
 | [IMG10-find-fig-by-context](IMG10-find-fig-by-context.md) | 15 | 基于图注+上下文从 chapter 文件寻找配图（只为直接相关页面配图） | academic-text | [aima] |
+| [IMG11-image-caption-qa](IMG11-image-caption-qa.md) | 5 | 插图 caption 完整性 QA（冒号数/caption 存在性/图片文件存在；集成至 /comply） | all-wikis | [aima] |
 
 ### KLG · 知识库管驭
 
@@ -587,7 +605,8 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [PRE7-chapter-pn-assign](PRE7-chapter-pn-assign.md) | 40 | 章节段落 PN 编号全量标注 | general | [shiji-kb] |
 | [PRE20-build-pn-source](PRE20-build-pn-source.md) | 3 | PN 统一检索源构建（pn-source.json，PRE7 后执行） | general | [aima] |
 | [PRE9-corpus-ocr-qa](PRE9-corpus-ocr-qa.md) | 40 | 语料 OCR 质量保证 | general | [shiji-kb] |
-| [PRE21-corpus-final-format-qa](PRE21-corpus-final-format-qa.md) | 5 | 语料终稿 9 维格式质检（标题空格/编码/括号配对/中英边界/断行/数字/工具残留/序号跳跃/标题层级；只报告，人工修正） | general | [ggs] |
+| [PRE21-corpus-final-format-qa](PRE21-corpus-final-format-qa.md) | 5 | 语料终稿 9 维格式质检（标题空格/编码/括号配对/中英边界/断行/数字/工具残留/序号跳跃/标题层级；只报告，人工修正） | all-wikis | [ggs] |
+| [PRE22-corpus-pre-lint](PRE22-corpus-pre-lint.md) | 5 | 语料预处理前 7 维格式扫描（编码/空行/断行/括号/标记/工具残留/图片） | general | [aima] |
 
 **② 结构化标注**
 

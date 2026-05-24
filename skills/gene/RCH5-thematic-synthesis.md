@@ -8,7 +8,7 @@ applicable: true
 tags: []
 born: 2026-05-12
 origin: three-body 对话记录分析，2026-05（纪元生活指南/跨册婚恋制度变迁综合页建设经验）
-scope: general---
+scope: general
 
 # RCH5 thematic-synthesis — 跨章主题综合页
 
