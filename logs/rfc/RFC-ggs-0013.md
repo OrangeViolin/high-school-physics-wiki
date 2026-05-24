@@ -22,3 +22,30 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/145
+
+---
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 中文数字→阿拉伯数字转换 | ✅ | _parse_chinese_num() 实现 |
+| 2 | epilogue_pattern + epilogue_nnn | ✅ | 对称 preface 模式 |
+| 3 | chapter_pattern 捕获组可选 | ✅ | IndexError 回退 + 全匹配提取 |
+| 4 | nnn_map 字段支持 | ✅ | 标题→NNN 显式映射 |
+| 5 | ggs butler.json 更新 | ✅ | 分离前言/后记/章节 |
+
+**Commits**:
+- `04d08e7`: implement RFC-ggs-0013 (memex)
+- `70f50f6`: config(butler): RFC-ggs-0013 分离前言/后记/章节参数 (ggs)
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful
+**差异说明**: 无。Plan A 按 RFC 建议暂缓。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
