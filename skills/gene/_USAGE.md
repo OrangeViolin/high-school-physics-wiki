@@ -21,7 +21,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 2 | 15 | SCN | SCN1-discover | 发现词条 |
 | 3 | 12 | ADM | ADM4-commit | 定期提交 Wiki 变更 |
 | 4 | 12 | HKP | HKP31-fix-dash-density | 破折号滥用修复 |
-| 5 | 11 |  | RCH1-enrich-page | 丰富页面内容 |
+| 5 | 11 | RCH | RCH1-enrich-page | 丰富页面内容 |
 | 6 | 10 | QUO | QUO7-pn-format-lint | PN 引注格式全库巡检 |
 | 7 | 9 | FIX | FIX10-pn-format-repair | PN 格式错误批量修复 |
 | 8 | 9 | PRE | PRE2-split-long-paragraph | 超长段落语义拆分 |

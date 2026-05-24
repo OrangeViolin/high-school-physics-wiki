@@ -1,5 +1,6 @@
 ---
 id: RCH1-enrich-page
+group: RCH
 wu: 50
 diff_limit: 25行
 sources: [shiji-kb]
