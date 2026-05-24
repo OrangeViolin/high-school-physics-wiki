@@ -247,7 +247,7 @@
   python3 -c "
   import json
   try:
-      d = json.load(open('wiki/public/backlinks.json'))
+      d = json.load(open('docs/wiki/backlinks.json'))
       covered = len([k for k, v in d.items() if v])
       print(f'被引用页: {covered}/{len(d)}, 总反链: {sum(len(v) for v in d.values())}')
   except FileNotFoundError:
@@ -1027,7 +1027,7 @@ python3 "$MEMEX_ROOT/wiki/scripts/scan_broken_links.py" \
 
 # 3. 重建 backlinks
 python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats
-git add wiki/public/backlinks.json
+git add docs/wiki/backlinks.json
 
 # 4. 写入日志（格式同 2.1-D，gene: BLK3）
 ```
