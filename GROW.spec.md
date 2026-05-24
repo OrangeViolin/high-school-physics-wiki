@@ -1456,3 +1456,825 @@ butler_round_end: R{{N_end}}
 > - 发现新类型 → 启动 Phase 2.2，GROW.md 新增 Phase 2.2 章节，`grow_phase` 保持 `2`
 >
 > 每个 Phase 2.N 完成后重复此判断，直到无新类型为止，再进入 Phase 3。
+
+---
+
+## Phase 3：深度扩张（Deep Expansion）
+
+> **目标**：在 Phase 2 广度覆盖的基础上，持续大规模建设新页面，
+> 直至候选自然枯竭或页面规模达到 Phase 2 的 10 倍。
+> 新建:提质 = 6:4，滚动纠偏确保比例不偏差。
+>
+> **广度:深度 = 6:4**（建页为主，提质随行，与 Phase 2 的 7:3 不同但框架一致）。
+> 参考 `$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §Phase 3`。
+>
+> **启动前提**：Phase 2 已全部完成，`local/memory/grow_phase2_summary.md` 存在且包含各类型 EVV6 均分。
+
+---
+
+### 3.0 前置核验
+
+在进入 Phase 3 批量扩张之前，确认 Phase 2 已真正完成，基线数据完整。
+
+#### 3.0-A Phase 2 完成确认
+
+- [ ] Phase 2 总结报告存在且无 `{{占位符}}`：
+  ```bash
+  cat local/memory/grow_phase2_summary.md
+  ```
+  确认字段：`phase2_completed`（日期）、各类型 `final_count`、`EVV6 均分`。
+
+- [ ] Phase 2 退出条件满足或已豁免：
+  - stub% < 20% 或已记录豁免理由
+  - 各主要类型覆盖率 > 60% 或已标注候选天然枯竭
+
+- [ ] state 文件中 Phase 2 已关闭：
+  ```python
+  import json
+  s = json.load(open('local/state/grow_state.json'))
+  assert s['phase2_closed'] == True
+  print(f'Phase 2 已关闭。grow_phase={s["grow_phase"]}')
+  ```
+
+- [ ] `local/config/butler.json` 中 `grow_phase` 已更新为 `3`。
+
+- [ ] 但轮次计数器存在且持续增长：
+  ```bash
+  cat logs/butler/round_counter.txt 2>/dev/null || echo "round_counter.txt 不存在，记录当前轮次为 0"
+  ```
+
+#### 3.0-B 基线指标读取
+
+从 Phase 2 总结中提取 Phase 3 起始基线指标：
+
+```python
+import json
+
+# 读 Phase 2 summary 的 frontmatter
+with open('local/memory/grow_phase2_summary.md') as f:
+    for line in f:
+        print(line.strip())
+```
+
+记录以下数据（写入 `local/memory/grow_phase3_baseline.md`，格式同 Phase 0 基线快照）：
+
+| 指标 | 数值 |
+|------|------|
+| Phase 2 结束时页面总数 | `{{P2_total}}` |
+| 10 倍兜底上限 | `{{P2_total × 10}}` |
+| 当前 stub 数 / stub% | `{{n}} / {{%}}` |
+| 当前 featured+ 数 / 比率 | `{{n}} / {{%}}` |
+| 各类型 EVV6 均分 | `{{type}}: {{score}}` |
+| 链接密度（wikilinks/页） | `{{avg}}` |
+
+```bash
+# 快速确认当前计数
+python3 -c "
+import json
+from collections import Counter
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k:v for k,v in d['pages'].items() if v.get('type') not in ('chapter','overview','list')}
+types = Counter(v['type'] for v in entries.values())
+quals = Counter(v.get('quality','?') for v in entries.values())
+print(f'词条总数: {len(entries)}')
+print(f'按类型: {dict(types)}')
+print(f'按质量: {dict(quals)}')
+print(f'stub%: {quals.get(\"stub\",0)/len(entries)*100:.1f}%')
+print(f'featured%: {(quals.get(\"featured\",0)+quals.get(\"premium\",0))/len(entries)*100:.1f}%')
+"
+```
+
+#### 3.0-C 候选充足性快速评估
+
+确认 Phase 3 启动时候选池是否充足：
+
+```bash
+wc -l logs/butler/queue.md
+python3 -c "
+import json
+d = json.load(open('docs/wiki/pages.json'))
+# 从 Phase 2 summary 中 EVV6 均分 < 85 的类型 → 优先扩张
+print('EVV6 低分类型 = 优先扩张目标')
+"
+```
+
+- [ ] 候选充足（队列 > 50 条）→ 正常启动
+- [ ] 候选接近枯竭（队列 < 20 条）→ 先在 Phase 3 开始前执行 2–3 轮 discover 补候选
+- [ ] **在 Phase 0 中所有未满足的 type 标签检查（TYPE_LABELS 完整性）此处同样适用**：
+  确认 `docs/wiki/pages.json` 中所有 type 均已在 `docs/wiki/local/config/types.js` 中注册中文标签。
+  若存在未注册 type → 立即补录，否则页面底部类型标签显示为空白。
+
+#### 3.0-D 写入基线文件
+
+将以上数据写入 `local/memory/grow_phase3_baseline.md`，提交归档：
+
+```bash
+git add local/memory/grow_phase3_baseline.md
+bash wiki/scripts/skill_commit.sh "docs: GROW Phase 3 基线记录"
+```
+
+---
+
+### 3.1-0 基本配置（Phase 3 开始前一次性执行）
+
+#### 3.1-0-A WU quota 确认
+
+Phase 3 的 WU 消耗模式与 Phase 2 不同：
+
+| 轮次模式 | 包含操作 | 预估 WU |
+|---------|---------|---------|
+| 轻量轮 | 1 页 NEW1（basic）| ~80–100 |
+| 标准轮 | 1 页 NEW1（basic）+ 1 页 enrich | ~130–160 |
+| enrich 轮 | 1–2 页 RCH2 | ~80–120 |
+| 发现轮 | SCN28 discover + 队列整理 | ~50–80 |
+| W5 反思轮 | 全类型质量扫描 + 分析 | ~100–150 |
+| wikify 轮 | 单类型 wikilink 注入 | ~100–200 |
+
+检查 `local/config/butler.json` 中的 `wu_quota_per_round`，询问用户是否要为 Phase 3 调整。
+
+#### 3.1-0-B 初始化 Phase 3 state
+
+从 Phase 2 的 grow_state.json 读取 closed_types 的 EVV6 数据，按分数升序排序，写入新的 state：
+
+```python
+import json, os
+# 读取 Phase 2 state
+s = json.load(open('local/state/grow_state.json'))
+
+# 从 grow_phase2_summary.md 获取 EVV6 排序（或按 closed_types 原有记录排序）
+closed = s.get('closed_types', [])
+# 按 EVV6 分数升序排列（低分优先）
+closed_sorted = sorted(closed, key=lambda x: x.get('evv6_score', 0) or 0)
+type_order = [c['type'] for c in closed_sorted]
+
+os.makedirs('local/state', exist_ok=True)
+state = {
+    "schema_version": 1,
+    "wiki": s.get('wiki', '{{wiki-name}}'),
+    "grow_phase": "3.1",
+    "phase3_start_round": s['counters']['current_round'] + 1,
+    "phase2_end_page_total": 0,   # 32 行填入实际值
+    "phase3_page_limit_10x": 0,   # Phase 2 结束页面数 × 10
+
+    "current_type": type_order[0] if type_order else None,
+    "type_queue": type_order[1:] if len(type_order) > 1 else [],
+    "closed_types": [],
+
+    "counters": {
+        "current_round": s['counters']['current_round'] + 1,
+        "type_round": 0,
+        "rounds_since_last_evv5": 0,
+        "rounds_since_last_discover": 0,
+        "discover_streak_low": 0,
+        "rounds_since_last_w5": 0,
+        "new1_count_window": 0,
+        "rch2_count_window": 0,
+        "window_start_round": s['counters']['current_round'] + 1,
+    },
+
+    "thresholds": {
+        "evv5_interval": 15,
+        "discover_queue_threshold": 10,
+        "discover_periodic_interval": 10,
+        "type_close_streak": 3,
+        "type_close_new_candidate_min": 3,
+        "w5_interval": 29,
+        "rolling_window_size": 10,
+        "rolling_new1_max": 7,
+    },
+
+    "last_10_genes": [],
+    "last_updated_round": s['counters']['current_round']
+}
+json.dump(state, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+print(f'Phase 3 state 初始化完成。类型队列: {type_order}')
+```
+
+- [ ] 确认文件合法：
+  ```bash
+  python3 -c "import json; s=json.load(open('local/state/grow_state.json')); print(s['grow_phase'], s['current_type'])"
+  ```
+
+- [ ] 提交：
+  ```bash
+  git add local/state/grow_state.json
+  bash wiki/scripts/skill_commit.sh "config: 初始化 Phase 3 state"
+  ```
+
+#### 3.1-0-C Phase 3 参数展示
+
+向用户展示 Phase 3 的核心运行参数：
+
+```
+Phase 3 运行参数
+
+  ┌────────────────────────────────────────────────────────────┐
+  │ 框架: 类型串行扩张 + 每类型完成后关闭                        │
+  │ 建页:提质 = 6:4（NEW1 basic + RCH2 enrich）                │
+  │ 滚动窗口: 最近 10 轮，NEW1 ≥ 7 轮时强制 RCH2               │
+  │ EVV5 间隔: 15 轮  │  Discover 间隔: 10 轮               │
+  │ W5 反思: 每 29 轮强制 │  Wikify: 类型关闭时执行             │
+  │ 退出条件: 候选枯竭（3 轮 < 5 条）或                    │
+  │           页面达 Phase 2 的 10 倍（{limit} 页）     │
+  └────────────────────────────────────────────────────────────┘
+```
+
+用户确认后可开始运行。
+
+---
+
+### 3.1-A 类型扩张顺序
+
+所有 Phase 2 已关闭类型重新打开，按 EVV6 评分升序排列（低分优先扩张）。
+
+**排序原则**：
+1. **低分优先**：EVV6 均分 < 75 的类型排在最前，优先建页以补充语料
+2. **候选充足优先**：同分段内候选剩余更多的类型优先
+3. **基础实体在前**：概念 > 人物 > 事件 > 组织（对其他类型引用价值高）
+
+**当前类型队列**（来自 3.1-0-B 初始化）：
+
+```
+{{type_queue 按序列出}}
+```
+
+**候选耗尽判断**（同 Phase 2）：
+
+> 当某类型连续 3 轮 discover 发现的新候选 < 3 条时，判定该类型候选基本耗尽，
+> 停止扩张，转入下一类型。
+
+**全局候选枯竭判断**（退出条件之一）：
+
+> 当连续 3 轮 discover 全类型新候选合计 < 5 条时，
+> 不等单个类型逐个耗尽，立即触发 Phase 3 退出流程（见 3.1-X）。
+
+---
+
+### 3.1-B-pre 每轮 pre-flight check（强制，每轮第一步）
+
+> **每句有据**：NEW1 新建页时须遵守"每句有据"铁律——正文每一句断言必须来自 corpus_search 命中段落，逐句标注 PN，禁止以训练数据常识替代原文依据。Phase 3 新建目标为 basic 档，即使档位降低，引文准确性的要求不降低。
+
+**第一步：读 state**
+
+```bash
+python3 -c "
+import json
+s = json.load(open('local/state/grow_state.json'))
+print(f'phase={s[\"grow_phase\"]}  type={s[\"current_type\"]}  type_round={s[\"counters\"][\"type_round\"]}')
+print(f'evv5_due_in={s[\"thresholds\"][\"evv5_interval\"]-s[\"counters\"][\"rounds_since_last_evv5\"]} 轮')
+print(f'w5_due_in={s[\"thresholds\"][\"w5_interval\"]-s[\"counters\"][\"rounds_since_last_w5\"]} 轮')
+print(f'window: NEW1={s[\"counters\"][\"new1_count_window\"]}  RCH2={s[\"counters\"][\"rch2_count_window\"]}  (max NEW1={s[\"thresholds\"][\"rolling_new1_max\"]}/{s[\"thresholds\"][\"rolling_window_size\"]})')
+"
+```
+
+同时检查 state 与 pages.json 的一致性（同 Phase 2 的 reconciliation 脚本，字段检查改为 Phase 3 的阈值）。
+
+**第二步：10 倍上限检查**
+
+每轮检查页面总数是否触及兜底上限。若达到，立即退出 Phase 3（终止当前类型扩张，不新建也不 enrich）：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+limit = s.get('phase3_page_limit_10x', 0)
+if limit > 0:
+    d = json.load(open('docs/wiki/pages.json'))
+    entries = {k: v for k, v in d['pages'].items()
+               if v.get('type') not in ('chapter', 'overview', 'list')}
+    if len(entries) >= limit:
+        raise SystemExit(f'=== 10 倍上限触发：{len(entries)} >= {limit} → 进入 3.1-Z 总结')
+```
+
+**第三步：null-guard**
+
+若 `current_type is None` → 类型队列已空，触发 3.1-X 退出条件检查。
+
+**第四步：决定本轮任务类型**
+
+优先级规则（按序，第一个命中即决定）：
+
+| 优先级 | 条件 | 本轮 gene | 说明 |
+|--------|------|----------|------|
+| 1a | `rounds_since_last_evv5 >= evv5_interval` 且 `rounds_since_last_discover >= discover_periodic_interval` | `EVV5+SCN28` | 两者同时到期，合并执行 |
+| 1b | `rounds_since_last_evv5 >= evv5_interval` | `EVV5` | schema 周期检查 |
+| 2 | `rounds_since_last_discover >= discover_periodic_interval` 或 `queue_size < discover_queue_threshold` | `SCN28` | 候选补充 |
+| 3 | `rounds_since_last_w5 >= w5_interval` | `W5-REFLECT` | 强制质量反思 |
+| 4 | 滚动窗口内 `new1_count_window > rolling_new1_max` | `RCH2` | 比例纠偏强制 enrich |
+| 5 | `stub% >= 20%` | `RCH2` | 强制 enrich 2–3 页 |
+| 6 | 默认 | `NEW1` | 新建 1 页（basic 档）|
+
+> **gene 枚举**（Phase 3）：`NEW1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`。
+> 日志 frontmatter 的 `gene` 字段必须是以上枚举值之一。
+>
+> **W5-REFLECT 轮**（优先级 3）：W5 不抢占 EVV5 和 discover，仅在前两者均未到期时触发。
+> W5 轮独立于 6:4 比例之外，不计入窗口计数。
+>
+> **RFT（restructure）轮**：不作为独立轮次优先级触发。
+> 在 RCH2 轮内，若当前 enrich 的页面 enrich 次数 ≥ 3，附带执行 restructure。
+>
+> **BLK3（wikify）轮**：不计入 6:4 比例，在类型关闭时触发（见 3.1-E），
+> 不在此决策矩阵中作为独立优先级。
+
+**第五步：窗口计数更新**
+
+每轮确定 gene 后，更新滚动窗口计数器：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+gene = "{{本轮 gene}}"
+window_size = s['thresholds']['rolling_window_size']
+current_round = s['counters']['current_round']
+
+# 将本轮 gene 加入 last_10_genes 队列
+s['last_10_genes'].append(gene)
+if len(s['last_10_genes']) > window_size:
+    removed = s['last_10_genes'].pop(0)
+    # 被移出窗口的如果是 NEW1/RCH2，对应计数减 1
+    if removed == 'NEW1':
+        s['counters']['new1_count_window'] = max(0, s['counters']['new1_count_window'] - 1)
+    elif removed == 'RCH2':
+        s['counters']['rch2_count_window'] = max(0, s['counters']['rch2_count_window'] - 1)
+
+# 将本轮 gene 加入窗口计数（仅 NEW1/RCH2 计入比例）
+if gene == 'NEW1':
+    s['counters']['new1_count_window'] += 1
+elif gene == 'RCH2':
+    s['counters']['rch2_count_window'] += 1
+
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+```
+
+**第六步：决定后的动作**
+
+- `NEW1` → 建 1 页 basic（使用 NEW1 完整流程，含 corpus_search + 写作 + frontmatter）
+- `RCH2` → 从 `logs/butler/queue.md` 选新建最早的 low-quality 页面 enrich 1–2 页（优先选质量最低的）
+- `SCN28` / `EVV5` / `W5-REFLECT` → 各自的标准流程
+- `BLK3` → 类型完成后执行（见 3.1-E），不走此决策矩阵
+
+**第七步：日志 frontmatter 扩展**
+
+```yaml
+---
+round: {{N}}
+date: {{YYYY-MM-DD}}
+phase: "3.1"
+current_type: {{type}}
+gene: {{gene}}                  # 必须是 Phase 3 gene 枚举值
+type_round: {{N}}
+ratio_window: "{{new1_count}}N/{{rch2_count}}R"   # 新增：用于追踪 6:4 比例
+new_candidates: {{N}}           # 仅含 SCN28 的轮
+w5_findings: {{N}}              # 仅 W5-REFLECT 轮，本轮发现的重要问题数
+pages: [{{slug1}}]
+result: accept
+---
+```
+
+**第八步：EXIT-GATE 通过后更新 state**
+
+```python
+import json
+
+s = json.load(open('local/state/grow_state.json'))
+gene = "{{本轮 gene}}"
+new_candidates = None
+
+s['counters']['current_round'] += 1
+s['counters']['type_round'] += 1
+
+if 'EVV5' in gene:
+    s['counters']['rounds_since_last_evv5'] = 0
+else:
+    s['counters']['rounds_since_last_evv5'] += 1
+
+if gene == 'W5-REFLECT':
+    s['counters']['rounds_since_last_w5'] = 0
+else:
+    s['counters']['rounds_since_last_w5'] += 1
+
+if 'SCN28' in gene:
+    s['counters']['rounds_since_last_discover'] = 0
+    if new_candidates is not None:
+        if new_candidates < s['thresholds']['type_close_new_candidate_min']:
+            s['counters']['discover_streak_low'] += 1
+        else:
+            s['counters']['discover_streak_low'] = 0
+else:
+    s['counters']['rounds_since_last_discover'] += 1
+
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+```
+
+**第九步：state 与页面文件同批 commit**
+
+```bash
+git add local/state/grow_state.json docs/wiki/pages.json logs/gene-express/{{本轮日志}}
+bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"
+```
+
+---
+
+### 3.1-C 每轮 EXIT-GATE（必做，不可跳过）
+
+> 同 Phase 2 的五门检查体系，以下仅说明与 Phase 2 的差异点。
+> 未列出的检查项完全复用 Phase 2 2.1-C 的对应内容。
+
+#### G1 · 内容完整性
+
+完全同 Phase 2（字数缩减检测、关键节丢失检查）。无变化。
+
+#### G2 · 格式与质量重点检查
+
+差异点：
+
+| 编号 | Phase 2 版本 | Phase 3 版本 |
+|------|-------------|-------------|
+| **E2** | 质量档位达到 **standard** | 质量档位达到 **basic**（NEW1 新建页）|
+| E1/E3/E4/E5 | 不变 | 不变 |
+| E6 | 正文规范通过（LNT14）| 不变 |
+| E7 | blockquote 均有 PN 标注 | 不变 |
+| **新增 E8** | （无）| **（RCH2 轮附加）append-only 约束**：旧版所有节标题在新版中均有对应位置 |
+
+**E2 检测脚本**：
+
+```python
+import json
+# 对本轮新建页：检查 quality 字段是否 >= basic
+pages = json.load(open('docs/wiki/pages.json'))
+for slug in {{本轮页面列表}}:
+    q = pages['pages'].get(slug, {}).get('quality', '')
+    assert q in ('basic', 'standard', 'featured', 'premium'), f'{slug}: quality={q} 未达标'
+```
+
+**E8 检测（仅 RCH2 轮）**：
+
+```bash
+# 对比 enrich 前后版本中节标题的差异
+# 旧版节标题必须在新版中都有对应位置
+git diff HEAD -- 'docs/wiki/pages/{{slug}}.md' | grep "^\+## " | while read line; do
+  section=$(echo "$line" | sed 's/^\+//')
+  if ! git show HEAD:"docs/wiki/pages/{{slug}}.md" | grep -q "$section"; then
+    echo "FAIL: 新增节标题 '$section' 不在旧版中"
+  fi
+done
+```
+
+补充检查项同 Phase 2（PN 格式、wikilink 截断、label 重名、段落超长、破折号密度）。无变化。
+
+#### G3 · 写作质量
+
+同 Phase 2。未因 basic 档位降低而放宽——basic 只是篇幅和深度要求降低，但引文准确性和语言质量不降低。
+
+#### G4 · 记录完整性
+
+同 Phase 2。无变化。
+
+#### G5 · 系统集成
+
+同 Phase 2（每 5 页抽查 1 页）。无变化。
+
+#### Restructure 附加检查（RCH2 轮 enrich ≥ 3 次页面的安全约束）
+
+在标准 EXIT-GATE 全部通过后，对本次 RCH2 轮中触发了 restructure 的页面执行：
+
+| 检查项 | 检测方式 | 处置 |
+|--------|---------|------|
+| 新旧字数比 ≥ 90% | 新旧版本字数对比 | FAIL → 回滚 |
+| 旧版所有节标题在新版有对应位置 | `git diff` 检测 | FAIL → 回滚 |
+| restructure 变动 > 100 行 | `git diff --stat` | Warning → 人工确认后再提交 |
+| restructure 前 git snapshot 存在 | `git stash list` 或手动备份 | 缺失 → 补做 snapshot 再继续 |
+| restructure 后 EVV5 验证 | `QUO22` / `CHK6` 抽样检查 | 发现批量问题 → 修复后再提交 |
+
+> restructure 安全约束继承自 `butler-phased-strategy-seed.md §多次 Enrich 后的逻辑整理`，
+> 具体规则（字数 ≥ 90%、旧节保留、100 行人确、snapshot 强制）不得绕过。
+> 单次 restructure 变动的页面 ≤ 3 页，超出则分多轮执行。
+
+---
+
+### 3.1-D 每轮日志
+
+格式完全复用 Phase 2 2.1-D 的日志模板。文件名和 frontmatter 按 Phase 3 规则：
+
+**文件命名**：`{YYYY-MM-DD}-R{N}-{gene}-{type}-{slug或摘要}.md`
+
+例：`2026-06-01-R201-NEW1-concept-sigmoid-function.md`、`2026-06-02-R202-RCH2-concept-batch-enrich.md`
+
+**gene 枚举值**（Phase 3 版本）：
+
+Phase 3 有效的 gene 值：`NEW1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`
+
+> `RFT` 只在 enrich 页面 ≥ 3 次、触发 restructure 的 RCH2 轮次中使用。
+> 一个轮次同时做了 enrich 和 restructure（同一页）→ 日志 gene 填 `RCH2`，在备注中注明 restructure。
+
+**日志 frontmatter**（与 Phase 2 区别处标 `★`）：
+
+```yaml
+---
+round: {{N}}
+date: {{YYYY-MM-DD}}
+phase: "3.1"                          # ★
+current_type: {{type}}
+gene: {{gene}}                        # ★ 必须是 Phase 3 gene 枚举值
+type_round: {{N}}
+ratio_window: "{{new1_count}}N/{{rch2_count}}R"   # ★ 新增
+new_candidates: {{N}}                 # SCN28/W5-REFLECT 轮必填
+w5_findings: {{N}}                    # W5-REFLECT 轮必填
+pages: [{{slug1}}, {{slug2}}]
+result: accept
+---
+```
+
+日志正文格式（EXIT-GATE 记录表）同 Phase 2 2.1-D。
+
+---
+
+### 3.1-E 类型完成后 Wikify
+
+完全复用 Phase 2 2.1-E 的流程和脚本：
+
+1. 对该类型所有页面执行 `BLK3-wikilink-pass`
+2. 补录 `record_revision.py`
+3. 扫描断链入队
+4. 重建 backlinks
+5. 写日志（gene: `BLK3`）
+6. 关闭类型并更新 state
+
+关闭类型时 state 更新脚本（同 Phase 2，仅 grow_phase 检查变为 `3.1`）：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+closed_type = s['current_type']
+d = json.load(open('docs/wiki/pages.json'))
+final_count = sum(1 for v in d['pages'].values() if v.get('type') == closed_type)
+
+s['closed_types'].append({
+    'type': closed_type,
+    'closed_at_round': s['counters']['current_round'],
+    'final_count': final_count,
+})
+s['type_queue'] = [t for t in s['type_queue'] if t != closed_type]
+s['current_type'] = s['type_queue'][0] if s['type_queue'] else None
+# 重置所有类型级计数器
+s['counters']['type_round'] = 0
+s['counters']['discover_streak_low'] = 0
+s['counters']['rounds_since_last_evv5'] = 0
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+```
+
+类型关闭时**不执行 EVV6**（与 Phase 2 不同）。Phase 3 的 EVV6 在 3.1-Z-0 整体评审时做，不在每类型关闭时独立执行。
+
+---
+
+### 3.1-F Restructure（触发式）
+
+> **执行时机**：在 RCH2 轮中，若 enrich 的页面 enrich 次数 ≥ 3，在执行 enrich 后附带执行 restructure。
+> **不设为独立轮次**。restructure 日志合并写入同一 RCH2 日志中。
+
+**检测脚本**（在 RCH2 轮 pre-flight 阶段执行）：
+
+```bash
+# 检查当前类型的页面中 enrich 次数 ≥ 3 的页面
+# enrich 次数从 pages.json 中的 enrich_count 字段获取（若存在），
+# 或从 revision history 中统计
+python3 -c "
+import json
+s = json.load(open('local/state/grow_state.json'))
+d = json.load(open('docs/wiki/pages.json'))
+target_type = s['current_type']
+candidates = []
+for slug, info in d['pages'].items():
+    if info.get('type') != target_type:
+        continue
+    ec = info.get('enrich_count', 0)
+    if ec >= 3:
+        candidates.append((slug, ec))
+candidates.sort(key=lambda x: -x[1])  # 最多 enrich 的优先
+print(f'需 restructure 的页面（{target_type}）:')
+for slug, ec in candidates:
+    print(f'  {slug} (enrich {ec}x)')
+"
+```
+
+**restructure 操作步骤**：
+
+1. `git stash` 创建当前工作区快照
+2. 备份目标页面（`cp docs/wiki/pages/{slug}.md docs/wiki/pages/{slug}.md.rft.bak`）
+3. 执行 restructure：
+   - 合并重复内容（多次 enrich 追加的同义段落）
+   - 按模板重排节的顺序
+   - 消除冗余句（同一事实在不同节出现多次）
+   - 散落正文中的事实归入对应节
+4. 安全约束检查（见 3.1-C Restructure 附加检查）
+5. 所有检查通过 → 覆盖原文件，删除 `.bak`
+6. 任何检查 FAIL → `git checkout` 恢复，删除 `.bak`
+
+**日志**（合并入 RCH2 轮日志）：
+
+在 RCH2 日志的「执行摘要」中注明：
+
+```
+## 执行摘要
+
+enrich: {{slug}}（standard→featured）
+restructure: {{slug}}（enrich 4 次，合并 2 段重复内容，重排节顺序）
+```
+
+---
+
+### 3.1-G W5 反思（每 29 轮强制）
+
+> 来自 `butler-phased-strategy-seed.md §Phase 3` 的要求：
+> 每 mod 29 轮强制 W5 反思，专项扫描批量错误模式。
+
+**触发**：决策矩阵优先级 3（`rounds_since_last_w5 >= w5_interval`）。
+
+**W5 反思内容**（按优先级扫描）：
+
+1. **破折号滥用** — 扫描当前类型全部页面的破折号密度（`LNT2`）
+2. **AI 链式表达** — 扫描"此外…不仅…还…"等模式（`CHK6-C3`）
+3. **无 PN 断言** — 扫描叙述段中缺少 PN 引注的句子（`QUO22`）
+4. **截断 wikilink** — 扫描 `[[...` 但未闭合的 wikilink（`LNT9`）
+5. **批量格式错误** — 扫描当前类型高频错误模式
+
+**发现问题的处理**：
+
+```
+发现批量错误模式
+  → 写成新 gene 或更新现有 gene
+  → 对立即可执行的存量问题执行批量修复
+  → 记录到日志（w5_findings 计数）
+  → 下轮 W4 评估在门控中加入该检查
+```
+
+路径继承自策略 seed 的「纠错 gene 演化机制」：
+
+```
+QLT11/12（发现废话/抽查）
+LNT1-13（格式检查）      → FIX1-25（批量修复）→ RUL1（错误→规则）→ CHK7（新页检查门）
+CHK6（合规扫描）
+```
+
+**日志**：
+
+- gene: `W5-REFLECT`
+- frontmatter 强制填写 `w5_findings`（本轮发现的重要问题数）
+- EXIT-GATE 只需执行 G4（记录完整性），跳过 G1/G2/G3/G5
+- W5 轮不计入 6:4 滚动窗口计数
+
+---
+
+### 3.1-X 退出条件
+
+Phase 3 在以下任一条件满足时退出。两个条件是**或**关系——任意一个先达到即触发。
+
+#### 条件 A：候选枯竭（优先退出）
+
+当以下条件同时满足时，判定全类型候选基本枯竭：
+
+| 条件 | 阈值 |
+|------|------|
+| 连续 discover 轮次 3 轮 | 全类型新候选合计 < 5 条 |
+| 类型队列已空（`current_type is None`）| 所有类型均已关闭或尝试过扩张 |
+| 最近 3 轮 discover 中无新类型候选 | 无新增 type 信号 |
+
+触发候选枯竭 → 进入 3.1-Z 总结流程。
+
+#### 条件 B：10 倍上限兜底
+
+当页面总数（不含 chapter/overview/list）达到 Phase 2 结束时页面总数的 10 倍时，立即停止扩张。
+
+```bash
+python3 -c "
+import json
+s = json.load(open('local/state/grow_state.json'))
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k:v for k,v in d['pages'].items() if v.get('type') not in ('chapter','overview','list')}
+limit = s.get('phase3_page_limit_10x', 0)
+print(f'当前词条: {len(entries)} / 上限: {limit}')
+if len(entries) >= limit:
+    print('=== 10 倍上限触发 ===')
+"
+```
+
+触发 10 倍上限 → 进入 3.1-Z 总结流程。
+
+#### 兜底循环保护
+
+若两者均未触发但 butler 连续 5 轮进入 `W5-REFLECT` 或 `SCN28` 且单轮产出 < 3 条（即既无法新建也无法 enrich）→ 判定 Phase 3 异常终结，进入 3.1-Z 总结记录异常原因。
+
+---
+
+### 3.1-Z 总结报告
+
+> 类比 Phase 2 2.1-Z。在退出条件触发后执行。
+> **产出文件**：`local/memory/grow_phase3_summary.md`
+
+#### 3.1-Z-PHQ Phase 级综合质检
+
+在汇总日志之前，执行 `$MEMEX_ROOT/ref/spec/workflow-phase-quality-check.md`。
+产出：`logs/phase-quality-check/{YYYY-MM-DD}-phase3-phq.md`
+
+#### 3.1-Z-0 EVV6 全库评审
+
+对 Phase 3 期间所有活跃类型（非 Phase 2 已关闭且在 Phase 3 未触及的类型可跳过）执行一轮 EVV6。
+
+- 每种类型写独立日志（`gene: EVV6`），EXIT-GATE 只需 G4
+- 记录各类型均分及与 Phase 2 EVV6 的对比
+
+| 类型 | Phase 2 EVV6 | Phase 3 EVV6 | 变化 | 备注 |
+|------|-------------|-------------|------|------|
+| {{type}} | {{score}} | {{score}} | ±{{delta}} | {{说明}} |
+
+#### 3.1-Z-A 汇总轮次统计
+
+```bash
+# Phase 3 轮次总量
+ls logs/gene-express/ | grep -c "^[0-9]"
+# NEW1 轮次
+grep -l "gene: NEW1" logs/gene-express/*.md 2>/dev/null | wc -l
+# RCH2 轮次
+grep -l "gene: RCH2" logs/gene-express/*.md 2>/dev/null | wc -l
+# 实际 NEW1:RCH2 比例
+```
+
+#### 3.1-Z-B 复盘
+
+回顾五项（同 Phase 2 2.1-Z-B）：
+1. **Gene 层**：Phase 3 新增/修改的 gene
+2. **流程层**：EXIT-GATE 高频 FAIL 分析
+3. **模板层**：各类型 schema 修订意见
+4. **新类型发现**：Phase 3 discover 有无新类型候选
+5. **规范层**：GROW.spec.md 歧义或缺失
+
+#### 3.1-Z-C 写入总结文档
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase3_completed: {{YYYY-MM-DD}}
+exit_reason: candidate_depletion / page_limit / abnormal
+butler_round_start: R{{N_start}}
+butler_round_end: R{{N_end}}
+---
+
+# Phase 3 深度扩张总结
+
+## 基本统计
+
+| 指标 | 数值 |
+|------|------|
+| Phase 3 总轮次 | {{N}} |
+| 新建词条数（NEW1）| {{N}} |
+| enrich 轮次（RCH2）| {{N}} |
+| 实际 NEW1:RCH2 比例 | {{N}}:{{N}} |
+| discover 轮次 | {{N}} |
+| W5 反思轮次 | {{N}} |
+| restructure 触发次数 | {{N}} |
+| wikify 轮次 | {{N}} |
+| 词条总数（Phase 3 结束）| {{N}} |
+| stub% | {{%}} |
+| featured+% | {{%}} |
+
+## 类型扩张数据
+
+| 类型 | Phase 2 页数 | Phase 3 新增 | 结束页数 | 关闭轮次 |
+|------|------------|------------|---------|---------|
+| {{type}} | {{n}} | {{n}} | {{n}} | R{{N}} |
+
+## EVV6 对比
+
+| 类型 | Phase 2 | Phase 3 | 变化 |
+|------|---------|---------|------|
+| {{type}} | {{s2}} | {{s3}} | ±{{d}} |
+
+## 退出原因
+
+{{候选枯竭 / 10 倍上限 / 异常终结 的具体说明}}
+
+## 对 Phase 4 的启示
+
+{{基于 Phase 3 实践的归纳}}
+
+## 下一阶段判断
+
+| 条件 | 下一步 |
+|------|--------|
+| stub% < 5% 且 featured% > 50% | **进入 Phase 4**（洞察层）|
+| 候选枯竭但质量未达标 | **Phase 3.2：集中提质**（6:4 → 2:8，以 enrich 为主）|
+| 上限触发但候选未枯竭 | **Phase 3.2：继续扩张**（维持 6:4，更换语料源后继续）|
+```
+
+#### 3.1-Z-X 验收标准
+
+- [ ] PHQ 日志存在，高优先级问题已修复
+- [ ] 所有类型有 EVV6 均分记录（3.1-Z-0）
+- [ ] `grow_phase3_summary.md` 存在且无 `{{占位符}}`
+- [ ] 退出原因明确
+- [ ] 下一阶段判断结论清晰
+- [ ] `butler.json` 中 `grow_phase` 已按判断结论更新为 `4` 或 `3.2`
+
+---
+
+> **Phase 3 完成后**：凭总结报告的「下一阶段判断」决定进入 Phase 4（洞察层）或 Phase 3.2（集中提质）。
