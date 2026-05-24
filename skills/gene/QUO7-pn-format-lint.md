@@ -10,9 +10,9 @@ tags: [detect, fix, pn, citation, batch]
 born: 2026-05-11
 ---
 
-# QUO7 pn-format-lint — PN 引注格式全库巡检
+# QUO7 pn-format-lint — PN 引注格式检查
 
-**定义**：全库扫描 PN 引注格式违规，自动修复可修模式，报告需手工处理的问题。
+**定义**：对指定页面执行 PN 引注格式检查，自动修复可修模式，报告需手工处理的问题。支持批量全库扫描模式。
 
 ## 检测模式
 
