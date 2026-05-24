@@ -4,7 +4,7 @@
 >
 > **状态说明**：✅ implemented · ⚠️ partial-implemented · 🔄 accepted（待实施）
 >
-> 最近更新：2026-05-20 · 共 59 条 RFC（aima: 38 · memex: 12 · tongjian: 4 · investor: 5）
+> 最近更新：2026-05-24 · 共 62 条已处理 RFC（aima: 38 · memex: 13 · ggs: 2 · investor: 6 · tongjian: 4）
 
 ---
 
@@ -153,6 +153,7 @@ issue 提交后，memex 的 `/rfc-process` 会在下次运行时自动处理：
 | [RFC-memex-0005](RFC-memex-0005.md) | 新增 export 插件 — 页面及区块元数据多格式导出 | ✅ |
 | [RFC-memex-0006](RFC-memex-0006.md) | 统一所有插件生成链接为 `#page$anchor` 格式 | ✅ |
 | [RFC-memex-0007](RFC-memex-0007.md) | 多语言首字过滤 — 补充 category 插件语言感知配置 | ✅ |
+| [RFC-memex-0026](RFC-memex-0026.md) | 导出按钮从 topnav 移至页面 h1 工具栏 | 🔄 |
 
 ---
 
@@ -205,6 +206,7 @@ pages/ 子目录分桶结构引入后，脚本、插件、规范文档的路径�
 | [RFC-aima-0014](RFC-aima-0014.md) | init_security.py deny 规则过宽，只读操作也被拦截 | ✅ |
 | [RFC-aima-0016](RFC-aima-0016.md) | init_security.py 应生成 PreToolUse hook，限制 Edit/Write 目录 | ✅ |
 | [RFC-aima-0036](RFC-aima-0036.md) | 禁止绕过项目钩子/权限规则修改文件 | ✅ |
+| [RFC-ggs-0014](RFC-ggs-0014.md) | 钩子拒绝信息中提示 /rfc 路径 | ✅ |
 
 ---
 
@@ -260,6 +262,7 @@ Butler 轮次计数、空闲跳过、session 生命周期管理。
 |-----|---------|------|
 | [RFC-tongjian-0003](RFC-tongjian-0003.md) | 空闲轮次跳过 — stop-flag session 机制防止无产出轮次递增计数器 | ✅ |
 | [RFC-tongjian-0004](RFC-tongjian-0004.md) | Session ID 按启动时间戳生成，支持同名多实例并发独立运行 | ✅ |
+| [RFC-ggs-0013](RFC-ggs-0013.md) | build_chapter_map.py 支持中文数字序号和 epilogue/nnn_map | ✅ |
 
 ---
 
@@ -273,6 +276,18 @@ RFC 流程本身、CONSTITUTION、工作流规范文档的完善。
 | [RFC-aima-0006](RFC-aima-0006.md) | rfc-process.md 改进 — 修复文件命名 + 补充 wiki-agent 步骤 | ✅ |
 | [RFC-aima-0017](RFC-aima-0017.md) | CONSTITUTION.md 补充 Journal 与 Log 的区分规范 | ✅ |
 | [RFC-memex-0004](RFC-memex-0004.md) | 新增 4-E-4 后全量 lint 工作流规范（workflow-post-pn-lint.md） | 🔄 |
+
+---
+
+---
+
+## 十四、GROW 增长流程
+
+GROW Phase 2 状态机、决策算法、Reconciliation 规则的缺陷修复与功能增强。
+
+| RFC | 标题摘要 | 状态 |
+|-----|---------|------|
+| [RFC-investor-0027](RFC-investor-0027.md) | GROW Phase 2.1 状态机两个缺陷修复 | ✅ |
 
 ---
 
