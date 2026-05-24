@@ -22,3 +22,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/142
+
+---
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 移除 `display: block` | ✅ | 保留 `margin-bottom: .3em` |
+| 2 | chapter 页面 figure margin 归零 | ✅ | `article[data-type="chapter"] .wiki-figure { margin: 0 }` |
+| 3 | chapter 页面图片/表格 PN 浮动规则 | ✅ | float/margin-left/width/text-align/clear 与段落 PN 一致 |
+
+**规范检查**: OK
+**安全检查**: OK — CSS-only，无安全隐患
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
