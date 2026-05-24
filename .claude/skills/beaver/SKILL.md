@@ -159,7 +159,7 @@ EOF
 
 ### 步骤 7 · 自改（每轮必做）
 
-每轮结束后反思一个具体可改进的地方，追加到 `CHANGELOG.md`。
+每轮结束后反思一个具体可改进的地方，追加到 `CHANGELOG.md`（详见 PRJ3-changelog-maintain）。
 
 ---
 

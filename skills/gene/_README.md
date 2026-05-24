@@ -42,7 +42,7 @@
 | [NER](#ner--实体消歧与分类) | **N**amed **E**ntity **R**ecognition | 7 | 2 | 实体消歧与分类（人名消歧、地名/官职分类等） |
 | [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 28 | 54 | 新建页面（不含 enrich 类）|
 | [ONT](#ont--本体构造) | **Ont**ology | 2 | 5 | 本体构造（分类树、OWL/RDF本体升格） |
-| [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 7 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
+| [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 9 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
 | [PRE](#pre--预处理) | **Pre**processing | 22 | 77 | 数据库构建等原子预处理步骤（PRE1-22） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 25 | 质量审计 |
 | [QUO](#quo--引文标注) | **Quo**tation | 23 | 79 | 引文标注（QUO1-23） |
@@ -613,7 +613,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 |------|-----|--------|-------|-------|---------|
 | [PRJ1-issue-track](PRJ1-issue-track.md) | 20 | 1 | Issue管理——7类分类 + 需求/问题跟踪 | general | [shiji-kb] |
 | [PRJ2-git-version-control](PRJ2-git-version-control.md) | 10 | 1 | Git版本管理——原子提交 + 规范message | general | [shiji-kb] |
-| [PRJ3-changelog-maintain](PRJ3-changelog-maintain.md) | 15 | 0 | CHANGELOG维护——版本变更 + 里程碑 | general | [shiji-kb] |
+| [PRJ3-changelog-maintain](PRJ3-changelog-maintain.md) | 15 | 2 | CHANGELOG维护——版本变更 + 里程碑 | general | [shiji-kb] |
 | [PRJ4-file-org-standardize](PRJ4-file-org-standardize.md) | 15 | 0 | 文件组织规范——目录结构 + 分类决策树 | general | [shiji-kb] |
 | [PRJ5-skill-engineering](PRJ5-skill-engineering.md) | 30 | 1 | Skill工程化——经验提炼 + 质量检查 | general | [shiji-kb] |
 | [PRJ6-cost-time-track](PRJ6-cost-time-track.md) | 10 | 0 | 成本与时间统计——Token/工时/效率报告 | general | [shiji-kb] |

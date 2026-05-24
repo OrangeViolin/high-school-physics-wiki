@@ -15,3 +15,6 @@ born: 2026-05-14---
 
 ## 适用范围
 - **scope: general** — 适用于任何Git项目
+
+## 参见
+- PRJ3-changelog-maintain — CHANGELOG 维护（配合 PRJ2 的 commit 规范）
