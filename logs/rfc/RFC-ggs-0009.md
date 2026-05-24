@@ -51,3 +51,12 @@
 
 **规范检查**: OK
 **安全检查**: OK — 只报告不修复，无写操作风险
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful
+**差异说明**: 无（accept-modified 的命名调整和范围扩展已在 Evaluation Note 中记录）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
