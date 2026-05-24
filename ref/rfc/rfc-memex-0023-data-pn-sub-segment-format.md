@@ -1,6 +1,6 @@
 # RFC-memex-0023: data-pn.md 新增 NNN-PPP-SSS 子段 PN 格式定义
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/139
 - **Source wiki**: memex
@@ -54,3 +54,10 @@ PN 格式设计初期只覆盖了"章-段"两层结构，未考虑段落级以�
 
 - 不修改 `pn_structure_verify.py` 等脚本——子段格式尚无实际使用场景，脚本层面无需增加检查
 - 不修改 PRE2——"超长段落拆分为独立 PN"仍是默认规则，子段仅在需要保留父子语义时使用
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-24
+**Commits**:
+- baojie/memex@8163cc03a40af1d2eb61b74079306e188732f5e0: feat — data-pn.md 新增 NNN-PPP-SSS 子段 PN 格式，修正 FIX26 A 类
