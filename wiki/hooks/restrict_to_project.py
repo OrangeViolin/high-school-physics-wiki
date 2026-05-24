@@ -153,7 +153,8 @@ def main() -> int:
                 "[restrict_to_project] 已拒绝 Bash 命令：检测到对项目外路径的写操作\n"
                 + "\n".join(f"  {v}" for v in violations)
                 + f"\n  项目目录: {PROJECT_ROOT}"
-                + "\n  ⚠️ 对 memex 路径的修改必须通过 /rfc 流程，禁止其他任何形式的直接写入。",
+                + "\n  ⚠️ 如需修改 memex 文件，请在本 wiki 的 ref/rfc/ 目录下创建 RFC 文件，"
+                + "\n    然后运行 /rfc 命令提交 issue。禁止其他任何形式的直接写入。",
                 file=sys.stderr,
             )
             return 2
@@ -180,7 +181,8 @@ def main() -> int:
         f"[restrict_to_project] 已拒绝 {tool_name}：\n"
         f"  路径: {os.path.realpath(path)}\n"
         f"  超出项目目录: {PROJECT_ROOT}"
-        "\n  ⚠️ 对 memex 路径的修改必须通过 /rfc 流程，禁止其他任何形式的直接写入。",
+        "\n  ⚠️ 如需修改 memex 文件，请在本 wiki 的 ref/rfc/ 目录下创建 RFC 文件，"
+        "\n    然后运行 /rfc 命令提交 issue。禁止其他任何形式的直接写入。",
         file=sys.stderr,
     )
     return 2
