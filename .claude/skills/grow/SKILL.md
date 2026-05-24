@@ -47,6 +47,57 @@ description: 启动或推进当前 Wiki 的 GROW 增长流程。读取 GROW.md �
 
 ### Step 3 — 合规检查
 
+#### Step 3a — 标题树结构完整性校验
+
+从 `GROW.spec.md` 提取 Phase N 的标题树，与实例化后的 `GROW.md` 逐级对比，发现缺失则立即停止。
+
+```python
+import re, sys
+spec_path = sys.argv[1]  # GROW.spec.md
+inst_path = sys.argv[2]  # GROW.md
+phase_n   = int(sys.argv[3])
+
+def extract_headings(text, phase_n):
+    pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return [], 0
+    start, headings = m.start(), []
+    m2 = nxt.search(text, start + 1)
+    end = m2.start() if m2 else len(text)
+    for h in re.findall(r'^(#{2,4}\s+.+)$', text[start:end], re.M):
+        headings.append(h.strip())
+    return headings, len(re.findall(r'^##\s+Phase\s+\d+', text[start:end], re.M))
+
+spec_heads, spec_sub = extract_headings(open(spec_path).read(), phase_n)
+inst_heads, inst_sub = extract_headings(open(inst_path).read(), phase_n)
+missing = set(spec_heads) - set(inst_heads)
+extra   = set(inst_heads) - set(spec_heads)
+
+print(f'Spec Phase {phase_n} 标题数: {len(spec_heads)}')
+print(f'实例 Phase {phase_n} 标题数: {len(inst_heads)}')
+if missing:
+    print(f'✗ 缺失 {len(missing)} 项：')
+    for h in sorted(missing):
+        print(f'  {h}')
+    print('→ 补全缺失节后重新检查。')
+    sys.exit(1)
+if extra:
+    print(f'（额外 {len(extra)} 项——疑为专有扩展，不报错）')
+    for h in sorted(extra):
+        print(f'  {h}')
+print('✓ 结构完整，无缺失标题。')
+```
+
+用法：
+```bash
+python3 -c "$(上述代码)" $MEMEX_ROOT/GROW.spec.md GROW.md <N>
+```
+
+校验不通过时中止，补全缺失节后重新执行 Step 3a。通过后进入 Step 3b。
+
+#### Step 3b — 语义合规检查
+
 对刚写入的 Phase N 内容执行合规检查：
 - 检查内容是否忠实于 `GROW.spec.md`（无遗漏步骤、无错误参数）
 - 检查占位符是否全部替换（不得有 `{{...}}` 残留）
