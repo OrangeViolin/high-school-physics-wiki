@@ -1,6 +1,6 @@
 # RFC-memex-0024: 同步 PN 正则支持 NNN-PPP-SSS 子段格式
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/140
 - **Source wiki**: memex

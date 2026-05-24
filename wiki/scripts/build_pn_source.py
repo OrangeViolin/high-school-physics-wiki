@@ -142,12 +142,13 @@ def _extract_pn_entries(body: str) -> list[tuple[str, str]]:
                     parts.append(line)
             continue
 
-        # ── PN anchor [NNN-PPP] ───────────────────────────────────────────
+        # ── PN anchor [NNN-PPP] or [NNN-PPP-SSS] ──────────────────────────
         m = PN_ANCHOR_RE.match(raw_line)
         if m:
             flush()
-            ch, pp, rest = m.group(1), m.group(2), m.group(3).strip()
-            current_pn = f'{ch}-{pp}'
+            ch, pp = m.group(1), m.group(2)
+            rest = (m.group(4) or '').strip()
+            current_pn = f'{ch}-{pp}' + (f'-{m.group(3)}' if m.group(3) else '')
             parts = [rest] if rest else []
             continue
 

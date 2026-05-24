@@ -10,6 +10,10 @@
   python3 pn_coverage_mapping.py
   python3 pn_coverage_mapping.py --pages-dir wiki/public/pages --registry wiki/public/pages.json
   python3 pn_coverage_mapping.py --output-dir /tmp/pn-report
+
+⚠️ 弃用说明：本脚本使用遗留三段 PN 格式 (VOL-PAGE-PARA)，与 data-pn.md
+定义的 NNN-PPP(-SSS)? 标准格式不兼容。未迁移至 pn_patterns.py 共享正则。
+如需继续使用，请迁移至 pn_patterns.PN_ANCHOR_RE / PN_CITE_RE。
 """
 import os
 import re

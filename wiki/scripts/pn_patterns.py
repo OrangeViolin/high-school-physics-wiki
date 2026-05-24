@@ -21,11 +21,14 @@ import re
 CH = r'(?:\d{3,4}|P\d{2})'
 # Paragraph part: 3–4 digits
 PP = r'\d{3,4}'
+# Sub-segment part: 3 digits (optional, used by NNN-PPP-SSS)
+SS = r'\d{3}'
 
 # ── Primary patterns ──────────────────────────────────────────────────────
 
-# [NNN-PPP] or [NNNN-PPPP]  — anchor at start of chapter-page line
-PN_ANCHOR_RE = re.compile(rf'^\[({CH})-({PP})\]\s*(.*)')
+# [NNN-PPP] or [NNN-PPP-SSS] — anchor at start of chapter-page line
+# group(1)=CH, group(2)=PP, group(3)=SS (or None), group(4)=rest of line
+PN_ANCHOR_RE = re.compile(rf'^\[({CH})-({PP})(?:-({SS}))?\]\s*(.*)')
 
 # ::: image pn=NNN-PPP  — image block in chapter pages
 IMAGE_PN_RE = re.compile(rf'^:::\s+image\s+pn=({CH})-({PP})')
@@ -39,8 +42,8 @@ RE_PN_FULL = re.compile(rf'（{CH}-{PP}）')
 # Alias used by build_registry and compute_quality
 RE_PN = RE_PN_FULL
 
-# ^\d{3,4}-\d{3,4}$  — bare PN as the entire string (validation)
-RE_BARE_PN = re.compile(rf'^\d{{3,4}}-\d{{3,4}}$')
+# ^\d{3,4}-\d{3,4}(-\d{3})?$  — bare PN (with optional sub-segment) as the entire string
+RE_BARE_PN = re.compile(rf'^\d{{3,4}}-\d{{3,4}}(?:-\d{{3}})?$')
 
 # ── Lint patterns ─────────────────────────────────────────────────────────
 # These detect formatting violations.  Each one matches only the bad form

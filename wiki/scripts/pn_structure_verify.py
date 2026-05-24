@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from page_utils import iter_pages
-from pn_patterns import CH, PP
+from pn_patterns import CH, PP, SS
 
 # ── Regex patterns ──────────────────────────────────────────────────────────
 
@@ -73,8 +73,9 @@ RE_C3_CLOSE_PN = re.compile(r'^:::\s+\[(' + CH + r')-(' + PP + r')\]')
 # C4: blockquote line with PN anchor
 RE_C4_BQ_PN = re.compile(r'^>\s*\[(' + CH + r')-(' + PP + r')\]')
 
-# Valid PN anchor at line start — 3 groups: CH, PP, body
-_RE_PN_ANCHOR = re.compile(r'^\[(' + CH + r')-(' + PP + r')\]\s*(.*)')
+# Valid PN anchor at line start — [NNN-PPP] or [NNN-PPP-SSS]
+# group(1)=CH, group(2)=PP, group(3)=SS (or None), group(4)=body
+_RE_PN_ANCHOR = re.compile(r'^\[(' + CH + r')-(' + PP + r')(?:-(' + SS + r'))?\]\s*(.*)')
 # Valid block pn= attribute — 2 groups: CH, PP
 _RE_BLOCK_PN = re.compile(r'\bpn=(' + CH + r')-(' + PP + r')\b')
 
@@ -308,8 +309,8 @@ def scan_file(path: Path, fix: bool = False) -> list[Issue]:
         # ── Track PN anchors AND block pn= for A5/A6/C5/D class ──
         m = _RE_PN_ANCHOR.match(line)
         if m:
-            pn = f"{m.group(1)}-{m.group(2)}"
-            body = m.group(3).strip()
+            pn = f"{m.group(1)}-{m.group(2)}" + (f"-{m.group(3)}" if m.group(3) else "")
+            body = (m.group(4) or '').strip()
             if pn not in pn_order:  # avoid duplicates from pn= + anchor
                 pn_order.append(pn)
 
@@ -351,10 +352,13 @@ def scan_file(path: Path, fix: bool = False) -> list[Issue]:
     # ── D class: continuity ──
     if pn_order:
         _check_d1_continuity(pn_order, path.name, issues)
-        first = pn_order[0]
-        if not re.match(r'^(?:\d{3,4}|P\d{2})-001$', first):
-            issues.append(Issue("D2", path.name, 0,
-                                f"起始 PN 非 xxx-001: {first}"))
+        # D2: only parent PNs (2 parts); sub-segments are checked by A1
+        for pn in pn_order:
+            if pn.count('-') == 1:  # parent PN only
+                if not re.match(r'^(?:\d{3,4}|P\d{2})-001$', pn):
+                    issues.append(Issue("D2", path.name, 0,
+                                        f"起始 PN 非 xxx-001: {pn}"))
+                break
 
     # ── Write back if fixed ──
     if fix and modified != lines:
@@ -397,22 +401,41 @@ def _check_c5(lines: list[str], fname: str, issues: list[Issue]):
 
 
 def _check_d1_continuity(pn_order: list[str], fname: str, issues: list[Issue]):
-    for i in range(1, len(pn_order)):
-        prev = pn_order[i - 1]
-        curr = pn_order[i]
-        prev_p = prev.rsplit('-', 1)
-        curr_p = curr.rsplit('-', 1)
-        if len(prev_p) != 2 or len(curr_p) != 2:
-            continue
-        try:
-            pn_prev = int(prev_p[1])
-            pn_curr = int(curr_p[1])
-            if pn_curr - pn_prev > 1:
-                issues.append(Issue("D1", fname, 0,
-                                    f"跳号: {prev} → {curr}"
-                                    f"（跳过 {pn_curr - pn_prev - 1} 个）"))
-        except ValueError:
-            pass
+    """Check PN continuity for both parent (NNN-PPP) and sub-segment (NNN-PPP-SSS)."""
+    last_parent_num: int | None = None
+    last_parent_key: str | None = None
+    sub_seqs: dict[str, list[int]] = {}  # parent_key -> list of SSS numbers
+
+    for pn in pn_order:
+        parts = pn.split('-')
+        if len(parts) == 2:
+            ch, pp = parts
+            try:
+                curr = int(pp)
+                if last_parent_num is not None and curr - last_parent_num > 1:
+                    skip = curr - last_parent_num - 1
+                    issues.append(Issue("D1", fname, 0,
+                                        f"跳号: {last_parent_key} → {pn}（跳过 {skip} 个）"))
+                last_parent_num = curr
+                last_parent_key = pn
+            except ValueError:
+                pass
+        elif len(parts) == 3:
+            parent = f"{parts[0]}-{parts[1]}"
+            try:
+                sss = int(parts[2])
+                seq = sub_seqs.get(parent, [])
+                if seq:
+                    last_sss: int = seq[-1]
+                    if sss - last_sss > 1:
+                        skip = sss - last_sss - 1
+                        issues.append(Issue("D1", fname, 0,
+                                            f"子段跳号（{parent}）: "
+                                            f"{parent}-{last_sss:03d} → {pn}（跳过 {skip} 个）"))
+                seq.append(sss)
+                sub_seqs[parent] = seq
+            except ValueError:
+                pass
 
 
 # ── Report ──────────────────────────────────────────────────────────────────
