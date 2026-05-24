@@ -64,6 +64,7 @@
   - 其他 wiki 专属约定
   - 参考：`aima/local/gene/_context.md` 作为示例
 
+<!-- MUST-COPY: 安全基线 deny 规则 + git commit 门控配置，init 时必须原文复制 -->
 ### 0-C 安全初始化（必做）
 
 > ⚠️ **安全基线**：每个 wiki 的 `.claude/settings.json` 必须包含 memex 写入保护规则，
@@ -925,6 +926,7 @@ TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`
 > **目标**：所有章节页面（含非正文章节）按原书次序分配 `[NNN-PPP]` 段落编号，
 > 建立可供词条引用的 PN 体系。
 
+<!-- MUST-COPY: NNN 格式表 + 结构类型表 + "铁则"，init 时必须原文复制 -->
 ### 5-A 确定章节 NNN 编号（PN 前置必做）
 
 > ⚠️ **NNN 必须严格对应原书页面次序**，包括所有非正文章节。次序一经确定不得变更，否则已标注引用全部失效。
@@ -1692,6 +1694,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
 
 ---
 
+<!-- MUST-COPY: wikilink 判断表 + 脚本行为说明，init 时必须原文复制 -->
 ### 9-C 全章节 Wikify（Pilot 词条链接回填）
 
 **前置条件**：所有类型的 EVV6 均已完成（9-B 全部通过）。  
