@@ -25,3 +25,27 @@
 
 ---
 
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIRTH.spec.md Phase 5-B 格式规范注释 | ✅ | "确认 data/chapter_map.json 格式正确"步骤，含 JSON 示例 + 禁止警告 |
+| 2 | BIRTH.spec.md Phase 5-B 内联验证脚本 | ✅ | Python 验证脚本，检查 value 为 str 类型，失败则中止 |
+| 3 | ggs assign_nnn_prefix.py 格式修正 | ✅ | 经审阅，build_chapter_map() 已输出 nnn→page_id，无需修改 |
+
+**Commits**:
+- `60d1404`: feat(BIRTH): RFC-ggs-0018 Phase 5-B 增加 chapter_map.json 格式约束
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无——所有要求均完整实施。Item 3 本地脚本已为正确格式。
+**Issue 关闭**: 是（#154 closed）
+**RFC Status 更新**: implemented
+
+---
+
