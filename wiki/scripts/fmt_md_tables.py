@@ -7,7 +7,7 @@ fmt_md_tables.py — Markdown 表格格式化（CJK 宽字符感知对齐）
 用法：
   python3 wiki/scripts/fmt_md_tables.py file.md          # 原地格式化
   python3 wiki/scripts/fmt_md_tables.py file.md --dry-run # 只预览不写入
-  python3 wiki/scripts/fmt_md_tables.py wiki/public/pages/*.md  # 批量
+  python3 wiki/scripts/fmt_md_tables.py docs/wiki/pages/*.md  # 批量
 """
 
 import argparse

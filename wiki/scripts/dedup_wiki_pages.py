@@ -11,7 +11,7 @@ dedup_wiki_pages.py — Wiki 页面去重工具
 用法：
   python3 wiki/scripts/dedup_wiki_pages.py --groups dup_groups.json
   python3 wiki/scripts/dedup_wiki_pages.py --detect --dry-run
-  python3 wiki/scripts/dedup_wiki_pages.py --pages-dir wiki/public/pages --dry-run
+  python3 wiki/scripts/dedup_wiki_pages.py --pages-dir docs/wiki/pages --dry-run
 """
 
 import argparse

@@ -491,7 +491,7 @@ def main():
           f"失败 {stats['failed']}")
     if not args.dry_run and stats["updated"] > 0:
         print(f"\n运行以下命令重建注册表:")
-        print(f"  python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json --out-lite wiki/public/pages.lite.json")
+        print(f"  python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json --out-lite docs/wiki/pages.lite.json")
         print(f"  python3 wiki/scripts/build_backlinks.py")
 
 

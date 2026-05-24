@@ -8,7 +8,7 @@
 ```yaml
 # local/config/editor.config.md
 PROJECT_ROOT: /home/user/my-wiki
-PAGES_DIR: wiki/public/pages/
+PAGES_DIR: docs/wiki/pages/
 QUALITY_STANDARDS: ref/散文质量强制规范.md
 ```
 

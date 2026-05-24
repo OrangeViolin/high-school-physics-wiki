@@ -27,7 +27,7 @@ cat wiki/logs/chapter_scan_progress.json 2>/dev/null || echo '{"next": 1, "done"
 步骤 2 · 读当前章节页
 ──────────────────────────────────
 CHAPTER_NUM=$(printf "%02d" $NEXT)
-cat wiki/public/pages/第${CHAPTER_NUM}章.md 2>/dev/null || echo "[章节页不存在，将从全文提取]"
+cat docs/wiki/pages/第${CHAPTER_NUM}章.md 2>/dev/null || echo "[章节页不存在，将从全文提取]"
 
 步骤 3 · 用 corpus_search 识别实体
 ──────────────────────────────────
@@ -45,7 +45,7 @@ E. 机构/实验室 — 大学、研究所等
 ──────────────────────────────────
 python3 -c "
 import json
-reg = json.load(open('wiki/public/pages.json'))
+reg = json.load(open('docs/wiki/pages.json'))
 ai = reg.get('alias_index', {})
 for name in ['实体A', '实体B']:
     print(name, '->', ai.get(name, 'MISSING'))

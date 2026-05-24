@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PostToolUse hook: Write/Edit 写入 wiki/public/pages/*.md 时自动补录 revision。
+"""PostToolUse hook: Write/Edit 写入 docs/wiki/pages/*.md 时自动补录 revision。
 
 Claude Code 将 hook 事件 JSON 通过 stdin 传入，格式:
   {"tool_name": "Write", "tool_input": {"file_path": "...", ...}, ...}

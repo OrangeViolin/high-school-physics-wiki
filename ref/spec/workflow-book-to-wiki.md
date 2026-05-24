@@ -121,7 +121,7 @@ PN 分配规则（详见 `ref/spec/pn-operation.md`）：
 
 ```bash
 python3 wiki/scripts/build_chapter_pages.py
-# 为每章生成 wiki/public/pages/第NNN章.md
+# 为每章生成 docs/wiki/pages/第NNN章.md
 ```
 
 章节页是 **只读参考页**，不由 butler 编辑，供语料搜索和 PN 核查使用。
@@ -129,7 +129,7 @@ python3 wiki/scripts/build_chapter_pages.py
 **DoD 1**：
 - `corpus/raw/<书名>.md` 校对完成，无严重错误
 - `wiki/data/sentence_index/` 下每章有 `.jsonl` 文件
-- `wiki/public/pages/第NNN章.md` 已生成
+- `docs/wiki/pages/第NNN章.md` 已生成
 - `python3 wiki/scripts/butler/corpus_search.py "关键词"` 能返回结果
 
 ---
@@ -312,7 +312,7 @@ enrich 产生的散文必须经过 HKP31 处理，**处理后 prose 层 `——`
 # 扫描全库，找破折号密集页和长段（>150字）
 python3 -c "
 import re, pathlib
-for f in pathlib.Path('wiki/public/pages').glob('*.md'):
+for f in pathlib.Path('docs/wiki/pages').glob('*.md'):
     text = f.read_text()
     dashes, longs = 0, 0
     for para in text.split('\n\n'):
@@ -360,7 +360,7 @@ premium 词条需要配图。优先使用书中已有插图（从 corpus/images/
 ### 6.1 GitHub Pages 配置
 
 ```bash
-# 确保 .gitignore 中 site/ 和 wiki/public/pages.json 不被忽略（生成文件选择性提交）
+# 确保 .gitignore 中 site/ 和 docs/wiki/pages.json 不被忽略（生成文件选择性提交）
 # GitHub 仓库设置：Pages → Source = main branch, /docs 或 /(root)
 ```
 
@@ -369,7 +369,7 @@ premium 词条需要配图。优先使用书中已有插图（从 corpus/images/
 ```bash
 /wiki
 # 等价于：
-python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json
+python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json
 bash wiki/scripts/publish.sh
 git add wiki/public
 git commit -m "wiki: 发布 YYYY-MM-DD"
@@ -409,7 +409,7 @@ python3 wiki/scripts/butler/discover_wanted.py
 | 搜索语料 | `python3 wiki/scripts/butler/corpus_search.py "关键词"` |
 | 新建词条 | `python3 wiki/scripts/add_page.py SLUG - --summary "..."` |
 | 编辑词条 | `python3 wiki/scripts/edit_page.py SLUG - --summary "..."` |
-| 构建注册表 | `python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json` |
+| 构建注册表 | `python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json` |
 | 构建反链 | `python3 wiki/scripts/build_backlinks.py` |
 | 计算质量 | `python3 wiki/scripts/compute_quality.py` |
 | 发现断链 | `python3 wiki/scripts/butler/discover_wanted.py` |

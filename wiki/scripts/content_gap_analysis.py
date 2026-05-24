@@ -10,7 +10,7 @@
 
 用法：
   python3 content_gap_analysis.py
-  python3 content_gap_analysis.py --pages-dir wiki/public/pages --registry wiki/public/pages.json
+  python3 content_gap_analysis.py --pages-dir docs/wiki/pages --registry docs/wiki/pages.json
   python3 content_gap_analysis.py --uncovered-csv /tmp/pn_report/pn_uncovered.csv --output /tmp/rescue
 """
 import csv

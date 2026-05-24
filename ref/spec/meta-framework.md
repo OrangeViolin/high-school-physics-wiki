@@ -8,7 +8,7 @@
 
 | 原则 | 说明 |
 |------|------|
-| **内容即文件** | 每个 Wiki 页面是 `wiki/public/pages/` 下的 Markdown 文件，带 YAML frontmatter |
+| **内容即文件** | 每个 Wiki 页面是 `docs/wiki/pages/` 下的 Markdown 文件，带 YAML frontmatter |
 | **零依赖前端** | SPA 纯浏览器运行，插件动态加载 |
 | **Butler 自动化** | AI 驱动的管家持续通过双队列（内容 / 内务）丰富页面 |
 | **原子 Skill 库** | 每个 butler 动作对应 `skills/gene/` 中的一个单职责原子文件 |
@@ -61,7 +61,7 @@ $MEMEX_ROOT/
 
 ### 3.2 页面注册表
 
-`build_registry.py` 扫描 `wiki/public/pages/*.md`，读取 frontmatter，生成：
+`build_registry.py` 扫描 `docs/wiki/pages/*.md`，读取 frontmatter，生成：
 - `pages.json` — 完整注册表（含所有字段）
 - `pages.lite.json` — 轻量版（id / label / type / aliases），用于快速自动补全
 
@@ -69,7 +69,7 @@ $MEMEX_ROOT/
 
 ### 3.3 脚本铁律
 
-**禁止直接用 Write/Edit 工具操作 `wiki/public/pages/*.md`。**
+**禁止直接用 Write/Edit 工具操作 `docs/wiki/pages/*.md`。**
 
 必须使用：
 - `python3 wiki/scripts/add_page.py SLUG - --summary "MESSAGE" << 'EOF' ... EOF` — 创建

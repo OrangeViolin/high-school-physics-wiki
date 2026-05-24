@@ -226,7 +226,7 @@ grep -roh '\[\[[^\]]*\]\]' docs/wiki/pages/ --include="*.md" 2>/dev/null | wc -l
 python3 -c "
 import json
 try:
-    d = json.load(open('wiki/public/backlinks.json'))
+    d = json.load(open('docs/wiki/backlinks.json'))
     covered = len([k for k,v in d.items() if v])
     print(f'backlinks: {covered}/{len(d)} 页被引用，{sum(len(v) for v in d.values())} 条')
 except FileNotFoundError:

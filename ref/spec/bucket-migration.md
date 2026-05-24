@@ -12,7 +12,7 @@
 检查方法：
 
 ```bash
-find wiki/public/pages -maxdepth 1 -name "*.md" | wc -l
+find docs/wiki/pages -maxdepth 1 -name "*.md" | wc -l
 ```
 
 超过阈值后应立即规划迁移，避免 `git status` / `ls` 卡顿累积。
@@ -62,9 +62,9 @@ python3 wiki/scripts/migrate_buckets.py --dry-run --stats
 python3 wiki/scripts/migrate_buckets.py
 
 # 重建注册表
-python3 wiki/scripts/build_registry.py wiki/public/pages \
-  --out wiki/public/pages.json \
-  --out-lite wiki/public/pages.lite.json
+python3 wiki/scripts/build_registry.py docs/wiki/pages \
+  --out docs/wiki/pages.json \
+  --out-lite docs/wiki/pages.lite.json
 ```
 
 ### 4. 五层验证（17 项）

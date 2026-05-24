@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """为每种页面类型生成静态分类索引页。
 
-输出: wiki/public/pages/分类·<slug>.md
+输出: docs/wiki/pages/分类·<slug>.md
 
 用法：
   python3 build_static_categories.py
-  python3 build_static_categories.py --pages-dir wiki/public/pages --registry wiki/public/pages.json
+  python3 build_static_categories.py --pages-dir docs/wiki/pages --registry docs/wiki/pages.json
   python3 build_static_categories.py --type-meta type_config.json
   python3 build_static_categories.py --dry-run
 """

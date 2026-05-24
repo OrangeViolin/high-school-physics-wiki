@@ -26,7 +26,7 @@ description: 从 Wiki 随机抽取 1-3 个页面作为灵感种子，到网上�
 ```bash
 python3 -c "
 import json, random
-pages = json.load(open('wiki/public/pages.json'))['pages']
+pages = json.load(open('docs/wiki/pages.json'))['pages']
 candidates = [p for p,v in pages.items() if not p.startswith('第') or not p.endswith('章')]
 seeds = random.sample(list(candidates), min(3, len(candidates)))
 for s in seeds:
@@ -69,7 +69,7 @@ for s in seeds:
 ```bash
 python3 -c "
 import json
-ai = json.load(open('wiki/public/pages.json'))['alias_index']
+ai = json.load(open('docs/wiki/pages.json'))['alias_index']
 for c in ['话题A', '话题B']:
     print(c, '->', ai.get(c, 'MISSING'))
 "

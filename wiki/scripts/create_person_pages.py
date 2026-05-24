@@ -5,7 +5,7 @@
     python3 wiki/scripts/create_person_pages.py [--dry-run] [--limit N] [--start N]
 
 功能:
-    1. 解析 wiki/public/pages/人名对照.md 获取所有人名
+    1. 解析 docs/wiki/pages/人名对照.md 获取所有人名
     2. 在所有章节页面中搜索每个人物的出现位置（含段落编号）
     3. 批量写入页面文件，最后重建一次注册表（避免逐个重建的性能损耗）
 """

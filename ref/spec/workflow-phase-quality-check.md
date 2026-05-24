@@ -83,7 +83,7 @@ if len(broken) > 20: print(f'  ...（共 {len(broken)} 条，只显示前 20）'
 # B2: 检查 backlinks.json 时效（与 pages/ 最新修改时间比较）
 python3 -c "
 import os, json
-bl_path = 'wiki/public/backlinks.json'
+bl_path = 'docs/wiki/backlinks.json'
 if not os.path.exists(bl_path):
     print('❌ PHQ-B: backlinks.json 不存在，需重建')
 else:
@@ -101,7 +101,7 @@ else:
 python3 -c "
 import json
 try:
-    bl = json.load(open('wiki/public/backlinks.json'))
+    bl = json.load(open('docs/wiki/backlinks.json'))
     d = json.load(open('docs/wiki/pages.json'))
     entries = {k for k,v in d['pages'].items() if v.get('type') not in ('chapter','overview','list')}
     orphans = [s for s in entries if not bl.get(s)]
@@ -308,7 +308,7 @@ if os.path.exists(types_js):
 python3 -c "
 import json, os
 
-recent_path = 'wiki/public/recent.jsonl'
+recent_path = 'docs/wiki/recent.jsonl'
 pages_dir = 'docs/wiki/pages'
 
 if not os.path.exists(recent_path):

@@ -64,7 +64,7 @@ python3 wiki/scripts/butler/corpus_search.py "引用片段关键词" --max 3
 - 旧版有 `## 生平` 节，新版无 → 🔴 **违反 Append-Only**
 
 ```bash
-git diff HEAD~1 wiki/public/pages/SLUG.md | grep '^-## '
+git diff HEAD~1 docs/wiki/pages/SLUG.md | grep '^-## '
 ```
 
 #### 检查 D：别名安全
@@ -78,7 +78,7 @@ git diff HEAD~1 wiki/public/pages/SLUG.md | grep '^-## '
 #### 检查 F：Wikilink 完整性
 
 ```bash
-python3 wiki/scripts/build_registry.py wiki/public/pages --out /dev/null 2>&1 | grep '\[lint\]'
+python3 wiki/scripts/build_registry.py docs/wiki/pages --out /dev/null 2>&1 | grep '\[lint\]'
 ```
 
 若有大量 broken wikilink → 🟡 **链接不完整**

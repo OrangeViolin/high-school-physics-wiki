@@ -4,9 +4,9 @@
 
 扫描 docs/wiki/pages/*.md 的所有 git 提交（时序正序），
 对每个 (commit, page) 对生成一条修订记录，写入：
-  wiki/public/history/<page>.jsonl  (per-page，v2 格式 snap/delta)
-  wiki/public/recent.lite.jsonl     (轻量全局日志，滚动窗口)
-  wiki/public/recent.diff.jsonl     (仅 diff line-hash，滚动窗口)
+  docs/wiki/history/<page>.jsonl  (per-page，v2 格式 snap/delta)
+  docs/wiki/recent.lite.jsonl     (轻量全局日志，滚动窗口)
+  docs/wiki/recent.diff.jsonl     (仅 diff line-hash，滚动窗口)
 
 v2 格式：rev_id 为 base62(sha256[:6])，history 使用 snap/delta 结构，
 recent.diff 使用 line hash 替代原文。

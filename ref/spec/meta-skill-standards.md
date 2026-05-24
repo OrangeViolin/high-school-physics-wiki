@@ -122,7 +122,7 @@ sources: [<project>]          # 可选，来源项目
 直接给出可执行的 shell 命令：
 
 ```bash
-python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json
+python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json
 ```
 
 避免仅写"运行构建脚本"，除非上下文已明确。

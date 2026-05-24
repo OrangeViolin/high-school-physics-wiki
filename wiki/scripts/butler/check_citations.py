@@ -5,7 +5,7 @@ check_citations.py — Butler W6 离线质检：验证 wiki 页面引文可溯�
 验证目标: corpus/人工智能简史3版定.md
 
 用法:
-  python3 wiki/scripts/butler/check_citations.py wiki/public/pages/感知机.md
+  python3 wiki/scripts/butler/check_citations.py docs/wiki/pages/感知机.md
   python3 wiki/scripts/butler/check_citations.py --all
   python3 wiki/scripts/butler/check_citations.py --featured
 """

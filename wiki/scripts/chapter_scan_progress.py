@@ -12,8 +12,8 @@
   python3 chapter_scan_progress.py reset
 
 参数：
-  --pages-dir  页面目录（默认 wiki/public/pages）
-  --registry   pages.json 路径（默认 wiki/public/pages.json）
+  --pages-dir  页面目录（默认 docs/wiki/pages）
+  --registry   pages.json 路径（默认 docs/wiki/pages.json）
   --progress   进度文件路径（默认 wiki/logs/chapter-scan/progress.json）
   --pattern    章节文件名正则（默认自动检测）
 """

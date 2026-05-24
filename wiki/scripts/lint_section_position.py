@@ -10,7 +10,7 @@ lint_section_position.py — 古籍分节位置检测
   则判定为分节位置错误。
 
 数据依赖:
-  reads: wiki/public/pages/ 下的章节页面文件 (*.md)
+  reads: docs/wiki/pages/ 下的章节页面文件 (*.md)
 
 用法:
     python3 wiki/scripts/lint_section_position.py          # 全库检测

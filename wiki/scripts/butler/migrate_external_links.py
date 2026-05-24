@@ -9,8 +9,8 @@ migrate_external_links.py — 外部链接批量迁移为 wikilink
   - 从 HTML 静态网站迁移到 wiki 后的链接格式转换
 
 数据依赖:
-  reads: wiki/public/pages/ 下的页面文件
-  reads: wiki/public/pages.json 或 wiki/alias_index.json（别名 → canonical slug 映射）
+  reads: docs/wiki/pages/ 下的页面文件
+  reads: docs/wiki/pages.json 或 wiki/alias_index.json（别名 → canonical slug 映射）
   writes: （--dry-run 只输出计划）；--apply 模式下直接修改文件
 
 用法:

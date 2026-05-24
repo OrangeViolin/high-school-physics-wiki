@@ -5,8 +5,8 @@ ai-history 类型体系：
   person / system / concept / theory / event / organization / era / overview / list / chapter
 
 用法:
-    python3 wiki/scripts/scan_missing_type.py wiki/public/pages
-    python3 wiki/scripts/scan_missing_type.py wiki/public/pages --out wiki/logs/butler/missing_type_report.json
+    python3 wiki/scripts/scan_missing_type.py docs/wiki/pages
+    python3 wiki/scripts/scan_missing_type.py docs/wiki/pages --out wiki/logs/butler/missing_type_report.json
 """
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def infer_type(front: dict, pid: str) -> str | None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pages_root", help="wiki/public/pages 目录路径")
+    ap.add_argument("pages_root", help="docs/wiki/pages 目录路径")
     ap.add_argument("--out", default="logs/butler/missing_type_report.json",
                     help="报告输出路径")
     args = ap.parse_args()

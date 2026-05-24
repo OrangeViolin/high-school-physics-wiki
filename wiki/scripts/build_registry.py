@@ -3,7 +3,7 @@
 构建 pages.json 注册表（给浏览器端 wikilink 解析用）。
 
 用法:
-    python3 wiki/scripts/build_registry.py wiki/public/pages --out wiki/public/pages.json
+    python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@
 ```yaml
 # local/config/chapter-scan.config.md
 PROJECT_ROOT: /home/user/my-wiki
-CHAPTER_PAGES_DIR: wiki/public/pages/
+CHAPTER_PAGES_DIR: docs/wiki/pages/
 ```
 
 ## 模板字段说明

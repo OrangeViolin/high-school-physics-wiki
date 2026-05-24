@@ -10,7 +10,7 @@ cleanup_orphan_files.py — 孤立文件清理
 用法：
   python3 wiki/scripts/cleanup_orphan_files.py --dry-run
   python3 wiki/scripts/cleanup_orphan_files.py --delete --rename
-  python3 wiki/scripts/cleanup_orphan_files.py --pages-dir wiki/public/pages --registry wiki/public/pages.json
+  python3 wiki/scripts/cleanup_orphan_files.py --pages-dir docs/wiki/pages --registry docs/wiki/pages.json
 """
 
 import argparse

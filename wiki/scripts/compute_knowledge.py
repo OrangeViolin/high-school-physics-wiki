@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 计算人工智能简史 Wiki 知识量快照，写入：
-  wiki/public/data/knowledge_latest.json    — 最新快照（覆盖写）
-  wiki/public/data/knowledge_timeline.jsonl — 历史时间线（追加写，去重）
+  docs/wiki/data/knowledge_latest.json    — 最新快照（覆盖写）
+  docs/wiki/data/knowledge_timeline.jsonl — 历史时间线（追加写，去重）
 
 K 值 = 所有实体页（非 chapter）quality_score 之和，反映知识深度与覆盖广度。
 link_hit_rate = [[wikilink]] 解析命中率（0~1）。

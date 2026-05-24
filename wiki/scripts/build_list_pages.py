@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate thematic list pages using ::: query blocks.
-Output: wiki/public/pages/列表·<name>.md
+Output: docs/wiki/pages/列表·<name>.md
 
 ::: query fence syntax:
   ::: query

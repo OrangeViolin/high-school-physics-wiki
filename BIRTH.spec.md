@@ -1345,7 +1345,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 
 **目标**：在首次 `/butler` 启动之前，建立 butler 运行所需的全部文件骨架，确保 Step 1 读状态时不因缺文件而报错。
 
-> **自动创建（无需手动）**：`logs/butler/`、`round_counter.txt`、`actions.jsonl`、`wiki/public/pages.lite.json` 均由脚本首次调用时自动生成。
+> **自动创建（无需手动）**：`logs/butler/`、`round_counter.txt`、`actions.jsonl`、`docs/wiki/pages.lite.json` 均由脚本首次调用时自动生成。
 >
 > **必须手动创建**：`local/config/butler.json`、`logs/butler/queue.md`、`logs/butler/housekeeping_queue.md`、`logs/butler/quality_rules.md`、`local/butler/chapter-map.md`，以及 `local/config.md` 中的 `CORPUS_PATH` 字段。
 
@@ -1804,7 +1804,7 @@ Ada
 
 ```bash
 python3 wiki/scripts/build_backlinks.py --stats
-git add wiki/public/backlinks.json
+git add docs/wiki/backlinks.json
 ```
 
 - [ ] 输出"覆盖 N 个被引用页，共 M 条反向链接"，N、M 均大于零

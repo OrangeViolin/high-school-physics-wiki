@@ -11,7 +11,7 @@
 
 规则:
     - 若页面已存在则退出（用 edit_page.py）
-    - 写入 wiki/public/pages/<slug>.md
+    - 写入 docs/wiki/pages/<slug>.md
     - 自动调用 record_revision.py 记录初版修订
 """
 from __future__ import annotations

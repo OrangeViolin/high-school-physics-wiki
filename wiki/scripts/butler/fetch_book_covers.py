@@ -6,8 +6,8 @@ fetch_book_covers.py — 书封图片获取注入
 注入 type=reference 词条的 image 字段。
 
 数据依赖:
-  reads: wiki/public/pages.json（词条索引）
-  reads: wiki/public/pages/ 下的页面文件（提取 ISBN）
+  reads: docs/wiki/pages.json（词条索引）
+  reads: docs/wiki/pages/ 下的页面文件（提取 ISBN）
   writes: 修改页面的 frontmatter image 字段（--apply 模式）
   network: 调用 Open Library / Google Books API
 
@@ -227,7 +227,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="预览（不修改文件）")
     ap.add_argument("--apply", action="store_true", help="执行注入")
     ap.add_argument("--pages-json", type=str, default=str(DEFAULT_PAGES_JSON),
-                    help="pages.json 路径（默认 wiki/public/pages.json）")
+                    help="pages.json 路径（默认 docs/wiki/pages.json）")
     ap.add_argument("--json", action="store_true", help="JSON 格式输出报告")
     args = ap.parse_args()
 

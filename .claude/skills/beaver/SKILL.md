@@ -91,7 +91,7 @@ wiki/logs/beaver/<source-slug>/
 
 ```python
 import json
-d = json.load(open('wiki/public/pages.json', encoding='utf-8'))
+d = json.load(open('docs/wiki/pages.json', encoding='utf-8'))
 pages, ai = d['pages'], d.get('alias_index', {})
 
 def check_page(candidate):
@@ -141,7 +141,7 @@ python3 wiki/scripts/edit_page.py <SLUG> - --summary "<一句话说明>" --autho
 EOF
 ```
 
-每页写入后：`git add wiki/public/pages/<SLUG>.md`
+每页写入后：`git add docs/wiki/pages/<SLUG>.md`
 
 ---
 

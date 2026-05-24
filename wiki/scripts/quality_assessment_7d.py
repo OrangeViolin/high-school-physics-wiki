@@ -16,7 +16,7 @@
 
 用法:
   python3 quality_assessment_7d.py
-  python3 quality_assessment_7d.py --pages-dir wiki/public/pages --registry wiki/public/pages.json
+  python3 quality_assessment_7d.py --pages-dir docs/wiki/pages --registry docs/wiki/pages.json
   python3 quality_assessment_7d.py --output-dir /tmp/qc
 """
 import os

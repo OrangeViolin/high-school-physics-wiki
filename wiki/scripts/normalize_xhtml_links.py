@@ -6,7 +6,7 @@ normalize_xhtml_links.py — epub 跨章节 xhtml 链接 → wiki 内链
 只转换 anchor 以 -00.xhtml 结尾的章节/附录根页面链接，节/图/页码 anchor 保持不变。
 
 数据依赖:
-  reads: wiki/public/pages/ 下的章节页面文件
+  reads: docs/wiki/pages/ 下的章节页面文件
   writes: 直接修改文件（--apply 模式）
 
 用法:

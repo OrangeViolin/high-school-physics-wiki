@@ -57,7 +57,7 @@ ln -s /home/baojie/memex/.claude/skills/evolve \
 - 每轮结束时将反思追加到 CHANGELOG.md
 - 禁止捏造内容
 
-**依赖：** `wiki/scripts/add_page.py`、`wiki/scripts/edit_page.py`、`wiki/public/pages.json`
+**依赖：** `wiki/scripts/add_page.py`、`wiki/scripts/edit_page.py`、`docs/wiki/pages.json`
 
 ---
 
@@ -116,7 +116,7 @@ ln -s /home/baojie/memex/.claude/skills/evolve \
 - 只写队列不建页（建页由 /butler 执行）
 - 进度文件：`wiki/logs/chapter_scan_progress.json`
 
-**依赖：** `wiki/public/pages.json`、`wiki/scripts/butler/corpus_search.py`
+**依赖：** `docs/wiki/pages.json`、`wiki/scripts/butler/corpus_search.py`
 
 ---
 
@@ -333,7 +333,7 @@ BIRTH Phase 10 完成后调用，按 `GROW.spec.md` 推进。
 - corpus 命中门槛：≥3 次 → 完整页面，1-2 次 → stub，0 次 → 不建页
 - 候选话题须经 `corpus_search.py` 验证 + 对照 `pages.json` 查缺失
 
-**依赖：** `wiki/public/pages.json`、`corpus_search.py`、WebSearch/WebFetch
+**依赖：** `docs/wiki/pages.json`、`corpus_search.py`、WebSearch/WebFetch
 
 ---
 

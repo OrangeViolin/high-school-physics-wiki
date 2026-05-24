@@ -8,7 +8,7 @@ create_missing_redirects.py — 为缺失页面创建 redirect 文件
 用法：
   python3 wiki/scripts/create_missing_redirects.py redirects.json
   python3 wiki/scripts/create_missing_redirects.py --map "汉武帝:刘彻" "吕太后:吕后"
-  python3 wiki/scripts/create_missing_redirects.py --pages-dir wiki/public/pages
+  python3 wiki/scripts/create_missing_redirects.py --pages-dir docs/wiki/pages
 """
 
 import argparse

@@ -7,7 +7,7 @@ Original: ai-history / build_chapter_pages.py
 """
 # TODO: adapt for your project
 # - Define CHAPTERS mapping (chapter number → title)
-# - Set PAGES_DIR to your wiki/public/pages/ path
+# - Set PAGES_DIR to your docs/wiki/pages/ path
 # - Customize frontmatter fields for your entity types
 #
 # ⚠️ chapter_map.json 生成规则（RFC-investor-0016）：

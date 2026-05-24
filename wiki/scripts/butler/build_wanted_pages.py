@@ -3,7 +3,7 @@
 build_wanted_pages.py — 扫描所有 wiki 页面的 wikilinks，找出"被链接但尚未创建"的页面。
 
 输出：
-  wiki/public/data/wanted_pages.json   机器可读，供前端或 butler 使用
+  docs/wiki/data/wanted_pages.json   机器可读，供前端或 butler 使用
   （可选）覆写 WantedPages.md 的数据区块
 
 用法：

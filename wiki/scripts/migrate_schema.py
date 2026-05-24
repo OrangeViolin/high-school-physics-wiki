@@ -12,7 +12,7 @@ migrate_schema.py — Schema 版本迁移工具
   - 置信度（HIGH / MED / LOW）
 
 数据依赖:
-  reads: wiki/public/pages/ 下的页面文件 (*.md)
+  reads: docs/wiki/pages/ 下的页面文件 (*.md)
   writes: （dry-run 模式只写 stdout）; --apply 模式下直接修改文件
 
 用法:

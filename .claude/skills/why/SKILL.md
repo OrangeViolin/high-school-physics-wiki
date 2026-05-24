@@ -69,7 +69,7 @@ find . -name "renderer.js" -not -path "*/node_modules/*" | head -5
 find . -name "plugins.json" -not -path "*/node_modules/*" | head -5
 
 # 确认 wiki 类型
-ls wiki/public/pages/ 2>/dev/null || ls site/wiki/pages/ 2>/dev/null || echo "未找到页面目录"
+ls docs/wiki/pages/ 2>/dev/null || ls site/wiki/pages/ 2>/dev/null || echo "未找到页面目录"
 ```
 
 ---
@@ -123,7 +123,7 @@ node --check "$(find . -name 'renderer.js' -not -path '*/node_modules/*' | head 
 
 ```bash
 # 检查 PN 是否写进了标题行（通用：检查各种 PN 格式）
-grep -rn "^#.*（[0-9P][0-9][0-9]-[0-9]" wiki/public/pages/ 2>/dev/null || \
+grep -rn "^#.*（[0-9P][0-9][0-9]-[0-9]" docs/wiki/pages/ 2>/dev/null || \
 grep -rn "^#.*（[0-9P][0-9][0-9]-[0-9]" site/wiki/pages/ 2>/dev/null
 ```
 
@@ -148,7 +148,7 @@ grep -n "regex\|RegExp\|\\\d{3}" "$(find . -name 'pn-citation' -type d | head -1
 
 ```bash
 # 检查 PN 行前是否有空行（以 honglou 格式为例，按项目调整正则）
-grep -n "^\[" wiki/public/pages/PAGE.md | head -20
+grep -n "^\[" docs/wiki/pages/PAGE.md | head -20
 ```
 
 **修复**：在所有标注行前补空行。
@@ -173,7 +173,7 @@ grep -n "^\[" wiki/public/pages/PAGE.md | head -20
 
 ```bash
 # 检查页面是否同时存在多种数据来源
-grep -l "query\|手工" wiki/public/pages/year-*.md 2>/dev/null | head -5
+grep -l "query\|手工" docs/wiki/pages/year-*.md 2>/dev/null | head -5
 ```
 
 **修复**：只保留一种数据来源（优先动态 query 块）；删除冗余层。
@@ -184,7 +184,7 @@ grep -l "query\|手工" wiki/public/pages/year-*.md 2>/dev/null | head -5
 
 ```bash
 # 检查页面结构（以 H2/H3 为骨架）
-grep -n "^#" wiki/public/pages/PAGE.md
+grep -n "^#" docs/wiki/pages/PAGE.md
 ```
 
 **修复**：对照项目模板（`local/template/`）确认正确顺序。
@@ -201,7 +201,7 @@ grep -n "^#" wiki/public/pages/PAGE.md
 
 ```bash
 # 检查页面是否有引文
-grep -c "^>" wiki/public/pages/PAGE.md
+grep -c "^>" docs/wiki/pages/PAGE.md
 # 在 sentence_index 中搜索相关内容（路径按项目调整）
 grep -r "关键词" wiki/data/sentence_index/ 2>/dev/null | head -5
 ```
@@ -214,7 +214,7 @@ grep -r "关键词" wiki/data/sentence_index/ 2>/dev/null | head -5
 
 ```bash
 # 检查页面是否有 PN
-grep -c "（[0-9P][0-9][0-9]-[0-9]" wiki/public/pages/PAGE.md 2>/dev/null || echo "0"
+grep -c "（[0-9P][0-9][0-9]-[0-9]" docs/wiki/pages/PAGE.md 2>/dev/null || echo "0"
 ```
 
 **修复**：
@@ -226,7 +226,7 @@ grep -c "（[0-9P][0-9][0-9]-[0-9]" wiki/public/pages/PAGE.md 2>/dev/null || ech
 
 ```bash
 # 检查 frontmatter 完整性
-head -20 wiki/public/pages/PAGE.md
+head -20 docs/wiki/pages/PAGE.md
 ```
 
 **修复**：对照项目 CLAUDE.md 中定义的 frontmatter 字段补全。

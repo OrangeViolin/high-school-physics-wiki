@@ -8,7 +8,7 @@
 
 用法：
   python3 pn_coverage_mapping.py
-  python3 pn_coverage_mapping.py --pages-dir wiki/public/pages --registry wiki/public/pages.json
+  python3 pn_coverage_mapping.py --pages-dir docs/wiki/pages --registry docs/wiki/pages.json
   python3 pn_coverage_mapping.py --output-dir /tmp/pn-report
 
 ⚠️ 弃用说明：本脚本使用遗留三段 PN 格式 (VOL-PAGE-PARA)，与 data-pn.md
