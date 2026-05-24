@@ -1,6 +1,6 @@
 ---
 name: comply
-description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行N1–N7结构检查+C1–C9内容检查（共16项）。只报告，不修改文件。当用户说 /comply <文件路径> 时触发。
+description: 对任意项目文件（gene、spec、skill、script、wiki页面等）执行三类语义检查：过时错误（不再符合项目现状）、逻辑错误（文件内部自相矛盾）、违宪违法（违反CONSTITUTION.md或LAW.md）。wiki页面额外执行N1–N7结构检查+C1–C9内容检查（共16项）。默认只报告，不修改文件；指定 --fix 时自动修复可修复的机械性问题。当用户说 /comply <文件路径> 时触发。
 ---
 
 # /comply — 项目文件合规检查
@@ -12,11 +12,12 @@ description: 对任意项目文件（gene、spec、skill、script、wiki页面�
 /comply ref/spec/workflow-pdf-to-md.md
 /comply wiki/scripts/build_chapter_pages.py
 /comply docs/wiki/pages/turing.md
+/comply docs/wiki/pages/turing.md --fix   # 检查并自动修复
 ```
 
 ## 概述
 
-对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查，**只报告，不修改文件**。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C9 格式检查。
+对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查。**默认只报告，不修改文件**；指定 `--fix` 时自动修复可修复的机械性问题。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C9 格式检查。
 
 | 检查层 | 适用对象 | 对应基因 |
 |--------|---------|---------|
@@ -119,6 +120,27 @@ for i, line in enumerate(lines):
 print('\n'.join(issues) if issues else 'OK')
 ```
 
+### C5 Fix（仅 --fix 模式）
+
+当指定 `--fix` 时，在缺少空行的 `:::` 块前插入空行：
+
+```python
+import re, sys, pathlib
+path = sys.argv[1]
+lines = pathlib.Path(path).read_text().splitlines()
+new, fixed = [], 0
+for i, line in enumerate(lines):
+    if i > 0 and re.match(r'^:::', line.strip()) and lines[i-1].strip() != '':
+        new.append('')
+        fixed += 1
+    new.append(line)
+if fixed:
+    pathlib.Path(path).write_text('\n'.join(new) + '\n')
+    print(f'Fixed: {fixed} ::: 块前补空行')
+else:
+    print('OK')
+```
+
 ### C6 引文格式（CONSTITUTION §十二）
 
 ```python
@@ -166,6 +188,88 @@ grep -n "\[\[.*\.\.\.\]\]\|\[\[.*…\]\]" <文件路径> | sed 's/^/  - /' || ec
 grep -n "^:::[a-zA-Z]" <文件路径> | sed 's/^/  - /' || echo "OK"
 ```
 
+### C9 Fix（仅 --fix 模式）
+
+当指定 `--fix` 时，在 `:::` 与类型名之间插入空格：
+
+```python
+import re, sys, pathlib
+path = sys.argv[1]
+txt = pathlib.Path(path).read_text()
+new_txt, n = re.subn(r'(^:::[a-zA-Z])', lambda m: m.group(0)[:3] + ' ' + m.group(0)[3:], txt, flags=re.M)
+if n:
+    pathlib.Path(path).write_text(new_txt)
+    print(f'Fixed: {n} ::: 块补空格')
+else:
+    print('OK')
+```
+
+## 全量自动修复（仅 --fix 模式）
+
+指定 `--fix` 时，除 C5（空行补全）和 C9（空格补全）外，还自动修复以下机械性问题：
+
+### D3 Fix：命名规约（CONSTITUTION §17.1）
+
+将中文文本中禁止使用的"但丁"、"但尔"替换为"管家"：
+
+```python
+import re, sys, pathlib
+path = sys.argv[1]
+txt = pathlib.Path(path).read_text()
+new_txt, n1 = re.subn('但丁', '管家', txt)
+new_txt, n2 = re.subn('但尔', '管家', new_txt)
+n = n1 + n2
+if n:
+    pathlib.Path(path).write_text(new_txt)
+    print(f'Fixed: {n} 处禁用用名替换为"管家"')
+else:
+    print('OK')
+```
+
+### S1 Fix：过时路径（CHK5 S1）
+
+将已弃用的 `wiki/public` 替换为 `docs/wiki/`：
+
+```python
+import re, sys, pathlib
+path = sys.argv[1]
+txt = pathlib.Path(path).read_text()
+if re.search(r'wiki/public', txt):
+    txt = txt.replace('wiki/public', 'docs/wiki/')
+    pathlib.Path(path).write_text(txt)
+    print('Fixed: wiki/public → docs/wiki/')
+else:
+    print('OK')
+```
+
+### S3 Fix：过时引用替换（CHK5 S3）
+
+按已知映射表替换已废弃的引用：
+
+```python
+import re, sys, pathlib
+path = sys.argv[1]
+txt = pathlib.Path(path).read_text()
+mapping = [
+    (r'\bln2pn\.py\b', 'corpus_search.py'),
+    (r'\bD1\s+discover\b', 'SCN1-discover'),
+    (r'\bhousekeeping_queue\.md\b', 'queue.md'),
+]
+new_txt, n = txt, 0
+for pat, repl in mapping:
+    new_txt, cnt = re.subn(pat, repl, new_txt)
+    n += cnt
+if n:
+    pathlib.Path(path).write_text(new_txt)
+    print(f'Fixed: {n} 处过时引用替换')
+else:
+    print('OK')
+```
+
+### S5 Fix（同 C9 Fix）
+
+与 C9 一致——`:::` 与类型名之间补空格。参见上方 C9 Fix 节。
+
 ---
 
 ## 汇总输出格式
@@ -206,10 +310,40 @@ comply: <文件路径>
 > - 对 wiki 页面，若文件中**不含任何 `::: image` 块**，则完全省略 IMG11 节（不标注"跳过"）。
 > - IMG11 的 C5（孤立图）/C6（epub 覆盖缺口）为全 wiki 级检查，不在单文件 comply 中执行。
 
+### --fix 模式输出
+
+指定 `--fix` 时，在常规检查结果后追加修复报告：
+
+```
+=== 自动修复 ===
+✓ C5 语义块空行   Fixed: 2 处补空行
+✓ C9 语义块空格   Fixed: 1 处补空格
+✓ D3 命名规约     Fixed: 1 处「但丁」→「管家」
+✓ S1 过时路径     OK
+✓ S3 过时引用     OK
+总计：修复 3 项，无需修复 2 项
+```
+
+可修复项完整列表：
+
+| 检查 | 来源 | 修复内容 | 状态 |
+|------|------|---------|------|
+| C5 | CHK6 | `:::` 块前插入空行 | 修复 / OK |
+| C9 | CHK6 | `:::` 与类型名间补空格 | 修复 / OK |
+| D3 | CHK5 | 禁用名「但丁/但尔」→「管家」 | 修复 / OK |
+| S1 | CHK5 | `wiki/public` → `docs/wiki/` | 修复 / OK |
+| S3 | CHK5 | 过时引用按映射表替换 | 修复 / OK |
+
 ---
 
 ## 禁止事项
 
-- 禁止修改被检查的文件
+- **默认模式**下禁止修改被检查的文件
+- **--fix 模式**下仅允许对以下机械性问题执行自动修复，禁止语义性修改：
+  - C5：`:::` 块前补空行
+  - C9：`:::` 与类型名间补空格
+  - D3：禁用名「但丁/但尔」→「管家」
+  - S1：`wiki/public` → `docs/wiki/`
+  - S3：过时引用按已知映射表替换
 - 禁止 git commit
 - 检查结果是建议，修复由调用方决定
