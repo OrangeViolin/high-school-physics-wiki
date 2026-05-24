@@ -6,8 +6,7 @@ scope: all-wikis
 applicable: true
 sources: [wiki]
 tags: [image, caption, qa]
-born: 2026-05-24
----
+born: 2026-05-24---
 
 # IMG11: 插图 caption 完整性检查
 

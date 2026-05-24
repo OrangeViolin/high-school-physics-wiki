@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # KLG5: 表格数据反思迭代提取
 

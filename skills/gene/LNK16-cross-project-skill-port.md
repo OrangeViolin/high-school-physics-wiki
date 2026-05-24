@@ -1,5 +1,6 @@
 ---
 id: LNK16-cross-project-skill-port
+group: LNK
 wu: 20
 diff_limit: 每轮≤5个技能文件移植
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 origin: three-body→ai-history 技能迁移实践；发现不同项目的"local/"覆盖机制可以解决项目差异，但迁移时需要校验字段名/路径/命令是否适配；2026-04 实践
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # LNK16 cross-project-skill-port — 跨项目技能移植
 

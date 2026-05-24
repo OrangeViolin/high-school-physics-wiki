@@ -1,5 +1,6 @@
 ---
 id: MEA4-knowledge-k-metric
+group: MEA
 wu: 5
 diff_limit: 每次计算当前快照
 sources: [ai-history, general]
@@ -7,8 +8,7 @@ applicable: true
 origin: ai-history wiki K值（知识量）= 总词条数×平均质量得分×词条深度系数，用于跨版本比较wiki成熟度；2026-05 实践
 scope: general
 tags: [discover, scan, quality]
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # MEA4 knowledge-k-metric — Wiki 知识量 K 值快照计算
 

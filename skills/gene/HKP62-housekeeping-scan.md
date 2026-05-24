@@ -1,5 +1,6 @@
 ---
 id: HKP62-housekeeping-scan
+group: HKP
 wu: 60
 diff_limit: 只写 queue.md
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P3（每11轮）
 scope: general
 tags: [detect, audit, quality, scan]
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # HKP62 housekeeping-scan — 全库健康扫描
 

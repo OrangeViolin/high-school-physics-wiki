@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # PRJ2: Git版本管理规范
 

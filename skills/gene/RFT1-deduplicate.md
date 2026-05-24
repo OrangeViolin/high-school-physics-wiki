@@ -1,5 +1,6 @@
 ---
 id: RFT1-deduplicate
+group: RFT
 wu: 50
 diff_limit: 合并后页面行数不定
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P1
 scope: general
 tags: [evolve, fix, entity, batch]
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # RFT1 deduplicate — 去重合并
 

@@ -1,5 +1,6 @@
 ---
 id: QLT7-list-page-gap
+group: QLT
 wu: 20
 diff_limit: 每轮≤5个列表页审计
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 origin: three-body 发现 type=list 页面中收录成员与实际已存在词条不同步（词条新建后未更新列表页）；2026-04 实践
 tags: [detect, audit, quality]
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # QLT7 list-page-gap — 列表页成员缺口检测
 

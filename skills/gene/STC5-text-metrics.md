@@ -6,8 +6,7 @@ scope: classical-chinese
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # STC5: 文本统计指标
 

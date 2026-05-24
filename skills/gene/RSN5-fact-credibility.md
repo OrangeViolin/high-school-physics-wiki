@@ -6,8 +6,7 @@ scope: classical-chinese
 applicable: true
 sources: [shiji-kb]
 tags: [detect, audit, content, hallucination]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # RSN5: 事实可信度评估
 

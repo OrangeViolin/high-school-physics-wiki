@@ -1,5 +1,6 @@
 ---
 id: FLD2-reclassify
+group: FLD
 wu: 5
 diff_limit: 1行
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: []
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # FLD2 reclassify — 修正类型
 

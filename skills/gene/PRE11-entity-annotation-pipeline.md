@@ -1,5 +1,6 @@
 ---
 id: PRE11-entity-annotation-pipeline
+group: PRE
 wu: 200
 diff_limit: 每次≤1章
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 scope: classical-chinese
 origin: shiji-kb docs/skills/SKILL_03_实体构建.md + SKILL_03a_实体标注.md，2026-05（18类Token标注五阶段流水线）
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # PRE2 entity-annotation-pipeline — 实体标注五阶段流水线
 

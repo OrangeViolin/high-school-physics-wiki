@@ -1,5 +1,6 @@
 ---
 id: FLD1-update-description
+group: FLD
 wu: 5
 diff_limit: 1行
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 priority: H-P2
 tags: [fix, frontmatter, content]
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # FLD1 update-description — 填写 description
 

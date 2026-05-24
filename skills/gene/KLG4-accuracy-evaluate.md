@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: [detect, audit, quality, sample, hallucination]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # KLG4: 正确性评估
 

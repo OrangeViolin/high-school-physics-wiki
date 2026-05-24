@@ -1,5 +1,6 @@
 ---
 id: FLD3-add-tags
+group: FLD
 wu: 5
 diff_limit: 1行
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: []
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # FLD3 add-tags — 补标签
 

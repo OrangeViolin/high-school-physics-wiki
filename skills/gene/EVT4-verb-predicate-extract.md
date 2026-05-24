@@ -6,8 +6,7 @@ scope: classical-chinese
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # EVT4: 动词标注/谓词提取
 

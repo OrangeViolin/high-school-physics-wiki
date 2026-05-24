@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [aima]
 tags: []
-born: 2026-05-17
----
+born: 2026-05-17---
 
 # PRJ8: 安全更新本地法律（LAW.md）
 

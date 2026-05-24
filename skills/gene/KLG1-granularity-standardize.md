@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # KLG1: 知识颗粒度标准化
 

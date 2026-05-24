@@ -7,8 +7,7 @@ applicable: true
 sources: [ggs]
 tags: [deployment, verification, phase4]
 born: 2026-05-24
-rfc: RFC-ggs-0007
----
+rfc: RFC-ggs-0007---
 
 # CHK13: 部署验证
 

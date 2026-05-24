@@ -1,13 +1,13 @@
 ---
 id: FLD4-books-field
+group: FLD
 wu: 5
 diff_limit: 1行
 sources: [three-body]
 scope: literary-fiction
 applicable: true
 tags: []
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # FLD4 books-field — 补出场书册字段
 

@@ -1,5 +1,6 @@
 ---
 id: QLT1-quality-audit
+group: QLT
 wu: 100
 diff_limit: 0行（只产出报告）
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 priority: H-P3（每11轮）
 tags: [detect, audit, quality, sample]
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # QLT1 quality-audit — 随机质量抽查
 

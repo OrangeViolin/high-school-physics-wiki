@@ -1,5 +1,6 @@
 ---
 id: RFT2-restructure-sections
+group: RFT
 wu: 40
 diff_limit: 全页重写（结构例外）
 sources: [honglou]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: [evolve, fix, content]
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # RFT2 restructure-sections — 章节重组
 

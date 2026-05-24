@@ -1,5 +1,6 @@
 ---
 id: LNK12-wikilink-integrity
+group: LNK
 wu: 30
 diff_limit: 自动修复
 priority: H-P2
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: [detect, fix, wikilink]
-born: 2026-05-11
----
+born: 2026-05-11---
 
 # LNK12 wikilink-integrity — 单词内部 wikilink 检测与修复
 

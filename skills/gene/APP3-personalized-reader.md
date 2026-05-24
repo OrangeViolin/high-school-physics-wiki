@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # APP3: 个性化阅读配置
 

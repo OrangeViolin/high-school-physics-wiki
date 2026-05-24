@@ -1,5 +1,6 @@
 ---
 id: QLT4-stub-triage
+group: QLT
 wu: 30
 diff_limit: 只写 queue.md / queue.md
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P3（每37轮偏移）
 scope: general
 tags: [detect, audit, quality]
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # QLT4 stub-triage — 存根优先级排序
 

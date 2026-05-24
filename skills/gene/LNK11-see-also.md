@@ -1,5 +1,6 @@
 ---
 id: LNK11-see-also
+group: LNK
 wu: 5
 diff_limit: 5行
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 priority: H-P2
 tags: []
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # LNK11 see-also — 详细参见增补
 

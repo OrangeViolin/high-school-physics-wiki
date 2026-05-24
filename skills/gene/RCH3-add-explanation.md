@@ -1,13 +1,13 @@
 ---
 id: RCH3-add-explanation
+group: RCH
 wu: 40
 diff_limit: 30行
 sources: [ai-history, external]
 applicable: true
 scope: general
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # RCH3 add-explanation — 新增通俗解释节
 

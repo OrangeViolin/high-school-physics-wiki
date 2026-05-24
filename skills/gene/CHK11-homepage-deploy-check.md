@@ -7,8 +7,7 @@ applicable: true
 sources: [memex]
 tags: [verification, deployment, homepage]
 born: 2026-05-22
-rfc: RFC-aima-0074
----
+rfc: RFC-aima-0074---
 
 # CHK11: 首页/部署可访问性标准化核验
 

@@ -1,5 +1,6 @@
 ---
 id: LNK13-wikilink-bonding
+group: LNK
 wu: 30
 diff_limit: 每轮≤80处
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（发现59处词边界切割错误的经验）
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # LNK13 wikilink-bonding — Wikilink 词边界审计修复
 

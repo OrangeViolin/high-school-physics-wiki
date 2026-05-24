@@ -6,8 +6,7 @@ scope: all-wikis
 applicable: true
 sources: [corpus]
 tags: [corpus, qa, format, pre]
-born: 2026-05-23
----
+born: 2026-05-23---
 
 # PRE21: 语料终稿格式质检
 

@@ -1,5 +1,6 @@
 ---
 id: LNK19-backlinks-rebuild
+group: LNK
 wu: 10
 diff_limit: 1文件（backlinks.json）
 priority: H-P2
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 sources: []
 tags: []
-born: 2026-05-19
----
+born: 2026-05-19---
 
 # LNK19 backlinks-rebuild — 重建反向链接索引
 

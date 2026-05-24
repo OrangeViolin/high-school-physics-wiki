@@ -6,8 +6,7 @@ scope: classical-chinese
 applicable: true
 sources: [shiji-kb]
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # REL2: 实体关系构建
 

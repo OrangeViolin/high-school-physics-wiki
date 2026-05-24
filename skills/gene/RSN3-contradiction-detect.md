@@ -6,8 +6,7 @@ scope: classical-chinese
 applicable: true
 sources: [shiji-kb]
 tags: [detect, audit, content, hallucination]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # RSN3: 矛盾/反常检测
 

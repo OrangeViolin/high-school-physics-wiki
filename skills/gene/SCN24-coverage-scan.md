@@ -1,5 +1,6 @@
 ---
 id: SCN24-coverage-scan
+group: SCN
 wu: 200
 diff_limit: 只写 queue.md
 sources: [three-body]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P3（每37轮）
 scope: general
 tags: [discover, scan, coverage]
-born: 2026-05-17
----
+born: 2026-05-17---
 
 # SCN24 coverage-scan — 语料覆盖扫描
 

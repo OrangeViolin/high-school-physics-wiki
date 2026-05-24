@@ -1,13 +1,13 @@
 ---
 id: FIX6-fix-emdash
+group: FIX
 deprecated: true
 superseded_by: HKP31-fix-dash-density
 wu: 0
 scope: general
 applicable: true
 tags: [deprecated]
-born: 2026-05-11
----
+born: 2026-05-11---
 
 # FIX6 fix-emdash — 已废弃
 

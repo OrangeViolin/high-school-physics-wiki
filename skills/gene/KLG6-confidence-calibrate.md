@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: [detect, quality, hallucination]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # KLG6: 置信度函数标定
 

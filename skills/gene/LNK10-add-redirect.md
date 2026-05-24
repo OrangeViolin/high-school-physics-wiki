@@ -1,5 +1,6 @@
 ---
 id: LNK10-add-redirect
+group: LNK
 wu: 5
 diff_limit: 新文件1行
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P2
 scope: general
 tags: []
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # LNK10 add-redirect — 建重定向页
 

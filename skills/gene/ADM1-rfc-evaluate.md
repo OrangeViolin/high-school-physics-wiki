@@ -6,8 +6,7 @@ scope: memex-admin
 applicable: true
 sources: [memex]
 tags: []
-born: 2026-05-15
----
+born: 2026-05-15---
 
 # ADM1: RFC 评审
 

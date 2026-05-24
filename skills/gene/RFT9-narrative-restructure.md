@@ -1,5 +1,6 @@
 ---
 id: RFT9-narrative-restructure
+group: RFT
 wu: 50
 diff_limit: 全页重写（重组例外）
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 priority: H-P1
 scope: general
 tags: [evolve, fix, content]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # RFT9 narrative-restructure — 段落/叙事逻辑深度重组
 

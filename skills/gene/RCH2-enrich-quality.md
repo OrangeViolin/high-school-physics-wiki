@@ -1,13 +1,13 @@
 ---
 id: RCH2-enrich-quality
+group: RCH
 wu: 30
 diff_limit: 40行（升幅大时可放宽至60行）
 sources: [shiji-kb]
 applicable: true
 scope: general
 tags: []
-born: 2026-05-10
----
+born: 2026-05-10---
 
 # RCH2 enrich-quality — 质量升档
 

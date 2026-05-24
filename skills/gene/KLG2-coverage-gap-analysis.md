@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: [discover, scan, coverage]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # KLG2: 知识覆盖度缺口分析
 

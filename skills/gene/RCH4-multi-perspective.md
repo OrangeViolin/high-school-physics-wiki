@@ -1,5 +1,6 @@
 ---
 id: RCH4-multi-perspective
+group: RCH
 wu: 50
 diff_limit: 每页追加≤25行（两节合计）
 sources: [honglou]
@@ -7,8 +8,7 @@ applicable: true
 origin: honglou 对话记录分析，2026-05（W8他人视角+作者笔法双节深化经验）
 scope: general
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # RCH4 multi-perspective — 多视角深化（他人视角 + 作者笔法）
 

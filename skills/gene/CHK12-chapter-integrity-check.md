@@ -6,8 +6,7 @@ scope: all-wikis
 applicable: true
 sources: [wiki]
 tags: [chapter, qa, validation, birth]
-born: 2026-05-23
----
+born: 2026-05-23---
 
 # CHK12: 章节完整性检查
 

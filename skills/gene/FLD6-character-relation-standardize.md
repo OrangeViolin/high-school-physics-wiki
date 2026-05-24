@@ -1,5 +1,6 @@
 ---
 id: FLD6-character-relation-standardize
+group: FLD
 wu: 30
 diff_limit: 每轮≤50页
 sources: [three-body]
@@ -7,8 +8,7 @@ scope: literary-fiction
 applicable: true
 origin: honglou enrich-person.md 中 father/mother/spouse/servants 等关系字段的标准化实践；字段缺失导致图谱查询失效
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # FLD6 character-relation-standardize — 人物关系字段标准化
 

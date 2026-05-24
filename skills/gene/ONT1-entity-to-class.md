@@ -6,8 +6,7 @@ scope: general
 applicable: true
 sources: [shiji-kb]
 tags: [evolve, entity, batch]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # ONT1: 实体→本体升格
 

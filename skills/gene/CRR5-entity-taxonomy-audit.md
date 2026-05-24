@@ -1,5 +1,6 @@
 ---
 id: CRR5-entity-taxonomy-audit
+group: CRR
 wu: 20
 diff_limit: 审计报告最多 30 行
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 priority: R-P1
 tags: [evolve, detect, audit, entity]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # CRR5 entity-taxonomy-audit — 实体分类体系反思审计
 

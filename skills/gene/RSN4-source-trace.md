@@ -6,8 +6,7 @@ scope: classical-chinese
 applicable: true
 sources: [shiji-kb]
 tags: [detect, audit, content]
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # RSN4: 史源溯源推理
 

@@ -1,5 +1,6 @@
 ---
 id: RCH8-chapter-overview
+group: RCH
 wu: 60
 diff_limit: 每次 1 个章节页
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 scope: classical-chinese
 origin: shiji-kb W10q 章节语义块建设（2026-05 史记章节页实践）
 tags: []
-born: 2026-05-14
----
+born: 2026-05-14---
 
 # RCH8 chapter-overview — 章节概览表建设
 

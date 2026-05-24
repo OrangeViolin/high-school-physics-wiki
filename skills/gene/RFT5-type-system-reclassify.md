@@ -1,5 +1,6 @@
 ---
 id: RFT5-type-system-reclassify
+group: RFT
 wu: 50
 diff_limit: 每轮≤5个新类型定义，≤50页迁移
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ scope: general
 applicable: true
 origin: tongjian wiki reclassify_concepts.py将concept类型词条重分类为theory/system/method等细分类型；解决早期建库时类型体系不完整导致的粗分类问题；2026-05 实践
 tags: [evolve, fix, entity, batch]
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # RFT5 type-system-reclassify — 类型体系扩展与批量迁移
 

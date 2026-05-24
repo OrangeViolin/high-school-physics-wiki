@@ -6,8 +6,7 @@ scope: memex-admin
 applicable: true
 sources: [memex]
 tags: []
-born: 2026-05-17
----
+born: 2026-05-17---
 
 # PRJ7: Build dist
 

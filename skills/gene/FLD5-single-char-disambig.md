@@ -1,5 +1,6 @@
 ---
 id: FLD5-single-char-disambig
+group: FLD
 wu: 10
 diff_limit: 每页1行（id 重命名）+ 入链修复
 sources: [shiji-kb]
@@ -7,8 +8,7 @@ applicable: true
 origin: honglou 对话记录分析，2026-05（45个单字页面批量消歧义改名经验）
 scope: general
 tags: []
-born: 2026-05-12
----
+born: 2026-05-12---
 
 # FLD5 single-char-disambig — 单字页面消歧义改名
 
