@@ -98,7 +98,7 @@ python3 -c "$(上述代码)" $MEMEX_ROOT/GROW.spec.md GROW.md <N>
 
 #### Step 3b — 语义合规检查
 
-对刚写入的 Phase N 内容执行合规检查：
+对刚写入的 Phase N 内容执行 `/comply GROW.md phase N` 检查：
 - 检查内容是否忠实于 `GROW.spec.md`（无遗漏步骤、无错误参数）
 - 检查占位符是否全部替换（不得有 `{{...}}` 残留）
 - 检查与本项目 `LAW.md`、`CONSTITUTION.md` 是否一致
