@@ -31,11 +31,47 @@ def get_group(path: Path) -> str:
     return ""
 
 
+def get_desc(path: Path) -> str:
+    """从 frontmatter 或标题提取 ≤10 字的中文描述。"""
+    txt = path.read_text()
+    if txt.startswith("---"):
+        raw = txt.split("---", 2)[1]
+        for line in raw.splitlines():
+            if line.startswith("description:"):
+                val = line.split(":", 1)[1].strip().strip("\"'")
+                # Truncate to 10 Chinese chars (count CJK as 1, ASCII as 0.5)
+                return _truncate(val, 10)
+    # Fallback: first heading line after frontmatter
+    body = txt.split("---", 2)[-1] if txt.startswith("---") else txt
+    for line in body.splitlines():
+        line = line.strip()
+        if line.startswith("# "):
+            title = line.lstrip("# ").strip()
+            # Remove gene code prefix like "CHK5 genome-compliance — "
+            if "—" in title:
+                title = title.split("—", 1)[-1].strip()
+            elif "—" not in title and "–" in title:
+                title = title.split("–", 1)[-1].strip()
+            return _truncate(title, 10)
+    return ""
+
+
+def _truncate(text: str, max_cjk: int) -> str:
+    """截断到 max_cjk 个汉字，ASCII 不计。"""
+    cjk = 0
+    for i, ch in enumerate(text):
+        if '一' <= ch <= '鿿':
+            cjk += 1
+            if cjk > max_cjk:
+                return text[:i] + "…"
+    return text
+
+
 def main():
     genes = sorted(
         g for g in GENE_DIR.glob("*.md") if g.stem not in EXCLUDE_STEMS
     )
-    results: list[tuple[int, str, str]] = []
+    results: list[tuple[int, str, str, str]] = []
 
     for g in genes:
         gid = g.stem
@@ -60,7 +96,8 @@ def main():
                 continue
             n += 1
         grp = get_group(g)
-        results.append((n, gid, grp))
+        desc = get_desc(g)
+        results.append((n, gid, grp, desc))
 
     results.sort(key=lambda x: (-x[0], x[1]))
 
@@ -76,7 +113,7 @@ def main():
         "",
         "# Gene Usage Index",
         "",
-        "按基因在本项目中（`.md` / `.py`，排除自身及元文件）被引用的文件数量降序排列。",
+        "按基因在本项目中（`.md` / `.py` / `.sh`，排除自身及元文件）被引用的文件数量降序排列。",
         "",
         "引用数 = 项目内直接引用该基因 ID 的文件个数。",
         "仅统计完整 ID 匹配（如 `CHK5-genome-compliance`），避免三字母前缀误报。",
@@ -86,11 +123,11 @@ def main():
         "自动生成脚本：`wiki/scripts/gen_gene_usage.py`",
         "需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。",
         "",
-        "| # | 引用文件数 | 分组 | 基因 ID |",
-        "|---|-----------|------|---------|",
+        "| # | 引用文件数 | 分组 | 基因 ID | 描述 |",
+        "|---|-----------|------|---------|------|",
     ]
-    for i, (n, gid, grp) in enumerate(results, 1):
-        lines.append(f"| {i} | {n} | {grp} | {gid} |")
+    for i, (n, gid, grp, desc) in enumerate(results, 1):
+        lines.append(f"| {i} | {n} | {grp} | {gid} | {desc} |")
     lines.append("")
 
     out = GENE_DIR / "_USAGE.md"
