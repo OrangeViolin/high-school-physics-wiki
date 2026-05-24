@@ -121,6 +121,18 @@ export default {
           margin-left: 0;
           margin-right: 0;
         }
+        /* ── chapter 页面：重置表格浏览器默认边距 ── */
+        article[data-type="chapter"] .wiki-table {
+          margin-left: 0;
+          margin-right: 0;
+        }
+        /* ── chapter 页面：blockquote 改用 padding+border 维持视觉区分 ── */
+        article[data-type="chapter"] blockquote {
+          margin-left: 0;
+          margin-right: 0;
+          padding-left: 1em;
+          border-left: 3px solid var(--border, #ccc);
+        }
         /* ── chapter 页面：图片/表格 PN 与段落 PN 一致左对齐 ── */
         article[data-type="chapter"] .wiki-figure .pn-label,
         article[data-type="chapter"] .wiki-table  .pn-label {
