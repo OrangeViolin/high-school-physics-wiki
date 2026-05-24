@@ -168,7 +168,7 @@
   | {{type2}} | ✓/✗ | {{n}} | {{total}} | {{%}} |
 
 - [ ] **确认 type 标签映射完整**：
-  对照 `docs/wiki/local/config/types.js` 中的 `TYPE_LABELS`，确认 `docs/wiki/pages.json` 中出现的每个 type 均有对应中文标签。缺失的立即补录，否则页面底部类型标签将显示为空白。
+  对照 `docs/wiki/local/config/types.js` 中的 `TYPE_LABELS`，确认 `docs/wiki/pages.json` 中出现的每个 type 均有对应语言标签（按 `WIKI_LANG` 决定语言）。缺失的立即补录，否则页面底部类型标签将显示为空白。
   ```bash
   # 列出 pages.json 中所有出现的 type
   python3 -c "
@@ -180,7 +180,13 @@
   # 对比 local/config/types.js 中已注册的 TYPE_LABELS key
   grep -oP "(?<=  )\w+(?=:)" docs/wiki/local/config/types.js
   ```
-  不在 `TYPE_LABELS` 中的 type → 立即在 `docs/wiki/local/config/types.js` 补录，格式：`typeName: '中文标签'`
+  不在 `TYPE_LABELS` 中的 type → 立即在 `docs/wiki/local/config/types.js` 补录：
+  ```js
+  // WIKI_LANG = zh
+  typeName: '中文标签',
+  // WIKI_LANG = en
+  typeName: 'English Label',
+  ```
 
 ---
 
@@ -486,7 +492,7 @@ Phase 0 完成的标志：
 - [ ] 所有主要类型完成后执行 Phase 9 EXIT-GATE（见 `BIRTH.spec.md §9-X`）
 - [ ] 完成后在 GROW.md 补写 Phase 1 记录（等同于 BIRTH Phase 9 记录）
 - [ ] **为 Pilot 阶段引入的所有 type 完善 TYPE_LABELS**：
-  参照 Phase 0-B 的检查方法，确认所有新增 type 均已在 `docs/wiki/local/config/types.js` 中注册中文标签。
+  参照 Phase 0-B 的检查方法，确认所有新增 type 均已在 `docs/wiki/local/config/types.js` 中注册语言标签（按 `WIKI_LANG`：zh → 中文，en → English）。
 
 ---
 
@@ -1562,7 +1568,7 @@ print('EVV6 低分类型 = 优先扩张目标')
 - [ ] 候选充足（队列 > 50 条）→ 正常启动
 - [ ] 候选接近枯竭（队列 < 20 条）→ 先在 Phase 3 开始前执行 2–3 轮 discover 补候选
 - [ ] **在 Phase 0 中所有未满足的 type 标签检查（TYPE_LABELS 完整性）此处同样适用**：
-  确认 `docs/wiki/pages.json` 中所有 type 均已在 `docs/wiki/local/config/types.js` 中注册中文标签。
+  确认 `docs/wiki/pages.json` 中所有 type 均已在 `docs/wiki/local/config/types.js` 中注册语言标签（按 `WIKI_LANG`：zh → 中文，en → English）。
   若存在未注册 type → 立即补录，否则页面底部类型标签显示为空白。
 
 #### 3.0-D 写入基线文件
