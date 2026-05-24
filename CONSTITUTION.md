@@ -80,24 +80,29 @@ ln -s ../memex/.claude/skills/wiki     .claude/skills/wiki
 
 各 wiki 根目录可存放 `TODO.md` 作为工作追踪文件。用户说"写入TODO"/"加入TODO"时，指的是编辑此文件，**而非**使用 `TodoWrite` 工具。功能需求应迁移至 GitHub Issues。
 
-### 1.5 法律文件层级
+### 1.5 法源体系
 
-| 优先级 | 文件 | 位置 | 说明 |
-|--------|------|------|------|
-| 1（最高）| `CONSTITUTION.md` | memex 根目录 | 全局宪法，不可违背 |
-| 2 | `LAW.md` | wiki 根目录 | 宪法之下的本地法律 |
-| 3 | `CLAUDE.md` | wiki 根目录 | 入口文件，说明如何载入所有内容 |
-| 4 | `ref/spec/*.md` | wiki 根目录 | CLAUDE.md 的下位规范，workflow/系统接口等细节 |
-| 5（运行时）| `_context.md` | `local/gene/`（各 wiki）或 `$MEMEX_ROOT/skills/gene/local/`（全局）| butler 运行时刻读取的执行上下文，覆盖静态配置 |
+本项目实行六层法源体系，从高到低：**宪法 > 本地法律 > 实施条例 > 技术规范 > 基因/技能定义 > 配置/规则/脚本**。各层级定义、适用范围及冲突解决原则详见 `ref/spec/sys-norm-hierarchy.md`。
 
-**冲突时**：优先级数字越小越优先。`_context.md` 在运行时刻有效，不覆盖法律文件，但提供具体工具路径、PN 格式、语料位置等实例配置，butler 必须遵守。
+核心结构：
+
+| 层级 | 文件 | 性质 |
+|------|------|------|
+| L1 | `CONSTITUTION.md`（本文件） | 宪法，全局最高，不可违背 |
+| L2 | `LAW.md`（各 wiki 根目录） | 本地法律，宪法之下的原则性约束 |
+| L3 | `CLAUDE.md`（各 wiki 根目录） | 实施条例，PN 映射/页面类型/端口等 binding 规则 |
+| L4 | `ref/spec/*.md` | 技术规范，L3 的具体化 |
+| L5 | `.claude/skills/*/SKILL.md` → `skills/gene/*.md` | 基因/技能定义，可执行的操作逻辑；内部 skill > gene |
+| L6 | `local/config/*` → `_context.md` → 内嵌规则 → `wiki/scripts/*.py` | 配置/规则/脚本，最底层实现；内部 config > context > rules > script |
+
+**冲突时**：层级数字越小越优先（L1 > L2 > ... > L6）。
 
 `CLAUDE.md` 是 Claude 进入项目时首先读取的入口文件，必须说明：
 - `MEMEX_ROOT` 位置
 - 引用了哪些共享 skills
 - 本 wiki 特定规范（PN 映射、页面类型等）
 
-`ref/spec/` 下的文件记录 workflow 和系统接口规范（如 `workflow-exit-gate.md`、`sys-ports.md`），是 CLAUDE.md 声明规范的具体化，不得与上位法律矛盾。
+`ref/spec/` 下的文件是 L3 声明规范的具体化，不得与上位法律矛盾。参见 `ref/spec/sys-norm-hierarchy.md` 获取完整法源体系定义。
 
 ### 1.6 Wiki 引擎版本与 CDN 分发
 

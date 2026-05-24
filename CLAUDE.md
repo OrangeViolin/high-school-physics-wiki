@@ -3,6 +3,9 @@
 > **Important**: This project follows [CONSTITUTION.md](CONSTITUTION.md).
 > All rules in the constitution apply fully and take priority over this file.
 > In case of conflict, the constitution prevails.
+>
+> 本项目法源体系：**宪法 > 本地法律 > 实施条例 > 技术规范 > 基因/技能 > 配置/规则/脚本**。
+> 本文件属于 L3（实施条例），详见 `ref/spec/sys-norm-hierarchy.md`。
 
 ---
 

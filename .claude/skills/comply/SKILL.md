@@ -17,12 +17,17 @@ description: 对任意项目文件（gene、spec、skill、script、wiki页面�
 
 ## 概述
 
-对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查。**默认只报告，不修改文件**；指定 `--fix` 时自动修复可修复的机械性问题。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C9 格式检查。
+对任意项目文件（gene、spec、skill、**script**、wiki 页面等）执行三类语义检查，检查依据 `ref/spec/sys-norm-hierarchy.md` 定义的六层法源体系。**默认只报告，不修改文件**；指定 `--fix` 时自动修复可修复的机械性问题。若目标是 `docs/wiki/pages/` 下的 wiki 页面，额外执行 C1–C9 格式检查。
 
 | 检查层 | 适用对象 | 对应基因 |
 |--------|---------|---------|
 | T 过时 / L 逻辑 / V 违宪 | 所有文件（含 Python 脚本） | **CHK5** genome-compliance（T/L/V 组） |
+| SC1–SC3 调用基因上位法 | Python 脚本（`wiki/scripts/*.py` 等） | **CHK5** SC 组 |
 | C1–C9 格式 | 仅 wiki 页面 | **CHK6** wiki-page-compliance |
+
+**法源体系**：六层法源体系定义于 `ref/spec/sys-norm-hierarchy.md`（L1 宪法 > L2 本地法律 > L3 实施条例 > L4 技术规范 > L5 基因/技能 > L6 配置/规则/脚本）。其中 SC 组适用 L5（基因）是 L6（脚本）上位法的原则。
+
+**Script 上位法规则**：对 Python 脚本执行合规检查时，调用该脚本的 gene（L5）即为其上位法。执行前在 `skills/gene/` 中 grep 脚本文件名，找出所有调用基因，再对照其描述检查脚本的函数签名（SC1）、输入输出格式（SC2）、调用约定（SC3）。若无调用基因则 SC 组跳过。
 
 非 wiki 文件按 CHK5 的 T/L/V 组执行（详见 `skills/gene/CHK5-genome-compliance.md`）；wiki 页面在此基础上额外执行以下 C1–C9。
 
@@ -274,7 +279,7 @@ else:
 
 ## 汇总输出格式
 
-**非 wiki 页面**（如 `BIRTH.md`、`*.py`、`*.spec.md`、`skills/gene/*.md` 等）：
+**非 wiki 页面**（如 `BIRTH.md`、`*.spec.md`、`skills/gene/*.md` 等）：
 
 ```
 comply: <文件路径>
@@ -284,6 +289,25 @@ comply: <文件路径>
 ✓/✗ L 逻辑错误    （列出每处，或"无"）
 ✓/✗ V 违宪违法    （列出每处，附条款引用，或"无"）
 ```
+
+**Python 脚本**（`wiki/scripts/*.py` 等）：
+
+```
+comply: wiki/scripts/<脚本名>.py
+
+=== CHK5 语义检查 ===
+✓/✗ T 过时错误    （列出每处，或"无"）
+✓/✗ L 逻辑错误    （列出每处，或"无"）
+✓/✗ V 违宪违法    （列出每处，附条款引用，或"无"）
+
+=== SC 调用基因上位法检查（法源体系 L5→L6，详见 ref/spec/sys-norm-hierarchy.md）===
+调用基因：<基因文件名>（若多个则逐一列出）
+✓/✗ SC1 函数签名    （列出每处，或"无"）
+✓/✗ SC2 输入输出格式（列出每处，或"无"）
+✓/✗ SC3 调用约定    （列出每处，或"无"）
+```
+
+> 若脚本无调用基因（grep 无结果），省略 SC 节，在语义检查后注明"无调用基因，SC 组跳过"。
 
 **wiki 页面**（路径以 `docs/wiki/pages/` 开头）：
 

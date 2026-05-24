@@ -26,13 +26,17 @@ born: 2026-05-18
 
 ---
 
-## 规范层级
+## 规范来源优先级
 
-| 层级 | 文件 | 适用检查项 |
-|------|------|-----------|
-| L1 | `CONSTITUTION.md` | N1–N6、C1–C9 全部 |
-| L2 | `CLAUDE.md`（含 `local/config.md`） | N3 类型表、WIKI_LANG |
-| L3 | `LAW.md` | N4 label 唯一性 |
+本文档的 N1–N6 及 C1–C9 检查项依据以下规范来源确定规则。各来源的优先级遵循 `ref/spec/sys-norm-hierarchy.md` 定义的六层法源体系（L1 宪法 > L2 本地法律 > L3 实施条例），但同类文件间存在精细化优先级，用于解决 wiki 页面合规检查中的规则冲突：
+
+| 优先级 | 来源文件 | 适用检查项 |
+|--------|---------|-----------|
+| P1 | `CONSTITUTION.md` | N1–N6、C1–C9 全部 |
+| P2 | `CLAUDE.md`（含 `local/config.md`） | N3 类型表、WIKI_LANG |
+| P3 | `LAW.md` | N4 label 唯一性 |
+
+> 注：此处 P1/P2/P3 是 wiki 页面合规检查的**规则冲突优先级**，与法源体系（L1–L6）的层级定义不同但一致——CONSTITUTION 最高，CLAUDE.md 次之，LAW.md 再次。若 LAW.md 与 CLAUDE.md 对同一格式规则有不同规定，以 LAW.md 为准（法源体系 L2 > L3）。
 
 执行前读取 frontmatter，确认 `type`（影响 PN 格式规则）和 `WIKI_LANG`（影响括号类型）。
 
@@ -355,7 +359,7 @@ grep -n "^:::[a-zA-Z]" <文件路径> | sed 's/^/  - /' || echo "OK"
 
 ```
 wiki-page-compliance: <文件路径>
-层级: L1 CONSTITUTION / L2 CLAUDE.md / L3 LAW.md
+层级: P1 CONSTITUTION / P2 CLAUDE.md / P3 LAW.md（法源优先级，详见 sys-norm-hierarchy.md）
 
 【文档结构】
 ✓ N1 PN 引注格式    （0 问题）

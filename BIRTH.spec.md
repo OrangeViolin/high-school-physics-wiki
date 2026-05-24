@@ -685,9 +685,9 @@ description: One-line description
 
 > 目标：修复"非作者意图的错误"——OCR 错字、PDF 伪换行、图像质量缺陷。这类问题若带入 PN 赋号会导致 PN 锚定错误位置。
 
-> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元。基因通过 BIRTH（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
+> **基因（gene）**：`skills/gene/` 下的每个 `.md` 文件是一个"基因"——可复用的操作规范单元（法源体系 L5）。基因通过 BIRTH（启动流程）和 skill（执行脚本）在具体 wiki 中**表达**（gene expression）为实际内容操作。`local/` 子目录存放本 wiki 的差异化覆盖。
 >
-> 技能定义：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
+> 技能定义（法源体系 L5，内部优先级 skill > gene）：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
 
 > **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIRTH.md 的 3-C 节，
@@ -986,7 +986,7 @@ pn-citation 插件正则只接受两种 NNN：
 ### 5-B 更新章节 frontmatter（用户确认后执行）
 
 > 执行条件：用户已确认 `ref/chapter-order.md` 次序正确。
-> 本步骤由 `/boot` 在具体 wiki 工作区执行；**BIRTH.spec.md 只定义规范**，不写死具体字段值。
+> 本步骤由 `/boot` 在具体 wiki 工作区执行；> **BIRTH.spec.md 只定义规范**（法源体系 L4），不写死具体字段值。
 
 **必选属性：`pn_prefix`**
 
@@ -1868,13 +1868,13 @@ EVV5/EVV6 遗留问题（共 N 条）：
 | EVV6 | {若有} | 是/否 |
 | CHK7 | {若有} | 是/否 |
 
-**层面 2：Boot 流程本身**（BIRTH.spec.md 各 Phase 的规范描述）
+**层面 2：Boot 流程本身**（BIRTH.spec.md 各 Phase 规范描述，法源体系 L4）
 
 | Phase | 问题描述 | 是否需要 RFC |
 |-------|---------|------------|
 | Phase N | {若有} | 是/否 |
 
-**层面 3：支撑脚本或规范文件**（`$MEMEX_ROOT/wiki/scripts/`、`ref/spec/` 等）
+**层面 3：支撑脚本或规范文件**（`$MEMEX_ROOT/wiki/scripts/` L6、`ref/spec/` L4 等）
 
 | 文件 | 问题描述 | 是否需要 RFC |
 |------|---------|------------|
