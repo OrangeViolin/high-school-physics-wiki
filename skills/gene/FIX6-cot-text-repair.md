@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（早期 butler 链式推理文字污染100+页经验）
-tags: [fix, content]
+tags: [fix, content, edit]
 born: 2026-05-12
 ---
 

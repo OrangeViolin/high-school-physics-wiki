@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P2
-tags: [detect, rule, citation, hallucination]
+tags: [detect, rule, citation, hallucination, edit]
 born: 2026-05-18
 ---
 

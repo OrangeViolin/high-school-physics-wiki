@@ -7,7 +7,7 @@ sources: [honglou]
 scope: general
 applicable: true
 origin: honglou wiki/scripts/lint_missing_chars.py，检测 corpus_search 返回的 【】 包裹关键词被错误去除导致的丢字。2026-05 移植
-tags: [fix, content]
+tags: [fix, content, edit]
 born: 2026-05-16
 ---
 

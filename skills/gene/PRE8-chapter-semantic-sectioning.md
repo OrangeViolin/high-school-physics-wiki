@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: P-P1
-tags: []
+tags: [edit]
 born: 2026-05-14
 ---
 

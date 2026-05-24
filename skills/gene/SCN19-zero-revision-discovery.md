@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 priority: D-P2
-tags: [detect, audit, history]
+tags: [detect, audit, history, edit]
 born: 2026-05-14
 ---
 

@@ -6,7 +6,7 @@ diff_limit: 1-5行
 sources: [shiji-kb]
 scope: general
 applicable: true
-tags: [detect, audit, pn, citation, hallucination]
+tags: [detect, audit, pn, citation, hallucination, edit]
 born: 2026-05-10
 ---
 

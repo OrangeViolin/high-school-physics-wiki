@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（发现23处REDIRECT前未完成内容并入的经验）
-tags: [detect, audit, wikilink]
+tags: [detect, audit, wikilink, edit]
 born: 2026-05-12---
 
 # LNK14 union-audit — REDIRECT 合并完整性审计

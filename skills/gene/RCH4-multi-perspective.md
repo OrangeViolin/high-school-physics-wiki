@@ -7,7 +7,7 @@ sources: [honglou]
 applicable: true
 origin: honglou 对话记录分析，2026-05（W8他人视角+作者笔法双节深化经验）
 scope: general
-tags: []
+tags: [edit]
 born: 2026-05-12---
 
 # RCH4 multi-perspective — 多视角深化（他人视角 + 作者笔法）

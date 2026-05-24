@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki 对第NNN卷.md（只读语料卷页）执行专项Wikify——只允许追加wikilink到已有实体，绝不覆盖原始语料文本；Append-Only约束；2026-05 实践
-tags: []
+tags: [edit]
 born: 2026-05-12
 ---
 

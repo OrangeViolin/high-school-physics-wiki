@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: honglou 对话记录全量分析，2026-05（引文选取不当导致质量问题的系统修复经验）
-tags: [detect, audit, citation, content, hallucination]
+tags: [detect, audit, citation, content, hallucination, edit]
 born: 2026-05-12
 ---
 

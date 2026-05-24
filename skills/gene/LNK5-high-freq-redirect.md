@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: shiji-kb 对话记录全量分析，2026-05（WantedPages高频别名→REDIRECT建页经验）
-tags: []
+tags: [edit]
 born: 2026-05-12
 ---
 

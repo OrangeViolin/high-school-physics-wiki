@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: ai-history wiki 修复18个页面frontmatter纯文本字段（label/description/aliases）中被错误包裹[[...]]的wikilink污染；edit_page.py写入防护；2026-05 实践
-tags: [fix, wikilink, frontmatter]
+tags: [fix, wikilink, frontmatter, edit]
 born: 2026-05-12
 ---
 

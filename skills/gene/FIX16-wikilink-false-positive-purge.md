@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: ai-history wiki bulk_wikilink.py产生2100+处误链（常见词/字母碎片/子串误配），批量清除+脚本黑名单修复；2026-05 实践
-tags: [fix, wikilink, batch]
+tags: [fix, wikilink, batch, edit]
 born: 2026-05-12
 ---
 

@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: classical-chinese
 applicable: true
 priority: H-P2（每20轮）
-tags: [detect, fix, pn, citation, hallucination]
+tags: [detect, fix, pn, citation, hallucination, edit]
 born: 2026-05-18
 ---
 

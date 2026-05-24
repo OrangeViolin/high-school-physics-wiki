@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: three-body wiki中短别名（如"叶""汪"）被多个页面注册，导致 wikilink 解析歧义；2026-04 alias冲突检测实践
-tags: [detect, audit, wikilink]
+tags: [detect, audit, wikilink, edit]
 born: 2026-05-12---
 
 # LNK15 alias-namespace-dedup — 别名命名空间去重

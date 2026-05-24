@@ -7,7 +7,7 @@ sources: [shiji-kb]
 applicable: true
 origin: shiji-kb 对话记录分析，2026-05
 scope: general
-tags: []
+tags: [edit]
 born: 2026-05-12
 ---
 

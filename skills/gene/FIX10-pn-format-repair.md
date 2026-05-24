@@ -7,7 +7,7 @@ sources: [shiji-kb]
 scope: general
 applicable: true
 origin: tongjian wiki 发现83个文件中92处PN引注格式错误（顿号合并/斜线连接多个引注），批量修复为独立引注格式；fix_bad_pn.py；2026-05 实践
-tags: [fix, pn, citation, batch]
+tags: [fix, pn, citation, batch, edit]
 born: 2026-05-12
 ---
 

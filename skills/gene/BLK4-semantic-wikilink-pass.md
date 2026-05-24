@@ -6,7 +6,7 @@ diff_limit: 每页≤30行
 sources: [shiji-kb]
 scope: general
 applicable: true
-tags: []
+tags: [edit]
 born: 2026-05-11
 ---
 
