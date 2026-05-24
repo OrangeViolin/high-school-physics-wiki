@@ -1,6 +1,6 @@
 # RFC-memex-0026: 导出按钮从 topnav 移至页面 h1 工具栏
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/148
 - **Source wiki**: memex
@@ -45,3 +45,17 @@
 4. 选择 RDF/Turtle，文件名应为 `<pid>.ttl`
 5. 选择 Markdown，文件名应为 `<pid>.md`
 6. 导航到不同页面，确认导出按钮刷新到新页面的 h1 位置，不残留
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-24
+**Commits**:
+- baojie/memex@de28edabb9d890f0697089b00e644403491e21bc: implement RFC-memex-0026
+
+**实施清单**：
+1. 导出按钮从 topnav → h1：移除 `document.querySelector('.topnav .spacer')` 注入，改为 `articleEl.querySelector('h1')` + `h1.appendChild(wrap)`
+2. 按钮样式从 `topnav-link topnav-btn` → `src-tab`，与 Source/History 视觉一致
+3. 下载文件名从固定 `'export'` → `pid + ext`（页面 slug 命名）
+4. 修复旧代码中 `fn()` 返回值未传递给 `download()` 的数据管道 bug（pre-existing bug）
+5. 注入方式采用方案 A 变体：export 插件自包含，不修改 renderer.js

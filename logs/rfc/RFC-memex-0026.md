@@ -22,3 +22,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/148
+
+---
+
+## ADM2 实施（2026-05-24）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 移动注入点：topnav → h1 | ✅ | 移除 spacer 查询，改为 articleEl.querySelector('h1') + h1.appendChild(wrap) |
+| 2 | 页面 slug 命名导出文件 | ✅ | download(pid + ext)，a.download = filename |
+| 3 | 导出数据逻辑正常 | ✅ | 格式函数不变；修复 fn() 返回值未传入 Blob 的 pre-existing bug |
+| 4 | 注入方式 | ✅ | 方案 A 变体，自包含于 export 插件，不修改 renderer.js |
+
+**Commits**:
+- `de28edabb9d890f0697089b00e644403491e21bc`: implement RFC-memex-0026
+
+---
+
+## ADM3 Review（2026-05-24）
+
+**结论**: faithful
+**差异说明**: 无（faithful）。额外修复旧代码数据管道 bug。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
