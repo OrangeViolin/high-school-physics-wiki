@@ -22,6 +22,7 @@ description: 对任意项目文件（gene、spec、skill、script、wiki页面�
 | 检查层 | 适用对象 | 对应基因 |
 |--------|---------|---------|
 | T 过时 / L 逻辑 / V 违宪 | 所有文件（含 Python 脚本） | **CHK5** genome-compliance（T/L/V 组） |
+| GS1–GS3 配套脚本检查 | gene 文件（`skills/gene/*.md`） | **CHK5** GS 组 |
 | SC1–SC3 调用基因上位法 | Python 脚本（`wiki/scripts/*.py` 等） | **CHK5** SC 组 |
 | C1–C9 格式 | 仅 wiki 页面 | **CHK6** wiki-page-compliance |
 
@@ -279,7 +280,7 @@ else:
 
 ## 汇总输出格式
 
-**非 wiki 页面**（如 `BIRTH.md`、`*.spec.md`、`skills/gene/*.md` 等）：
+**非 wiki 页面**（如 `BIRTH.md`、`*.spec.md` 等非 gene 的 `.md`）：
 
 ```
 comply: <文件路径>
@@ -289,6 +290,31 @@ comply: <文件路径>
 ✓/✗ L 逻辑错误    （列出每处，或"无"）
 ✓/✗ V 违宪违法    （列出每处，附条款引用，或"无"）
 ```
+
+**Gene 文件**（`skills/gene/*.md`）：
+
+```
+comply: skills/gene/<基因名>.md
+
+=== CHK5 语义检查 ===
+✓/✗ T 过时错误    （列出每处，或"无"）
+✓/✗ L 逻辑错误    （列出每处，或"无"）
+✓/✗ V 违宪违法    （列出每处，附条款引用，或"无"）
+
+=== G 组 frontmatter 检查 ===
+✓/✗ G1–G6 ...
+
+=== S 组 内容时效检查 ===
+✓/✗ S1–S5 ...
+
+=== GS 配套脚本检查 ===
+引用脚本：<脚本名>（若无引用则注明"无脚本引用，GS 组跳过"）
+✓/✗ GS1 脚本存在性  （列出每个不存在的脚本，或"全部存在"）
+✓/✗ GS2 签名一致性  （列出每处，或"无"）
+✓/✗ GS3 输入输出一致（列出每处，或"无"）
+```
+
+> 若 gene 中无任何 `.py` 引用，省略 GS 节。
 
 **Python 脚本**（`wiki/scripts/*.py` 等）：
 

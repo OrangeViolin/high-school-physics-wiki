@@ -26,7 +26,7 @@ born: 2026-05-18
 | 所有文件 | T 过时错误 + L 逻辑错误 + V 违宪违法（语义检查） |
 | `CLAUDE.md` | D1 必要节存在、D2 项目约定陈述、D3 命名规约 |
 | `LAW.md` | D4 必要章节存在、D2 项目约定陈述、D3 命名规约 |
-| gene/skill 文件（`skills/gene/*.md`、`skills/SKILL_*.md`） | G1–G6 frontmatter 规范 + S1–S5 内容时效 |
+| gene/skill 文件（`skills/gene/*.md`、`skills/SKILL_*.md`） | G1–G6 frontmatter 规范 + S1–S5 内容时效 + GS1–GS3 配套脚本检查 |
 | Python 脚本（`wiki/scripts/*.py` 等） | T 组重点检查函数签名、模块导入、硬编码路径；SC1–SC3 调用基因上位法检查 |
 | 有对应 `*.spec.md` 的文件（如 `BIRTH.md`、`GROW.md`） | P1–P4 Spec 上位法检查（覆盖完整性、实例化逻辑、前后一致性、编号结构） |
 | 其他 `.md` | D3 命名规约 |
@@ -221,6 +221,58 @@ born: 2026-05-18
 - 基因要求脚本幂等可重跑，但脚本对已存在的输出文件无覆盖保护
 
 每处报告：基因约定是什么 → 脚本的实际行为 → 风险或建议。
+
+---
+
+## GS 组：Gene 配套脚本检查
+
+**触发条件**：被检查文件为 gene（`skills/gene/*.md`），且文件中出现脚本文件名引用（含 `.py` 后缀的标识符）。
+
+**原则**：gene 描述的执行方法中引用的脚本是该 gene 的**下位法实现**。gene 有义务与脚本保持一致；脚本不存在或行为偏离 gene 描述，均属合规问题。
+
+**执行步骤**：
+1. 从 gene 文件中提取所有 `.py` 脚本引用：`grep -oP '[a-zA-Z0-9_]+\.py'`
+2. 过滤明显属于示例/模板的引用（所在行含 `<>`、`{{}}`、`# 示例`、`# 例如`）
+3. 对每个提取到的脚本名，在项目 `wiki/scripts/` 目录中查找（`find wiki/scripts/ -name <脚本名>`）
+4. 若脚本不存在，报告 GS1；若存在，读取脚本执行 GS2/GS3
+
+---
+
+### GS1 配套脚本存在性
+
+**目标**：gene 执行方法中引用的脚本均已在 `wiki/scripts/` 中创建。
+
+寻找：
+- gene 中明确作为**主执行路径**调用的脚本（非"待创建"、非"可选"标注）在 `wiki/scripts/` 中不存在
+- gene 正文中注明"尚未创建"但未作为可选项的脚本
+
+每处报告：gene 第几行引用了哪个脚本 → 脚本实际不存在 → 是否有备选人工路径。
+
+> 注：若 gene 已用"有脚本的话"、`# 待创建` 等措辞标注为待实现，降级为 T 过时警告而非 GS1 错误。
+
+---
+
+### GS2 脚本签名与 gene 描述一致
+
+**目标**：脚本暴露的函数名、命令行参数须与 gene 中的调用示例一致。
+
+方法与 SC1 相同（gene 为上位法，脚本为被检查对象）：
+- gene 给出的调用示例（如 `python3 wiki/scripts/foo.py --dir docs/wiki/pages/`）中的参数，在脚本 `argparse` 定义中必须存在
+- gene 中描述的函数名（如"调用 `build_index()` 函数"）在脚本中必须能找到
+
+每处报告：gene 描述了什么 → 脚本实际暴露的接口是什么 → 不一致性质。
+
+---
+
+### GS3 脚本输入输出与 gene 描述一致
+
+**目标**：脚本读取的文件路径、写出的文件路径及数据格式须与 gene 描述一致。
+
+方法与 SC2/SC3 相同：
+- gene 说"输出到 `data/foo.json`，key = PN，value = 文本"，脚本实际写出的路径和结构须一致
+- gene 说"读取 `local/config.md` 的 `CORPUS_PATH` 字段"，脚本须有对应的读取逻辑
+
+每处报告：gene 描述的输入/输出 → 脚本实际行为 → 建议修正方向。
 
 ---
 
@@ -643,7 +695,7 @@ genome-compliance: CLAUDE.md
 
 | 工具 | 职责 |
 |------|------|
-| CHK5（本基因） | 基因组合规检查（语义 T/L/V + frontmatter G1–G6 + 内容时效 S1–S5 + spec 上位法 P1–P4 + script 调用基因上位法 SC1–SC3） |
+| CHK5（本基因） | 基因组合规检查（语义 T/L/V + frontmatter G1–G6 + 内容时效 S1–S5 + spec 上位法 P1–P4 + script 调用基因上位法 SC1–SC3 + gene 配套脚本 GS1–GS3） |
 | CHK6 | wiki 页面全量合规（结构 N1–N6 + 内容 C1–C8） |
 | /comply skill | 三类语义检查的 Claude 入口（基因组文件对应 CHK5；wiki 页面额外执行 CHK6 的 C1–C8） |
 | `ref/spec/sys-norm-hierarchy.md` | 六层法源体系定义，所有上位法检查的法源依据 |
