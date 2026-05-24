@@ -1,6 +1,6 @@
 # RFC-memex-0028: QUO7 文档修复——过时路径、错误引用、遗漏检测模式
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-25
 - **Issue**: https://github.com/baojie/memex/issues/153
 - **Source wiki**: memex
