@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # publish.sh — Wiki 发布脚本模板
 #
+# ⚠️ DEPRECATED（RFC-investor-0028）
+# 新 wiki 不再 cp 此模板，改用 wrapper 委托 $MEMEX_ROOT/wiki/scripts/publish.sh。
+# 保留一个版本周期后移除。
+#
 # 放置位置：wiki/scripts/publish.sh（宪法 §0.2）
 # 用法：
 #   bash wiki/scripts/publish.sh           # 仅构建，不推送

@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+if [[ "${1:-}" == "--wiki-root" && -n "${2:-}" ]]; then
+  PROJECT_ROOT="$2"
+  shift 2
+else
+  PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+fi
 WIKI_DIR="$PROJECT_ROOT/docs/wiki"
 
 echo "[publish] Rebuilding pages.json + pages.lite.json..."

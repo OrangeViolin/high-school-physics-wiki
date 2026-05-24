@@ -158,14 +158,26 @@
 
 - [ ] 将选择记录到 `local/config.md`（`DEPLOY_TARGET=github-pages` / `droplet` / `cloudflare`）
 - [ ] **方案 A**：在 1-B 中将 `docs/` 初始化为 git submodule
-- [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh && chmod +x wiki/scripts/publish.sh`），保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
+- [ ] **方案 B**：在 1-B 中将 `docs/` 作为普通目录；创建 wrapper `wiki/scripts/publish.sh`（见下方 wrapper 段），保留 `--push` 段；在 `wiki-1` 的 `/usr/local/bin/wiki-sync.sh` 中添加本 wiki 条目（参见 `ref/spec/sys-deploy.md §七`）
 
   > **服务器首次部署**：在 wiki-1（或对应 VPS）上执行 subtree clone，将 gh-pages 分支检出到发布目录：
   > ```bash
   > git clone --branch gh-pages --single-branch --depth 1 {{REPO_URL}} /var/www/wikis/{{WIKI_NAME}}
   > ```
   > 后续 `publish.sh --push` 推送后，sync 脚本自动从 gh-pages 分支 pull 并 rsync 到该目录。
-- [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；将 template 复制到 `wiki/scripts/publish.sh`（`cp $MEMEX_ROOT/wiki/scripts/publish.sh.template wiki/scripts/publish.sh && chmod +x wiki/scripts/publish.sh`），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
+- [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；创建 wrapper `wiki/scripts/publish.sh`（见下方 wrapper 段），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
+- [ ] **方案 B/C**：创建 wrapper `wiki/scripts/publish.sh`，委托 memex 统一发布管道：
+  ```bash
+  cat > wiki/scripts/publish.sh << 'WRAPPER'
+  #!/usr/bin/env bash
+  # publish.sh — 发布脚本，委托 memex 统一管道
+  set -euo pipefail
+  MEMEX_ROOT="${MEMEX_ROOT:-$HOME/memex}"
+  SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+  exec "$MEMEX_ROOT/wiki/scripts/publish.sh" --wiki-root "$(cd "$SCRIPT_DIR/../.." && pwd)" "$@"
+  WRAPPER
+  chmod +x wiki/scripts/publish.sh
+  ```
 - [ ] **方案 B/C 完成后**：在 wiki 根目录创建 `publish.sh` 快捷方式（RFC-memex-0020）：
   ```bash
   cat > publish.sh << 'EOF'
