@@ -24,3 +24,30 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/156
 
 ---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | ggs local/template/*-schema.md tags 注释 | ✅ | 5 个模板补注释，要求 tags 与 WIKI_LANG 一致 |
+| 2 | BIRTH.spec.md 质量目标表 | ✅ | 「语言」行增加 "(含 tags)" + "type 保留英文" |
+| 3 | ref/template/About.md | ⚠️ 跳过 | 无 tags 字段 |
+
+> 路径按 accept-modified 调整：`ref/template/` → `local/template/`；`ref/spec/birth-spec.md` → `BIRTH.spec.md`
+
+**Commits**:
+- `aba55a4`: fix(BIRTH): RFC-ggs-0020 质量目标表增加 tags 语言一致性要求
+- `62ddc35`（ggs）: fix(template): RFC-ggs-0020 模板 tags 字段增加语言一致性注释
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 实施路径按 accept-modified 调整，核心语义一致。
+**Issue 关闭**: 是（#156 closed）
+**RFC Status 更新**: implemented
+
+---
