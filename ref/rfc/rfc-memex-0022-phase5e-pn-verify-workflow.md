@@ -1,7 +1,7 @@
 ---
 id: rfc-memex-0022
 title: 'Phase 5-E 全量 PN 验收工作流：新增 PRE22 + 更新 workflow-post-pn-lint + BIRTH.spec.md 5-E'
-status: proposed
+status: implemented
 issue: 'https://github.com/baojie/memex/issues/138'
 date: 2026-05-24
 wiki: memex
@@ -71,3 +71,14 @@ Step 2 新增格式检查（2A 行内定义 `[NNN-PPP]`、2B 块定义 `pn=NNN-P
 - 将 PRE22 定位为"检查基因"（只报告不修复）避免与 PRE6/PRE9 的修复职责重叠
 - Step 2 当前用 grep 手工检查，待 FIX-PN-STRUCTURE 基因落地后自动化
 - workflow 保持与 BIRTH.spec.md 的从属关系，不另建文件
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-24
+**Commits**:
+- baojie/memex@fdff86bb9c55ddd7a21c9e1728ae5194ac5d36e0: feat — Phase 5-E 全量 PN 验收工作流
+- baojie/memex@93aa3ef4068a1293a46a6cbe3525fae10432cd2f: docs — PN 赋予阶段错误回顾报告
+- baojie/memex@2315fa80a0a1d2f5e3cb5664b95406ac2aa553a6: docs(rfc) — RFC-memex-0021 处理日志
+
+**差异说明**: 实际实现为 6 步工作流（比 RFC 原提案多 Step 3 "PN 索引完整性检查"），因 FIX26 基因同步落地后自然扩展了检查范围。
