@@ -197,21 +197,33 @@ wiki 日常运维、重构、项目管理与治理。
 
 ### CHK · 质检清单
 
+**① 内容质量审计**
+
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
 | [CHK1-person-page-checklist](CHK1-person-page-checklist.md) | 20 | 人物词条升档后质量核查（生平年表/人物关系/本书引用 PN 等） | general | [shiji-kb] |
 | [CHK2-reference-page-checklist](CHK2-reference-page-checklist.md) | 15 | 参考文献词条升档后 8 项核查 | academic-text | [shiji-kb] |
 | [CHK3-content-boundary-audit](CHK3-content-boundary-audit.md) | 25 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类；句子级颗粒度，段落末尾兜底） | general | [shiji-kb] |
 | [CHK4-exhaustive-coverage-verify](CHK4-exhaustive-coverage-verify.md) | 20 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
+| [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
+
+**② 合规与发布门控**
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
 | [CHK5-genome-compliance](CHK5-genome-compliance.md) | 20 | 基因组合规检查（gene/skill/law/spec/SKILL_W*.md；目录结构 D1–D5、gene frontmatter G1–G6、内容时效 S1–S5） | general | [aima] |
 | [CHK6-wiki-page-compliance](CHK6-wiki-page-compliance.md) | 21 | Wiki 页面全量合规检查（结构 N1–N7 + 内容 C1–C9，共 16 项，/comply skill 入口） | general | [aima] |
 | [CHK7-new-page-system-check](CHK7-new-page-system-check.md) | 30 | 新页面系统集成核验（渲染、插件、历史、Recent Changes 端到端 checklist，Phase 8-A Pilot 专用） | general | [memex] |
-| [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
-| [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |
-| [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
 | [CHK11-homepage-deploy-check](CHK11-homepage-deploy-check.md) | 20 | 首页/部署可访问性标准化核验（L1–L6 六层检查体系；L1–L5 可 curl 自动化，L6 人工浏览器确认；BIRTH Phase 9-E 专用） | memex-admin | [aima] |
 | [CHK12-chapter-integrity-check](CHK12-chapter-integrity-check.md) | 3 | Phase 4 章节导入后完整性检查（C01–C07：注册/type/label/book_seq/frontmatter/语料覆盖；支持 --fix 自动修复 pages.json） | all-wikis | [ggs] |
 | [CHK13-deploy-verify](CHK13-deploy-verify.md) | 5 | 部署验证核验（域名/TLS/HTTP 状态/内容特征/静态资源，替代 Phase 4-D 人工检查） | all-wikis | [ggs] |
+
+**③ 引用与编辑足迹**
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| [CHK8-citation-validity](CHK8-citation-validity.md) | 25 | 引用合法性五维核验（PN 格式/章节存在性/引文内容匹配/句子完整性/主题词相关性；EVV5 批量调用或独立使用） | general | [memex] |
+| [CHK9-edit-trail-verify](CHK9-edit-trail-verify.md) | 8 | 编辑足迹核验（history/recent 足迹 T1/T2；出口质量门 E6，commit 前自动触发，仅报告不修复） | general | [memex] |
 
 ### COR · 语料校勘
 
@@ -380,19 +392,36 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，按阶段分五类。
 
 ### IMG · 配图
 
+**① 人物肖像**
+
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
-| [IMG1-fetch-image](IMG1-fetch-image.md) | 5 | Wikimedia 获取图片（featured 专用） | general | [shiji-kb] |
-| [IMG2-fetch-book-cover](IMG2-fetch-book-cover.md) | 2 | 获取书籍封面 | general | [shiji-kb] |
-| [IMG2-gen-image-prompt](IMG2-gen-image-prompt.md) | 3 | 生成 AI 生图提示词 | general | [shiji-kb] |
-| [IMG3-add-war-map](IMG3-add-war-map.md) | 5 | 战役地图截图 | classical-chinese | [shiji-kb] |
-| [IMG4-design-svg](IMG4-design-svg.md) | 5 | 为页面设计 SVG 配图 | general | [shiji-kb] |
-| [IMG5-fetch-book-cover](IMG5-fetch-book-cover.md) | 5 | 书封图片获取注入（Open Library/Google Books，supersedes IMG2-fetch-book-cover） | general | [ai-history, general] |
 | [IMG6-extract-corpus-portrait](IMG6-extract-corpus-portrait.md) | 20 | 从书稿提取人物肖像注入（corpus 图片标记→person 词条 image 字段） | general | [shiji-kb] |
 | [IMG7-batch-fetch-portrait](IMG7-batch-fetch-portrait.md) | 3 | Wikimedia 人物肖像批量获取（英文名→Wikipedia API→image 字段） | general | [ai-history, general] |
 | [IMG8-batch-image-quality](IMG8-batch-image-quality.md) | 15 | 批量插图质量修复 | general | [shiji-kb] |
-| [IMG9-historical-map](IMG9-historical-map.md) | 15 | 从历史地图集裁切地图截图（place/state 页面） | classical-chinese | [shiji-kb] |
 | [IMG10-find-fig-by-context](IMG10-find-fig-by-context.md) | 15 | 基于图注+上下文从 chapter 文件寻找配图（只为直接相关页面配图） | academic-text | [aima] |
+
+**② 书籍封面**
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| [IMG2-fetch-book-cover](IMG2-fetch-book-cover.md) | 2 | 获取书籍封面 | general | [shiji-kb] |
+| [IMG5-fetch-book-cover](IMG5-fetch-book-cover.md) | 5 | 书封图片获取注入（Open Library/Google Books，supersedes IMG2-fetch-book-cover） | general | [ai-history, general] |
+
+**③ 地图与 SVG**
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| [IMG3-add-war-map](IMG3-add-war-map.md) | 5 | 战役地图截图 | classical-chinese | [shiji-kb] |
+| [IMG4-design-svg](IMG4-design-svg.md) | 5 | 为页面设计 SVG 配图 | general | [shiji-kb] |
+| [IMG9-historical-map](IMG9-historical-map.md) | 15 | 从历史地图集裁切地图截图（place/state 页面） | classical-chinese | [shiji-kb] |
+
+**④ 通用配图与 QA**
+
+| 文件 | WU | 说明 | scope | sources |
+|------|-----|------|-------|---------|
+| [IMG1-fetch-image](IMG1-fetch-image.md) | 5 | Wikimedia 获取图片（featured 专用） | general | [shiji-kb] |
+| [IMG2-gen-image-prompt](IMG2-gen-image-prompt.md) | 3 | 生成 AI 生图提示词 | general | [shiji-kb] |
 | [IMG11-image-caption-qa](IMG11-image-caption-qa.md) | 5 | 插图 caption 完整性 QA（冒号数/caption 存在性/图片文件存在；集成至 /comply） | all-wikis | [aima] |
 
 ### KLG · 知识库管驭
