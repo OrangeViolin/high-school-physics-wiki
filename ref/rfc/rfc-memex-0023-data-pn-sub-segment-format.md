@@ -1,6 +1,6 @@
 # RFC-memex-0023: data-pn.md 新增 NNN-PPP-SSS 子段 PN 格式定义
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-24
 - **Issue**: https://github.com/baojie/memex/issues/139
 - **Source wiki**: memex

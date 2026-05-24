@@ -12,28 +12,30 @@ born: 2026-05-24
 
 # FIX26 pn-index-repair — PN 索引与父子关系完整性检查修复
 
-**定义**：扫描已分配的 PN 索引（`pn-source.json`、`section_pn_index.json` 等），检查父子关系完整性、PN→页面映射一致性、pn_prefix 与 chapter-order 对齐。**只报告不修复**（索引问题涉及全局重映射，需人工介入）。
+**定义**：扫描已分配的 PN，检查父子关系完整性、PN→页面映射一致性、pn_prefix 与 chapter-order 对齐。**只报告不修复**（索引问题涉及全局重映射，需人工介入）。
 
 > 执行时机：在 FIX24（定义格式检查）通过后、5-F（PN 检索源构建）之前执行。确认索引结构完好再构建检索源。
+>
+> **适用说明**：A 类（父子关系）和 C 类（pn_prefix 一致性）无需索引文件，适用于所有 wiki。B 类（PN 映射完整性）依赖 `pn-source.json` 索引文件，仅构建了该索引的 wiki 执行。
 
 ## 检查项
 
 ### A 类 — 父子关系完整性
 
-检查 PN 父子段结构是否断裂（如子段 `[36.1]` 存在但父段 `[36]` 缺失）。
+检查 PN 父子段结构是否断裂（如子段 `[NNN-PPP-SSS]` 存在但父段 `[NNN-PPP]` 缺失）。
 
 | 检查 | 检测方法 | 合格标准 |
 |------|---------|---------|
-| A1 父编号缺失 | 扫描所有带子缀的 PN（`NNN-PPP.X`），确认父段存在 | 0 处缺少父编号 |
-| A2 子编号不连续 | 同一父段下的子编号序列是否连续（.1, .2, .3…） | 无跳号 |
-| A3 子编号越界 | 子编号是否超出合理范围（如 .100 可能异常） | 无异常值 |
+| A1 父编号缺失 | 扫描所有带子缀的 PN（`NNN-PPP-SSS`），确认父段 `NNN-PPP` 存在 | 0 处缺少父编号 |
+| A2 子编号不连续 | 同一父段下的子编号序列是否连续（001, 002, 003…） | 无跳号 |
+| A3 子编号越界 | 子编号是否超出合理范围（如 100 可能异常） | 无异常值 |
 
-**示例错误**（shiji-kb 周本纪）：
+**示例错误**：
 
 ```
-行 224: 缺少父编号 [36]
-  → 子编号: [36.1], [36.2], [36.3]
-  → 建议：在行224之前插入 [36]
+行 224: 缺少父编号 [005-042]
+  → 子编号: [005-042-001], [005-042-002], [005-042-003]
+  → 建议：在行224之前插入 [005-042] 或将子段改为独立 PN
 ```
 
 ### B 类 — PN 映射完整性
@@ -77,7 +79,7 @@ python3 wiki/scripts/lint_pn_prefix.py --dir docs/wiki/pages/ --order ref/chapte
 
 ```bash
 # 列出所有子段 PN
-grep -rn '\[[0-9P][0-9P][0-9P]-[0-9][0-9][0-9]\.[0-9]' docs/wiki/pages/
+grep -rn '\[[0-9P][0-9P][0-9P]-[0-9][0-9][0-9]-[0-9][0-9][0-9]' docs/wiki/pages/
 
 # 列出所有 pn_prefix
 grep -rh 'pn_prefix:' docs/wiki/pages/ | sort | uniq -c
@@ -100,4 +102,4 @@ grep -rh 'pn_prefix:' docs/wiki/pages/ | sort | uniq -d
 | PRE20-build-pn-source | 后继 | PRE20 构建 pn-source.json，FIX26 确保其原料完整 |
 | QUO10-cross-chapter-pn-verify | 互补 | QUO10 检查编号连续性，FIX26 检查索引结构 |
 | FIX24-pn-structure-verify | 前置 | FIX24 先确保定义格式正确，FIX26 再检查索引完整性 |
-| PRE2-split-long-paragraph | 前置 | 超长段落拆分后会产生父子 PN，FIX26 验证父子关系 |
+| PRE2-split-long-paragraph | 相关 | 拆分超长段落时可选择使用子段 PN（`NNN-PPP-SSS`）保留父子关系语义，FIX26 验证其结构完整性 |
