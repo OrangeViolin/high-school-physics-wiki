@@ -297,7 +297,7 @@ find . -name "*.css" -not -path "*/node_modules/*" | xargs grep -n "opacity\|col
 
 ```bash
 # 检查项目关键文件是否存在（管线完整性）
-ls local/config.md 2>/dev/null && echo "config: OK" || echo "config: 缺失"
+ls local/config/why.config.md 2>/dev/null && echo "config: OK" || echo "config: 缺失"
 ls BIRTH.md 2>/dev/null && echo "BIRTH: OK" || echo "BIRTH: 缺失"
 ls wiki/scripts/add_page.py 2>/dev/null && echo "add_page: OK" || echo "add_page: 缺失"
 ```

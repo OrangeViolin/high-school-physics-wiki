@@ -1,6 +1,6 @@
 ---
 name: editor
-description: Wiki 编委审稿：检查近期 butler 工作是否违反质量规范，输出分级违规报告，给出具体纠正建议。项目路径见 local/config.md。
+description: Wiki 编委审稿：检查近期 butler 工作是否违反质量规范，输出分级违规报告，给出具体纠正建议。项目路径见 local/config/editor.config.md。
 ---
 
 # /editor — Wiki 编委审稿
@@ -20,7 +20,7 @@ description: Wiki 编委审稿：检查近期 butler 工作是否违反质量规
 
 ## 工作目录
 
-见 `.claude/skills/editor/local/config.md`。
+见 `local/config/editor.config.md`。
 
 ## 工作流程
 

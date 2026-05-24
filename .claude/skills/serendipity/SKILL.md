@@ -1,6 +1,6 @@
 ---
 name: serendipity
-description: 从 Wiki 随机抽取 1-3 个页面作为灵感种子，到网上搜索相关分析文章，发现 Wiki 真正的缺口并补齐。可接受参数指定灵感方向。项目路径见 local/config.md。
+description: 从 Wiki 随机抽取 1-3 个页面作为灵感种子，到网上搜索相关分析文章，发现 Wiki 真正的缺口并补齐。可接受参数指定灵感方向。项目路径见 local/config/serendipity.config.md。
 ---
 
 # /serendipity — 随缘探索 Skill
@@ -9,7 +9,7 @@ description: 从 Wiki 随机抽取 1-3 个页面作为灵感种子，到网上�
 
 **从 Wiki 自身出发，借外部视角照亮盲区。**
 
-从现有 Wiki 随机抽取种子页面，以它们为起点搜索相关分析文章，再反过来发现 Wiki 的缺口。外部资料只提供选题灵感，词条正文须基于书中内容（corpus 路径见 local/config.md）。
+从现有 Wiki 随机抽取种子页面，以它们为起点搜索相关分析文章，再反过来发现 Wiki 的缺口。外部资料只提供选题灵感，词条正文须基于书中内容（corpus 路径见 local/config/serendipity.config.md）。
 
 ## 参数
 

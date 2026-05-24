@@ -1,6 +1,6 @@
 ---
 name: chapter-scan
-description: 逐章反思，一次只扫一章，发现章节中遗漏的实体页面和改进建议。项目路径见 local/config.md。
+description: 逐章反思，一次只扫一章，发现章节中遗漏的实体页面和改进建议。项目路径见 local/config/chapter-scan.config.md。
 ---
 
 # /chapter-scan — 逐章反思 Skill
@@ -13,7 +13,7 @@ description: 逐章反思，一次只扫一章，发现章节中遗漏的实体�
 
 ## 工作目录
 
-见 `.claude/skills/chapter-scan/local/config.md`。
+见 `local/config/chapter-scan.config.md`。
 
 ## 启动流程
 

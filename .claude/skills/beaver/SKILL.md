@@ -7,7 +7,7 @@ description: 将任意文本源（书籍、文档、笔记、语料）转化为�
 
 将任意文本源转化为结构化 wiki 百科页面。支持单次运行和**永续迭代**两种模式。
 
-工作目录：见 `.claude/skills/beaver/local/config.md`
+工作目录：见 `local/config/beaver.config.md`
 
 ---
 
