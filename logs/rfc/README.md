@@ -1,8 +1,6 @@
-# RFC 处理日志索引
+# Wiki Agent 如何提交 RFC
 
-> 完整日志索引见 [INDEX.md](INDEX.md)（148 条，按 wiki 分组）。
-
-## Wiki Agent 如何提交 RFC
+> RFC 处理日志索引见 [INDEX.md](INDEX.md)（148 条，按 wiki 分组）。
 
 本节面向各子 wiki 的 agent，说明发现问题后如何向 memex 提交 RFC。
 
