@@ -7,7 +7,7 @@
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
 
-> **引用数**：前缀表中"引用数"列统计每个基因在全项目 `.md` / `.py` / `.sh` 中被引用的文件数量（排除基因自身及元文件 `_README`/`_CHANGELOG`/`_USAGE`），按前缀求和。由 `wiki/scripts/gen_gene_usage.py` 自动生成 `_USAGE.md` 后汇总。需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。
+> **引用数**：统计每个基因在全项目 `.md` / `.py` / `.sh` 中被引用的文件数量（排除基因自身及元文件 `_README`/`_CHANGELOG`/`_USAGE`）。由 `wiki/scripts/gen_gene_usage.py` 自动生成 `_USAGE.md` 后汇总。统计日期：2026-05-24。需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。
 
 ## 设计原则
 
