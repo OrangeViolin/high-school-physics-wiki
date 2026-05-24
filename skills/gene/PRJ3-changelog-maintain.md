@@ -42,6 +42,7 @@ born: 2026-05-14---
 | `refactor` | 重构 |
 | `skill` | 技能变更 |
 | `gene` | 基因变更 |
+| `chore` | 杂项（构建、依赖、配置等非功能性变更） |
 | `meta` | 项目基础设施 |
 
 也可按 Keep a Changelog 风格使用 Added/Changed/Fixed 分类。
