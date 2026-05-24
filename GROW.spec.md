@@ -22,7 +22,8 @@
 
 > Phase 2 是三层嵌套循环（外层 Phase 2.N、中层类型轮次、内层单轮 butler），控制状态以机读 JSON 文件存储，避免 butler 每轮扫描历史日志重建上下文。
 >
-> **reconciliation 规则**：`grow_state.json` 是缓存，`pages.json` 是 ground truth。pre-flight check 发现两者不一致时，以 `pages.json` 为准，自动修正 state，在本轮日志写 `WARN: state reconciled`，不阻塞本轮执行。
+> **权威设计文档**：`$MEMEX_ROOT/ref/spec/grow-state-machine.md`
+> 本节为摘要，字段语义、决策算法、状态转移规则、Reconciliation、不变式断言均以该文件为准。
 
 **文件路径**：`<wiki根目录>/local/state/grow_state.json`
 
@@ -36,48 +37,42 @@
   "phase2_iteration": 1,
   "phase2_closed": false,
 
-  "current_type": "concept",
-  "type_queue": ["{{type1}}", "{{type2}}", "{{type3}}"],
-  "closed_types": [
-    {
-      "type": "{{已关闭类型示例}}",
-      "closed_at_round": {{N}},
-      "final_count": {{N}},
-      "evv6_score": {{score}}
-    }
-  ],
+  "current_type": "{{第一个扩张类型}}",
+  "type_queue": ["{{type2}}", "{{type3}}"],
+  "closed_types": [],
 
   "counters": {
-    "current_round": 47,
-    "type_round": 12,
-    "rounds_since_last_evv5": 7,
-    "rounds_since_last_discover": 4,
-    "discover_streak_low": 1
+    "current_round": 0,
+    "type_round": 0,
+    "rounds_since_last_evv5": 0,
+    "rounds_since_last_discover": 0,
+    "discover_streak_low": 0
   },
 
   "thresholds": {
     "evv5_interval": 10,
     "discover_queue_threshold": 10,
+    "discover_periodic_interval": 10,
     "type_close_streak": 3,
     "type_close_new_candidate_min": 3
   },
 
   "pending_new_types": [],
-  "last_updated_round": 47
+  "last_updated_round": 0
 }
 ```
 
-**字段说明**：
+**字段速查**（完整语义见 `grow-state-machine.md §1.2`）：
 
 | 字段 | 说明 |
 |------|------|
-| `grow_phase` / `phase2_iteration` | 外层循环位置（"2.1"/"2.2"/"3"）|
-| `current_type` / `type_queue` / `closed_types` | 中层循环位置 |
-| `counters.discover_streak_low` | 连续 discover 新候选 < 阈值的次数，中层退出的核心计数器 |
-| `counters.rounds_since_last_evv5` | 距上次 EVV5 轮数，≥ `thresholds.evv5_interval` 时触发 |
-| `thresholds` | 所有阈值集中管理，调整无需改 spec |
+| `grow_phase` | 字符串，当前子阶段（`"2.1"` / `"2.2"` / `"3"`）；与 `butler.json.grow_phase`（整数）含义不同，不互相赋值 |
+| `current_type` | 正在扩张的类型；仅 2.N-Z 处理期间为 `null` |
+| `counters.discover_streak_low` | 连续 discover 低产轮次数，达 `type_close_streak` 时触发类型关闭 |
+| `counters.rounds_since_last_evv5` | 距上次 EVV5 轮数；**类型切换时重置为 0** |
+| `thresholds.discover_periodic_interval` | 定期 discover 间隔（默认 10），与队列低水位触发互为补充 |
 | `pending_new_types` | 2.N-Z-B 总结写入；非空 → 必须启动 Phase 2.N+1 |
-| `last_updated_round` | 最后写入轮次，不记时间戳（butler 不是实时系统）|
+| `last_updated_round` | 最后写入轮次，用于检测 state 是否与日志同步 |
 
 ---
 
@@ -639,6 +634,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
     "thresholds": {
       "evv5_interval": 10,
       "discover_queue_threshold": 10,
+      "discover_periodic_interval": 10,
       "type_close_streak": 3,
       "type_close_new_candidate_min": 3
     },
@@ -718,65 +714,97 @@ print(f'pending_new_types={s[\"pending_new_types\"]}')
 "
 ```
 
-同时检查 state 与 pages.json 一致性（reconciliation）：
+同时检查 state 与 pages.json 一致性（reconciliation，完整规则见 `grow-state-machine.md §7`）：
 ```python
 import json
 from collections import Counter
 s = json.load(open('local/state/grow_state.json'))
 d = json.load(open('docs/wiki/pages.json'))
-entries = {k:v for k,v in d['pages'].items() if v.get('type') not in ('chapter','overview','list')}
-actual_count = Counter(v['type'] for v in entries.values()).get(s['current_type'], 0)
-# 若与 closed_types 记录的 final_count 有偏差，以 pages.json 为准并输出 WARN
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+
+actual_types = set(v['type'] for v in entries.values())
+known_types = (
+    set(s['type_queue'])
+    | ({s['current_type']} if s['current_type'] else set())
+    | {e['type'] for e in s['closed_types']}
+)
+untracked = actual_types - known_types
+missing   = known_types - actual_types
+if untracked:
+    print(f"WARN: pages.json 中有 state 未跟踪的类型: {untracked}")
+if missing:
+    print(f"WARN: state 中有 pages.json 无对应页面的类型: {missing}")
+# current_type 页数核验
+if s['current_type']:
+    actual_count = Counter(v['type'] for v in entries.values()).get(s['current_type'], 0)
+    for entry in s['closed_types']:
+        if entry['type'] == s['current_type'] and entry['final_count'] != actual_count:
+            print(f"WARN: state reconciled — {s['current_type']} "
+                  f"final_count {entry['final_count']} → {actual_count}")
+            entry['final_count'] = actual_count
 ```
 
-**第二步：决定本轮任务类型**（按优先级，第一个命中即决定）
+**第二步：null-guard**
 
-| 优先级 | 条件 | 本轮任务 |
+```python
+if s['current_type'] is None:
+    # 类型队列已空，进入 Phase 2.N-Z 处理流程，本轮停止决策
+    raise SystemExit("current_type is None → 执行 2.N-Z 总结流程")
+```
+
+**第三步：决定本轮任务类型**（按优先级，第一个命中即决定；完整算法见 `grow-state-machine.md §3`）
+
+| 优先级 | 条件 | 本轮 gene |
 |--------|------|---------|
-| 1 | `rounds_since_last_evv5 >= evv5_interval` | EVV5（对 current_type 反思）|
-| 2 | `discover_streak_low >= type_close_streak` | 关闭 current_type + 本轮同时执行 discover（切换后立即补充新类型候选）|
-| 3 | `queue_size < discover_queue_threshold` | SCN28 discover |
-| 4 | `stub% >= 20%` | RCH2 enrich 批次（2–3 页），暂停新建 |
-| 5 | `stub% in [15%, 20%)` | 标准轮（1 新建 + 1 enrich）|
-| 6 | 默认 | NEW1 新建 |
+| 1a | `rounds_since_last_evv5 >= evv5_interval` 且 `rounds_since_last_discover >= discover_periodic_interval` | `EVV5+SCN28`（两者同时到期，合并执行）|
+| 1b | `rounds_since_last_evv5 >= evv5_interval` | `EVV5` |
+| 2 | `discover_streak_low >= type_close_streak` | `CLOSE+SCN28`（关闭当前类型 + discover） |
+| 3 | `queue_size < discover_queue_threshold` 或 `rounds_since_last_discover >= discover_periodic_interval` | `SCN28` |
+| 4 | `stub% >= 20%` | `RCH2`（强制 enrich 2–3 页，暂停新建）|
+| 5 | `stub% in [15%, 20%)` | `NEW1+RCH2`（标准轮：1 新建 + 1 enrich）|
+| 6 | 默认 | `NEW1` |
 
-> **优先级 2 说明**：关闭当前类型与 discover 合并在同一轮执行，避免新类型启动时队列为空。
-> 关闭动作（写 closed_types、更新 current_type、重置计数器）先于 discover 执行。
+> **gene 枚举**：`NEW1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `CLOSE+SCN28` / `NEW1+RCH2` / `BLK3` / `EVV6`。
+> 日志 frontmatter 的 `gene` 字段必须是以上枚举值之一，不得随意命名。
+>
+> **优先级 2 说明**：关闭动作（写 closed_types、更新 current_type、重置计数器）先于 discover 执行，确保 discover 结果进入新类型的候选队列。
 
-**第三步：本轮日志 frontmatter 扩展**（在 2.1-D 格式基础上新增 4 个字段）
+**第四步：本轮日志 frontmatter 扩展**（在 2.1-D 格式基础上新增字段）
 
 ```yaml
 ---
 round: 47
 date: 2026-05-22
-type_round: 12          # 该类型内第几轮
+type_round: 12               # 该类型内第几轮
 phase: "2.1"
 current_type: concept
-discover_streak_low: 1  # 仅 discover 轮次必填，其余轮可省略
-gene: NEW1
+gene: EVV5+SCN28             # 必须是 gene 枚举值
+new_candidates: 5            # 仅含 SCN28 的轮必填，其余省略
 pages: [...]
 result: accept
 ---
 ```
 
-**第四步：EXIT-GATE 通过后更新 state**
+**第五步：EXIT-GATE 通过后更新 state**
 
 ```python
 import json
 
 s = json.load(open('local/state/grow_state.json'))
-gene = "{{本轮 gene}}"
-new_candidates = {{本轮 discover 发现的新候选数，非 discover 轮填 None}}
+gene = "{{本轮 gene}}"           # 必须是 gene 枚举值之一
+new_candidates = None            # SCN28 / CLOSE+SCN28 / EVV5+SCN28 轮填实际数值，其余填 None
 
 s['counters']['current_round'] += 1
 s['counters']['type_round'] += 1
 
-if gene == 'EVV5':
+# 使用 'in' 子串匹配支持复合 gene（EVV5+SCN28 / CLOSE+SCN28）
+if 'EVV5' in gene:
     s['counters']['rounds_since_last_evv5'] = 0
 else:
     s['counters']['rounds_since_last_evv5'] += 1
 
-if gene == 'SCN28':
+if 'SCN28' in gene or 'CLOSE' in gene:
     s['counters']['rounds_since_last_discover'] = 0
     if new_candidates is not None:
         if new_candidates < s['thresholds']['type_close_new_candidate_min']:
@@ -788,7 +816,7 @@ s['last_updated_round'] = s['counters']['current_round']
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
 ```
 
-**第五步：state 与页面文件同批 commit**
+**第六步：state 与页面文件同批 commit**
 
 ```bash
 git add local/state/grow_state.json docs/wiki/pages.json logs/gene-express/{{本轮日志}}
@@ -980,9 +1008,15 @@ result: accept / reject / defer
 执行步骤：
 
 ```bash
-# 1. 对该类型所有页面执行 wikilink 注入
-python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py" \
-  --type {{type}} --pages-dir docs/wiki/pages
+# 1. 对该类型所有页面执行 wikilink 注入（BLK3-wikilink-pass）
+python3 wiki/scripts/butler/bulk_wikilink.py --type {{type}}
+
+# wikify 完成后立即补录历史（bulk_wikilink.py 绕过了 record_revision.py）
+git diff --name-only HEAD -- 'docs/wiki/pages/*.md' | while read f; do
+  slug=$(basename "$f" .md)
+  python3 wiki/scripts/record_revision.py "$slug" \
+    --summary "wikify: BLK3 wikilink 注入（{{type}}）" --author butler
+done
 
 # 2. 扫描断链（断链 = gap 候选，直接入队）
 python3 "$MEMEX_ROOT/wiki/scripts/scan_broken_links.py" \
@@ -992,10 +1026,10 @@ python3 "$MEMEX_ROOT/wiki/scripts/scan_broken_links.py" \
 python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats
 git add wiki/public/backlinks.json
 
-# 4. 写入日志（格式同 2.1-D）
+# 4. 写入日志（格式同 2.1-D，gene: BLK3）
 ```
 
-> ⚠️ wikify **必须跳过标题行**（`^#{1,6}\s` 开头的行原样保留），否则会产生 `## [[...]]` 违规，需批量回修。
+> ⚠️ `bulk_wikilink.py` 内置跳过标题行的保护，但执行后**必须补录 record_revision.py**，否则 recent / history 界面不显示本次变更（见 `BLK3-wikilink-pass.md §写入铁律`）。
 > 断链条目入队前执行 SCN6 质量门（过滤通用词/过短词）。
 
 - [ ] wikify 完成后，关闭该类型并更新 state：
@@ -1014,8 +1048,10 @@ git add wiki/public/backlinks.json
   })
   s['type_queue'] = [t for t in s['type_queue'] if t != closed_type]
   s['current_type'] = s['type_queue'][0] if s['type_queue'] else None
+  # 重置所有类型级计数器；EVV5 间隔从新类型第 0 轮开始计
   s['counters']['type_round'] = 0
   s['counters']['discover_streak_low'] = 0
+  s['counters']['rounds_since_last_evv5'] = 0
   json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
   print(f'{closed_type} 已关闭，下一类型：{s["current_type"]}，剩余队列：{s["type_queue"]}')
   ```

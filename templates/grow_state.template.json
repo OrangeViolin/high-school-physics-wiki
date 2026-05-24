@@ -20,6 +20,7 @@
   "thresholds": {
     "evv5_interval": 10,
     "discover_queue_threshold": 10,
+    "discover_periodic_interval": 10,
     "type_close_streak": 3,
     "type_close_new_candidate_min": 3
   },
