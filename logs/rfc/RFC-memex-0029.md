@@ -6,17 +6,27 @@
 
 ---
 
-## ADM1 评审（2026-05-25）
+## ADM2 实施（2026-05-25）
 
-| 维度 | 得分 | 说明 |
-|------|------|------|
-| P 问题真实性 | 2/2 | 详细清点 50+ 处引用，4 类分级，7 个 skill 存在功能性 bug，可复现 |
-| R 根因准确性 | 2/2 | page_utils.get_public() 更新后未同步，skill 硬编码绕过 page_utils |
-| S 方案正确性 | 2/2 | 3-phase 分层合理（bug→docstring→docs），边界清晰（引擎路径不动） |
-| I 影响范围   | 2/2 | 全仓库，影响所有 wiki 的共享 skill 执行和文档准确性 |
-| X 变更风险   | 2/2 | 纯机械路径替换，每文件独立可逆，回滚成本极低 |
-| **总分**     | **10/10** | |
+**实施清单**：
 
-**决策**: accept
-**理由**: 清单详尽，方案务实分层，边界定义清晰，风险可控。
-**GitHub issue**: https://github.com/baojie/memex/issues/163
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | Phase 1: 7 个 skill 文件路径修正 | ✅ | beaver/chapter-scan/editor/grow/serendipity/why + local/config 文件 |
+| 2 | Phase 1: BIRTH.spec.md 数据路径 | ✅ | pages.lite.json + backlinks.json |
+| 3 | Phase 2: 22+ 脚本 docstring 路径修正 | ✅ | 27 文件 47 处替换（含 butler/ + hooks/） |
+| 4 | Phase 3: ref/spec/ 数据路径修正 | ✅ | 8 文件 23 处替换，引擎路径不动 |
+| 5 | 额外: .claude/skills/README.md | ✅ | 3 处依赖路径 |
+| 6 | 额外: skills/butler/SKILL.md | ✅ | 2 处路径 |
+
+**Commits**:
+- 3abd671a80f0a7a2c34d5c3ab2eaa5552f08dd86: implement RFC-memex-0029
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无。全部 3 阶段按 RFC 要求完整实施，引擎路径保持不变。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

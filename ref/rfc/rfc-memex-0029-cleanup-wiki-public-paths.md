@@ -1,6 +1,6 @@
 # RFC-memex-0029: 清理 `wiki/public/` 过时路径引用
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-25
 - **Source wiki**: memex
 - **Target**: 全仓库
@@ -150,3 +150,10 @@
 ## Rollback
 
 每个文件的改动独立且可逆。如某处替换有误，`git checkout <file>` 恢复单个文件即可。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-25
+**Commits**:
+- baojie/memex@3abd671a80f0a7a2c34d5c3ab2eaa5552f08dd86: implement RFC-memex-0029: 全仓库 wiki/public/ → docs/wiki/ 数据路径统一
