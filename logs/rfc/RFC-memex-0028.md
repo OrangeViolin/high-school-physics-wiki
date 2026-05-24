@@ -22,3 +22,29 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/153
+
+---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 过时路径删除 | ⚠️ 跳过 | 已在 RFC-0027 实施中附带完成 |
+| 2 | CONSTITUTION 引用修正 | ✅ | §3.2 → 第七节 |
+| 3 | 遗漏模式 G | ✅ | 斜杠/顿号合并多 PN |
+| 4 | 遗漏模式 L | ✅ | 相邻含 PN 的 BQ 之间缺少空行 |
+
+**Commits**:
+- `51ba92e`: fix(QUO7): RFC-memex-0028 QUO7 文档修复
+- `180a0cd`: docs(rfc): RFC-memex-0028 ADM3 review
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无——所有修复均按 RFC 要求完整实施
+**Issue 关闭**: 是（#153 closed）
+**RFC Status 更新**: implemented
