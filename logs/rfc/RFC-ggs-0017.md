@@ -37,7 +37,7 @@
 > 实施位置从 RFC 原定的 NEW1-create-page.md 调整为 BIRTH.spec.md Phase 9-A。**原因**：gene 应只做一件事，编排逻辑归属 BIRTH.spec.md（用户指令）。
 
 **Commits**:
-- （待 commit）
+- `6915ab4`: feat(BIRTH): RFC-ggs-0017 9-A 试建核验增加 QUO7 PN 格式质检步骤
 
 ---
 
