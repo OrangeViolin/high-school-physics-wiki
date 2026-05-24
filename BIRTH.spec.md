@@ -56,8 +56,6 @@
   - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
 - [ ] 创建 `LAW.md`
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
-- [ ] 共享 skills 链接（已在 0-0 完成，幂等可重跑）：
-  `boot` `butler` `chapter-scan` `commit` `comply` `daily` `editor` `enrich` `evolve` `grow` `msg` `open` `rfc` `serendipity` `why` `wiki`
 - [ ] docs submodule 初始化
 - [ ] 创建 `local/gene/_context.md`（butler 读取的 wiki 专属执行上下文）：
   - PN 格式与章节范围
@@ -116,12 +114,13 @@
      ```json
      "Bash(bash wiki/scripts/skill_commit.sh*)",
      "Bash(bash wiki/scripts/wiki_commit.sh*)",
+     "Bash(git commit -F /tmp/gitmsg_*)",
      "Bash(git add ref/rfc/*)",
      "Bash(git add logs/rfc/*)",
      "Bash(git add logs/evolve/*)",
      "Bash(git add .claude/skills/*)"
      ```
-  3. 为 `/rfc`、`/evolve`、`/wiki`、`ADM4-commit` 创建 symlink（0-B 已完成）；`ADM4-commit` 通过 butler gene 调用，无需单独 symlink。
+  3. 以上 skill 已在 0-0 全局链接，无需 per-wiki symlink；`ADM4-commit` 通过 butler gene 调用，无需单独 symlink。
 
   详见 `$MEMEX_ROOT/ref/spec/skill-commit-gate.md`。
 
@@ -1109,7 +1108,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 > 目标：提升阅读体验（**可选步骤，默认跳过**）。此步骤在 PN 赋号**之后**执行，PN 已锚定作者原段落，拆分时首段保留 PN，子段不新增编号。
 >
-> `/boot` 执行到此处时，应询问用户："是否执行 PRE2 超长段落拆分？（默认：否）"。若用户回答否或无回应，直接跳至 4-G。
+> `/boot` 执行到此处时，应询问用户："是否执行 PRE2 超长段落拆分？（默认：否）"。若用户回答否或无回应，直接跳至 5-E。
 
 - [ ] **（可选）** 若用户确认执行：**PRE2**（[split-long-paragraph]($MEMEX_ROOT/skills/gene/PRE2-split-long-paragraph.md)）：统计各章超长段落，按语义边界（说话人切换、叙事跳转等）拆分
 - [ ] **（可选）** 不增删任何字符，不新增 PN 编号
@@ -1131,12 +1130,9 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 **目标**：将所有 chapter/preface 页面的 `[NNN-PPP]` 标注合并为 `data/pn-source.json`。这是全项目唯一的 PN 检索入口，所有需要 PN 换算的脚本均读此文件，包括 `corpus_search.py`。
 
-```bash
-python3 "$MEMEX_ROOT/wiki/scripts/build_pn_source.py"
-# 输出：data/pn-source.json，key = PN，value = 纯文本段落
-```
+执行基因 **[PRE20-build-pn-source]($MEMEX_ROOT/skills/gene/PRE20-build-pn-source.md)** 完成构建。
 
-- [ ] 执行构建脚本，确认输出无报错
+- [ ] 执行 PRE20，确认输出无报错
 - [ ] 验证条目数与 wiki chapter 中 PN 总数一致：
   ```bash
   python3 -c "import json; d=json.load(open('data/pn-source.json')); print(f'{len(d)} PN entries')"
