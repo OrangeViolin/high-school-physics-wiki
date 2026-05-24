@@ -73,25 +73,6 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
 EOF
 ```
 
-### Step 5 — QUO7 PN 格式质检
-
-对新建页面执行 PN 格式检查并自动修复——拦截逗号合并、半角括号等违规格式（CONSTITUTION §7.1）：
-
-```bash
-python3 "$MEMEX_ROOT/wiki/scripts/butler/pn_format_lint.py" {slug} --fix
-```
-
-若有自动修复（脚本输出 `Fixed:`），重新记录修订历史：
-
-```bash
-REVISION_LOG="docs/wiki/history/{bucket}/{slug}.md"
-if [ -f "$REVISION_LOG" ]; then
-  python3 "$MEMEX_ROOT/wiki/scripts/record_revision.py" \
-    docs/wiki/pages/{bucket}/{slug}.md \
-    --summary "fix: QUO7 auto-fix PN format"
-fi
-```
-
 ## 后置检查
 
 - frontmatter 含 id/type/label/description/quality
