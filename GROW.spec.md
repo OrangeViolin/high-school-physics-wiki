@@ -700,6 +700,8 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 ### 2.1-B-pre · 每轮 pre-flight check（强制，每轮第一步）
 
+> **每句有据**：本轮建页时须遵守"每句有据"铁律——正文每一句断言必须来自 corpus_search 命中段落，逐句标注 PN，禁止以训练数据常识替代原文依据（详见 NEW1-create-page.md Step 3）。
+
 butler 启动每一轮前，必须先读 state，决定本轮任务类型，再执行任何操作。
 
 **第一步：读 state**
