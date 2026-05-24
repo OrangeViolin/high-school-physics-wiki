@@ -10,10 +10,17 @@
 rev_id 格式（v2）: base62(sha256[:6])；v0 格式: YYYYMMDD-HHMMSS-<sha256[:6]>
 """
 from __future__ import annotations
-import argparse, difflib, fcntl, hashlib, json, os, re, sys
+import argparse, fcntl, hashlib, json, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent, find_page_file
+from v2_history import (
+    SNAP_INTERVAL,
+    _hex_to_base62, _base62_id,
+    _load_registries, _resolve_line, _line_hash,
+    _compute_delta, _apply_delta,
+    _diff, _read_jsonl, _extract_label, _iso,
+)
 
 _MEMEX  = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -30,131 +37,6 @@ ARCHIVE_BATCH  = 500    # 超出后一次归档最旧的条数
 
 HIST_MAX_BYTES     = 20 * 1024 * 1024   # history 文件超过 20 MB 触发归档
 HIST_ARCHIVE_BATCH = 50                  # 每次归档最旧的 50 条
-
-# ── v2 line-hash 常量 ─────────────────────────────────────────────────────────
-_BASE62    = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
-MIN_HASH_LEN  = 6
-SNAP_INTERVAL = 26   # 每 26 个 delta 插入一个 snap
-
-
-def _hash_bucket(h: str) -> str:
-    return h[0] + format(_BASE62.index(h[1]) % 16, 'x')
-
-
-def _hex_to_base62(hex_str: str) -> str:
-    n = int(hex_str, 16)
-    chars = []
-    while n:
-        chars.append(_BASE62[n % 62])
-        n //= 62
-    return ''.join(reversed(chars))
-
-
-def _base62_id(sha256_hex: str) -> str:
-    return _hex_to_base62(sha256_hex)[:6]
-
-
-def _load_registries(line_index_dir: Path) -> dict[str, dict[str, str]]:
-    regs: dict[str, dict[str, str]] = {}
-    for f in sorted(line_index_dir.glob("*.jsonl")):
-        bucket: dict[str, str] = {}
-        for raw in f.read_text(encoding="utf-8").splitlines():
-            raw = raw.strip()
-            if raw:
-                entry = json.loads(raw)
-                bucket[entry["h"]] = entry["l"]
-        regs[f.stem] = bucket
-    return regs
-
-
-def _resolve_line(h: str, regs: dict[str, dict[str, str]]) -> str:
-    return regs.get(_hash_bucket(h), {}).get(h, "")
-
-
-def _line_hash(line: str, regs: dict[str, dict[str, str]]) -> str:
-    full   = hashlib.sha256(line.encode("utf-8")).hexdigest()
-    b62    = _hex_to_base62(full)
-    bucket = _hash_bucket(b62)
-    reg    = regs.setdefault(bucket, {})
-    for length in range(MIN_HASH_LEN, 17):
-        h = b62[:length]
-        if h not in reg or reg[h] == line:
-            reg[h] = line
-            return h
-    raise RuntimeError(f"16位仍有碰撞: {line[:60]}")
-
-
-def _compute_delta(parent_ln: list[str], current_ln: list[str]) -> list[list]:
-    import difflib as _dl
-    sm = _dl.SequenceMatcher(None, parent_ln, current_ln)
-    ops = []
-    for tag, i1, i2, j1, j2 in reversed(sm.get_opcodes()):
-        if tag == "equal":
-            continue
-        if tag in ("delete", "replace"):
-            for k in reversed(range(i1, i2)):
-                ops.append(["del", k])
-        if tag in ("insert", "replace"):
-            for k in reversed(range(j1, j2)):
-                ops.append(["ins", i1, current_ln[k]])
-    return ops
-
-
-def _apply_delta(ln: list[str], dl: list[list]) -> list[str]:
-    result = list(ln)
-    for op in dl:
-        if op[0] == "del":
-            del result[op[1]]
-        elif op[0] == "ins":
-            result.insert(op[1], op[2])
-    return result
-
-
-def _diff(old: str, new: str, context: int = 2) -> list[list[str]]:
-    """行级 unified diff，返回 [["+"/"-"/" ", line], ...] 去掉 @@/---/+++ 头。"""
-    chunks = []
-    for line in difflib.unified_diff(
-        old.splitlines(keepends=True),
-        new.splitlines(keepends=True),
-        n=context,
-    ):
-        if line.startswith(("--- ", "+++ ", "@@ ")):
-            continue
-        op = line[0] if line else " "
-        text = line[1:].rstrip("\n") if line else ""
-        chunks.append([op, text])
-    return chunks
-
-
-def _extract_label(content: str) -> str | None:
-    """从页面 frontmatter 中提取 label 字段；无则返回 None。"""
-    if not content.startswith("---"):
-        return None
-    end = content.find("\n---", 3)
-    if end == -1:
-        return None
-    fm = content[3:end]
-    m = re.search(r"^label:\s*['\"]?(.+?)['\"]?\s*$", fm, re.MULTILINE)
-    return m.group(1).strip() if m else None
-
-
-def _iso(dt: datetime) -> str:
-    s = dt.strftime("%Y-%m-%dT%H:%M:%S%z")
-    return s[:-2] + ":" + s[-2:] if not s.endswith("Z") else s
-
-
-def _read_jsonl(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    entries = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line:
-            try:
-                entries.append(json.loads(line))
-            except json.JSONDecodeError:
-                pass
-    return entries
 
 
 def _rotate_history(page: str, entries: list[dict], file_size: int,
