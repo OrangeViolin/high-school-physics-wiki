@@ -1,6 +1,6 @@
 # RFC-memex-0027: QUO7 i18n 支持——非 CJK 页面 PN 检查适配 WIKI_LANG
 
-- **Status**: proposed
+- **Status**: implemented
 - **Date**: 2026-05-25
 - **Issue**: https://github.com/baojie/memex/issues/152
 - **Source wiki**: memex
@@ -87,6 +87,7 @@ K 模式的 fix 不变（始终输出半角）；E 模式在 `is_cjk=False` 时�
 
 ## Implementation
 
-**Review**:
-**Date**:
+**Review**: faithful
+**Date**: 2026-05-25
 **Commits**:
+- baojie/memex@706bb0d0cf5239b7c644dc25c78b4fef84d1fa4d: feat(QUO7): RFC-memex-0027 QUO7 i18n 支持
