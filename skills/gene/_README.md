@@ -252,11 +252,13 @@ EVV 是 wiki 结构的元层治理动作，专注于对页面 schema 和骨架�
 
 ### FIX · 错误修复（P0 最高优先级）
 
-FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现问题后立即触发。按紧急程度和修复代价分三类，依次执行：
+FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现问题后立即触发。按紧急程度和修复代价分五类，依次执行：
 
 - **① 内容恢复** — 数据丢失类问题，须发现后当轮处理。涵盖节/引文/expand 损失恢复、修订历史回填、Git blob 救援
-- **② 结构与格式修复** — 机械性问题，通常批量处理。涵盖 PN/wikilink/格式/公式等各类格式错误
-- **③ 语义与分类修复** — 需较高 LLM 推理代价，排在语义迭代阶段执行。涵盖类型审计、引文归因、类型体系演进
+- **② 格式修复** — PN/公式/括号/结构验证等机械性问题，通常批量处理
+- **③ Wikilink 修复** — Wikilink 合并/污染/误链等链接相关问题
+- **④ 内容专项修复** — 年表/队列/表格/分节等特定内容修复
+- **⑤ 语义与分类修复** — 需较高 LLM 推理代价，排在语义迭代阶段执行。涵盖类型审计、引文归因、类型体系演进
 
 三者共享一个入口：**FIX5**（audit-repair-queue）扫描内容损失并填充 repair 队列，供其余 FIX 消费。
 
@@ -270,9 +272,7 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FIX12-backfill-revision-history](FIX12-backfill-revision-history.md) | 25 | 批量回填修订历史（git log 解析 + 去重） | general | [shiji-kb] |
 | [FIX22-git-lost-found-extract](FIX22-git-lost-found-extract.md) | 8 | Git 丢失 blob 救援（lost-found 提取分类） | general | [shiji-kb] |
 
-**② 结构与格式修复**（通常批量处理）
-
-**格式修复**（PN/公式/括号/结构验证）
+**② 格式修复**（PN/公式/括号/结构验证）
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
@@ -282,7 +282,7 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FIX24-pn-structure-verify](FIX24-pn-structure-verify.md) | 15 | PN 段落结构验证与自动修复（跳跃编号/孤儿 PN/多段同号） | general | [aima] |
 | [FIX26-pn-index-repair](FIX26-pn-index-repair.md) | 12 | PN 索引一致性修复（修复后执行 build_pn_source.py 重建索引） | general | [aima] |
 
-**Wikilink 修复**
+**③ Wikilink 修复**
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
@@ -291,7 +291,7 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FIX15-frontmatter-wikilink-repair](FIX15-frontmatter-wikilink-repair.md) | 10 | Frontmatter 纯文本字段 Wikilink 污染修复 | general | [shiji-kb] |
 | [FIX16-wikilink-false-positive-purge](FIX16-wikilink-false-positive-purge.md) | 30 | 自动链接化误链批量清除（三道防线：黑名单/CJK 边界/英文边界） | general | [shiji-kb] |
 
-**内容专项修复**
+**④ 内容专项修复**
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
@@ -300,7 +300,7 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FIX13-office-table-duplicate-scan](FIX13-office-table-duplicate-scan.md) | 35 | 官职历任表重复/伪标题诊断（6 种误提取模式） | classical-chinese | [shiji-kb] |
 | [FIX25-section-position-repair](FIX25-section-position-repair.md) | 15 | 古籍分节位置修复 | classical-chinese | [shiji-kb] |
 
-**③ 语义与分类修复**（语义迭代阶段执行）
+**⑤ 语义与分类修复**（语义迭代阶段执行）
 
 | 文件 | WU | 说明 | scope | sources |
 |------|-----|------|-------|---------|
