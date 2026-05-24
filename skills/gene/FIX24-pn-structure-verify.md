@@ -30,6 +30,8 @@ born: 2026-05-24
 | A4 多 PN 并列 | `\[[0-9P].*,.*-` | ❌（需人工拆分） | 保留第一个 PN，其余删除 |
 | A5 段首遗漏 PN | 段落无 `[NNN-PPP]` 开头 | ❌（需人工赋号） | 报告段落位置 |
 | A6 内容重复 | 同一 PN 出现两次相同内容 | ❌（需人工去重） | 报告重复段落 |
+| A7 PN 后多余空格 | `]` 后紧跟 2+ 空格 | ✅ | 压缩为单空格 |
+| A8 PPP 超过 3 位 | `[NNN-\d{4,}]` 匹配 | ❌（需人工确认） | 报告溢出位置 |
 
 ### B 类 — 块定义 `pn=NNN-PPP`
 
@@ -62,50 +64,51 @@ born: 2026-05-24
 
 ### 全量扫描
 
+脚本自动识别章节页面（含 `pn_prefix` frontmatter），跳过非章节页面：
+
 ```bash
 python3 wiki/scripts/pn_structure_verify.py --dir docs/wiki/pages/
+```
+
+若要扫描所有文件（包括非章节页），使用 `--all`：
+
+```bash
+python3 wiki/scripts/pn_structure_verify.py --dir docs/wiki/pages/ --all
 ```
 
 输出格式示例：
 
 ```
-=== FIX24 报告 ===
+=== FIX24 报告（扫描 23 文件，跳过 1 非章节文件）===
+
 A类: 行内定义 [NNN-PPP]
-  A1 段首空格: 0 处
-  A2 NNN 非3位: 0 处
-  A3 错用括号: 2 处 ⚠️（可自动修复）
-    - ch03.md:45 [（003-015] → [003-015]
-    - ch05.md:78 [（005-022] → [005-022]
-  A4 多PN并列: 0 处
-  A5 遗漏PN: 0 处
-  A6 内容重复: 0 处
+  A1: 0 处
+  A2: 0 处
+  A3: 0 处
+  A4: 0 处
+  A5: 32 处
+    - ch05-historys-haves-and-have-nots.md:32 [A5] 段首遗漏 PN: 考古学家们常常把经过校正的和...
+    - ch08-apples-or-indians.md:57 [A5] 段首遗漏 PN: 由于新月沃地的谷物在野生状态中即已...
+  A6: 0 处
+  A7: 0 处 ✅（可自动修复）
+  A8: 0 处
 
 B类: 块定义 pn=NNN-PPP
-  B1 ::: 后缺空格: 1 处 ✅（可自动修复）
-    - ch03.md:92 :::image → ::: image
-  B2 图片块缺pn=: 0 处
-  B3 表格块缺pn=: 0 处
-  B4 pn=格式错误: 0 处
+  （无问题）
 
 C类: 不当赋号
-  C1 标题被赋PN: 0 处
-  C2 脚注遗漏PN: 0 处
-  C3 :::闭合行被赋PN: 0 处
-  C4 blockquote被赋PN: 0 处
-  C5 诗歌逐行赋PN: 0 处
+  （无问题）
 
 D类: 编号连续性
-  D1 章内跳号: 0 处
-  D2 起始非001: 0 处
-  D3 prefix不匹配: 0 处
+  （无问题）
 
-结论: ⚠️ 通过（2 处自动修复）
+总计: 32 处问题（0 处可自动修复）
 ```
 
 ### 自动修复模式
 
 ```bash
-# --fix 自动修复 A1/A3/B1/C1/C3 类问题
+# 自动修复 A1/A3/A7/B1/C1/C3 类机械性问题
 python3 wiki/scripts/pn_structure_verify.py --dir docs/wiki/pages/ --fix
 ```
 
