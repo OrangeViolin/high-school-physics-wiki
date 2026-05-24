@@ -623,7 +623,8 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
     "phase2_closed": False,
     "current_type": "{{第一个扩张类型}}",
     "type_queue": ["{{type1}}", "{{type2}}", "{{type3}}"],  # 按 2.1-B 确认的顺序
-    "closed_types": [],
+    "closed_types": [  # Pilot 已饱和类型（如 strategy）若存在，预登记到此列表
+    ],
     "counters": {
       "current_round": {{当前轮次}},
       "type_round": 0,

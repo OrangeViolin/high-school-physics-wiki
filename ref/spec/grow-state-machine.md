@@ -136,6 +136,9 @@ ELIF queue_size < discover_queue_threshold
      OR rounds_since_last_discover >= discover_periodic_interval:
     → gene = SCN28               # 队列低水位 或 定期刷新
 
+ELIF queue(current_type) == 0:
+    → gene = SCN28               # 当前类型候选耗尽，强制 discover（解决"僵尸轮"问题）
+
 ELIF stub% >= 20%:
     → gene = RCH2                # 强制 enrich，暂停新建
 
@@ -148,6 +151,7 @@ ELSE:
 
 **说明**：
 - `queue_size`：`logs/butler/queue.md` 中有效候选行数（去除已处理条目）
+- `queue(current_type)`：`logs/butler/queue.md` 中类型为 `current_type` 的有效候选行数
 - `stub%`：`pages.json` 中 `quality == 'stub'` 词条数 / 词条类页面总数
 - EVV5 检查的优先级高于 CLOSE，确保长期不做 EVV5 不会被 CLOSE 抢占
 
@@ -288,7 +292,7 @@ from collections import Counter
 s = json.load(open('local/state/grow_state.json'))
 d = json.load(open('docs/wiki/pages.json'))
 entries = {k: v for k, v in d['pages'].items()
-           if v.get('type') not in ('chapter', 'overview', 'list')}
+           if v.get('type') not in ('chapter', 'overview', 'list', 'skill')}
 
 actual_types = set(v['type'] for v in entries.values())
 known_types = (
