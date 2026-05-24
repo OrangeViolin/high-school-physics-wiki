@@ -1546,6 +1546,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 > 以下为整个 Phase 9 的批量循环运作规则，适用于 9-B 的全部轮次。
 
+<!-- MUST-COPY: 轮次计数规则，agent 按此更新 R 值 -->
 ### 轮次计数
 
 Phase 9 启动时在 `local/BIRTH.md` Phase 9 节初始化轮次计数器：
@@ -1566,6 +1567,7 @@ Phase 9 轮次：R=0
 
 ---
 
+<!-- MUST-COPY: 选页原则 + standard 档质量标准，agent 逐页对照 -->
 ### 质量目标
 
 每个 pilot 页面须达到 `standard` 档：
@@ -1580,13 +1582,28 @@ Phase 9 轮次：R=0
 | Frontmatter | 类型专属字段全部填写（按对应 schema 模板） |
 | quality 字段 | `quality: standard` |
 
-**选页原则**：先建无外部依赖的基础类型（如 concept/theory），再建引用它们的类型（如 person/system）；每类型仅选语料信息最丰富的 1 个实体；不选 chapter/list/overview 等元数据类型。
+---
+
+### 选页原则
+
+<!-- MUST-COPY: 每轮选页规则，决定建哪些实体 -->
+- **无外部依赖优先**：先建基础类型（concept/theory），再建引用它们的类型（person/system）
+- **每类型每轮仅选语料信息最丰富的 5 个实体**
+- **禁止选**元数据类型：chapter、list、overview、template 等
+- **禁止选**语料不足的实体（corpus_search 命中 < 3 条）
 
 ---
 
+<!-- MUST-COPY: 以下 ASCII 流程图含每轮操作指令，init 时必须原文复制，禁止摘要 -->
 ### 9-B 批量循环流程
 
 每种类型执行独立的三轮迭代，三轮结束后做元反思，再进入下一种类型。
+
+**关键操作规则**（嵌入在下图各轮中，此处显式列出供 agent 对照）：
+- **每轮选页数**：SCN27 每轮从语料选 **5 个**同类型实体，用 NEW1 建 standard 页
+- **日志格式**：`logs/gene-express/*-R{R}-{基因}-{T}-{轮次}.md`
+- **人工审核**：每轮完成后必须 ⏸ 暂停，等待用户确认后再进入下一轮
+- **模板继承**：r2 使用 EVV5 r1 更新后的模板，r3 使用 EVV5 r2 更新后的模板
 
 ```
 Phase 9 开始：R=0，在 local/BIRTH.md 记录
@@ -1655,6 +1672,7 @@ Phase 9 开始：R=0，在 local/BIRTH.md 记录
 
 ---
 
+<!-- MUST-COPY: 进度表 + 单元格填写规则，agent 维护此表 -->
 ### 轮次进度表
 
 在 `local/BIRTH.md` Phase 9 节维护进度表，**只记录轮次状态，不记录具体页面**。
