@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{Wiki Name}}</title>
+{{FAVICON_SVG}}
 
 <!-- CDN 基地址：本地 js/css 404 时自动降级至此（本地开发由 serve.js fallback 接管，CDN 仅用于静态部署） -->
 <meta name="cdn-base" content="https://baojie.github.io/memex/dist">

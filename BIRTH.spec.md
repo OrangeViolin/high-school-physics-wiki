@@ -262,6 +262,18 @@
   - `lang` 属性（`<html lang="zh-CN">`）由 i18n 插件在运行时动态更新，无需手动改
   - 架构要点：`css/main.css`、`js/core.js`、`plugins/` 本地由 serve.js `--fallback` 透明提供；生产由 CDN 提供
   - **⚠️ Footer 只保留一个**：`page-footer` 等引擎插件会在运行时向 `<footer>` 内注入分类标签。不要在此 `index.html` 中额外添加第二个 `<footer>`，否则页面底部会出现双 footer。
+- [ ] 生成内联 SVG favicon（替换 `{{FAVICON_SVG}}` 占位符）：
+  ```bash
+  # 从 local/config.md 读取主题色
+  PRIMARY=$(grep 'PRIMARY_COLOR' docs/wiki/local/config.md 2>/dev/null | grep -oP '#\w+' | tr -d '#')
+  PRIMARY=${PRIMARY:-"a82a2a"}
+  # 取 wiki 名称首字符
+  WIKI_NAME=$(grep 'WIKI_NAME' docs/wiki/local/config.md 2>/dev/null | head -1 | grep -oP '(?<=\|).*(?=\|)')
+  CHAR=$(echo "${WIKI_NAME:-W}" | sed 's/^\(.\).*$/\1/')
+  # 生成并替换
+  FAVICON="<link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23${PRIMARY}'/><text x='16' y='24' text-anchor='middle' font-family='serif' font-size='22' fill='%23f5f0e8' font-weight='bold'>${CHAR}</text></svg>\">"
+  sed -i "s|{{FAVICON_SVG}}|$FAVICON|" docs/wiki/index.html
+  ```
 - [ ] 验证 `index.html` JS/CSS 路径未偏离模板：
   ```bash
   grep -q 'href="css/main.css"'  docs/wiki/index.html || echo "❌ CSS路径错误，不得为 memex.min.css"
@@ -429,6 +441,11 @@
   export const DOC_TITLE = '{{Wiki 名称}} — {{一句话介绍}}';
   export const SEARCH_PLACEHOLDER     = '搜索词条…';
   export const SEARCH_PLACEHOLDER_FTS = '全文检索…';
+  // BOOK_DISPLAY: 首页书籍卡片渲染风格
+  //   'card'  — 单卷 wiki（如下图谱类知识库），每本书显示为大卡片
+  //   'strip' — 多卷 wiki（如书信集、年鉴），每本书显示为横条
+  // 判断依据：单卷 wiki（BOOK_META 只有 1 项）→ card；多卷 wiki（2+ 项）→ strip
+  export const BOOK_DISPLAY = 'strip';
   export const BOOK_META = [
     { label: '第一部分', subtitle: '第 1–N 章：…', min: 1, max: N },
   ];
@@ -441,6 +458,11 @@
   export const DOC_TITLE = '{{Wiki Name}} — {{One-line description}}';
   export const SEARCH_PLACEHOLDER     = 'Search entries…';
   export const SEARCH_PLACEHOLDER_FTS = 'Full-text search…';
+  // BOOK_DISPLAY: 首页书籍卡片渲染风格
+  //   'card'  — 单卷 wiki（如下图谱类知识库），每本书显示为大卡片
+  //   'strip' — 多卷 wiki（如书信集、年鉴），每本书显示为横条
+  // 判断依据：单卷 wiki（BOOK_META 只有 1 项）→ card；多卷 wiki（2+ 项）→ strip
+  export const BOOK_DISPLAY = 'card';
   export const BOOK_META = [
     { label: 'Part I', subtitle: 'Ch. 1–N: …', min: 1, max: N },
   ];
