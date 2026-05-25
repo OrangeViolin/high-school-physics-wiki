@@ -33,7 +33,7 @@ MAPPING = {
     'RCH6-reference-page-enrich': ('academic-text', ['ai-history', 'shiji-kb', 'tongjian'], 'reference enrich'),
     'RCH7-reading-guide-build': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'reading guide build'),
     'RFT7-year-page-dedup': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'year page dedup'),
-    'RFT8-group-by-query-refactor': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'group by query refactor'),
+    'QRY1-group-by-query-refactor': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'group by query refactor'),
     'SCN15-pn-accuracy-audit': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'PN accuracy audit'),
     'SCN17-broken-link-domain-filter': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'broken link domain filter'),
     'SCN2-chapter-scan': ('general', ['ai-history', 'honglou', 'three-body', 'shiji-kb', 'tongjian'], 'chapter scan'),

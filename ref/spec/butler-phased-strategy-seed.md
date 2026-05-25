@@ -332,7 +332,7 @@ gene 库现有 326 个基因、34 个前缀家族，已按功能分为 7 组（A
 | 任务 | 主要 gene |
 |------|----------|
 | 洞察类页面 | RCH4（multi-perspective）、RCH5（thematic-synthesis）、NEW31（science-reality-bridge）、NEW32（social-fabric-synthesis） |
-| List / query-based | NEW17/27/34（list/timeline/category）、QLT7（list-page-gap）、RFT8（group-by-query-refactor） |
+| List / query-based | NEW17/27/34（list/timeline/category）、QLT7（list-page-gap）、QRY1（group-by-query-refactor） |
 | 关系网络 | REL1-5、ONT1-2（本体构造） |
 | 应用层 | APP1-5（搜索/游戏化/语义探索） |
 
