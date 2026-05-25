@@ -20,14 +20,17 @@ const PLUGIN_NAME = 'pn-citation';
 // 第一段标识：标准 3-4 位章节 / P 前缀 / VVV 卷号前缀
 const _FIRST = '(?:[A-Z][A-Z0-9]{0,3}|[1-9]\\d?|P0[1-9]|\\d{3,4})';
 
-// 匹配段落开头的 PN 标签，如 [001-006]、[P03-002] 或 [BH-1977-001]
-const RE_PN_TAG = new RegExp(`<p>\\[(${_FIRST}-\\d{3,4})\\]([ \\t\\r\\n\\f]*)`, 'g');
+// 完整章节标识：VVV-NNN（卷号前缀+章节号）、纯章节号、或 P 前缀章节
+const _CH_ID = '(?:[A-Z][A-Z0-9]{0,3}-\\d{3,4}|[1-9]\\d?|P0[1-9]|\\d{3,4})';
 
-// 匹配引文写法 （001-006）、（BH-1977-001）等（全角或半角括号）
-const RE_CITATION_PLAIN = new RegExp(`([（(])(${_FIRST})-(\\d{3,4})([）)])`, 'g');
+// 匹配段落开头的 PN 标签，如 [001-006]、[P03-002] 或 [BH-002-001]
+const RE_PN_TAG = new RegExp(`<p>\\[(${_CH_ID}-\\d{3,4})\\]([ \\t\\r\\n\\f]*)`, 'g');
+
+// 匹配引文写法 （001-006）、（P03-002）、（BH-002-001）等（全角或半角括号）
+const RE_CITATION_PLAIN = new RegExp(`([（(])(${_CH_ID})-(\\d{3,4})([）)])`, 'g');
 
 // 匹配 wikilink 已展开形式
-const RE_CITATION_WIKILINK = new RegExp(`([（(])<a\\s[^>]*class="wikilink[^"]*"[^>]*>(${_FIRST})-(\\d{3,4})<\\/a>([）)])`, 'g');
+const RE_CITATION_WIKILINK = new RegExp(`([（(])<a\\s[^>]*class="wikilink[^"]*"[^>]*>(${_CH_ID})-(\\d{3,4})<\\/a>([）)])`, 'g');
 
 function expandAnchors(html) {
   return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span>$2');
