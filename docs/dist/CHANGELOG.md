@@ -1,0 +1,18 @@
+# Dist Changelog
+
+每次 `dist_build.sh` 构建的记录。版本 = JS 文件内容哈希。
+
+| Date | JS | CSS | Description |
+|------|----|-----|-------------|
+| 2026-05-13 | `8de7ca0b` | — | 首个 dist 构建：插件逐个 minify，多文件插件 bundle |
+| 2026-05-14 | `ac2c7caa` | — | i18n：全面重构引擎 UI 字符串走 `core.t()` |
+| 2026-05-14 | `aa822a9c` | — | i18n：消除 infobox/home/recent 全部硬编码中文字符串 |
+| 2026-05-14 | `1810ead3` | — | i18n：清除引擎所有硬编码中文字符串，完成通用化改造 |
+| 2026-05-14 | `bd9df6e3` | — | engine: rebuild dist bundle |
+| 2026-05-15 | `22791176` | — | engine: rebuild dist |
+| 2026-05-17 | `0964cba3` | `8a9fe2c0` | CSS 模块化、math 占位符方案、新插件 |
+| 2026-05-19 | `555a7d17` | `2b8360e0` | build(dist): 重新构建引擎 CDN 分发目录 |
+| 2026-05-21 | `c412833d` | `2b8360e0` | build(dist): 重新构建 docs/dist 产物 |
+| 2026-05-23 | `a71f7cc6d5` | `2b8360e0` | 重建 bundle，移除 plugins/ 目录，JS 版本哈希机制 |
+| 2026-05-25 | `9803692a` | `2b8360e0` | dist_build 静态 import → 动态 import，修复 bundle 执行顺序 |
+| 2026-05-25 | `b2dc0f11` | `2b8360e0` | 跳过 localConfig:no 插件配置加载，消除线上 404 |

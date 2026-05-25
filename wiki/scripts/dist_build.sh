@@ -112,7 +112,19 @@ export const wgEnabledPlugins = [
 // export const wgDisabledPlugins = ['plugin-id'];
 SETTINGS
 
+# 写入 changelog
+CHANGELOG="$DIST_DIR/CHANGELOG.md"
+TODAY=$(date '+%Y-%m-%d')
+LAST_ENTRY=$(tail -1 "$CHANGELOG" 2>/dev/null | grep "^| $TODAY |" || true)
+if [ -z "$LAST_ENTRY" ]; then
+  echo "| $TODAY | \`$JS_HASH\` | \`$CSS_HASH\` | |" >> "$CHANGELOG"
+else
+  # 同一天多次构建：更新最后一行
+  sed -i "\$s/| $TODAY | [^ ]* | [^ ]* /| $TODAY | \`$JS_HASH\` | \`$CSS_HASH\` /" "$CHANGELOG"
+fi
+
 echo ""
 echo "✓ 构建完成："
 echo "  js/memex.min.$JS_HASH.js   $(du -sh "$DIST_DIR/js/memex.min.$JS_HASH.js" | cut -f1)"
 echo "  css/memex.min.$CSS_HASH.css $(du -sh "$DIST_DIR/css/memex.min.$CSS_HASH.css" | cut -f1)"
+echo "  changelog 已追加（请补充说明）"
