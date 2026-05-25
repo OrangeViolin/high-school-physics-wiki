@@ -21,3 +21,26 @@
 **理由**: 问题明确，方案简洁零风险。
 
 **GitHub issue**: https://github.com/baojie/memex/issues/177
+
+---
+
+## ADM2 实施（2026-05-26）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | Phase 0 LAW.md 增加语料页类型模板 | ✅ | BIRTH.spec.md 0-B 中嵌入模板行 |
+| 2 | Phase 4 增加导入前检查 | ✅ | BIRTH.spec.md 4-A 首行增加确认步骤 |
+
+**变更文件**：
+- `BIRTH.spec.md`：两处规范文字补充
+
+---
+
+## ADM3 Review（2026-05-26）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
