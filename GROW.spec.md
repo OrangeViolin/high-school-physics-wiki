@@ -1772,8 +1772,8 @@ if limit > 0:
 | 2 | `rounds_since_last_discover >= discover_periodic_interval` 或 `queue_size < discover_queue_threshold` | `SCN28` | 候选补充 |
 | 3 | `rounds_since_last_w5 >= w5_interval` | `W5-REFLECT` | 强制质量反思 |
 | 4 | 滚动窗口内 `new1_count_window > rolling_new1_max` | `RCH1` 或 `RCH2` | 比例纠偏强制 enrich（见注） |
-| 5 | `stub% >= 20%` | `RCH1` 或 `RCH2` | 强制 enrich 2–3 页（见注） |
-| 6 | 默认 | `NEW1` | 新建 1 页（basic 档）|
+| 5 | `stub% >= 20%` | `RCH1` 或 `RCH2` | 强制 enrich 5 页（见注） |
+| 6 | 默认 | `NEW1` | 新建 5 页（basic 档）|
 
 > **gene 枚举**（Phase 3）：`NEW1` / `RCH1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`。
 > 日志 frontmatter 的 `gene` 字段必须是以上枚举值之一。
@@ -1828,8 +1828,9 @@ json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, inden
 
 **第六步：决定后的动作**
 
-- `NEW1` → 建 1 页 basic（使用 NEW1 完整流程，含 corpus_search + 写作 + frontmatter）
-- `RCH2` → 从 `logs/butler/queue.md` 选新建最早的 low-quality 页面 enrich 1–2 页（优先选质量最低的）
+- `NEW1` → 建 5 页 basic（每页使用 NEW1 完整流程，含 corpus_search + 写作 + frontmatter）
+- `RCH1` → 从 `logs/butler/queue.md` 选新建最早的 low-quality 页面追加内容 5 页（优先选质量最低的）
+- `RCH2` → 从 `logs/butler/queue.md` 选新建最早的 low-quality 页面 enrich 5 页（优先选质量最低的）
 - `SCN28` / `EVV5` / `W5-REFLECT` → 各自的标准流程
 - `BLK3` → 类型完成后执行（见 3.1-E），不走此决策矩阵
 
@@ -1984,10 +1985,10 @@ done
 
 **gene 枚举值**（Phase 3 版本）：
 
-Phase 3 有效的 gene 值：`NEW1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`
+Phase 3 有效的 gene 值：`NEW1` / `RCH1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`
 
-> `RFT` 只在 enrich 页面 ≥ 3 次、触发 restructure 的 RCH2 轮次中使用。
-> 一个轮次同时做了 enrich 和 restructure（同一页）→ 日志 gene 填 `RCH2`，在备注中注明 restructure。
+> `RFT` 只在 enrich 页面 ≥ 3 次、触发 restructure 的 RCH1/RCH2 轮次中使用。
+> 一个轮次同时做了 enrich 和 restructure（同一页）→ 日志 gene 填 `RCH1` 或 `RCH2`，在备注中注明 restructure。
 
 **日志 frontmatter**（与 Phase 2 区别处标 `★`）：
 
