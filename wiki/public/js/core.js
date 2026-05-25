@@ -92,24 +92,27 @@ async function loadPlugins(core) {
   const preloaded = window.__wikiPreloadedPlugins;
   if (preloaded) {
     const disabledSet = new Set(wgDisabledPlugins);
-    for (const entry of preloaded.entries) {
-      if (disabledSet.has(entry.id)) {
-        console.debug(`[plugin] ${entry.id} 已在 wgDisabledPlugins 中，跳过`);
-        continue;
+    const entries = preloaded.entries.filter(e => !disabledSet.has(e.id));
+
+    // 阶段 1：并行加载所有插件配置
+    const configMap = {};
+    await Promise.all(entries.map(async entry => {
+      if (entry.localConfig !== 'no') {
+        configMap[entry.id] = await import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}));
       }
+    }));
+
+    // 阶段 2：顺序初始化插件（init 会写 core，不能并发）
+    for (const entry of entries) {
       const mod = preloaded.modules[entry.entry];
       if (!mod) continue;
-      let localConfig = {};
-      if (entry.localConfig !== 'no') {
-        localConfig = await import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}));
-      }
       const p = mod.default;
       if (!p || typeof p.init !== 'function') {
         console.warn(`[plugin] ${entry.id} 缺少 default.init`);
         continue;
       }
       try {
-        await p.init(core, localConfig);
+        await p.init(core, configMap[entry.id] ?? {});
         core.plugins.push({
           id:          entry.id,
           name:        entry.name        || entry.id,
