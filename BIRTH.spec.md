@@ -898,6 +898,10 @@ description: One-line description
 
 ## Phase 4：章节导入与目录
 
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+> 确保 `docs/wiki/pages/` 和 `docs/wiki/history/` 根目录无直接 `.md` 文件（详见 `LNT16`）。
+>
 > **前置条件**：`corpus/raw/<project>/doc_final.md` 存在（Phase 3 完成的标志，A/C 类）或 `MANIFEST.md` 存在（B 类多文件场景）。
 > **目标**：所有章节（含前言、附录、参考文献）以 `type: chapter` 页面形式进入 Wiki，首页出现书籍结构导航，读者可按部分/章节入口阅读。
 > **本 Phase 不做 PN**（段落编号）——内容原文导入即可，PN 留 Phase 5。
@@ -1053,6 +1057,9 @@ TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`
 
 ## Phase 5：PN 段落编号
 
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+>
 > **前置条件**：Phase 4 章节导入完成（`docs/wiki/pages/` 下所有章节页面已生成）。
 > **目标**：所有章节页面（含非正文章节）按原书次序分配 `[NNN-PPP]` 段落编号，
 > 建立可供词条引用的 PN 体系。
@@ -1320,6 +1327,9 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 5 全书 PN 段落编号完成"
 
 ## Phase 6：基础数据建设
 
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+>
 > **目标**：建立句子库（Sentence Index）和全文索引（FTS Index），作为内容分析（butler SCN5、QUO20 等）和前端搜索的基础数据。
 > 本 Phase 两个任务各自独立，可并行执行。
 >
@@ -1390,6 +1400,9 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 6-B 全文索引构建完成"
 
 ## Phase 7 — 知识结构摸底与类型体系调整
 
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+
 **前置条件**：Phase 6 完成（基础数据就绪），**非章节词条建立之前**执行。
 
 **目标**：推导该 wiki 的实体类型体系，调整 `config/types.js` 配置，为后续通过 NEW1 批量建页和分类查询建立类型先验。
@@ -1453,6 +1466,9 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 ---
 
 ## Phase 8 — Butler 准备期
+
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 7 完成（类型体系和图式模板就绪），且 5-F `data/pn-source.json` 已构建。
 
@@ -1604,6 +1620,9 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 ---
 
 ## Phase 9 — 类型 Pilot（SCN27/EVV5 循环）
+
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 8 完成（butler 基础设施就绪、首轮试跑无报错）。
 
@@ -1999,6 +2018,9 @@ python3 wiki/scripts/build_registry.py
 ---
 
 ## Phase 10 — 总结复盘与启动 Butler
+
+> **分桶结构检查**（Phase 启动时执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 9 全部类型的 EVV6 完成且人工审核通过。
 

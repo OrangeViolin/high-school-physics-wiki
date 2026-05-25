@@ -520,6 +520,9 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 ## Phase 2：广度扩张（Phase 2.1 起）（Expansion，R~50–500）
 
+> **分桶结构检查**（Phase 启动时执行一次，`LNT16`）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+>
 > **目标**：按类型顺序逐一扩张，每种类型的主要候选耗尽后再推进下一种，
 > 最终 stub% < 20%，主要类型覆盖率 > 60%。
 >
@@ -1486,6 +1489,9 @@ butler_round_end: R{{N_end}}
 ---
 
 ### 3.0 前置核验
+
+> **分桶结构检查**（Phase 3 启动时执行一次，`LNT16`）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 在进入 Phase 3 批量扩张之前，确认 Phase 2 已真正完成，基线数据完整。
 
@@ -2465,6 +2471,9 @@ butler_round_end: R{{N_end}}
 
 ### 4-0 Phase 3 遗留任务扫描（先于体检执行）
 
+> **分桶结构检查**（Phase 4 启动时执行一次，`LNT16`）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+
 **目标**：在执行全库 Lint 扫描之前，回顾 Phase 3 全程 gene-express 日志，
 提取各轮总结中"提到过但未完成"的工作项，判断是否纳入本次 Phase 4 执行计划。
 
@@ -2997,6 +3006,9 @@ stub_pct_after: {{%}}
 ### 5.0 Phase 5 初始化
 
 #### 5.0-A 启动条件
+
+> **分桶结构检查**（Phase 5 启动时执行一次，`LNT16`）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 进入 Phase 5 前，确认：
 - Phase 4 退出条件全部满足（`butler.json` 中 `grow_phase = 5`）
