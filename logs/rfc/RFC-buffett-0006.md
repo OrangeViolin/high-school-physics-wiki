@@ -21,3 +21,15 @@
 **理由**: 问题小但明显，方案零风险。
 
 **GitHub issue**: https://github.com/baojie/memex/issues/176
+
+---
+
+## Post-close improvement（2026-05-26）
+
+条件渲染仅隐藏了显示层，personCount 的计算和传参仍在。后完全移除：
+
+- `home/index.js`：删除 `personCount` 计算、`personSegment` 逻辑、`buildHeroHtml` 传参
+- `hero/index.js`：删除 `buildHeroHtml` 函数签名和 countText 中的 personCount 段
+
+**Commits**:
+- baojie/memex@7ef2b61: fix(home,hero): 彻底移除 hero 统计区 personCount
