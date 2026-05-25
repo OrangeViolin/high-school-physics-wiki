@@ -94,13 +94,82 @@ print('✓ 结构完整，无缺失标题。')
 python3 -c "$(上述代码)" $MEMEX_ROOT/GROW.spec.md GROW.md <N>
 ```
 
-校验不通过时中止，补全缺失节后重新执行 Step 3a。通过后进入 Step 3b。
+校验不通过时中止，补全缺失节后重新执行 Step 3a。通过后进入 Step 3c。
+
+#### Step 3c — Content Fidelity 检查（PCF1–PCF3）
+
+标题树通过后，进一步验证内容实例化 fidelity。从 `GROW.spec.md` 对应 Phase 提取数据，与 `GROW.md` 逐项对比。
+
+用法：
+```bash
+# 以下各脚本以 GROW.spec.md 为 spec 参数、GROW.md 为实例参数
+SPEC=$MEMEX_ROOT/GROW.spec.md
+INST=GROW.md
+N=<phase_number>
+```
+
+**PCF1 — 代码块完整性**：
+
+```python
+import re, sys
+spec_path = sys.argv[1]; inst_path = sys.argv[2]; phase_n = int(sys.argv[3])
+def cnt(text, pn):
+    pat = re.compile(rf'^##\s+Phase\s+{pn}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{pn+1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return 0
+    s=m.start(); m2=nxt.search(text,s+1); e=m2.start() if m2 else len(text)
+    return len(re.findall(r'^```', text[s:e], re.M))
+sc=cnt(open(spec_path).read(),phase_n); ic=cnt(open(inst_path).read(),phase_n)
+r=ic/sc*100 if sc else 100
+print(f'{"✓" if ic>=sc else "✗"} PCF1: spec {sc} 代码块, 实例 {ic} ({r:.0f}%)')
+if ic<sc: print(f'  → 缺失 {sc-ic} 个，补全后重新执行 Step 3c'); exit(1)
+```
+
+**PCF2 — 复选框完整性**：
+
+```python
+import re, sys
+spec_path=sys.argv[1]; inst_path=sys.argv[2]; phase_n=int(sys.argv[3])
+def cnt(text,pn):
+    pat=re.compile(rf'^##\s+Phase\s+{pn}[\s：]',re.M)
+    nxt=re.compile(rf'^##\s+Phase\s+{pn+1}[\s：]',re.M)
+    m=pat.search(text)
+    if not m: return 0
+    s=m.start(); m2=nxt.search(text,s+1); e=m2.start() if m2 else len(text)
+    return len(re.findall(r'\[[\sx]\]',text[s:e]))
+sc=cnt(open(spec_path).read(),phase_n); ic=cnt(open(inst_path).read(),phase_n)
+r=ic/sc*100 if sc else 100
+print(f'{"✓" if ic>=sc else "✗"} PCF2: spec {sc} 复选框, 实例 {ic} ({r:.0f}%)')
+if ic<sc: print(f'  → 缺失 {sc-ic} 个，补全后重新执行 Step 3c'); exit(1)
+```
+
+**PCF3 — 内容体量偏差**：
+
+```python
+import re, sys
+spec_path=sys.argv[1]; inst_path=sys.argv[2]; phase_n=int(sys.argv[3])
+def lines(text,pn):
+    pat=re.compile(rf'^##\s+Phase\s+{pn}[\s：]',re.M)
+    nxt=re.compile(rf'^##\s+Phase\s+{pn+1}[\s：]',re.M)
+    m=pat.search(text)
+    if not m: return 0
+    s=m.start(); m2=nxt.search(text,s+1); e=m2.start() if m2 else len(text)
+    return len(text[s:e].splitlines())
+sl=lines(open(spec_path).read(),phase_n); il=lines(open(inst_path).read(),phase_n)
+r=il/sl*100 if sl else 100
+print(f'{"✓" if r>=50 else "✗"} PCF3: spec {sl} 行 → 实例 {il} 行 ({r:.0f}%)')
+if r<50: print(f'  → 疑似摘要而非实例化（<50%），补全后重新执行 Step 3c'); exit(1)
+```
+
+全部通过后进入 Step 3b。
 
 #### Step 3b — 语义合规检查
 
-对刚写入的 Phase N 内容执行 `/comply GROW.md phase N` 检查：
+对刚写入的 Phase N 内容执行 `/comply GROW.md phase N` 检查（含 PCF4 占位符残留 + PCF5 结构性节缺失）：
 - 检查内容是否忠实于 `GROW.spec.md`（无遗漏步骤、无错误参数）
-- 检查占位符是否全部替换（不得有 `{{...}}` 残留）
+- PCF4 — 检查占位符是否全部替换（不得有 `{{...}}` 残留）
+- PCF5 — 检查结构性节是否完整（标题下的代码块/表格/列表等结构元素无缺失）
 - 检查与本项目 `LAW.md`、`CONSTITUTION.md` 是否一致
 - **Phase 2 专项**：检查 `grow_state.json` schema 是否符合 `GROW.spec.md §grow_state.json`（字段名、类型、必填项）
 - 发现偏差直接在当前对话中修正，不另起 RFC

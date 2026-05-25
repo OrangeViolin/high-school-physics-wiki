@@ -34,6 +34,205 @@ description: 对任意项目文件（gene、spec、skill、script、wiki页面�
 
 ---
 
+## PCF Phase Content Fidelity（BIRTH.md / GROW.md spec-instance 文件专属）
+
+仅当目标文件为 `BIRTH.md` 或 `GROW.md` 且命令包含 `phase N` 参数时，在 CHK5 之后附加执行。
+从对应的 `BIRTH.spec.md` / `GROW.spec.md` 提取 Phase N 节与实例文件逐项对比。
+
+### PCF1 — 代码块完整性
+
+统计 spec 和实例文件中 Phase N 节的代码块（```）数量：
+
+```python
+import re, sys
+spec_path = sys.argv[1]   # BIRTH.spec.md / GROW.spec.md
+inst_path = sys.argv[2]   # BIRTH.md / GROW.md
+phase_n   = int(sys.argv[3])
+
+def count_code_blocks(text, phase_n):
+    pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return 0
+    start = m.start()
+    m2 = nxt.search(text, start + 1)
+    end = m2.start() if m2 else len(text)
+    return len(re.findall(r'^```', text[start:end], re.M))
+
+spec_cnt = count_code_blocks(open(spec_path).read(), phase_n)
+inst_cnt = count_code_blocks(open(inst_path).read(), phase_n)
+ratio = inst_cnt / spec_cnt * 100 if spec_cnt else 100
+if inst_cnt < spec_cnt:
+    print(f'✗ PCF1 代码块完整性: spec {spec_cnt} 个，实例 {inst_cnt} 个（{ratio:.0f}%）— 缺失 {spec_cnt - inst_cnt} 个')
+elif inst_cnt > spec_cnt:
+    print(f'○ PCF1 代码块完整性: spec {spec_cnt} 个，实例 {inst_cnt} 个（{ratio:.0f}%）— 多出 {inst_cnt - spec_cnt} 个（疑为专有扩展）')
+else:
+    print(f'✓ PCF1 代码块完整性: spec {spec_cnt} 个，实例 {inst_cnt} 个（100%）')
+```
+
+### PCF2 — 复选框完整性
+
+统计 spec 和实例文件中 Phase N 节的复选框（`[ ]`）数量，含代码块内的：
+
+```python
+import re, sys
+spec_path = sys.argv[1]
+inst_path = sys.argv[2]
+phase_n   = int(sys.argv[3])
+
+def count_checkboxes(text, phase_n):
+    pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return 0
+    start = m.start()
+    m2 = nxt.search(text, start + 1)
+    end = m2.start() if m2 else len(text)
+    return len(re.findall(r'\[[\sx]\]', text[start:end]))
+
+spec_cnt = count_checkboxes(open(spec_path).read(), phase_n)
+inst_cnt = count_checkboxes(open(inst_path).read(), phase_n)
+# spec 中为 [ ]，实例中可能已有 [x]
+inst_all = inst_cnt  # 实例中 [ ] + [x] 的总数
+if inst_all < spec_cnt:
+    ratio = inst_all / spec_cnt * 100
+    print(f'✗ PCF2 复选框完整性: spec {spec_cnt} 个，实例 {inst_all} 个（{ratio:.0f}%）— 缺失 {spec_cnt - inst_all} 个')
+elif inst_all > spec_cnt * 1.2:
+    print(f'○ PCF2 复选框完整性: spec {spec_cnt} 个，实例 {inst_all} 个 — 数量显著多于 spec，疑为专有扩展')
+else:
+    print(f'✓ PCF2 复选框完整性: spec {spec_cnt} 个，实例 {inst_all} 个（含已勾选）')
+```
+
+### PCF3 — 内容体量偏差检测
+
+比较 spec 和实例文件中 Phase N 节的行数，偏差阈值 50%：
+
+```python
+import re, sys
+spec_path = sys.argv[1]
+inst_path = sys.argv[2]
+phase_n   = int(sys.argv[3])
+
+def section_line_count(text, phase_n):
+    pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return 0
+    start = m.start()
+    m2 = nxt.search(text, start + 1)
+    end = m2.start() if m2 else len(text)
+    return len(text[start:end].splitlines())
+
+spec_lines = section_line_count(open(spec_path).read(), phase_n)
+inst_lines = section_line_count(open(inst_path).read(), phase_n)
+ratio = inst_lines / spec_lines * 100 if spec_lines else 100
+if ratio < 50:
+    print(f'✗ PCF3 内容体量偏差: spec {spec_lines} 行 → 实例 {inst_lines} 行（{ratio:.0f}%）— 疑似摘要而非实例化')
+    print(f'  阈值 50%，当前 {ratio:.0f}% < 50%，建议检查是否存在批量遗漏。')
+    print(f'  例外：若本节实际情况与通用模板差异大，可在节开头注明偏离以跳过体量检查。')
+else:
+    status = '✓' if ratio >= 80 else '○'
+    print(f'{status} PCF3 内容体量偏差: spec {spec_lines} 行 → 实例 {inst_lines} 行（{ratio:.0f}%）— 正常')
+```
+
+### PCF4 — 占位符残留检测
+
+在实例文件的 Phase N 节中搜索 `{{...}}` 模式：
+
+```python
+import re, sys
+inst_path = sys.argv[1]
+phase_n   = int(sys.argv[2])
+
+pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+txt = open(inst_path).read()
+m = pat.search(txt)
+if not m:
+    print(f'✓ PCF4 占位符残留: Phase {phase_n} 在实例中未找到，跳过')
+else:
+    start = m.start()
+    m2 = nxt.search(txt, start + 1)
+    end = m2.start() if m2 else len(txt)
+    section = txt[start:end]
+    placeholders = re.findall(r'\{\{[^}]*\}\}', section)
+    if placeholders:
+        print(f'✗ PCF4 占位符残留: 发现 {len(placeholders)} 个未替换的占位符')
+        for ph in placeholders[:10]:
+            print(f'  {ph}')
+        if len(placeholders) > 10:
+            print(f'  …及 {len(placeholders) - 10} 个更多')
+    else:
+        print('✓ PCF4 占位符残留: 无')
+```
+
+### PCF5 — 结构性节缺失检测
+
+从 spec 提取 Phase N 的完整结构树（标题下的第一级结构元素类型），与实例对比：
+
+```python
+import re, sys
+spec_path = sys.argv[1]
+inst_path = sys.argv[2]
+phase_n   = int(sys.argv[3])
+
+def extract_structure(text, phase_n):
+    pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return {}, 0
+    start = m.start()
+    m2 = nxt.search(text, start + 1)
+    end = m2.start() if m2 else len(text)
+    section = text[start:end]
+    struct = {}  # heading → [element_types]
+    current_h = None
+    for line in section.splitlines():
+        h = re.match(r'^(#{2,4})\s+(.+)', line)
+        if h:
+            current_h = h.group(2).strip()
+            struct[current_h] = []
+            continue
+        if current_h and line.strip():
+            if line.startswith('```'):
+                struct[current_h].append('codeblock')
+            elif line.startswith('|'):
+                struct[current_h].append('table')
+            elif line.startswith('- [') or line.startswith('* ['):
+                struct[current_h].append('checkbox')
+            elif line.startswith('>'):
+                struct[current_h].append('blockquote')
+            elif re.match(r'^-\s', line) or re.match(r'^\*\s', line):
+                struct[current_h].append('list')
+    return struct, len(section.splitlines())
+
+spec_struct, _ = extract_structure(open(spec_path).read(), phase_n)
+inst_struct, _ = extract_structure(open(inst_path).read(), phase_n)
+
+missing = {}
+for h, elems in spec_struct.items():
+    if h not in inst_struct:
+        missing[h] = elems
+    else:
+        # 检查必需结构元素是否存在
+        spec_types = set(elems)
+        inst_types = set(inst_struct[h])
+        missing_types = spec_types - inst_types
+        if missing_types:
+            missing[h] = list(missing_types)
+
+if missing:
+    print(f'✗ PCF5 结构性节缺失: {len(missing)} 处结构不完整')
+    for h, elems in list(missing.items())[:10]:
+        print(f'  节 "{h}": 缺少 {elems}')
+    if len(missing) > 10:
+        print(f'  …及 {len(missing) - 10} 个更多')
+else:
+    print('✓ PCF5 结构性节缺失: 全部结构元素存在')
+```
+
+---
+
 ## C1–C9 格式检查（仅限 wiki 页面）
 
 仅当目标文件位于 `docs/wiki/pages/` 目录下时执行，按 `skills/gene/CHK6-wiki-page-compliance.md` 定义。
@@ -294,6 +493,17 @@ comply: <文件路径>
 ✓/✗ T 过时错误    （列出每处，或"无"）
 ✓/✗ L 逻辑错误    （列出每处，或"无"）
 ✓/✗ V 违宪违法    （列出每处，附条款引用，或"无"）
+```
+
+**BIRTH.md / GROW.md spec-instance 文件**（含 phase N 参数时，在 CHK5 后附加）：
+
+```
+=== PCF Phase Content Fidelity ===
+✓/✗ PCF1 代码块完整性  （spec N 个，实例 M 个 — M/N%）
+✓/✗ PCF2 复选框完整性  （spec N 个，实例 M 个 — 缺失 P 个在节 X）
+✓/✗ PCF3 内容体量偏差  （spec N 行 vs 实例 M 行 — M/N%）
+✓/✗ PCF4 占位符残留   （无 / 发现 N 个）
+✓/✗ PCF5 结构性节缺失  （全部存在 / N 处缺失）
 ```
 
 **Gene 文件**（`skills/gene/*.md`）：
