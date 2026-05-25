@@ -1,6 +1,7 @@
 # {{Wiki Name}} — 启动流程 (BIRTH)
 
 > 阅读顺序：
+> 0. `$MEMEX_ROOT/EGG.spec.md` — **孵化入口**（机器优先。新项目先读 EGG，完成 git+corpus 后再来）
 > 1. `$MEMEX_ROOT/CONSTITUTION.md` — 宪法
 > 2. `LAW.md` — 本地法律
 > 3. 本文档 — 启动引导

@@ -22,3 +22,5 @@ wiki/public/recent.*.jsonl
 wiki/logs/
 logs/wiki-server.log
 
+private/
+
