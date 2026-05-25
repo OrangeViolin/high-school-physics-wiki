@@ -128,14 +128,14 @@ export default {
         article[data-type="chapter"] { padding-left: 6.5em; }
         article[data-type="chapter"] .pn-label {
           float: left;
-          margin-left: -6.8em;
-          width: 6.2em;
+          margin-left: -8.5em;
+          width: 7.3em;
           text-align: right;
           clear: both;
           font-size: 0.72em;
         }
         article[data-type="chapter"] blockquote .pn-label {
-          margin-left: calc(-6.8em - (1em / 0.72) - 3px);
+          margin-left: calc(-8.5em - (1em / 0.72) - 3px);
         }
         /* ── chapter 页面：重置浏览器默认 figure 边距 ── */
         article[data-type="chapter"] .wiki-figure {
@@ -158,8 +158,8 @@ export default {
         article[data-type="chapter"] .wiki-figure .pn-label,
         article[data-type="chapter"] .wiki-table  .pn-label {
           float: left;
-          margin-left: -6.8em;
-          width: 6.2em;
+          margin-left: -8.5em;
+          width: 7.3em;
           text-align: right;
           clear: both;
         }
