@@ -576,19 +576,35 @@ description: One-line description
 > **先于 Hero 设计**：主题配色决定 Wiki 的整体色系，Hero 视觉设计应与之匹配。
 > 选定主题后再设计 Hero，确保视觉一致。
 
-- [ ] 浏览 `$MEMEX_ROOT/wiki/themes/README.md`，了解配色方案的分类（亮色/暗色/中国风/学术风等）
-- [ ] 选择一个适合本 Wiki 主题的方案，复制为 `docs/wiki/local/local.css`：
+- [ ] 列出可用主题，选择一个：
 
   ```bash
-  cp "$MEMEX_ROOT/wiki/themes/31-xuan-paper-classic.css" docs/wiki/local/local.css
+  python3 -c "
+  import json
+  data = json.load(open('\$MEMEX_ROOT/wiki/themes/metadata.json'))
+  for t in data:
+      print(f\"{t['id']:2d}  {t['name']:12s}  [{t['category']:18s}]  {t['best_for']}\")
+  "
   ```
 
-- [ ] 编辑 `docs/wiki/local/local.css`：
-  - Section 1（`:root` 变量）：已由所选方案自动填充，按需微调
-  - Section 2（页面类型边框色）：按需解注释启用
-  - Section 6（list 页标题链接色）：按需解注释启用
-- [ ] 若 `docs/wiki/local/local.css` 已存在（来自上一 wiki 的残留），跳过复制，直接编辑替换内容
-- [ ] 确认 `./wiki-daemon.sh start` 后页面配色正常渲染（选色阶段确认基础效果，Hero 设计完成后在 2-C-2 再次验证）
+- [ ] 应用所选主题（将 `<ID>` 替换为实际编号，如 `31`）：
+
+  ```bash
+  eval "$(python3 -c "
+  import json, os, shutil
+  data = json.load(open(os.environ['MEMEX_ROOT'] + '/wiki/themes/metadata.json'))
+  target = '<ID>'
+  match = next((t for t in data if target in (str(t['id']), t['slug'], t['name'])), None)
+  if not match: raise SystemExit('未找到主题：' + target)
+  src = os.environ['MEMEX_ROOT'] + '/wiki/themes/' + match['filename']
+  dst = 'docs/wiki/local/local.css'
+  if os.path.exists(dst): shutil.copy2(dst, dst + '.bak')
+  shutil.copy2(src, dst)
+  print(f'已应用主题：{match[\"name\"]}（{match[\"filename\"]}）')
+  ")"
+  ```
+- [ ] 按需编辑 `local.css` 微调 Section 2（类型边框色）/ Section 6（list 标题链接色）
+- [ ] 确认页面配色正常渲染（`./wiki-daemon.sh start`，Hero 设计完成后在 2-C-2 再次验证）
 
 ### 2-C-2 Hero 视觉设计
 
