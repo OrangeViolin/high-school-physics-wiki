@@ -23,9 +23,9 @@ PUBLIC_DIR="$WIKI_DIR/public"
 DIST_DIR="$ROOT/docs/dist"
 
 mkdir -p "$DIST_DIR/js" "$DIST_DIR/css"
-# 清理旧构建产物
+# 清理旧构建产物（保留所有 *.hash.js 版本文件，只删除无版本名副本和非 js 残留）
 rm -rf "$DIST_DIR/plugins"
-rm -f "$DIST_DIR/js/"*.js
+rm -f "$DIST_DIR/js/memex.min.js"
 
 echo "→ 构建 js/memex.min.js (core + all plugins bundle) ..."
 BUNDLE_ENTRY=$(python3 - "$PUBLIC_DIR" <<'PYEOF'
@@ -74,6 +74,8 @@ cp "$TMP_JS" "$DIST_DIR/js/memex.min.js"   # 无版本名：本地 fallback 用
 rm "$TMP_JS"
 
 echo "→ 构建 css/memex.min.css ..."
+# 清理旧 CSS 无版本名副本（保留所有 *.hash.css 版本文件）
+rm -f "$DIST_DIR/css/memex.min.css"
 # 先 bundle 到临时文件，计算内容哈希后再写入
 TMP_CSS=$(mktemp)
 npx esbuild "$PUBLIC_DIR/css/main.css" \
