@@ -2,7 +2,7 @@
 
 - **Status**: proposed
 - **Date**: 2026-05-26
-- **Issue**:
+- **Issue**: https://github.com/baojie/memex/issues/171
 - **Source wiki**: memex
 - **Target**: `BIRTH.spec.md` + `wiki/public/index.html.template`
 
