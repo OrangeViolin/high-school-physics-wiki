@@ -580,8 +580,8 @@ description: One-line description
 
   ```bash
   python3 -c "
-  import json
-  data = json.load(open('\$MEMEX_ROOT/wiki/themes/metadata.json'))
+  import json, os
+  data = json.load(open(os.environ['MEMEX_ROOT'] + '/wiki/themes/metadata.json'))
   for t in data:
       print(f\"{t['id']:2d}  {t['name']:12s}  [{t['category']:18s}]  {t['best_for']}\")
   "
@@ -590,18 +590,19 @@ description: One-line description
 - [ ] 应用所选主题（将 `<ID>` 替换为实际编号，如 `31`）：
 
   ```bash
-  eval "$(python3 -c "
+  python3 -c "
   import json, os, shutil
-  data = json.load(open(os.environ['MEMEX_ROOT'] + '/wiki/themes/metadata.json'))
+  root = os.environ['MEMEX_ROOT']
+  data = json.load(open(root + '/wiki/themes/metadata.json'))
   target = '<ID>'
   match = next((t for t in data if target in (str(t['id']), t['slug'], t['name'])), None)
   if not match: raise SystemExit('未找到主题：' + target)
-  src = os.environ['MEMEX_ROOT'] + '/wiki/themes/' + match['filename']
+  src = root + '/wiki/themes/' + match['filename']
   dst = 'docs/wiki/local/local.css'
   if os.path.exists(dst): shutil.copy2(dst, dst + '.bak')
   shutil.copy2(src, dst)
-  print(f'已应用主题：{match[\"name\"]}（{match[\"filename\"]}）')
-  ")"
+  print('已应用主题：' + match['name'] + '（' + match['filename'] + '）')
+  "
   ```
 - [ ] 按需编辑 `local.css` 微调 Section 2（类型边框色）/ Section 6（list 标题链接色）
 - [ ] 确认页面配色正常渲染（`./wiki-daemon.sh start`，Hero 设计完成后在 2-C-2 再次验证）
