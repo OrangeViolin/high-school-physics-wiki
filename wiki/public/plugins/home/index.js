@@ -129,12 +129,16 @@ function renderBookStrip(pages) {
   ).join('');
 
   const chapListHtml = Object.entries(pages)
-    .filter(([, m]) => m.type === 'chapter' && m.chapter != null)
-    .sort(([, a], [, b]) => +a.chapter - +b.chapter)
+    .filter(([id, m]) => m.type === 'chapter' && (m.chapter != null || /^\w+-\d{3,8}$/.test(id)))
+    .sort(([ida], [idb]) => {
+      const na = +(ida.split('-')[1] || 0);
+      const nb = +(idb.split('-')[1] || 0);
+      return na - nb;
+    })
     .map(([id, m]) => {
-      const n   = +m.chapter;
+      const n   = +(m.chapter ?? id.split('-')[1] ?? 0);
       const tip = (m.description || '').replace(/^第\d+章[：:]?\s*/, '');
-      const lbl = /^第\d+章/.test(id) ? `第${n}章` : `Ch.${n}`;
+      const lbl = m.year ? String(m.year) : (/^第\d+章/.test(id) ? `第${n}章` : `Ch.${n}`);
       return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">${lbl}</a>`;
     }).join('');
 
@@ -149,9 +153,16 @@ function chipLabel(label, max = 10) {
   return label.length > max ? label.slice(0, max) + '…' : label;
 }
 
-function renderBookCard({ label, subtitle, min, max }, pages) {
+function renderBookCard({ label, subtitle, min, max, volume }, pages) {
   const chapters = Object.entries(pages)
-    .filter(([, m]) => m.type === 'chapter' && m.chapter != null && +m.chapter >= min && +m.chapter <= max)
+    .filter(([id, m]) => {
+      if (m.type !== 'chapter') return false;
+      if (volume) {
+        const re = new RegExp(`^${volume}-\\d{3,8}$`);
+        return re.test(id) && m.chapter != null && +m.chapter >= min && +m.chapter <= max;
+      }
+      return m.chapter != null && +m.chapter >= min && +m.chapter <= max;
+    })
     .sort(([, a], [, b]) => +a.chapter - +b.chapter);
 
   const firstId = chapters[0]?.[0] ?? null;
