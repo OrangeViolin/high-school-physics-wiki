@@ -598,12 +598,32 @@ description: One-line description
 - [ ] 本地验证：`./wiki-daemon.sh start`，首页背景正常渲染，动画无报错
 - [ ] commit `docs/wiki/local/config/hero.config.js`
 
+### 2-C-2 local.css 主题配色
+
+项目根目录 `wiki/themes/` 提供了 50 套配色方案（含深色/浅色/纸色系），
+覆盖 `:root` CSS 变量、首页 Hero、Knowledge 面板、文章正文、实体卡片类型色、
+质量徽章等全部视觉元素。
+
+- [ ] 浏览 `$MEMEX_ROOT/wiki/themes/README.md`，了解配色方案的分类（亮色/暗色/中国风/学术风等）
+- [ ] 选择一个适合本 Wiki 主题的方案，复制为 `docs/wiki/local/local.css`：
+
+  ```bash
+  cp "$MEMEX_ROOT/wiki/themes/31-xuan-paper-classic.css" docs/wiki/local/local.css
+  ```
+
+- [ ] 编辑 `docs/wiki/local/local.css`：
+  - Section 1（`:root` 变量）：已由所选方案自动填充，按需微调
+  - Section 2（页面类型边框色）：按需解注释启用
+  - Section 6（list 页标题链接色）：按需解注释启用
+- [ ] 若 `docs/wiki/local/local.css` 已存在（来自上一 wiki 的残留），跳过复制，直接编辑替换内容
+
 ### 2-D 验证
 
 - [ ] 执行 `./wiki-daemon.sh start`，访问 `http://localhost:<PORT>`
 - [ ] 确认页面正常渲染（空 Wiki，无报错）
 - [ ] 点击 topnav「关于/About」，确认 About 页面正常显示
 - [ ] 打开浏览器开发者工具 → Network，确认无非预期 404（`*.config.js` 的 404 正常，可忽略）
+- [ ] 确认页面配色正确渲染（主题色、背景色、链接色正常），无 `local.css` 加载失败 404
 
 ### 2-E Wiki 配置提交
 

@@ -1,6 +1,6 @@
 # RFC-memex-0030: BIRTH.spec.md Phase 2 补充 local.css 主题配色步骤
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-05-25
 - **Source wiki**: memex
 - **Target**: `BIRTH.spec.md` Phase 2
