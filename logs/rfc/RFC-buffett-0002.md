@@ -24,3 +24,31 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/168
+
+---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 3-0 语料来源类型判断节 | ✅ | 新增完整节，A/B/C 类型选择 + 适用性表 |
+| 2 | PRE9-M 基因 | ✅ | 新增 skills/gene/PRE9M-multi-file-format-qa.md（5 项扫描 + 执行脚本）|
+| 3 | MANIFEST.md 约定 | ✅ | 3-E 新增 B 类替代方案，含模板和生成命令 |
+| 4 | 3-A 多文件等价检查 | ✅ | 追加按卷文件数核查命令 + 排除检查 |
+
+**额外更新**：3-B/3-C/3-C2/3-D/Phase 4 前置条件同步更新类型适配标注
+
+**变更文件**：
+- `BIRTH.spec.md`：新增 3-0 节；3-A/3-B/3-C/3-C2/3-D/3-E 更新；Phase 4 前置条件更新
+- `skills/gene/PRE9M-multi-file-format-qa.md`：新增
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
