@@ -133,6 +133,27 @@ def get_data_dir(wiki_root: Path | None = None) -> Path:
     return (wiki_root if wiki_root is not None else get_wiki_root()) / "data"
 
 
+# ── PN 方案配置 ─────────────────────────────────────────────────────────────────
+
+
+def get_pn_scheme(wiki_root: Path | None = None) -> str:
+    """读取 wiki 的 PN_SCHEME 配置（standard / volume）。
+
+    从 <wiki_root>/local/config.md 解析 PN_SCHEME 字段。
+    默认返回 'standard'（向后兼容）。
+    """
+    import re
+    config_path = (wiki_root if wiki_root is not None else get_wiki_root()) / "local" / "config.md"
+    if not config_path.exists():
+        return 'standard'
+    m = re.search(r'^\|\s*PN_SCHEME\s*\|\s*(\S+)\s*\|', config_path.read_text(encoding='utf-8'), re.MULTILINE)
+    if m:
+        val = m.group(1).strip().lower()
+        if val in ('standard', 'volume'):
+            return val
+    return 'standard'
+
+
 # ── pages/ 目录内页面文件查找 ─────────────────────────────────────────────────
 
 def find_page_file(slug: str, pages_root: Path) -> Path | None:

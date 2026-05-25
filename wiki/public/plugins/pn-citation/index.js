@@ -10,18 +10,24 @@
  *   2. 引文链接：将 （001-006） → 可点击链接，跳转章节页并滚动到段落
  *
  * Hook: onAfterRender
+ *
+ * VVV 卷号格式（v2026-05）：支持 [BH-1977-001] /
+ * （BH-1977-001）等 VOL-prefix PN。
  */
 
 const PLUGIN_NAME = 'pn-citation';
 
-// 匹配段落开头的 PN 标签，如 [001-006] 或 [P03-002]
-const RE_PN_TAG = /<p>\[((?:P0[1-9]|\d{3})-\d{3,4})\]([ \t\r\n\f]*)/g;
+// 第一段标识：标准 3-4 位章节 / P 前缀 / VVV 卷号前缀
+const _FIRST = '(?:[A-Z][A-Z0-9]{0,3}|[1-9]\\d?|P0[1-9]|\\d{3,4})';
 
-// 匹配引文写法 （001-006）或 (001-006)（全角或半角括号）
-const RE_CITATION_PLAIN = /([（(])((?:P0[1-9]|\d{3}))-(\d{3,4})([）)])/g;
+// 匹配段落开头的 PN 标签，如 [001-006]、[P03-002] 或 [BH-1977-001]
+const RE_PN_TAG = new RegExp(`<p>\\[(${_FIRST}-\\d{3,4})\\]([ \\t\\r\\n\\f]*)`, 'g');
 
-// 匹配 wikilink 已展开形式：（<a ...>001-006</a>）或 (<a ...>001-006</a>)
-const RE_CITATION_WIKILINK = /([（(])<a\s[^>]*class="wikilink[^"]*"[^>]*>((?:P0[1-9]|\d{3}))-(\d{3,4})<\/a>([）)])/g;
+// 匹配引文写法 （001-006）、（BH-1977-001）等（全角或半角括号）
+const RE_CITATION_PLAIN = new RegExp(`([（(])(${_FIRST})-(\\d{3,4})([）)])`, 'g');
+
+// 匹配 wikilink 已展开形式
+const RE_CITATION_WIKILINK = new RegExp(`([（(])<a\\s[^>]*class="wikilink[^"]*"[^>]*>(${_FIRST})-(\\d{3,4})<\\/a>([）)])`, 'g');
 
 function expandAnchors(html) {
   return html.replace(RE_PN_TAG, '<p id="pn-$1"><span class="pn-label">[$1]</span>$2');
@@ -53,13 +59,25 @@ function expandCitations(html, chapterMap, core) {
 }
 
 function buildCitationLink(nnn, ppp, chapterMap, core, openBracket = '（') {
-  const pageId = chapterMap[nnn];
+  // nnn 可能是标准章节号 "003"、P 前缀 "P03" 或 VOL 前缀 "BH"
+  // 对于 VOL 格式，chapter map 的 key 应为 "BH-1977" 形式
+  const pageId = chapterMap[nnn] ?? chapterMap[`${nnn}-${ppp}`];
   if (!pageId) return null;
 
   const closeBracket = BRACKET_PAIRS[openBracket] ?? '）';
   const pn = `${nnn}-${ppp}`;
   const href = `#${encodeURIComponent(pageId)}?pn=${pn}`;
-  const volLabel = /^P/.test(nnn) ? pageId : core?.lang === 'zh' ? `第${parseInt(nnn, 10)}卷` : core?.lang === 'ja' ? `第${parseInt(nnn, 10)}巻` : `Vol.${parseInt(nnn, 10)}`;
+
+  // 生成卷标 — VOL 前缀、P 前缀、或纯数字
+  let volLabel;
+  if (/^P/.test(nnn)) {
+    volLabel = pageId;
+  } else if (/^[A-Z]/.test(nnn)) {
+    volLabel = nnn; // VOL 前缀，直接用原字符串
+  } else {
+    const n = parseInt(nnn, 10);
+    volLabel = core?.lang === 'zh' ? `第${n}卷` : core?.lang === 'ja' ? `第${n}巻` : `Vol.${n}`;
+  }
   const title = `${volLabel} ¶${parseInt(ppp, 10)}`;
 
   return `${openBracket}<a class="pn-citation" href="${href}" data-pn="pn-${pn}" title="${title}">${pn}</a>${closeBracket}`;

@@ -31,6 +31,7 @@ from pn_patterns import (
     RE_SLASH_IN_PAREN,
     # Internal fragments
     CH,
+    VOL,
     PP,
     SS,
 )
@@ -86,6 +87,35 @@ class TestPNAnchorRe:
     def test_paragraph_too_short(self):
         assert not PN_ANCHOR_RE.match("[003-42] 段号太短"), "2 位段号不应匹配"
 
+    # ── VOL prefix tests ────────────────────────────────────────
+
+    def test_volume_prefix(self):
+        m = PN_ANCHOR_RE.match("[BH-1977-001] 伯克希尔 1977")
+        assert m, "VOL-prefix 应匹配"
+        assert m.group(1) == "BH"
+        assert m.group(2) == "1977"
+        assert m.group(3) == "001"
+        assert m.group(4) == "伯克希尔 1977"
+
+    def test_volume_no_subsegment(self):
+        m = PN_ANCHOR_RE.match("[MT-004-001] 年会记录")
+        assert m, "VOL 无子段应匹配"
+        assert m.group(1) == "MT"
+        assert m.group(2) == "004"
+        assert m.group(3) == "001"
+
+    def test_single_digit_volume(self):
+        m = PN_ANCHOR_RE.match("[3-032-102] 三体第三部")
+        assert m, "1 位数字 VOL 应匹配"
+        assert m.group(1) == "3"
+        assert m.group(2) == "032"
+        assert m.group(3) == "102"
+
+    def test_volume_long_prefix(self):
+        m = PN_ANCHOR_RE.match("[BPL-1965-001] 合伙人信")
+        assert m, "3 字母 VOL 应匹配"
+        assert m.group(1) == "BPL"
+
 
 class TestImagePnRe:
     """IMAGE_PN_RE — ::: image pn=NNN-PPP"""
@@ -111,6 +141,19 @@ class TestImagePnRe:
 
     def test_wrong_format(self):
         assert not IMAGE_PN_RE.match("::: image pn=03-042"), "章节号太短不应匹配"
+
+    # ── VOL prefix tests ────────────────────────────────────────
+
+    def test_volume_prefix(self):
+        m = IMAGE_PN_RE.match("::: image pn=BH-1977-001")
+        assert m, "VOL-prefix 图片 PN 应匹配"
+        assert m.group(1) == "BH"
+        assert m.group(2) == "1977"
+
+    def test_volume_long_prefix(self):
+        m = IMAGE_PN_RE.match("::: image pn=BPL-1965-001")
+        assert m, "长 VOL 应匹配"
+        assert m.group(1) == "BPL"
 
 
 class TestPnCiteRe:
@@ -138,6 +181,14 @@ class TestPnCiteRe:
     def test_halfwidth_no_match(self):
         assert not PN_CITE_RE.search("(003-042)"), "半角括号不应匹配"
 
+    # ── VOL prefix tests ────────────────────────────────────────
+
+    def test_volume_citation(self):
+        m = PN_CITE_RE.search("前文（BH-1977-001）更多内容")
+        assert m, "VOL-prefix 引注应匹配"
+        assert m.group(1) == "BH"
+        assert m.group(2) == "1977"
+
 
 class TestRePnFull:
     """RE_PN_FULL — 纯计数用（无捕获组）"""
@@ -150,9 +201,13 @@ class TestRePnFull:
         text = "前文（001-005）中段（002-010）后文"
         assert len(RE_PN_FULL.findall(text)) == 2
 
+    def test_volume(self):
+        text = "（BH-1977-001）和（BH-1977-002）"
+        assert len(RE_PN_FULL.findall(text)) == 2, "VOL-prefix 引注应被计数"
+
 
 class TestReBarePn:
-    """RE_BARE_PN — 裸 PN 整串"""
+    """RE_BARE_PN — 裸 PN 整串（支持 VOL 前缀后放宽为 1-4 位字母数字）"""
 
     def test_standard(self):
         assert RE_BARE_PN.match("003-042"), "3-3 应匹配"
@@ -166,8 +221,18 @@ class TestReBarePn:
     def test_extra_text_no_match(self):
         assert not RE_BARE_PN.match("003-042 extra"), "后跟文本不应匹配"
 
-    def test_too_short_no_match(self):
-        assert not RE_BARE_PN.match("03-042"), "章节号太短不应匹配"
+    def test_short_chapter_no_longer_rejected(self):
+        """RE_BARE_PN 支持 VOL 格式（[A-Z0-9]{1,4}），2 位数字也被接受"""
+        assert RE_BARE_PN.match("03-042"), "放宽后 2 位数字应匹配"
+
+    def test_volume_prefix(self):
+        assert RE_BARE_PN.match("BH-1977-001"), "VOL-prefix 3 段应匹配"
+
+    def test_volume_no_subsegment(self):
+        assert RE_BARE_PN.match("MT-004-001"), "VOL-prefix 无子段应匹配"
+
+    def test_short_volume(self):
+        assert RE_BARE_PN.match("3-032-001"), "1 位数字 VOL 应匹配"
 
 
 # ============================================================
@@ -389,3 +454,15 @@ class TestFragments:
         assert re.fullmatch(SS, "001")
         assert not re.fullmatch(SS, "01")
         assert not re.fullmatch(SS, "0001")
+
+    def test_vol_matches(self):
+        import re
+        assert re.fullmatch(VOL, "BH"), "2 字母 VOL"
+        assert re.fullmatch(VOL, "BPL"), "3 字母 VOL"
+        assert re.fullmatch(VOL, "ESS"), "3 字母 VOL"
+        assert re.fullmatch(VOL, "3"), "1 位数字 VOL（首字符无要求）"
+        assert re.fullmatch(VOL, "A"), "1 字母 VOL"
+        assert re.fullmatch(VOL, "ABCD"), "4 字母 VOL"
+        assert not re.fullmatch(VOL, "03"), "0 开头的数字不是字母开头"
+        assert not re.fullmatch(VOL, ""), "空串不匹配"
+        assert not re.fullmatch(VOL, "ABCDE"), "5 字符超长不匹配"

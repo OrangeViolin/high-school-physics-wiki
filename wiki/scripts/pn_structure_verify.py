@@ -18,8 +18,11 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from page_utils import iter_pages
-from pn_patterns import CH, PP, SS
+from page_utils import iter_pages, get_pn_scheme
+from pn_patterns import CH, VOL, PP, SS
+
+# First segment: volume or chapter
+_FIRST = rf'(?:{VOL}|{CH})'
 
 # ── Regex patterns ──────────────────────────────────────────────────────────
 
@@ -31,12 +34,12 @@ RE_A2_SHORT_NNN = re.compile(r'\[[1-9]\d?-' + PP + r'\]')
 
 # A3: fullwidth/halfwidth paren at LINE START where [ should be
 # Only flag at start of line (PN anchor position), not mid-line (citations)
-RE_A3_FULLWIDTH_PAREN = re.compile(r'^（(' + CH + r')-(' + PP + r')）')
-RE_A3_HALFWIDTH_PAREN = re.compile(r'^\((' + CH + r')-(' + PP + r')\)')
+RE_A3_FULLWIDTH_PAREN = re.compile(r'^（(' + _FIRST + r')-(' + PP + r')）')
+RE_A3_HALFWIDTH_PAREN = re.compile(r'^\((' + _FIRST + r')-(' + PP + r')\)')
 
 # A4: multiple PNs inside one bracket: [039-12, 040-13]
 RE_A4_MULTI_PN = re.compile(
-    r'\[(' + CH + r')-(' + PP + r')\s*[,，]\s*(' + CH + r')-(' + PP + r')\]'
+    r'\[(' + _FIRST + r')-(' + PP + r')\s*[,，]\s*(' + _FIRST + r')-(' + PP + r')\]'
 )
 
 # A5: paragraph missing PN — see scan logic
@@ -44,10 +47,10 @@ RE_A4_MULTI_PN = re.compile(
 # A6: content duplicate — tracked per PN across file (see scan logic)
 
 # A7: 2+ spaces between ] and body text
-RE_A7_SPACE_AFTER = re.compile(r'^\[(' + CH + r')-(' + PP + r')\]\s{2,}')
+RE_A7_SPACE_AFTER = re.compile(r'^\[(' + _FIRST + r')-(' + PP + r')\]\s{2,}')
 
 # A8: PPP exceeding 3 digits (> 999)
-RE_A8_PPP_OVERFLOW = re.compile(r'^\[(' + CH + r')-(\d{4,})\]\s*')
+RE_A8_PPP_OVERFLOW = re.compile(r'^\[(' + _FIRST + r')-(\d{4,})\]\s*')
 
 # B1: ::: no space after (immediately followed by letter)
 RE_B1_NO_SPACE = re.compile(r'^:::[a-z]')
@@ -59,25 +62,25 @@ RE_B2_IMAGE_NO_PN = re.compile(r'^::: image\b(?!.*\bpn=)')
 RE_B3_TABLE_NO_PN = re.compile(r'^::: table\b(?!.*\bpn=)')
 
 # B4: pn= format invalid
-RE_B4_PN_FORMAT = re.compile(r'\bpn=(?!\s*(' + CH + r')-(' + PP + r')\b)')
+RE_B4_PN_FORMAT = re.compile(r'\bpn=(?!\s*(' + _FIRST + r')-(' + PP + r')\b)')
 
 # C1: heading with PN anchor
-RE_C1_HEADING_PN = re.compile(r'^#{1,6}\s+.*\[(' + CH + r')-(' + PP + r')\]')
+RE_C1_HEADING_PN = re.compile(r'^#{1,6}\s+.*\[(' + _FIRST + r')-(' + PP + r')\]')
 
 # C2: superscript footnote without PN
 RE_C2_FOOTNOTE_NO_PN = re.compile(r'^<sup>')
 
 # C3: ::: closing line with PN
-RE_C3_CLOSE_PN = re.compile(r'^:::\s+\[(' + CH + r')-(' + PP + r')\]')
+RE_C3_CLOSE_PN = re.compile(r'^:::\s+\[(' + _FIRST + r')-(' + PP + r')\]')
 
 # C4: blockquote line with PN anchor
-RE_C4_BQ_PN = re.compile(r'^>\s*\[(' + CH + r')-(' + PP + r')\]')
+RE_C4_BQ_PN = re.compile(r'^>\s*\[(' + _FIRST + r')-(' + PP + r')\]')
 
-# Valid PN anchor at line start — [NNN-PPP] or [NNN-PPP-SSS]
-# group(1)=CH, group(2)=PP, group(3)=SS (or None), group(4)=body
-_RE_PN_ANCHOR = re.compile(r'^\[(' + CH + r')-(' + PP + r')(?:-(' + SS + r'))?\]\s*(.*)')
-# Valid block pn= attribute — 2 groups: CH, PP
-_RE_BLOCK_PN = re.compile(r'\bpn=(' + CH + r')-(' + PP + r')\b')
+# Valid PN anchor at line start — [NNN-PPP] or [NNN-PPP-SSS] or [VVV-NNN-PPP]
+# group(1)=FIRST, group(2)=PP, group(3)=SS (or None), group(4)=body
+_RE_PN_ANCHOR = re.compile(r'^\[(' + _FIRST + r')-(' + PP + r')(?:-(' + SS + r'))?\]\s*(.*)')
+# Valid block pn= attribute — 2 groups: FIRST, PP
+_RE_BLOCK_PN = re.compile(r'\bpn=(' + _FIRST + r')-(' + PP + r')\b')
 
 # ── Chapter page detection ──────────────────────────────────────────────────
 
@@ -121,7 +124,7 @@ class Issue:
 
 # ── Per-file scan ───────────────────────────────────────────────────────────
 
-def scan_file(path: Path, fix: bool = False) -> list[Issue]:
+def scan_file(path: Path, fix: bool = False, scheme: str = 'standard') -> list[Issue]:
     issues: list[Issue] = []
     lines = path.read_text(encoding="utf-8").splitlines()
     modified = list(lines)
@@ -351,7 +354,7 @@ def scan_file(path: Path, fix: bool = False) -> list[Issue]:
 
     # ── D class: continuity ──
     if pn_order:
-        _check_d1_continuity(pn_order, path.name, issues)
+        _check_d1_continuity(pn_order, path.name, issues, scheme)
         # D2: only parent PNs (2 parts); sub-segments are checked by A1
         for pn in pn_order:
             if pn.count('-') == 1:  # parent PN only
@@ -400,18 +403,26 @@ def _check_c5(lines: list[str], fname: str, issues: list[Issue]):
                             f"诗歌/引文疑似逐行赋 PN（连续 {count} 行）"))
 
 
-def _check_d1_continuity(pn_order: list[str], fname: str, issues: list[Issue]):
-    """Check PN continuity for both parent (NNN-PPP) and sub-segment (NNN-PPP-SSS)."""
+def _check_d1_continuity(pn_order: list[str], fname: str, issues: list[Issue],
+                         scheme: str = 'standard'):
+    """Check PN continuity.
+
+    In standard mode: 2-segment = NNN-PPP (parent), 3-segment = NNN-PPP-SSS (sub).
+    In volume mode:   2-segment = VVV-NNN (parent), 3-segment = VVV-NNN-PPP (paragraph).
+    """
     last_parent_num: int | None = None
     last_parent_key: str | None = None
-    sub_seqs: dict[str, list[int]] = {}  # parent_key -> list of SSS numbers
+    sub_seqs: dict[str, list[int]] = {}  # parent_key -> list of last-segment numbers
+
+    is_volume = (scheme == 'volume')
 
     for pn in pn_order:
         parts = pn.split('-')
         if len(parts) == 2:
-            ch, pp = parts
+            # standard: NNN-PPP (chapter-para); volume: VVV-NNN (volume-chapter)
+            first, second = parts
             try:
-                curr = int(pp)
+                curr = int(second)
                 if last_parent_num is not None and curr - last_parent_num > 1:
                     skip = curr - last_parent_num - 1
                     issues.append(Issue("D1", fname, 0,
@@ -421,21 +432,40 @@ def _check_d1_continuity(pn_order: list[str], fname: str, issues: list[Issue]):
             except ValueError:
                 pass
         elif len(parts) == 3:
-            parent = f"{parts[0]}-{parts[1]}"
-            try:
-                sss = int(parts[2])
-                seq = sub_seqs.get(parent, [])
-                if seq:
-                    last_sss: int = seq[-1]
-                    if sss - last_sss > 1:
-                        skip = sss - last_sss - 1
-                        issues.append(Issue("D1", fname, 0,
-                                            f"子段跳号（{parent}）: "
-                                            f"{parent}-{last_sss:03d} → {pn}（跳过 {skip} 个）"))
-                seq.append(sss)
-                sub_seqs[parent] = seq
-            except ValueError:
-                pass
+            if is_volume:
+                # VVV-NNN-PPP — PPP continuity within each VVV-NNN
+                parent = f"{parts[0]}-{parts[1]}"
+                try:
+                    ppp = int(parts[2])
+                    seq = sub_seqs.get(parent, [])
+                    if seq:
+                        last_val: int = seq[-1]
+                        if ppp - last_val > 1:
+                            skip = ppp - last_val - 1
+                            issues.append(Issue("D1", fname, 0,
+                                                f"段号跳号（{parent}）: "
+                                                f"{parent}-{last_val:03d} → {pn}（跳过 {skip} 个）"))
+                    seq.append(ppp)
+                    sub_seqs[parent] = seq
+                except ValueError:
+                    pass
+            else:
+                # standard: NNN-PPP-SSS — SSS continuity within each NNN-PPP
+                parent = f"{parts[0]}-{parts[1]}"
+                try:
+                    sss = int(parts[2])
+                    seq = sub_seqs.get(parent, [])
+                    if seq:
+                        last_val = seq[-1]
+                        if sss - last_val > 1:
+                            skip = sss - last_val - 1
+                            issues.append(Issue("D1", fname, 0,
+                                                f"子段跳号（{parent}）: "
+                                                f"{parent}-{last_val:03d} → {pn}（跳过 {skip} 个）"))
+                    seq.append(sss)
+                    sub_seqs[parent] = seq
+                except ValueError:
+                    pass
 
 
 # ── Report ──────────────────────────────────────────────────────────────────
@@ -492,12 +522,17 @@ def main():
     parser.add_argument("--fix", action="store_true", help="自动修复机械性问题")
     parser.add_argument("--all", action="store_true", dest="scan_all",
                         help="扫描所有文件（不跳过非章节页面）")
+    parser.add_argument("--scheme", choices=['standard', 'volume'], default=None,
+                        help="PN 三段语义方案（默认自动检测）")
     args = parser.parse_args()
 
     pages_dir = Path(args.dir)
     if not pages_dir.is_dir():
         print(f"错误: 目录不存在 {pages_dir}", file=sys.stderr)
         sys.exit(1)
+
+    # 自动检测 PN_SCHEME
+    scheme = args.scheme or get_pn_scheme()
 
     all_issues: dict[str, Issue] = {}
     total_files = 0
@@ -508,7 +543,7 @@ def main():
             skipped += 1
             continue
         total_files += 1
-        issues = scan_file(fpath, fix=args.fix)
+        issues = scan_file(fpath, fix=args.fix, scheme=scheme)
         for iss in issues:
             key = f"{iss.file}:{iss.line}:{iss.code}"
             if key not in all_issues:

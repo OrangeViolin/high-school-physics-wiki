@@ -28,8 +28,6 @@ RE_PAGE_LINK = re.compile(
     r'\[([^\]]+)\]\(#([A-Za-z0-9_-]+)\.xhtml_(page_\d+)\)'
 )
 
-# PN pattern like NNN-PPP; chapter prefix is the NNN part (zero-padded)
-RE_PN = re.compile(r'^([A-Z]?\d{2,3})-(\d{3,4})$')
 
 
 def xhtml_stem_to_chap_num(stem: str) -> str | None:
