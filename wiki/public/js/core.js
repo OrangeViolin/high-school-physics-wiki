@@ -99,7 +99,10 @@ async function loadPlugins(core) {
       }
       const mod = preloaded.modules[entry.entry];
       if (!mod) continue;
-      const localConfig = await import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}));
+      let localConfig = {};
+      if (entry.localConfig !== 'no') {
+        localConfig = await import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}));
+      }
       const p = mod.default;
       if (!p || typeof p.init !== 'function') {
         console.warn(`[plugin] ${entry.id} 缺少 default.init`);
@@ -164,9 +167,12 @@ async function loadPlugins(core) {
     const fetched = await Promise.allSettled(
       batch.map(entry => {
         const bust = entry.version ? '?v=' + entry.version : '';
+        const configPromise = entry.localConfig !== 'no'
+          ? import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}))
+          : Promise.resolve({});
         return Promise.all([
           import('@wiki/' + entry.entry + bust),
-          import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({})),
+          configPromise,
         ]);
       })
     );
