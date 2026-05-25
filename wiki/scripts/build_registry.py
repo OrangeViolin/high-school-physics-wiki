@@ -201,6 +201,7 @@ def build_registry(pages_root: Path) -> dict:
         entry["total_refs"] = total_refs.get(pid, 0)
 
     return {
+        "_schema_version": 2,
         "pages":       pages,
         "alias_index": alias_index,
         "page_count":  len(pages),
@@ -276,6 +277,7 @@ def main():
     # ── lite 输出 ──
     lite_path = Path(args.out_lite) if args.out_lite else out.with_name("pages.lite.json")
     lite_registry = {
+        "_schema_version": 2,
         "pages":       {pid: strip_lite(e) for pid, e in registry["pages"].items()},
         "alias_index": registry["alias_index"],
         "page_count":  registry["page_count"],
