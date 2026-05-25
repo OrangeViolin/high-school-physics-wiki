@@ -35,7 +35,6 @@ PN 043-47 对应原文块：
 ## 批量检测
 
 ```python
-# wiki/scripts/butler/check_pn_sentence_alignment.py
 import re, json
 from pathlib import Path
 

@@ -8,7 +8,8 @@ applicable: true
 scope: classical-chinese
 origin: shiji-kb 史记实体标注四轮按章反思实践（2026-03至04），每章平均30-80处修正，形成134条规律库（A/B/C/D/E五区）；2026-05 提炼
 tags: [evolve, detect, fix, entity, audit]
-born: 2026-05-12---
+born: 2026-05-12
+---
 
 # CRR1 chapter-entity-reflection — 按章实体标注反思
 
@@ -18,7 +19,7 @@ born: 2026-05-12---
 
 - 正常章节（300-1000行）预期 **30-80 处修正**
 - 低于 20 处 → 需再次逐段复查
-- 每批完成后：`lint_text_integrity.py` 必须通过（0处实质差异）
+- 每批完成后：`lint_text_integrity.py` 必须通过（0处实质差异），该脚本位于 shiji-kb/scripts/，非 memex 内置
 
 ## 执行协议（五步）
 

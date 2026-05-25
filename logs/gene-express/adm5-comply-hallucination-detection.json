@@ -1,0 +1,12 @@
+{
+  "gene": "ADM5",
+  "action": "comply-fix",
+  "objects": "hallucination-detection summary gene files",
+  "timestamp": "2026-05-25 10:30:00",
+  "objects_count": 22,
+  "success": 22,
+  "fail": 0,
+  "fixed": 7,
+  "action_summary": "对幻觉防控 summary 中的 22 个基因文件执行 /comply，修复 7 处问题：KLG4/KLG6/RSN3/RSN5/CRR1 frontmatter（name→id + ---分行）、QUO2 ln2pn.py→corpus_search.py、QUO21 移除误导性脚本路径注释",
+  "elapsed_seconds": 120
+}
