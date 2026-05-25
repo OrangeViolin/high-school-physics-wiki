@@ -2762,17 +2762,17 @@ s['phase5_start_round'] = s['counters']['current_round'] + 1
 # 重置窗口计数器
 s['counters']['new1_count_window']    = 0
 s['counters']['enrich_count_window']  = 0   # 所有 enrich 变体（RCH1/2/3/4/QUO3/RCH9）合并计
-s['counters']['lst1_count_window']    = 0   # LST1 List 页面建设
+s['counters']['qry2_count_window']    = 0   # QRY2 QRY2 — Query 聚合页建设
 s['counters']['rft_count_window']     = 0   # 新：RFT2/RFT9 逻辑重组
 s['counters']['rch1_count_window']    = 0
 s['counters']['rch2_count_window']    = 0
 s['counters']['rounds_since_last_w5'] = 0
 s['last_10_genes'] = []
 
-# Phase 5 阈值：NEW1 3/10，ENRICH 3/10，LST1 2/10，RFT 2/10
+# Phase 5 阈值：NEW1 3/10，ENRICH 3/10，QRY2 2/10，RFT 2/10
 s['thresholds']['rolling_new1_max']    = 3   # 从 Phase 3 的 6 降至 3
 s['thresholds']['rolling_enrich_max']  = 3   # 所有 enrich 变体总计上限
-s['thresholds']['rolling_lst1_max']    = 2   # List 页面上限
+s['thresholds']['rolling_qry2_max']    = 2   # List 页面上限
 s['thresholds']['rolling_rft_max']     = 2   # 新：逻辑重组上限
 s['thresholds']['rolling_window_size'] = 10
 
@@ -2789,11 +2789,11 @@ print('Phase 5 state 初始化完成')
 Phase 5 运行参数
 
   ┌────────────────────────────────────────────────────────────┐
-  │ 建页:深化:重组:聚合 = 3:3:2:2（NEW1:ENRICH:RFT:LST1）      │
-  │ 滚动窗口: 最近 10 轮；NEW1 ≥ 3 时强制 enrich/RFT/LST1      │
+  │ 建页:深化:重组:聚合 = 3:3:2:2（NEW1:ENRICH:RFT:QRY2）      │
+  │ 滚动窗口: 最近 10 轮；NEW1 ≥ 3 时强制 enrich/RFT/QRY2      │
   │ Enrich 变体: RCH1/RCH2/RCH3/RCH4/QUO3/RCH9（按缺口选）    │
   │ RFT: 最长/最乱页面逻辑重组（RFT2 章节重排 / RFT9 叙事重组） │
-  │ LST1: List 聚合页面（时间线/主题分组/类型索引/洞察列表）      │
+  │ QRY2: QRY2 query 聚合页（::: query 为主体，动态渲染）      │
   │ 精品冲刺: 10–20 页达 featured/premium（5.Y 节）            │
   │ EVV5 间隔: 15 轮  │  W5 反思: 每 29 轮                     │
   │ 退出: 页面总数达 3000 或全局候选枯竭（3 轮 < 5 条）          │
@@ -2810,7 +2810,7 @@ Phase 5 运行参数
 >    `WIKI_LANG=zh` → 中文/拼音 slug；`WIKI_LANG=en` → 英文 slug。
 >    每次新建页面前先确认 `WIKI_LANG`，再决定 slug。
 >
-> 2. **逐页串行写入**：每轮无论新建（NEW1/LST1）还是 enrich（所有变体），
+> 2. **逐页串行写入**：每轮无论新建（NEW1/QRY2）还是 enrich（所有变体），
 >    **每次只处理一个页面**，完成后暂停 1 秒，再处理下一个。禁止并行。
 
 **第一步：读 state 并展示窗口**
@@ -2822,11 +2822,11 @@ print(f'phase={s["grow_phase"]}  round={s["counters"]["current_round"]}')
 print(f'window: NEW1={s["counters"]["new1_count_window"]}  '
       f'ENRICH={s["counters"]["enrich_count_window"]}  '
       f'RFT={s["counters"]["rft_count_window"]}  '
-      f'LST1={s["counters"]["lst1_count_window"]}  '
+      f'QRY2={s["counters"]["qry2_count_window"]}  '
       f'(max: NEW1≤{s["thresholds"]["rolling_new1_max"]}, '
       f'ENRICH≤{s["thresholds"]["rolling_enrich_max"]}, '
       f'RFT≤{s["thresholds"]["rolling_rft_max"]}, '
-      f'LST1≤{s["thresholds"]["rolling_lst1_max"]})')
+      f'QRY2≤{s["thresholds"]["rolling_qry2_max"]})')
 # 精品冲刺进度
 d = json.load(open('docs/wiki/pages.json'))
 entries = {k: v for k, v in d['pages'].items()
@@ -2850,14 +2850,14 @@ print(f'精品: {featured_n}/{target} 目标  │  页面总数: {total}/3000')
 | 3 | `rounds_since_last_w5 >= w5_interval` | `W5-REFLECT` | 强制质量反思 |
 | 4 | `new1_count_window > rolling_new1_max` | 深化 enrich（见 5.3）| 比例纠偏 |
 | 5 | `rft_count_window < rolling_rft_max` 且 有长页候选 | `RFT`（见 5.3-B）| 保证重组比例 |
-| 6 | `lst1_count_window < 1`（本窗口尚无 List 页）| `LST1` | 保证 List 页面产出 |
+| 6 | `qry2_count_window < 1`（本窗口尚无 QRY2 页）| `QRY2` | 保证 QRY2 页面产出 |
 | 7 | `stub% >= 15%` | 深化 enrich（见 5.3）| 强制提质 |
 | 8 | 默认 | `NEW1` | 新建 5 页（basic 档）|
 
-> **gene 枚举**（Phase 5）：`NEW1` / `LST1` / `RFT2` / `RFT9` / `RCH1` / `RCH2` / `RCH3` / `RCH4`
+> **gene 枚举**（Phase 5）：`NEW1` / `QRY2` / `RFT2` / `RFT9` / `RCH1` / `RCH2` / `RCH3` / `RCH4`
 > / `QUO3` / `RCH9` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3`
 
-> **窗口计数**：NEW1 → `new1_count_window`；LST1 → `lst1_count_window`；
+> **窗口计数**：NEW1 → `new1_count_window`；QRY2 → `qry2_count_window`；
 > RFT2/RFT9 → `rft_count_window`；所有 RCH*/QUO3 → `enrich_count_window`（合并）；其余不计入。
 
 > **终止检查**（每轮 pre-flight 时检查）：
@@ -2927,47 +2927,55 @@ RFT 后置检查：运行 `check_size_loss.py` 确认无内容损失（QLT6-size
 
 ---
 
-### 5.4 LST1 — List 页面建设
+### 5.4 QRY2 — Query 聚合页建设
 
-> ⚠️ **LST1** 为 Phase 5 新设计基因，需在 `skills/gene/LST1-list-page-create.md` 中创建实现。
-> 以下为规格书层面的定义，供基因文件参考。
+> 完整基因定义见 `skills/gene/QRY2-query-page-create.md`。
 
-**LST1 定义**：基于现有 wiki 页面，反思提炼并建立 `type=list` 的聚合页面，
-通过分类、排序、对比呈现单页无法体现的跨实体关系与宏观视角。
+**核心原则**：页面主体是 `::: query` 块，动态渲染，无需人工维护词条列表。
+prose 只写引言（1–3 句）和说明节，不在正文中手写词条名。
 
-#### List 页面四种类型
+#### 四类聚合模式
 
-| 类型 | 示例（以史书 wiki 为例）| slug 约定 |
-|------|----------------------|-----------|
-| **时间线** | 重要战役时间线、帝王更迭年表 | `list-timeline-{主题}` |
-| **主题分组** | 以改革见称的人物、悲剧性人物 | `list-thematic-{主题}` |
-| **类型索引** | 全部人物词条索引（带评分/质量档）| `list-index-{type}` |
-| **洞察关联** | 与 X 关联密切的人物/事件 | `list-insight-{核心实体}` |
+| 模式 | 示例（以史书 wiki 为例）| 关键 query 参数 |
+|------|----------------------|---------------|
+| **类型索引** | 全部人物索引（带质量档）| `type: X, sort: label` |
+| **字段筛选** | 有生卒年记载的人物 | `birthyear: NOT NULL` |
+| **统计排行** | 被引用最多 Top 50 | `sort: total_refs, limit: 50` |
+| **标签分组** | 按家族/机构归组 | 多个 `tags:` 块各一个 H2 节 |
 
-#### LST1 执行步骤
+#### 前置检查（执行前）
 
-1. 从 `logs/butler/queue.md` 的 List 候选池中取优先级最高的主题
-   （若无候选，先运行 `SCN26-entity-insight-generate` 生成候选）
-2. 扫描相关类型的所有现有页面，提取关键字段（label/quality/key dates/PN 范围）
-3. 起草 List 页面结构：
-   - frontmatter（type=list, description 说明聚合维度）
-   - 引言段（1–2 句说明本列表的组织原则和价值，无需 PN）
-   - 主体（表格或有序列表，每项 wikilink 到对应词条，附简短注释）
-4. 通过 `add_page.py` 写入，逐页串行，完成后 `sleep 1`
+```python
+import json
+d = json.load(open('docs/wiki/pages.json'))
+# 检查目标字段填写率，< 30% 则先用 FLD1 补字段再建页
+target_type, target_field = '{{type}}', '{{field}}'
+entries = [v for v in d['pages'].values() if v.get('type') == target_type]
+filled = [v for v in entries if v.get(target_field)]
+print(f'{target_field} 填写率: {len(filled)}/{len(entries)} ({len(filled)/len(entries)*100:.0f}%)')
+```
 
-#### List 页面后置检查
+#### 执行步骤
 
-- [ ] 所有 wikilink 目标存在（无悬空链接）
-- [ ] 列表覆盖该主题现有词条的 ≥ 80%（避免遗漏）
+1. 从 `logs/butler/queue.md` QRY2 候选池取主题（若无候选，先跑 `SCN26`）
+2. 检查目标字段填写率（< 30% → 先 FLD1 补字段）
+3. 设计 `::: query` 参数（过滤/排序/显示字段）
+4. 起草页面：frontmatter（type=list）+ 引言段 + query 块 + 说明节（可选）
+5. 通过 `add_page.py` 写入，每页完成后 `sleep 1`
+
+#### 后置检查
+
+- [ ] query 块渲染结果非空（有实际数据，不是空表）
+- [ ] 主体无硬编码词条列表（全部来自 query 块）
 - [ ] 引言段不含无据断言
-- [ ] 页面质量档至少达到 basic
+- [ ] 页面质量档至少 basic
 
 ---
 
 ### 5.5 每轮执行（第六步：决定后的动作）
 
 - `NEW1` → 建 5 页 basic，逐页串行，每页完成后 `sleep 1`，禁止并行
-- `LST1` → 建 5 个 List 页面，逐页串行，每页完成后 `sleep 1`，禁止并行
+- `QRY2` → 建 5 个 List 页面，逐页串行，每页完成后 `sleep 1`，禁止并行
 - 所有 enrich 变体（RCH1/2/3/4/QUO3/RCH9）→ 处理 5 页，逐页串行，每页完成后 `sleep 1`
 - `SCN28` / `EVV5` / `W5-REFLECT` → 各自的标准流程
 
@@ -2984,8 +2992,8 @@ if len(s['last_10_genes']) > window_size:
     removed = s['last_10_genes'].pop(0)
     if removed == 'NEW1':
         s['counters']['new1_count_window'] = max(0, s['counters']['new1_count_window'] - 1)
-    elif removed == 'LST1':
-        s['counters']['lst1_count_window'] = max(0, s['counters']['lst1_count_window'] - 1)
+    elif removed == 'QRY2':
+        s['counters']['qry2_count_window'] = max(0, s['counters']['qry2_count_window'] - 1)
     elif removed in ('RCH1', 'RCH2', 'RCH3', 'RCH4', 'QUO3', 'RCH9'):
         s['counters']['enrich_count_window'] = max(0, s['counters']['enrich_count_window'] - 1)
     if removed == 'RCH1':
@@ -2995,8 +3003,8 @@ if len(s['last_10_genes']) > window_size:
 
 if gene == 'NEW1':
     s['counters']['new1_count_window'] += 1
-elif gene == 'LST1':
-    s['counters']['lst1_count_window'] += 1
+elif gene == 'QRY2':
+    s['counters']['qry2_count_window'] += 1
 elif gene in ('RFT2', 'RFT9'):
     s['counters']['rft_count_window'] += 1
 elif gene in ('RCH1', 'RCH2', 'RCH3', 'RCH4', 'QUO3', 'RCH9'):
@@ -3020,7 +3028,7 @@ date: {{YYYY-MM-DD}}
 phase: "5"
 gene: {{gene}}                 # Phase 5 gene 枚举值
 enrich_variant: {{variant}}    # 仅 enrich 轮填写（RCH1/RCH2/RCH3/RCH4/QUO3/RCH9）
-list_type: {{type}}            # 仅 LST1 轮填写（timeline/thematic/index/insight）
+list_type: {{type}}            # 仅 QRY2 轮填写（timeline/thematic/index/insight）
 pages: [{{slug1}}, ...]
 result: accept
 window_snapshot: "{{new1}}N/{{enrich}}E/{{lst1}}L"
@@ -3035,8 +3043,8 @@ window_snapshot: "{{new1}}N/{{enrich}}E/{{lst1}}L"
 
 | 检查门 | Phase 3 版本 | Phase 5 调整 |
 |--------|-------------|-------------|
-| E2 | 质量档 basic | NEW1 轮仍为 basic；LST1 轮 List 页至少 basic |
-| 新增 E9 | — | **LST1 后置**：wikilink 无悬空，覆盖率 ≥ 80% |
+| E2 | 质量档 basic | NEW1 轮仍为 basic；QRY2 轮 List 页至少 basic |
+| 新增 E9 | — | **QRY2 后置**：wikilink 无悬空，覆盖率 ≥ 80% |
 
 ---
 
