@@ -26,9 +26,10 @@ from page_utils import get_pages, get_wiki_root, get_data_dir, strip_wikilinks
 WIKI_ROOT = get_wiki_root()
 OUT_DIR = get_data_dir(WIKI_ROOT) / "sentence_index"
 
-# ── PN 标记（支持字母前缀 P01、4位后缀 2461）────────────────────────────────
-PARA_RE = re.compile(r'^\[([A-Z0-9]{1,4}-\d{1,4})\](.*)', re.DOTALL)
-BLOCK_OPEN_RE = re.compile(r'^:::\s+(image|table)\s+pn=([A-Z0-9]{1,4}-\d{1,4})')
+# ── PN 标记（支持两段式 NNN-PPP 和三段式 VV-NNN-PPP）──────────────────────
+_PN_RE = r'(?:[A-Z][A-Z0-9]{0,3}-\d{3}-\d{3,4}|[A-Z0-9]{1,4}-\d{1,4})'
+PARA_RE = re.compile(rf'^\[({_PN_RE})\](.*)', re.DOTALL)
+BLOCK_OPEN_RE = re.compile(rf'^:::\s+(image|table)\s+pn=({_PN_RE})')
 BLOCK_CLOSE_RE = re.compile(r'^:::\s*$')
 IMAGE_LINE_RE = re.compile(r'^!\[.*?\]\(.*?\)')
 TABLE_SEP_RE = re.compile(r'^\|[\s\-:|]+\|')
