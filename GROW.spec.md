@@ -486,8 +486,8 @@ Phase 0 完成的标志：
 - [ ] 对每个主要类型（按 type-survey.md 优先级顺序）执行：
   1. `SCN27-type-pilot-build`：手选 3 个代表性候选，使用 NEW1 建 stub
   2. `RCH2-enrich-grade`：逐页 enrich 至 standard
-  3. `EVV5-schema-reflect`：第 1 轮 schema 反思，更新模板
-  4. 使用 NEW1 再建 3 页 → 再跑 EVV5 → 使用 NEW1 再建 3 页 → `EVV6-schema-close`
+  3. `EVV5-type-pilot-reflect`：第 1 轮 schema 反思，更新模板
+  4. 使用 NEW1 再建 3 页 → 再跑 EVV5 → 使用 NEW1 再建 3 页 → `EVV6-type-template-meta-reflect`
   5. 均分 ≥ 75 且模板无结构变动 → 本类型种子层完成
 - [ ] 所有主要类型完成后执行 Phase 9 EXIT-GATE（见 `BIRTH.spec.md §9-X`）
 - [ ] 完成后在 GROW.md 补写 Phase 1 记录（等同于 BIRTH Phase 9 记录）
@@ -542,7 +542,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 | 质量提升（basic→standard）| RCH2-enrich-grade | **50** | 补引文 + 扩散文 |
 | 发现候选 | SCN28-wanted-discover | **30** | 扫描红链 + LLM 候选发现 |
 | wikilink 注入（单页）| BLK3-wikilink-pass | **50** | 全页 plain text → `[[...]]` |
-| schema 反思 | EVV5-schema-reflect | **80** | 扫描全类型 + 输出反思报告 |
+| schema 反思 | EVV5-type-pilot-reflect | **80** | 扫描全类型 + 输出反思报告 |
 | frontmatter 字段补全 | FLD1-update-description | **5** | 单字段批量写入 |
 | 格式修复（PN/wikilink）| FIX10/FIX11 | **2–10** | 逐条修复 |
 
@@ -692,7 +692,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 > discover 轮次同样须写日志（格式同 2.1-D），EXIT-GATE 只需执行 G4（记录完整性），
 > 跳过 G1/G2/G3/G5（本轮无 NEW1 新建/修改页）。
 
-**EVV5 周期检查节奏**：每完成 10 轮建页轮次，安排一次 EVV5（`EVV5-schema-reflect`，约 80 WU）。
+**EVV5 周期检查节奏**：每完成 10 轮建页轮次，安排一次 EVV5（`EVV5-type-pilot-reflect`，约 80 WU）。
 
 > - 对当前正在扩张的类型执行：扫描该类型全部已建页面，反思模板是否需要调整
 > - EXIT-GATE：仅执行 G4（记录完整性），跳过 G1/G2/G3/G5（本轮无 NEW1 新建/修改页）
@@ -1111,13 +1111,13 @@ PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级�
 
 #### 2.1-Z-0 EVV6 全库评审（Phase 2.1 关闭前唯一一次）
 
-在汇总日志和写总结之前，对 Phase 2.1 期间扩张的每种类型执行一次 `EVV6-schema-close`。
+在汇总日志和写总结之前，对 Phase 2.1 期间扩张的每种类型执行一次 `EVV6-type-template-meta-reflect`。
 这是 Phase 2.1 的质量基线封存，为下一阶段的 enrich 优先级提供数据依据。
 
 - 对每种已关闭类型（含 Mini-Pilot 新类型）各执行一轮 EVV6：
 
   ```
-  EVV6-schema-close → type: {{type}}
+  EVV6-type-template-meta-reflect → type: {{type}}
   输入：该类型全部页面
   输出：综合质量均分（0–100）+ 主要扣分模式（1–3 条）
   ```
