@@ -1,6 +1,6 @@
 # RFC-memex-0031: BIRTH hero 初始化阶段添加 BOOK_DISPLAY 和内联 SVG favicon
 
-- **Status**: proposed
+- **Status**: implemented
 - **Date**: 2026-05-26
 - **Issue**: https://github.com/baojie/memex/issues/171
 - **Source wiki**: memex
@@ -149,3 +149,10 @@ buffett 已手动添加其 favicon（暗红底 "W"），与上述规则一致，
 - 不修改 `plugins/home/index.js`——`BOOK_DISPLAY` 已经是该插件的标准配置
 - 不修改已有 favicon 的 wiki
 - 不处理 `<link rel="icon">` 的其他格式（icon size、apple-touch-icon 等——SVG favicon 已足够覆盖所有现代设备）
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-26
+**Commits**:
+- baojie/memex@8e841ab: feat(birth): hero.js 模板添加 BOOK_DISPLAY + index.html 内联 SVG favicon
