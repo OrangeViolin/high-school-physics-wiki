@@ -567,12 +567,36 @@ description: One-line description
 > ⚠️ **创建后必须重建注册表**：`./wiki-daemon.sh start` 会自动重建 `pages.json` + `pages.lite.json`。
 > 这两个文件需要 commit 到 repo，线上静态部署才能找到页面。
 
-### 2-C Hero 视觉设计
+### 2-C-1 local.css 主题配色
 
-> **目标**：为首页设计一个有主题感的背景视觉（Canvas 动画 / SVG / 静态图），体现 Wiki 的内容特色。
+项目根目录 `wiki/themes/` 提供了 50 套配色方案（含深色/浅色/纸色系），
+覆盖 `:root` CSS 变量、首页 Hero、Knowledge 面板、文章正文、实体卡片类型色、
+质量徽章等全部视觉元素。
+
+> **先于 Hero 设计**：主题配色决定 Wiki 的整体色系，Hero 视觉设计应与之匹配。
+> 选定主题后再设计 Hero，确保视觉一致。
+
+- [ ] 浏览 `$MEMEX_ROOT/wiki/themes/README.md`，了解配色方案的分类（亮色/暗色/中国风/学术风等）
+- [ ] 选择一个适合本 Wiki 主题的方案，复制为 `docs/wiki/local/local.css`：
+
+  ```bash
+  cp "$MEMEX_ROOT/wiki/themes/31-xuan-paper-classic.css" docs/wiki/local/local.css
+  ```
+
+- [ ] 编辑 `docs/wiki/local/local.css`：
+  - Section 1（`:root` 变量）：已由所选方案自动填充，按需微调
+  - Section 2（页面类型边框色）：按需解注释启用
+  - Section 6（list 页标题链接色）：按需解注释启用
+- [ ] 若 `docs/wiki/local/local.css` 已存在（来自上一 wiki 的残留），跳过复制，直接编辑替换内容
+- [ ] 确认 `./wiki-daemon.sh start` 后页面配色正常渲染（选色阶段确认基础效果，Hero 设计完成后在 2-C-2 再次验证）
+
+### 2-C-2 Hero 视觉设计
+
+> **目标**：在已选定的主题配色基础上，为首页设计一个有主题感的背景视觉（Canvas 动画 / SVG / 静态图），
+> Hero 背景色和动效应与 2-C-1 所选主题色系协调。
 > 静态文字已在 2-A 的 `hero.js` 中完成；本步骤实现 `hero.config.js` 的动态部分。
 
-- [ ] 思考 Wiki 主题适合什么视觉隐喻（粒子网络 / 搜索树 / 星空 / 纯色渐变……）
+- [ ] 参考 2-C-1 所选主题的色系，思考适合的视觉隐喻（粒子网络 / 搜索树 / 星空 / 纯色渐变……）
 - [ ] 在具体 wiki 工作区执行 `/boot`，由 boot skill 主导设计与实现
 - [ ] 实现 `docs/wiki/local/config/hero.config.js`：
 
@@ -595,27 +619,8 @@ description: One-line description
   > }
   > ```
 
-- [ ] 本地验证：`./wiki-daemon.sh start`，首页背景正常渲染，动画无报错
+- [ ] 本地验证：`./wiki-daemon.sh start`，首页 Hero 背景与主题配色协调，动画无报错
 - [ ] commit `docs/wiki/local/config/hero.config.js`
-
-### 2-C-2 local.css 主题配色
-
-项目根目录 `wiki/themes/` 提供了 50 套配色方案（含深色/浅色/纸色系），
-覆盖 `:root` CSS 变量、首页 Hero、Knowledge 面板、文章正文、实体卡片类型色、
-质量徽章等全部视觉元素。
-
-- [ ] 浏览 `$MEMEX_ROOT/wiki/themes/README.md`，了解配色方案的分类（亮色/暗色/中国风/学术风等）
-- [ ] 选择一个适合本 Wiki 主题的方案，复制为 `docs/wiki/local/local.css`：
-
-  ```bash
-  cp "$MEMEX_ROOT/wiki/themes/31-xuan-paper-classic.css" docs/wiki/local/local.css
-  ```
-
-- [ ] 编辑 `docs/wiki/local/local.css`：
-  - Section 1（`:root` 变量）：已由所选方案自动填充，按需微调
-  - Section 2（页面类型边框色）：按需解注释启用
-  - Section 6（list 页标题链接色）：按需解注释启用
-- [ ] 若 `docs/wiki/local/local.css` 已存在（来自上一 wiki 的残留），跳过复制，直接编辑替换内容
 
 ### 2-D 验证
 
