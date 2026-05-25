@@ -1477,6 +1477,12 @@ butler_round_end: R{{N_end}}
 >
 > **启动前提**：Phase 2 已全部完成，`local/memory/grow_phase2_summary.md` 存在且包含各类型 EVV6 均分。
 
+> **【Commit 约定】Phase 3 为滚动轮次制，每轮必须 commit，不跨轮积压。**
+> - **每轮 commit 时机**：EXIT-GATE（3.1-C）通过后，执行第十步 commit（见 §3.1-B-pre）
+> - **commit 格式**：`bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{type}} {{slug}}"`
+> - **同批原则**：`grow_state.json`、`pages.json`、本轮日志文件必须在同一个 commit 中，不拆分
+> - **不 commit 的后果**：session 中断后 state 与 pages 不同步，pre-flight 检查将报错阻塞
+
 ---
 
 ### 3.0 前置核验
@@ -2448,6 +2454,13 @@ butler_round_end: R{{N_end}}
 > **启动前提**：Phase 3 总结报告（`local/memory/grow_phase3_summary.md`）存在，
 > 各类型 EVV6 均分已记录，Phase 3 退出原因明确。
 
+> **【Commit 约定】Phase 4 无滚动轮次，按子任务粒度 commit。**
+> - **每个子任务（4-0/4-A/4-B/4-C/4-D/4-E/4-Z）完成后立即 commit**，不跨子任务积压
+> - **4-B Fix 轮**：每修复一批（同一类型或同一问题类别）后 commit，不攒多天再提交
+> - **commit 格式**：`bash wiki/scripts/skill_commit.sh "phase4/{{subtask}}: {{一句话描述}}"`
+>   例如：`phase4/4-B: fix P1 幻觉 3 处 (person)`、`phase4/4-C: EVV6 反思 person/concept`
+> - **产出文件 commit 范围**：修改的页面 + 对应 `logs/phase4/` 记录文件 + `pages.json`（如有变更）
+
 ---
 
 ### 4-0 Phase 3 遗留任务扫描（先于体检执行）
@@ -2521,6 +2534,11 @@ wc -l logs/phase4/phase3-unfinished-raw.txt
 - [ ] `logs/phase4/phase3-unfinished-raw.txt` 已生成
 - [ ] `logs/phase4/unfinished-backlog.md` 已生成，B/C 类条目已分类
 - [ ] B 类条目数量已记录（影响 4-B 优先级排序）
+
+```bash
+git add logs/phase4/phase3-unfinished-raw.txt logs/phase4/unfinished-backlog.md
+bash wiki/scripts/skill_commit.sh "phase4/4-0: Phase 3 遗留任务扫描完成（B类 N 项）"
+```
 
 ---
 
@@ -2652,6 +2670,11 @@ P1 条目（FABRICATED_QUOTE、not_in_corpus、裸断言密度超标页面）单
 - [ ] `logs/phase4/quality-baseline.md` 已生成（4-Z 对比用）
 - [ ] P1/P2/P3 问题数已统计，强制停轮阈值已核查
 
+```bash
+git add logs/phase4/lint-audit.md logs/phase4/hallucination-report.md logs/phase4/quality-baseline.md
+bash wiki/scripts/skill_commit.sh "phase4/4-A: Lint 扫描完成（P1=N, P2=N, P3=N）"
+```
+
 ---
 
 ### 4-B 问题归类与系统性修复（Fix 轮）
@@ -2706,6 +2729,16 @@ blocked_items: N               # 待 RFC 落地才能修复的问题数
 - [ ] 触发 RFC 的 memex 问题已提交，编号记入 `logs/phase4/lint-audit.md`
 - [ ] `logs/phase4/fix-summary.md` 存在，记录修复前后 P1/P2 数量对比
 
+> **4-B Commit 节律**：每修复一批（同类型或同问题类别）立即 commit，不积压多天。
+
+```bash
+# 每轮 Fix 完成后
+git add docs/wiki/pages.json docs/wiki/pages/ local/template/ logs/phase4/
+bash wiki/scripts/skill_commit.sh "phase4/4-B: fix {{问题类别}} {{N}}处 ({{type}})"
+# 例：phase4/4-B: fix P1 幻觉 3 处 (person)
+# 例：phase4/4-B: 更新模板 local/template/person-schema.md 补充「每句有据」约束
+```
+
 ---
 
 ### 4-C 分类型深度反思
@@ -2754,6 +2787,14 @@ EVV6（类型模板元反思）
 |------|-------------|-------------|---------|------------|
 | {{type}} | {{score}} | {{score}} | 是/否 | {{描述}} |
 
+> **4-C Commit 节律**：每完成一种类型的 EVV6 反思后立即 commit。
+
+```bash
+# 每种类型 EVV6 完成后
+git add logs/phase4/evv6-{{type}}-*.md local/template/{{type}}-schema.md
+bash wiki/scripts/skill_commit.sh "phase4/4-C: EVV6 反思完成 {{type}}（均分 N→N）"
+```
+
 ---
 
 ### 4-D 新类型勘探
@@ -2781,6 +2822,11 @@ EVV6（类型模板元反思）
 
 - [ ] `SCN23` 扫描已执行，结果写入 `logs/phase4/type-discovery.md`
 - [ ] 所有新类型决策（新建 or 搁置）有明确记录
+
+```bash
+git add logs/phase4/type-discovery.md local/template/ docs/wiki/pages.json
+bash wiki/scripts/skill_commit.sh "phase4/4-D: 新类型勘探完成（发现 N 类，搁置 N 类）"
+```
 
 ---
 
@@ -2819,6 +2865,11 @@ git add docs/wiki/backlinks.json
 - [ ] 断链列表清零（或记录无法修复的残留）
 - [ ] Wikify dry-run 审查完成，误链已加入 `local/wikify_deny.txt`
 - [ ] backlinks.json 已重建，词条"引用此页"区块正常显示
+
+```bash
+git add docs/wiki/backlinks.json docs/wiki/pages.json docs/wiki/pages/ local/wikify_deny.txt
+bash wiki/scripts/skill_commit.sh "phase4/4-E: Wikify + 断链修复完成（断链清零/残留 N）"
+```
 
 ---
 
@@ -2933,6 +2984,13 @@ stub_pct_after: {{%}}
 > ③ 对最长/最乱的页面执行逻辑重组（RFT2/RFT9，占 2/10）；
 > ④ 基于现有内容反思，系统建设 List 聚合页面。
 > **Phase 结束前先完成精品冲刺**（10–20 页达到 featured/premium），再执行三维深度反思。
+
+> **【Commit 约定】Phase 5 为滚动轮次制，每轮必须 commit，不跨轮积压。**
+> - **每轮 commit 时机**：EXIT-GATE（§5.7）通过后，执行 §5.7 末尾的 commit 步骤
+> - **commit 格式**：`bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{slug}}"`
+> - **同批原则**：`grow_state.json`、`pages.json`、本轮日志文件必须在同一个 commit 中
+> - **精品冲刺（5.Y）及深度反思（5-Z）各自独立 commit**：
+>   `phase5/5-Y: 精品冲刺完成（featured N 页）`、`phase5/5-Z: 三维深度反思完成`
 
 ---
 
@@ -3325,10 +3383,32 @@ window_snapshot: "{{new1}}N/{{enrich}}E/{{lst1}}L"
 
 复用 Phase 3 的 E1–E8 检查门，以下调整：
 
+
+
 | 检查门 | Phase 3 版本 | Phase 5 调整 |
 |--------|-------------|-------------|
 | E2 | 质量档 basic | NEW1 轮仍为 basic；QRY2 轮 List 页至少 basic |
 | 新增 E9 | — | **QRY2 后置**：wikilink 无悬空，覆盖率 ≥ 80% |
+
+**EXIT-GATE 通过后：state 更新 + 同批 commit**
+
+```bash
+# state 更新（同 Phase 3 第九步逻辑，字段名与 Phase 5 state 一致）
+python3 -c "
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['counters']['current_round'] += 1
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+"
+
+# state + 页面 + 日志同批 commit（不拆分两步，避免 session 中断导致 state 滞后）
+git add local/state/grow_state.json docs/wiki/pages.json logs/gene-express/{{本轮日志}}
+bash wiki/scripts/skill_commit.sh "R{{N}}: {{gene}} {{slug}}"
+```
+
+> **约定**：每轮必须在 EXIT-GATE 通过后立即 commit，不跨轮积压。
+> state 更新与页面变更**必须同批 commit**。
 
 ---
 
