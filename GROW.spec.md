@@ -2655,7 +2655,46 @@ print(f'featured%: {(quals.get("featured", 0) + quals.get("premium", 0)) / len(e
 - [ ] `grow_phase4_summary.md` 存在，包含质量提升前后对比数据
 - [ ] `butler.json` 中 `grow_phase` 已更新为 `5`
 
-#### 4-Z-C 总结文档格式
+#### 4-Z-C 总结文档格式与屏幕打印
+
+写入 `local/memory/grow_phase4_summary.md` 前，先在屏幕打印核心要点：
+
+```python
+import json, datetime
+from collections import Counter
+
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+quals = Counter(v.get('quality', '?') for v in entries.values())
+total = len(entries)
+
+# 从 logs/phase4/lint-audit.md 读取 P1/P2/P3 数（或手动填入）
+p1_found = "{{p1_found}}"
+p1_fixed = "{{p1_fixed}}"
+p1_blocked = "{{p1_blocked}}"
+
+featured_pct = (quals.get('featured', 0) + quals.get('premium', 0)) / total * 100
+stub_pct = quals.get('stub', 0) / total * 100
+
+print('=' * 60)
+print(f'  Phase 4 深度体检总结  {datetime.date.today()}')
+print('=' * 60)
+print(f'  词条总数    : {total}')
+print(f'  质量分布    : ' + '  '.join(
+    f'{q}={quals.get(q,0)}' for q in ('stub','basic','standard','featured','premium')))
+print(f'  featured%   : {featured_pct:.1f}%')
+print(f'  stub%       : {stub_pct:.1f}%')
+print(f'  P1 发现/修复/阻塞 : {p1_found} / {p1_fixed} / {p1_blocked}')
+print(f'  模板修订    : {{templates_revised}}')
+print(f'  新类型发现  : {{new_types_discovered}}（延至 Phase 5）')
+print(f'  Wikify 链接 : {{wikify_links_added}} 条新增')
+print('=' * 60)
+print('  → 进入 Phase 5（详见 grow_phase4_summary.md）')
+print('=' * 60)
+```
+
+总结文档写入 `local/memory/grow_phase4_summary.md`：
 
 ```markdown
 ---
