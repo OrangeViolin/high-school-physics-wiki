@@ -1724,6 +1724,17 @@ Phase 3 运行参数
 
 ### 3.1-B-pre 每轮 pre-flight check（强制，每轮第一步）
 
+> **⚠️ 每轮开始前必读提醒**
+>
+> 1. **Slug 语言**：页面 slug 必须使用本 wiki 的默认语言（`WIKI_LANG`）。
+>    中文 wiki（`WIKI_LANG=zh`）→ slug 用中文拼音或中文词，**禁止用英文 slug**；
+>    英文 wiki（`WIKI_LANG=en`）→ slug 用英文，**禁止用中文 slug**。
+>    每次新建页面前先确认 `WIKI_LANG`，再决定 slug。
+>
+> 2. **逐页串行写入**：本轮无论新建（NEW1）还是 enrich（RCH1/RCH2），
+>    **每次只处理一个页面**，完成后暂停 1 秒，再处理下一个。
+>    **禁止并行同时写多个页面**。
+
 > **每句有据**：NEW1 新建页时须遵守"每句有据"铁律——正文每一句断言必须来自 corpus_search 命中段落，逐句标注 PN，禁止以训练数据常识替代原文依据。Phase 3 新建目标为 basic 档，即使档位降低，引文准确性的要求不降低。
 
 **第一步：读 state**
@@ -1828,9 +1839,12 @@ json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, inden
 
 **第六步：决定后的动作**
 
-- `NEW1` → 建 5 页 basic（每页使用 NEW1 完整流程，含 corpus_search + 写作 + frontmatter）
-- `RCH1` → 从 `logs/butler/queue.md` 选新建最早的 low-quality 页面追加内容 5 页（优先选质量最低的）
-- `RCH2` → 从 `logs/butler/queue.md` 选新建最早的 low-quality 页面 enrich 5 页（优先选质量最低的）
+- `NEW1` → 本轮建 5 页 basic，**逐页串行**：每页完整执行 NEW1 流程（corpus_search → 写作 → frontmatter），
+  写完一页后 `sleep 1`，再写下一页；禁止并行。
+- `RCH1` → 从 `logs/butler/queue.md` 选质量最低的页面追加内容，本轮处理 5 页，
+  **逐页串行**：每页完成后 `sleep 1`；禁止并行。
+- `RCH2` → 从 `logs/butler/queue.md` 选质量最低的页面质量升档，本轮处理 5 页，
+  **逐页串行**：每页完成后 `sleep 1`；禁止并行。
 - `SCN28` / `EVV5` / `W5-REFLECT` → 各自的标准流程
 - `BLK3` → 类型完成后执行（见 3.1-E），不走此决策矩阵
 
