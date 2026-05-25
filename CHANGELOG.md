@@ -7,6 +7,13 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-25
+
+- `feat` 引入 50 套 Memify Wiki 配色方案（wiki/themes/），含亮色/暗色/中国风/学术风
+- `feat` 新增 THM1-apply-theme 基因，一键浏览、选择、替换 local.css 主题
+- `feat` 注册 THM（主题配色）前缀到基因体系
+- `docs` RFC-memex-0030: BIRTH.spec.md Phase 2 新增 2-C-1（主题配色前置）→ 2-C-2（Hero 视觉），确保配色先行、Hero 匹配
+
 ## 2026-05-24
 
 - `docs` BIRTH.spec.md 修复 0-C 与 0-0 矛盾：移除 0-B per-wiki skill symlink 步骤；0-C allow 列表补入 `git commit -F /tmp/gitmsg_*`（CONSTITUTION §4.2 授权）；0-C 第三步改述为"skill 已全局链接，无需 per-wiki symlink"
