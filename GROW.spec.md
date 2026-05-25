@@ -1582,6 +1582,58 @@ bash wiki/scripts/skill_commit.sh "docs: GROW Phase 3 基线记录"
 
 ---
 
+### 3.0-E GROW.md 追踪节标准格式
+
+> 每个 Phase 的 GROW.md 章节末尾须维护一个「追踪节」（Tracking Section），
+> 记录该 Phase 的实际执行状态。追踪节的内容来自 grow_state.json 和 gene-express 日志，
+> 由 butler 每轮 pre-flight 检查同步状态。
+>
+> 以下为 Phase 3 追踪节模板。Phase 4/5 复用此格式，仅修改 Phase 编号和比例 spec。
+
+**位置**：GROW.md 中每个 Phase 章节的末尾、退出条件之前。
+
+**模板**：
+
+```markdown
+### {{phase}}.T 执行追踪（Tracking）
+
+> 自动同步自 grow_state.json。更新不及时会阻塞下一轮 pre-flight。
+
+#### 类型进度
+
+| 类型 | 状态 | 当前页数 | 关闭轮次 | EVV6 均分 |
+|------|------|---------|---------|----------|
+| {{type1}} | 进行中/已关闭/待扩张 | {{n}} | R{{N}} / — | {{score}} / — |
+| {{type2}} | 进行中/已关闭/待扩张 | {{n}} | R{{N}} / — | {{score}} / — |
+
+#### 最近 {{N}} 轮 Gene 分布（last_10_genes）
+
+| NEW1 | RCH1 | RCH2 | SCN28 | EVV5 | W5 | 其他 |
+|------|------|------|-------|------|-----|------|
+| {{n}} | {{n}} | {{n}} | {{n}} | {{n}} | {{n}} | {{n}} |
+
+#### 比例合规状态
+
+| 指标 | spec 要求 | 当前值（滚动窗口） | 合规 |
+|------|---------|----------------|------|
+| NEW1:RCH | 6:4 | {{new1}}:{{rch1+rch2}} | ✅ 合规 / ⚠️ 偏差中 |
+| RCH1:RCH2 | 1:1 | {{rch1}}:{{rch2}} | ✅ 合规 / ⚠️ 偏差中 |
+
+> **偏差记录**（如有）：
+> - 偏差起始轮次：R{{N}}
+> - 偏差原因：{{如 NEW1 连续超出上限，因 XX 类型集中建页}}
+> - 恢复策略：{{接下来 N 轮强制 enrich 纠偏}}
+```
+
+**同步规则**：
+
+1. **类型进度表**：每次 grow_state.json 中 closed_types / current_type / type_queue 变化时更新
+2. **Gene 分布表**：每次 grow_state.json 中 last_10_genes 变化时更新
+3. **比例合规状态**：每次 rolling window 更新后重新计算并更新标记
+4. grow_state.json 的 `last_updated_round` 字段记录最后同步轮次，pre-flight 据此判断 GROW.md 是否滞后
+
+---
+
 ### 3.1-0 基本配置（Phase 3 开始前一次性执行）
 
 #### 3.1-0-A WU quota 确认
@@ -1752,7 +1804,76 @@ print(f'window: NEW1={s[\"counters\"][\"new1_count_window\"]}  RCH1={s[\"counter
 
 同时检查 state 与 pages.json 的一致性（同 Phase 2 的 reconciliation 脚本，字段检查改为 Phase 3 的阈值）。
 
-**第二步：10 倍上限检查**
+**第二步：GROW.md 同步检查**
+
+检查 GROW.md 中是否包含最新轮次的执行追踪数据，以及 round_counter.txt 一致性：
+
+```python
+import json, re
+from pathlib import Path
+
+s = json.load(open('local/state/grow_state.json'))
+state_round = s['counters']['current_round']
+
+# 检查 round_counter.txt 一致性
+counter_path = Path('logs/butler/round_counter.txt')
+if counter_path.exists():
+    counter_round = int(counter_path.read_text().strip())
+    diff = abs(state_round - counter_round)
+    if diff > 3:
+        print(f'⚠️ 轮次计数器偏差：round_counter.txt={counter_round}，grow_state.json={state_round}（差异 {diff} 轮，阈值 3）')
+        raise SystemExit('轮次计数器一致性检查不通过 → 中止本轮')
+    elif diff > 0:
+        print(f'⚠️ 轮次计数器小偏差：{counter_round} vs {state_round}（差异 {diff} 轮，在阈值内，建议人工确认）')
+    else:
+        print(f'✅ round_counter.txt 与 grow_state.json 一致：{counter_round}')
+else:
+    print(f'⚠️ round_counter.txt 不存在，跳过一致性检查')
+
+# 检查 GROW.md 追踪节是否滞后
+grow_md = Path('GROW.md')
+if grow_md.exists():
+    text = grow_md.read_text()
+    recorded = re.findall(r'(?<=R)\d+', text)
+    if recorded:
+        max_recorded = max(int(r) for r in recorded)
+        if max_recorded < state_round:
+            print(f'⚠️ GROW.md 滞后：追踪节最后记录轮次 R{max_recorded}，当前 state 轮次 R{state_round}')
+            print(f'   差异 {state_round - max_recorded} 轮。请先同步 GROW.md（更新「.T 执行追踪」节），再开始本轮。')
+            raise SystemExit('GROW.md 同步检查不通过 → 中止本轮')
+        elif max_recorded > state_round:
+            print(f'⚠️ GROW.md 超前于 state（R{max_recorded} > R{state_round}），建议确认一致性')
+        else:
+            print(f'✅ GROW.md 追踪节已同步至最新轮次 R{state_round}')
+    else:
+        print(f'⚠️ GROW.md 中未发现轮次记录，首次初始化跳过同步检查')
+else:
+    print(f'⚠️ GROW.md 不存在，跳过同步检查')
+```
+
+**比例合规性检查**（作为 GROW.md 同步的一部分）：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+n1 = s['counters']['new1_count_window']
+r1 = s['counters']['rch1_count_window']
+r2 = s['counters']['rch2_count_window']
+total = n1 + r1 + r2
+print(f'滚动窗口比例: NEW1={n1}  RCH1={r1}  RCH2={r2}  (spec NEW1:RCH = 6:4, RCH1:RCH2 = 1:1)')
+if total > 4:
+    n1_ratio = n1 / total
+    if n1_ratio > 0.65:
+        print(f'⚠️ ⚠️ 比例偏差已触发：NEW1 占比 {n1_ratio*100:.0f}%（spec ≤ 60%），需在 GROW.md 追踪节标记「偏差中」并记录恢复策略')
+    elif n1_ratio > 0.6:
+        print(f'⚠️ 比例偏差预警：NEW1 占比 {n1_ratio*100:.0f}%，接近上限，后续轮次注意 enrich 配比')
+    else:
+        print(f'✅ NEW1:RCH 比例合规')
+else:
+    print(f'(窗口累计 {total} 轮，数据不足不做比例判定)')
+```
+
+**第三步：10 倍上限检查**
 
 每轮检查页面总数是否触及兜底上限。若达到，立即退出 Phase 3（终止当前类型扩张，不新建也不 enrich）：
 
@@ -1768,11 +1889,11 @@ if limit > 0:
         raise SystemExit(f'=== 10 倍上限触发：{len(entries)} >= {limit} → 进入 3.1-Z 总结')
 ```
 
-**第三步：null-guard**
+**第四步：null-guard**
 
 若 `current_type is None` → 类型队列已空，触发 3.1-X 退出条件检查。
 
-**第四步：决定本轮任务类型**
+**第五步：决定本轮任务类型**
 
 优先级规则（按序，第一个命中即决定）：
 
@@ -1803,7 +1924,7 @@ if limit > 0:
 > **BLK3（wikify）轮**：不计入 6:4 比例，在类型关闭时触发（见 3.1-E），
 > 不在此决策矩阵中作为独立优先级。
 
-**第五步：窗口计数更新**
+**第六步：窗口计数更新**
 
 每轮确定 gene 后，更新滚动窗口计数器：
 
@@ -1837,7 +1958,7 @@ elif gene == 'RCH2':
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
 ```
 
-**第六步：决定后的动作**
+**第七步：决定后的动作**
 
 - `NEW1` → 本轮建 5 页 basic，**逐页串行**：每页完整执行 NEW1 流程（corpus_search → 写作 → frontmatter），
   写完一页后 `sleep 1`，再写下一页；禁止并行。
@@ -1848,7 +1969,7 @@ json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, inden
 - `SCN28` / `EVV5` / `W5-REFLECT` → 各自的标准流程
 - `BLK3` → 类型完成后执行（见 3.1-E），不走此决策矩阵
 
-**第七步：日志 frontmatter 扩展**
+**第八步：日志 frontmatter 扩展**
 
 ```yaml
 ---
@@ -1866,7 +1987,7 @@ result: accept
 ---
 ```
 
-**第八步：EXIT-GATE 通过后更新 state**
+**第九步：EXIT-GATE 通过后更新 state**
 
 ```python
 import json
@@ -1902,7 +2023,7 @@ s['last_updated_round'] = s['counters']['current_round']
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
 ```
 
-**第九步：state 与页面文件同批 commit**
+**第十步：state 与页面文件同批 commit**
 
 ```bash
 git add local/state/grow_state.json docs/wiki/pages.json logs/gene-express/{{本轮日志}}
@@ -2910,6 +3031,70 @@ featured_n = sum(1 for v in entries.values()
 target = s.get('phase5_featured_target', 15)
 total = len(entries)
 print(f'精品: {featured_n}/{target} 目标  │  页面总数: {total}/3000')
+```
+
+**第二步：GROW.md 同步检查**
+
+检查 GROW.md 追踪节是否与 grow_state.json 同步，以及 round_counter.txt 一致性：
+
+```python
+import json, re
+from pathlib import Path
+
+s = json.load(open('local/state/grow_state.json'))
+state_round = s['counters']['current_round']
+
+# round_counter.txt 一致性
+counter_path = Path('logs/butler/round_counter.txt')
+if counter_path.exists():
+    counter_round = int(counter_path.read_text().strip())
+    diff = abs(state_round - counter_round)
+    if diff > 3:
+        print(f'⚠️ 轮次计数器偏差：round_counter.txt={counter_round}，grow_state.json={state_round}（差异 {diff} 轮，阈值 3）')
+        raise SystemExit('轮次计数器一致性检查不通过 → 中止本轮')
+    elif diff > 0:
+        print(f'⚠️ 轮次计数器小偏差：{counter_round} vs {state_round}（差异 {diff} 轮）')
+    else:
+        print(f'✅ 计数器一致：{counter_round}')
+
+# GROW.md 追踪节滞后检查
+grow_md = Path('GROW.md')
+if grow_md.exists():
+    text = grow_md.read_text()
+    recorded = re.findall(r'(?<=R)\d+', text)
+    if recorded:
+        max_recorded = max(int(r) for r in recorded)
+        if max_recorded < state_round:
+            print(f'⚠️ GROW.md 滞后：追踪节最后记录轮次 R{max_recorded}，当前 state 轮次 R{state_round}')
+            print(f'   差异 {state_round - max_recorded} 轮。请先同步 GROW.md，再开始本轮。')
+            raise SystemExit('GROW.md 同步检查不通过 → 中止本轮')
+        else:
+            print(f'✅ GROW.md 追踪节已同步至最新轮次 R{state_round}')
+    else:
+        print(f'⚠️ GROW.md 中未发现轮次记录，跳过同步检查')
+else:
+    print(f'⚠️ GROW.md 不存在，跳过同步检查')
+```
+
+**比例合规性检查**（追踪节更新依据）：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+n1 = s['counters']['new1_count_window']
+r1 = s['counters']['rch1_count_window']
+r2 = s['counters']['rch2_count_window']
+total = n1 + r1 + r2
+print(f'滚动窗口比例: NEW1={n1}  RCH1={r1}  RCH2={r2}  (spec NEW1:RCH = 6:4)')
+if total > 4:
+    if n1 / total > 0.65:
+        print(f'⚠️ ⚠️ 比例偏差：NEW1 占比 {n1/total*100:.0f}%（spec ≤ 60%），需在 GROW.md 追踪节标记「偏差中」')
+    elif n1 / total > 0.6:
+        print(f'⚠️ 比例预警：NEW1 占比 {n1/total*100:.0f}%，接近上限')
+    else:
+        print(f'✅ 比例合规')
+else:
+    print(f'(窗口累计 {total} 轮，数据不足)')
 ```
 
 ---
