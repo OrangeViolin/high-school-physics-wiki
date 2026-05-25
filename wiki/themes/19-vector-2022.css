@@ -1,0 +1,241 @@
+/* ============================================================
+ * Vector 2022 (vector-2022)
+ * 现代 Wikipedia、清爽
+ *
+ * 适用于: 通用知识库、维基镜像站
+ * 推荐配对: #12 GitHub Dark
+ * 风格分类: light-classic
+ * 模式: 亮色 (light)
+ *
+ * 用法: 将此文件作为 local.css 引入，覆盖 base.css 的默认配色
+ * ============================================================ */
+
+/* ---------- 1. CSS 变量体系 (base.css :root) ---------- */
+:root {
+  --fg: #202122;
+  --fg-muted: #54595d;
+  --bg: #ffffff;
+  --bg-box: #f8f9fa;
+  --bg-nav: #f8f9fa;
+  --accent: #36c;
+  --accent-dim: #eaf3ff;
+  --link: #36c;
+  --link-broken: #d33;
+  --border: #c8ccd1;
+  --bg-code: #f8f9fa;
+  --bg-table: #ffffff;
+  --bg-stripe: #f8f9fa;
+}
+
+/* ---------- 2. 首页 Hero 区 (home.css 硬编码覆盖) ---------- */
+.hero-eyebrow { color: #54595d; }
+.hero-title {
+  color: #202122;
+  text-shadow: 0 0 30px #36c40;
+}
+.hero-tagline { color: #54595d; }
+.hero-count { color: #36c; }
+
+.hero-search input {
+  color: #202122;
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+  box-shadow: 0 0 0 0 transparent;
+}
+.hero-search input:focus {
+  border-color: #36c;
+  box-shadow: 0 0 0 3px #36c33;
+}
+.hero-search input::placeholder { color: #54595d; }
+
+.hero-search #search-results {
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+}
+
+.mode-opt { color: #54595d; }
+.mode-opt input[type=checkbox] { accent-color: #36c; }
+
+/* FTS 搜索结果 */
+.fts-chap { color: #54595d; }
+.fts-title { color: #36c; }
+.fts-pn { color: #54595d; }
+.fts-snip { color: #202122; }
+.fts-hl {
+  color: #202122;
+  background: #fff3a8;
+}
+.fts-all a {
+  color: #36c;
+  border-top: 1px solid #c8ccd1;
+}
+.fts-all a:hover { background: #eaf3ff; }
+
+/* ---------- 3. 首页 Knowledge 面板 ---------- */
+.k-title-link { color: #36c; }
+.k-value { color: #202122; }
+.k-row { color: #202122; }
+.k-row.muted { color: #54595d; }
+.k-panel {
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+}
+
+/* ---------- 4. 首页书卡 ---------- */
+.book-card {
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+}
+.bc-icon {
+  color: #36c;
+  background: #eaf3ff;
+}
+.bc-title { color: #202122; }
+.bc-title:hover { color: #36c; }
+.bc-sub { color: #54595d; }
+.bc-chap { color: #36c; }
+.bc-chap:hover { color: #36c; }
+.bc-chap--pre, .bc-chap--app { color: #54595d; }
+
+/* ---------- 5. 文章正文 ---------- */
+article h2 {
+  color: #36c;
+  border-bottom: 1px solid #c8ccd1;
+}
+article h3 { color: #202122; }
+
+article code {
+  color: #36c;
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+}
+
+article table { border: 1px solid #c8ccd1; }
+article th {
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+}
+article td { border: 1px solid #c8ccd1; }
+article tr:nth-child(even) td { background: #f8f9fa; }
+
+article hr { border-top: 1px solid #c8ccd1; }
+
+.seealso-block {
+  background: #eaf3ff;
+  border-left: 4px solid #36c;
+}
+
+/* blockquote */
+blockquote {
+  border-left: 4px solid #eaf3ff;
+  color: #54595d;
+}
+
+/* ---------- 6. Diff 对比 ---------- */
+.diff-added { color: #1a7f37; }
+.diff-removed { color: #cf222e; }
+
+.diff-add {
+  color: #1a7f37;
+  background: #dafbe1;
+}
+.diff-add .diff-sign { color: #1a7f37; }
+.diff-add .diff-char {
+  color: #1a7f37;
+  background: #aceebb;
+}
+
+.diff-del {
+  color: #cf222e;
+  background: #ffebe9;
+}
+.diff-del .diff-sign { color: #cf222e; }
+.diff-del .diff-char {
+  color: #cf222e;
+  background: #ffb3b8;
+}
+
+/* ---------- 7. 实体卡片 ---------- */
+.card-header h3 { color: #36c; }
+
+.featured-card {
+  background: #f8f9fa;
+  border: 1px solid #c8ccd1;
+}
+.featured-card:hover { border-color: #36c; }
+.featured-card .card-eyebrow {
+  color: #36c;
+  background: #eaf3ff;
+}
+.featured-card .card-desc { color: #54595d; }
+
+/* ---------- 8. 实体类型强调色 (types.css) ---------- */
+.entity-person       { border-left-color: #36c; }
+.entity-concept      { border-left-color: #0645ad; }
+.entity-event        { border-left-color: #0078b8; }
+.entity-species      { border-left-color: #3a78c8; }
+.entity-theory       { border-left-color: #5060b0; }
+.entity-chapter      { border-left-color: #338866; }
+.entity-organization { border-left-color: #7755aa; }
+.entity-place        { border-left-color: #0078b8; }
+.entity-overview     { border-left-color: #0078b8; }
+
+.tag-person       { color: #36c;       border-color: #36c; }
+.tag-concept      { color: #0645ad;      border-color: #0645ad; }
+.tag-event        { color: #0078b8;        border-color: #0078b8; }
+.tag-species      { color: #3a78c8;      border-color: #3a78c8; }
+.tag-theory       { color: #5060b0;       border-color: #5060b0; }
+.tag-chapter      { color: #338866;      border-color: #338866; }
+.tag-organization { color: #7755aa; border-color: #7755aa; }
+.tag-place        { color: #0078b8;        border-color: #0078b8; }
+.tag-overview     { color: #0078b8;     border-color: #0078b8; }
+
+/* ---------- 9. 质量徽章 (quality.css) ---------- */
+.badge-premium {
+  background: #e9d8fd;
+  color: #553c9a;
+}
+.badge-featured {
+  background: #bee3f8;
+  color: #2b6cb0;
+}
+.badge-standard {
+  background: #c6f6d5;
+  color: #276749;
+}
+.badge-basic {
+  background: #fefcbf;
+  color: #744210;
+}
+.badge-stub {
+  background: #fed7d7;
+  color: #822727;
+}
+
+/* ---------- 10. 近期更改 (pages.css) ---------- */
+.rc-size-plus, .rc-plus { color: #1a7f37; }
+.rc-size-minus, .rc-minus { color: #cf222e; }
+
+/* ---------- 11. 阅读进度条 (nav.css) ---------- */
+.reading-progress {
+  background: linear-gradient(90deg, #36c, #6699ff);
+}
+
+/* ---------- 12. 源代码视图 (source.css) ---------- */
+.src-container-fence { color: #54595d; }
+.source-view {
+  color: #202122;
+  background: #f8f9fa;
+}
+.src-pre.src-fm { border-top: 1px solid #c8ccd1; }
+
+/* ---------- 13. 滚动条 ---------- */
+::-webkit-scrollbar-track { background: #ffffff; }
+::-webkit-scrollbar-thumb { background: #c8ccd1; }
+::-webkit-scrollbar-thumb:hover { background: #36c; }
+
+/* ---------- 14. 选中文本 ---------- */
+::selection {
+  background: #36c40;
+  color: #202122;
+}
