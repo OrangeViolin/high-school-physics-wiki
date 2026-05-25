@@ -162,7 +162,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - HKP55-concept-taxonomy-decompose.md（ai-history） → 后改名为 [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)
 - HKP56-knowledge-k-metric.md（ai-history）    → 后改名为 [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md)
 - HKP57-year-page-dedup.md（ai-history）       → 后改名为 [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)
-- HKP58-group-by-query-refactor.md（ai-history） → 后改名为 [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)
+- HKP58-group-by-query-refactor.md（ai-history） → 后改名为 RFT8-group-by-query-refactor（→ 2026-05-25 再改为 [QRY1-group-by-query-refactor](QRY1-group-by-query-refactor.md)）
 - [IMG2-fetch-book-cover.md](IMG2-fetch-book-cover.md)（shiji-kb）
 - [IMG4-design-svg.md](IMG4-design-svg.md)（shiji-kb）
 - [IMG5-fetch-book-cover.md](IMG5-fetch-book-cover.md)（ai-history）
@@ -292,7 +292,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)（shiji-kb）         （原 HKP53）
 - [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)（ai-history）     （原 HKP55）
 - [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)（ai-history）                （原 HKP57）
-- [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md)（ai-history）        （原 HKP58）
+- ~~RFT8-group-by-query-refactor.md~~（→ 2026-05-25 改为 [QRY1-group-by-query-refactor](QRY1-group-by-query-refactor.md)）（ai-history）        （原 HKP58）
 
 **全新引入（101 个）：**
 
@@ -574,7 +574,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 | 2026-05-14 | HKP55-concept-taxonomy-decompose.md | [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md) | RFT 前缀独立 |
 | 2026-05-14 | HKP56-knowledge-k-metric.md | [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md) | MEA 前缀独立 |
 | 2026-05-14 | HKP57-year-page-dedup.md | [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md) | RFT 前缀独立 |
-| 2026-05-14 | HKP58-group-by-query-refactor.md | [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP58-group-by-query-refactor.md | [QRY1-group-by-query-refactor](QRY1-group-by-query-refactor.md) | RFT 前缀独立（2026-05-25 再迁入 QRY） |
 | 2026-05-14 | NEW2-enrich-page.md | [RCH1-enrich-page.md](RCH1-enrich-page.md) | RCH 前缀独立 |
 | 2026-05-14 | NEW3-enrich-quality.md | [RCH2-enrich-quality.md](RCH2-enrich-quality.md) | RCH 前缀独立 |
 | 2026-05-14 | NEW4-add-explanation.md | [RCH3-add-explanation.md](RCH3-add-explanation.md) | RCH 前缀独立 |
@@ -836,3 +836,21 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 ---
 
 | 2026-05-17 | skills/atomic/（全部 306 个） | skills/gene/（全部 306 个） | RFC-0013，atomic → gene 命名更替 |
+
+### 2026-05-25 · [memex] 新增 QRY 前缀：RFT8 → QRY1
+
+**背景**：`::: query` 语义查询块与其他 RFT（重构整理）职能（去重/重排/切分）性质不同，涉及动态查询而非静态结构整理。建立独立 QRY（**Qu**e**r**y）前缀，统管所有 `::: query` 相关的基因。当前 AFF4 和 APP4 尚未迁移，仅先将 RFT8 迁入。
+
+**更名（1 个）：**
+
+- [RFT8-group-by-query-refactor.md](RFT8-group-by-query-refactor.md) → [QRY1-group-by-query-refactor.md](QRY1-group-by-query-refactor.md)（ai-history）  （统计页 group_by query 改造；prefix: RFT→QRY，group: RFT→QRY；文件 id/标题同步更新）
+
+**同步更新：**
+- _README.md：新增 QRY 前缀（QLT 与 QUO 之间）；RFT 文件数 9→8；RFT 动作索引移除 RFT8；新增 QRY 动作索引
+- _USAGE.md：RFT8→QRY1 引用更新
+- summary/page-restructure.md：RFT8 移入 QRY 新组
+- summary/gene-evolution-cluster.md、wiki-lifecycle.md：RFT8→QRY1 引用更新
+- scripts/gene/scope_mapping.py：key 更新
+- ref/spec/butler-phased-strategy-seed.md：RFT8→QRY1 引用更新
+
+当前总量：**348 个**基因文件（其中 **345 个**活跃，**3 个**废弃；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。

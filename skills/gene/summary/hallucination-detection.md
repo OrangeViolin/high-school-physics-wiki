@@ -35,6 +35,7 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 |------|-----|----------|
 | [QUO6-pn-verify](../QUO6-pn-verify.md) | 15 | 验证 blockquote 引注 PN 值与语料实际段落是否一致（格式+范围合规） |
 | [QUO10-cross-chapter-pn-verify](../QUO10-cross-chapter-pn-verify.md) | 20 | 验证 PN 所指原文段落与页面引文内容是否语义吻合（捏造时 PN 往往无法对齐） |
+| [FIX18-citation-content-audit](../FIX18-citation-content-audit.md) | 30 | 引文语义级精确审计：检查 PN 引用文本是否与 corpus 实际段落一致、边界是否正确切割 |
 | [QUO24-pn-accuracy-audit](../QUO24-pn-accuracy-audit.md) | 30 | 核查"本书引用"节 PN 标注是否与 corpus 实际内容一致，检测文字错位/段落漂移 |
 | [QUO8-citation-relevance-audit](../QUO8-citation-relevance-audit.md) | 30 | 审查引文与页面主题相关性，替换"引文存在但风马牛不相及"的类幻觉 |
 
@@ -50,6 +51,7 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 | [RSN5-fact-credibility](../RSN5-fact-credibility.md) | 80 | 历史记载深度可信度评估与真伪判断，区分史料可查与推断 |
 | [KLG4-accuracy-evaluate](../KLG4-accuracy-evaluate.md) | 50 | 随机+分层抽样，逐条对照原文评估断言准确率/召回率 |
 | [KLG6-confidence-calibrate](../KLG6-confidence-calibrate.md) | 30 | 综合多重信号为每条事实分配置信度分数，标记低置信断言 |
+| [QUO23-inline-pn-assertion-verify](../QUO23-inline-pn-assertion-verify.md) | 50 | 行内 PN 断言语义核验：提取断言句与 pn-source 对比，检测"断言不在书中"的幻觉 |
 | [QUO22-assertion-pn-density-fix](../QUO22-assertion-pn-density-fix.md) | 40 | 发现叙述句/PN 比 >5 的页面（大量无引文断言），追加 PN 引注强制溯源 |
 
 ---
@@ -85,8 +87,8 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
 |------|------|------|
 | 每轮必做 | COR9 | 任何有引文的页面提交前做字符串验证 |
 | 每轮门控 | CHK8 | 作为 gate：citation 不通过不推进 |
-| 每 3 轮 | FIX9, QUO6, QUO10 | 引文溯源+PN 一致性审计 |
-| 每 5 轮 | RSN3, KLG4 | 跨页矛盾检测和准确率抽样 |
+| 每 3 轮 | FIX9, FIX18, QUO6, QUO10 | 引文语义审计+PN 一致性审计 |
+| 每 5 轮 | RSN3, QUO23, KLG4 | 跨页矛盾检测和行内 PN 断言核验 |
 | 按需 | RSN5, KLG6, QUO22 | 重点页面深度可信度评估 |
 
 ---
@@ -102,10 +104,10 @@ H3 · 归因幻觉   → 引文存在但归属错误（说话者/章节/PN 对�
   CHK8（五维合法性门控）
       ↓ 通过
 存储阶段
-  QUO6（PN 格式）→ QUO10（PN 语义对齐）→ QUO24（批量漂移）
+  QUO6（PN 格式）→ QUO10（PN 语义对齐）→ FIX18（引文语义审计）→ QUO24（批量漂移）
       ↓
   FIX9（三层审计修复幻觉引文）
       ↓
 深度审计阶段
-  RSN3（跨页矛盾）→ KLG4（准确率抽样）→ KLG6（置信度）
+  RSN3（跨页矛盾）→ QUO23（行内 PN 断言核验）→ KLG4（准确率抽样）→ KLG6（置信度）
 ```

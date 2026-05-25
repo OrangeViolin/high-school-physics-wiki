@@ -45,12 +45,13 @@
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 9 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
 | [PRE](#pre--预处理) | **Pre**processing | 22 | 77 | 数据库构建等原子预处理步骤（PRE1-22） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 25 | 质量审计 |
+| [QRY](#qry--语义查询) | **Qu**e**r**y | 1 | 0 | 语义查询（::: query 动态查询块重构与注入） |
 | [QUO](#quo--引文标注) | **Quo**tation | 23 | 79 | 引文标注（QUO1-23） |
 | [RCH](#rch--深化丰富) | **e**n**R**i**ch** | 9 | 25 | 深化丰富（从 NEW 迁出） |
 | [RSN](#rsn--逻辑推理) | **Rea**so**n**ing | 5 | 8 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
 | [REL](#rel--关系构建) | **Rel**ation | 5 | 2 | 关系构建（事件/人物/实体关系、SPO三元组） |
 | [CRR](#crr--实体审查纠错) | Co**r****r**ect | 5 | 17 | 实体审查纠错 |
-| [RFT](#rft--重构整理) | **R**e**f**ac**t**or | 9 | 23 | 重构整理 |
+| [RFT](#rft--重构整理) | **R**e**f**ac**t**or | 8 | 23 | 重构整理 |
 | [RHT](#rht--修辞标注) | **R**he**t**oric | 1 | 2 | 修辞标注 |
 | [RUL](#rul--规则积累) | **R**u**l**e | 1 | 5 | 规则积累 |
 | [SAF](#saf--项目安全) | **S****a****f**ety | 1 | 0 | 项目安全配置（deny 列表、Git 安全） |
@@ -105,6 +106,7 @@
 | [CHK](#chk--质检清单) | 质检清单（CHK1-4 内容质量；CHK5 基因组合规；CHK6 wiki页面全量合规；CHK7 新页面集成；CHK8 引用合法性；CHK9 编辑足迹核验；CHK10 内容真实性抽样；CHK11 首页部署核验；CHK12 章节完整性检查；CHK13 部署验证） |
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
+| [QRY](#qry--语义查询) | 语义查询（::: query 动态查询块重构与注入） |
 | [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
 
 ### E · 链接与导航
@@ -681,6 +683,12 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [QLT11-editorial-fluff-detection](QLT11-editorial-fluff-detection.md) | 5 | 2 | 废话三类检测（T1复读/T2评价语/T3阐释性提升） | general | [three-body] |
 | [QLT12-random-sample-diagnosis](QLT12-random-sample-diagnosis.md) | 20 | 3 | 随机抽样诊断（随机5页×8项清单，问题写入队列，本轮不直接修复） | general | [shiji-kb] |
 
+### QRY · 语义查询
+
+| 文件 | WU | 引用数 | 说明 | scope | sources |
+|------|-----|--------|-------|-------|---------|
+| [QRY1-group-by-query-refactor](QRY1-group-by-query-refactor.md) | 20 | 0 | 统计页 group_by query 改造（静态列表→动态 ::: query） | general | [shiji-kb] |
+
 ### QUO · 引文标注
 
 QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，按操作性质分四类。
@@ -784,7 +792,6 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 | [RFT5-type-system-reclassify](RFT5-type-system-reclassify.md) | 50 | 4 | 类型体系扩展与批量迁移（concept→theory/system/method 等） | general | [shiji-kb] |
 | ~~RFT6-concept-taxonomy-decompose~~ | — | 已迁移至 EVV4 | — | — |
 | [RFT7-year-page-dedup](RFT7-year-page-dedup.md) | 30 | 2 | 年份页三层冗余清理（born/event/reference 重叠去重→聚合视图） | general | [shiji-kb] |
-| [RFT8-group-by-query-refactor](RFT8-group-by-query-refactor.md) | 20 | 2 | 统计页 group_by query 改造（静态列表→动态 ::: query） | general | [shiji-kb] |
 | [RFT9-narrative-restructure](RFT9-narrative-restructure.md) | 50 | 1 | 段落/叙事逻辑深度重组（去除重复叙事、修正段落顺序） | general | [shiji-kb] |
 | [RFT10-dedup-wiki-pages](RFT10-dedup-wiki-pages.md) | 10 | 1 | 页面去重合并（质量评分 + 文件名自动检测） | general | [shiji-kb] |
 

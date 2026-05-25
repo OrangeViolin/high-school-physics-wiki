@@ -282,7 +282,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 263 | 1 | RFT | RFT4-chapter-cross-link | 章节互见法增强 |
 | 264 | 1 | RFT | RFT6-concept-taxonomy-decompose | RFT6 已迁移 |
 | 265 | 1 | RFT | RFT7-year-page-dedup | 年份页三层冗余清理 |
-| 266 | 1 | RFT | RFT8-group-by-query-refactor | 统计页 group_by query 改造 |
+| 266 | 0 | QRY | QRY1-group-by-query-refactor | 统计页 group_by query 改造 |
 | 267 | 1 | RSN | RSN1-birth-death-infer | 人物生卒年推断——基于古… |
 | 268 | 1 | RSN | RSN3-contradiction-detect | 矛盾/反常检测——批量扫描… |
 | 269 | 1 | SCN | SCN10-category-exhaustive-discover | 分类穷举式词条发现 |

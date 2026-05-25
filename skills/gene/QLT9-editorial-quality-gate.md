@@ -8,7 +8,8 @@ scope: general
 applicable: true
 priority: H-P2
 tags: [detect, audit, content, gate]
-born: 2026-05-14---
+born: 2026-05-14
+---
 
 # QLT9 editorial-quality-gate — 编辑质量治理/废话检测
 

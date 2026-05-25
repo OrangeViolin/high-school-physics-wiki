@@ -1,6 +1,6 @@
 ---
-id: RFT8-group-by-query-refactor
-group: RFT
+id: QRY1-group-by-query-refactor
+group: QRY
 wu: 20
 diff_limit: 每轮≤20个统计页
 sources: [shiji-kb]
@@ -10,7 +10,7 @@ origin: "ai-history wiki 将统计页（type=overview/list）中的静态列表�
 tags: [evolve, fix, content]
 born: 2026-05-12---
 
-# RFT8 group-by-query-refactor — 统计页 group_by query 改造
+# QRY1 group-by-query-refactor — 统计页 group_by query 改造
 
 **定义**：将 `type=overview` / `type=list` 页面中的硬编码静态列表替换为 `::: query` 块（含 `group_by` 分组参数），使统计结果随库内容自动更新，消除人工维护成本。
 

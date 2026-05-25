@@ -370,7 +370,7 @@
 - **RFT4** chapter-cross-link — 章节互见法增强：在章节词条中补充交叉参见指针
 - **RFT5** type-system-reclassify — 类型体系扩展与批量迁移：发现类型归属错误词条并修正
 - **RFT7** year-page-dedup — 年份页三层冗余清理：合并存在多层冗余的年份词条
-- **RFT8** group-by-query-refactor — 统计页 group_by query 改造：优化基于查询的统计页面结构
+- **QRY1** group-by-query-refactor — 统计页 group_by query 改造：优化基于查询的统计页面结构（原 RFT8）
 - **RFT9** narrative-restructure — 段落/叙事逻辑深度重组：对叙事混乱的页面进行逻辑性重排
 - **RFT10** dedup-wiki-pages — 页面去重合并（脚本驱动的系统性去重）
 

@@ -31,7 +31,7 @@
 
 ---
 
-## RFT 组：页面/知识结构演化（10 个）
+## RFT 组：页面/知识结构演化（8 个活跃 + 1 个废弃）
 
 scope: general，多数 applicable: true，可跨项目复用。
 
@@ -42,13 +42,20 @@ scope: general，多数 applicable: true，可跨项目复用。
 | [RFT3](../RFT3-segment-paragraphs.md) | segment-paragraphs | 超长段落切分为语义独立段 | 30 |
 | [RFT4](../RFT4-chapter-cross-link.md) | chapter-cross-link | 章节页间交叉引用补充 | 30 |
 | [RFT5](../RFT5-type-system-reclassify.md) | type-system-reclassify | 类型体系扩展后历史词条批量迁移（concept→theory/system/method 等） | 50 |
-| [RFT6](../RFT6-concept-taxonomy-decompose.md) | concept-taxonomy-decompose | 大类词条内部分类体系审计，输出分解方案，驱动 RFT5 和 NEW 系列 | 60 |
+| ~~RFT6~~ | concept-taxonomy-decompose | 已迁移至 EVV4 | — |
 | [RFT7](../RFT7-year-page-dedup.md) | year-page-dedup | 年份页（NNN年）去重与合并 | 30 |
-| [RFT8](../RFT8-group-by-query-refactor.md) | group-by-query-refactor | 按 query 分组重构 infobox/table 块 | 40 |
 | [RFT9](../RFT9-narrative-restructure.md) | narrative-restructure | 段落/叙事逻辑深度重组（节内容不变，逻辑线重排） | 50 |
 | [RFT10](../RFT10-dedup-wiki-pages.md) | dedup-wiki-pages | 批量 wiki 页去重（对比内容相似度） | 40 |
 
-**典型使用场景**：建库中期 enrich 轮次结束后，页面结构已杂乱，以 RFT2/RFT9 重组；类型体系扩展后，以 RFT5/RFT6 批量治理。
+## QRY 组：语义查询（1 个）
+
+基于 `::: query` 动态查询块的语义列表重构。
+
+| 基因 | 名称 | 核心动作 | WU |
+|------|------|---------|-----|
+| [QRY1](../QRY1-group-by-query-refactor.md) | group-by-query-refactor | 按 query 分组重构统计页（原 RFT8） | 20 |
+
+**典型使用场景**：建库中期 enrich 轮次结束后，页面结构已杂乱，以 RFT2/RFT9 重组；类型体系扩展后，以 RFT5 批量治理；`type=overview/list` 页的静态列表以 QRY1 动态化。
 
 ---
 
