@@ -94,10 +94,19 @@ async function loadPlugins(core) {
     const disabledSet = new Set(wgDisabledPlugins);
     const entries = preloaded.entries.filter(e => !disabledSet.has(e.id));
 
-    // 阶段 1：并行加载所有插件配置
+    // 阶段 1：尝试加载统一配置 plugins.config.js，不存在则回退到逐插件加载
+    let unifiedConfigs = null;
+    try {
+      const mod = await import('@wiki/local/plugins.config.js');
+      unifiedConfigs = mod.configs ?? {};
+    } catch { /* 旧版兼容：逐插件加载 */ }
+
     const configMap = {};
     await Promise.all(entries.map(async entry => {
-      if (entry.localConfig !== 'no') {
+      if (entry.localConfig === 'no') return;
+      if (unifiedConfigs && entry.id in unifiedConfigs) {
+        configMap[entry.id] = unifiedConfigs[entry.id];
+      } else {
         configMap[entry.id] = await import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}));
       }
     }));
@@ -162,6 +171,13 @@ async function loadPlugins(core) {
     return true;
   });
 
+  // 尝试加载统一配置 plugins.config.js，不存在则回退
+  let unifiedConfigs = null;
+  try {
+    const mod = await import('@wiki/local/plugins.config.js');
+    unifiedConfigs = mod.configs ?? {};
+  } catch { /* 旧版兼容 */ }
+
   // 按依赖关系分批：同一批内无相互依赖，可并行 fetch；批次之间顺序 init。
   // entry.dependencies?: string[]  — 声明本插件依赖的其他插件 id 列表
   const inited = new Set();
@@ -171,7 +187,9 @@ async function loadPlugins(core) {
       batch.map(entry => {
         const bust = entry.version ? '?v=' + entry.version : '';
         const configPromise = entry.localConfig !== 'no'
-          ? import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({}))
+          ? (unifiedConfigs && entry.id in unifiedConfigs
+              ? Promise.resolve(unifiedConfigs[entry.id])
+              : import('@wiki/local/config/' + entry.id + '.config.js').catch(() => ({})))
           : Promise.resolve({});
         return Promise.all([
           import('@wiki/' + entry.entry + bust),

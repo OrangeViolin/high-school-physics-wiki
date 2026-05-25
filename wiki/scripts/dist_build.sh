@@ -112,16 +112,10 @@ export const wgEnabledPlugins = [
 // export const wgDisabledPlugins = ['plugin-id'];
 SETTINGS
 
-# 写入 changelog
+# 写入 changelog（始终追加，同一天多次构建保留各行）
 CHANGELOG="$DIST_DIR/CHANGELOG.md"
 TODAY=$(date '+%Y-%m-%d')
-LAST_ENTRY=$(tail -1 "$CHANGELOG" 2>/dev/null | grep "^| $TODAY |" || true)
-if [ -z "$LAST_ENTRY" ]; then
-  echo "| $TODAY | \`$JS_HASH\` | \`$CSS_HASH\` | |" >> "$CHANGELOG"
-else
-  # 同一天多次构建：更新最后一行
-  sed -i "\$s/| $TODAY | [^ ]* | [^ ]* /| $TODAY | \`$JS_HASH\` | \`$CSS_HASH\` /" "$CHANGELOG"
-fi
+echo "| $TODAY | \`$JS_HASH\` | \`$CSS_HASH\` | |" >> "$CHANGELOG"
 
 echo ""
 echo "✓ 构建完成："
