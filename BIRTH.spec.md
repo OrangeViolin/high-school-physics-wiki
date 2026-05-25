@@ -55,7 +55,11 @@
   - **禁止包含**（以下路径不得出现在 .gitignore 中）：
     `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`corpus/`、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIRTH.md`
   - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
-- [ ] 创建 `LAW.md`
+- [ ] 创建 `LAW.md`（创建时在"页面类型"节加入语料页类型模板：
+  > ```
+  > | `chapter` | 原文章节页（从语料切分）| 第三章、BH-1977 |
+  > ```
+  > 详见 Phase 4-A 注释：所有从语料切分的页面均使用 `type: chapter`；禁止使用 `document` 等不兼容类型。）
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
 - [ ] docs submodule 初始化
 - [ ] 创建 `local/gene/_context.md`（butler 读取的 wiki 专属执行上下文）：
@@ -932,6 +936,7 @@ description: One-line description
 
 ### 4-A 编写章节导入脚本
 
+- [ ] 导入前确认：`LAW.md` 中语料页类型为 `chapter`，`types.js` 中有 `chapter` 键。
 - [ ] 创建 `wiki/scripts/build_chapter_pages.py`，参考 `$MEMEX_ROOT/wiki/scripts/build_chapter_pages.py` 的模式：
   - 读取语料文件，按章切分内容
   - 写入 `docs/wiki/pages/` 下对应 `.md` 文件，frontmatter 格式：
