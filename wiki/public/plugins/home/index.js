@@ -28,7 +28,6 @@ export async function renderHome(core) {
   if (core.fullRegistryReady) await core.fullRegistryReady;
 
   const { bookCardsHtml, sections, entityCount, totalPages } = buildHomeSections(core.registry.pages);
-  const personCount = Object.values(core.registry.pages).filter(p => p.type === 'person').length;
 
   const article      = document.getElementById('article');
   const existingBody = article.querySelector('.wiki-home > .home-body');
@@ -38,13 +37,10 @@ export async function renderHome(core) {
 
   if (existingBody && hasHero) {
     const countEl = article.querySelector('.hero-count');
-    const personSegment = personCount > 0
-      ? ` · ${personCount} ${t('person').toLowerCase()}`
-      : '';
-    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} ${t('hero_entries')}${personSegment}`;
+    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} ${t('hero_entries')}`;
     existingBody.innerHTML = buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t);
   } else {
-    const heroHtml = core.buildHeroHtml?.(entityCount, totalPages, personCount) ?? '';
+    const heroHtml = core.buildHeroHtml?.(entityCount, totalPages) ?? '';
     article.innerHTML = `<div class="wiki-home">
       ${heroHtml}
       <div class="home-body">${buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t)}</div>

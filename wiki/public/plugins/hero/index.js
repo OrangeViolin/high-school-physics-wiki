@@ -27,7 +27,7 @@ export default {
 
     core.startHeroAnimation = () => startAnim(_ref => { _stop = _ref; });
     core.stopHeroAnimation  = () => { if (_stop) { _stop(); _stop = null; } };
-    core.buildHeroHtml      = (entityCount, totalPages, personCount) => buildHeroHtml(entityCount, totalPages, personCount, buildBg, core);
+    core.buildHeroHtml      = (entityCount, totalPages) => buildHeroHtml(entityCount, totalPages, buildBg, core);
     core.heroDocTitle       = DOC_TITLE;
 
     core.renderHeroShell = () => {
@@ -71,12 +71,12 @@ function buildSearchBoxHtml(core) {
   </div>`;
 }
 
-function buildHeroHtml(entityCount, totalPages, personCount, buildBg, core) {
+function buildHeroHtml(entityCount, totalPages, buildBg, core) {
   const countText = core?.lang === 'zh'
-    ? `共收录 ${totalPages} 页 · ${entityCount} 个词条 · ${personCount} 位人物`
+    ? `共收录 ${totalPages} 页 · ${entityCount} 个词条`
     : core?.lang === 'ja'
-    ? `${totalPages} ページ · ${entityCount} 項目 · ${personCount} 人物`
-    : `${totalPages} pages · ${entityCount} entries · ${personCount} people`;
+    ? `${totalPages} ページ · ${entityCount} 項目`
+    : `${totalPages} pages · ${entityCount} entries`;
   return `<div class="home-hero">
     ${buildBg()}
     <div class="hero-overlay">
