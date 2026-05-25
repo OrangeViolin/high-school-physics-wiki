@@ -23,7 +23,7 @@ from __future__ import annotations
 import argparse, fcntl, hashlib, json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent
+from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent, find_page_file
 from v2_history import (
     SNAP_INTERVAL,
     _base62_id,
@@ -85,7 +85,11 @@ def load_existing_recent() -> set[tuple[str, str]]:
 
 
 def load_existing_history(page: str) -> list[dict]:
-    p = HIST / f"{page}.jsonl"
+    src = find_page_file(page, PAGES)
+    if src is None:
+        return []
+    rel = src.relative_to(PAGES)
+    p = HIST / rel.with_suffix(".jsonl")
     if not p.exists():
         return []
     entries = []
@@ -318,11 +322,18 @@ def main() -> int:
         print("无新记录需要写入。")
         return 0
 
-    # ── 写 history/<page>.jsonl（追加）─────────────────────────────────────
+    # ── 写 history/<page>.jsonl（追加，镜像 pages 分桶结构）─────────────────
     hist_dir = _public_dir / "history"
+    pages_root = _public_dir / "pages"
     hist_dir.mkdir(exist_ok=True)
     for page, lines in hist_append.items():
-        p = hist_dir / f"{page}.jsonl"
+        src = find_page_file(page, pages_root)
+        if src is None:
+            print(f"  ⚠️ 跳过 {page}：页面文件未找到")
+            continue
+        rel = src.relative_to(pages_root)
+        p = hist_dir / rel.with_suffix(".jsonl")
+        p.parent.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
 
