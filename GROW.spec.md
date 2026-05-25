@@ -2329,6 +2329,80 @@ butler_round_end: R{{N_end}}
 
 ---
 
+### 4-0 Phase 3 遗留任务扫描（先于体检执行）
+
+**目标**：在执行全库 Lint 扫描之前，回顾 Phase 3 全程 gene-express 日志，
+提取各轮总结中"提到过但未完成"的工作项，判断是否纳入本次 Phase 4 执行计划。
+
+#### 扫描方法
+
+```bash
+# 1. 定位 Phase 3 期间的日志文件（按起始轮次范围过滤）
+#    Phase 3 轮次范围从 grow_state.json 的 phase3_start_round 读取
+PHASE3_ROUNDS=$(python3 -c "
+import json
+s = json.load(open('local/state/grow_state.json'))
+start = s.get('phase3_start_round', '')
+end   = s.get('phase3_end_round', '')
+print(f'Phase 3 轮次范围: R{start} – R{end}')
+")
+echo "$PHASE3_ROUNDS"
+
+# 2. 从日志文件中提取"遗留任务"相关语句
+#    常见标记：「下一步」「待办」「建议」「未完成」「TODO」「留待」「后续」「Phase 4」
+grep -h -n "下一步\|待办\|建议\|未完成\|TODO\|留待\|后续\|Phase.4\|跳过\|本轮未" \
+    logs/gene-express/*.md 2>/dev/null \
+  | grep -v "^Binary" \
+  | sort > logs/phase4/phase3-unfinished-raw.txt
+
+wc -l logs/phase4/phase3-unfinished-raw.txt
+```
+
+#### 处置决策矩阵
+
+逐条阅读提取结果，按以下逻辑分类：
+
+| 分类 | 判断标准 | 处置 |
+|------|---------|------|
+| **A 已覆盖** | 4-A lint 套件（4-A-1/4-A-2/4-A-3）会自动检查此项 | 标记「已覆盖」，跳过 |
+| **B 有价值** | 具体且有改善空间，属于 P1/P2 质量问题 | 加入 `logs/phase4/unfinished-backlog.md`，4-B 优先处理 |
+| **C 可选** | 改进有益但不紧迫（P3），不影响进入 Phase 5 | 加入 housekeeping 队列 |
+| **D 已过时** | Phase 3 结束时已自然解决，或被新决策取代 | 直接丢弃，不记录 |
+
+#### 输出文件
+
+```markdown
+<!-- logs/phase4/unfinished-backlog.md -->
+# Phase 3 遗留任务 Backlog
+
+生成时间: {{date}}
+扫描范围: Phase 3 logs/gene-express/（共 N 个日志文件）
+
+## B 类——纳入 4-B 执行（优先级降序）
+
+- [ ] 来源: R045 日志「…原文摘录…」→ 处置方案: …
+- [ ] …
+
+## C 类——housekeeping（可选）
+
+- …
+
+## 已标记跳过（A/D 类，仅供参考）
+…
+```
+
+#### 执行要点
+
+- **本步骤只读**，不修改任何页面
+- B 类条目计入 4-B 工作量估算；若 B 类 ≥ 5 项，4-B 须优先消化遗留任务再处理新 Lint 发现
+- 若 Phase 3 轮次日志不完整（< 80% 轮次有日志），在报告中注明覆盖缺口
+
+- [ ] `logs/phase4/phase3-unfinished-raw.txt` 已生成
+- [ ] `logs/phase4/unfinished-backlog.md` 已生成，B/C 类条目已分类
+- [ ] B 类条目数量已记录（影响 4-B 优先级排序）
+
+---
+
 ### 4-A 全库 Lint 扫描（体检）
 
 **目标**：对全库所有非 chapter 词条执行覆盖式扫描，产出优先级分级问题清单。
