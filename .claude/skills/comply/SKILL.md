@@ -230,6 +230,84 @@ if missing:
 else:
     print('✓ PCF5 结构性节缺失: 全部结构元素存在')
 ```
+### PCF6 — 逐节实例化深度检查（防偷懒）
+
+对 Phase N 下每个 `###`/`####` 小节，分别计算 spec→instance 的体量偏差和内容一致性。
+这是 PCF3（全局体量）的补充——防止个别小节骨架化被其他小节掩盖。
+
+```python
+import re, sys
+spec_path = sys.argv[1]
+inst_path = sys.argv[2]
+phase_n   = int(sys.argv[3])
+
+def get_subsections(text, phase_n):
+    """Extract all ###/#### subsections under Phase N, return {heading: (start, end, content)}"""
+    pat = re.compile(rf'^##\s+Phase\s+{phase_n}[\s：]', re.M)
+    nxt = re.compile(rf'^##\s+Phase\s+{phase_n + 1}[\s：]', re.M)
+    m = pat.search(text)
+    if not m: return {}
+    start = m.start()
+    m2 = nxt.search(text, start + 1)
+    end = m2.start() if m2 else len(text)
+    lines = text[start:end].splitlines()
+    subs = {}
+    current_h = None
+    current_start = 0
+    for i, line in enumerate(lines):
+        h = re.match(r'^(#{3,4})\s+(.+)', line)
+        if h:
+            if current_h:
+                subs[current_h] = (current_start, i, '\n'.join(lines[current_start:i]))
+            current_h = h.group(2).strip()
+            current_start = i
+    if current_h:
+        subs[current_h] = (current_start, len(lines), '\n'.join(lines[current_start:]))
+    return subs
+
+spec_subs = get_subsections(open(spec_path).read(), phase_n)
+inst_subs = get_subsections(open(inst_path).read(), phase_n)
+all_headings = sorted(set(list(spec_subs.keys()) + list(inst_subs.keys())))
+issues = []
+
+for h in all_headings:
+    in_spec = h in spec_subs
+    in_inst = h in inst_subs
+    if not in_inst:
+        issues.append(f'  ✗ "{h}": 实例中缺失（spec 有此小节）')
+        continue
+    if not in_spec:
+        issues.append(f'  ○ "{h}": 实例额外小节（专有扩展）')
+        continue
+    spec_lines = spec_subs[h][2].count('\n') + 1
+    inst_lines = inst_subs[h][2].count('\n') + 1
+    ratio = inst_lines / spec_lines * 100 if spec_lines else 100
+    if ratio < 50:
+        issues.append(f'  ✗ "{h}": 体量 {ratio:.0f}%（{spec_lines}→{inst_lines} 行）— 疑似骨架未实例化')
+    elif ratio < 70:
+        issues.append(f'  △ "{h}": 体量 {ratio:.0f}%（{spec_lines}→{inst_lines} 行）— 偏薄，建议核查')
+    spec_body = spec_subs[h][2].split('\n', 1)[-1].strip() if '\n' in spec_subs[h][2] else ''
+    inst_body = inst_subs[h][2].split('\n', 1)[-1].strip() if '\n' in inst_subs[h][2] else ''
+    if spec_body and spec_body == inst_body:
+        issues.append(f'  ⚠ "{h}": 内容与 spec 完全一致（逐字复制，未实例化）')
+
+missing = len([i for i in issues if i.startswith('  ✗')])
+warn = len([i for i in issues if i.startswith('  △')])
+copy = len([i for i in issues if i.startswith('  ⚠')])
+extra = len([i for i in issues if i.startswith('  ○')])
+total_spec = len([h for h in all_headings if h in spec_subs])
+
+if issues:
+    print(f'PCF6 逐节实例化验证: spec {total_spec} 小节 → 实例 {len(inst_subs)} 小节')
+    if missing or warn or copy or extra:
+        print(f'  ✗ 缺失 {missing}   △ 偏薄 {warn}   ⚠ 未实例化 {copy}   ○ 扩展 {extra}')
+    for i in issues[:20]:
+        print(i)
+    if len(issues) > 20:
+        print(f'  …及 {len(issues) - 20} 个更多')
+else:
+    print(f'✓ PCF6 逐节实例化验证: 全部 {total_spec} 小节正常实例化，无骨架或复制')
+```
 
 ---
 
@@ -504,6 +582,7 @@ comply: <文件路径>
 ✓/✗ PCF3 内容体量偏差  （spec N 行 vs 实例 M 行 — M/N%）
 ✓/✗ PCF4 占位符残留   （无 / 发现 N 个）
 ✓/✗ PCF5 结构性节缺失  （全部存在 / N 处缺失）
+✓/✗ PCF6 逐节实例化验证（spec N 小节 vs 实例 M 小节 — 缺失/偏薄/未实例化/扩展）
 ```
 
 **Gene 文件**（`skills/gene/*.md`）：
