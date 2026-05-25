@@ -21,3 +21,27 @@
 **理由**: 单文件零风险正则扩展，解决 buffett 卷号 PN 无法索引的阻塞问题。
 
 **GitHub issue**: https://github.com/baojie/memex/issues/179
+
+---
+
+## ADM2 实施（2026-05-26）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | `_PN_RE` 常规定义 + 三段式优先 | ✅ | `(?:[A-Z][A-Z0-9]{0,3}-\d{3}-\d{3,4}|[A-Z0-9]{1,4}-\d{1,4})` |
+| 2 | `PARA_RE` 切换至 rf | ✅ | `rf'^\[({_PN_RE})\](.*)'` |
+| 3 | `BLOCK_OPEN_RE` 切换至 rf | ✅ | `rf'^:::\s+(image|table)\s+pn=({_PN_RE})'` |
+
+**变更文件**：
+- `$MEMEX_ROOT/wiki/scripts/build_sentence_index.py`：正则扩展
+
+---
+
+## ADM3 Review（2026-05-26）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
