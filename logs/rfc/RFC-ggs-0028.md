@@ -24,3 +24,31 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/170
+
+---
+
+## ADM2 实施（2026-05-26）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 方案 A: investor wiki_commit.sh | ✅ | 提交前重建 registry |
+| 2 | 方案 A: aima wiki_commit.sh | ✅ | 同上 |
+| 3 | 方案 B: _schema_version | ✅ | build_registry.py 输出加 _schema_version: 2 |
+| 4 | 方案 C: 引擎模板 | ✅ | wiki/scripts/wiki_commit.template.sh 新增 |
+
+**变更文件**：
+- `wiki/scripts/build_registry.py`：全量 + lite 输出加 `_schema_version: 2`
+- `wiki/scripts/wiki_commit.template.sh`：新增引擎标准 commit 模板
+- `investor/wiki/scripts/wiki_commit.sh`：提交前重建 registry
+- `aima/wiki/scripts/wiki_commit.sh`：提交前重建 registry
+
+---
+
+## ADM3 Review（2026-05-26）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
