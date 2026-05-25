@@ -2856,6 +2856,7 @@ print(f'精品: {featured_n}/{target} 目标  │  页面总数: {total}/3000')
 
 > **gene 枚举**（Phase 5）：`NEW1` / `QRY2` / `RFT2` / `RFT9` / `RCH1` / `RCH2` / `RCH3` / `RCH4`
 > / `QUO3` / `RCH9` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3`
+> / **`FLD9`**（QRY2 前置字段回填）/ **`QRY3`**（query 语法后置验证）
 
 > **窗口计数**：NEW1 → `new1_count_window`；QRY2 → `qry2_count_window`；
 > RFT2/RFT9 → `rft_count_window`；所有 RCH*/QUO3 → `enrich_count_window`（合并）；其余不计入。
@@ -2945,26 +2946,33 @@ prose 只写引言（1–3 句）和说明节，不在正文中手写词条名�
 
 #### 前置检查（执行前）
 
+**⚠️ 字段覆盖率是 QRY2 的前提条件**：若 query 过滤依赖特定 frontmatter 字段，
+须先确认该字段覆盖率 ≥ 30%。原始信息通常已在页面正文中，需通过 `FLD9` 结构化提取。
+
 ```python
 import json
 d = json.load(open('docs/wiki/pages.json'))
-# 检查目标字段填写率，< 30% 则先用 FLD1 补字段再建页
 target_type, target_field = '{{type}}', '{{field}}'
 entries = [v for v in d['pages'].values() if v.get('type') == target_type]
 filled = [v for v in entries if v.get(target_field)]
-print(f'{target_field} 填写率: {len(filled)}/{len(entries)} ({len(filled)/len(entries)*100:.0f}%)')
+rate = len(filled) / len(entries) if entries else 0
+print(f'{target_field} 填写率: {len(filled)}/{len(entries)} ({rate*100:.0f}%)')
+# rate < 0.30 → 先运行 FLD9（query-field-normalize）批量回填
+# rate >= 0.30 → 可直接 QRY2
 ```
 
 #### 执行步骤
 
 1. 从 `logs/butler/queue.md` QRY2 候选池取主题（若无候选，先跑 `SCN26`）
-2. 检查目标字段填写率（< 30% → 先 FLD1 补字段）
+2. 检查目标字段填写率（< 30% → **先运行 `FLD9` 批量回填**，而非跳过或换字段）
 3. 设计 `::: query` 参数（过滤/排序/显示字段）
 4. 起草页面：frontmatter（type=list）+ 引言段 + query 块 + 说明节（可选）
 5. 通过 `add_page.py` 写入，每页完成后 `sleep 1`
+6. 运行 `QRY3`（`lint_query_blocks.py`）验证语法无 error
 
 #### 后置检查
 
+- [ ] `QRY3` lint：无 error 级别问题
 - [ ] query 块渲染结果非空（有实际数据，不是空表）
 - [ ] 主体无硬编码词条列表（全部来自 query 块）
 - [ ] 引言段不含无据断言

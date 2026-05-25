@@ -22,6 +22,9 @@ born: 2026-05-25
 
 - wiki 已有足够数量的目标类型词条（建议 ≥ 10 页），且 frontmatter 字段较为规整
 - 已有明确的聚合主题（从 `logs/butler/queue.md` 候选池或临场发现）
+- **若 query 过滤依赖特定 frontmatter 字段**（如 `era`、`affiliation`、`birthday` 等），
+  须先确认该字段在目标类型词条中覆盖率 ≥ 30%；
+  若不足，**先运行 `FLD9`（query-field-normalize）回填字段**，再执行 QRY2
 
 ## `::: query` 块语法参考
 
@@ -74,7 +77,7 @@ title: 标题文字            # 表格/列表标题（可选）
    filled = [v for v in entries if v.get(target_field)]
    print(f'{target_field} 填写率: {len(filled)}/{len(entries)} ({len(filled)/len(entries)*100:.0f}%)')
    ```
-   若填写率 < 30%，优先补字段（用 `FLD1`），再建 query 页。
+   若填写率 < 30%，**先运行 `FLD9`（query-field-normalize）**批量回填，再建 query 页。
 3. **设计页面结构**：
    - frontmatter：`type: list`，写清 `description`（说明聚合维度）
    - 引言段：1–3 句，说明本页的组织原则和价值，无需 PN
@@ -85,6 +88,7 @@ title: 标题文字            # 表格/列表标题（可选）
 
 ## 后置检查
 
+- [ ] 运行 `QRY3`（`lint_query_blocks.py`）：无 error 级别问题
 - [ ] query 块渲染结果非空（目标字段有实际数据）
 - [ ] 无硬编码的 wikilink 列表（主体内容全部来自 query 块，不手写词条名）
 - [ ] 引言段不含无据断言（无 PN 的事实性陈述）
