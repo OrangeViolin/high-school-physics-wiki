@@ -2688,3 +2688,385 @@ stub_pct_after: {{%}}
 ---
 
 > **Phase 4 完成后**：进入 Phase 5（扩张层 II，含 List 与洞察页面）。
+
+---
+
+## Phase 5：深化与洞察层（Deepening & Insight）
+
+> **目标**：在 Phase 4 质量基线之上，进一步降低新建比例，加强质量深化、主题聚合与跨实体洞察。
+> 本 Phase 三条主线并行：① 有选择性地继续建页（NEW1 比例降至 3/10）；
+> ② 深化现有页面质量（超越 RCH1/RCH2，引入 RCH3/RCH4/QUO3 等）；
+> ③ 基于现有内容反思，系统建设 List 聚合页面。
+> **Phase 结束时执行三维深度反思**（覆盖率 / 页面质量 / 洞察），为 wiki 成熟期定向。
+
+---
+
+### 5.0 Phase 5 初始化
+
+#### 5.0-A 启动条件
+
+进入 Phase 5 前，确认：
+- Phase 4 退出条件全部满足（`butler.json` 中 `grow_phase = 5`）
+- Phase 4 总结报告 `local/memory/grow_phase4_summary.md` 存在
+
+#### 5.0-B 初始化 Phase 5 state
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+
+# Phase 5 独立 state 字段
+s['grow_phase'] = '5'
+s['phase5_start_round'] = s['counters']['current_round'] + 1
+
+# 重置窗口计数器
+s['counters']['new1_count_window']    = 0
+s['counters']['enrich_count_window']  = 0   # 新：所有 enrich 变体（RCH1/2/3/4/QUO3/RCH9）合并计
+s['counters']['lst1_count_window']    = 0   # 新：LST1 List 页面建设
+s['counters']['rch1_count_window']    = 0
+s['counters']['rch2_count_window']    = 0
+s['counters']['rounds_since_last_w5'] = 0
+s['last_10_genes'] = []
+
+# Phase 5 阈值：NEW1 降至 3/10，LST1 占 3/10，深化 enrich 占 4/10
+s['thresholds']['rolling_new1_max']    = 3   # 从 Phase 3 的 6 降至 3
+s['thresholds']['rolling_enrich_max']  = 4   # 所有 enrich 变体总计上限
+s['thresholds']['rolling_lst1_max']    = 3   # List 页面上限
+s['thresholds']['rolling_window_size'] = 10
+
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+print('Phase 5 state 初始化完成')
+```
+
+#### 5.0-C Phase 5 参数展示
+
+```
+Phase 5 运行参数
+
+  ┌────────────────────────────────────────────────────────────┐
+  │ 建页:深化:聚合 = 3:4:3（NEW1 : ENRICH : LST1）             │
+  │ 滚动窗口: 最近 10 轮；NEW1 ≥ 3 时强制 enrich 或 LST1       │
+  │ Enrich 变体: RCH1/RCH2/RCH3/RCH4/QUO3/RCH9（按缺口选）    │
+  │ LST1: List 聚合页面（时间线/主题分组/类型索引/洞察列表）      │
+  │ EVV5 间隔: 15 轮  │  W5 反思: 每 29 轮                     │
+  │ 退出: featured% ≥ 60% 或用户触发 5-Z 三维深度反思            │
+  └────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 5.1 每轮 pre-flight check（强制，每轮第一步）
+
+> **⚠️ 每轮开始前必读提醒**（同 Phase 3，Phase 5 继续执行）
+>
+> 1. **Slug 语言**：页面 slug 必须使用本 wiki 的默认语言（`WIKI_LANG`）。
+>    `WIKI_LANG=zh` → 中文/拼音 slug；`WIKI_LANG=en` → 英文 slug。
+>    每次新建页面前先确认 `WIKI_LANG`，再决定 slug。
+>
+> 2. **逐页串行写入**：每轮无论新建（NEW1/LST1）还是 enrich（所有变体），
+>    **每次只处理一个页面**，完成后暂停 1 秒，再处理下一个。禁止并行。
+
+**第一步：读 state 并展示窗口**
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+print(f'phase={s["grow_phase"]}  round={s["counters"]["current_round"]}')
+print(f'window: NEW1={s["counters"]["new1_count_window"]}  '
+      f'ENRICH={s["counters"]["enrich_count_window"]}  '
+      f'LST1={s["counters"]["lst1_count_window"]}  '
+      f'(max: NEW1≤{s["thresholds"]["rolling_new1_max"]}, '
+      f'ENRICH≤{s["thresholds"]["rolling_enrich_max"]}, '
+      f'LST1≤{s["thresholds"]["rolling_lst1_max"]})')
+```
+
+---
+
+### 5.2 每轮决策矩阵
+
+| 优先级 | 条件 | 本轮 gene | 说明 |
+|--------|------|----------|------|
+| 1a | `rounds_since_last_evv5 >= evv5_interval` 且 discover 到期 | `EVV5+SCN28` | 合并执行 |
+| 1b | `rounds_since_last_evv5 >= evv5_interval` | `EVV5` | schema 周期检查 |
+| 2 | discover 到期或 `queue_size < discover_queue_threshold` | `SCN28` | 候选补充 |
+| 3 | `rounds_since_last_w5 >= w5_interval` | `W5-REFLECT` | 强制质量反思 |
+| 4 | `new1_count_window > rolling_new1_max` | 深化 enrich（见 5.3）| 比例纠偏 |
+| 5 | `lst1_count_window < 1`（本窗口尚无 List 页）| `LST1` | 保证 List 页面产出 |
+| 6 | `stub% >= 15%` | 深化 enrich（见 5.3）| 强制提质 |
+| 7 | 默认 | `NEW1` | 新建 5 页（basic 档）|
+
+> **gene 枚举**（Phase 5）：`NEW1` / `LST1` / `RCH1` / `RCH2` / `RCH3` / `RCH4` / `QUO3` / `RCH9`
+> / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`
+
+> **窗口计数**：NEW1 → `new1_count_window`；LST1 → `lst1_count_window`；
+> 所有 RCH*/QUO3 → `enrich_count_window`（合并）；其余不计入比例。
+
+---
+
+### 5.3 深化 Enrich 子决策（Phase 5 版）
+
+Phase 5 enrich 槽不再只有 RCH1/RCH2，按以下缺口优先级选择：
+
+```
+当前类型页面缺口评估
+  ├── 有 person 页面缺少多视角节（"他人眼中"）          → RCH4-multi-perspective
+  ├── 有 concept 页面无通俗解释节                       → RCH3-add-explanation
+  ├── 有 person/event 页面引文数 < 3（高价值页）         → QUO3-add-section
+  ├── wiki=历史古籍 且 有页面缺历代评价节                → RCH9-historical-evaluation-section
+  ├── 有页面 quality < basic（stub 存量）               → RCH2-enrich-grade
+  └── 默认：轮流 RCH1（内容追加） / RCH2（质量升档）
+```
+
+约束：
+- `rch1_count_window` 和 `rch2_count_window` 各不超过 2（同 Phase 3）
+- RCH3/RCH4/QUO3/RCH9 共享剩余 enrich 槽（合计不超过 `rolling_enrich_max - rch1 - rch2`）
+- 每 5 轮 enrich 轮中，安排 1 轮 `HKP34`（对全库被引用最多的 N 页集中深化，独立轮次，不计入窗口）
+
+---
+
+### 5.4 LST1 — List 页面建设
+
+> ⚠️ **LST1** 为 Phase 5 新设计基因，需在 `skills/gene/LST1-list-page-create.md` 中创建实现。
+> 以下为规格书层面的定义，供基因文件参考。
+
+**LST1 定义**：基于现有 wiki 页面，反思提炼并建立 `type=list` 的聚合页面，
+通过分类、排序、对比呈现单页无法体现的跨实体关系与宏观视角。
+
+#### List 页面四种类型
+
+| 类型 | 示例（以史书 wiki 为例）| slug 约定 |
+|------|----------------------|-----------|
+| **时间线** | 重要战役时间线、帝王更迭年表 | `list-timeline-{主题}` |
+| **主题分组** | 以改革见称的人物、悲剧性人物 | `list-thematic-{主题}` |
+| **类型索引** | 全部人物词条索引（带评分/质量档）| `list-index-{type}` |
+| **洞察关联** | 与 X 关联密切的人物/事件 | `list-insight-{核心实体}` |
+
+#### LST1 执行步骤
+
+1. 从 `logs/butler/queue.md` 的 List 候选池中取优先级最高的主题
+   （若无候选，先运行 `SCN26-entity-insight-generate` 生成候选）
+2. 扫描相关类型的所有现有页面，提取关键字段（label/quality/key dates/PN 范围）
+3. 起草 List 页面结构：
+   - frontmatter（type=list, description 说明聚合维度）
+   - 引言段（1–2 句说明本列表的组织原则和价值，无需 PN）
+   - 主体（表格或有序列表，每项 wikilink 到对应词条，附简短注释）
+4. 通过 `add_page.py` 写入，逐页串行，完成后 `sleep 1`
+
+#### List 页面后置检查
+
+- [ ] 所有 wikilink 目标存在（无悬空链接）
+- [ ] 列表覆盖该主题现有词条的 ≥ 80%（避免遗漏）
+- [ ] 引言段不含无据断言
+- [ ] 页面质量档至少达到 basic
+
+---
+
+### 5.5 每轮执行（第六步：决定后的动作）
+
+- `NEW1` → 建 5 页 basic，逐页串行，每页完成后 `sleep 1`，禁止并行
+- `LST1` → 建 5 个 List 页面，逐页串行，每页完成后 `sleep 1`，禁止并行
+- 所有 enrich 变体（RCH1/2/3/4/QUO3/RCH9）→ 处理 5 页，逐页串行，每页完成后 `sleep 1`
+- `SCN28` / `EVV5` / `W5-REFLECT` → 各自的标准流程
+
+**窗口计数更新**（每轮 gene 确定后）：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+gene = "{{本轮 gene}}"
+window_size = s['thresholds']['rolling_window_size']
+
+s['last_10_genes'].append(gene)
+if len(s['last_10_genes']) > window_size:
+    removed = s['last_10_genes'].pop(0)
+    if removed == 'NEW1':
+        s['counters']['new1_count_window'] = max(0, s['counters']['new1_count_window'] - 1)
+    elif removed == 'LST1':
+        s['counters']['lst1_count_window'] = max(0, s['counters']['lst1_count_window'] - 1)
+    elif removed in ('RCH1', 'RCH2', 'RCH3', 'RCH4', 'QUO3', 'RCH9'):
+        s['counters']['enrich_count_window'] = max(0, s['counters']['enrich_count_window'] - 1)
+    if removed == 'RCH1':
+        s['counters']['rch1_count_window'] = max(0, s['counters']['rch1_count_window'] - 1)
+    elif removed == 'RCH2':
+        s['counters']['rch2_count_window'] = max(0, s['counters']['rch2_count_window'] - 1)
+
+if gene == 'NEW1':
+    s['counters']['new1_count_window'] += 1
+elif gene == 'LST1':
+    s['counters']['lst1_count_window'] += 1
+elif gene in ('RCH1', 'RCH2', 'RCH3', 'RCH4', 'QUO3', 'RCH9'):
+    s['counters']['enrich_count_window'] += 1
+    if gene == 'RCH1':
+        s['counters']['rch1_count_window'] += 1
+    elif gene == 'RCH2':
+        s['counters']['rch2_count_window'] += 1
+
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+```
+
+---
+
+### 5.6 每轮日志（frontmatter）
+
+```yaml
+---
+round: {{N}}
+date: {{YYYY-MM-DD}}
+phase: "5"
+gene: {{gene}}                 # Phase 5 gene 枚举值
+enrich_variant: {{variant}}    # 仅 enrich 轮填写（RCH1/RCH2/RCH3/RCH4/QUO3/RCH9）
+list_type: {{type}}            # 仅 LST1 轮填写（timeline/thematic/index/insight）
+pages: [{{slug1}}, ...]
+result: accept
+window_snapshot: "{{new1}}N/{{enrich}}E/{{lst1}}L"
+---
+```
+
+---
+
+### 5.7 EXIT-GATE（每轮必做，Phase 5 版）
+
+复用 Phase 3 的 E1–E8 检查门，以下调整：
+
+| 检查门 | Phase 3 版本 | Phase 5 调整 |
+|--------|-------------|-------------|
+| E2 | 质量档 basic | NEW1 轮仍为 basic；LST1 轮 List 页至少 basic |
+| 新增 E9 | — | **LST1 后置**：wikilink 无悬空，覆盖率 ≥ 80% |
+
+---
+
+### 5.8 W5 反思（每 29 轮强制，Phase 5 版扩展）
+
+在 Phase 3 W5 扫描基础上，额外增加：
+
+- **List 页面回顾**：已建 List 页面是否有遗漏主题？是否有被多页引用但无 List 页的聚合点？
+- **RCH3/RCH4 效果评估**：解释节/多视角节是否显著提升 EVV1 分？
+- **洞察候选积累**：本窗口内 SCN26 发现了哪些高价值跨实体联系，是否已列入 List 候选池？
+
+---
+
+### 5.X 退出条件
+
+以下任一条件触发，进入 5-Z 深度反思：
+
+```
+A. featured% + premium% ≥ 60%（质量目标达成）
+B. 用户主动触发（觉得内容已足够深厚）
+C. 全局候选枯竭（连续 3 轮 discover 新候选 < 5 条）
+D. 页面总数达 Phase 4 结束时的 2 倍（扩张上限）
+```
+
+---
+
+### 5-Z 三维深度反思（Phase 5 终局）
+
+> **这是 GROW 流程中最重要的反思节点。**
+> 三个维度逐一深挖，产出可操作的结论，指导 wiki 进入成熟期维护或下一轮扩张。
+
+#### 5-Z-1 覆盖率反思
+
+**目标**：找出还没有覆盖，或覆盖薄弱的实体/主题/章节。
+
+| 步骤 | Gene | 产出 |
+|------|------|------|
+| 穷举类别缺口 | `SCN10-category-exhaustive-discover` | 未建页的实体类目清单 |
+| 章节覆盖分析 | `SCN20-chapter-scan-progress` | 各章已建/未建页面比例 |
+| 跨 wiki 对比（可选）| `SCN16-cross-project-diff` | 与同类 wiki 的覆盖差距 |
+
+产出文档：`logs/phase5/coverage-audit.md`
+
+格式：
+```markdown
+## 高优先级缺口（候选 ≥ 5 且无页面）
+## 中优先级缺口（候选 2–4）
+## 建议下轮（Phase 6）建设顺序
+```
+
+#### 5-Z-2 页面质量反思
+
+**目标**：识别质量天花板在哪里，以及哪些页面可以继续提升。
+
+```python
+import json
+from collections import Counter
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+quals = Counter(v.get('quality', '?') for v in entries.values())
+total = len(entries)
+print(f'总词条: {total}')
+for q in ('stub', 'basic', 'standard', 'featured', 'premium'):
+    n = quals.get(q, 0)
+    print(f'  {q}: {n} ({n/total*100:.1f}%)')
+```
+
+进一步动作：
+- 对所有仍为 stub 的页面运行 `EVV1`，判断是否语料稀薄（→ 保留 stub）或有可提升空间（→ 列入下轮 enrich 优先队列）
+- 对所有 featured/premium 页面运行 `KLG4`（准确率抽样），确认内容真实性
+- 运行 `RSN3`（跨页矛盾扫描），发现需要修正的事实冲突
+
+产出文档：`logs/phase5/quality-audit.md`
+
+#### 5-Z-3 洞察反思
+
+**目标**：从 wiki 整体内容中提炼还未被显式呈现的知识洞察。
+
+| 步骤 | 操作 | 产出 |
+|------|------|------|
+| 实体关联发现 | `SCN26-entity-insight-generate`（全库扫描）| 跨实体关联假设清单 |
+| List 页面盘点 | 统计已建 List 页面数量与主题覆盖 | List 覆盖报告 |
+| 空白洞察列举 | 人工反思：wiki 回答了哪些问题？哪些问题还没有答案？| 待答问题清单 |
+| 矛盾与张力 | `RSN3` 产出的矛盾列表中，哪些是史料本身的张力（有洞察价值）？| 洞察候选 |
+
+产出文档：`logs/phase5/insight-audit.md`
+
+格式：
+```markdown
+## 已显式呈现的洞察（通过 List 页面、多视角节等）
+## 发现但尚未建页的洞察（SCN26 候选）
+## wiki 目前无法回答的问题
+## 建议下轮优先处理
+```
+
+#### 5-Z-4 综合结论与方向建议
+
+综合三个维度产出 `local/memory/grow_phase5_summary.md`：
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase5_completed: {{YYYY-MM-DD}}
+new_pages_created: N
+list_pages_created: N
+enrich_rounds: N
+featured_pct_before: {{%}}
+featured_pct_after: {{%}}
+coverage_gaps_found: N
+top_insight_candidates: [...]
+---
+
+# Phase 5 深化与洞察层总结
+
+## 三维反思摘要
+### 覆盖率：现状与主要缺口
+### 页面质量：分布变化与遗留存根
+### 洞察：已捕获 vs 待发掘
+
+## 建议下一步行动
+### 继续扩张（Phase 6）：优先建设的类型与主题
+### 质量深化：仍有提升空间的页面
+### 洞察落地：建议转化为 List 或专题页的候选
+```
+
+#### 5-Z-5 退出与 state 固化
+
+- [ ] `logs/phase5/coverage-audit.md` 存在
+- [ ] `logs/phase5/quality-audit.md` 存在
+- [ ] `logs/phase5/insight-audit.md` 存在
+- [ ] `local/memory/grow_phase5_summary.md` 存在，三维结论明确
+- [ ] `butler.json` 中 `grow_phase` 更新为 `6`（或 `mature` 如不再扩张）
+- [ ] `SCN26` 发现的高价值洞察候选已写入 `logs/butler/queue.md`
+
+---
+
+> **Phase 5 完成后**：根据三维反思结论，进入 Phase 6（定向扩张/专题深化）或宣告 wiki 进入成熟维护期。
