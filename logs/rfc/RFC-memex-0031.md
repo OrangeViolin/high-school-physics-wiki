@@ -24,3 +24,29 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/171
+
+---
+
+## ADM2 实施（2026-05-26）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | zh hero.js 模板加 BOOK_DISPLAY | ✅ | export BOOK_DISPLAY = 'strip' + 注释 |
+| 2 | en hero.js 模板加 BOOK_DISPLAY | ✅ | export BOOK_DISPLAY = 'card' + 注释 |
+| 3 | index.html.template 加 {{FAVICON_SVG}} | ✅ | 占位符置于 <title> 之后 |
+| 4 | Phase 1-B favicon 生成步骤 | ✅ | 读取 PRIMARY_COLOR/WIKI_NAME → 生成 SVG → 替换 |
+
+**变更文件**：
+- `BIRTH.spec.md`：Phase 2-A hero.js zh/en 模板加 BOOK_DISPLAY；Phase 1-B 加 favicon 生成步骤
+- `wiki/public/index.html.template`：加 {{FAVICON_SVG}} 占位符
+
+---
+
+## ADM3 Review（2026-05-26）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
