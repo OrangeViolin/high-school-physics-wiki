@@ -2693,11 +2693,12 @@ stub_pct_after: {{%}}
 
 ## Phase 5：深化与洞察层（Deepening & Insight）
 
-> **目标**：在 Phase 4 质量基线之上，进一步降低新建比例，加强质量深化、主题聚合与跨实体洞察。
-> 本 Phase 三条主线并行：① 有选择性地继续建页（NEW1 比例降至 3/10）；
+> **目标**：在 Phase 4 质量基线之上，进一步降低新建比例，加强质量深化、结构重组、主题聚合与跨实体洞察。
+> 本 Phase 四条主线并行：① 有选择性地继续建页（NEW1 比例降至 3/10）；
 > ② 深化现有页面质量（超越 RCH1/RCH2，引入 RCH3/RCH4/QUO3 等）；
-> ③ 基于现有内容反思，系统建设 List 聚合页面。
-> **Phase 结束时执行三维深度反思**（覆盖率 / 页面质量 / 洞察），为 wiki 成熟期定向。
+> ③ 对最长/最乱的页面执行逻辑重组（RFT2/RFT9，占 2/10）；
+> ④ 基于现有内容反思，系统建设 List 聚合页面。
+> **Phase 结束前先完成精品冲刺**（10–20 页达到 featured/premium），再执行三维深度反思。
 
 ---
 
@@ -2721,18 +2722,23 @@ s['phase5_start_round'] = s['counters']['current_round'] + 1
 
 # 重置窗口计数器
 s['counters']['new1_count_window']    = 0
-s['counters']['enrich_count_window']  = 0   # 新：所有 enrich 变体（RCH1/2/3/4/QUO3/RCH9）合并计
-s['counters']['lst1_count_window']    = 0   # 新：LST1 List 页面建设
+s['counters']['enrich_count_window']  = 0   # 所有 enrich 变体（RCH1/2/3/4/QUO3/RCH9）合并计
+s['counters']['lst1_count_window']    = 0   # LST1 List 页面建设
+s['counters']['rft_count_window']     = 0   # 新：RFT2/RFT9 逻辑重组
 s['counters']['rch1_count_window']    = 0
 s['counters']['rch2_count_window']    = 0
 s['counters']['rounds_since_last_w5'] = 0
 s['last_10_genes'] = []
 
-# Phase 5 阈值：NEW1 降至 3/10，LST1 占 3/10，深化 enrich 占 4/10
+# Phase 5 阈值：NEW1 3/10，ENRICH 3/10，LST1 2/10，RFT 2/10
 s['thresholds']['rolling_new1_max']    = 3   # 从 Phase 3 的 6 降至 3
-s['thresholds']['rolling_enrich_max']  = 4   # 所有 enrich 变体总计上限
-s['thresholds']['rolling_lst1_max']    = 3   # List 页面上限
+s['thresholds']['rolling_enrich_max']  = 3   # 所有 enrich 变体总计上限
+s['thresholds']['rolling_lst1_max']    = 2   # List 页面上限
+s['thresholds']['rolling_rft_max']     = 2   # 新：逻辑重组上限
 s['thresholds']['rolling_window_size'] = 10
+
+# 精品冲刺目标（5.Y 节使用）
+s['phase5_featured_target'] = 15    # 目标达到 featured/premium 的页面数（10-20 可调）
 
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
 print('Phase 5 state 初始化完成')
@@ -2744,12 +2750,14 @@ print('Phase 5 state 初始化完成')
 Phase 5 运行参数
 
   ┌────────────────────────────────────────────────────────────┐
-  │ 建页:深化:聚合 = 3:4:3（NEW1 : ENRICH : LST1）             │
-  │ 滚动窗口: 最近 10 轮；NEW1 ≥ 3 时强制 enrich 或 LST1       │
+  │ 建页:深化:重组:聚合 = 3:3:2:2（NEW1:ENRICH:RFT:LST1）      │
+  │ 滚动窗口: 最近 10 轮；NEW1 ≥ 3 时强制 enrich/RFT/LST1      │
   │ Enrich 变体: RCH1/RCH2/RCH3/RCH4/QUO3/RCH9（按缺口选）    │
+  │ RFT: 最长/最乱页面逻辑重组（RFT2 章节重排 / RFT9 叙事重组） │
   │ LST1: List 聚合页面（时间线/主题分组/类型索引/洞察列表）      │
+  │ 精品冲刺: 10–20 页达 featured/premium（5.Y 节）            │
   │ EVV5 间隔: 15 轮  │  W5 反思: 每 29 轮                     │
-  │ 退出: featured% ≥ 60% 或用户触发 5-Z 三维深度反思            │
+  │ 退出: 页面总数达 3000 或全局候选枯竭（3 轮 < 5 条）          │
   └────────────────────────────────────────────────────────────┘
 ```
 
@@ -2774,10 +2782,21 @@ s = json.load(open('local/state/grow_state.json'))
 print(f'phase={s["grow_phase"]}  round={s["counters"]["current_round"]}')
 print(f'window: NEW1={s["counters"]["new1_count_window"]}  '
       f'ENRICH={s["counters"]["enrich_count_window"]}  '
+      f'RFT={s["counters"]["rft_count_window"]}  '
       f'LST1={s["counters"]["lst1_count_window"]}  '
       f'(max: NEW1≤{s["thresholds"]["rolling_new1_max"]}, '
       f'ENRICH≤{s["thresholds"]["rolling_enrich_max"]}, '
+      f'RFT≤{s["thresholds"]["rolling_rft_max"]}, '
       f'LST1≤{s["thresholds"]["rolling_lst1_max"]})')
+# 精品冲刺进度
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+featured_n = sum(1 for v in entries.values()
+                 if v.get('quality') in ('featured', 'premium'))
+target = s.get('phase5_featured_target', 15)
+total = len(entries)
+print(f'精品: {featured_n}/{target} 目标  │  页面总数: {total}/3000')
 ```
 
 ---
@@ -2791,15 +2810,20 @@ print(f'window: NEW1={s["counters"]["new1_count_window"]}  '
 | 2 | discover 到期或 `queue_size < discover_queue_threshold` | `SCN28` | 候选补充 |
 | 3 | `rounds_since_last_w5 >= w5_interval` | `W5-REFLECT` | 强制质量反思 |
 | 4 | `new1_count_window > rolling_new1_max` | 深化 enrich（见 5.3）| 比例纠偏 |
-| 5 | `lst1_count_window < 1`（本窗口尚无 List 页）| `LST1` | 保证 List 页面产出 |
-| 6 | `stub% >= 15%` | 深化 enrich（见 5.3）| 强制提质 |
-| 7 | 默认 | `NEW1` | 新建 5 页（basic 档）|
+| 5 | `rft_count_window < rolling_rft_max` 且 有长页候选 | `RFT`（见 5.3-B）| 保证重组比例 |
+| 6 | `lst1_count_window < 1`（本窗口尚无 List 页）| `LST1` | 保证 List 页面产出 |
+| 7 | `stub% >= 15%` | 深化 enrich（见 5.3）| 强制提质 |
+| 8 | 默认 | `NEW1` | 新建 5 页（basic 档）|
 
-> **gene 枚举**（Phase 5）：`NEW1` / `LST1` / `RCH1` / `RCH2` / `RCH3` / `RCH4` / `QUO3` / `RCH9`
-> / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3` / `RFT`
+> **gene 枚举**（Phase 5）：`NEW1` / `LST1` / `RFT2` / `RFT9` / `RCH1` / `RCH2` / `RCH3` / `RCH4`
+> / `QUO3` / `RCH9` / `SCN28` / `EVV5` / `EVV5+SCN28` / `W5-REFLECT` / `BLK3`
 
 > **窗口计数**：NEW1 → `new1_count_window`；LST1 → `lst1_count_window`；
-> 所有 RCH*/QUO3 → `enrich_count_window`（合并）；其余不计入比例。
+> RFT2/RFT9 → `rft_count_window`；所有 RCH*/QUO3 → `enrich_count_window`（合并）；其余不计入。
+
+> **终止检查**（每轮 pre-flight 时检查）：
+> - 页面总数（非 chapter/overview/list）≥ 3000 → 进入 5.Y 精品冲刺，然后 5-Z
+> - 连续 3 轮 discover 新候选 < 5 条（全局枯竭）→ 同上
 
 ---
 
@@ -2821,6 +2845,46 @@ Phase 5 enrich 槽不再只有 RCH1/RCH2，按以下缺口优先级选择：
 - `rch1_count_window` 和 `rch2_count_window` 各不超过 2（同 Phase 3）
 - RCH3/RCH4/QUO3/RCH9 共享剩余 enrich 槽（合计不超过 `rolling_enrich_max - rch1 - rch2`）
 - 每 5 轮 enrich 轮中，安排 1 轮 `HKP34`（对全库被引用最多的 N 页集中深化，独立轮次，不计入窗口）
+
+#### 5.3-B RFT 子决策（逻辑重组）
+
+**触发条件**：优先级 5 命中（`rft_count_window < rolling_rft_max` 且有长页候选）
+
+**候选选取**：
+
+```python
+import json, pathlib
+d = json.load(open('docs/wiki/pages.json'))
+pages_dir = pathlib.Path('docs/wiki/pages')
+candidates = []
+for slug, meta in d['pages'].items():
+    if meta.get('type') in ('chapter', 'overview', 'list'):
+        continue
+    p = pages_dir / f'{slug}.md'
+    if not p.exists():
+        continue
+    txt = p.read_text()
+    # 估算 prose 字符数（去掉 blockquote 和表格）
+    prose_len = sum(len(l) for l in txt.splitlines()
+                    if l.strip() and not l.startswith(('>', '|', '#', '```')))
+    if prose_len > 1500:   # 超过 1500 字视为长页
+        candidates.append((slug, prose_len))
+candidates.sort(key=lambda x: -x[1])
+print('Top 10 长页候选:')
+for slug, n in candidates[:10]:
+    print(f'  {slug}: {n} chars')
+```
+
+**RFT2 vs RFT9 选择**：
+
+| 使用 RFT2 | 使用 RFT9 |
+|----------|----------|
+| 页面 H2 节 ≥ 5，节序逻辑混乱 | 页面 H2 节 < 5，但段落重复/叙事跳跃 |
+| 多轮 enrich 后节标题冗余 | prose 中有明显的重复叙述段落 |
+| 章节重排即可解决 | 需要段落级语义合并和重排 |
+
+每轮 RFT 处理 5 页，逐页串行，每页完成后 `sleep 1`。
+RFT 后置检查：运行 `check_size_loss.py` 确认无内容损失（QLT6-size-loss-detection）。
 
 ---
 
@@ -2894,6 +2958,8 @@ if gene == 'NEW1':
     s['counters']['new1_count_window'] += 1
 elif gene == 'LST1':
     s['counters']['lst1_count_window'] += 1
+elif gene in ('RFT2', 'RFT9'):
+    s['counters']['rft_count_window'] += 1
 elif gene in ('RCH1', 'RCH2', 'RCH3', 'RCH4', 'QUO3', 'RCH9'):
     s['counters']['enrich_count_window'] += 1
     if gene == 'RCH1':
@@ -2947,14 +3013,90 @@ window_snapshot: "{{new1}}N/{{enrich}}E/{{lst1}}L"
 
 ### 5.X 退出条件
 
-以下任一条件触发，进入 5-Z 深度反思：
+以下任一条件触发，进入 5.Y 精品冲刺，完成后再进入 5-Z 深度反思：
 
 ```
-A. featured% + premium% ≥ 60%（质量目标达成）
-B. 用户主动触发（觉得内容已足够深厚）
-C. 全局候选枯竭（连续 3 轮 discover 新候选 < 5 条）
-D. 页面总数达 Phase 4 结束时的 2 倍（扩张上限）
+A. 页面总数（非 chapter/overview/list）≥ 3000
+B. 全局候选枯竭：连续 3 轮 discover 新候选 < 5 条
+C. 用户主动触发
 ```
+
+退出检查在每轮 pre-flight 的 `10 倍上限检查` 处一并执行：
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+if len(entries) >= 3000:
+    raise SystemExit(f'=== Phase 5 退出：页面总数 {len(entries)} ≥ 3000 → 进入 5.Y 精品冲刺')
+discover_streak = s['counters'].get('discover_streak_low', 0)
+if discover_streak >= 3:
+    raise SystemExit(f'=== Phase 5 退出：候选枯竭（连续 {discover_streak} 轮 < 5 条）→ 进入 5.Y 精品冲刺')
+```
+
+---
+
+### 5.Y 精品冲刺（进入 5-Z 前必做）
+
+> **目标**：10–20 个词条达到 featured 或 premium 质量档，作为 wiki 的旗舰展示页面，
+> 并通过 APP5 将其列入首页精选。
+
+#### 5.Y-1 候选选取
+
+```python
+import json, pathlib
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'overview', 'list')}
+
+# 1. 已达 featured/premium：无需操作
+already = [(k, v) for k, v in entries.items()
+           if v.get('quality') in ('featured', 'premium')]
+
+# 2. 候选：standard 质量，按被引用次数排序
+backlinks = json.load(open('docs/wiki/backlinks.json')) if pathlib.Path('docs/wiki/backlinks.json').exists() else {}
+standard_pages = [(k, len(backlinks.get(k, [])))
+                  for k, v in entries.items() if v.get('quality') == 'standard']
+standard_pages.sort(key=lambda x: -x[1])
+
+print(f'已达精品: {len(already)} 页')
+print(f'standard 候选（按被引用排序）:')
+for slug, n_links in standard_pages[:20]:
+    print(f'  {slug}: 被引用 {n_links} 次')
+```
+
+从 standard 候选中取 top（`phase5_featured_target - len(already)`）个，填满目标缺口。
+
+#### 5.Y-2 精品提升流程
+
+对每个候选页面：
+
+```
+1. compute_quality.py --dry-run <slug>    # 诊断与 featured 的具体缺口
+2. 按缺口逐项补足（逐页串行，每页 sleep 1）：
+   - prose 字数不足    → RCH1（内容追加）
+   - PN 密度不足       → QUO3（专节引文）
+   - 缺多视角节        → RCH4（仅 person 类）
+   - 质量档未升        → RCH2（升档确认）
+3. compute_quality.py <slug>              # 验证已达 featured
+4. 写入升档日志
+```
+
+#### 5.Y-3 首页精选更新
+
+当 featured/premium 页面数达到目标后，运行 `APP5-homepage-featured-curation`：
+- 维护首页 `CORE_FEATURED` 列表（或 `featured: true` frontmatter）
+- 确保类型多样性（每种主要 type 至少 1 页精品）
+- 精品页数量上限按 wiki 首页机制确认
+
+#### 5.Y-4 完成条件
+
+- [ ] featured + premium 页面总数 ≥ `phase5_featured_target`
+- [ ] APP5 已运行，首页精选列表已更新
+- [ ] 每个精品页的 `compute_quality.py` 验证通过
+- [ ] 精品冲刺日志 `logs/phase5/featured-sprint.md` 存在
 
 ---
 
@@ -3060,11 +3202,25 @@ top_insight_candidates: [...]
 
 #### 5-Z-5 退出与 state 固化
 
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['grow_phase'] = '6'   # 或 'mature' 如不再扩张
+s['phase5_end_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+# 同步更新 butler.json
+b = json.load(open('local/config/butler.json'))
+b['grow_phase'] = '6'
+json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2)
+print('Phase 5 state 固化完成')
+```
+
 - [ ] `logs/phase5/coverage-audit.md` 存在
 - [ ] `logs/phase5/quality-audit.md` 存在
 - [ ] `logs/phase5/insight-audit.md` 存在
+- [ ] `logs/phase5/featured-sprint.md` 存在，精品页数 ≥ `phase5_featured_target`
 - [ ] `local/memory/grow_phase5_summary.md` 存在，三维结论明确
-- [ ] `butler.json` 中 `grow_phase` 更新为 `6`（或 `mature` 如不再扩张）
+- [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `6`（或 `mature`）
 - [ ] `SCN26` 发现的高价值洞察候选已写入 `logs/butler/queue.md`
 
 ---
