@@ -1,6 +1,6 @@
 # RFC-memex-0030: BIRTH.spec.md Phase 2 补充 local.css 主题配色步骤
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-05-25
 - **Source wiki**: memex
 - **Target**: `BIRTH.spec.md` Phase 2
@@ -43,3 +43,10 @@ BIRTH.spec.md 最初编写时，`wiki/themes/` 主题库尚未建立；主题库
 ### 编号说明
 
 2-C 之后插入此节（编号 2-C-2），后续 2-D（验证）、2-E（提交）编号不变。2-D 的验证范围应包含 local.css 的渲染确认。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-25
+**Commits**:
+- baojie/memex@8f239a6: implement RFC-memex-0030 — BIRTH.spec.md Phase 2 补充 local.css 主题配色步骤
