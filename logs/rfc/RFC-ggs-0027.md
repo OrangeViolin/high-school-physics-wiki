@@ -24,3 +24,28 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/169
+
+---
+
+## ADM2 实施（2026-05-26）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | load_existing_history() 修复 | ✅ | find_page_file() + relative_to() 推算分桶路径 |
+| 2 | 写入路径修复 | ✅ | 同上，pages_root 取自 _public_dir |
+| 3 | 迁移脚本 | ✅ | ggs/scripts/migrate_flat_history.py（支持 --dry-run/--backup） |
+
+**变更文件**：
+- `wiki/scripts/backfill_recent.py`：load_existing_history() + 写入路径使用分桶
+- `ggs/scripts/migrate_flat_history.py`：新增迁移脚本
+
+---
+
+## ADM3 Review（2026-05-26）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
