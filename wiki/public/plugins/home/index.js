@@ -134,7 +134,8 @@ function renderBookStrip(pages) {
     .map(([id, m]) => {
       const n   = +m.chapter;
       const tip = (m.description || '').replace(/^第\d+章[：:]?\s*/, '');
-      return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">第${n}章</a>`;
+      const lbl = /^第\d+章/.test(id) ? `第${n}章` : `Ch.${n}`;
+      return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">${lbl}</a>`;
     }).join('');
 
   const appendixHtml = APPENDIX_IDS.filter(id => pages[id]).map(id =>
@@ -162,7 +163,7 @@ function renderBookCard({ label, subtitle, min, max }, pages) {
 
   const chapListHtml = chapters.map(([id, m]) => {
     const n   = +m.chapter;
-    const lbl = `第${n}章`;
+    const lbl = /^第\d+章/.test(id) ? `第${n}章` : `Ch.${n}`;
     const tip = (m.description || '').replace(/^第\d+章[：:]?\s*/, '');
     return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">${lbl}</a>`;
   }).join('');
