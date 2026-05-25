@@ -38,7 +38,10 @@ export async function renderHome(core) {
 
   if (existingBody && hasHero) {
     const countEl = article.querySelector('.hero-count');
-    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} ${t('hero_entries')} · ${personCount} ${t('person').toLowerCase()}`;
+    const personSegment = personCount > 0
+      ? ` · ${personCount} ${t('person').toLowerCase()}`
+      : '';
+    if (countEl) countEl.textContent = `${totalPages} ${t('all_pages').toLowerCase()} · ${entityCount} ${t('hero_entries')}${personSegment}`;
     existingBody.innerHTML = buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t);
   } else {
     const heroHtml = core.buildHeroHtml?.(entityCount, totalPages, personCount) ?? '';
