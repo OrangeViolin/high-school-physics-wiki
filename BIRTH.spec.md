@@ -673,6 +673,33 @@ description: One-line description
 
 ---
 
+### 3-0 语料来源类型判断
+
+> 在进入 3-A 之前，先判断当前 wiki 的语料来源类型。选定类型后，后续各节的适用性由该类型决定。
+
+**三种类型**（三选一，记录到 wiki BIRTH.md 的 3-0 节）：
+
+| 类型 | 说明 | 典型场景 |
+|------|------|---------|
+| **A. 单文件** | 单一 epub / PDF / 已转换 MD 文件 | 单本书、单篇论文 |
+| **B. 多文件** | 多个独立 MD 文件（多卷 / 多年 / 多期） | 文集、期刊集、年报合集 |
+| **C. 混合** | 部分为单文件，部分为多文件（较少见） | 单书 + 补充材料 |
+
+**各节适用性**：
+
+| 节 | 单文件 A | 多文件 B | 备注 |
+|----|---------|---------|------|
+| 3-A 确认语料 | 检查 `doc_final.md` | 检查各卷目录文件数 | 见 3-A 多文件等价命令 |
+| 3-B epub 转换 | 按需执行 | **整体跳过** | 多文件场景语料已是 MD |
+| 3-C 文本质检 | PRE9/PRE6 | PRE9-M（见基因文件） | 多文件需格式一致性扫描 |
+| 3-C2 章节结构重建 | PRE18 | **整体跳过** | 每文件即独立文档单元 |
+| 3-D Lint | LNT11/LNT12 | LNT11-M / LNT12（条件） | 多文件脚注需独立检查 |
+| 3-E 终稿生成 | `doc_final.md` | `MANIFEST.md` | 见 3-E 多文件替代方案 |
+
+- [ ] 确认类型并在 wiki BIRTH.md 记录：`语料来源类型: A / B / C`
+
+---
+
 ### 3-A 确认语料结构
 
 - [ ] 确认 `corpus/raw/<project>/doc_final.md` 存在（校对流水线已完成的标志）：
@@ -680,6 +707,20 @@ description: One-line description
   ls corpus/raw/*/doc_final.md 2>/dev/null || echo "NOT FOUND"
   ```
   若不存在，表示语料处理流水线尚未完成——请继续执行本 Phase（3-C 文本质检 → 3-D Lint → 3-E 终稿生成）后再进入 Phase 4。
+
+  **多文件场景（B 类）等价检查**：按卷/子目录核查文件数：
+  ```bash
+  # B 类：列出各子目录文件数，确认无遗漏
+  for dir in corpus/raw/{{PROJECT}}/*/; do
+    cnt=$(find "$dir" -name "*.md" | wc -l)
+    echo "${dir}: ${cnt} files"
+  done
+  # 排除检查：确认无草稿/备份文件混杂
+  find corpus/raw/{{PROJECT}} -name "*.md" \
+    | grep -vE "(template|draft|backup|_bak)" \
+    | wc -l
+  ```
+  > B 类无单一终稿，此处确认所有卷目录均已就位，文件数合理。
 - [ ] 列出 `corpus/raw/` 下所有文件：
   ```bash
   find corpus/raw -type f | sort
@@ -700,7 +741,8 @@ description: One-line description
 
 ### 3-B epub 转换与校验（epub 来源专属，其他来源跳过）
 
-> 仅当用户在 3-A 选择了 epub 作为主语料时执行本节。PDF/已转换 MD 来源直接跳到 3-C。
+> 仅当 3-0 类型为 **A 单文件且语料为 epub** 时执行本节。B 类（多文件）/ A 类非 epub / C 类均跳过直接到 3-C。
+> PDF/已转换 MD 来源直接跳到 3-C。
 
 - [ ] **epub → MD 转换**：
   ```bash
@@ -752,8 +794,10 @@ description: One-line description
 > 技能定义（法源体系 L5，内部优先级 skill > gene）：所有 `PRENN`/`LNTNN` 代码对应的完整操作规范在
 > `$MEMEX_ROOT/skills/gene/<PRENN>-<slug>.md`，执行前先读该文件。
 
-> **执行前先判断语料来源类型**（epub / 数字PDF / 扫描PDF），写入 wiki BIRTH.md 的 3-C 节，
-> 再按 PRE9 开头的「语料来源适配」表决定哪些步骤可跳过。
+> **执行前先确认语料来源类型**（见 3-0 节：A 单文件 / B 多文件 / C 混合），写入 wiki BIRTH.md。
+> - A 类：按原流程执行 PRE9（epub / 数字PDF / 扫描PDF 分层适配）
+> - B 类：跳过 PRE9/PRE6，改用 **PRE9-M**（多文件格式一致性扫描）
+> - C 类：混合场景按 A 类执行，B 类部分单独执行 PRE9-M
 
 **图像处理（仅 PDF 来源）：**
 
@@ -773,7 +817,10 @@ description: One-line description
   bash wiki/scripts/skill_commit.sh "corpus: 3-C 文本质检完成"
   ```
 
-### 3-C2 重建章节结构（文字校勘完成后必做）
+### 3-C2 重建章节结构（文字校勘完成后必做，多文件 B 类跳过）
+
+> **B 类（多文件）跳过本节**：每文件即独立文档单元，不执行章节结构重建。
+> A/C 类继续执行。
 
 - [ ] **PRE18**（[corpus-rebuild-chapter-structure]($MEMEX_ROOT/skills/gene/PRE18-corpus-rebuild-chapter-structure.md)）：在文字校勘（PRE9/PRE6/COR 系列）完成后，重建语料的章节结构——修复因校勘操作导致的章节边界偏移、标题层级错乱、跨章节合并等问题。
 - [ ] 验证重建结果：章节数量与 `ref/chapter-order.md` 一致，各章标题行可被 `chapter_pattern` 正确匹配：
@@ -787,6 +834,8 @@ description: One-line description
   ```
 
 ### 3-D Pre-PN Lint 检查
+
+> **类型适配**：A/C 类执行以下 LNT11/LNT12 标准流程；**B 类（多文件）** 使用 LNT11-M（按文件独立检查脚注完整性）替代 LNT11，LNT12 按条件执行。
 
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-pre-pn-lint.md` 定义的完整流程，全部步骤通过后进入 Phase 4。
 - [ ] **LNT11**（[footnote-completeness]($MEMEX_ROOT/skills/gene/LNT11-footnote-completeness.md)）：对比 TXT 路径脚注标记总数与 MD 文件脚注定义数，发现 PDF 转换工具整体丢失脚注的情况并恢复；无脚注书籍跳过
@@ -813,11 +862,32 @@ description: One-line description
 >
 > **中间文件**（`doc_pre9.md`、`doc_footnotes.md` 等）保留用于追溯，但不作为下游入口。
 
-- [ ] 流水线全部步骤完成后，执行终稿复制：
+> **多文件场景（B 类）替代方案**：B 类无法生成单一 `doc_final.md`。
+> 以 `corpus/raw/<project>/MANIFEST.md` 代替，内容为纳入文件清单（按卷分组）、排除文件及原因、质检通过时间戳。
+> `MANIFEST.md` 是多文件场景下"语料流水线对下游（Phase 4）的唯一承诺"——Phase 4 启动前必须存在且已提交。
+
+- [ ] **A/C 类**：流水线全部步骤完成后，执行终稿复制：
   ```bash
   cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
   ```
-- [ ] 确认 `doc_final.md` 存在且内容完整
+- [ ] **A/C 类**：确认 `doc_final.md` 存在且内容完整
+- [ ] **B 类（多文件）**：生成 MANIFEST.md 声明文件：
+  ```markdown
+  # MANIFEST — {{Project Name}}
+
+  纳入文件: {{按卷/子目录列出}}
+  排除文件: {{列出并说明原因}}
+  质检时间: {{YYYY-MM-DD}}
+  PRE9-M 扫描: {{pass / 异常及修复}}
+  ```
+  ```bash
+  echo "# MANIFEST — {{Project}}" > corpus/raw/{{PROJECT}}/MANIFEST.md
+  # 列出各卷文件
+  for dir in corpus/raw/{{PROJECT}}/*/; do
+    echo "### $(basename $dir)" >> corpus/raw/{{PROJECT}}/MANIFEST.md
+    ls "$dir"*.md >> corpus/raw/{{PROJECT}}/MANIFEST.md
+  done
+  ```
 - [ ] **提交语料终稿**：
   ```bash
   git add corpus/
@@ -828,7 +898,7 @@ description: One-line description
 
 ## Phase 4：章节导入与目录
 
-> **前置条件**：`corpus/raw/<project>/doc_final.md` 存在（Phase 3 完成的标志）。
+> **前置条件**：`corpus/raw/<project>/doc_final.md` 存在（Phase 3 完成的标志，A/C 类）或 `MANIFEST.md` 存在（B 类多文件场景）。
 > **目标**：所有章节（含前言、附录、参考文献）以 `type: chapter` 页面形式进入 Wiki，首页出现书籍结构导航，读者可按部分/章节入口阅读。
 > **本 Phase 不做 PN**（段落编号）——内容原文导入即可，PN 留 Phase 5。
 
