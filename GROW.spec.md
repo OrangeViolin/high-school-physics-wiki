@@ -2433,7 +2433,12 @@ QUO23 四类结果：
 
 #### 4-B-1 幻觉强制停轮规则
 
-若 `FIX6` 或 `QUO22` 发现**大量**（P1 幻觉问题 ≥ 5 处）无 PN 支撑断言：
+若 4-A-2 强制停轮阈值触发（any of 三条）：
+- Layer 1 `not_in_corpus` ≥ 5 条，**或**
+- Layer 2 P1（裸断言密度 > 40%）页面 ≥ 3 页，**或**
+- Layer 3 `FIX6` 命中 ≥ 10 处
+
+则按以下步骤处理，**优先于其他 Fix 任务**：
 
 1. **立即暂停 Fix 轮**，不继续修其他问题
 2. 定位对应类型的模板（`local/template/<type>-schema.md`）
@@ -2564,10 +2569,10 @@ python3 "$MEMEX_ROOT/wiki/scripts/lint_empty_wikilinks.py" --fix
 WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/wikify_chapters.py"
 
 # BLK4（可选）：语义实体补链，适合实体密度高的 wiki
-# WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/semantic_wikify.py"
+# 运行 BLK4 基因（BLK4-semantic-wikilink-pass）
 ```
 
-Wikify 前执行 dry-run 审查，同 Phase 9-C 的逐章语义审查规则（不可批量跳过）。
+Wikify 前执行 dry-run 审查，同 BIRTH.spec.md §Phase 9-C 的逐章语义审查规则（不可批量跳过）。
 
 #### 4-E-3 重建反向链接索引
 
@@ -2602,7 +2607,7 @@ print(f'featured%: {(quals.get("featured", 0) + quals.get("premium", 0)) / len(e
 #### 4-Z-B 退出条件（全部满足方可进入 Phase 5）
 
 - [ ] `logs/phase4/lint-audit.md` 所有 P1 问题已修复或有明确 RFC 编号
-- [ ] 所有活跃类型完成 EVV6 + EVV1 抽检，日志存在
+- [ ] 所有已建立的类型（包括 Phase 1–3 全程建立的类型）完成 EVV6 + EVV1 抽检，日志存在
 - [ ] 均分 < 70 的类型模板已修订
 - [ ] 新类型勘探结论明确（type-discovery.md 存在）
 - [ ] Wikify 完成，backlinks 索引已重建
