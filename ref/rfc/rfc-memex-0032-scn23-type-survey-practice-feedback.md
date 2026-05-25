@@ -1,6 +1,6 @@
 # RFC-memex-0032: SCN23 entity-type-survey 实践反馈与改进
 
-- **Status**: proposed
+- **Status**: implemented
 - **Date**: 2026-05-26
 - **Issue**: https://github.com/baojie/memex/issues/180
 - **Source wiki**: memex
@@ -170,7 +170,22 @@ for p in sample:
 
 - [ ] Schema Template Status 节已填写
 - [ ] cross-project 参考表已检查，新类型已记录
-- [ ] 优先级按三因素矩阵赋值，每个 P1 类型有 ≥5 个候选实体
+- [x] 优先级按三因素矩阵赋值，每个 P1 类型有 ≥5 个候选实体
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-26
+
+**检查清单**：
+
+- [x] 输出路径修正 `local/` → `logs/butler/`（全部 5 处）
+- [x] 标准化输出格式（强制表格模板 + priority 列 + Schema Template Status 节）
+- [x] 跨项目参考表回补（2-A misc, 2-D algorithm/model/dataset, 2-E species, 2-F metric/strategy/company/index）
+- [x] 3-A 类型拆分策略记录（concept 拆分 + algorithm vs model 区分指南）
+- [x] 优先级三因素矩阵（40%/35%/25%）
+- [x] Python 采样脚本替换
+- [x] 完成条件补充 3 项
 
 ## 影响范围
 
