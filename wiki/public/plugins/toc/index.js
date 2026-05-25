@@ -27,7 +27,7 @@ function buildPageToc(core, currentPageId) {
   const toc = document.getElementById('toc-sidebar');
   if (!toc) return;
 
-  const headings = article.querySelectorAll('h2, h3');
+  const headings = article.querySelectorAll('h2, h3, h4');
   if (headings.length === 0) {
     toc.hidden = true;
     toc.innerHTML = '';
@@ -50,37 +50,38 @@ function buildPageToc(core, currentPageId) {
     while (seen.has(uid)) { n++; uid = id + '-' + n; }
     seen.add(uid);
     h.id = '§' + uid;
-    entries.push({ level: h.tagName === 'H2' ? 2 : 3, id: h.id, text });
+    const levelMap = { H2: 2, H3: 3, H4: 4 };
+    entries.push({ level: levelMap[h.tagName] || 2, id: h.id, text });
   });
 
-  // 构建树：h2 为根，h3 挂载到前一个 h2 下
+  // 多级栈：栈底到栈顶级别递增，新条目找到第一个级别比自己低的作为父节点
   const tree = [];
-  let stack = null;
+  const stack = [];
   for (const e of entries) {
-    if (e.level === 2) {
-      stack = { id: e.id, text: e.text, children: [] };
-      tree.push(stack);
-    } else if (e.level === 3 && stack) {
-      stack.children.push({ id: e.id, text: e.text });
-    }
+    while (stack.length && stack[stack.length - 1].level >= e.level) stack.pop();
+    const node = { id: e.id, text: e.text, children: [] };
+    if (stack.length) stack[stack.length - 1].node.children.push(node);
+    else tree.push(node);
+    stack.push({ level: e.level, node });
   }
 
-  const html = tree.map(entry => {
-    const href = `$${encodeURIComponent(entry.id)}`;
-    const link = `<a href="${href}">${escapeHtml(entry.text)}</a>`;
-    if (entry.children.length === 0) {
-      return `<div class="toc-h2">${link}</div>`;
-    }
-    return `<details class="toc-section" open>
-      <summary>${link}</summary>
-      <div class="toc-children">
-        ${entry.children.map(c => {
-          const ch = `$${encodeURIComponent(c.id)}`;
-          return `<div class="toc-h3"><a href="${ch}">${escapeHtml(c.text)}</a></div>`;
-        }).join('')}
-      </div>
-    </details>`;
-  }).join('');
+  function renderTree(nodes, level) {
+    return nodes.map(n => {
+      const href = `$${encodeURIComponent(n.id)}`;
+      const link = `<a href="${href}">${escapeHtml(n.text)}</a>`;
+      const cls = `toc-h${level}`;
+      if (n.children.length === 0) {
+        return `<div class="${cls}">${link}</div>`;
+      }
+      return `<details class="toc-section" open>
+        <summary>${link}</summary>
+        <div class="toc-children">
+          ${renderTree(n.children, level + 1)}
+        </div>
+      </details>`;
+    }).join('');
+  }
+  const html = renderTree(tree, 2);
 
   toc.innerHTML = html;
   toc.hidden = false;
