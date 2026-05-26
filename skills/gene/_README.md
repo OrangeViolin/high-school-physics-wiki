@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 346 个活跃基因（统计于 2026-05-26 · general: 232, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, all-wikis: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 356 个活跃基因（统计于 2026-05-27 · general: 240, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -26,17 +26,17 @@
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 6 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 1 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 17 | 批量操作（BLK1-10） |
-| [CHK](#chk--质检清单) | **Ch**ec**k**list | 13 | 41 | 质检清单（内容质量、基因组合规、wiki 合规、新页集成、引用合法性、编辑足迹、真实性抽样、首页部署、章节完整性、部署验证） |
+| [CHK](#chk--质检清单) | **Ch**ec**k**list | 14 | 41 | 质检清单（内容质量、基因组合规、wiki 合规、新页集成、引用合法性、编辑足迹、真实性抽样、首页部署、章节完整性、部署验证、零PN检测） |
 | [COR](#cor--语料校勘) | **Cor**pus | 10 | 19 | 语料校勘（古籍文本校正、句读、翻译、引文真实性等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 2 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 16 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
 | [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 25 | 86 | 错误修复（FIX1-26，含间隙） |
-| [FLD](#fld--字段标签维护) | **F**ie**ld** | 8 | 14 | 字段/标签维护 |
+| [FLD](#fld--字段标签维护) | **F**ie**ld** | 9 | 14 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 62 | 内务运维 |
 | [IMG](#img--配图) | **Im**a**g**e | 13 | 16 | 配图（IMG1-12） |
 | [KLG](#klg--知识库管驭) | **K**now**L**ed**G**e | 7 | 12 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | [LNK](#lnk--链接管理) | **L**i**n**K | 19 | 37 | 链接管理 |
-| [LNT](#lnt--格式检查) | **L**i**n**t** | 15 | 34 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR/空 wikilink） |
+| [LNT](#lnt--格式检查) | **L**i**n**t** | 18 | 34 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR/空 wikilink/区块格式/分桶结构/alias冲突） |
 | [MEA](#mea--度量统计) | **Mea**sure | 4 | 9 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | [MTD](#mtd--方法论) | **M**e**th**o**d** | 3 | 8 | 方法论（MTD1-4） |
 | [NER](#ner--实体消歧与分类) | **N**amed **E**ntity **R**ecognition | 7 | 2 | 实体消歧与分类（人名消歧、地名/官职分类等） |
@@ -45,7 +45,7 @@
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 9 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
 | [PRE](#pre--预处理) | **Pre**processing | 22 | 77 | 数据库构建等原子预处理步骤（PRE1-22） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 25 | 质量审计 |
-| [QRY](#qry--语义查询) | **Qu**e**r**y | 1 | 0 | 语义查询（::: query 动态查询块重构与注入） |
+| [QRY](#qry--语义查询) | **Qu**e**r**y | 3 | 0 | 语义查询（QRY1 统计页改造；QRY2 新建聚合页；QRY3 块语法检查） |
 | [QUO](#quo--引文标注) | **Quo**tation | 23 | 79 | 引文标注（QUO1-23） |
 | [RCH](#rch--深化丰富) | **e**n**R**i**ch** | 9 | 25 | 深化丰富（从 NEW 迁出） |
 | [RSN](#rsn--逻辑推理) | **Rea**so**n**ing | 5 | 8 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
@@ -58,6 +58,7 @@
 | [SCN](#scn--扫描发现) | **Sc**a**n** | 29 | 90 | 扫描发现（SCN1-29） |
 | [SRH](#srh--搜索索引构建) | **S**ea**r**c**h** | 1 | 8 | 搜索索引构建（SRH1-build-fts-index） |
 | [STC](#stc--结构分析) | S**t**ru**c**ture | 8 | 1 | 结构分析（篇章关系、词法、指代消解等） |
+| [THM](#thm--主题配色) | **Th**e**m**e | 1 | 0 | 主题配色（从 wiki/themes/ 选择并应用配色方案到 local.css） |
 
 ## 前缀功能分组
 
@@ -140,6 +141,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [SAF](#saf--项目安全) | 项目安全配置 |
 | [MTD](#mtd--方法论) | 方法论（skill 工程、页面图式） |
 | [RUL](#rul--规则积累) | 规则积累 |
+| [THM](#thm--主题配色) | 主题配色（Wiki 外观配色方案应用） |
 
 ## scope 字段
 
@@ -152,6 +154,11 @@ wiki 日常运维、重构、项目管理与治理。
 | `literary-fiction` | 文学虚构类作品 | honglou, three-body |
 | `sci-fi` | 科幻类作品 | three-body |
 | `academic-text` | 学术/教科书类 | ai-history |
+| `memex-admin` | memex 治理专用 | memex |
+| `all-wikis` | 适用所有 wiki（含跨 wiki 工具）| 所有项目 |
+| `cjk-only` | 仅限 CJK 字符集 wiki | 所有 CJK 项目 |
+| `wiki` | Wiki 页面内容专项检查 | 所有 wiki |
+| `corpus` | 语料文本专项处理（BIRTH 预处理阶段）| 所有项目 |
 
 ## 动作索引
 
@@ -211,6 +218,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [CHK3-content-boundary-audit](CHK3-content-boundary-audit.md) | 25 | 3 | 内容边界/原创范围审计（书内原文/书外补充/洞察分析三类；句子级颗粒度，段落末尾兜底） | general | [shiji-kb] |
 | [CHK4-exhaustive-coverage-verify](CHK4-exhaustive-coverage-verify.md) | 20 | 4 | 穷举覆盖验证（枚举语料中所有实例，逐一核对 wiki 页面） | general | [shiji-kb] |
 | [CHK10-content-truthfulness-sampling](CHK10-content-truthfulness-sampling.md) | 15 | 1 | 内容真实性随机抽样核验（加权采样 + LLM 初判 + 人工复审；4类标签；hallucination 率统计） | general | [aima] |
+| [CHK14-zero-pn-detect](CHK14-zero-pn-detect.md) | 10 | 0 | 零 PN 引注页面扫描（非章节/非前置/非列表类页面中，检出无任何 PN 引注的页面，按类型分组输出处理建议） | wiki | [investor] |
 
 **② 合规与发布门控**
 
@@ -341,6 +349,7 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FLD6-character-relation-standardize](FLD6-character-relation-standardize.md) | 30 | 1 | 人物关系字段标准化（father/spouse/employer wikilink） | literary-fiction | [three-body] |
 | [FLD7-domain-field-backfill](FLD7-domain-field-backfill.md) | 30 | 2 | 领域语义字段批量回填（cat/event_type/dynasty 关键词推断） | general | [shiji-kb] |
 | [FLD8-office-table-name-audit](FLD8-office-table-name-audit.md) | 40 | 1 | 官职历任表人名六维度周期审计 | classical-chinese | [shiji-kb] |
+| [FLD9-query-field-normalize](FLD9-query-field-normalize.md) | 25 | 0 | QRY2 前置字段批量归一化（覆盖率 ≥ 30% 门控，避免 query 块渲染空表格；通用版 FLD7） | general | [] |
 
 ### HKP · 内务运维
 
@@ -519,6 +528,9 @@ LNT 对 wiki 页面和语料做格式合规性检查，按检查对象分三类�
 | [LNT11-footnote-completeness](LNT11-footnote-completeness.md) | 10 | 5 | 脚注完整性验证（TXT 路径脚注标记总数 vs MD 脚注定义数对比） | general | [aima] |
 | [LNT12-non-latin-ocr](LNT12-non-latin-ocr.md) | 15 | 4 | 非拉丁字符 OCR 核验（CJK/数学/特殊符号误识别检测） | general | [aima] |
 | [LNT14-empty-wikilink-lint](LNT14-empty-wikilink-lint.md) | 4 | 1 | 空 wikilink 检查与修复（`[[]]` 空链及 `[[]][[词条]]` 粘连两类；支持分桶目录） | general | [memex] |
+| [LNT15-block-format-lint](LNT15-block-format-lint.md) | 5 | 2 | `:::` 区块格式统一 lint（检查并自动修复区块周围空行和空格规范问题） | general | [ggs] |
+| [LNT16-bucket-structure-lint](LNT16-bucket-structure-lint.md) | 10 | 0 | pages/history 分桶结构检查与修复（检出根目录直放文件，用 page_bucket() 移入正确分桶并重建 registry；BIRTH/GROW 每 Phase 开始时执行） | general | [] |
+| [LNT17-alias-conflict-lint](LNT17-alias-conflict-lint.md) | 5 | 1 | alias 冲突检测与修复（扫描所有页面 frontmatter alias 冲突，支持 auto-fix 和人工决策） | general | [] |
 
 **③ 古籍与标注符号**（classical-chinese 专项）
 
@@ -642,6 +654,7 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [PRE9-corpus-ocr-qa](PRE9-corpus-ocr-qa.md) | 40 | 6 | 语料 OCR 质量保证 | general | [shiji-kb] |
 | [PRE21-corpus-final-format-qa](PRE21-corpus-final-format-qa.md) | 5 | 2 | 语料终稿 9 维格式质检（标题空格/编码/括号配对/中英边界/断行/数字/工具残留/序号跳跃/标题层级；只报告，人工修正） | all-wikis | [ggs] |
 | [PRE22-corpus-pre-lint](PRE22-corpus-pre-lint.md) | 5 | 4 | 语料预处理前 7 维格式扫描（编码/空行/断行/括号/标记/工具残留/图片） | general | [aima] |
+| [PRE9M-multi-file-format-qa](PRE9M-multi-file-format-qa.md) | 40 | 1 | 多文件语料集合格式一致性扫描（命名/层级/编码/分段/双语对齐一致性检查） | corpus | [] |
 
 **② 结构化标注**
 
@@ -690,6 +703,8 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | 文件 | WU | 引用数 | 说明 | scope | sources |
 |------|-----|--------|-------|-------|---------|
 | [QRY1-group-by-query-refactor](QRY1-group-by-query-refactor.md) | 20 | 0 | 统计页 group_by query 改造（静态列表→动态 ::: query） | general | [shiji-kb] |
+| [QRY2-query-page-create](QRY2-query-page-create.md) | 30 | 1 | 新建 Query 聚合页（type=list，::: query 块为主体；需先执行 FLD9 检查字段覆盖率，建后执行 QRY3 检查） | general | [] |
+| [QRY3-query-block-lint](QRY3-query-block-lint.md) | 15 | 0 | query 块完整性与语法检查（Q1 缺空格/Q2 未关闭/Q3 未知字段/Q4 空结果预测/Q5 非法 display/Q6 字段列表/Q7 YAML 错误/Q8 NOT NULL 格式） | general | [] |
 
 ### QUO · 引文标注
 
@@ -891,7 +906,13 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 | [STC7-domain-glossary](STC7-domain-glossary.md) | 40 | 0 | 领域词表构建——19类专项词表提取 | classical-chinese | [shiji-kb] |
 | [STC8-anaphora-resolve](STC8-anaphora-resolve.md) | 50 | 0 | 指代消解——人称代词/身份指代链 | classical-chinese | [shiji-kb] |
 
-每个动作的 scope 值见上表，值为 general / classical-chinese / literary-fiction / sci-fi / academic-text 之一。
+### THM · 主题配色
+
+| 文件 | WU | 引用数 | 说明 | scope | sources |
+|------|-----|--------|-------|-------|---------|
+| [THM1-apply-theme](THM1-apply-theme.md) | 10 | 0 | 应用 Wiki 主题配色（从 wiki/themes/ 选择并应用配色方案到 docs/wiki/local/local.css） | general | [memex] |
+
+每个动作的 scope 值见上表，值为 general / classical-chinese / literary-fiction / sci-fi / academic-text / memex-admin / all-wikis / cjk-only / wiki / corpus 之一。
 
 > **废弃文件**：`FIX6-fix-emdash.md` 已废弃，功能合并入 `HKP31-fix-dash-density`。
 

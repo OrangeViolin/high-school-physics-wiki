@@ -868,3 +868,25 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - _USAGE.md：新增 IMG12 条目
 
 当前总量：**349 个**基因文件（其中 **346 个**活跃，**3 个**废弃；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。
+
+---
+
+### 2026-05-27 · [memex] 新增 9 个：QRY/LNT/FLD/CHK/THM/PRE 扩充
+
+#### 新增基因（9 个）
+
+- [CHK14-zero-pn-detect.md](CHK14-zero-pn-detect.md)（investor）  （零 PN 引注页面扫描；扫描非章节/非前置/非列表类页面，检出无任何 PN 引注的页面，按类型分组输出并标注处理建议；scope: wiki）
+- [FLD9-query-field-normalize.md](FLD9-query-field-normalize.md)  （QRY2 前置基因；批量检查并回填目标过滤字段，确保字段覆盖率 ≥ 30%，避免 query 块渲染空表格；通用版 FLD7）
+- [LNT15-block-format-lint.md](LNT15-block-format-lint.md)（ggs）  （`:::` 区块格式统一 lint；检查并自动修复区块周围空行和空格规范问题）
+- [LNT16-bucket-structure-lint.md](LNT16-bucket-structure-lint.md)  （pages/history 分桶结构检查与修复；检出直接放在目录根下的 .md 文件，用 page_bucket() 算法移入正确分桶，重建 pages.* registry；BIRTH/GROW 每 Phase 开始时执行一次）
+- [LNT17-alias-conflict-lint.md](LNT17-alias-conflict-lint.md)  （alias 冲突检测与修复；扫描所有页面 frontmatter 中的 alias 冲突，支持 auto-fix 和人工决策）
+- [QRY2-query-page-create.md](QRY2-query-page-create.md)  （新建 Query 聚合页；基于现有词条设计并创建以 `::: query` 块为主体的 type=list 页面；需先执行 FLD9 检查字段覆盖率（≥30%）；建后执行 QRY3 检查）
+- [QRY3-query-block-lint.md](QRY3-query-block-lint.md)  （query 块完整性与语法检查；Q1 缺空格/Q2 未关闭/Q3 未知字段/Q4 空结果预测/Q5 非法 display/Q6 字段列表/Q7 YAML 错误/Q8 NOT NULL 格式，8 类检查；集成 `lint_query_blocks.py`）
+- [THM1-apply-theme.md](THM1-apply-theme.md)（memex）  （Wiki 主题配色应用；从 wiki/themes/ 选择并应用主题配色方案到 docs/wiki/local/local.css；新建 THM 前缀）
+- [PRE9M-multi-file-format-qa.md](PRE9M-multi-file-format-qa.md)  （多文件语料格式一致性扫描；检查多文件语料集合中各文件的命名、层级、编码、分段、双语对齐一致性；scope: corpus）
+
+**同步更新：**
+- _README.md：CHK 文件数 13→14，FLD 文件数 8→9，LNT 文件数 15→18，QRY 文件数 1→3；新增 THM 前缀（1 个文件）；活跃基因 346→355（general 232→239，新增 wiki: 1, corpus: 1），统计日期更新至 2026-05-27
+- _README.md：CHK14/FLD9/LNT15~17/QRY2~3/THM1/PRE9M 动作索引新增行；scope 字段说明表新增 memex-admin/all-wikis/cjk-only/wiki/corpus 行
+
+当前总量：**358 个**基因文件（其中 **355 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。
