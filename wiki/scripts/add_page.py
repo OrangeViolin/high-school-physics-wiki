@@ -49,6 +49,19 @@ def _rebuild_registry() -> None:
         print(f"⚠ pages.json 更新失败: {r.stderr.strip()}", file=sys.stderr)
 
 
+def _pn_validate(content: str, wiki_root: Path, mode: str) -> None:
+    if mode == "off":
+        return
+    sid_dir = wiki_root / "data" / "sentence_index"
+    if not sid_dir.is_dir():
+        print("⚠ data/sentence_index/ 不存在，跳过 PN 校验", file=sys.stderr)
+        return
+    from pn_validator import validate
+    issues = validate(content, sid_dir, mode)
+    if issues:
+        print(f"  → 共 {len(issues)} 个 PN 校验问题（mode={mode}）", file=sys.stderr)
+
+
 def _sanitize_slug(slug: str) -> str:
     """规范化 slug：去除 [[ ]]、空格替换为连字符、转小写。"""
     clean = slug.replace('[[', '').replace(']]', '').strip()
@@ -62,6 +75,8 @@ def main() -> None:
     ap.add_argument("content_file", help="内容文件路径，或 - 表示 stdin")
     ap.add_argument("--summary", default="")
     ap.add_argument("--author", default="butler")
+    ap.add_argument("--pn-validate", choices=["off", "warn", "strict"], default="warn",
+                    help="PN 引用校验模式（默认 warn）")
     args = ap.parse_args()
     args.slug = _sanitize_slug(args.slug)
 
@@ -82,6 +97,9 @@ def main() -> None:
             print(f"✗ 内容文件不存在: {src}", file=sys.stderr)
             sys.exit(1)
         content = src.read_text(encoding="utf-8")
+
+    # PN 引用校验（写入前执行，strict 模式可拒绝写入）
+    _pn_validate(content, WIKI_ROOT, args.pn_validate)
 
     target.write_text(content, encoding="utf-8")
     print(f"✓ 写入 {target}")

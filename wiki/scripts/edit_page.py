@@ -121,6 +121,19 @@ def _rebuild_registry() -> None:
     else:
         print(f"⚠ pages.json 更新失败: {r.stderr.strip()}", file=sys.stderr)
 
+def _pn_validate(content: str, wiki_root: Path, mode: str) -> None:
+    if mode == "off":
+        return
+    sid_dir = wiki_root / "data" / "sentence_index"
+    if not sid_dir.is_dir():
+        print("⚠ data/sentence_index/ 不存在，跳过 PN 校验", file=sys.stderr)
+        return
+    from pn_validator import validate
+    issues = validate(content, sid_dir, mode)
+    if issues:
+        print(f"  → 共 {len(issues)} 个 PN 校验问题（mode={mode}）", file=sys.stderr)
+
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -136,6 +149,8 @@ def main() -> None:
                     help="跳过破折号密度和段落长度检查（合法成对插入语等边缘情况）")
     ap.add_argument("--enrich", action="store_true",
                     help="追加模式：检查旧版 ## 节全部保留，禁止替换已有节")
+    ap.add_argument("--pn-validate", choices=["off", "warn", "strict"], default="warn",
+                    help="PN 引用校验模式（默认 warn）")
     args = ap.parse_args()
     args.slug = args.slug.replace('[[', '').replace(']]', '').strip()
 
@@ -224,7 +239,11 @@ def main() -> None:
         _check_emdash_density(body)
         _check_para_length(body)
 
+    # PN 引用校验（写入前执行，strict 模式可拒绝写入）
+    _pn_validate(new_content, WIKI_ROOT, args.pn_validate)
+
     target.write_text(new_content, encoding="utf-8")
+
     print(f"✓ 更新 {target}")
 
     r = subprocess.run(
