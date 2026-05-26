@@ -21,7 +21,8 @@ Read `BIRTH.md`, check current progress, advance to next incomplete phase.
 **触发条件**：参数为 `phaseN`，N 为整数（如 `phase3`）。
 
 读取 `BIRTH.md` 中 Phase N 的内容，按步骤逐条执行：
-- 若 Phase N 尚未实例化（`> 状态：未开始`），先提示用户运行 `/boot init phaseN` 完成实例化，再继续
+- **门控 1 — 实例化检查**：检查 BIRTH.md 中是否存在 `^## Phase N` 节。若缺失（或仅有 `> 状态：未开始` 占位行），报错中止并提示"请先执行 `/boot init phaseN` 完成实例化"
+- **门控 2 — comply 质检检查**：检查 Phase N 节中是否有 comply pass 记录（`> **comply**: pass`）。若无，报错中止并提示"请先执行 `/comply boot N`，质检通过后在 Phase 节标注 comply: pass 再继续"
 - 若 Phase N 已全部完成（所有 `[ ]` 均为 `[x]`），输出"Phase N 已完成"并停止
 - 否则从第一个未勾选的 `[ ]` 步骤开始执行，完成一项后将对应 `[ ]` 改为 `[x]`，更新 `BIRTH.md`
 - 若遇到需要人工确认的步骤（如首次 git push、部署操作），暂停并等待用户确认后继续

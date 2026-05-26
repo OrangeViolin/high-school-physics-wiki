@@ -208,7 +208,29 @@ ls BIRTH.md docs/wiki/pages.json local/memory/boot_summary.md
 
 ### 第二步：执行对应 Phase
 
-读取 `$MEMEX_ROOT/GROW.spec.md` 对应 Phase 的步骤，逐步执行。
+> 以下门控在确定 Phase N 后、执行任何步骤前逐一检查，任一不通过则中止。
+
+**门控 1 — 实例化检查**：确认 GROW.md 中存在 `^## Phase N` 节。
+```bash
+grep -q "^## Phase ${PHASE}" GROW.md 2>/dev/null && echo "✓ Phase ${PHASE} 已实例化" || {
+  echo "✗ Phase ${PHASE} 尚未在 GROW.md 中实例化。"
+  echo "→ 请先执行 /grow init phase${PHASE} 完成实例化"
+  exit 1
+}
+```
+
+**门控 2 — comply 质检检查**：确认 Phase N 节中标注了 `> **comply**: pass`。
+```bash
+grep -A 50 "^## Phase ${PHASE}" GROW.md 2>/dev/null \
+  | grep -q "> \*\*comply\*\*: pass" \
+  && echo "✓ Phase ${PHASE} comply 质检已通过" || {
+    echo "✗ Phase ${PHASE} 尚未通过 comply 质检。"
+    echo "→ 请先执行 /comply grow ${PHASE}，质检通过后在 Phase 节标注 comply: pass 再继续"
+    exit 1
+  }
+```
+
+两门控通过后，读取 `$MEMEX_ROOT/GROW.spec.md` 对应 Phase 的步骤，逐步执行。
 执行完每个小节（0-A / 0-B / ...）后，在 `GROW.md` 中将对应条目标记为 `[x]`。
 
 ### 第三步：写入基线快照（Phase 0 专属）
