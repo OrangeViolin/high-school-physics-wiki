@@ -62,11 +62,14 @@
   - **禁止包含**（以下路径不得出现在 .gitignore 中）：
     `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`corpus/`、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIRTH.md`
   - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
-- [ ] 创建 `LAW.md`（创建时在"页面类型"节加入语料页类型模板：
-  > ```
-  > | `chapter` | 原文章节页（从语料切分）| 第三章、BH-1977 |
-  > ```
-  > 详见 Phase 4-A 注释：所有从语料切分的页面均使用 `type: chapter`；禁止使用 `document` 等不兼容类型。）
+- [ ] 从 `$MEMEX_ROOT/LAW.spec.md` 复制创建 `LAW.md`：
+  - 填写 `{{占位符}}`：项目基本参数、语料声明、PN 映射规则、页面类型等核心节
+  - 删除不适用的可选节（Frontmatter 规范、Wikilink 规范、日志格式、标签约定等）
+  - 在"页面类型"节确保包含语料页类型模板行：
+    ```
+    | `chapter` | 原文章节页（从语料切分）| 第三章、BH-1977 |
+    ```
+  - 详见 `LAW.spec.md` 中各节的 HTML 注释指引
 - [ ] 目录结构（corpus/ docs/ ref/ logs/ data/ local/ 等）
 - [ ] docs submodule 初始化
 - [ ] 创建 `local/gene/_context.md`（butler 读取的 wiki 专属执行上下文）：
