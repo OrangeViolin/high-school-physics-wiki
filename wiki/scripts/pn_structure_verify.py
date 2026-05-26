@@ -19,10 +19,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from page_utils import iter_pages, get_pn_scheme
-from pn_patterns import CH, VOL, PP, SS
+from pn_patterns import VOL, PP
 
-# First segment: volume or chapter
-_FIRST = rf'(?:{VOL}|{CH})'
+# First segment (VOL = [A-Z0-9]{3})
+_FIRST = VOL
 
 # ── Regex patterns ──────────────────────────────────────────────────────────
 
@@ -77,8 +77,8 @@ RE_C3_CLOSE_PN = re.compile(r'^:::\s+\[(' + _FIRST + r')-(' + PP + r')\]')
 RE_C4_BQ_PN = re.compile(r'^>\s*\[(' + _FIRST + r')-(' + PP + r')\]')
 
 # Valid PN anchor at line start — [NNN-PPP] or [NNN-PPP-SSS] or [VVV-NNN-PPP]
-# group(1)=FIRST, group(2)=PP, group(3)=SS (or None), group(4)=body
-_RE_PN_ANCHOR = re.compile(r'^\[(' + _FIRST + r')-(' + PP + r')(?:-(' + SS + r'))?\]\s*(.*)')
+# group(1)=first, group(2)=second, group(3)=third (or None), group(4)=body
+_RE_PN_ANCHOR = re.compile(r'^\[(' + _FIRST + r')-(' + PP + r')(?:-(' + PP + r'))?\]\s*(.*)')
 # Valid block pn= attribute — 2 groups: FIRST, PP
 _RE_BLOCK_PN = re.compile(r'\bpn=(' + _FIRST + r')-(' + PP + r')\b')
 
@@ -230,7 +230,7 @@ def scan_file(path: Path, fix: bool = False, scheme: str = 'standard') -> list[I
             if m:
                 if fix:
                     modified[i] = re.sub(
-                        r'^(\[' + CH + r'-' + PP + r'\])\s{2,}', r'\1 ', line
+                        r'^(\[' + _FIRST + r'-' + PP + r'\])\s{2,}', r'\1 ', line
                     )
                     issues.append(Issue("A7", path.name, lineno,
                                         "PN 后有多余空格", True, "已压缩"))
@@ -278,7 +278,7 @@ def scan_file(path: Path, fix: bool = False, scheme: str = 'standard') -> list[I
             if m:
                 if fix:
                     modified[i] = re.sub(
-                        r'\s*\[(' + CH + r')-(' + PP + r')\]', '', line
+                        r'\s*\[(' + _FIRST + r')-(' + PP + r')\]', '', line
                     )
                     issues.append(Issue("C1", path.name, lineno,
                                         "标题行含 PN 锚点", True, "已去除"))
@@ -296,7 +296,7 @@ def scan_file(path: Path, fix: bool = False, scheme: str = 'standard') -> list[I
             if m:
                 if fix:
                     modified[i] = re.sub(
-                        r'\s*\[(' + CH + r')-(' + PP + r')\]', '', line
+                        r'\s*\[(' + _FIRST + r')-(' + PP + r')\]', '', line
                     )
                     issues.append(Issue("C3", path.name, lineno,
                                         "::: 闭合行含 PN 锚点", True, "已去除"))
@@ -358,7 +358,7 @@ def scan_file(path: Path, fix: bool = False, scheme: str = 'standard') -> list[I
         # D2: only parent PNs (2 parts); sub-segments are checked by A1
         for pn in pn_order:
             if pn.count('-') == 1:  # parent PN only
-                if not re.match(r'^(?:\d{3,4}|P\d{2})-001$', pn):
+                if not re.match(rf'^{_FIRST}-001$', pn):
                     issues.append(Issue("D2", path.name, 0,
                                         f"起始 PN 非 xxx-001: {pn}"))
                 break

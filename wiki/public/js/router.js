@@ -40,7 +40,7 @@ async function _route(core, signal) {
   const pnIdx = rawHash.indexOf('?pn=');
   if (pnIdx > 0) {
     const pnVal = rawHash.slice(pnIdx + 4);
-    if (/^(?:\d{3,4}|P\d{2})-\d{3,4}(?:-\d{3})?$/.test(pnVal)) {
+    if (/^[A-Z0-9]{3}-\d{3,4}(?:-\d{3,4})?$/.test(pnVal)) {
       pendingPN = 'pn-' + pnVal;
       cleanHash = rawHash.slice(0, pnIdx);
     }

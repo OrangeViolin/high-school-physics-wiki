@@ -1,14 +1,15 @@
 """
 pn_patterns.py — Central PN (paragraph number) regex definitions.
 
-PN format:
+PN format rules (3 rules):
+  1. PN has 2 or 3 segments:  NNN-PPP  or  VVV-NNN-PPP
+  2. First segment: exactly 3 uppercase letters/digits (e.g. GEN, 2CO, 001, P01)
+  3. Second and third segments: 3–4 digits each (e.g. 001, 1234)
+
+Bracket style:
   Citation (wiki pages):    （NNN-PPP）   full-width parens
   Anchor   (chapter pages): [NNN-PPP]    square brackets
   Image block:              ::: image pn=NNN-PPP
-
-Chapter part (NNN / NNNN): 3 or 4 digits, or P-prefix (P01, P02 …)
-Volume prefix (VVV):       1-4 letter-start (e.g. GEN, BH), 2-4 digit-start (e.g. 2CO), or 1-2 digit-only (e.g. "3")
-Paragraph part (PPP / PPPP): 3 or 4 digits
 
 All scripts that need PN regexes should import from here instead of
 defining their own patterns.
@@ -22,42 +23,35 @@ from pathlib import Path
 
 # ── Base fragments (strings, compose into larger patterns) ────────────────
 
-# Chapter part: 3–4 digits, or P-prefix
-CH = r'(?:\d{3,4}|P\d{2})'
-# Volume prefix: letter-start 1-4 (e.g. GEN, BH), digit-start with letter 2-4 (e.g. 2CO, 1SA),
-# or digit-only 1-2 (e.g. "3" for three-body). Order: letter-start first to avoid ambiguity.
-VOL = r'(?:[A-Z][A-Z0-9]{0,3}|[1-9][A-Z][A-Z0-9]{0,2}|[1-9]\d?)'
-# First segment: volume or chapter (order matters — VOL first to avoid [A-Z] prefix ambiguity)
-FIRST = rf'(?:{VOL}|{CH})'
-# Paragraph part: 3–4 digits
+# First segment: exactly 3 uppercase letters/digits (e.g. GEN, 2CO, 001, P01)
+VOL = r'[A-Z0-9]{3}'
+# Second/third segment: 3–4 digits
 PP = r'\d{3,4}'
-# Sub-segment part: 3 digits (optional, used by NNN-PPP-SSS)
-SS = r'\d{3}'
 
 # ── Primary patterns ──────────────────────────────────────────────────────
 
-# [NNN-PPP] or [NNN-PPP-SSS] or [VVV-NNN-PPP] — anchor at start of chapter-page line
-# group(1)=FIRST (CH or VOL), group(2)=PP, group(3)=SS (or None), group(4)=rest of line
-# Callers must check wiki PN_SCHEME to disambiguate 3-segment PN: standard=NNN-PPP-SSS, volume=VVV-NNN-PPP
-PN_ANCHOR_RE = re.compile(rf'^\[({FIRST})-({PP})(?:-({SS}))?\]\s*(.*)')
+# [NNN-PPP] or [VVV-NNN-PPP] — anchor at start of chapter-page line
+# group(1)=first (3-char), group(2)=second (3-4 digit), group(3)=third (or None), group(4)=rest
+# Callers must check wiki PN_SCHEME to disambiguate 3-segment PN semantics.
+PN_ANCHOR_RE = re.compile(rf'^\[({VOL})-({PP})(?:-({PP}))?\]\s*(.*)')
 
 # ::: image pn=NNN-PPP or pn=VVV-NNN-PPP — image block in chapter pages
-IMAGE_PN_RE = re.compile(rf'^:::\s+image\s+pn=({FIRST})-({PP})')
+IMAGE_PN_RE = re.compile(rf'^:::\s+image\s+pn=({VOL})-({PP})')
 
-# （NNN-PPP） or （NNN-PPP-SSS） or （VVV-NNN-PPP） — inline citation in wiki pages (with capture groups)
-# group(1)=FIRST, group(2)=PP, group(3)=SS (or None)
-PN_CITE_RE = re.compile(rf'（({FIRST})-({PP})(?:-({SS}))?）')
+# （NNN-PPP） or （VVV-NNN-PPP） — inline citation in wiki pages (with capture groups)
+# group(1)=first, group(2)=second, group(3)=third (or None)
+PN_CITE_RE = re.compile(rf'（({VOL})-({PP})(?:-({PP}))?）')
 
-# （NNN-PPP） or （NNN-PPP-SSS） or （VVV-NNN-PPP） — full-width bracket variant
-RE_PN_FULL = re.compile(rf'（{FIRST}-{PP}(?:-{SS})?）')
+# （NNN-PPP） or （VVV-NNN-PPP） — full-width bracket variant
+RE_PN_FULL = re.compile(rf'（{VOL}-{PP}(?:-{PP})?）')
 
 # [^NNN-PPP] or [^NNN-PPP-SSS] — caret (footnote-style) citation (malformed)
 # Matches Markdown footnote syntax wrongly used as PN citation.
-# group(1)=FIRST, group(2)=PP, group(3)=SS (or None)
-PN_CARET_CITE_RE = re.compile(rf'\[\^({FIRST})-({PP})(?:-({SS}))?\]')
+# group(1)=first, group(2)=second, group(3)=third (or None)
+PN_CARET_CITE_RE = re.compile(rf'\[\^({VOL})-({PP})(?:-({PP}))?\]')
 
-# (NNN-PPP) or (NNN-PPP-SSS) or (VVV-NNN-PPP) — half-width bracket variant (English wikis)
-RE_PN_HALF = re.compile(rf'\({FIRST}-{PP}(?:-{SS})?\)')
+# (NNN-PPP) or (VVV-NNN-PPP) — half-width bracket variant (English wikis)
+RE_PN_HALF = re.compile(rf'\({VOL}-{PP}(?:-{PP})?\)')
 
 def _detect_pn_lang() -> str:
     """Read WIKI_LANG from local/config.md (cwd = wiki root)."""
@@ -74,41 +68,38 @@ def _detect_pn_lang() -> str:
 # Language-aware alias used by build_registry, compute_quality, etc.
 RE_PN = RE_PN_HALF if _detect_pn_lang() == 'en' else RE_PN_FULL
 
-# ^[A-Z0-9]{1,4}-\d{3,4}(-\d{3})?$  — bare PN (with optional sub-segment) as the entire string
-RE_BARE_PN = re.compile(rf'^[A-Z0-9]{{1,4}}-\d{{3,4}}(?:-\d{{3}})?$')
+# ^[A-Z0-9]{3}-\d{3,4}(-\d{3,4})?$  — bare PN (with optional third segment)
+RE_BARE_PN = re.compile(rf'^[A-Z0-9]{{3}}-\d{{3,4}}(?:-\d{{3,4}})?$')
 
 # ── Lint patterns ─────────────────────────────────────────────────────────
 # These detect formatting violations.  Each one matches only the bad form
 # so that valid PN citations are not flagged.
-#
-# Note: lint patterns use (?:{VOL}|{CH_FIRST}) for the first PN segment,
-# where VOL is [A-Z][A-Z0-9]{{0,3}} and CH_FIRST is \d{{3,4}} (the
-# minimum valid digit chapter length).  This avoids false-positives when
-# checking VOL-prefixed wiki pages.
 
-# Fragment used in lint patterns: volume or minimum digit chapter (3 digits)
-_LINT_CH = r'(?:[A-Z][A-Z0-9]{0,3}|[1-9][A-Z][A-Z0-9]{0,2}|[1-9]\d?|\d{3,4})'
+# Fragment used in lint patterns: first segment (exactly 3 uppercase letters/digits)
+_LINT_CH = r'[A-Z0-9]{3}'
+# Full PN in lint context (2 or 3 segments)
+_LINT_PN = rf'{_LINT_CH}-\d{{3,4}}(?:-\d{{3,4}})?'
 
 # A: multiple PNs in one full-width paren pair, comma-separated
 #    （001-038，003-001） → （001-038）（003-001）
+#    也匹配三个以上： （008-040，008-051，008-052，008-053）
 RE_COMMA_IN_PAREN = re.compile(
-    rf'（({_LINT_CH}-\d{{3,4}})[\s]*[，,][\s]*({_LINT_CH}-\d{{3,4}})）'
+    rf'（({_LINT_PN})[\s]*[，,][\s]*({_LINT_PN})(?:[\s]*[，,][\s]*{_LINT_PN})*）'
 )
 # A cleanup: stray space inside parens after A-fix
-RE_SPACE_AFTER_PAREN = re.compile(rf'（\s+({_LINT_CH}-\d{{3,4}})）')
+RE_SPACE_AFTER_PAREN = re.compile(rf'（\s+({_LINT_PN})）')
 RE_PAREN_SPACE = re.compile(
-    rf'（{_LINT_CH}-\d{{3,4}}）\s*（\s+({_LINT_CH}-\d{{3,4}})）'
+    rf'（{_LINT_PN}）\s*（\s+({_LINT_PN})）'
 )
 
 # D: range word "至" inside parens — must be outside
-RE_RANGE_IN_PAREN = re.compile(rf'（{_LINT_CH}-\d{{3,4}}至{_LINT_CH}-\d{{3,4}}）')
+RE_RANGE_IN_PAREN = re.compile(rf'（{_LINT_PN}至{_LINT_PN}）')
 
-# E: half-width parens  (NNN-PPP)
-RE_HALFWIDTH_PAREN = re.compile(rf'\({_LINT_CH}-\d{{3,4}}\)')
+# E: half-width parens  (NNN-PPP) or (VVV-NNN-PPP)  — CJK only
+# In English wikis half-width （） is the correct form; lint skips via is_cjk.
+RE_HALFWIDTH_PAREN = re.compile(rf'\({_LINT_PN}\)')
 
 # F1: chapter part too short (< 3 digits) — only for fully numeric chapters
-#     NOTE: wiki with PN_SCHEME=volume may have valid 1-digit VOL like "3";
-#           the linter should be called with --scheme flag to avoid false positives.
 RE_SHORT_CHAPTER = re.compile(r'（(\d{1,2}-\d{3,4})）')
 # F2: paragraph part too short (< 3 digits)
 RE_SHORT_PARAGRAPH = re.compile(r'（\d{3,4}-\d{1,2}）')
@@ -116,26 +107,27 @@ RE_SHORT_PARAGRAPH = re.compile(r'（\d{3,4}-\d{1,2}）')
 RE_LONG_PARAGRAPH = re.compile(r'（\d{3,4}-\d{5,}）')
 
 # H: bare PN in a table cell  | 001-054 |
-RE_TABLE_BARE_PN = re.compile(rf'\|\s*{_LINT_CH}-\d{{3,4}}\s*\|')
+RE_TABLE_BARE_PN = re.compile(rf'\|\s*{_LINT_PN}\s*\|')
 
 # I: PN inside frontmatter description field
 RE_FM_DESCRIPTION_PN = re.compile(
-    rf'^description:\s*.*（{_LINT_CH}-\d{{3,4}}）', re.MULTILINE
+    rf'^description:\s*.*（{_LINT_PN}）', re.MULTILINE
 )
 
 # J: bare PN as standalone line (no surrounding parens)
-RE_BARE_PN_LINE = re.compile(rf'^{_LINT_CH}-\d{{3,4}}\s*$', re.MULTILINE)
+RE_BARE_PN_LINE = re.compile(rf'^{_LINT_PN}\s*$', re.MULTILINE)
 
-# K: square-bracket PN in a non-chapter page  [NNN-PPP]
-RE_SQUARE_BRACKET_PN = re.compile(rf'(?<!\[)\[({_LINT_CH}-\d{{3,4}})\](?!\])')
+# K: square-bracket PN in a non-chapter page  [NNN-PPP] or [VVV-NNN-PPP]
+RE_SQUARE_BRACKET_PN = re.compile(rf'(?<!\[)\[({_LINT_PN})\](?!\])')
 
 # Blockquote line that is purely one or more PN citations
-RE_BQ_PN_LINE = re.compile(rf'^>\s*(?:（{_LINT_CH}-\d{{3,4}}）\s*)+$')
+RE_BQ_PN_LINE = re.compile(rf'^>\s*(?:（{_LINT_PN}）\s*)+$')
 # Same but outside a blockquote
-RE_STANDALONE_PN = re.compile(rf'^(?:（{_LINT_CH}-\d{{3,4}}）\s*)+$')
+RE_STANDALONE_PN = re.compile(rf'^(?:（{_LINT_PN}）\s*)+$')
 
 # G: slash or 顿号 merged PNs inside parens — （001-038/002-001） or （001-038、002-001）
 #    Also catches partial merge: （001-038/002） or （001-038、002）
+#    + 重复匹配： （016-060/073/087）三重斜线
 RE_SLASH_IN_PAREN = re.compile(
-    rf'（{_LINT_CH}-\d{{3,4}}(?:[/、]{_LINT_CH}-\d{{3,4}}|[/、]{_LINT_CH})）'
+    rf'（{_LINT_PN}(?:[/、]{_LINT_PN}|[/、]{_LINT_CH})+）'
 )

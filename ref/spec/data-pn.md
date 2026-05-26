@@ -4,22 +4,58 @@
 
 PN（Paragraph Number，段落编号）是 Memex Wiki 每个文本段落和图片块的唯一定位符。
 
-**基本格式**：`NNN-PPP`
-- NNN 为章节编号，零填充 3 位
-- PPP 为段落序号，从 001 起步，通常 3 位；段落数超过 999 时自动扩展为 4 位（如 `033-1000`，插件正则支持 `\d{3,4}`）
+### PN 三条规则
+
+```
+1. PN 有 2 段或 3 段：  NNN-PPP 或 VVV-NNN-PPP
+2. 第一段：3 位大写字母或数字（GEN、2CO、001、P01）
+3. 第二、三段：3–4 位数字（001、1234）
+```
+
+正则统一为 `[A-Z0-9]{3}-\d{3,4}(?:-\d{3,4})?`。
+
+### 2 段 PN：NNN-PPP
+
+- `NNN` = 章节标识，**恰好 3 位**大写字母或数字，零填充（`001`–`999`、`P01`–`P99`）
+- `PPP` = 段落序号，从 `001` 起步，3–4 位数字；段落数超过 999 时扩展为 4 位（如 `033-1000`）
 - 序章使用 P 前缀：`P01`、`P02`……
 
-**卷号扩展**：`VVV-NNN-PPP`
-- 用于多卷 wiki（buffett、three-body 等）
-- VVV = 卷号，1–4 位大写字母或数字（首字符须为字母），或 1–2 位纯数字
-  正则: `(?:[A-Z][A-Z0-9]{0,3}|[1-9]\d?)`
-- 三段 PN `A-B-C` 的语义由 wiki 的 `PN_SCHEME` 配置决定：
-  - `standard`（默认）: `NNN-PPP-SSS`（章-段-子段）
-  - `volume`: `VVV-NNN-PPP`（卷-章-段）
+### 3 段 PN：VVV-NNN-PPP
 
-**子段扩展**：`NNN-PPP-SSS`
-- SSS 为子段序号，零填充 3 位
-- 仅在语义上子段落属于同一父主题时使用
+- `VVV` = 卷号前缀，**恰好 3 位**大写字母或数字（`GEN`、`2CO`、`1SA`）
+- `NNN` = 章号，3–4 位数字（`001`、`1234`）
+- `PPP` = 段落序号，3–4 位数字（`001`、`1000`）
+- 用于多卷 wiki（buffett、three-body 等）
+- 三段 PN 的语义由 wiki `PN_SCHEME` 配置决定：
+  - `standard`（默认）：`NNN-PPP-SSS`（章-段-子段）
+  - `volume`：`VVV-NNN-PPP`（卷-章-段）
+
+### 代码位置注册表
+
+修改 PN 格式时需同步更新以下所有位置：
+
+| 位置 | 文件 | 关键定义 |
+|------|------|---------|
+| 后端正则定义 | `wiki/scripts/pn_patterns.py` | `VOL`、`PP`、`PN_ANCHOR_RE`、`PN_CITE_RE`、`RE_PN_*` |
+| 后端结构校验 | `wiki/scripts/pn_structure_verify.py` | `_FIRST`、`_RE_PN_ANCHOR`、`RE_A*` 等 |
+| 后端 PN 格式 lint | `wiki/scripts/butler/pn_format_lint.py` | 导入 `pn_patterns` 的所有 lint 模式 |
+| 后端裸 PN 修复 | `wiki/scripts/fix_bad_pn.py` | 导入 `RE_BARE_PN` |
+| 后端构建注册表 | `wiki/scripts/build_registry.py` | 使用 `RE_PN` 计数 |
+| 后端覆盖率统计 | `wiki/scripts/coverage_stats.py` | 使用 `RE_PN` |
+| 后端质量评分 | `wiki/scripts/compute_quality.py` | 使用 `RE_PN` |
+| 后端 PN 源索引 | `wiki/scripts/build_pn_source.py` | 使用 `PN_CITE_RE` |
+| 前端 PN 渲染 | `wiki/public/plugins/pn-citation/index.js` | `_FIRST`、`_CH_ID`、`RE_PN_TAG`、`RE_CITATION_PLAIN` |
+| 前端路由 | `wiki/public/js/router.js` | `?pn=` 参数校验 |
+| 前端路由测试 | `wiki/public/js/test/router.test.js` | `?pn=` 解析用例 |
+| 回归测试 | `wiki/tests/test_pn_patterns.py` | 110 个正向/反向测试用例 |
+
+更新步骤：
+1. 修改 `pn_patterns.py` 中的 `VOL`、`PP` 片段
+2. 同步更新 `pn-citation/index.js` 中的 `_FIRST`、`_CH_ID`
+3. 同步更新 `router.js` 中的 `?pn=` 参数校验
+4. 同步更新 `pn_structure_verify.py` 中的 `_FIRST`、`_RE_PN_ANCHOR`
+5. 运行 `test_pn_patterns.py` 回归测试验证
+6. 如果新增/修改 lint 模式，同步更新 `pn_format_lint.py`
 
 统一使用 hyphen 分隔。
 
@@ -254,6 +290,27 @@ new = '[NNN-PPP]上段末尾——下段开头'
 | 英文单词粘连 | `andIts`（断行合并后） | `and Its` |
 
 检查方法：通读英文段落和引注，关注撇号位置、引注括号内空格、以及断行合并边界处的英文单词完整性。
+
+### 7.6 PN 格式错误模式（lint 可检测）
+
+以下错误模式来自各 wiki 实际 Lint 扫描数据。对应的正则检测模式定义在 `wiki/scripts/butler/pn_format_lint.py` 中（基于 `pn_patterns.py` 的 `_LINT_PN` 片段）。
+
+| 编号 | 错误模式 | 说明 | 扫描统计 | 修复目标 | lint 模式 |
+|------|---------|------|---------|---------|----------|
+| A | `（001-038，003-001）` 括号内逗号合并 | 多个 PN 被放入同一对括号中，用逗号/顿号分隔 | ai-history: 211+ 处 | 拆分为独立括号：`（001-038）（003-001）` | `RE_COMMA_IN_PAREN` |
+| G | `（001-038/002-001）` 括号内斜线合并 | 多个 PN 共用同一对括号，用斜线连接；含三重如 `（016-060/073/087）` | tongjian: 60+ 处 | 拆分为独立括号 | `RE_SLASH_IN_PAREN` |
+| D | `（001-038至002-001）` 括号内含"至" | 范围词"至"被框在括号内 | 偶发 | 将"至"移至括号外 | `RE_RANGE_IN_PAREN` |
+| E | `(001-038)` 半角括号 | **CJK 专用**：在中文 wiki 中使用了英文半角 `()` 而非中文全角 `（）`。英文 wiki 中半角是正确格式，lint 自动跳过 | ai-history: 多处 | 替换为全角括号 | `RE_HALFWIDTH_PAREN` |
+| F1 | `（25-220）` 章节部分不足 3 位 | 章节编号未零填充（应为 3 位） | tongjian, shiji-kb | 零填充：`025-220` | `RE_SHORT_CHAPTER` |
+| F2 | `（001-23）` 段落部分不足 3 位 | 段落编号未零填充（应 3-4 位） | shiji-kb | 零填充：`001-023` | `RE_SHORT_PARAGRAPH` |
+| F3 | `（001-12345）` 段落部分超 4 位 | 段落编号超过 4 位 | 偶发 | 检查是否误拼接 | `RE_LONG_PARAGRAPH` |
+| H | `\| 001-032 \|` 表格单元格裸 PN | PN 直接出现在表格单元格中，无括号包裹 | ai-history | 确认是否需要括号包裹 | `RE_TABLE_BARE_PN` |
+| I | `description: 详见（005-002）` frontmatter 含 PN | 文档 frontmatter 的 description 字段包含 PN 引用 | ai-history | 将 PN 引用移至正文 | `RE_FM_DESCRIPTION_PN` |
+| J | `003-042` 裸 PN 独立成行 | 整行仅一个 PN 无括号包裹 | 偶发 | 补全括号或检查是否误删 | `RE_BARE_PN_LINE` |
+| K | `[003-042]` 非章节页使用方括号 PN | 在非章节页面用 `[NNN-PPP]` 代替 `（NNN-PPP）` | ggs | 替换为全角括号引用 | `RE_SQUARE_BRACKET_PN` |
+| C | `> （006-001）` 引用块 PN 与引文同行 | 引用块末尾的 PN 引用（应与引文同行则正常，单独占行才异常） | ai-history: 2585 处 | 同行属正常，仅检测纯 PN 行 | `RE_BQ_PN_LINE` |
+
+> 各 wiki 的完整 Lint 报告存放在 `logs/butler/pn-lint/` 目录中。
 
 ### 7.2 公式 OCR 错误
 

@@ -1146,6 +1146,8 @@ pn-citation 插件正则只接受两种 NNN：
 ```
 
 - [ ] 确认 `LAW.md` 中 NNN 方案与插件格式一致（无 `PRE`/`APP`/`REF`/`IDX` 等非法格式）
+- [ ] 在 `LAW.md` 中引用 `ref/spec/data-pn.md` 作为 PN 格式规范来源
+- [ ] 在 `LAW.md` 中记录本 wiki 的 PN 特殊规范：段数（2 段 NNN-PPP 或 3 段 VVV-NNN-PPP）、各段位数与字符约束、`PN_SCHEME` 取值（standard/volume）、wiki 专属豁免规则（如脚注处理）
 - [ ] 创建 `ref/chapter-order.md`，完整列出所有页面及其 NNN
 - [ ] **将完整表格打印到屏幕**，让用户逐行核对原书目录次序
 - [ ] **等待用户明确确认**次序表与原书一致后，方可进入 5-B
