@@ -39,6 +39,26 @@ born: 2026-05-15---
 
 ---
 
+### 1.5 宪法修改强制审批
+
+在开始实施前，调用审批脚本检查 RFC 是否涉及 CONSTITUTION.md 修改：
+
+```bash
+python3 wiki/scripts/rfc_constitution_check.py <rfc-file>
+```
+
+若脚本退出码不为 0（涉及宪法修改且未经人工批准），**中止实施**，输出以下信息并要求用户确认：
+
+```
+⛔ 本 RFC 涉及 CONSTITUTION.md 修改，需人工批准后方可实施。
+请用户确认后，将 RFC 文件 frontmatter 中的 status 改为 pending-approval，
+然后重新执行 ADM2。
+```
+
+在此之前，ADM2 不得实施任何变更。
+
+---
+
 ### 2. 规范检查与安全检查
 
 对 RFC 提案逐项做规范合规和安全审查，**ADM2 不盲从 RFC 提案，发现违规方向时在实施中纠正**。

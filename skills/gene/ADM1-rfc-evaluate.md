@@ -59,6 +59,7 @@ gh issue view <N> --repo baojie/memex
 | **命名规范** | 文件名/变量名/字段名违反约定 | S 酌情扣分 |
 | **与现有体系重复** | 提案内容已有现成基因/脚本覆盖 | S 扣至多 1 分（方案重复造轮） |
 | **宪法合规** | 违反 CONSTITUTION.md 核心原则 | 直接 defer/reject |
+| **宪法修改** | 提案涉及修改 CONSTITUTION.md 本身 | 不得自主 accept，标记"需人工批准" |
 
 #### 安全预检
 
@@ -73,6 +74,7 @@ gh issue view <N> --repo baojie/memex
 - **轻微违规**（仅 S 或 X 扣 1 分）：在评分中体现，评审评论中备注"ADM2 实施时需注意修正"
 - **中等违规**（S 和 X 各扣 1 分，总分降至 5-7）：标记为 accept-modified，要求调整方向
 - **严重问题**（违反宪法、硬编码密钥等）：直接 defer 或 reject，issue 评论说明原因
+- **宪法修改**（提案涉及 CONSTITUTION.md 本身）：无论总分多少，不得由 ADM1 自主 accept。标记为 **accept-pending-approval**，在评审评论末尾显式注明 `⛔ 需人工批准：本提案涉及宪法修改，ADM2 不得自行实施，须等待用户确认后方可执行`。issue 保持 open，不关闭，不流转至 ADM2。
 
 ---
 
@@ -98,6 +100,7 @@ gh issue view <N> --repo baojie/memex
 | 5–7  | **accept-modified**（说明调整方向）|
 | 3–4  | **defer**（说明触发条件）|
 | 0–2  | **reject**（说明原因）|
+| — | **accept-pending-approval**（涉及宪法修改时使用，不受总分限制）|
 
 ---
 
@@ -125,10 +128,12 @@ X 变更风险:     N/2  <理由>
 ### 5. 更新 RFC 文件 Status
 
 - `accept` / `accept-modified` → `accepted`
+- `accept-pending-approval` → `pending-approval`（保持 open，不流转）
 - `defer` → `deferred`
 - `reject` → `rejected`
 
 如为 `accept-modified`，在 RFC 文件末尾追加 `## Evaluation Note` 说明调整方向。
+如为 `accept-pending-approval`，在 RFC 文件末尾追加 `## 人工批准` 占位节，注明"待用户确认后实施"。
 
 ---
 
@@ -137,7 +142,7 @@ X 变更风险:     N/2  <理由>
 ```
 ## RFC 评审结果
 
-**决策**: accept ✅ | accept-modified 🔧 | defer ⏸ | reject ❌
+**决策**: accept ✅ | accept-modified 🔧 | accept-pending-approval ⛔ | defer ⏸ | reject ❌
 
 | 维度 | 得分 | 说明 |
 |------|------|------|
@@ -158,16 +163,18 @@ X 变更风险:     N/2  <理由>
 
 - **reject / defer**：直接关闭 issue，附原因
 - **accept / accept-modified**：保持 issue open，等待 ADM2 → ADM3
+- **accept-pending-approval**：保持 issue open，在评论末尾显式标注 `⛔ 需人工批准：本提案涉及宪法修改，ADM2 不得自行实施，须等待用户确认后方可执行`。不流转至 ADM2，直至用户确认。
 
 ---
 
 ## 完成条件
 
 - [ ] 每个 RFC 的 Status 已从 `proposed` 更新
-- [ ] 每个 RFC 已做规范预检和安全预检
+- [ ] 每个 RFC 已做规范预检和安全预检（含宪法修改检查）
 - [ ] 每个 issue 已有包含规范/安全预检意见的评审评论
 - [ ] reject/defer 的 issue 已关闭（附原因）
-- [ ] accept 的 issue 保持 open，等待 ADM2（规范/安全注意事项已标注）
+- [ ] accept / accept-modified 的 issue 保持 open，等待 ADM2（规范/安全注意事项已标注）
+- [ ] accept-pending-approval 的 issue 已标记 `⛔ 需人工批准`，不流转至 ADM2
 
 ---
 

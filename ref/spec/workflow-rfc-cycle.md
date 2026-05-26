@@ -11,6 +11,7 @@
 
 ADM1 扫描 GitHub issues，对所有 `proposed` 状态的 RFC 做五维评审，输出决策后：
 - `accept` / `accept-modified` → 触发 ADM2 实施 → ADM3 review
+- `accept-pending-approval` → 标记为 `pending-approval`，**不触发 ADM2**，等待用户人工批准
 - `reject` / `defer` → 关闭 issue，流程结束
 
 **单次入口调用**（手动或 butler 触发）：
@@ -98,7 +99,7 @@ W29: ADM1 — 扫描所有 open RFC issue，完成评审 → 触发 ADM2/ADM3
 | X 变更风险   | N/2 | ... |
 | **总分**     | **N/10** | |
 
-**决策**: accept / accept-modified / defer / reject
+**决策**: accept / accept-modified / accept-pending-approval / defer / reject
 **理由**: <1-3 句话>
 **GitHub issue**: https://github.com/baojie/memex/issues/N
 
