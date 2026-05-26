@@ -24,3 +24,26 @@
 **安全预检**: OK
 
 **GitHub issue**: https://github.com/baojie/memex/issues/166
+
+---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | renderBookStrip() lbl 条件恢复 | ✅ | 新增 const lbl = /^第\d+章/.test(id) ? ... |
+| 2 | renderBookCard() lbl 条件恢复 | ✅ | 同上 |
+
+**Commits**:
+- 9d72532: implement RFC-AIMA-0076: Bookcard 章节标签国际化修复
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented

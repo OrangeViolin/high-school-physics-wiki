@@ -28,3 +28,30 @@
 - 插件 RFC 变更需满足额外验收门槛：真实实例测试 + 测试记录随 commit 提交
 
 **GitHub issue**: https://github.com/baojie/memex/issues/165
+
+---
+
+## ADM2 实施（2026-05-25）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | data-pn.md 定义 VVV | ✅ | 概述节扩展为卷号+子段+PN_SCHEME三段定义 |
+| 2 | pn_patterns.py 更新 | ✅ | VOL/FIRST/_LINT_CH 新增，所有模式更新 |
+| 3 | 依赖脚本同步 | ✅ | 7 个脚本已更新/验证 |
+| 4 | PN_SCHEME 配置读取 | ✅ | page_utils.get_pn_scheme() + --scheme CLI |
+| 5 | data-pn.md 概述更新 | ✅ | 正式格式定义 |
+| 6 | 前端插件 | ✅ | pn-citation/index.js VOL 正则 |
+
+**Commits**:
+- 07f8d34: implement RFC-buffett-0001: VVV 卷号前缀 PN 格式扩展
+
+---
+
+## ADM3 Review（2026-05-25）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
