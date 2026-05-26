@@ -164,6 +164,10 @@ function renderBookCard({ label, subtitle, min, max, volume }, pages) {
     })
     .sort(([, a], [, b]) => +a.chapter - +b.chapter);
 
+  const CHAPTER_LIMIT = 20;
+  const hasMore       = chapters.length > CHAPTER_LIMIT;
+  if (hasMore) chapters.length = CHAPTER_LIMIT;
+
   const firstId = chapters[0]?.[0] ?? null;
   const href    = firstId ? `#${encodeURIComponent(firstId)}` : '#';
 
@@ -176,7 +180,7 @@ function renderBookCard({ label, subtitle, min, max, volume }, pages) {
     const lbl = /^第\d+章/.test(id) ? `第${n}章` : `Ch.${n}`;
     const tip = (m.description || '').replace(/^第\d+章[：:]?\s*/, '');
     return `<a class="bc-chap" href="#${encodeURIComponent(id)}" title="${escapeHtml(tip)}">${lbl}</a>`;
-  }).join('');
+  }).join('') + (hasMore ? `<a class="bc-chap bc-chap--more" href="${href}" title="完整目录">…</a>` : '');
 
   const appendixHtml = APPENDIX_IDS.filter(id => pages[id]).map(id =>
     `<a class="bc-chap bc-chap--app" href="#${encodeURIComponent(id)}" title="${escapeHtml(pages[id].label || id)}">${escapeHtml(chipLabel(pages[id].label || id))}</a>`

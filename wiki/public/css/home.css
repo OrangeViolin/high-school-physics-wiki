@@ -309,6 +309,7 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
 .bc-chap:hover { color: #f0d090; text-decoration: underline; }
 .bc-chap--pre, .bc-chap--app { color: #8a9a70; }
 .bc-chap--pre:hover, .bc-chap--app:hover { color: #c0d090; }
+.bc-chap--more { color: var(--accent, #d0a050); font-weight: bold; letter-spacing: 2px; }
 
 /* Home section header & featured grid — homepage featured section @used-by: js/core.js */
 .home-section-header {
