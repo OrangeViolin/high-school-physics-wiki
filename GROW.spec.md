@@ -2568,6 +2568,7 @@ echo "# Phase 4 Lint Audit — $(date +%F)" > logs/phase4/lint-audit.md
 
 | Gene | 检查内容 | 关键输出 |
 |------|---------|---------|
+| `CHK14` | 零 PN 引注检测（实质内容页全量扫描） | 零 PN 页面清单（按类型分组 + 处理建议）|
 | `QUO7` | PN 引注格式（半角括号、合并 PN、格式违规）| 违规行列表 |
 | `FIX24` | PN 定义格式与不当赋号 | 异常章节列表 |
 | `LNT3` | Frontmatter 完整性（必填字段缺失）| 缺字段页面列表 |
@@ -2578,6 +2579,8 @@ echo "# Phase 4 Lint Audit — $(date +%F)" > logs/phase4/lint-audit.md
 | `FLD1` | description 字段为空或占位值 | 缺失页面列表 |
 | `FIX8` | 内容特征词 vs 类型声明一致性 | 误分类候选列表 |
 | `compute_quality.py --report` | 全库质量分布（stub/basic/…/premium）| 基准快照，写入 `logs/phase4/quality-baseline.md` |
+
+> **CHK14 阈值**：零 PN 实质内容页 ≥ 5 页 → 本轮 Phase 4 质检不通过，须修至低于阈值方可继续。
 
 #### 4-A-2 幻觉专项扫描（所有 wiki 必跑）
 
@@ -2678,6 +2681,7 @@ P1 条目（FABRICATED_QUOTE、not_in_corpus、裸断言密度超标页面）单
 - [ ] `logs/phase4/hallucination-report.md` 已生成，P1 条目已汇总至头部
 - [ ] `logs/phase4/quality-baseline.md` 已生成（4-Z 对比用）
 - [ ] P1/P2/P3 问题数已统计，强制停轮阈值已核查
+- [ ] CHK14 零 PN 实质内容页 < 5 页（≥ 5 页则 4-B 须优先补注）
 
 ```bash
 git add logs/phase4/lint-audit.md logs/phase4/hallucination-report.md logs/phase4/quality-baseline.md
