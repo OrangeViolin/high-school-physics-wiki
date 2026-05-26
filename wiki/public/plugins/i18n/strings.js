@@ -175,6 +175,11 @@ export const STRINGS = {
   settings_note:        { zh: '所有插件默认启用，无需手动配置。', en: 'All plugins are enabled by default.', ja: 'すべてのプラグインはデフォルトで有効です。' },
   settings_special:     { zh: '特殊页面',            en: 'Special Pages',           ja: '特別ページ' },
 
+  // ── timezone plugin ───────────────────────────────────────────────────────
+  tz_settings_title:    { zh: '时区',                en: 'Timezone',                ja: 'タイムゾーン' },
+  tz_settings_label:    { zh: '本地时区',            en: 'Local timezone',          ja: 'ローカルタイムゾーン' },
+  tz_settings_hint:     { zh: '更改后立即生效。显示所有时间时将使用此时区。', en: 'Takes effect immediately. All timestamps will use this timezone.', ja: '即座に反映されます。すべての時刻表示にこのタイムゾーンが使用されます。' },
+
   // ── 首页 ──────────────────────────────────────────────────────────────────
   home_more_recent:     { zh: '更多修订记录 →',      en: 'More recent changes →',   ja: 'さらに表示 →' },
   home_random:          { zh: '随机词条 →',          en: 'Random entry →',          ja: 'ランダム →' },
