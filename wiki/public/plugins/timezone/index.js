@@ -160,7 +160,7 @@ export default {
       const label = document.createElement('label');
       label.className = 'setting-item';
       label.innerHTML =
-        `<span>${core.t('tz_settings_label')}</span>` +
+        `<span data-i18n="tz_settings_label">${core.t('tz_settings_label')}</span>` +
         `<select id="setting-tz">` +
         COMMON_ZONES.map(z =>
           `<option value="${z}"${z === current ? ' selected' : ''}>${getTimezoneLabel(z)}</option>`
