@@ -506,6 +506,19 @@ EOF
 
 具体章节标识映射在各项目 CLAUDE.md 中定义。
 
+#### 实体 PN（扩展格式）
+
+圣经等实体密集的 wiki 在标准 `（CCC-PPP）` 之外，支持引用人物、概念、地点、事件等实体：
+
+| 前缀 | 实体类型 | `type:` 值 | 示例 |
+|------|---------|-----------|------|
+| `P` | 人物 | `person` | `（P-ABRAHAM）`、`（P-MOSES）` |
+| `C` | 概念 | `concept` | `（C-FAITH）`、`（C-GRACE）` |
+| `L` | 地点 | `place` | `（L-JERUSALEM）`、`（L-EGYPT）` |
+| `E` | 事件 | `event` | `（E-EXODUS）`、`（E-PENTECOST）` |
+
+实体 PN 使用大写字母 slug，多词用下划线：`（P-JOHN_BAPTIST）`。slug 为字母，与标准 PN 的纯数字段落号（`\d{3,4}`）天然不冲突。方括号 anchor 形式为 `[P-ABRAHAM]`。
+
 ### 7.2 使用规则
 
 **括号类型由 `WIKI_LANG` 决定**（见各项目 `local/config.md`）：
