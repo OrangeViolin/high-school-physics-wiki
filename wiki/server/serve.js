@@ -51,7 +51,7 @@ function resolveArgs() {
 }
 
 // 对"可选资源"路径返回空内容，避免浏览器控制台产生红色 404
-const OPTIONAL_CONFIG_RE = /^\/local\/config\/[^/]+\.config\.js$/;
+const OPTIONAL_CONFIG_RE = /^\/local\/(config\/[^/]+\.config\.js|plugins\.config\.js)$/;
 const OPTIONAL_DATA_RE   = /^(\/data\/[^/]+\.json|\/kb\.json)$/;
 const EMPTY_MODULE = 'export default {};\n';
 const EMPTY_JSON   = '{}\n';
