@@ -21,3 +21,21 @@ created: 2026-05-27
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/201
+
+## ADM2 实施（2026-05-27）
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 skills/gene/_KEYWORDS.md | ✅ | 359 个 gene YAML 索引，含 keywords/aliases/triggers/scope/applies_to/brief |
+| 2 | 实现 agent 侧查找逻辑 | ✅ | wiki/scripts/gene_lookup.py — 三级优先级匹配 CLI |
+| 3 | 更新 gene 提交流程 checklist | ✅ | workflow-skill-discovery.md 新增 PRJ5 步骤 7 |
+| 4 | (可选) CI 检查 | ✅ | build_gene_keywords.py 可重新生成并校验覆盖 |
+
+**注意**: 2 个 gene 文件（IMG11, RCH5）因 frontmatter 中含未引号 `:::` 被 yaml 跳过，手动添加了索引条目。
+
+## ADM3 Review（2026-05-27）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
