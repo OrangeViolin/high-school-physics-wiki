@@ -266,6 +266,7 @@
   - `lang` 属性（`<html lang="zh-CN">`）由 i18n 插件在运行时动态更新，无需手动改
   - 架构要点：`css/main.css`、`js/core.js`、`plugins/` 本地由 serve.js `--fallback` 透明提供；生产由 CDN 提供
   - **⚠️ Footer 只保留一个**：`page-footer` 等引擎插件会在运行时向 `<footer>` 内注入分类标签。不要在此 `index.html` 中额外添加第二个 `<footer>`，否则页面底部会出现双 footer。
+- **local/local.css** 通过页面底部的 script 动态追加载，确保排在引擎样式之后。不要添加静态 `<link rel="stylesheet" href="local/local.css">`，否则会被引擎样式覆盖。
 - [ ] 生成内联 SVG favicon（替换 `{{FAVICON_SVG}}` 占位符）：
   ```bash
   # 从 local/config.md 读取主题色
@@ -687,11 +688,11 @@ description: One-line description
 
 ## Phase 3：语料准备（选择与校对）
 
-> **目标**：Phase 3 结束后，`corpus/raw/<project>/doc_final.md` 存在且内容已通过质检，可作为 Phase 4 章节导入的唯一输入。
+> **目标**：Phase 3 结束后，`corpus/raw/doc_final.md` 存在且内容已通过质检，可作为 Phase 4 章节导入的唯一输入。
 > 本 Phase 所有语料处理步骤必须全部完成，才能进入 Phase 4。
 >
 > **⚠️ corpus/ 写入授权**：Phase 3 是唯一允许向 `corpus/` 写入内容的阶段。
-> epub 转换产物、校对中间文件、终稿 `doc_final.md` 均存放于 `corpus/raw/<project>/`。
+> epub 转换产物、校对中间文件、终稿 `doc_final.md` 均存放于 `corpus/raw/`。
 > Phase 3 最后一次提交（3-E）完成后，`corpus/` 进入只读——后续阶段（Phase 4 起）禁止修改语料文件。
 >
 > **提交规则**：3-B / 3-C / 3-E 各自结束时提交一次，**只 `git add corpus/`**。
@@ -728,7 +729,7 @@ description: One-line description
 
 ### 3-A 确认语料结构
 
-- [ ] 确认 `corpus/raw/<project>/doc_final.md` 存在（校对流水线已完成的标志）：
+- [ ] 确认 `corpus/raw/doc_final.md` 存在（校对流水线已完成的标志）：
   ```bash
   ls corpus/raw/*/doc_final.md 2>/dev/null || echo "NOT FOUND"
   ```
@@ -878,7 +879,7 @@ description: One-line description
 > **语料处理终稿约定**：语料处理流水线（PRE、COR、LNT 等基因）的**最后一步完成后**，须将产出文件复制为统一终稿：
 >
 > ```bash
-> cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
+> cp corpus/raw/<最后阶段输出>.md corpus/raw/doc_final.md
 > ```
 >
 > **`doc_final.md` 是语料处理流水线对下游的唯一承诺**：
@@ -889,12 +890,12 @@ description: One-line description
 > **中间文件**（`doc_pre9.md`、`doc_footnotes.md` 等）保留用于追溯，但不作为下游入口。
 
 > **多文件场景（B 类）替代方案**：B 类无法生成单一 `doc_final.md`。
-> 以 `corpus/raw/<project>/MANIFEST.md` 代替，内容为纳入文件清单（按卷分组）、排除文件及原因、质检通过时间戳。
+> 以 `corpus/raw/MANIFEST.md` 代替，内容为纳入文件清单（按卷分组）、排除文件及原因、质检通过时间戳。
 > `MANIFEST.md` 是多文件场景下"语料流水线对下游（Phase 4）的唯一承诺"——Phase 4 启动前必须存在且已提交。
 
 - [ ] **A/C 类**：流水线全部步骤完成后，执行终稿复制：
   ```bash
-  cp corpus/raw/<project>/<最后阶段输出>.md corpus/raw/<project>/doc_final.md
+  cp corpus/raw/<最后阶段输出>.md corpus/raw/doc_final.md
   ```
 - [ ] **A/C 类**：确认 `doc_final.md` 存在且内容完整
 - [ ] **B 类（多文件）**：生成 MANIFEST.md 声明文件：
@@ -928,7 +929,7 @@ description: One-line description
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 > 确保 `docs/wiki/pages/` 和 `docs/wiki/history/` 根目录无直接 `.md` 文件（详见 `LNT16`）。
 >
-> **前置条件**：`corpus/raw/<project>/doc_final.md` 存在（Phase 3 完成的标志，A/C 类）或 `MANIFEST.md` 存在（B 类多文件场景）。
+> **前置条件**：`corpus/raw/doc_final.md` 存在（Phase 3 完成的标志，A/C 类）或 `MANIFEST.md` 存在（B 类多文件场景）。
 > **目标**：所有章节（含前言、附录、参考文献）以 `type: chapter` 页面形式进入 Wiki，首页出现书籍结构导航，读者可按部分/章节入口阅读。
 > **本 Phase 不做 PN**（段落编号）——内容原文导入即可，PN 留 Phase 5。
 

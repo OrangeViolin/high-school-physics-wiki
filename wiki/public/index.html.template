@@ -32,6 +32,16 @@
      写成 memex.min.css 将导致本地 dev 永远触发 onerror 加载 CDN，所有本地配置静默失效。-->
 <link id="main-css" rel="stylesheet" href="css/main.css"
       onerror="this.onerror=null;this.href=document.querySelector('meta[name=cdn-base]').content+'/css/memex.min.css'">
+
+<!-- local/local.css — 本地覆盖，动态追加以确保排在引擎样式之后 -->
+<script>
+(function() {
+  var el = document.createElement('link');
+  el.rel = 'stylesheet';
+  el.href = './local/local.css';
+  document.head.appendChild(el);
+}());
+</script>
 </head>
 <body>
 

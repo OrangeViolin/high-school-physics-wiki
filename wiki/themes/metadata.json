@@ -1098,5 +1098,45 @@
       "link_broken": "#a02020",
       "border": "#a8c4d4"
     }
+  },
+  {
+    "id": 51,
+    "slug": "default-blue",
+    "name": "默认蓝",
+    "category": "dark-blue",
+    "best_for": "memex 默认配色，技术 wiki、知识库",
+    "filename": "51-default-blue.css"
+  },
+  {
+    "id": 52,
+    "slug": "amber-gold",
+    "name": "琥珀金",
+    "category": "dark-warm",
+    "best_for": "古典金融、经济史、商业类 wiki",
+    "filename": "52-amber-gold.css"
+  },
+  {
+    "id": 53,
+    "slug": "emerald-bloomberg",
+    "name": "翡翠 Bloomberg",
+    "category": "dark-green",
+    "best_for": "金融数据、量化分析、Bloomberg 风格",
+    "filename": "53-emerald-bloomberg.css"
+  },
+  {
+    "id": 54,
+    "slug": "slate-rose",
+    "name": "板岩玫瑰",
+    "category": "dark-violet",
+    "best_for": "现代学术、社科人文类 wiki",
+    "filename": "54-slate-rose.css"
+  },
+  {
+    "id": 55,
+    "slug": "paper-light",
+    "name": "纸质书亮色",
+    "category": "light-paper",
+    "best_for": "纸质书阅读体验、长文阅读、人文社科",
+    "filename": "55-paper-light.css"
   }
 ]
