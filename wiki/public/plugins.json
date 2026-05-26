@@ -456,6 +456,20 @@
       "localConfig": "no",
       "description_en": "Adds an export dropdown to the page h1 toolbar; supports JSON, RDF/Turtle, and Markdown formats for page frontmatter, PN blocks, and wikilinks.",
       "description_zh": "在页面 h1 工具栏新增「⬇ 导出」下拉按钮，支持 JSON / RDF/Turtle / Markdown 三种格式导出页面 frontmatter、PN 区块与 wikilink 元数据。"
+    },
+    {
+      "id": "timezone",
+      "entry": "plugins/timezone/index.js",
+      "name": "时区",
+      "name_en": "Timezone",
+      "version": "1.0.0",
+      "core": true,
+      "localConfig": "optional",
+      "localConfigKeys": [
+        "TIMEZONE"
+      ],
+      "description_en": "Timezone selector in settings; all timestamps displayed in local timezone. Defaults to browser auto-detected timezone, fallback to TIMEZONE in local/config.md.",
+      "description_zh": "设置页时区选择器，所有时间按本地时区显示。默认使用浏览器自动检测的时区，可降级到 local/config.md 中 TIMEZONE 配置。"
     }
   ]
 }
