@@ -50,6 +50,11 @@ PN_CITE_RE = re.compile(rf'（({FIRST})-({PP})(?:-({SS}))?）')
 # （NNN-PPP） or （NNN-PPP-SSS） or （VVV-NNN-PPP） — full-width bracket variant
 RE_PN_FULL = re.compile(rf'（{FIRST}-{PP}(?:-{SS})?）')
 
+# [^NNN-PPP] or [^NNN-PPP-SSS] — caret (footnote-style) citation (malformed)
+# Matches Markdown footnote syntax wrongly used as PN citation.
+# group(1)=FIRST, group(2)=PP, group(3)=SS (or None)
+PN_CARET_CITE_RE = re.compile(rf'\[\^({FIRST})-({PP})(?:-({SS}))?\]')
+
 # (NNN-PPP) or (NNN-PPP-SSS) or (VVV-NNN-PPP) — half-width bracket variant (English wikis)
 RE_PN_HALF = re.compile(rf'\({FIRST}-{PP}(?:-{SS})?\)')
 

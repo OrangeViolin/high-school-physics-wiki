@@ -38,6 +38,12 @@ PATTERN_SLASH_DIFF = r'（(\d{3}-\d{3})/(\d{3}-\d{3})）'
 # 错误类型4：括号内空格
 PATTERN_SPACE = r'（\s*(\d{3})-(\d{3})\s*）'
 # 示例：（ 192-003 ）→ （192-003）
+
+# 错误类型5：脱字符脚注引注
+PATTERN_CARET_CITE = r'\[\^(\d{3,4})-(\d{3,4})\]'
+# 示例：[^008-001] → （008-001）
+# Markdown 脚注语法 [^label] 被误用作 PN 引注，渲染为断开脚注链接。
+# 仅匹配纯数字 PN（无卷号前缀），因为 [^VVV-NNN-PPP] 多段写法罕见且易混淆。
 ```
 
 ## 修复脚本
@@ -58,6 +64,9 @@ FIXES = [
     # 括号内空格
     (re.compile(r'（\s+(\d{3}-\d{3})\s+）'),
      lambda m: f'（{m.group(1)}）'),
+    # 脱字符脚注引注
+    (re.compile(r'\[\^(\d{3,4})-(\d{3,4})\]'),
+     lambda m: f'（{m.group(1)}-{m.group(2)}）'),
 ]
 
 def fix_pn_formats(content: str) -> tuple[str, int]:
