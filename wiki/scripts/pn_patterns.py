@@ -73,22 +73,6 @@ def _detect_pn_lang() -> str:
 # Language-aware alias used by build_registry, compute_quality, etc.
 RE_PN = RE_PN_HALF if _detect_pn_lang() == 'en' else RE_PN_FULL
 
-# ── Entity PN patterns ────────────────────────────────────────
-# Entity type prefix: P(person), C(concept), L(place), E(event); T(theme) reserved
-ENTITY_TYPES = r'[PCLET]'
-ENTITY_SLUG = r'[A-Z][A-Z0-9_]{1,31}'
-
-# [P-ABRAHAM] — anchor at top of entity page
-# group(1)=type, group(2)=slug, group(3)=rest of line
-ENTITY_ANCHOR_RE = re.compile(rf'^\[({ENTITY_TYPES})-({ENTITY_SLUG})\]\s*(.*)')
-
-# （P-ABRAHAM） — full-width inline citation in wiki pages
-# group(1)=type, group(2)=slug
-ENTITY_CITE_RE = re.compile(rf'（({ENTITY_TYPES})-({ENTITY_SLUG})）')
-
-# (P-ABRAHAM) — half-width inline variant (English wikis, non-capturing)
-ENTITY_CITE_HALF_RE = re.compile(rf'\({ENTITY_TYPES}-{ENTITY_SLUG}\)')
-
 # ^[A-Z0-9]{1,4}-\d{3,4}(-\d{3})?$  — bare PN (with optional sub-segment) as the entire string
 RE_BARE_PN = re.compile(rf'^[A-Z0-9]{{1,4}}-\d{{3,4}}(?:-\d{{3}})?$')
 
