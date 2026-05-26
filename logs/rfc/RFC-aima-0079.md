@@ -45,3 +45,7 @@
 **差异说明**: 无
 **Issue 关闭**: 是
 **RFC Status 更新**: implemented
+
+**Commits**:
+- baojie/memex@de472f5: feat(QUO23): min_coverage 默认 0.5→0.3（英文 wiki 适配）
+- baojie/aima@d609272: docs: RFC-aima-0079 Status → implemented + Implementation 节
