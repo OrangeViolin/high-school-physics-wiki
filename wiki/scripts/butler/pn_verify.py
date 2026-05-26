@@ -262,7 +262,7 @@ def _apply_fixes(page_path: Path, content: str, issues: list[dict], dry_run: boo
          "--allow-citation-edit"],
         input=new_content,
         capture_output=True, text=True,
-        cwd=ROOT,
+        cwd=WIKI_ROOT,
     )
     if result.returncode == 0:
         for issue in applied:
