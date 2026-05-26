@@ -12,9 +12,13 @@ Paragraph part (PPP / PPPP): 3 or 4 digits
 
 All scripts that need PN regexes should import from here instead of
 defining their own patterns.
+
+Bracket style: Chinese wikis use full-width （）, English wikis use half-width ().
+RE_PN is automatically selected based on local/config.md WIKI_LANG setting.
 """
 
 import re
+from pathlib import Path
 
 # ── Base fragments (strings, compose into larger patterns) ────────────────
 
@@ -43,11 +47,26 @@ IMAGE_PN_RE = re.compile(rf'^:::\s+image\s+pn=({FIRST})-({PP})')
 # group(1)=FIRST, group(2)=PP, group(3)=SS (or None)
 PN_CITE_RE = re.compile(rf'（({FIRST})-({PP})(?:-({SS}))?）')
 
-# （NNN-PPP） or （NNN-PPP-SSS） or （VVV-NNN-PPP） — full citation match without capture groups (counting / detection)
+# （NNN-PPP） or （NNN-PPP-SSS） or （VVV-NNN-PPP） — full-width bracket variant
 RE_PN_FULL = re.compile(rf'（{FIRST}-{PP}(?:-{SS})?）')
 
-# Alias used by build_registry and compute_quality
-RE_PN = RE_PN_FULL
+# (NNN-PPP) or (NNN-PPP-SSS) or (VVV-NNN-PPP) — half-width bracket variant (English wikis)
+RE_PN_HALF = re.compile(rf'\({FIRST}-{PP}(?:-{SS})?\)')
+
+def _detect_pn_lang() -> str:
+    """Read WIKI_LANG from local/config.md (cwd = wiki root)."""
+    try:
+        cfg = Path('local/config.md')
+        if cfg.exists():
+            for line in cfg.read_text(encoding='utf-8').splitlines():
+                if line.startswith('WIKI_LANG='):
+                    return line.split('=', 1)[1].strip()
+    except Exception:
+        pass
+    return 'zh'
+
+# Language-aware alias used by build_registry, compute_quality, etc.
+RE_PN = RE_PN_HALF if _detect_pn_lang() == 'en' else RE_PN_FULL
 
 # ^[A-Z0-9]{1,4}-\d{3,4}(-\d{3})?$  — bare PN (with optional sub-segment) as the entire string
 RE_BARE_PN = re.compile(rf'^[A-Z0-9]{{1,4}}-\d{{3,4}}(?:-\d{{3}})?$')
