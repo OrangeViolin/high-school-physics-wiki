@@ -3032,9 +3032,15 @@ s['counters']['rft_count_window']     = 0   # 新：RFT2/RFT9 逻辑重组
 s['counters']['rch1_count_window']    = 0
 s['counters']['rch2_count_window']    = 0
 s['counters']['rounds_since_last_w5'] = 0
+s['counters']['discover_streak_low']  = 0   # 候选枯竭追踪（5.X 退出条件依赖）
 s['last_10_genes'] = []
 
 # Phase 5 阈值：NEW1 3/10，ENRICH 3/10，QRY2 2/10，RFT 2/10
+# 守卫继承自 Phase 3/4 的间隔阈值（防御旧 state 迁移后缺失）
+s['thresholds'].setdefault('evv5_interval', 15)
+s['thresholds'].setdefault('w5_interval', 29)
+s['thresholds'].setdefault('discover_queue_threshold', 10)
+s['thresholds'].setdefault('discover_periodic_interval', 10)
 s['thresholds']['rolling_new1_max']    = 3   # 从 Phase 3 的 6 降至 3
 s['thresholds']['rolling_enrich_max']  = 3   # 所有 enrich 变体总计上限
 s['thresholds']['rolling_qry2_max']    = 2   # List 页面上限
@@ -3043,6 +3049,11 @@ s['thresholds']['rolling_window_size'] = 10
 
 # 精品冲刺目标（5.Y 节使用）
 s['phase5_featured_target'] = 15    # 目标达到 featured/premium 的页面数（10-20 可调）
+
+# 清理 Phase 2/3 遗留字段（Phase 5 滚动轮次制不再使用类型队列）
+s.pop('current_type', None)
+s.pop('type_queue', None)
+s.pop('closed_types', None)
 
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
 print('Phase 5 state 初始化完成')
