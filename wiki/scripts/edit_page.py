@@ -23,7 +23,7 @@
 from __future__ import annotations
 import argparse, os, re, subprocess, sys
 from pathlib import Path
-from page_utils import get_wiki_root, get_pages, get_public
+from page_utils import get_wiki_root, get_pages, get_public, find_page_file
 
 
 def _detect_lang(wiki_root: Path) -> str:
@@ -139,9 +139,9 @@ def main() -> None:
     args = ap.parse_args()
     args.slug = args.slug.replace('[[', '').replace(']]', '').strip()
 
-    target = PAGES / f"{args.slug}.md"
-    if not target.exists():
-        print(f"✗ 页面不存在: {target}（请用 add_page.py）", file=sys.stderr)
+    target = find_page_file(args.slug, PAGES)
+    if target is None:
+        print(f"✗ 页面不存在: {PAGES / f'{args.slug}.md'}（请用 add_page.py）", file=sys.stderr)
         sys.exit(1)
 
     old_content = target.read_text(encoding="utf-8")
