@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 345 个活跃基因（统计于 2026-05-24 · general: 231, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, all-wikis: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 346 个活跃基因（统计于 2026-05-26 · general: 232, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 5, all-wikis: 4, sci-fi: 1, cjk-only: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -33,7 +33,7 @@
 | [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 25 | 86 | 错误修复（FIX1-26，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 8 | 14 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 62 | 内务运维 |
-| [IMG](#img--配图) | **Im**a**g**e | 12 | 16 | 配图（IMG1-11） |
+| [IMG](#img--配图) | **Im**a**g**e | 13 | 16 | 配图（IMG1-12） |
 | [KLG](#klg--知识库管驭) | **K**now**L**ed**G**e | 7 | 12 | 知识库管驭（颗粒度、覆盖度、成本、质量） |
 | [LNK](#lnk--链接管理) | **L**i**n**K | 19 | 37 | 链接管理 |
 | [LNT](#lnt--格式检查) | **L**i**n**t** | 15 | 34 | 格式检查（段落/标点/frontmatter/HTML/表格/列表标记/引号碎片/古籍/脚注/OCR/空 wikilink） |
@@ -427,6 +427,7 @@ HKP 是贯穿 wiki 全生命周期的日常运维动作，按阶段分五类。
 | [IMG1-fetch-image](IMG1-fetch-image.md) | 5 | 4 | Wikimedia 获取图片（featured 专用） | general | [shiji-kb] |
 | [IMG2-gen-image-prompt](IMG2-gen-image-prompt.md) | 3 | 1 | 生成 AI 生图提示词 | general | [shiji-kb] |
 | [IMG11-image-caption-qa](IMG11-image-caption-qa.md) | 5 | 1 | 插图 caption 完整性 QA（冒号数/caption 存在性/图片文件存在；集成至 /comply） | all-wikis | [aima] |
+| [IMG12-favicon-generate](IMG12-favicon-generate.md) | 15 | 0 | 从 Wiki 品牌色生成多尺寸 Favicon（SVG/ICO/Apple Touch） | general | [wiki] |
 
 ### KLG · 知识库管驭
 

@@ -854,3 +854,17 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - ref/spec/butler-phased-strategy-seed.md：RFT8→QRY1 引用更新
 
 当前总量：**348 个**基因文件（其中 **345 个**活跃，**3 个**废弃；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。
+
+---
+
+### 2026-05-26 · [memex] 新增 IMG12 favicon-generate
+
+**新增基因（1 个）：**
+
+- [IMG12-favicon-generate.md](IMG12-favicon-generate.md)（wiki）  （从 Wiki 品牌色生成多尺寸 Favicon：SVG + ICO + Apple Touch Icon，支持 dark mode）
+
+**同步更新：**
+- _README.md：IMG 文件数 12→13，header 活跃基因 345→346（general 231→232），动作索引新增 IMG12
+- _USAGE.md：新增 IMG12 条目
+
+当前总量：**349 个**基因文件（其中 **346 个**活跃，**3 个**废弃；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。

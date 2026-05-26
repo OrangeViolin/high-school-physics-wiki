@@ -323,6 +323,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 304 | 0 | IMG | IMG5-fetch-book-cover | 书封图片获取注入 |
 | 305 | 0 | IMG | IMG7-batch-fetch-portrait | Wikimedia 人物肖像批量获取 |
 | 306 | 0 | IMG | IMG9-historical-map | 历史地图裁切 |
+| 307 | 0 | IMG | IMG12-favicon-generate | 从 Wiki 品牌色生成 Favicon |
 | 307 | 0 | KLG | KLG3-token-cost-optimize | Token成本优化——分析LLM成本结构，… |
 | 308 | 0 | KLG | KLG6-confidence-calibrate | 置信度函数标定——设计通… |
 | 309 | 0 | LNK | LNK18-create-missing-redirects | 缺失页面重定向创建 |
