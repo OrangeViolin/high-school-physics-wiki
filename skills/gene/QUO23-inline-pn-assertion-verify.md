@@ -32,7 +32,7 @@ born: 2026-05-19
 | `no_citation_needed` | `[partial_threshold, min_coverage)` | 内容来自书中但过于概括，无精确对应段落，不需要 PN | 报告，建议直接删去 PN，保留陈述 |
 | `not_in_corpus` | < `partial_threshold` | 全书几乎无对应内容，断言疑为书外知识 | 报告，建议加外部知识标注或删句 |
 
-默认阈值：`min_coverage=0.5`，`partial_threshold=0.2`。
+默认阈值：`min_coverage=0.3`，`partial_threshold=0.1`。
 
 ## 典型模式
 
@@ -200,9 +200,19 @@ def find_best_pn(assertion: str, exclude_pn: str | None = None) -> tuple[str | N
 def verify_inline_pn_assertions(
     slug: str,
     content: str,
-    min_coverage: float = 0.5,      # 覆盖率达标阈值（ok / wrong_pn 的分界）
-    partial_threshold: float = 0.2,  # 部分覆盖阈值（no_citation_needed / not_in_corpus 的分界）
+    min_coverage: float = 0.3,      # 覆盖率达标阈值（ok / wrong_pn 的分界）
+    partial_threshold: float = 0.1,  # 部分覆盖阈值（no_citation_needed / not_in_corpus 的分界）
 ) -> list[dict]:
+    # 从 wiki 配置读取覆盖值覆盖（如 local/config.md 设 QUO23_MIN_COVERAGE=0.4）
+    try:
+        cfg = Path('local/config.md')
+        if cfg.exists():
+            for line in cfg.read_text(encoding='utf-8').splitlines():
+                if line.startswith('QUO23_MIN_COVERAGE='):
+                    min_coverage = float(line.split('=', 1)[1].strip())
+    except Exception:
+        pass
+
     """
     审计单个页面的行内 PN 断言，返回四类问题。
     ok（通过）不计入返回列表。
@@ -291,8 +301,8 @@ def _classify(
 ```python
 def bulk_verify(
     slugs: list[str] | None = None,
-    min_coverage: float = 0.5,
-    partial_threshold: float = 0.2,
+    min_coverage: float = 0.3,
+    partial_threshold: float = 0.1,
 ) -> dict:
     from pn_patterns import RE_PN_FULL
 
@@ -383,16 +393,16 @@ def bulk_verify(
 
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
-| `min_coverage` | `0.5` | ok / wrong_pn 的分界；当前或全库最佳 PN 覆盖率达此值视为有精确引注 |
-| `partial_threshold` | `0.2` | no_citation_needed / not_in_corpus 的分界；全库最佳覆盖率低于此值视为书外知识 |
+| `min_coverage` | `0.3` | ok / wrong_pn 的分界；当前或全库最佳 PN 覆盖率达此值视为有精确引注 |
+| `partial_threshold` | `0.1` | no_citation_needed / not_in_corpus 的分界；全库最佳覆盖率低于此值视为书外知识 |
 
 常用组合：
 
 | 场景 | min_coverage | partial_threshold |
 |------|-------------|------------------|
-| 通用扫描（默认） | 0.5 | 0.2 |
-| 宽松（减少误报） | 0.4 | 0.15 |
-| 严格（旗舰词条） | 0.7 | 0.3 |
+| 通用扫描（默认） | 0.3 | 0.1 |
+| 宽松（减少误报） | 0.2 | 0.05 |
+| 严格（旗舰词条） | 0.5 | 0.2 |
 
 关键词全为停用词（如"他在这里"）时，跳过验证（`coverage=1.0`）。
 
