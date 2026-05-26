@@ -151,15 +151,37 @@ export default {
       getCommonZones: () => COMMON_ZONES,
     };
 
-    // ── 设置页面 UI ──
+    // ── Nav 下拉设置面板 ──
+    core.hooks.onBoot?.add?.(() => {
+      const panel = document.getElementById('settings-panel');
+      if (!panel) return;
+
+      const current = getEffectiveTimezone();
+      const label = document.createElement('label');
+      label.className = 'setting-item';
+      label.innerHTML =
+        `<span>${core.t('tz_settings_label')}</span>` +
+        `<select id="setting-tz">` +
+        COMMON_ZONES.map(z =>
+          `<option value="${z}"${z === current ? ' selected' : ''}>${getTimezoneLabel(z)}</option>`
+        ).join('') +
+        `</select>`;
+      panel.appendChild(label);
+
+      panel.querySelector('#setting-tz').addEventListener('change', (e) => {
+        setStoredTimezone(e.target.value);
+      });
+    });
+
+    // ── 设置页面 UI（Special:Settings）──
     core.hooks.onRenderSettings?.add?.((container) => {
       const current = getEffectiveTimezone();
       const section = document.createElement('div');
       section.className = 'settings-section';
       section.innerHTML = `
-        <h3>${core.t?.('tz_settings_title') || '时区'}</h3>
+        <h3>${core.t('tz_settings_title')}</h3>
         <label>
-          ${core.t?.('tz_settings_label') || '本地时区'}
+          ${core.t('tz_settings_label')}
           <select id="tz-select">
             ${COMMON_ZONES.map(z =>
               `<option value="${z}" ${z === current ? 'selected' : ''}>${getTimezoneLabel(z)}</option>`
@@ -167,7 +189,7 @@ export default {
           </select>
         </label>
         <p class="muted" style="font-size:.85em;margin-top:4px">
-          ${core.t?.('tz_settings_hint') || '更改后立即生效。显示所有时间时将使用此时区。'}
+          ${core.t('tz_settings_hint')}
         </p>
       `;
       container.appendChild(section);
