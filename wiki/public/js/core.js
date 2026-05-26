@@ -21,6 +21,8 @@ const HOOK_NAMES = [
   'onBeforeRender',  // (body, {pid,meta,front}) → body     MD 源预处理
   'onAfterRender',   // (html, {pid,meta,front}) → html     HTML 后处理
   'onInfobox',       // (rows, front, meta) → rows          Infobox 行定制
+  'onRenderSettings',// (container)                         设置页渲染, 插件添加 UI
+  'onFormatTime',    // (timestamp, options) → string      时间格式化 hook
 ];
 
 const SETTINGS_KEY = 'wiki_settings';

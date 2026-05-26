@@ -39,7 +39,12 @@ export default {
 
 // ── 辅助函数 ─────────────────────────────────────────────────────────────────
 
-function fmtTimestamp(val) {
+function fmtTimestamp(val, core) {
+  // 优先使用 timezone 插件的格式化（如已加载）
+  if (core?.timezone?.format) {
+    return core.timezone.format(val, { format: 'full' });
+  }
+  // fallback: 浏览器本地时间
   try {
     // v2 history entries use Unix seconds (integer); ISO strings are also accepted
     const d = typeof val === 'number' ? new Date(val * 1000) : new Date(val);
@@ -128,7 +133,7 @@ async function renderHistory(core, page) {
     const isLatest = revId === latestId;
     const badge   = isLatest ? ` <span class="rc-badge-latest">${t('latest_badge')}</span>` : '';
 
-    const ts      = escapeHtml(fmtTimestamp(e.ts ?? e.timestamp));
+    const ts      = escapeHtml(fmtTimestamp(e.ts ?? e.timestamp, core));
     const author  = escapeHtml(_fmtAuthor(e.au ?? e.author));
     const summary = escapeHtml(sumMap.get(revId) || '');
     const lc      = e.lc != null ? e.lc : '—';
@@ -275,7 +280,7 @@ async function renderRecent(core, pageNum = 1, { DISPLAY_LIMIT, PAGE_SIZE }) {
     const revLink  = `<a href="#?revision=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">${escapeHtml(e.rev_id)}</a>`;
     const diffLink = `<a href="#?diff=${encodeURIComponent(e.page)}&rev=${encodeURIComponent(e.rev_id)}">diff</a>`;
     return `<tr>
-      <td class="rc-time">${escapeHtml(fmtTimestamp(e.timestamp))}</td>
+      <td class="rc-time">${escapeHtml(fmtTimestamp(e.timestamp, core))}</td>
       <td class="rc-page">${pageLink}</td>
       <td class="rc-author">${escapeHtml(_fmtAuthor(e.author))}</td>
       ${sizeCell(e.diff_add ?? null, e.diff_del ?? null)}

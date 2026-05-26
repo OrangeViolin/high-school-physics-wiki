@@ -163,7 +163,7 @@ function buildTable(entries, t, lang) {
     const magBadge = e.magnitude === 'major' ? `<span class="sh-badge sh-badge-major">${t('sh_major')}</span>` : '';
     const delta    = e.sizeDelta >= 0 ? `+${e.sizeDelta}` : `${e.sizeDelta}`;
     const deltaCls = e.sizeDelta >= 0 ? 'sh-delta-pos' : 'sh-delta-neg';
-    const ts       = e.timestamp.slice(0, 16).replace('T', ' ');
+    const ts       = core.timezone?.format?.(e.timestamp, { format: 'full' }) ?? e.timestamp.slice(0, 16).replace('T', ' ');
     const pageHref = `#${encodeURIComponent(e.page)}`;
     const histHref = `#?history=${encodeURIComponent(e.page)}`;
     const typeBadge = e.pageType ? `<span class="sh-type">${esc(e.pageType)}</span>` : '';

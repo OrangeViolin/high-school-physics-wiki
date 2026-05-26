@@ -66,7 +66,12 @@ export async function renderSpecialSettings(core) {
     <h2>${t('settings_special')}</h2>
     <p>→ <a href="#${encodeURIComponent('Special:Plugins')}">Special:Plugins</a> &nbsp;
        → <a href="#${encodeURIComponent('Special:All')}">Special:All</a></p>
+    <div id="plugin-settings"></div>
   `);
+  const container = document.getElementById('plugin-settings');
+  if (container && core.hooks?.onRenderSettings) {
+    await core.hooks.onRenderSettings.run(container);
+  }
 }
 
 /* ── Special:Plugins ── */

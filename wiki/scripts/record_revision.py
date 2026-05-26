@@ -234,7 +234,7 @@ def main() -> int:
                     "v": 2, "t": "delta", "id": rev_id, "ts": ts_int,
                     "au": args.author, "su": su_hash,
                     "sz": size_after, "lc": lc,
-                    "parent": last["id"] if last else None,
+                    "parent": last.get("id") if last else None,
                     "szb": size_before, "la": la, "lr": lr,
                     "dl": dl,
                 }

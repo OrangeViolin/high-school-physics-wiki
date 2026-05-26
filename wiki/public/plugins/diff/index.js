@@ -121,7 +121,7 @@ async function renderDiff(core, page, revId) {
     : `<div><em>${t('diff_first_version')}</em></div>`;
 
   const meta = `<div class="diff-meta">
-    <div><strong>${t('diff_cur_rev')}:</strong> <code>${escapeHtml(revId)}</code> · ${escapeHtml(fmtTimestamp(curMeta.timestamp))} · ${escapeHtml(curMeta.author)}</div>
+    <div><strong>${t('diff_cur_rev')}:</strong> <code>${escapeHtml(revId)}</code> · ${escapeHtml(fmtTimestamp(curMeta.timestamp, core))} · ${escapeHtml(curMeta.author)}</div>
     ${parentInfo}
     <div class="diff-summary">
       <span class="diff-added">+${chunks.filter(c => c.type === 'add').length}</span>
@@ -146,7 +146,11 @@ async function renderDiff(core, page, revId) {
 
 // ── 辅助：时间格式化 ──────────────────────────────────────────────────────────
 
-function fmtTimestamp(iso) {
+function fmtTimestamp(iso, core) {
+  // 优先使用 timezone 插件的格式化
+  if (core?.timezone?.format) {
+    return core.timezone.format(iso, { format: 'full' });
+  }
   try {
     const d = new Date(iso);
     const pad = n => String(n).padStart(2, '0');

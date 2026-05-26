@@ -42,6 +42,13 @@
 
   确认后将 `WIKI_LANG=zh`（或 `en`）写入 `local/config.md`，butler / enrich 等 skill 后续直接读取，无需重问。
 
+- [ ] **确认 TIMEZONE**：询问用户此 Wiki 的默认 IANA 时区（默认 `Asia/Shanghai`）
+
+  时区插件（timezone）在设置页面提供用户级别的时区覆盖，此处的 `TIMEZONE` 作为该 wiki 实例的默认值。
+  用户后续可在 `Special:Settings` 页面自行修改。
+
+  确认后将 `TIMEZONE=Asia/Shanghai`（或用户选定的其他时区）写入 `local/config.md`。
+
 - [ ] **验证工具链**：
   - `$MEMEX_ROOT` 已指向 `~/memex`，symlink 有效
   - Git 仓库（主库 + site submodule，如有）均已正确克隆
