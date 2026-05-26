@@ -85,7 +85,7 @@ function buildCitationLink(nnn, ppp, chapterMap, core, openBracket = '（') {
   }
   const title = `${volLabel} ¶${parseInt(ppp, 10)}`;
 
-  return `${openBracket}<a class="pn-citation" href="${href}" data-pn="pn-${pn}" title="${title}">${pn}</a>${closeBracket}`;
+  return `${openBracket}<a class="pn-citation" href="${href}" data-pn="pn-${pn}" title="${title}" target="_blank" rel="noopener">${pn}</a>${closeBracket}`;
 }
 
 export default {
