@@ -22,7 +22,7 @@
 
 | 前缀 | 全称 | 文件数 | 引用数 | 说明 |
 |------|------|--------|--------|------|
-| [ADM](#adm--memex-治理) | **Adm**in | 5 | 22 | memex 治理（RFC 评审/实施/review/定期提交/串行执行） |
+| [ADM](#adm--memex-治理) | **Adm**in | 6 | 22 | memex 治理（RFC 评审/实施/review/定期提交/串行执行/提交核验） |
 | [AFF](#aff--机构关联管理) | **Aff**iliation | 4 | 6 | 机构关联管理 |
 | [APP](#app--应用构造) | **App**lication | 5 | 1 | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 17 | 批量操作（BLK1-10） |
@@ -164,6 +164,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [ADM3-rfc-review](ADM3-rfc-review.md) | 20 | 2 | RFC 实施 review（pre-commit 输出结论/post-commit 写 Implementation 节+关闭 issue） | memex-admin | [aima] |
 | [ADM4-commit](ADM4-commit.md) | 15 | 12 | 定期提交 Wiki 变更（每17轮自动触发，通过 skill_commit.sh 打包页面/butler日志/基因表达日志，不自动 push） | general | [] |
 | [ADM5-serial-exec](ADM5-serial-exec.md) | 15 | 2 | 通用串行执行器（按 sequence 字段顺序执行子任务，单线程） | general | [memex] |
+| [ADM6-rfc-submission-audit](ADM6-rfc-submission-audit.md) | 15 | 1 | 核验各 wiki ref/rfc/ 下 RFC 文件是否已提交为 GitHub issue | memex-admin | [aima] |
 
 ### AFF · 机构关联管理
 
