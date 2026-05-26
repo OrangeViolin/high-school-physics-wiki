@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PN→页面 全覆盖映射表生成脚本。
 
 输出（到 output-dir）：
@@ -10,10 +9,6 @@
   python3 pn_coverage_mapping.py
   python3 pn_coverage_mapping.py --pages-dir docs/wiki/pages --registry docs/wiki/pages.json
   python3 pn_coverage_mapping.py --output-dir /tmp/pn-report
-
-⚠️ 弃用说明：本脚本使用遗留三段 PN 格式 (VOL-PAGE-PARA)，与 data-pn.md
-定义的 NNN-PPP(-SSS)? 标准格式不兼容。未迁移至 pn_patterns.py 共享正则。
-如需继续使用，请迁移至 pn_patterns.PN_ANCHOR_RE / PN_CITE_RE。
 """
 import os
 import re
@@ -23,17 +18,22 @@ import argparse
 from collections import defaultdict
 from pathlib import Path
 from page_utils import get_wiki_root, get_pages, get_registry, get_wiki_data, strip_wikilinks
+from pn_patterns import RE_PN_REF, PN_ANCHOR_RE
 
-# ── Default paths (override via CLI) ───────────────────────────────────────────
-WIKI_ROOT = get_wiki_root()
-DEFAULT_PAGES_DIR = str(get_pages(WIKI_ROOT))
-DEFAULT_REGISTRY = str(get_registry(WIKI_ROOT))
-DEFAULT_OUTPUT_DIR = str(get_wiki_data(WIKI_ROOT))
 
-# Regex: PN anchor [B-CC-PPP] in chapter pages
-PN_ANCHOR_RE = re.compile(r'\[(\d+)-(\d{2,4})-(\d{3})\]')
-# Regex: PN citation （B-CC-PPP）in content pages
-PN_CITE_RE = re.compile(r'（(\d+)-(\d{2,4})-(\d{3})）')
+def _pn_sort_key(pn):
+    """PN sorting key — handles both numeric and alphanumeric segments."""
+    parts = pn.split('-')
+    result = []
+    for p in parts:
+        try:
+            result.append((0, int(p)))
+        except ValueError:
+            result.append((1, p))
+    return result
+
+
+# 默认路径（可通过 CLI 覆盖）
 
 
 def parse_frontmatter(text):
@@ -76,9 +76,11 @@ def extract_pn_anchors(text):
         if m:
             if current_pn:
                 results.append((current_pn, ' '.join(current_text).strip()))
-            current_pn = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-            rest = PN_ANCHOR_RE.sub('', line.strip(), count=1).strip()
-            rest = strip_wikilinks(rest, prefer="page")
+            first = m.group(1)
+            second = m.group(2)
+            third = m.group(3)
+            current_pn = f"{first}-{second}-{third}" if third else f"{first}-{second}"
+            rest = strip_wikilinks(m.group(4).strip(), prefer="page")
             current_text = [rest]
         elif current_pn and line.strip():
             text_clean = strip_wikilinks(line.strip(), prefer="page")
@@ -92,7 +94,7 @@ def extract_pn_anchors(text):
 
 def extract_citations(text):
     """Extract all PN citations from a page."""
-    return [f"{m.group(1)}-{m.group(2)}-{m.group(3)}" for m in PN_CITE_RE.finditer(text)]
+    return [m.group(1) for m in RE_PN_REF.finditer(text)]
 
 
 def main():
@@ -177,7 +179,7 @@ def main():
         writer.writerow(['pn', 'chapter_page', 'paragraph_text',
                         'cited_pages_count', 'cited_pages', 'coverage_status'])
 
-        for pn in sorted(all_pns.keys(), key=lambda x: tuple(int(y) for y in x.split('-'))):
+        for pn in sorted(all_pns.keys(), key=_pn_sort_key):
             text = all_pns[pn]
             chapter_page = pn_to_chapter.get(pn, '')
             citing_pages = pn_to_pages.get(pn, [])
@@ -197,7 +199,7 @@ def main():
         writer = csv.writer(f)
         writer.writerow(['pn', 'chapter_page', 'paragraph_text'])
 
-        for pn in sorted(all_pns.keys(), key=lambda x: tuple(int(y) for y in x.split('-'))):
+        for pn in sorted(all_pns.keys(), key=_pn_sort_key):
             if pn not in pn_to_pages:
                 text = all_pns[pn]
                 chapter_page = pn_to_chapter.get(pn, '')

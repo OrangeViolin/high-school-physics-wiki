@@ -7,6 +7,10 @@ build_sentence_index.py — 句子索引构建脚本（通用，支持中英文 
   - ::: image pn=NNN-PPP：caption 行作为一个句子单元 → NNN-PPP-s1
   - ::: table pn=NNN-PPP：每个数据行（非表头/分隔线）→ NNN-PPP-r1, r2, ...
 
+PN 格式支持两段式（NNN-PPP）和三段式（VVV-NNN-PPP）：
+  - sid 字段保留完整 PN（含第三段，保证唯一性）
+  - pn 字段统一取前两段（NNN-PPP 或 VVV-NNN），作为检索索引键
+
 输出：wiki/data/sentence_index/<pn_prefix>.jsonl
 每行格式：{"sid": "001-001-s1", "pn": "001-001", "seq": 1, "type": "sent", "text": "...", "len": N}
 
@@ -26,8 +30,8 @@ from page_utils import get_pages, get_wiki_root, get_data_dir, strip_wikilinks
 WIKI_ROOT = get_wiki_root()
 OUT_DIR = get_data_dir(WIKI_ROOT) / "sentence_index"
 
-# ── PN 标记（支持两段式 NNN-PPP 和三段式 VV-NNN-PPP）──────────────────────
-_PN_RE = r'(?:[A-Z][A-Z0-9]{0,3}-\d{3}-\d{3,4}|[A-Z0-9]{1,4}-\d{1,4})'
+# ── PN 标记（支持两段式 NNN-PPP 和三段式 VVV-NNN-PPP，与 pn_patterns.py 一致）─
+_PN_RE = r'[A-Z0-9]{3}-\d{3,4}(?:-\d{3,4})?'
 PARA_RE = re.compile(rf'^\[({_PN_RE})\](.*)', re.DOTALL)
 BLOCK_OPEN_RE = re.compile(rf'^:::\s+(image|table)\s+pn=({_PN_RE})')
 BLOCK_CLOSE_RE = re.compile(r'^:::\s*$')
@@ -141,6 +145,14 @@ def split_sentences(text: str, lang: str = 'zh') -> list[str]:
     return _split_zh(text)
 
 
+def normalize_pn(pn: str) -> str:
+    """三段式 PN（VVV-NNN-PPP）取前两段作索引键；两段式原样返回。"""
+    parts = pn.split('-')
+    if len(parts) >= 3:
+        return f'{parts[0]}-{parts[1]}'
+    return pn
+
+
 def _parse_frontmatter(content: str) -> dict:
     fm: dict = {}
     m = re.match(r'^---\s*\n(.*?)\n---', content, re.DOTALL)
@@ -217,7 +229,7 @@ def parse_chapter(md_path: Path, lang: str = 'zh') -> tuple[str, list[dict]]:
                 caption = clean(line)
                 if caption:
                     units.append({
-                        'sid': f'{block_pn}-s1', 'pn': block_pn,
+                        'sid': f'{block_pn}-s1', 'pn': normalize_pn(block_pn),
                         'seq': 1, 'type': 'sent', 'text': caption, 'len': len(caption),
                     })
                 in_image_content = False
@@ -232,7 +244,7 @@ def parse_chapter(md_path: Path, lang: str = 'zh') -> tuple[str, list[dict]]:
             if row_text:
                 table_row_num += 1
                 units.append({
-                    'sid': f'{block_pn}-r{table_row_num}', 'pn': block_pn,
+                    'sid': f'{block_pn}-r{table_row_num}', 'pn': normalize_pn(block_pn),
                     'seq': table_row_num, 'type': 'row',
                     'text': row_text, 'len': len(row_text),
                 })
@@ -244,12 +256,13 @@ def parse_chapter(md_path: Path, lang: str = 'zh') -> tuple[str, list[dict]]:
             rest = clean(m_para.group(2).strip())
             if not rest:
                 continue
+            pn_key = normalize_pn(current_pn)
             for i, s in enumerate(split_sentences(rest, lang=lang), 1):
                 if _CITATION_ONLY_RE.match(s):
                     continue
                 if len(s) >= min_len:
                     units.append({
-                        'sid': f'{current_pn}-s{i}', 'pn': current_pn,
+                        'sid': f'{current_pn}-s{i}', 'pn': pn_key,
                         'seq': i, 'type': 'sent', 'text': s, 'len': len(s),
                     })
 

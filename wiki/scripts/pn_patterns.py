@@ -53,6 +53,10 @@ PN_CARET_CITE_RE = re.compile(rf'\[\^({VOL})-({PP})(?:-({PP}))?\]')
 # (NNN-PPP) or (VVV-NNN-PPP) — half-width bracket variant (English wikis)
 RE_PN_HALF = re.compile(rf'\({VOL}-{PP}(?:-{PP})?\)')
 
+# [（(]NNN-PPP[）)] or [（(]VVV-NNN-PPP[）)] — both bracket types, full PN in group(1)
+# Used by pn_validator.py for extraction from wiki page content.
+RE_PN_REF = re.compile(rf'[（(]({VOL}-{PP}(?:-{PP})?)[）)]')
+
 def _detect_pn_lang() -> str:
     """Read WIKI_LANG from local/config.md (cwd = wiki root)."""
     try:

@@ -13,16 +13,9 @@ pn_validator.py — PN 引用有效性校验模块。
 
 from __future__ import annotations
 import json, re, sys
-from collections import Counter
 from pathlib import Path
 
-
-# ── PN 引用提取 ───────────────────────────────────────────────────────────
-
-# 匹配全角（中文）和半角（英文）括号内的 PN
-# 两段：NNN-PPP（001-042），三段：VVV-NNN-PPP（GEN-033-042）
-# NNN/VVV = 3 位大写字母或数字，PPP = 3–4 位数字
-RE_PN_REF = re.compile(r'[（(]([A-Z0-9]{3}-\d{3,4}(?:-\d{3,4})?)[）)]')
+from pn_patterns import RE_PN_REF
 
 
 def extract_pn_refs(text: str) -> list[tuple[str, str]]:
@@ -169,8 +162,8 @@ def validate(
 
     for pn, context in refs:
         parts = pn.split('-')
-        # 三段 PN（VVV-NNN-PPP）取中间段作为章节号，两段 PN（NNN-PPP）取第一段
-        nnn = parts[1] if len(parts) == 3 else parts[0]
+        # sentence_index 文件名 = 两段 PN 的首两段（VVV-NNN 或 NNN）
+        nnn = '-'.join(parts[:2]) if len(parts) == 3 else parts[0]
 
         # 存在性检查
         chapter_entries = index.get(nnn, [])
