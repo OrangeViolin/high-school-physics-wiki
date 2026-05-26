@@ -22,3 +22,18 @@ created: 2026-05-27
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/200
 **补充说明**: 关键词提取需同时支持中文（字级 n-gram）和英文（词级 token）及混合场景。
+
+## ADM2 实施（2026-05-27）
+
+| 实施项 | 文件 | 状态 |
+|-------|------|------|
+| 新增 pn_validator.py 模块 | `wiki/scripts/pn_validator.py` | ✅ |
+| 修改 add_page.py | `wiki/scripts/add_page.py` | ✅ |
+| 修改 edit_page.py | `wiki/scripts/edit_page.py` | ✅ |
+
+## ADM3 Review（2026-05-27）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
