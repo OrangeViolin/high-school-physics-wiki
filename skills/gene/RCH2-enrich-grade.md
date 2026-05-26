@@ -14,6 +14,12 @@ born: 2026-05-10
 
 **定义**：专项提升质量等级（stub→basic→standard→featured→premium），针对明确质量缺口补写。
 
+## 前置读 LAW
+
+开始执行前，先阅读目标 wiki 的 LAW.md：
+- **§三 段落编号（PN）映射规则** — PN 格式、括号风格
+- **§五 页面 slug 命名规范** — slug 格式约定
+
 ## ⚠️ 铁律：禁止纯标签升级
 
 RCH2 **绝对禁止**只修改 frontmatter 的 `quality:` 字段而不添加实质内容。必须：
