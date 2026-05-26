@@ -22,3 +22,22 @@ created: 2026-05-26
 **规范预检**: OK — 路径、命名均合规，不涉及宪法修改
 **安全预检**: OK — 只读操作，无安全风险
 **GitHub issue**: https://github.com/baojie/memex/issues/196
+
+## ADM2 实施（2026-05-27）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | 创建 `skills/gene/ADM6-rfc-submission-audit.md` | ✅ | 五步流程完整实现 |
+| 2 | 更新 _README.md / _USAGE.md | ✅ | ADM 组增至 6 基因 |
+
+**Commits**:
+- `bf6c246`: implement RFC-AIMA-0080: 新增 ADM6-rfc-submission-audit 基因
+
+## ADM3 Review（2026-05-27）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
