@@ -1,6 +1,6 @@
 # RFC-memex-0033: 时区插件——设置可选本地时区，时间按本地显示
 
-- **Status**: proposed
+- **Status**: implemented
 - **Date**: 2026-05-27
 - **Issue**: https://github.com/baojie/memex/issues/198
 - **Source wiki**: memex
@@ -93,3 +93,10 @@ timezone 插件在初始化时读取此配置作为默认值，用户后续可�
 5. 在设置页面加入时区选择器
 6. BIRTH 初始化流程增加时区询问，写入 `local/config.md`
 7. 检查并改造其他涉及时间显示的插件
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-05-27
+**Commits**:
+- baojie/memex@e8c2c9c61234b62eb029fd6cb01a7e2d3f1ebfae: feat(plugins): 实现 RFC-memex-0033 时区插件
