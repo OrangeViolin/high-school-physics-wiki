@@ -237,7 +237,7 @@ def main() -> int:
                 parent_ln = (hist_entries[snap_idx]["ln"].split()
                              if snap_idx >= 0 else [])
                 for j in range(snap_idx + 1, len(hist_entries)):
-                    parent_ln = _apply_delta(parent_ln, hist_entries[j]["dl"])
+                    parent_ln = _apply_delta(parent_ln, hist_entries[j].get("dl", []))
 
                 dl   = _compute_delta(parent_ln, current_ln)
                 la   = sum(1 for op in dl if op[0] == "ins")

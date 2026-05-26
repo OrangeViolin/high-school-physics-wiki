@@ -212,7 +212,7 @@ def main() -> int:
                     parent_ln = (entries[snap_idx]["ln"].split()
                                  if snap_idx >= 0 else [])
                     for j in range(snap_idx + 1, len(entries)):
-                        parent_ln = _apply_delta(parent_ln, entries[j]["dl"])
+                        parent_ln = _apply_delta(parent_ln, entries[j].get("dl", []))
                     parent_lines = [_resolve_line(h, regs) for h in parent_ln]
                     parent_content = "\n".join(parent_lines) + "\n" if parent_lines else ""
                 diff_chunks = _diff(parent_content, content)
@@ -223,7 +223,7 @@ def main() -> int:
                 parent_ln = (entries[snap_idx]["ln"].split()
                              if snap_idx >= 0 else [])
                 for j in range(snap_idx + 1, len(entries)):
-                    parent_ln = _apply_delta(parent_ln, entries[j]["dl"])
+                    parent_ln = _apply_delta(parent_ln, entries[j].get("dl", []))
 
                 dl   = _compute_delta(parent_ln, current_ln)
                 la   = sum(1 for op in dl if op[0] == "ins")

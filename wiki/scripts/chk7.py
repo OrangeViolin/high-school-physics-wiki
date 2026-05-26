@@ -76,6 +76,7 @@ def check_all(pw_page, base_url, slug):
 
     # S5 — History
     goto(pw_page, f'{base_url}/#?history={enc}')
+    pw_page.wait_for_timeout(1500)
     hist_table = pw_page.locator('table.recent-changes.hist')
     if hist_table.count() == 0:
         results['S5'] = ('fail', 'History 表格未渲染')
@@ -90,6 +91,7 @@ def check_all(pw_page, base_url, slug):
 
     # S6 — Recent 收录
     goto(pw_page, f'{base_url}/#Special:Recent')
+    pw_page.wait_for_timeout(1500)
     rc_cells = pw_page.locator('td.rc-page').all_inner_texts()
     found_in_recent = any(slug in t for t in rc_cells)
     recent_time = None
