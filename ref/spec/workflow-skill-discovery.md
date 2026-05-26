@@ -91,6 +91,7 @@ Skill 构造是一个**经验提炼**过程：把在实际执行中反复出现�
 4. **关联脚本**：如动作需要脚本支撑，在文件中明确脚本路径和调用方式
 5. **质量标注**：初始标注 `status: draft`，经一次真实验证后升为 `beta`，三次后升为 `stable`
 6. **更新 README**：在 `skills/gene/README.md` 对应前缀节追加条目，更新统计行和前缀表文件数
+7. **更新 _KEYWORDS.md**：在 `skills/gene/_KEYWORDS.md` 中为新 gene 添加索引条目（keywords/aliases/triggers），或运行 `python3 wiki/scripts/build_gene_keywords.py` 自动重新生成
 
 ### 3b. 文学 wiki 方法论页面（MTD1）
 
