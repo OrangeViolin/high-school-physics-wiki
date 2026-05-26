@@ -18,7 +18,7 @@
     - 退出码 2 可加 --allow-citation-edit 跳过（仅限去重/纠错）
     - 退出码 3/4 可加 --allow-shrink 跳过（仅限 redirect/merge）
     - prose 段落含 ≥2 个 `——` → 拒绝（退出码 7，见 ref/散文质量强制规范.md）
-    - prose 段落超 200 字 → 拒绝（退出码 8，见 ref/散文质量强制规范.md）
+    - prose 段落超阈值（英文 400 字/中文 200 字）→ 拒绝（退出码 8，见 ref/散文质量强制规范.md）
 """
 from __future__ import annotations
 import argparse, os, re, subprocess, sys
@@ -44,7 +44,7 @@ CITATION_SECTION = "## 原文引用"
 
 # 散文质量阈值（见 ref/散文质量强制规范.md）
 MAX_EMDASH_PER_PARA = 1      # 每段最多 1 个 ——
-MAX_PARA_LEN         = 200    # 每段最多 200 字
+MAX_PARA_LEN = 400 if _detect_lang(WIKI_ROOT) == 'en' else 200  # 英文 400，中文 200
 
 
 def _has_citation(text: str) -> bool:
@@ -231,7 +231,7 @@ def main() -> None:
         [sys.executable, str(REC), args.slug,
          "--summary", args.summary or (f"edit: {args.slug}" if _detect_lang(WIKI_ROOT) == 'en' else f"编辑: {args.slug}"),
          "--author", args.author],
-        capture_output=True, text=True, cwd=ROOT
+        capture_output=True, text=True, cwd=WIKI_ROOT
     )
     print(r.stdout, end="")
     if r.returncode != 0:
