@@ -7,7 +7,7 @@ PN format:
   Image block:              ::: image pn=NNN-PPP
 
 Chapter part (NNN / NNNN): 3 or 4 digits, or P-prefix (P01, P02 …)
-Volume prefix (VVV):       1-4 letter-start alphanumeric, or 1-2 digit-only (e.g. "3")
+Volume prefix (VVV):       1-4 letter-start (e.g. GEN, BH), 2-4 digit-start (e.g. 2CO), or 1-2 digit-only (e.g. "3")
 Paragraph part (PPP / PPPP): 3 or 4 digits
 
 All scripts that need PN regexes should import from here instead of
@@ -24,8 +24,9 @@ from pathlib import Path
 
 # Chapter part: 3–4 digits, or P-prefix
 CH = r'(?:\d{3,4}|P\d{2})'
-# Volume prefix: letter-start alphanumeric 1-4, or digit-only 1-2 (e.g. "3" for three-body)
-VOL = r'(?:[A-Z][A-Z0-9]{0,3}|[1-9]\d?)'
+# Volume prefix: letter-start 1-4 (e.g. GEN, BH), digit-start with letter 2-4 (e.g. 2CO, 1SA),
+# or digit-only 1-2 (e.g. "3" for three-body). Order: letter-start first to avoid ambiguity.
+VOL = r'(?:[A-Z][A-Z0-9]{0,3}|[1-9][A-Z][A-Z0-9]{0,2}|[1-9]\d?)'
 # First segment: volume or chapter (order matters — VOL first to avoid [A-Z] prefix ambiguity)
 FIRST = rf'(?:{VOL}|{CH})'
 # Paragraph part: 3–4 digits
@@ -86,7 +87,7 @@ RE_BARE_PN = re.compile(rf'^[A-Z0-9]{{1,4}}-\d{{3,4}}(?:-\d{{3}})?$')
 # checking VOL-prefixed wiki pages.
 
 # Fragment used in lint patterns: volume or minimum digit chapter (3 digits)
-_LINT_CH = r'(?:[A-Z][A-Z0-9]{0,3}|[1-9]\d?|\d{3,4})'
+_LINT_CH = r'(?:[A-Z][A-Z0-9]{0,3}|[1-9][A-Z][A-Z0-9]{0,2}|[1-9]\d?|\d{3,4})'
 
 # A: multiple PNs in one full-width paren pair, comma-separated
 #    （001-038，003-001） → （001-038）（003-001）
