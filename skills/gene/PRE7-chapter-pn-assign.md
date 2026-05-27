@@ -31,12 +31,16 @@ blockquote引用：::: 块内第一个 PN 即为该引用的 PN
 ## 赋号流程
 
 ```python
-def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> tuple[str, int]:
+def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1,
+                         pn_format: str = "{chapter_num:03d}-{pn_counter:03d}") -> tuple[str, int]:
     """
     为章节内容分配 PN 编号
     返回 (标注后内容, 最后使用的 PPP 序号)
     chapter_num: 001-NNN（与章节 NNN 对应）
     start_pn: 起始段号（默认001）
+    pn_format: PN 格式模板，支持 chapter_num/pn_counter/pn_prefix/ppp 变量
+              默认 "{chapter_num:03d}-{pn_counter:03d}" → "001-001"
+              lingao 用法 "{pn_prefix}-{ppp:03d}" → "P01-001"
     """
     lines = content.split('\n\n')
     result = []
@@ -54,7 +58,7 @@ def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> t
         
         # 图片块（转为 ::: image 语义块）
         if re.match(r'^!\[', para) or re.match(r'^::: image', para):
-            pn_str = f'{chapter_num:03d}-{pn_counter:03d}'
+            pn_str = pn_format.format(chapter_num=chapter_num, pn_counter=pn_counter, pn_prefix=f"{chapter_num:03d}", ppp=pn_counter)
             if para.startswith(':::'):
                 # 已有 image 块，添加 pn 属性
                 result.append(f'::: image pn={pn_str}')
@@ -68,7 +72,7 @@ def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> t
         
         # 代码块（整块分配一个 PN）
         if para.startswith('```'):
-            pn_str = f'{chapter_num:03d}-{pn_counter:03d}'
+            pn_str = pn_format.format(chapter_num=chapter_num, pn_counter=pn_counter, pn_prefix=f"{chapter_num:03d}", ppp=pn_counter)
             result.append(para + f'\n<!-- pn={pn_str} -->')
             pn_counter += 1
             i += 1
@@ -77,14 +81,14 @@ def assign_pn_to_chapter(content: str, chapter_num: int, start_pn: int = 1) -> t
         # 多行对话块（合并后分配一个 PN）
         if is_dialog_block(para):
             dialog_content, consumed = merge_dialog_block(lines, i)
-            pn_str = f'{chapter_num:03d}-{pn_counter:03d}'
+            pn_str = pn_format.format(chapter_num=chapter_num, pn_counter=pn_counter, pn_prefix=f"{chapter_num:03d}", ppp=pn_counter)
             result.append(f'[{pn_str}]\n> {dialog_content}')
             pn_counter += 1
             i += consumed
             continue
         
         # 普通文本段落：PN 前置，紧靠正文
-        pn_str = f'{chapter_num:03d}-{pn_counter:03d}'
+        pn_str = pn_format.format(chapter_num=chapter_num, pn_counter=pn_counter, pn_prefix=f"{chapter_num:03d}", ppp=pn_counter)
         result.append(f'[{pn_str}]' + para)
         pn_counter += 1
         i += 1
