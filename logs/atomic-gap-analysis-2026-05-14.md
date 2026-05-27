@@ -68,7 +68,7 @@
 
 **现有覆盖缺口**: FIX8-type-field-audit 审计现有类型是否正确。HKP11-reclassify 单页面操作。HKP53 批量迁移到已知目标体系。但缺乏"审查类型体系完备性 → 建议新增/合并类型 → 制定迁移计划 → 执行"的完整链路。
 
-**建议**: **FIX19-type-evolution** — 审查类型体系完备性，检测重复/重叠类型，建议新增类型，制定迁移计划
+**建议**: **EVV8-type-evolution** — 审查类型体系完备性，检测重复/重叠类型，建议新增类型，制定迁移计划
 
 ---
 
@@ -149,7 +149,7 @@
 | **P0** | HKP59-narrative-restructure（叙事逻辑重组） | 3 | 整理 |
 | **P1** | SCN16-cross-project-diff（跨项目差异） | 2 | 发现 |
 | **P1** | QUO18-foreshadowing-track（伏笔互见） | 2 | 洞察 |
-| **P1** | FIX19-type-evolution（类型演进） | 2 | 整理 |
+| **P1** | EVV8-type-evolution（类型演进） | 2 | 整理 |
 | **P1** | FIX20-systematic-fix-loop（修复闭环） | 3 | 纠错 |
 | **P2** | CHK3-content-boundary-audit（内容边界） | 3 | 纠错 |
 | **P2** | NEW30-field-batch-populate（字段批量回填） | 2 | 整理 |
