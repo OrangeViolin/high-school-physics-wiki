@@ -1105,7 +1105,7 @@ git add docs/wiki/backlinks.json
 #### 2.1-Z-PHQ Phase 级综合质检（分析开始前必须完成）
 
 > 执行 Phase 级综合质检：`$MEMEX_ROOT/ref/spec/workflow-phase-quality-check.md`
-> 产出：`logs/phase-quality-check/{YYYY-MM-DD}-phase2-phq.md`
+> 产出：`logs/grow/phase-quality-check/{YYYY-MM-DD}-phase2-phq.md`
 
 PHQ-A FAIL（注册不一致）→ 先修复，再继续后续步骤。
 PHQ 高优先级问题须在 2.1-Z-0 EVV6 之前修复完毕；中/低优先级记录后可继续。
@@ -1449,7 +1449,7 @@ butler_round_end: R{{N_end}}
 
 ### 2.1-Z-X 验收标准
 
-- [ ] PHQ 日志存在（`logs/phase-quality-check/{date}-phase2-phq.md`），高优先级问题已修复
+- [ ] PHQ 日志存在（`logs/grow/phase-quality-check/{date}-phase2-phq.md`），高优先级问题已修复
 - [ ] 所有类型均有 EVV6 均分记录（2-Z-0 完成）
 - [ ] `local/memory/grow_phase2_summary.md` 存在且无 `{{占位符}}`
 - [ ] 所有类型在文件中均标记「已关闭」且有关闭日期
@@ -2344,7 +2344,7 @@ if len(entries) >= limit:
 #### 3.1-Z-PHQ Phase 级综合质检
 
 在汇总日志之前，执行 `$MEMEX_ROOT/ref/spec/workflow-phase-quality-check.md`。
-产出：`logs/phase-quality-check/{YYYY-MM-DD}-phase3-phq.md`
+产出：`logs/grow/phase-quality-check/{YYYY-MM-DD}-phase3-phq.md`
 
 #### 3.1-Z-0 EVV6 全库评审
 
@@ -2465,7 +2465,7 @@ butler_round_end: R{{N_end}}
 > - **4-B Fix 轮**：每修复一批（同一类型或同一问题类别）后 commit，不攒多天再提交
 > - **commit 格式**：`bash wiki/scripts/skill_commit.sh "phase4/{{subtask}}: {{一句话描述}}"`
 >   例如：`phase4/4-B: fix P1 幻觉 3 处 (person)`、`phase4/4-C: EVV6 反思 person/concept`
-> - **产出文件 commit 范围**：修改的页面 + 对应 `logs/phase4/` 记录文件 + `pages.json`（如有变更）
+> - **产出文件 commit 范围**：修改的页面 + 对应 `logs/grow/phase4/` 记录文件 + `pages.json`（如有变更）
 
 ---
 
@@ -2496,9 +2496,9 @@ echo "$PHASE3_ROUNDS"
 grep -h -n "下一步\|待办\|建议\|未完成\|TODO\|留待\|后续\|Phase.4\|跳过\|本轮未" \
     logs/gene-express/*.md 2>/dev/null \
   | grep -v "^Binary" \
-  | sort > logs/phase4/phase3-unfinished-raw.txt
+  | sort > logs/grow/phase4/phase3-unfinished-raw.txt
 
-wc -l logs/phase4/phase3-unfinished-raw.txt
+wc -l logs/grow/phase4/phase3-unfinished-raw.txt
 ```
 
 #### 处置决策矩阵
@@ -2508,14 +2508,14 @@ wc -l logs/phase4/phase3-unfinished-raw.txt
 | 分类 | 判断标准 | 处置 |
 |------|---------|------|
 | **A 已覆盖** | 4-A lint 套件（4-A-1/4-A-2/4-A-3）会自动检查此项 | 标记「已覆盖」，跳过 |
-| **B 有价值** | 具体且有改善空间，属于 P1/P2 质量问题 | 加入 `logs/phase4/unfinished-backlog.md`，4-B 优先处理 |
+| **B 有价值** | 具体且有改善空间，属于 P1/P2 质量问题 | 加入 `logs/grow/phase4/unfinished-backlog.md`，4-B 优先处理 |
 | **C 可选** | 改进有益但不紧迫（P3），不影响进入 Phase 5 | 加入 housekeeping 队列 |
 | **D 已过时** | Phase 3 结束时已自然解决，或被新决策取代 | 直接丢弃，不记录 |
 
 #### 输出文件
 
 ```markdown
-<!-- logs/phase4/unfinished-backlog.md -->
+<!-- logs/grow/phase4/unfinished-backlog.md -->
 # Phase 3 遗留任务 Backlog
 
 生成时间: {{date}}
@@ -2540,12 +2540,12 @@ wc -l logs/phase4/phase3-unfinished-raw.txt
 - B 类条目计入 4-B 工作量估算；若 B 类 ≥ 5 项，4-B 须优先消化遗留任务再处理新 Lint 发现
 - 若 Phase 3 轮次日志不完整（< 80% 轮次有日志），在报告中注明覆盖缺口
 
-- [ ] `logs/phase4/phase3-unfinished-raw.txt` 已生成
-- [ ] `logs/phase4/unfinished-backlog.md` 已生成，B/C 类条目已分类
+- [ ] `logs/grow/phase4/phase3-unfinished-raw.txt` 已生成
+- [ ] `logs/grow/phase4/unfinished-backlog.md` 已生成，B/C 类条目已分类
 - [ ] B 类条目数量已记录（影响 4-B 优先级排序）
 
 ```bash
-git add logs/phase4/phase3-unfinished-raw.txt logs/phase4/unfinished-backlog.md
+git add logs/grow/phase4/phase3-unfinished-raw.txt logs/grow/phase4/unfinished-backlog.md
 bash wiki/scripts/skill_commit.sh "phase4/4-0: Phase 3 遗留任务扫描完成（B类 N 项）"
 ```
 
@@ -2558,8 +2558,8 @@ bash wiki/scripts/skill_commit.sh "phase4/4-0: Phase 3 遗留任务扫描完成�
 
 ```bash
 # 统一产出目录
-mkdir -p logs/phase4
-echo "# Phase 4 Lint Audit — $(date +%F)" > logs/phase4/lint-audit.md
+mkdir -p logs/grow/phase4
+echo "# Phase 4 Lint Audit — $(date +%F)" > logs/grow/phase4/lint-audit.md
 ```
 
 #### 4-A-1 格式规范性扫描（所有 wiki 必跑）
@@ -2578,7 +2578,7 @@ echo "# Phase 4 Lint Audit — $(date +%F)" > logs/phase4/lint-audit.md
 | `CHK6` | wiki 页面全量合规（C1–C9）| 合规报告 |
 | `FLD1` | description 字段为空或占位值 | 缺失页面列表 |
 | `FIX8` | 内容特征词 vs 类型声明一致性 | 误分类候选列表 |
-| `compute_quality.py --report` | 全库质量分布（stub/basic/…/premium）| 基准快照，写入 `logs/phase4/quality-baseline.md` |
+| `compute_quality.py --report` | 全库质量分布（stub/basic/…/premium）| 基准快照，写入 `logs/grow/phase4/quality-baseline.md` |
 
 > **CHK14 阈值**：零 PN 实质内容页 ≥ 5 页 → 本轮 Phase 4 质检不通过，须修至低于阈值方可继续。
 
@@ -2643,7 +2643,7 @@ QUO23 四类结果：
 
 ---
 
-**幻觉扫描产出**：写入 `logs/phase4/hallucination-report.md`，按 H1/H2/H3 分节，
+**幻觉扫描产出**：写入 `logs/grow/phase4/hallucination-report.md`，按 H1/H2/H3 分节，
 P1 条目（FABRICATED_QUOTE、not_in_corpus、裸断言密度超标页面）单独汇总至文件头。
 
 > **强制停轮阈值**（进入 4-B 前检查，any-of）：
@@ -2669,7 +2669,7 @@ P1 条目（FABRICATED_QUOTE、not_in_corpus、裸断言密度超标页面）单
 
 #### 4-A-4 问题汇总与优先级分级
 
-合并 4-A-1 / 4-A-2 / 4-A-3 所有输出，写入 `logs/phase4/lint-audit.md` 头部：
+合并 4-A-1 / 4-A-2 / 4-A-3 所有输出，写入 `logs/grow/phase4/lint-audit.md` 头部：
 
 | 优先级 | 标准 | 处理 |
 |--------|------|------|
@@ -2677,14 +2677,14 @@ P1 条目（FABRICATED_QUOTE、not_in_corpus、裸断言密度超标页面）单
 | P2 | 影响完整性（frontmatter 缺字段、空 wikilink、`wrong_pn`）| 4-B 修复 |
 | P3 | 影响格式（标点、破折号、`no_citation_needed` PN）| 4-B 酌情修复，可降级至 housekeeping |
 
-- [ ] `logs/phase4/lint-audit.md` 已生成，包含各 gene 输出摘要
-- [ ] `logs/phase4/hallucination-report.md` 已生成，P1 条目已汇总至头部
-- [ ] `logs/phase4/quality-baseline.md` 已生成（4-Z 对比用）
+- [ ] `logs/grow/phase4/lint-audit.md` 已生成，包含各 gene 输出摘要
+- [ ] `logs/grow/phase4/hallucination-report.md` 已生成，P1 条目已汇总至头部
+- [ ] `logs/grow/phase4/quality-baseline.md` 已生成（4-Z 对比用）
 - [ ] P1/P2/P3 问题数已统计，强制停轮阈值已核查
 - [ ] CHK14 零 PN 实质内容页 < 5 页（≥ 5 页则 4-B 须优先补注）
 
 ```bash
-git add logs/phase4/lint-audit.md logs/phase4/hallucination-report.md logs/phase4/quality-baseline.md
+git add logs/grow/phase4/lint-audit.md logs/grow/phase4/hallucination-report.md logs/grow/phase4/quality-baseline.md
 bash wiki/scripts/skill_commit.sh "phase4/4-A: Lint 扫描完成（P1=N, P2=N, P3=N）"
 ```
 
@@ -2719,7 +2719,7 @@ bash wiki/scripts/skill_commit.sh "phase4/4-A: Lint 扫描完成（P1=N, P2=N, P
 
 #### 4-B-2 Fix 轮执行记录
 
-每轮 Fix 写入 `logs/phase4/fix-YYYY-MM-DD-NNN.md`，frontmatter：
+每轮 Fix 写入 `logs/gene-express/YYYY-MM-DD-R{R}-FIX-phase4-NNN.md`，frontmatter：
 
 ```yaml
 ---
@@ -2739,14 +2739,14 @@ blocked_items: N               # 待 RFC 落地才能修复的问题数
 
 - [ ] 所有 P1 问题已修复或记录为 blocked（附 RFC 编号）
 - [ ] 所有触发模板修订的系统性问题已更新对应 `local/template/`
-- [ ] 触发 RFC 的 memex 问题已提交，编号记入 `logs/phase4/lint-audit.md`
-- [ ] `logs/phase4/fix-summary.md` 存在，记录修复前后 P1/P2 数量对比
+- [ ] 触发 RFC 的 memex 问题已提交，编号记入 `logs/grow/phase4/lint-audit.md`
+- [ ] `logs/grow/phase4/fix-summary.md` 存在，记录修复前后 P1/P2 数量对比
 
 > **4-B Commit 节律**：每修复一批（同类型或同问题类别）立即 commit，不积压多天。
 
 ```bash
 # 每轮 Fix 完成后
-git add docs/wiki/pages.json docs/wiki/pages/ local/template/ logs/phase4/
+git add docs/wiki/pages.json docs/wiki/pages/ local/template/ logs/grow/phase4/
 bash wiki/scripts/skill_commit.sh "phase4/4-B: fix {{问题类别}} {{N}}处 ({{type}})"
 # 例：phase4/4-B: fix P1 幻觉 3 处 (person)
 # 例：phase4/4-B: 更新模板 local/template/person-schema.md 补充「每句有据」约束
@@ -2779,7 +2779,7 @@ EVV6（类型模板元反思）
   → 若发现 schema 缺失 → 更新 local/template/<type>-schema.md
   → EVV1（页面 schema 逐页复查，随机抽 3–5 页样本）
   → 若抽检发现系统性内容问题 → 返回 4-B Fix 轮
-  → 写入类型反思日志 logs/phase4/evv6-<type>-YYYY-MM-DD.md
+  → 写入类型反思日志 logs/gene-express/YYYY-MM-DD-R{R}-EVV6-{type}-phase4.md
 ```
 
 均分参考基准（来自 Phase 3 EVV6）：
@@ -2792,7 +2792,7 @@ EVV6（类型模板元反思）
 
 #### 4-C-3 完成条件
 
-- [ ] 所有已建立类型均有 `logs/phase4/evv6-<type>-*.md` 日志
+- [ ] 所有已建立类型均有 `logs/gene-express/*-EVV6-{type}-phase4.md` 日志
 - [ ] 所有均分 < 70 的类型模板已修订
 - [ ] 类型反思汇总表填写完整：
 
@@ -2804,7 +2804,7 @@ EVV6（类型模板元反思）
 
 ```bash
 # 每种类型 EVV6 完成后
-git add logs/phase4/evv6-{{type}}-*.md local/template/{{type}}-schema.md
+git add logs/gene-express/*-EVV6-{{type}}-phase4.md local/template/{{type}}-schema.md
 bash wiki/scripts/skill_commit.sh "phase4/4-C: EVV6 反思完成 {{type}}（均分 N→N）"
 ```
 
@@ -2823,7 +2823,7 @@ bash wiki/scripts/skill_commit.sh "phase4/4-C: EVV6 反思完成 {{type}}（均�
 
 ```
 发现候选 ≥ 10，语义明确
-  → 执行 FIX19（类型体系演进）
+  → 执行 EVV8（类型体系演进）
   → 补建 local/template/<new-type>-schema.md
   → 更新 types.js TYPE_LABELS（按 WIKI_LANG）
   → 现有词条按需重新分类（type 字段更新）
@@ -2833,11 +2833,11 @@ bash wiki/scripts/skill_commit.sh "phase4/4-C: EVV6 反思完成 {{type}}（均�
   → 记入 logs/butler/queue.md P3 节，Phase 5 持续观察
 ```
 
-- [ ] `SCN23` 扫描已执行，结果写入 `logs/phase4/type-discovery.md`
+- [ ] `SCN23` 扫描已执行，结果写入 `logs/grow/phase4/type-discovery.md`
 - [ ] 所有新类型决策（新建 or 搁置）有明确记录
 
 ```bash
-git add logs/phase4/type-discovery.md local/template/ docs/wiki/pages.json
+git add logs/grow/phase4/type-discovery.md local/template/ docs/wiki/pages.json
 bash wiki/scripts/skill_commit.sh "phase4/4-D: 新类型勘探完成（发现 N 类，搁置 N 类）"
 ```
 
@@ -2905,7 +2905,7 @@ print(f'featured%: {(quals.get("featured", 0) + quals.get("premium", 0)) / len(e
 
 #### 4-Z-B 退出条件（全部满足方可进入 Phase 5）
 
-- [ ] `logs/phase4/lint-audit.md` 所有 P1 问题已修复或有明确 RFC 编号
+- [ ] `logs/grow/phase4/lint-audit.md` 所有 P1 问题已修复或有明确 RFC 编号
 - [ ] 所有已建立的类型（包括 Phase 1–3 全程建立的类型）完成 EVV6 + EVV1 抽检，日志存在
 - [ ] 均分 < 70 的类型模板已修订
 - [ ] 新类型勘探结论明确（type-discovery.md 存在）
@@ -2928,7 +2928,7 @@ entries = {k: v for k, v in d['pages'].items()
 quals = Counter(v.get('quality', '?') for v in entries.values())
 total = len(entries)
 
-# 从 logs/phase4/lint-audit.md 读取 P1/P2/P3 数（或手动填入）
+# 从 logs/grow/phase4/lint-audit.md 读取 P1/P2/P3 数（或手动填入）
 p1_found = "{{p1_found}}"
 p1_fixed = "{{p1_fixed}}"
 p1_blocked = "{{p1_blocked}}"
@@ -3534,7 +3534,7 @@ for slug, n_links in standard_pages[:20]:
 - [ ] featured + premium 页面总数 ≥ `phase5_featured_target`
 - [ ] APP5 已运行，首页精选列表已更新
 - [ ] 每个精品页的 `compute_quality.py` 验证通过
-- [ ] 精品冲刺日志 `logs/phase5/featured-sprint.md` 存在
+- [ ] 精品冲刺日志 `logs/grow/phase5/featured-sprint.md` 存在
 
 ---
 
@@ -3553,7 +3553,7 @@ for slug, n_links in standard_pages[:20]:
 | 章节覆盖分析 | `SCN20-chapter-scan-progress` | 各章已建/未建页面比例 |
 | 跨 wiki 对比（可选）| `SCN16-cross-project-diff` | 与同类 wiki 的覆盖差距 |
 
-产出文档：`logs/phase5/coverage-audit.md`
+产出文档：`logs/grow/phase5/coverage-audit.md`
 
 格式：
 ```markdown
@@ -3585,7 +3585,7 @@ for q in ('stub', 'basic', 'standard', 'featured', 'premium'):
 - 对所有 featured/premium 页面运行 `KLG4`（准确率抽样），确认内容真实性
 - 运行 `RSN3`（跨页矛盾扫描），发现需要修正的事实冲突
 
-产出文档：`logs/phase5/quality-audit.md`
+产出文档：`logs/grow/phase5/quality-audit.md`
 
 #### 5-Z-3 洞察反思
 
@@ -3598,7 +3598,7 @@ for q in ('stub', 'basic', 'standard', 'featured', 'premium'):
 | 空白洞察列举 | 人工反思：wiki 回答了哪些问题？哪些问题还没有答案？| 待答问题清单 |
 | 矛盾与张力 | `RSN3` 产出的矛盾列表中，哪些是史料本身的张力（有洞察价值）？| 洞察候选 |
 
-产出文档：`logs/phase5/insight-audit.md`
+产出文档：`logs/grow/phase5/insight-audit.md`
 
 格式：
 ```markdown
@@ -3653,10 +3653,10 @@ json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2
 print('Phase 5 state 固化完成')
 ```
 
-- [ ] `logs/phase5/coverage-audit.md` 存在
-- [ ] `logs/phase5/quality-audit.md` 存在
-- [ ] `logs/phase5/insight-audit.md` 存在
-- [ ] `logs/phase5/featured-sprint.md` 存在，精品页数 ≥ `phase5_featured_target`
+- [ ] `logs/grow/phase5/coverage-audit.md` 存在
+- [ ] `logs/grow/phase5/quality-audit.md` 存在
+- [ ] `logs/grow/phase5/insight-audit.md` 存在
+- [ ] `logs/grow/phase5/featured-sprint.md` 存在，精品页数 ≥ `phase5_featured_target`
 - [ ] `local/memory/grow_phase5_summary.md` 存在，三维结论明确
 - [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `6`（或 `mature`）
 - [ ] `SCN26` 发现的高价值洞察候选已写入 `logs/butler/queue.md`
@@ -3664,3 +3664,443 @@ print('Phase 5 state 固化完成')
 ---
 
 > **Phase 5 完成后**：根据三维反思结论，进入 Phase 6（定向扩张/专题深化）或宣告 wiki 进入成熟维护期。
+
+---
+
+## Phase 6 — 洞察落地与成熟期过渡
+
+**定位**：Phase 2–3 是量的扩张，Phase 4 是质的审计，Phase 5 是质的深化 + 聚合查询。Phase 6 处理的是 Phase 5 没有解决的问题：wiki 有了大量高质量词条和查询页面，但它们还只是"信息的集合"，而不是"知识的合成"。
+
+**Phase 6 入口**：将 `butler.json` 的 `grow_phase` 更新为 `"6-0"`，启动遗留扫描。
+
+**子阶段推进顺序**：`6-0` → `6-A` → `6-B`（循环）→ `6-C` → `6-D` → `6-E` → `6-F` → `6-G` → `6-H` → `6-Z` → `mature`
+
+Phase 6 = **洞察落地 + 类型体系成熟 + 成熟期过渡**，五条主线：
+
+1. **类型体系反思**：在扩张前先做类型裂变审查，确保后续建页使用正确 type
+2. **覆盖率尾部收尾**：定向补 Phase 5-Z-1 的高优先级缺口，非滚动扩张
+3. **主页精选冲刺**：30 页旗舰词条全量深度处理——refactor + enrich + 幻觉核验 + PN 精确核验
+4. **洞察文章建设**：把 SCN26 候选写成有论点的分析性综述（type=insight）
+5. **PN 全量质检**：全库行内 PN 断言核验（ADM5 × QUO23）
+
+---
+
+### 6-0 遗留扫描
+
+**目标**：继承 Phase 5 的遗留工作，避免断层。
+
+操作：
+- 读取 `logs/grow/phase5/` 下三份审计报告（coverage/quality/insight）
+- 读取 `logs/butler/queue.md`，提取 Phase 5 阶段加入但未完成的任务
+- 读取 `local/memory/grow_phase5_summary.md`，提取"建议下一步行动"
+
+输出：`logs/grow/phase6/phase5-handoff.md`（遗留任务清单 + 优先级排序）
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-A"`，进入下一节循环。
+
+---
+
+### 6-A 类型体系反思（EVV7）
+
+**目标**：在补建缺口之前先完成类型裂变审查，使后续 6-B 建页直接使用正确的 type，避免事后批量迁移。
+
+执行步骤：
+
+1. 扫描全库类型分布（EVV7 Step 1），识别大型 type（页面数 ≥ 总页面数的 10%）
+2. 若无候选 type → 创建空的 `logs/grow/phase6/evv7-reviewed-types.md`，直接推进到 `"6-B"`
+3. 对每个候选 type，运行 `EVV7-type-fission-reflect`（每轮一个）：
+   - 分析内部异质性 → 提出裂变方案 → 人工审核
+   - 审核通过：设计新 type 模板、批量迁移 `type` 字段、重建注册表、更新 CLAUDE.md Page Types 表
+   - 审核否决：记录否决原因
+4. 每轮结束后在 `logs/grow/phase6/evv7-reviewed-types.md` 追加一行：
+   ```
+   | {type} | {页面数} | 裂变→{new-type} / 否决:{原因} | {日期} |
+   ```
+5. 继续下一个候选 type，直到全部候选均出现在追踪文件中
+
+**状态追踪**：`logs/grow/phase6/evv7-reviewed-types.md` 防止重复处理——butler 每次进入 6-A 时先读此文件，已审查的 type 跳过。
+
+退出条件：全部候选大型 type 均已出现在 `evv7-reviewed-types.md`。
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-B"`。
+
+---
+
+### 6-B 覆盖率尾部扫描
+
+**目标**：定向补建 Phase 5-Z-1 识别的高优先级缺口（类型裂变已在 6-A 完成，建页使用正确 type）。
+
+**循环结构**（butler 每轮执行）：
+
+1. 读取 `logs/grow/phase5/coverage-audit.md` 的高优先级缺口列表，与 `pages.json` 比对，得出**当前剩余未建缺口**
+2. **退出条件 A（正常退出）**：剩余缺口为零 → 写 `logs/grow/phase6/coverage-sprint.md`，将 `butler.json` 的 `grow_phase` 更新为 `"6-C"`
+3. **退出条件 B（边际衰减退出）**：连续 3 轮本轮建页数 = 0（候选实体无足够素材）→ 写 `logs/grow/phase6/coverage-sprint.md`（注明：部分缺口因素材不足跳过），将 `butler.json` 的 `grow_phase` 更新为 `"6-C"`
+4. 若仍有缺口且未触发边际衰减 → 选取本轮补建目标（优先 candidate ≥ 5 且无页面的实体，每轮 5–10 页），执行 `NEW1`
+5. 补建完成后更新 `pages.json`，记录本轮新建页数，继续下一轮
+
+`logs/grow/phase6/coverage-sprint.md` 格式：
+
+```markdown
+# Phase 6 覆盖率冲刺报告
+
+- 初始高优先级缺口数：N
+- 最终剩余缺口数：M
+- 各轮建页数：[N1, N2, ..., Nk]
+- 退出原因：正常完成 / 连续3轮零产出（M个缺口因素材不足跳过）
+```
+
+---
+
+### 6-C 主页精选冲刺（30 页）
+
+**目标**：精选 30 页旗舰词条作为 wiki 主页展示内容，逐页做深度 refactor + enrich + 全量质检，杜绝幻觉和 PN 不准确，确保旗舰级品质。
+
+#### 6-C-1 选页
+
+选页来源（综合打分，最终列表固定 30 页）：
+
+- `logs/grow/phase5/featured-sprint.md` 中评分最高的 featured 页
+- `logs/grow/phase5/quality-baseline.md` 中的精品词条
+- 人工指定的高优先级词条（wiki 核心人物/事件/概念）
+
+将最终 30 页 slug 写入 `logs/grow/phase6/flagship-pages.md`，后续所有步骤以此文件为对象列表。
+
+#### 6-C-2 逐页深度处理
+
+对 `flagship-pages.md` 中每页，用 ADM5 串行执行（每页间隔 5 秒），对每页依次完成：
+
+1. **结构 refactor**：按 `local/template/{type}-schema.md` 检查章节完整性，补全缺失必填节，修正节名
+2. **内容 enrich**：深度扩写薄弱节，目标 SCN14 ≥ 88；不达标则继续扩写直到达标
+3. **幻觉核验**（KLG4 单页模式）：提取 5–10 个关键事实断言，逐条对照 `pn-source.json` 核实；发现幻觉则当场删改，不保留存疑内容
+4. **PN 精确核验**（QUO23 单页模式）：对页面全部行内 PN 断言逐一核验，错误 PN 当场替换，问题记录不写入全局 `quo23-issues.md`（本节单独处理）
+
+每页处理完毕，在 `logs/grow/phase6/flagship-qa.md` 追加状态行：
+
+```
+| {slug} | SCN14分 | 幻觉删改N处 | PN修复N处 | ✓完成 |
+```
+
+#### 6-C-3 验收
+
+全部 30 页处理完毕后：
+
+- 检查 `flagship-qa.md` 中 SCN14 < 88 的页面，补充处理直到全部达标
+- 确认主页 `docs/wiki/home.md`（或 `index.md`）已包含 30 页精选链接，若无则输出提示请人工更新主页模板
+
+退出条件：`flagship-qa.md` 中 30 页均标注 ✓完成，SCN14 均 ≥ 88。
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-D"`。
+
+---
+
+### 6-D 洞察文章建设
+
+**目标**：将 SCN26 发现的跨实体洞察候选，转化为 `type=insight` 的分析性综述文章。
+
+**SYN1 前置检查**：首次执行前确认 `skills/gene/SYN1-*.md` 存在。若不存在，改用内联程序——LLM 直接按"论点→证据→结论"框架撰写综述，不依赖外部 gene。
+
+**循环结构**（每篇一轮，目标 3–5 篇）：
+
+1. 从 `logs/grow/phase5/insight-audit.md` 的"发现但尚未建页的洞察"列表中取下一个候选
+2. 若候选列表已空，或已建页数 ≥ 5 → 退出循环
+3. 用 SYN1 或内联程序撰写洞察文章：有明确论点、有 PN 引证、有结论段
+4. 建页完成后更新 `pages.json`，继续下一篇
+
+产出：`docs/wiki/pages/*/insight-*.md`（type=insight 页面）
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-E"`。
+
+---
+
+### 6-E 轻量体检
+
+**目标**：对 Phase 5 及 Phase 6-B/D 新增页面做瘦身版质量检查（不重复 Phase 4 的全库体检）。
+
+**识别新增页面**：用 git log 取 Phase 5 入口至今的所有新建页面：
+
+```bash
+# 从 grow_phase4_summary.md 或 git log 找到 Phase 5 入口 commit
+PHASE5_COMMIT=$(git log --oneline --all | grep -i "phase.5\|grow_phase.*5\|5.*phase\|enter.*phase.5" | tail -1 | awk '{print $1}')
+# 若无法自动定位，人工确认 commit hash
+git diff --name-only --diff-filter=A "${PHASE5_COMMIT}" HEAD -- docs/wiki/pages/ \
+  > /tmp/new-pages-phase5plus.txt
+echo "新增页面数：$(wc -l < /tmp/new-pages-phase5plus.txt)"
+```
+
+检查项：
+
+- `QRY3`：查询块完整性检查（仅针对新增页面中的 QRY2 页面）
+- `LNT16`：bucket 结构检查（全库一次）
+- `CHK6`：引用合法性抽查（从 `/tmp/new-pages-phase5plus.txt` 取样，≤ 30 页）
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-F"`。
+
+---
+
+### 6-F PN 质检（ADM5 × QUO23）
+
+**目标**：对全部 wiki 页面逐页执行行内 PN 断言语义核验，发现并修复 PN 引注错误（6-C 精选页已做单页处理，此处做全库收网）。
+
+**执行协议**：用 `ADM5`（串行执行器）驱动 `QUO23`，对 `docs/wiki/pages/` 下全部页面逐页处理，处理完一页间隔 5 秒再处理下一页。
+
+#### 6-F-1 ADM5 × QUO23 串行扫描
+
+**执行主体是 LLM**，而非独立脚本。ADM5 提供串行迭代纪律，QUO23 是 LLM 对每一页执行的检查规程。
+
+ADM5 调用规格：
+
+```
+objects: docs/wiki/pages/ 下各分桶子目录中的全部 .md 文件
+         （find docs/wiki/pages -mindepth 2 -name "*.md" | sort）
+action:  对文件 {target}，按 QUO23 规程执行行内 PN 断言核验，
+         将发现的问题追加到 logs/grow/phase6/quo23-issues.md
+间隔:    每页处理完毕后等待 5 秒
+```
+
+**每页的执行步骤**（LLM 对 `{target}` 执行 QUO23）：
+
+1. 读取 `{target}` 页面正文，提取所有行内 PN 断言（排除 blockquote 行）
+2. 对每个断言，在 `pn-source.json` 中找到对应段落，计算关键词覆盖率
+3. 若覆盖率不足，全库搜索最佳 PN，按 QUO23 四类标准分类（`ok` / `wrong_pn` / `no_citation_needed` / `not_in_corpus`）
+4. 将非 `ok` 的问题追加到 `logs/grow/phase6/quo23-issues.md`：
+
+```markdown
+## {slug}
+
+| 类型 | 当前 PN | 断言 | 建议 |
+|------|---------|------|------|
+| wrong_pn | 008-041 | 韩信谏言刘邦明修栈道 | 改为 008-035（覆盖率 80%）|
+| not_in_corpus | 008-039 | 韩信曾与张良密谋议和 | 删句或加[来源待考] |
+```
+
+全部页面处理完毕后，汇总统计各类问题数量并打印到屏幕：
+
+```
+QUO23 扫描完成
+涉及页面：N 页
+问题总数：M 条
+  wrong_pn:            X 条
+  no_citation_needed:  Y 条
+  not_in_corpus:       Z 条
+```
+
+#### 6-F-3 按问题类型修复
+
+三类问题均由 LLM 直接编辑页面文件，无需调用外部 gene 或脚本。用 ADM5 以 `quo23-issues.md` 中的条目为对象，串行逐条处理。
+
+**`wrong_pn`：替换 PN**
+
+LLM 读取该条目的 `suggested_pn`，在页面文件中找到 `（OLD_PN）` 或 `(OLD_PN)`，直接替换为 `（SUGGESTED_PN）` 或 `(SUGGESTED_PN)`。替换后验证上下文未被破坏。
+
+**`no_citation_needed`：删去 PN 括号**
+
+LLM 在页面文件中定位该断言句，删去行尾的 `（NNN-PPP）` 或 `(NNN-PPP)` 括号，保留断言句本身不变。
+
+**`not_in_corpus`：人工确认后处理**
+
+逐条向用户展示，等待人工判断：
+
+```
+[not_in_corpus] {slug}
+  断言：{assertion}
+  上下文：{context}
+  全库最高覆盖率：{best_coverage:.0%}
+  → a) 删除整句  b) 保留句子并加 [来源待考]  c) 跳过（误判）
+```
+
+用户选择后，LLM 执行对应编辑。
+
+#### 6-F-4 验证
+
+修复完成后，**只对 6-F-3 中实际编辑过的页面**重新运行 QUO23 核验（而非重扫全库），确认 `wrong_pn` 和 `no_citation_needed` 数量归零：
+
+```bash
+# 取本次 6-F-3 修改的页面列表（从 quo23-fix-summary.md 提取 slug）
+grep "^| " logs/grow/phase6/quo23-fix-summary.md | awk -F'|' '{print $2}' | tr -d ' ' \
+  | xargs -I{} find docs/wiki/pages -name "{}.md" > /tmp/quo23-recheck.txt
+echo "待复核页面：$(wc -l < /tmp/quo23-recheck.txt)"
+# 对上述页面重新执行 QUO23 核验（ADM5 驱动，对象为 /tmp/quo23-recheck.txt 列表）
+```
+
+若复核发现新问题，补充修复后再次复核，直到该批次归零。
+
+产出：`logs/grow/phase6/quo23-report.json`（扫描报告）、`logs/grow/phase6/quo23-fix-summary.md`（修复汇总）
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-G"`。
+
+---
+
+### 6-G 全站引用合法性检查（ADM5 × CHK6）
+
+**目标**：对全库所有页面逐页执行引用合法性核验，确保 PN 格式符合规范、引用结构无误。与 6-F（语义核验）互补——6-F 核验引用**指向是否正确**，6-G 核验引用**格式是否合法**。
+
+**执行协议**：用 `ADM5`（串行执行器）驱动 `CHK6`，对 `docs/wiki/pages/` 下全部页面逐页处理，每页间隔 5 秒。
+
+#### 6-G-1 ADM5 × CHK6 串行扫描
+
+**执行主体是 LLM**，ADM5 提供串行迭代纪律，CHK6 是 LLM 对每一页执行的检查规程。
+
+ADM5 调用规格：
+
+```
+objects: docs/wiki/pages/ 下各分桶子目录中的全部 .md 文件
+         （find docs/wiki/pages -mindepth 2 -name "*.md" | sort）
+action:  对文件 {target}，按 CHK6 规程执行引用合法性核验，
+         将发现的问题追加到 logs/grow/phase6/chk6-issues.md
+间隔:    每页处理完毕后等待 5 秒
+```
+
+**每页的执行步骤**（LLM 对 `{target}` 执行 CHK6）：
+
+1. 读取 `{target}` 页面，提取所有行内 PN 引注（`（NNN-PPP）` 或 `(NNN-PPP)`）
+2. 检查 PN 格式是否符合 `pn_format_lint` 规范：
+   - `WIKI_LANG=zh`：必须用全角括号 `（NNN-PPP）`
+   - `WIKI_LANG=en`：必须用半角括号 `(NNN-PPP)`
+   - NNN 和 PPP 均为三位数字
+3. 检查引注目标是否在 `pn-source.json` 中存在（V2 存在性）
+4. 将问题追加到 `logs/grow/phase6/chk6-issues.md`：
+
+```markdown
+## {slug}
+
+| 问题类型 | 当前写法 | 说明 |
+|---------|---------|------|
+| pn_format | (8-41) | 应为三位数 (008-041) |
+| pn_not_exist | （999-001） | pn-source.json 中无此 PN |
+```
+
+全部页面处理完毕后，汇总统计并打印：
+
+```
+CHK6 扫描完成
+涉及页面：N 页
+问题总数：M 条
+  pn_format:     X 条
+  pn_not_exist:  Y 条
+```
+
+#### 6-G-2 按问题类型修复
+
+两类问题均由 LLM 直接编辑页面文件。用 ADM5 以 `chk6-issues.md` 中的条目为对象，串行逐条处理。
+
+**`pn_format`：修正括号格式**
+
+按 WIKI_LANG 将错误格式（如半宽/位数不足）替换为标准格式。示例：`(8-41)` → `(008-041)`，`（8-41）` → `（008-041）`。
+
+**`pn_not_exist`：人工确认后处理**
+
+逐条向用户展示，等待人工判断：
+
+```
+[pn_not_exist] {slug}
+  引注：{pn}  上下文：{context}
+  → a) 删除引注括号（保留句子）  b) 替换为正确 PN  c) 跳过（误判）
+```
+
+用户选择后，LLM 执行对应编辑。
+
+#### 6-G-3 验证
+
+**只对 6-G-2 中实际编辑过的页面**重新运行 CHK6 核验，确认 `pn_format` 归零；`pn_not_exist` 已人工处置。
+
+产出：`logs/grow/phase6/chk6-report.json`（扫描报告）、`logs/grow/phase6/chk6-fix-summary.md`（修复汇总）
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-H"`。
+
+---
+
+### 6-H 全站 Wikify（ADM5 × BLK3）
+
+**目标**：对全库所有 wiki 页面做一次全量 wikilink 注入，确保 Phase 6 新建/修改的页面中出现的实体名全部加上 `[[wikilink]]`。这是 Phase 2/3 per-type wikify 的收网版。
+
+**执行协议**：用 `ADM5`（串行执行器）驱动 `BLK3-wikilink-pass`，对 `docs/wiki/pages/` 下全部页面逐页处理，每页间隔 5 秒。
+
+ADM5 调用规格：
+
+```
+objects: docs/wiki/pages/ 下各分桶子目录中的全部 .md 文件
+         （find docs/wiki/pages -mindepth 2 -name "*.md" | sort）
+action:  对文件 {target}，按 BLK3 规程扫描正文，将已有页面的实体名补充为 [[wikilink]]
+间隔:    每页处理完毕后等待 5 秒
+```
+
+**每页的执行步骤**（LLM 对 `{target}` 执行 BLK3）：
+
+1. 读取页面正文（跳过 frontmatter 和代码块）
+2. 与 `pages.json` 的 `label` / `aliases` 字段比对，识别未加链的实体名
+3. 按 BLK3 规范注入 `[[wikilink]]`（同一页面同一实体仅首次加链，标题行不加链）
+4. 若无变更则跳过（不写文件）
+
+全部页面处理完毕后：
+
+1. 运行 `wiki/scripts/build_pages_index.py` 重建注册表
+2. 补录 revision 记录（`record_revision.py`），确保 recent/history 界面显示本次变更
+3. 统计本次新增 wikilink 总数，写入 `logs/grow/phase6/wikify-summary.md`
+
+产出：`logs/grow/phase6/wikify-summary.md`（新增链接数统计）
+
+完成后将 `butler.json` 的 `grow_phase` 更新为 `"6-Z"`。
+
+---
+
+### 6-Z 成熟期移交
+
+**目标**：完成 GROW 建设周期，将 wiki 交接给 butler 进入 maintenance 模式。
+
+#### 6-Z-1 GROW 总结
+
+撰写 `local/memory/grow_phase6_summary.md`：
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase6_completed: {{YYYY-MM-DD}}
+new_pages_created: N
+flagship_pages: 30
+flagship_avg_scn14: N
+insight_articles: N
+type_fissions: [{source-type} → {new-type}, ...]  # 若无则为 []
+pn_issues_fixed: N
+---
+
+# Phase 6 洞察落地总结
+
+## 类型体系变更（裂变记录）
+## 覆盖率尾部收尾结果
+## 主页精选 30 页（flagship-qa.md 汇总）
+## 洞察文章建成列表
+## PN 质检修复汇总
+## 遗留问题与建议
+```
+
+#### 6-Z-2 Butler 切换为 maintenance 模式
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['grow_phase'] = 'mature'
+s['phase6_end_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+
+b = json.load(open('local/config/butler.json'))
+b['grow_phase'] = 'mature'
+b['mode'] = 'maintenance'
+json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2)
+print('Phase 6 state 固化完成，wiki 进入 maintenance 模式')
+```
+
+### 6-Z 退出检查
+
+- [ ] `logs/grow/phase6/phase5-handoff.md` 存在（6-0 产出）
+- [ ] `logs/grow/phase6/evv7-reviewed-types.md` 存在，所有大型 type（≥ 总页面数 10%）均已审查（裂变或确认否决）（6-A 产出）
+- [ ] `logs/grow/phase6/coverage-sprint.md` 存在，高优缺口已处理（6-B 产出）
+- [ ] `logs/grow/phase6/flagship-pages.md` 存在，包含 30 页 slug（6-C 产出）
+- [ ] `logs/grow/phase6/flagship-qa.md` 存在，30 页全部 ✓完成，SCN14 均 ≥ 88（6-C 产出）
+- [ ] insight 文章 ≥ 3 篇（type=insight 页面）（6-D 产出）
+- [ ] `logs/grow/phase6/quo23-report.json` 存在，`wrong_pn` 和 `no_citation_needed` 已归零，`not_in_corpus` 已人工处置（6-F 产出）
+- [ ] `logs/grow/phase6/quo23-fix-summary.md` 存在（6-F 产出）
+- [ ] `logs/grow/phase6/chk6-report.json` 存在，`pn_format` 归零，`pn_not_exist` 已人工处置（6-G 产出）
+- [ ] `logs/grow/phase6/chk6-fix-summary.md` 存在（6-G 产出）
+- [ ] `logs/grow/phase6/wikify-summary.md` 存在，全站 wikilink 注入完成（6-H 产出）
+- [ ] `local/memory/grow_phase6_summary.md` 存在，结论明确
+- [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `mature`，`mode` 为 `maintenance`

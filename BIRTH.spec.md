@@ -57,6 +57,7 @@
 
 - [ ] 从 `$MEMEX_ROOT/README.spec.md` 复制并编辑 `README.md`
 - [ ] 从 `$MEMEX_ROOT/CHANGELOG.spec.md` 复制并编辑 `CHANGELOG.md`
+- [ ] 从 `$MEMEX_ROOT/CLAUDE.spec.md` 复制创建 `CLAUDE.md`，填入 `{{Wiki 名称}}`
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`，并验证合规：
   - **必须包含**（至少含以下模式）：`tmp/`、`private/`、`*.pyc`、`__pycache__/`、`.DS_Store`、`node_modules/`、`.claude/settings.local.json`
   - **禁止包含**（以下路径不得出现在 .gitignore 中）：
@@ -1258,13 +1259,20 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
 - [ ] 确认 `pn_prefix` 已写入所有目标章节（Phase 4-B 完成）
 - [ ] 阅读 `$MEMEX_ROOT/ref/spec/data-pn.md §2`，了解通用跳过规则
 - [ ] 记录本 wiki 的额外跳过元素（如 sidebar 注释、epub 脚注定义、特殊块类型等），写入 wiki 本地 `BIRTH.md` 的 `5-C-0` 节
+- [ ] **从本 wiki `LAW.md` 三节读取并确认 `pn_format` 参数**：
+  - 读取 LAW.md 中"三、PN（段落编号）映射规则 → 格式定义"节，确定采用**两段**（standard）还是**三段**（volume）方案
+  - 根据方案确定传给 PRE7 的 `pn_format` 字符串：
+    - 两段 standard：`"{chapter_num:03d}-{pn_counter:03d}"` （默认，NNN-PPP）
+    - 三段 volume：`"{pn_prefix}-{ppp:03d}"` （VVV-NNN-PPP，pn_prefix 由 frontmatter 的 `pn_prefix` 字段提供）
+    - 含前置页（P01 系列）：确认 PRE7 以页面 frontmatter 的 `pn_prefix` 字段（如 `"P01"`）驱动，`pn_format` 不变
+  - 将确定的 `pn_format` 值记录于 wiki 本地 `BIRTH.md` 的 `5-C-0` 节，后续 5-C-1 和 5-C-4 调用 PRE7 时统一使用此值
 - [ ] 确认或创建本地 PN 赋号脚本（可从 PRE7 代码示例适配）
 
 #### 5-C-1 试验章（pilot）
 
 从 `ref/chapter-order.md` 中选一章作为试验对象——优先选**正文结构典型、有图表、有脚注**的章节，不选最短或最简单的章节。
 
-- [ ] 对试验章单独执行 PN 标注（[PRE7-chapter-pn-assign]($MEMEX_ROOT/skills/gene/PRE7-chapter-pn-assign.md)）
+- [ ] 对试验章单独执行 PN 标注（[PRE7-chapter-pn-assign]($MEMEX_ROOT/skills/gene/PRE7-chapter-pn-assign.md)），**传入 5-C-0 确认的 `pn_format`**
 - [ ] 本地渲染验证：`./wiki-daemon.sh start`，在浏览器打开该章节页面，检查：
   - PN 编号正确显示在段落首部，无重复、无跳号
   - 图片块（`:::image`）的 `pn=` 属性正确
@@ -1303,7 +1311,7 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 
 试验章评估通过、RFC 已处理后：
 
-- [ ] 严格按 `ref/chapter-order.md` 的 NNN 次序，逐章执行 PN 标注
+- [ ] 严格按 `ref/chapter-order.md` 的 NNN 次序，逐章执行 PN 标注，**每章均传入 5-C-0 确认的 `pn_format`**
 - [ ] 每章完成后验证编号连续性（无跳号），再推进下一章
 - [ ] 非正文章节（前言、附录、参考文献等）同样赋号，不得跳过
 - [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
@@ -1473,7 +1481,7 @@ SCN23-entity-type-survey
 - [ ] types.js 中所有 type 均有对应 label
 - [ ] 类型表已同步到 CLAUDE.md / BIRTH.spec.md
 
-> 此阶段仅在新 wiki 首次启动时执行一次；后续类型扩充通过 FIX8/FIX19 按需处理。
+> 此阶段仅在新 wiki 首次启动时执行一次；后续类型扩充通过 FIX8/EVV8 按需处理。
 
 ### 7-C 类型图式模板设计（MTD3）
 

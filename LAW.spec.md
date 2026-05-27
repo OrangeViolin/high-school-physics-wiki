@@ -124,7 +124,37 @@ pn_prefix = VVV-NNN       每章 frontmatter 存此值
 
 ---
 
-## 五、Corpus 只读声明
+## 五、页面 slug 命名规范
+
+页面 slug（文件名、`id` 字段）的格式依 `WIKI_LANG` 而定，**不得混用**。
+
+<!-- 选择以下一种，删除另一种 -->
+
+**`WIKI_LANG=zh`**：slug **必须使用汉字**。
+
+| 规则 | 说明 |
+|------|------|
+| ✅ 汉字 slug | `粮食生产`、`贾雷德·戴蒙德` |
+| ❌ 拼音 slug | `liangshi-shengchan`、`jialeide-daimengde` — 禁止 |
+| ❌ 英文 slug | `food-production` — 禁止 |
+| ❌ 拼音首字母 | `lssc` — 禁止 |
+
+**`WIKI_LANG=en`**：slug **必须使用英文小写 + 连字符**（kebab-case）。
+
+| 规则 | 说明 |
+|------|------|
+| ✅ 英文 kebab | `food-production`、`alan-turing` |
+| ❌ 汉字 slug | `粮食生产` — 禁止 |
+| ❌ 混合格式 | `food-生产` — 禁止 |
+| ❌ 大写/下划线 | `Food_Production` — 禁止 |
+
+**例外**：`overview` 类型的系统页面（`About`、`目录` 等）由 memex 框架定义，不受此约束。
+
+**理由**：slug 与 wikilink 解析、文件路径一致，避免双轨并存导致的 alias 冲突和重复页面。
+
+---
+
+## 六、Corpus 只读声明
 
 任何 skill、脚本、Claude 操作，均**禁止修改** `corpus/` 目录下的任何文件。
 如需标注，写入 `data/` 目录，不得回写 corpus。
@@ -134,7 +164,7 @@ Phase 3 最后一次提交后恢复只读，后续阶段（Phase 4 起）不再�
 
 ---
 
-## 六、提交门控
+## 七、提交门控
 
 - 直接 `git commit` 被 deny 拦截
 - 授权提交须走：`bash wiki/scripts/wiki_commit.sh`
@@ -149,7 +179,7 @@ Phase 3 最后一次提交后恢复只读，后续阶段（Phase 4 起）不再�
 
 ---
 
-## 七、Frontmatter 书写规范（可选）
+## 八、Frontmatter 书写规范（可选）
 
 **YAML 值含冒号或引号时必须加单引号**，否则 `build_registry.py` 的 YAML 解析失败，
 整个 frontmatter 被丢弃，导致 `type` 变成 `"unknown"`、`aliases` 变成 `[]`。
@@ -166,7 +196,7 @@ description: 'A knowledge base from "AI: A Modern Approach" by Russell.'
 
 ---
 
-## 八、Wikilink 书写规范（可选）
+## 九、Wikilink 书写规范（可选）
 
 Wikilink 应优先使用 **label 形式**，而非 slug 形式：
 
@@ -183,7 +213,7 @@ Wikilink 应优先使用 **label 形式**，而非 slug 形式：
 
 ---
 
-## 九、Label 唯一性约束（可选）
+## 十、Label 唯一性约束（可选）
 
 每个词条的 `label` 在本 wiki 内必须唯一。`build_registry.py` 将 label 写入 `alias_index`，
 若两个词条共享同一 label，后者会覆盖前者，导致链接解析错误。
@@ -194,7 +224,7 @@ Wikilink 应优先使用 **label 形式**，而非 slug 形式：
 
 ---
 
-## 十、日志格式规范（可选）
+## 十一、日志格式规范（可选）
 
 ### 文件命名
 
@@ -227,7 +257,7 @@ Wikilink 应优先使用 **label 形式**，而非 slug 形式：
 == 以下为 WIKI_LANG=en 专属可选项 ==
 -->
 
-## 十一、标签约定（可选，仅 `WIKI_LANG=en` 时适用）
+## 十二、标签约定（可选，仅 `WIKI_LANG=en` 时适用）
 
 标签（`tags:` 字段）**一律使用英文**：
 
@@ -241,7 +271,7 @@ Wikilink 应优先使用 **label 形式**，而非 slug 形式：
 == 以下为双语 wiki 专属可选项 ==
 -->
 
-## 十二、双语内容处理约定（可选，仅含中英双语内容时适用）
+## 十三、双语内容处理约定（可选，仅含中英双语内容时适用）
 
 - Wiki 页面以**中文为主**，英文原文作为引用块保留
 - 不逐段翻译，以主题/概念提炼为主

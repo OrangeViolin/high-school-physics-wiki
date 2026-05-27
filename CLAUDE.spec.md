@@ -5,6 +5,10 @@
 > **然后启动 BIRTH：** `BIRTH.md`（引导建设流程）
 > 如有冲突，宪法优先。本文档仅作入口说明。
 
+告诉 Claude 本 wiki 的法律规范位于 `LAW.md`。
+
+@LAW.md
+
 ---
 
 ## MEMEX_ROOT
@@ -29,11 +33,13 @@ BIRTH.md 不存在时，从 `$MEMEX_ROOT/BIRTH.spec.md` 复制并适配为本 wi
 ### 首次搭建
 
 ```bash
-# 1. 创建基础文件（从 memex example 复制）
-cp "$MEMEX_ROOT/README.spec.md"     README.md
-cp "$MEMEX_ROOT/CHANGELOG.spec.md"  CHANGELOG.md
-cp "$MEMEX_ROOT/BIRTH.spec.md"       BIRTH.md
-cp "$MEMEX_ROOT/.gitignore.example"    .gitignore
+# 1. 创建基础文件（从 memex 模板复制）
+cp "$MEMEX_ROOT/README.spec.md"       README.md
+cp "$MEMEX_ROOT/CHANGELOG.spec.md"    CHANGELOG.md
+cp "$MEMEX_ROOT/CLAUDE.spec.md"       CLAUDE.md
+cp "$MEMEX_ROOT/LAW.spec.md"          LAW.md
+cp "$MEMEX_ROOT/BIRTH.spec.md"        BIRTH.md
+cp "$MEMEX_ROOT/.gitignore.example"   .gitignore
 
 # 2. 编辑 README.md 填入 wiki 名称和描述
 # 3. 编辑 CHANGELOG.md 初始化首条记录
