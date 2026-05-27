@@ -138,7 +138,7 @@ L3 · 规则层   → 把错误沉淀为规则，防复发（RUL / MTD / FIX20�
 | [FIX16-wikilink-false-positive-purge](../FIX16-wikilink-false-positive-purge.md) | 30 | 识别并清除自动链接化工具产生的误链，修复脚本防复发 |
 | [FIX17-citation-type-audit](../FIX17-citation-type-audit.md) | 25 | 系统审计citation_type字段误分类并批量修复 |
 | [FIX18-citation-content-audit](../FIX18-citation-content-audit.md) | 30 | 检查PN引文文本是否与corpus实际段落一致 |
-| [FIX19-type-evolution](../FIX19-type-evolution.md) | 20 | 检测重复/重叠类型标签，建议新增类型，执行迁移计划 |
+| [EVV8-type-evolution](../EVV8-type-evolution.md) | 20 | 检测重复/重叠类型标签，建议新增类型，执行迁移计划 |
 | [FIX20-systematic-fix-loop](../FIX20-systematic-fix-loop.md) | 40 | 孤例错误→诊断根因→定义扩散规则→全库搜索→批量修复→记录 |
 | [FIX21-formula-qa](../FIX21-formula-qa.md) | 15 | 检查数学公式渲染质量：KaTeX兼容性/LaTeX符号转义 |
 | [FIX22-git-lost-found-extract](../FIX22-git-lost-found-extract.md) | 8 | 从.git/lost-found/中提取blob，恢复误删文件 |
@@ -212,7 +212,7 @@ L3 · 规则层   → 把错误沉淀为规则，防复发（RUL / MTD / FIX20�
 | 段落超长 | CHK6-C2, LNT1 | PRE2 | — |
 | 引文不相关/归因错误 | QUO8, FIX9 | QUO8替换 | RUL1 |
 | 实体边界错误 | CRR1/3/4 | CRR2/3 | RUL1 |
-| 类型字段错误 | FIX8, CRR5 | FIX19, CRR2 | RUL1 |
+| 类型字段错误 | FIX8, CRR5 | EVV8, CRR2 | RUL1 |
 | history/recent缺失 | CHK7-S5/S6, SCN19 | FIX12 | CHK7规则 |
 | REDIRECT合并不完整 | LNK14 | LNK14修复 | — |
 | 批量操作误删内容 | QLT6, FIX5 | FIX3，git回滚 | QLT6铁律 |

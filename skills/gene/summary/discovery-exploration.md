@@ -123,7 +123,7 @@ EVV 组通过**审视已有内容**来发现 wiki 结构性缺陷（schema 不�
 | [FIX5](../FIX5-audit-repair-queue.md) | 内容损失扫描：对近期操作页面批量检测字数损失，写入修复队列 |
 | [FIX8](../FIX8-type-field-audit.md) | 类型字段审计：通过内容特征词发现 type 字段与实际内容不符的页面 |
 | [FIX13](../FIX13-office-table-duplicate-scan.md) | 官职历任表扫描：发现历任表中的重复记录和伪标题 |
-| [FIX19](../FIX19-type-evolution.md) | 类型体系演进审查：检测重复/重叠类型，建议新增类型，执行迁移 |
+| [EVV8](../EVV8-type-evolution.md) | 类型体系演进审查：检测重复/重叠类型，建议新增类型，执行迁移 |
 | [FIX20](../FIX20-systematic-fix-loop.md) | 系统性修复闭环：发现一个孤例 → 定义扩散规则 → 全库搜索所有实例 |
 
 ### 其他散布

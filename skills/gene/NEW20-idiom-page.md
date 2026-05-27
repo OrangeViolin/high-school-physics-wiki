@@ -55,7 +55,7 @@ def verify_idiom_in_corpus(idiom: str, corpus_search_fn) -> dict:
 id: 草木皆兵
 type: concept
 label: 草木皆兵
-aliases: [风声鹤唳草木皆兵]
+aliases: []
 tags: [成语, 东晋, 战役, 典故]
 description: 出自《资治通鉴》淝水之战，形容兵败后疑神疑鬼、草木皆以为兵的恐惧心理
 dynasty: 东晋

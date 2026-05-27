@@ -98,7 +98,7 @@ quality: premium
 id: 纪元名
 type: era
 label: 纪元名称
-aliases: [别名1, 别名2]
+aliases: []
 tags: [纪元, 所属作品]
 description: 时间跨度、核心特征、叙事意义
 era_start: 起始年份        # 相对于纪年法的年份

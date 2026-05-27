@@ -636,7 +636,7 @@
   aliases: [detect, fix, citation, pn]
   brief: 引文语义级精确审计
 
-- id: FIX19-type-evolution
+- id: EVV8-type-evolution
   group: FIX
   wu: 20
   keywords: [type, evolution, 类型体系演进式治理]

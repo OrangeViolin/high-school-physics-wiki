@@ -50,7 +50,7 @@ def should_build_org_page(slug: str) -> bool:
 id: 麻省理工学院
 type: organization
 label: 麻省理工学院
-aliases: [MIT, Massachusetts Institute of Technology]
+aliases: []
 tags: [机构, 美国, 高校]
 description: 美国顶尖理工科大学，AI研究重镇
 year: 1861          # 创立年份

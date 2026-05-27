@@ -29,7 +29,7 @@ origin: tongjian wiki 为前403年至公元959年每一年建立独立词条（1
 id: 公元627年
 type: 年份        # tongjian 特有 type
 label: 公元627年（贞观元年）
-aliases: [贞观元年, 丁亥年, 627年]
+aliases: []
 tags: [唐朝, 贞观, 年份]
 dynasty: 唐
 description: 唐太宗李世民登基第一年，贞观之治开端，史称"贞观元年"

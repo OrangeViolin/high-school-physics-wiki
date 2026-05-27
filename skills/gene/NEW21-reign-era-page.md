@@ -29,7 +29,7 @@ origin: tongjian wiki 为历朝重要年号（贞观/开元/元鼎等）建立�
 id: 贞观
 type: 年号           # 或 type: concept，按项目type体系决定
 label: 贞观
-aliases: [贞观年号, 唐贞观]
+aliases: []
 tags: [年号, 唐朝, 唐太宗, 盛世]
 description: 唐太宗李世民年号（626-649年），共23年，贞观之治为中国历史上著名的治世之一
 dynasty: 唐

@@ -38,7 +38,7 @@ origin: tongjian wiki 为《资治通鉴》中传世名句（以人为镜/宁为
 id: 以人为镜
 type: 名句
 label: 以人为镜，可以明得失
-aliases: [以人为鉴可以明得失, 以史为镜]
+aliases: []
 tags: [名句, 唐朝, 唐太宗, 魏征, 谏臣]
 description: 唐太宗李世民悼念魏征时所说，原文"夫以铜为镜，可以正衣冠；以史为镜，可以知兴替；以人为镜，可以明得失"
 dynasty: 唐

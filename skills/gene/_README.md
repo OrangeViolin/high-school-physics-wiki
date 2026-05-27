@@ -29,8 +29,8 @@
 | [CHK](#chk--质检清单) | **Ch**ec**k**list | 14 | 41 | 质检清单（内容质量、基因组合规、wiki 合规、新页集成、引用合法性、编辑足迹、真实性抽样、首页部署、章节完整性、部署验证、零PN检测） |
 | [COR](#cor--语料校勘) | **Cor**pus | 10 | 19 | 语料校勘（古籍文本校正、句读、翻译、引文真实性等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 2 | 事件提取（事件识别、年代审查、动词标注等） |
-| [EVV](#evv--进化反思) | **Ev**ol**v**e | 6 | 16 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思） |
-| [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 25 | 86 | 错误修复（FIX1-26，含间隙） |
+| [EVV](#evv--进化反思) | **Ev**ol**v**e | 8 | 16 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思、type 裂变反思、类型体系演进） |
+| [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 24 | 86 | 错误修复（FIX1-26，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 9 | 14 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 62 | 内务运维 |
 | [IMG](#img--配图) | **Im**a**g**e | 13 | 16 | 配图（IMG1-12） |
@@ -108,7 +108,7 @@
 | [LNT](#lnt--格式检查) | 格式检查（段落/标点/HTML/表格/脚注） |
 | [RFT](#rft--重构整理) | 重构整理（去重、重排、类型体系演进） |
 | [QRY](#qry--语义查询) | 语义查询（::: query 动态查询块重构与注入） |
-| [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划） |
+| [EVV](#evv--进化反思) | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、type 裂变反思、类型体系演进） |
 
 ### E · 链接与导航
 管理 wiki 内部链接网络，发现待建词条。
@@ -265,6 +265,8 @@ EVV 是 wiki 结构的元层治理动作，专注于对页面 schema 和骨架�
 | [EVV4-taxonomy-decompose](EVV4-taxonomy-decompose.md) | 60 | 2 | 类型分类体系审计与分解规划（聚类分析 + CSV 输出，原 RFT6） | general | [memex] |
 | [EVV5-type-pilot-reflect](EVV5-type-pilot-reflect.md) | 50 | 4 | Pilot 页反思：读取 15 个 pilot 页，更新类型模板 memory（EVV3 触发） | general | [memex] |
 | [EVV6-type-template-meta-reflect](EVV6-type-template-meta-reflect.md) | 70 | 2 | 模板元反思：跨类型整合，生成统一骨架约定（EVV5 触发） | general | [memex] |
+| [EVV7-type-fission-reflect](EVV7-type-fission-reflect.md) | 80 | 0 | 大型 type 裂变反思（内部异质性分析→拆分子 type→模板设计→批量迁移） | general | [wiki] |
+| [EVV8-type-evolution](EVV8-type-evolution.md) | 20 | 5 | 类型体系演进式治理（重复检测、类型新增、迁移执行） | general | [three-body] |
 
 ### EVT · 事件提取
 
@@ -334,7 +336,6 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FIX9-quote-attribution-audit](FIX9-quote-attribution-audit.md) | 40 | 4 | 引文溯源与归因审计（PN 定位/归因/幻觉三层校验） | general | [shiji-kb] |
 | [FIX17-citation-type-audit](FIX17-citation-type-audit.md) | 25 | 2 | 参考文献 citation_type 字段审计修复 | general | [shiji-kb] |
 | [FIX18-citation-content-audit](FIX18-citation-content-audit.md) | 30 | 2 | 引文语义级精确审计 | general | [shiji-kb] |
-| [FIX19-type-evolution](FIX19-type-evolution.md) | 20 | 5 | 类型体系演进式治理 | general | [three-body] |
 | [FIX20-systematic-fix-loop](FIX20-systematic-fix-loop.md) | 40 | 3 | 批量系统性修复闭环 | general | [shiji-kb] |
 
 ### FLD · 字段/标签维护

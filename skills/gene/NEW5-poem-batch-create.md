@@ -65,7 +65,7 @@ python3 wiki/scripts/butler/discover_poems.py --output poem_candidates.json
 id: 好了歌
 type: poem
 label: 好了歌
-aliases: [好了歌注]
+aliases: []
 tags: [诗词, 第001回, 跛足道人]
 description: 跛足道人所唱，警世劝人抛却功名富贵。
 quality: standard

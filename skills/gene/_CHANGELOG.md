@@ -316,7 +316,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [EVT3-event-date-review.md](EVT3-event-date-review.md)（shiji-kb）
 - [EVT4-verb-predicate-extract.md](EVT4-verb-predicate-extract.md)（shiji-kb）
 - [FIX18-citation-content-audit.md](FIX18-citation-content-audit.md)（shiji-kb）
-- [FIX19-type-evolution.md](FIX19-type-evolution.md)（three-body）
+- [EVV8-type-evolution.md](EVV8-type-evolution.md)（three-body）
 - [FIX20-systematic-fix-loop.md](FIX20-systematic-fix-loop.md)（shiji-kb）
 - [FIX21-formula-qa.md](FIX21-formula-qa.md)（shiji-kb）
 - [FIX22-git-lost-found-extract.md](FIX22-git-lost-found-extract.md)（shiji-kb）

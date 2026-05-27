@@ -290,7 +290,7 @@
 - **FIX16** wikilink-false-positive-purge — 批量清除自动链接化产生的误链（数字/通用词/格式符号等）
 - **FIX17** citation-type-audit — 审计并修复参考文献 citation_type 字段的误分类
 - **FIX18** citation-content-audit — 引文语义级精确审计：核查引文内容是否与标注的 PN 段落语义一致
-- **FIX19** type-evolution — 类型体系演进式治理：检测重复/重叠类型，建议新增类型，执行迁移
+- **EVV8** type-evolution — 类型体系演进式治理：检测重复/重叠类型，建议新增类型，执行迁移
 - **FIX20** systematic-fix-loop — 批量系统性修复闭环：发现孤例→定义扩散规则→全库搜索→批量修复
 - **FIX21** formula-qa — 公式/数学排版 QA：核查数学公式的渲染正确性和格式规范
 - **FIX22** git-lost-found-extract — Git 丢失 blob 救援：从 git 对象库中找回意外丢失的页面内容

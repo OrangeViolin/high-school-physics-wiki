@@ -40,7 +40,7 @@ def should_build_country_page(country: str, pages_json: dict) -> bool:
 id: 美国
 type: 国家
 label: 美国
-aliases: [美利坚合众国, United States, USA, US]
+aliases: []
 tags: [国家, 索引]
 description: 美国是人工智能研究的最主要发源地之一，聚集了全球最顶尖的AI学者和机构。
 nationality: 美国
