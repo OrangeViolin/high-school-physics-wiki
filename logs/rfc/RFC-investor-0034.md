@@ -21,3 +21,20 @@ created: 2026-05-27
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/205
+
+## ADM2 实施（2026-05-27）
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | find 全局文件名匹配 | ✅ | `-iname "*${PARAM}*"`，排除 .git，head -20 |
+| 2 | 多关键词组合过滤 | ✅ | 空格/连字符分词后逐词 grep -i 缩小范围 |
+| 3 | 按修改时间排序 | ✅ | stat -c '%Y %n' \| sort -rn |
+| 4 | 兜底 $MEMEX_ROOT | ✅ | 当前 repo 未命中时搜索 $MEMEX_ROOT |
+| 5 | 多候选列表/零结果提示 | ✅ | 前 10 候选列选择；零结果提示换关键词 |
+
+## ADM3 Review（2026-05-27）
+
+**结论**: faithful
+**差异说明**: 方案 B（文档兜底机制）作为结果处理自然包含，未独立实现。
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
