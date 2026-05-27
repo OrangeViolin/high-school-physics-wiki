@@ -16,7 +16,7 @@ from pathlib import Path
 GENE_DIR = Path(__file__).resolve().parent.parent.parent / "skills" / "gene"
 PROJECT_ROOT = GENE_DIR.parent.parent
 
-EXCLUDE_STEMS = {"README", "_README", "_CHANGELOG", "_USAGE", "CHANGELOG"}
+EXCLUDE_STEMS = {"README", "_README", "_CHANGELOG", "_USAGE", "_KEYWORDS", "CHANGELOG"}
 
 
 def get_group(path: Path) -> str:
@@ -91,8 +91,11 @@ def main():
             # Skip the gene's own file
             if p == g.resolve():
                 continue
-            # Skip gene README, _CHANGELOG, _USAGE
+            # Skip gene meta files
             if p.parent == GENE_DIR and p.stem in EXCLUDE_STEMS:
+                continue
+            # Skip all README files project-wide
+            if re.search(r'README', p.stem, re.IGNORECASE):
                 continue
             # Skip root CHANGELOG.md (project-level log, same nature as _CHANGELOG)
             if p == (PROJECT_ROOT / "CHANGELOG.md").resolve():
