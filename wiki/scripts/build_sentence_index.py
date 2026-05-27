@@ -31,7 +31,7 @@ WIKI_ROOT = get_wiki_root()
 OUT_DIR = get_data_dir(WIKI_ROOT) / "sentence_index"
 
 # ── PN 标记（支持两段式 NNN-PPP 和三段式 VVV-NNN-PPP，与 pn_patterns.py 一致）─
-_PN_RE = r'[A-Z0-9]{3}-\d{3,4}(?:-\d{3,4})?'
+_PN_RE = r'[A-Za-z0-9]{3}-\d{3,4}(?:-\d{3,4})?'
 PARA_RE = re.compile(rf'^\[({_PN_RE})\](.*)', re.DOTALL)
 BLOCK_OPEN_RE = re.compile(rf'^:::\s+(image|table)\s+pn=({_PN_RE})')
 BLOCK_CLOSE_RE = re.compile(r'^:::\s*$')

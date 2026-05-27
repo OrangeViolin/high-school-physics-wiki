@@ -23,8 +23,8 @@ from pathlib import Path
 
 # ── Base fragments (strings, compose into larger patterns) ────────────────
 
-# First segment: exactly 3 uppercase letters/digits (e.g. GEN, 2CO, 001, P01)
-VOL = r'[A-Z0-9]{3}'
+# First segment: exactly 3 letters/digits (e.g. GEN, gen, 2CO, 001, P01)
+VOL = r'[A-Za-z0-9]{3}'
 # Second/third segment: 3–4 digits
 PP = r'\d{3,4}'
 
@@ -72,15 +72,15 @@ def _detect_pn_lang() -> str:
 # Language-aware alias used by build_registry, compute_quality, etc.
 RE_PN = RE_PN_HALF if _detect_pn_lang() == 'en' else RE_PN_FULL
 
-# ^[A-Z0-9]{3}-\d{3,4}(-\d{3,4})?$  — bare PN (with optional third segment)
-RE_BARE_PN = re.compile(rf'^[A-Z0-9]{{3}}-\d{{3,4}}(?:-\d{{3,4}})?$')
+# ^[A-Za-z0-9]{3}-\d{3,4}(-\d{3,4})?$  — bare PN (with optional third segment)
+RE_BARE_PN = re.compile(rf'^[A-Za-z0-9]{{3}}-\d{{3,4}}(?:-\d{{3,4}})?$')
 
 # ── Lint patterns ─────────────────────────────────────────────────────────
 # These detect formatting violations.  Each one matches only the bad form
 # so that valid PN citations are not flagged.
 
 # Fragment used in lint patterns: first segment (exactly 3 uppercase letters/digits)
-_LINT_CH = r'[A-Z0-9]{3}'
+_LINT_CH = r'[A-Za-z0-9]{3}'
 # Full PN in lint context (2 or 3 segments)
 _LINT_PN = rf'{_LINT_CH}-\d{{3,4}}(?:-\d{{3,4}})?'
 

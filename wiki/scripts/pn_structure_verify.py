@@ -21,7 +21,7 @@ from pathlib import Path
 from page_utils import iter_pages, get_pn_scheme
 from pn_patterns import VOL, PP
 
-# First segment (VOL = [A-Z0-9]{3})
+# First segment (VOL = [A-Za-z0-9]{3})
 _FIRST = VOL
 
 # ── Regex patterns ──────────────────────────────────────────────────────────
