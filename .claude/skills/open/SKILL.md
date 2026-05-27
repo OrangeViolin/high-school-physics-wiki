@@ -64,7 +64,45 @@ echo "$EDITOR_CMD" > "$CACHE_FILE"
   ```bash
   find . -not -path '*/.git/*' -name "*${PARAM}*" -type f | head -10
   ```
-- **模糊描述**（如 `上次改的 wiki 页面`）：结合 git log 和 git status 推断
+- **模糊描述**（如 `grow phase 6 summary`、`上次改的 wiki 页面`）：按以下顺序搜索，任一命中则停止
+
+  **1. 全局文件名匹配**：用 `find` 递归搜索当前 wiki repo
+  ```bash
+  FOUND=$(find . -not -path '*/.git/*' -type f -iname "*${PARAM}*" 2>/dev/null | head -20)
+  ```
+
+  **2. 多关键词组合**：若参数含空格/连字符，分词后逐词过滤
+  ```bash
+  if [ -z "$FOUND" ]; then
+    WORDS=$(echo "$PARAM" | sed 's/[-_]/ /g')
+    # 从全文件列表开始，逐词缩小范围
+    CANDIDATES=$(find . -not -path '*/.git/*' -type f 2>/dev/null)
+    for w in $WORDS; do
+      [ ${#w} -le 2 ] && continue  # 忽略太短的词
+      CANDIDATES=$(echo "$CANDIDATES" | grep -i "$w")
+    done
+    FOUND=$(echo "$CANDIDATES" | head -20)
+  fi
+  ```
+
+  **3. 按修改时间排序**（最近修改优先）
+  ```bash
+  if [ -n "$FOUND" ]; then
+    FOUND=$(echo "$FOUND" | xargs -r stat -c '%Y %n' 2>/dev/null | sort -rn | head -10 | cut -d' ' -f2-)
+  fi
+  ```
+
+  **4. 兜底搜索 $MEMEX_ROOT**：当前 repo 未搜到时
+  ```bash
+  if [ -z "$FOUND" ] && [ -n "$MEMEX_ROOT" ]; then
+    FOUND=$(find "$MEMEX_ROOT" -not -path '*/.git/*' -type f -iname "*${PARAM}*" 2>/dev/null | head -20)
+  fi
+  ```
+
+  **5. 结果处理**：
+  - 命中 1 个 → 直接打开
+  - 命中多个 → 列出前 10 个，询问用户选择
+  - 零结果 → 告知"未找到匹配文件"，建议更精确的关键词
 
 ## 步骤 3 · 打开文件
 
