@@ -22,3 +22,28 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/207
+
+## ADM2 实施（2026-05-28）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | `assign_pn_to_chapter` 新增 `pn_format` 参数 | ✅ | 参数类型 str，默认 `"{chapter_num:03d}-{pn_counter:03d}"` |
+| 2 | 默认值保持向后兼容 | ✅ | 4 处 `f'{chapter_num:03d}-{pn_counter:03d}'` 统一替换为 `pn_format.format(...)` |
+| 3 | lingao 可传入自定义格式 | ✅ | `"{pn_prefix}-{ppp:03d}"` → `P01-001`，暴露 pn_prefix/ppp 变量 |
+
+**Commits**:
+- `b55bea0`: implement RFC-lingao-0004: PRE7 PN 格式支持自定义模板
+
+## ADM3 Review（2026-05-28）
+
+| # | RFC 要求 | 状态 |
+|---|---------|------|
+| 1 | PRE7 新增 `pn_format` 参数 | ✅ 完整实施 |
+| 2 | 默认值保持现有行为 | ✅ 变量映射一致 |
+| 3 | lingao 可传入自定义格式 | ✅ 用法已文档化 |
+
+**结论**: faithful
+**Commit**: `b55bea0`
+**Issue**: #207 closed
