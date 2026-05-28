@@ -94,7 +94,7 @@ EOF
 
 ## 后置检查
 
-- frontmatter 含 id/type/label/description/quality
+- frontmatter 含 id/type/label/description/quality；`description` 字段禁止使用半角引号（`"`），应使用中文引号（`「」`）或不加引号
 - **无捏造检查（逐句验证）**：正文中的每个断言，都可在 corpus_search.py 命中的段落中找到明确依据。不确定的依据标注 `[citation needed]` 而非假装有 PN
 - 每段 prose 至少关联 1 个 PN 引用（导语段落除外）
 - ≥ 2 条 wikilink 指向已有页面

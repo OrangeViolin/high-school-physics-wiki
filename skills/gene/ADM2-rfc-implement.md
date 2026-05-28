@@ -7,7 +7,8 @@ scope: memex-admin
 applicable: true
 sources: [memex]
 tags: []
-born: 2026-05-15---
+born: 2026-05-15
+---
 
 # ADM2: RFC 实施
 
@@ -108,11 +109,11 @@ python3 wiki/scripts/rfc_constitution_check.py <rfc-file>
 **新基因文件**（RFC 提议新增脚本时，必须同时建基因定义）：
 
 - 文件位置：`skills/gene/<PREFIX><N>-<slug>.md`
-- 前缀选择（参考 SKILL_W2 前缀表）：
+- 前缀选择（参考 `skills/SKILL_W2_Butler基因表达.md` §前缀含义）：
   - 源文本预处理/格式转换 → `PRE`
   - 格式 lint 修复 → `LNT`
   - 管理决策 → `ADM`
-  - （其他按 SKILL_W2 定义选择）
+  - （其他按 `skills/SKILL_W2_Butler基因表达.md` §前缀含义选择）
 - 编号：取该前缀下已有文件最大编号 +1
 - frontmatter 必填：`name`、`description`、`wu`、`scope`、`sources`
 

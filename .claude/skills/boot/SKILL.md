@@ -10,6 +10,7 @@ description: 执行 BIRTH.md，推进 wiki 建设
 /boot                   # 读取 BIRTH.md，找到第一个未完成的 Phase，继续执行
 /boot phaseN            # 直接执行模式：强制执行指定 Phase（如 /boot phase3）
 /boot init phaseN       # 初始化模式：N 为数字（如 /boot init phase2）
+/boot --auto            # 自动模式：从第一个未完成 Phase 起，无需用户确认地连续完成所有 Phase
 ```
 
 ## 普通模式（无参数）
@@ -23,7 +24,7 @@ Read `BIRTH.md`, check current progress, advance to next incomplete phase.
 读取 `BIRTH.md` 中 Phase N 的内容，按步骤逐条执行：
 - **门控 1 — 实例化检查**：检查 BIRTH.md 中是否存在 `^## Phase N` 节。若缺失（或仅有 `> 状态：未开始` 占位行），报错中止并提示"请先执行 `/boot init phaseN` 完成实例化"
 - **门控 2 — comply 质检检查**：检查 Phase N 节中是否有 comply pass 记录（`> **comply**: pass`）。若无，报错中止并提示"请先执行 `/comply boot N`，质检通过后在 Phase 节标注 comply: pass 再继续"
-- 若 Phase N 已全部完成（所有 `[ ]` 均为 `[x]`），输出"Phase N 已完成"并停止
+- 若 Phase N 已全部完成（所有 `[ ]` 均为 `[x]`），输出"Phase N 已完成，下一步：`/boot init phase(N+1)`"并停止（**禁止**自动启动 butler 或任何其他工具）
 - 否则从第一个未勾选的 `[ ]` 步骤开始执行，完成一项后将对应 `[ ]` 改为 `[x]`，更新 `BIRTH.md`
 - 若遇到需要人工确认的步骤（如首次 git push、部署操作），暂停并等待用户确认后继续
 
@@ -203,3 +204,51 @@ if r<50: print(f'  → 疑似摘要而非实例化（<50%），补全后重新�
 - 发现偏差直接在当前对话中修正，不另起 RFC
 
 完成后输出摘要：已补全哪些 Phase、Phase N 实例化了哪些内容、comply 发现了什么（若无问题则写"无发现"）。
+
+## `--auto` 模式
+
+**触发条件**：参数为 `--auto`。
+
+按 `EGG.spec.md §Step 2` 定义的循环体，从第一个未完成的 Phase 起，自动连续完成至 Phase 10，期间**不向用户寻求任何确认**。
+
+### 循环体
+
+```
+读取 BIRTH.md，确定起始 Phase（第一个未全部勾选 [x] 的 Phase，最小为 1）
+
+对 N = 起始Phase, ..., 10：
+  1. /boot init phaseN   → 实例化（若该 Phase 已实例化则跳过）
+  2. /comply BIRTH.md phase N → 合规检查；若有缺陷自行修正直至通过，不暂停
+  3. /boot phaseN        → 执行所有 [ ] 步骤直至全部变为 [x]
+  Phase N 全部 [x] 后进入 N+1
+```
+
+### 执行规则
+
+1. **无确认原则**：任何步骤均不暂停等待用户，包括 git push、发布配置等——如实际操作需要凭据或网络权限而失败，记录错误后**跳过该步骤继续推进**，在阶段末尾汇总跳过项
+2. **comply 失败自修正**：comply 发现问题时，就地修正 BIRTH.md，再次执行 comply，最多重试 3 次；3 次仍失败则记录问题、标注该 Phase 为 `partial`，继续下一 Phase
+3. **顺序不可跳**：Phase N 必须全部 `[x]` 完成（或标注 `partial`）才进入 Phase N+1
+4. **Phase 0 跳过**：Phase 0（git + corpus）属于 Step 0，不进入本循环
+5. **已完成 Phase 跳过**：若某 Phase 所有 `[ ]` 已为 `[x]`，直接跳到下一 Phase
+
+### 进度输出格式
+
+每个 Phase 开始时输出一行：
+
+```
+▶ Phase N — init
+▶ Phase N — comply
+▶ Phase N — execute（M 项待完成）
+✅ Phase N 完成 / ⚠️ Phase N partial（跳过 K 项，见末尾汇总）
+```
+
+所有 Phase 完成后输出汇总：
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/boot --auto 完成，Phase 1–10 全部处理
+跳过项汇总：（若无则写"无"）
+  Phase X — 步骤描述（原因）
+  …
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
