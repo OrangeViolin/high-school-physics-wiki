@@ -1681,6 +1681,12 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 **执行机制**：Phase 9 分两阶段——**9-A 试建核验**（单页系统集成验证）和 **9-B 批量循环**（SCN27 → QUO23 → EVV5 → EVV6 迭代）。每个动作执行完毕后须人工审核，审核通过后才进入下一步。
 
+**Slug 命名规则**：Phase 9 所有新建页面的 slug（即页面 id / 文件名）必须使用 `local/config.md` 中 `WIKI_LANG` 指定的语言：
+- `WIKI_LANG=zh`：slug 使用中文词条名（如 `图灵`、`相对论`）
+- `WIKI_LANG=en`：slug 使用英文 kebab-case（如 `alan-turing`、`theory-of-relativity`）
+
+禁止在中文 wiki 中使用英文 slug，或在英文 wiki 中使用中文 slug。
+
 ---
 
 ### 9-A 试建核验（进入循环前的一次性检验）
