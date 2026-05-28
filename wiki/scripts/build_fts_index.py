@@ -9,8 +9,9 @@ build_fts_index.py — 通用全文索引构建脚本（SRH1）
 来源: RFC-memex-0010
 
 用法:
-  python3 wiki/scripts/build_fts_index.py .           # 当前目录为 Wiki 根
+  python3 wiki/scripts/build_fts_index.py .                              # 当前目录为 Wiki 根
   python3 wiki/scripts/build_fts_index.py /path/to/wiki
+  python3 wiki/scripts/build_fts_index.py . --pn-format "{pn_prefix}-{ppp:03d}"
 """
 
 import json
@@ -30,6 +31,7 @@ DEFAULT_CONFIG = {
     "chapterTitleField": "chapter_title",
     "idField": "id",
     "paragraphJoin": " ",
+    "pnFormat": "{chapter_num:03d}-{pn_counter:03d}",
 }
 
 
@@ -63,6 +65,40 @@ def clean_text(text: str) -> str:
     return text.strip()
 
 
+def pn_format_to_pattern(pn_format: str) -> str:
+    """将 PN 格式模板转换为段落提取正则表达式。
+
+    转换规则：
+      - `{varname:03d}` → `\\d{3}`（固定 3 位数字）
+      - `{varname:04d}` → `\\d{4}`（固定 4 位数字）
+      - `{varname}`     → `[A-Za-z0-9]+`（无格式说明时用宽字母数字匹配）
+      - 其余字符自动 re.escape
+
+    Examples:
+      '{chapter_num:03d}-{pn_counter:03d}' → '\\d{3}-\\d{3}'
+      '{pn_prefix}-{ppp:03d}'              → '[A-Za-z0-9]+-\\d{3}'
+    """
+    parts: list[str] = []
+    last = 0
+    for m in re.finditer(r'\{(\w+)(?::([^}]*))?\}', pn_format):
+        if m.start() > last:
+            parts.append(re.escape(pn_format[last:m.start()]))
+        fmt = m.group(2)  # e.g. '03d'
+        if fmt and fmt.endswith('d'):
+            digits_match = re.search(r'0*(\d+)', fmt)
+            if digits_match:
+                n = int(digits_match.group(1))
+                parts.append(r'\d{' + str(n) + '}')
+            else:
+                parts.append(r'\d+')
+        else:
+            parts.append(r'[A-Za-z0-9]+')
+        last = m.end()
+    if last < len(pn_format):
+        parts.append(re.escape(pn_format[last:]))
+    return ''.join(parts)
+
+
 def parse_frontmatter(content: str) -> dict:
     """提取 YAML frontmatter 为 dict。"""
     fm = {}
@@ -75,9 +111,18 @@ def parse_frontmatter(content: str) -> dict:
     return fm
 
 
-def parse_paragraphs(content: str, join_with: str = " ") -> list[tuple[str, str]]:
-    """提取 [NNN-PPP] 标记的段落，返回 [(pn, text), ...]。"""
+def parse_paragraphs(content: str, join_with: str = " ",
+                     pn_pattern: str | None = None) -> list[tuple[str, str]]:
+    """提取 [PN] 标记的段落，返回 [(pn, text), ...]。
+
+    pn_pattern: PN 匹配正则字符串（含一个捕获组捕获完整 PN）。
+                默认 `[A-Za-z0-9]+-\\d{3,4}` 兼容多种格式。
+    """
     rest = strip_frontmatter(content)
+
+    if pn_pattern is None:
+        pn_pattern = r'[A-Za-z0-9]+-\d{3,4}'
+    pn_re = re.compile(r'^\[' + pn_pattern + r'\]\s*(.*)')
 
     paragraphs: list[tuple[str, str]] = []
     current_pn: str | None = None
@@ -86,7 +131,7 @@ def parse_paragraphs(content: str, join_with: str = " ") -> list[tuple[str, str]
     for line in rest.split("\n"):
         if line.startswith("#"):
             continue
-        pn_match = re.match(r'^\[((?:P\d{2}|\d{3,4})-\d{3,4})\]\s*(.*)', line)
+        pn_match = pn_re.match(line)
         if pn_match:
             if current_pn is not None and current_lines:
                 text = join_with.join(current_lines).strip()
@@ -115,7 +160,8 @@ def pn_prefix_to_seq(pn_prefix: str) -> int:
     return 0
 
 
-def parse_chapter(content: str, config: dict) -> tuple[dict, list[tuple[str, str]]]:
+def parse_chapter(content: str, config: dict,
+                 pn_pattern: str | None = None) -> tuple[dict, list[tuple[str, str]]]:
     """解析单章 frontmatter + 段落，返回 (章信息, 段落列表)。"""
     fm = parse_frontmatter(content)
 
@@ -132,7 +178,7 @@ def parse_chapter(content: str, config: dict) -> tuple[dict, list[tuple[str, str
     cid = fm.get(config["idField"], "").strip("\"'")
 
     chap_info = {"n": seq, "f": cid, "t": title}
-    paragraphs = parse_paragraphs(content, config["paragraphJoin"])
+    paragraphs = parse_paragraphs(content, config["paragraphJoin"], pn_pattern)
 
     return chap_info, paragraphs
 
@@ -140,9 +186,19 @@ def parse_chapter(content: str, config: dict) -> tuple[dict, list[tuple[str, str
 # ── 主流程 ──────────────────────────────────────────────────────────────────
 
 def main():
-    # 确定 Wiki 根目录
-    if len(sys.argv) > 1:
-        wiki_root = Path(sys.argv[1]).resolve()
+    # ── 参数解析 ──────────────────────────────────────────────────────────
+    args = [a for a in sys.argv[1:]]
+    pn_format_override: str | None = None
+    if '--pn-format' in args:
+        i = args.index('--pn-format')
+        if i + 1 < len(args):
+            pn_format_override = args[i + 1]
+            # 从 args 中移除，避免干扰路径参数
+            args = args[:i] + args[i + 2:]
+
+    # ── 确定 Wiki 根目录 ──────────────────────────────────────────────────
+    if args:
+        wiki_root = Path(args[0]).resolve()
     else:
         wiki_root = get_wiki_root()
 
@@ -158,6 +214,13 @@ def main():
         print(f"   应传入 wiki 项目根（如 '.'），而非 docs/wiki")
 
     config = load_config(wiki_root)
+
+    # ── PN 格式 → 正则（CLI 覆盖 > 配置文件） ──────────────────────────────
+    if pn_format_override is not None:
+        pn_format = pn_format_override
+    else:
+        pn_format = config.get("pnFormat", DEFAULT_CONFIG["pnFormat"])
+    pn_pattern = pn_format_to_pattern(pn_format)
 
     pages_dir = wiki_root / config["pagesDir"]
     output_path = wiki_root / config["outputPath"]
@@ -184,7 +247,7 @@ def main():
             continue
 
         try:
-            chap_info, paragraphs = parse_chapter(content, config)
+            chap_info, paragraphs = parse_chapter(content, config, pn_pattern)
         except Exception as e:
             print(f"  ⚠️  解析失败 {fpath.name}: {e}")
             continue

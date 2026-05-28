@@ -47,6 +47,7 @@ born: 2026-05-17
 | `chapterTitleField` | string | `"chapter_title"` | 标题 frontmatter 字段名 |
 | `idField` | string | `"id"` | ID frontmatter 字段名 |
 | `paragraphJoin` | string | `" "` | 段落续行连接符 |
+| `pnFormat` | string | `"{chapter_num:03d}-{pn_counter:03d}"` | PN 生成格式模板，用于推导匹配正则。参见 `pn_format_to_pattern()` |
 
 ## 调用方式
 
@@ -56,9 +57,22 @@ python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
 
 # 或指定 Wiki 根目录
 python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" /path/to/wiki
+
+# 自定义 PN 格式（覆盖配置文件的 pnFormat）
+python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" . --pn-format "{pn_prefix}-{ppp:03d}"
 ```
 
+PN 格式优先顺序：CLI `--pn-format` > `local/config/srh1.config.json` 的 `pnFormat` 字段 > 脚本内置默认值。
+
 脚本自动在 Wiki 根目录下寻找 `local/config/srh1.config.json`。
+
+### PN 格式模板 → 正则映射规则
+
+| 模板写法 | 生成的正则 | 说明 |
+|----------|-----------|------|
+| `{varname:03d}` | `\d{3}` | 固定 3 位数字 |
+| `{varname:04d}` | `\d{4}` | 固定 4 位数字 |
+| `{varname}` （无格式说明） | `[A-Za-z0-9]+` | 一个或多个字母数字 |
 
 ## 铁律
 
