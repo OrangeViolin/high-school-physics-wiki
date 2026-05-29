@@ -13,7 +13,7 @@ born: 2026-05-12
 
 # D8 thematic-catalog — 主题分组语义扫描
 
-**定义**：当 `discover_wanted.py` 产出耗尽（broken link 全部处理完毕、corpus 频率低于门槛）时，按**主题维度**分组扫描语料，对照已有词条查缺，批量发现新候选写入队列。
+**定义**：当 `discover_by_broken_link.py` 产出耗尽（broken link 全部处理完毕、corpus 频率低于门槛）时，按**主题维度**分组扫描语料，对照已有词条查缺，批量发现新候选写入队列。
 
 ## 与 SCN1-discover 的区别
 
@@ -26,7 +26,7 @@ born: 2026-05-12
 
 ## 触发条件
 
-- `discover_wanted.py --top 100` 输出的新候选 < 3 条（连续两次）
+- `discover_by_broken_link.py --top 100` 输出的新候选 < 3 条（连续两次）
 - queue.md 的 P1/P2 条目已耗尽（< 5 条）
 - 用户明确要求做"全面主题扫描"
 
@@ -90,7 +90,7 @@ python3 wiki/scripts/butler/corpus_search.py "关键词2" --max 30 --no-context
 
 ## 注意事项
 
-- **这是应急手段，不是常规手段**：discover_wanted.py 仍是主要发现工具，SCN8 仅在其耗尽时启动
+- **这是应急手段，不是常规手段**：discover_by_broken_link.py 仍是主要发现工具，SCN8 仅在其耗尽时启动
 - **必须先导出已有词条**：不导出直接扫描会产生大量重复候选，浪费处理时间
 - **主题分组是为了覆盖完整**：单次 discover_corpus 容易遗漏低频但重要的小众主题词条（如特定纪元的地点名）
 - **SCN6 质量门依然适用**：扫描结果中的单字词、通用词需经过 SCN6 过滤

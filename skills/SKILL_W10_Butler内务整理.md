@@ -119,7 +119,7 @@ cat "$(bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" HKP62)" 2>/dev/null
 | 有 blockquote 的页面占比 | 含 `> ` 行的页面 / 总数 | > 40% |
 | 有 PN 引注的页面占比 | 含 `（NNN-` 或 `(NNN-` 模式的页面 / 总数 | > 50% |
 | 未核验 blockquote 数 | citation_issues.jsonl 中 open 条目 | < 5 |
-| broken link 总数（被引 ≥3） | discover_wanted.py 输出 top 列表 | < 10 |
+| broken link 总数（被引 ≥3） | discover_by_broken_link.py 输出 top 列表 | < 10 |
 | 单词内部 wikilink 数 | `lint_partial_wikilinks.py` 输出 | 0 |
 
 ```bash
@@ -160,7 +160,7 @@ round % 37 == 19 → QLT4-stub-triage
 
 ```
 1. LNK12 → 单词内部 wikilink 检查
-2. SCN28-wanted-discover → 找 broken link（取代直接调 discover_wanted.py）
+2. SCN28-wanted-discover → 找 broken link（取代直接调 discover_by_broken_link.py）
 3. HKP3 → 找无 blockquote 的 standard+ 页面
 4. FLD1 → 找 description 为空的页面
 5. HKP62-housekeeping-scan（若距上次 > 5 轮）
@@ -175,7 +175,7 @@ round % 37 == 19 → QLT4-stub-triage
 
 | 工具/路径 | 用途 |
 |-----------|------|
-| SCN28-wanted-discover | 发现高频 broken links（封装 discover_wanted.py） |
+| SCN28-wanted-discover | 发现高频 broken links（调用 discover_by_broken_link.py） |
 | `wiki/scripts/butler/corpus_search.py` | 原文检索（同时返回 PN） |
 | `wiki/scripts/butler/compute_quality.py` | 质量计算/诊断 |
 | `wiki/scripts/butler/check_size_loss.py` | 检测内容损失 |

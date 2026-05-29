@@ -61,7 +61,7 @@ PAGES_JSON = get_registry(WIKI_ROOT)   # docs/wiki/pages.json
 
 - Registry: `python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json`
 - Quality: `python3 wiki/scripts/compute_quality.py`
-- Discover wanted: `python3 wiki/scripts/butler/discover_wanted.py`
+- Discover wanted: `python3 wiki/scripts/butler/discover_by_broken_link.py`
 - Corpus search: `python3 wiki/scripts/butler/corpus_search.py "QUERY"`
 - Record action: `python3 wiki/scripts/butler/record_action.py --round N --gene GENE-CODE --page SLUG --result accept|fail|skip --desc "NOTE"`
 

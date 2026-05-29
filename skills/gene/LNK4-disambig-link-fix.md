@@ -22,7 +22,7 @@ born: 2026-05-12
 | 适用链接 | 无歧义的断链（目标页缺失或名称错误）| **有歧义**的断链（同一词指向多个可能实体）|
 | 是否消歧 | 否（直接修复或入队）| **是**（先消歧再修复）|
 | WU | 10 | 15 |
-| 前置 | discover_wanted.py | 语境分析 + alias 表查询 |
+| 前置 | discover_by_broken_link.py | 语境分析 + alias 表查询 |
 
 ## 什么是有歧义的断链
 
@@ -35,7 +35,7 @@ born: 2026-05-12
 ## 前置条件
 
 - 页面存在 broken wikilink
-- 该词条在 corpus 或 alias_index 中对应多个候选实体（或 discover_wanted.py 无法自动确认目标）
+- 该词条在 corpus 或 alias_index 中对应多个候选实体（或 discover_by_broken_link.py 无法自动确认目标）
 
 ## 执行步骤
 
@@ -93,7 +93,7 @@ EOF
 
 ```bash
 # 确认链接已修复
-python3 wiki/scripts/butler/discover_wanted.py --top 20
+python3 wiki/scripts/butler/discover_by_broken_link.py --top 20
 # 被修复的词从 broken links 列表消失
 
 # 若建了 stub，确认修订历史存在

@@ -30,7 +30,7 @@ born: 2026-05-10---
    for s in stubs[:20]: print(s)
    "
    ```
-2. 与 discover_wanted.py 输出交叉：找出被引用次数 ≥ 3 的 stub
+2. 与 discover_by_broken_link.py 输出交叉：找出被引用次数 ≥ 3 的 stub
 3. 将高引用 stub 升级为 queue.md P1 enrich 任务
 4. 记录分析结果
 

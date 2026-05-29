@@ -17,7 +17,7 @@ born: 2026-05-10
 ## 前置条件
 
 - 页面存在且其中有 broken link
-- `discover_wanted.py` 已确认 broken link 列表
+- `discover_by_broken_link.py` 已确认 broken link 列表
 
 ## 决策树
 
@@ -53,12 +53,12 @@ TARGET 语料命中 0   → 在来源页面注释该链接（加 broken 注释�
 
 ## 执行步骤
 
-1. 运行 discover_wanted.py 查看 broken links（见 local/）
+1. 运行 discover_by_broken_link.py 查看 broken links（见 local/）
 2. 按决策树逐一处理
 
 ## 后置检查
 
 ```bash
-python3 wiki/scripts/butler/discover_wanted.py --top 5
+python3 wiki/scripts/butler/discover_by_broken_link.py --top 5
 # broken link 数量减少
 ```

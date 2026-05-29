@@ -67,7 +67,7 @@ round % 37 == 19 → H18 stub-triage
 a. 确定本轮动作类型
 b. batch_n = ceil(1000 / WU)
 c. 从队列取候选，用 corpus_search.py 验证（命中 ≥ 2 条）
-d. 候选不足时用 discover_wanted.py 补充
+d. 候选不足时用 discover_by_broken_link.py 补充
 e. 准备 batch_n × 1.5 个缓冲池
 
 步骤 6 · 领取轮次锁 + 注册页面
@@ -102,7 +102,7 @@ python3 wiki/scripts/butler/record_action.py \
 
 # 队列标记：对本轮每个成功页面独立判断
 #   该页在 queue.md 中有记录 → complete_task.py --page SLUG --date $(date +%Y-%m-%d)
-#   该页来自 discover_wanted（queue.md 中无对应行）→ 跳过 complete_task.py
+#   该页来自 discover_by_broken_link（queue.md 中无对应行）→ 跳过 complete_task.py
 python3 wiki/scripts/butler/release_round.py $ROUND
 
 步骤 9 → 回到步骤 4（永续）
@@ -171,7 +171,7 @@ python3 wiki/scripts/butler/release_round.py $ROUND
 | `claim_round.py` | `ROUND=$(python3 wiki/scripts/butler/claim_round.py --instance NAME)` |
 | `release_round.py` | `python3 wiki/scripts/butler/release_round.py $ROUND` |
 | `lock_manager.py` | set-page / check-page / status / cleanup |
-| `discover_wanted.py` | `python3 wiki/scripts/butler/discover_wanted.py --top 30` |
+| `discover_by_broken_link.py` | `python3 wiki/scripts/butler/discover_by_broken_link.py --top 30` |
 | `record_action.py` | `--round` 必须是整数 |
 | `complete_task.py` | `--page SLUG --date YYYY-MM-DD` |
 | `add_page.py` | 新建页面（通过脚本，禁止直接 Write） |

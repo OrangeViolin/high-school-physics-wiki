@@ -7,6 +7,7 @@ scope: general
 applicable: true
 tags: [citation, pn, quote, validity, detect, audit, gate, hallucination]
 born: 2026-05-19
+sources: [memex]
 ---
 
 # CHK8 citation-validity — 引用合法性核验

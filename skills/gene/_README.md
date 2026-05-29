@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 356 个活跃基因（统计于 2026-05-27 · general: 240, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 358 个活跃基因（统计于 2026-05-30 · general: 243, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。

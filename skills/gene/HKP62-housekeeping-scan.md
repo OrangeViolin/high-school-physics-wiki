@@ -23,8 +23,8 @@ born: 2026-05-10---
 
 | 问题类型 | 检测方式 | 写入优先级 |
 |----------|----------|-----------|
-| broken wikilink（≥3次引用） | discover_wanted.py | H-P1（HKP1） |
-| broken wikilink（1–2次） | discover_wanted.py | H-P2（HKP5/C2） |
+| broken wikilink（≥3次引用） | discover_by_broken_link.py | H-P1（HKP1） |
+| broken wikilink（1–2次） | discover_by_broken_link.py | H-P2（HKP5/C2） |
 | stub 页超 30 天未更新 | mtime + quality | H-P2（HKP2） |
 | description 为空/占位 | frontmatter 检查 | H-P2（HKP9） |
 | 无 PN 引注 | grep 计数 | H-P2（B2/HKP3） |
@@ -33,7 +33,7 @@ born: 2026-05-10---
 
 ## 执行步骤（见 local/）
 
-1. 运行 discover_wanted.py 找 broken links
+1. 运行 discover_by_broken_link.py 找 broken links
 2. 运行 compute_quality.py --report 看质量分布
 3. 检查各问题类型，去重写入 queue.md
 

@@ -36,7 +36,7 @@ born: 2026-05-12
 
 ```bash
 # 生成完整 WantedPages 排行（全库扫描）
-python3 wiki/scripts/butler/discover_wanted.py --top 100 --output-json docs/wiki/data/wanted_pages.json
+python3 wiki/scripts/butler/discover_by_broken_link.py --top 100 --output-json docs/wiki/data/wanted_pages.json
 
 # 查看结果
 python3 -c "

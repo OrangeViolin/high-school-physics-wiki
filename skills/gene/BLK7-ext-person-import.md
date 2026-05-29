@@ -47,7 +47,7 @@ scope: general
 
 ```bash
 # 查找所有 broken link（可能是历史人物）
-python3 wiki/scripts/butler/discover_wanted.py --top 100 | grep -v "第[0-9]"
+python3 wiki/scripts/butler/discover_by_broken_link.py --top 100 | grep -v "第[0-9]"
 
 # 对候选逐一做 corpus_search，确认 0 命中
 python3 wiki/scripts/butler/corpus_search.py "许浑" --max 5

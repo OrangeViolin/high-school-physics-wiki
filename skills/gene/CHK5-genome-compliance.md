@@ -7,6 +7,7 @@ scope: general
 applicable: true
 tags: [detect, audit, format, gate]
 born: 2026-05-18
+sources: [memex]
 ---
 
 # CHK5 genome-compliance — 基因组合规检查

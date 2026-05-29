@@ -7,6 +7,7 @@ scope: general
 applicable: true
 tags: [detect, audit, format, content, gate]
 born: 2026-05-18
+sources: [memex]
 ---
 
 # CHK6 wiki-page-compliance — Wiki 页面全量合规检查

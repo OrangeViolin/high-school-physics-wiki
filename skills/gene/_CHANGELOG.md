@@ -890,3 +890,19 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - _README.md：CHK14/FLD9/LNT15~17/QRY2~3/THM1/PRE9M 动作索引新增行；scope 字段说明表新增 memex-admin/all-wikis/cjk-only/wiki/corpus 行
 
 当前总量：**358 个**基因文件（其中 **355 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。
+
+---
+
+### 2026-05-27 ~ 05-28 · [memex] 新增 3 个：ADM6 + EVV7 + EVV8
+
+#### 新增基因（3 个）
+
+- [ADM6-rfc-submission-audit.md](ADM6-rfc-submission-audit.md)（memex）  （核验各 wiki `ref/rfc/` 下的 RFC 文件是否已提交为 GitHub issue；五步流程：定仓 → 收本地编号 → 查 issue → 正则匹配 → 列未提交；scope: memex-admin）
+- [EVV7-type-fission-reflect.md](EVV7-type-fission-reflect.md)  （类型分裂反思：检测同一 type 下出现多套实质不同的字段集时，触发 type 裂变，产出新 type 模板与迁移建议；每轮 ≤1 个源 type、≤50 页）
+- [EVV8-type-evolution.md](EVV8-type-evolution.md)（three-body）  （页面 type 字段批量演化；替代原 FIX19 的"类型演化"职责，归入 EVV 演化族，前缀 FIX→EVV）
+
+**同步更新：**
+- _README.md：header 活跃基因 355→358（general 239→241，memex-admin 5→6），统计日期更新至 2026-05-30
+- _KEYWORDS.md / _USAGE.md：由 `build_gene_keywords.py` / `gen_gene_usage.py` 重新生成
+
+当前总量：**361 个**基因文件（其中 **358 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。

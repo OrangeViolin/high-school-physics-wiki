@@ -7,6 +7,7 @@ applicable: true
 born: 2026-05-22
 tags: [discover, scan, pn, reflect, entity, semantic]
 promoted_from: tongjian LOCAL-pn-reflect
+sources: [tongjian]
 ---
 
 # SCN29 pn-reflect-discover — PN 颗粒度反思发现

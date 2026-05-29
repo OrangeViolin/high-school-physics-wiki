@@ -40,7 +40,7 @@ scope: general
 
 ### 步骤一：候选发现（手动驱动）
 
-金句无法被 discover_wanted 或 discover_corpus 自动发现（因为它们是完整句子，不是实体名词）。候选来源：
+金句无法被 discover_by_broken_link 或 discover_corpus 自动发现（因为它们是完整句子，不是实体名词）。候选来源：
 
 1. **用户指定**：用户明确要求建哪些金句页
 2. **主题分组扫描时发现**：在 SCN8 扫描中发现某句话反复出现

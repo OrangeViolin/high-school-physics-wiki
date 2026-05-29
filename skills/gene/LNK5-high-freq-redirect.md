@@ -35,7 +35,7 @@ born: 2026-05-12
 ### 步骤一：从 WantedPages 找高频别名
 
 ```bash
-python3 wiki/scripts/butler/discover_wanted.py --top 100 | head -50
+python3 wiki/scripts/butler/discover_by_broken_link.py --top 100 | head -50
 # 筛选出：频率≥8 且是已有词条别名的项
 ```
 

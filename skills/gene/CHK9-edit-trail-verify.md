@@ -7,6 +7,7 @@ scope: general
 applicable: true
 tags: [detect, audit, trail, history, recent, gate]
 born: 2026-05-21
+sources: [memex]
 ---
 
 # CHK9 edit-trail-verify — 编辑足迹核验

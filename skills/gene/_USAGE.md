@@ -10,7 +10,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 引用数 = 项目内直接引用该基因 ID 的文件个数。
 仅统计完整 ID 匹配（如 `CHK5-genome-compliance`），避免三字母前缀误报。
 
-共 361 个基因（统计日期：2026-05-27）
+共 361 个基因（统计日期：2026-05-30）
 
 自动生成脚本：`wiki/scripts/gen_gene_usage.py`
 需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。
@@ -26,8 +26,8 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 7 | 8 | FIX | FIX10-pn-format-repair | PN 格式错误批量修复 |
 | 8 | 8 | PRE | PRE2-split-long-paragraph | 超长段落语义拆分 |
 | 9 | 8 | PRE | PRE6-corpus-linebreak-repair | 语料库 PDF 伪换行修复 |
-| 10 | 7 | QUO | QUO10-cross-chapter-pn-verify | 跨章 PN 引文一致性核验 |
-| 11 | 7 | SRH | SRH1-build-fts-index | 全文索引构建 |
+| 10 | 8 | SRH | SRH1-build-fts-index | 全文索引构建 |
+| 11 | 7 | QUO | QUO10-cross-chapter-pn-verify | 跨章 PN 引文一致性核验 |
 | 12 | 6 | CHK | CHK1-person-page-checklist | 人物页完成后质量核查 |
 | 13 | 6 | FLD | FLD1-update-description | 填写 description |
 | 14 | 6 | SCN | SCN28-wanted-discover | 红链与 LLM 词条发现 |

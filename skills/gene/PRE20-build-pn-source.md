@@ -7,6 +7,7 @@ scope: general
 applicable: true
 tags: [pn, index, build, boot]
 born: 2026-05-19
+sources: [memex]
 ---
 
 # PRE20 build-pn-source — 构建 PN 统一检索源
