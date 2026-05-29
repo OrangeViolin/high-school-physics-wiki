@@ -1,0 +1,187 @@
+# scan_blacklist.txt — 断链扫描黑名单
+#
+# 由 SCN6-source-quality-gate 维护和本文件初始标注（通用停用词）。
+# discover_by_broken_link.py 启动时自动加载，命中的 slug 从 broken-link 扫描结果中剔除。
+# # 开头的行为注释。字段仅 slug，每行一条。
+#
+# 来源：原 discover_wanted.py STOPWORDS 集合，2026-05-30 迁移至此
+#
+
+# ── 中文虚词——代词 ──
+我
+你
+您
+他
+她
+它
+们
+
+# ── 助词/语气词 ──
+的
+了
+着
+过
+吧
+呢
+啊
+嘛
+
+# ── 判断/存在 ──
+是
+有
+无
+非
+
+# ── 副词 ──
+不
+也
+都
+而
+就
+又
+再
+更
+便
+却
+只
+亦
+
+# ── 连词 ──
+与
+及
+和
+或
+且
+但
+虽
+然
+若
+故
+因
+即
+
+# ── 介词 ──
+在
+对
+从
+为
+以
+于
+由
+向
+将
+被
+并
+乃
+
+# ── 方位/方向 ──
+上
+下
+中
+前
+后
+内
+外
+间
+来
+去
+
+# ── 指示词 ──
+这
+那
+此
+该
+
+# ── 文言虚词 ──
+其
+之
+乎
+者
+焉
+哉
+凡
+如
+
+# ── 程度/范围 ──
+大
+小
+多
+少
+等
+各
+某
+
+# ── 通用动词 ──
+说
+看
+见
+听
+知
+自
+
+# ── 时间/数量单位 ──
+年
+月
+日
+时
+人
+事
+物
+
+# ── English function words ──
+the
+a
+an
+and
+or
+but
+of
+in
+on
+at
+to
+for
+with
+by
+from
+is
+are
+was
+were
+be
+been
+have
+has
+had
+do
+does
+did
+will
+would
+could
+should
+may
+might
+this
+that
+these
+those
+it
+its
+he
+she
+they
+we
+i
+as
+if
+not
+also
+then
+see
+cf
+via
+per
+vs
+et
+al

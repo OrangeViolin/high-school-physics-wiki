@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
-discover_wanted.py — 扫描 broken wikilinks，发现被引用但无对应页面的词条。
+discover_by_broken_link.py — 扫描 broken wikilinks，发现被引用但无对应页面的词条。
+原名为 discover_wanted.py，2026-05-30 重命名以准确反映功能。
+停用词 2026-05-30 从代码内联迁移至 data/scan_blacklist.txt。
 
 数据依赖:
   reads: pages/*.md — 扫描所有 [[wikilink]] 引用
+  reads: data/scan_blacklist.txt — 扫描黑名单 + 通用停用词，# 开头的行为注释，命中即跳过
   writes: stdout，不修改文件
 
 用法:
-    python3 discover_wanted.py --top 60
-    python3 discover_wanted.py --json
+    python3 discover_by_broken_link.py --top 60
+    python3 discover_by_broken_link.py --json
 输出:
     引用次数  词条名
     8         deep-blue
@@ -40,48 +43,17 @@ except ImportError:
     _JIEBA_AVAILABLE = False
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, get_data_dir
 
 WIKI_ROOT = get_wiki_root()
 PAGES_DIR = get_pages(WIKI_ROOT)
+BLACKLIST_PATH = get_data_dir(WIKI_ROOT) / 'scan_blacklist.txt'
 
 WIKILINK_RE = re.compile(r'\[\[([^\[\]|]+?)(?:\|[^\[\]]+?)?\]\]')
 FRONTMATTER_RE = re.compile(r'\A---\s*\n.*?\n---\s*\n', re.DOTALL)
 
-STOPWORDS = {
-    # 中文虚词——代词
-    '我', '你', '您', '他', '她', '它', '们',
-    # 助词/语气词
-    '的', '了', '着', '过', '吧', '呢', '啊', '嘛',
-    # 判断/存在
-    '是', '有', '无', '非',
-    # 副词
-    '不', '也', '都', '而', '就', '又', '再', '更', '便', '却', '只', '亦',
-    # 连词
-    '与', '及', '和', '或', '且', '但', '虽', '然', '若', '故', '因', '即',
-    # 介词
-    '在', '对', '从', '为', '以', '于', '由', '向', '将', '被', '并', '乃',
-    # 方位/方向
-    '上', '下', '中', '前', '后', '内', '外', '间', '来', '去',
-    # 指示词
-    '这', '那', '此', '该',
-    # 文言虚词
-    '其', '之', '乎', '者', '焉', '哉', '凡', '如',
-    # 程度/范围
-    '大', '小', '多', '少', '等', '各', '某',
-    # 动词（过于通用）
-    '说', '看', '见', '听', '知', '自',
-    # 时间/数量单位（单字不成词条）
-    '年', '月', '日', '时', '人', '事', '物',
-    # English function words
-    'the', 'a', 'an', 'and', 'or', 'but', 'of', 'in', 'on', 'at', 'to',
-    'for', 'with', 'by', 'from', 'is', 'are', 'was', 'were', 'be', 'been',
-    'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could',
-    'should', 'may', 'might', 'this', 'that', 'these', 'those', 'it', 'its',
-    'he', 'she', 'they', 'we', 'i', 'as', 'if', 'not', 'also', 'then',
-    'see', 'cf', 'via', 'per', 'vs', 'et', 'al',
-}
-
+# 停用词已迁移至 data/scan_blacklist.txt，与 SCN6 维护的实体黑名单合并加载。
+# 详见 load_blacklist()。
 _ZH_ONLY_RE = re.compile(r'^[一-鿿]+$')
 
 
@@ -134,16 +106,37 @@ def load_pages(pages_root: Path) -> set[str]:
     return existing
 
 
-def scan_broken_links(pages_root: Path, existing: set[str], top: int) -> list[tuple[str, int]]:
+def load_blacklist(path: Path) -> set[str]:
+    """
+    读取扫描黑名单 + 停用词（纯文本文件，每行一个 slug，# 开头的行为注释）。
+    文件不存在时返回空集合。匹配时 case-insensitive。
+    """
+    blacklist: set[str] = set()
+    if not path.exists():
+        return blacklist
+    for line in path.read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        blacklist.add(line)
+        blacklist.add(line.lower())
+    return blacklist
+
+
+def scan_broken_links(pages_root: Path, existing: set[str], top: int,
+                      blacklist: set[str] | None = None) -> list[tuple[str, int]]:
     """扫描所有页面的 broken wikilink，按引用次数排序。"""
+    blacklist = blacklist or set()
     wanted: Counter = Counter()
     for f in pages_root.rglob('*.md'):
         text = f.read_text(encoding='utf-8')
         body = FRONTMATTER_RE.sub('', text)
         for m in WIKILINK_RE.finditer(body):
             target = m.group(1).strip()
-            if target.lower() not in existing and target.lower() not in STOPWORDS:
-                wanted[target] += 1
+            tlow = target.lower()
+            if tlow in existing or tlow in blacklist:
+                continue
+            wanted[target] += 1
     return wanted.most_common(top)
 
 
@@ -170,12 +163,17 @@ def main():
     ap.add_argument('--pages', default=str(PAGES_DIR), help='页面目录路径')
     ap.add_argument('--top', type=int, default=30, help='返回结果数量上限')
     ap.add_argument('--json', action='store_true', help='以 JSON 格式输出')
+    ap.add_argument('--blacklist', default=str(BLACKLIST_PATH),
+                    help='黑名单路径（纯文本，# 注释，每行一个 slug）')
     args = ap.parse_args()
 
     pages_root = Path(args.pages)
     existing = load_pages(pages_root)
+    blacklist = load_blacklist(Path(args.blacklist))
 
-    broken = _validate_candidates(scan_broken_links(pages_root, existing, args.top))
+    broken = _validate_candidates(
+        scan_broken_links(pages_root, existing, args.top, blacklist=blacklist)
+    )
     results = [{'slug': slug, 'count': count, 'source': 'broken-link'} for slug, count in broken]
 
     if args.json:

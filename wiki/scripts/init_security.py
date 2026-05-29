@@ -71,7 +71,7 @@ DEFAULT_ALLOW = [
     "Bash(python3 wiki/scripts/build_registry.py*)",
     "Bash(bash wiki/scripts/wiki_commit.sh*)",
     "Bash(bash wiki/scripts/publish.sh)",
-    "Bash(python3 wiki/scripts/butler/discover_wanted.py*)",
+    "Bash(python3 wiki/scripts/butler/discover_by_broken_link.py*)",
     "Bash(python3 wiki/scripts/butler/corpus_search.py*)",
     "Bash(python3 wiki/scripts/butler/record_action.py*)",
     "Bash(cat wiki/logs/butler/*)",

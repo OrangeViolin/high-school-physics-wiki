@@ -121,7 +121,7 @@
 | `corpus_search.py` | 在 pn-source.json 中按关键词搜索 PN 段落 |
 | `check_citations.py` | 检查引文完整性 |
 | `check_size_loss.py` | 检查页面内容异常缩减 |
-| `discover_wanted.py` | 发现 wanted pages（被链接但不存在的词条） |
+| `discover_by_broken_link.py` | 发现 broken wikilink 词条（被链接但不存在的词条） |
 | `build_wanted_pages.py` | 构建 wanted pages 列表 |
 | `build_chapter_map.py` | 构建章节映射 |
 | `cleanup_queue.py` | 清理管家任务队列 |
