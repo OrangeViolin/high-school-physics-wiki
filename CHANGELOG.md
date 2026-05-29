@@ -7,6 +7,52 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-05-30
+
+- `feat` labs/ 目录新增 pairwise-ranking 成对比较排序工具包（TrueSkill 增量评分 + 主动挑对，终端/网页/Claude 自动三种用法）
+- `fix` gen_gene_usage.py 跳过 `_KEYWORDS` 和全部 README 文件，避免索引污染
+
+## 2026-05-28
+
+- `feat` pn 第一段 PN 正则支持小写字母，提高匹配覆盖
+- `feat` implement RFC-lingao-0004：PRE7 PN 格式支持自定义模板（pnFormat / --pn-format）
+- `feat` gene EVV7 类型分裂反思 + EVV8 类型演化替代 FIX19，完善类型演化体系
+- `feat` scripts+gene SRH1 支持可配置 PN 格式（pnFormat / --pn-format），与 PRE7 联动
+- `feat` boot skill 新增 `--auto` 模式，支持全自动逐 Phase 执行
+- `docs` BIRTH.spec Phase 9 补充 slug 命名语言规则
+- `docs` 更新 BIRTH/CLAUDE/GROW/LAW 模板规范，与 CONSTITUTION 对齐
+- `docs` 补充原子缺口分析和 RFC-lingao-0003 日志
+- `docs` RFC-lingao-0005 ADM1 评审日志（FTS 自定义 PN 规则）
+- `docs` RFC-lingao-0004 ADM2 实施日志 + ADM3 review 日志
+
+## 2026-05-27
+
+- `feat` 实现 RFC-memex-0033 时区插件（timezone）：nav 设置下拉注入时区选择器，i18n 随语言切换
+- `feat` pn-validator 新增 PN 引用校验模块，写入前校验段落引用有效性
+- `feat` gene-index 实现 `_KEYWORDS.md` 基因查找索引，`_CHANGELOG / _README / _USAGE` 同步更新
+- `feat` LAW.spec.md 模板创建，统一 6 个 wiki 的 LAW.md
+- `feat` gene NEW1/RCH1/RCH2 执行前读取 LAW.md PN 和 slug 约定
+- `feat` gates GROW/Boot phaseN 入口加入实例化 + comply 质检双门控
+- `feat` implement RFC-lingao-0003：backfill_recent.py 改用文件 mtime 替代 git log
+- `feat` implement RFC-investor-0031：新建零 PN 检测质检基因 CHK14-zero-pn-detect
+- `feat` 增强 /open 模糊描述搜索：文件名匹配/多关键词/时间排序/MEMEX_ROOT 兜底
+- `feat` implement RFC-AIMA-0080：新增 ADM6-rfc-submission-audit 基因
+- `refactor` pn 集中 RE_PN_REF 到 pn_patterns.py + 三段 PN 支持
+- `docs` 处理 RFC-ggs-0033/0034/0035、RFC-investor-0032/0033/0034、RFC-lingao-0003/0004 的 ADM 日志
+
+## 2026-05-26
+
+- `feat` PN 格式规范明确化：段数约束、位数规范、字符限制、括号语种统一
+- `feat` 宪法修改强制审批：脚本门控 + ADM1/ADM2 联动
+- `feat` index local.css 动态加载 + BIRTH 5 套预置配色方案
+- `feat` pn_patterns VOL 首字符支持数字（如 2CO、1SA）
+- `implement` RFC-investor-0026：local.css 加载次序修复 + 配色初始化
+- `implement` RFC-lingao-0002：plugins.config.js 404 修复
+- `implement` RFC-investor-0022：edit_page.py 支持 bucket 目录结构
+- `fix` pn 引注链接新标签页打开
+- `fix` 历史记录回溯空 dl 安全访问 + CHK7 Playwright 竞态修复
+- `docs` CONSTITUTION.md PN 格式三条规则 + GROW.spec.md Phase 5 初始化守卫
+
 ## 2026-05-25
 
 - `feat` 引入 50 套 Memify Wiki 配色方案（wiki/themes/），含亮色/暗色/中国风/学术风

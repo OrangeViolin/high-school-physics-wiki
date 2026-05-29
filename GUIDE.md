@@ -1,6 +1,45 @@
 # Memex 文档导航
 
-项目文档入口汇总。更新于 2026-05-16。
+项目文档入口汇总。更新于 2026-05-30。
+
+---
+
+## 快速开始：用 Memex 创建新 Wiki
+
+1. **获取 Memex** — 将本仓库克隆到 `~/memex`，或建立符号链接：
+
+   ```bash
+   git clone git@github.com:baojie/memex.git ~/memex
+   ```
+
+2. **初始化 Skills** — 把 Memex 的 AI 技能变为全局可用：
+
+   ```bash
+   cd ~/memex && python3 scripts/init_skills.py
+   ```
+
+   这会将 `.claude/skills/` 下的所有技能链接到 Claude Code 的全局 skill 目录，确保 `/egg`、`/boot`、`/grow` 等命令在任何项目中可用。
+
+3. **准备语料** — 创建一个新的空 Git 仓库，将你要处理的书放入 `corpus/raw/`：
+
+   ```bash
+   mkdir -p my-wiki/corpus/raw
+   cd my-wiki
+   git init
+   # 将源文件（txt/md/epub 等）放入 corpus/raw/
+   ```
+
+4. **启动流水线** — 在 Claude Code 中依次运行：
+
+   ```
+   /egg           # 孵化：空仓库 → 接入 boot 流程
+   /boot --auto   # 出生：逐 Phase 自动执行 BIRTH 流程（引擎→配置→语料→章节→PN→数据→类型→管家→Pilot→复盘）
+   /grow --auto   # 增长：螺旋推进知识图谱与常态化建设
+   ```
+
+   完成后，你将拥有一个带引擎、PN 引用体系、管家 Agent 的自构建 Wiki。
+
+---
 
 ---
 

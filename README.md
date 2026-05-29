@@ -140,6 +140,7 @@ memex/
 │   ├── dist-version.json    # {"js":"memex.min.{hash}.js","css":"..."} — 版本清单
 │   ├── plugins.json         # 插件清单（仅工具用；浏览器使用 bundle）
 │   └── LocalSettings.js     # 新 Wiki 配置模板
+├── labs/                    # 实验性工具（pairwise-ranking 成对比较排序等）
 ├── ref/                     # 参考文档：工作流、规范、架构演化
 ├── CONSTITUTION.md          # 跨 Wiki 铁律（append-only、git 安全、PN 格式……）
 ├── EGG.spec.md               # 孵化入口模板

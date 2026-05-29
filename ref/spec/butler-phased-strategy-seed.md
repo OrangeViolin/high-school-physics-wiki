@@ -57,7 +57,7 @@ Butler 也需要和 BIRTH 一样分阶段，每个阶段有若干轮次。
 
 **引入**：2026-04-27，当前约 935 轮，1,350 页，featured 占 59%
 
-**初期策略**：语料型，从三部曲原文检索段落。工具链：corpus_search.py + discover_wanted.py + record_action.py。每 17 轮发布。P1/P2/P3 三队列，初始候选充足。
+**初期策略**：语料型，从三部曲原文检索段落。工具链：corpus_search.py + discover_by_broken_link.py + record_action.py。每 17 轮发布。P1/P2/P3 三队列，初始候选充足。
 
 **演化阶段**：
 - R1-R100：核心词条建设（主角 + 黑暗森林/费米悖论等核心概念）
@@ -67,7 +67,7 @@ Butler 也需要和 BIRTH 一样分阶段，每个阶段有若干轮次。
 
 **主要问题**：
 1. Dream 机制复杂性：队列空时发布与反思的顺序问题，R205-R216 专门设计 dream_round 概念
-2. discover_wanted 纯 wikilink 候选耗尽，引入 empty_fallback 机制
+2. discover_by_broken_link 纯 wikilink 候选耗尽，引入 empty_fallback 机制
 3. butler 发布触发 recent 自动更新的同步问题
 
 ---
@@ -103,7 +103,7 @@ Butler 也需要和 BIRTH 一样分阶段，每个阶段有若干轮次。
 
 **主要问题**：
 1. PN 引注精度：corpus 段落命中和 PN 换算精度不准
-2. discover_wanted 纯 wikilink 候选污染（通用词进队列），R239 引入 SCN6 质量门过滤
+2. discover_by_broken_link 纯 wikilink 候选污染（通用词进队列），R239 引入 SCN6 质量门过滤
 
 ---
 
@@ -243,7 +243,7 @@ Butler 也需要和 BIRTH 一样分阶段，每个阶段有若干轮次。
 | Phase 3 | 2:8 | 质量提升为主，gap scan 补漏 |
 | Phase 4 | 0:10 | 不建新实体，只建洞察/list |
 
-**关键判断点**：当某轮 discover_wanted 发现的新候选 < 5 个时，立即转入 Phase 3，不要强行维持广度。tongjian 在 R8000 才转，太晚。
+**关键判断点**：当某轮 discover_by_broken_link 发现的新候选 < 5 个时，立即转入 Phase 3，不要强行维持广度。tongjian 在 R8000 才转，太晚。
 
 ---
 

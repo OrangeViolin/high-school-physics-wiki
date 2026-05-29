@@ -285,7 +285,7 @@ Butler 优先处理 P1，P2 按质量升档排序，P3 在队列空闲时处理�
 
 **DoD 4（持续判断）**：
 - 每轮有 actions.jsonl 记录
-- 每 11 轮 discover_wanted.py 找到并处理断链
+- 每 11 轮 discover_by_broken_link.py 找到并处理断链
 - stub 词条数量持续下降，standard/featured 持续增加
 
 ---
@@ -381,7 +381,7 @@ butler 每 17 轮自动触发一次发布。
 ### 6.3 覆盖率追踪
 
 ```bash
-python3 wiki/scripts/butler/discover_wanted.py
+python3 wiki/scripts/butler/discover_by_broken_link.py
 # 输出：多少个 wikilink 指向不存在的页面（wanted pages）
 ```
 
@@ -394,7 +394,7 @@ python3 wiki/scripts/butler/discover_wanted.py
 | 频率 | 任务 |
 |------|------|
 | 每轮 | butler 基因 + 记录 |
-| 每 11 轮 | discover_wanted + housekeeping scan |
+| 每 11 轮 | discover_by_broken_link + housekeeping scan |
 | 每 17 轮 | /wiki 发布 |
 | 每 29 轮 | W5 反思，更新 rules.md |
 | 每 37 轮 | H17 覆盖率扫描 |
@@ -412,7 +412,7 @@ python3 wiki/scripts/butler/discover_wanted.py
 | 构建注册表 | `python3 wiki/scripts/build_registry.py docs/wiki/pages --out docs/wiki/pages.json` |
 | 构建反链 | `python3 wiki/scripts/build_backlinks.py` |
 | 计算质量 | `python3 wiki/scripts/compute_quality.py` |
-| 发现断链 | `python3 wiki/scripts/butler/discover_wanted.py` |
+| 发现断链 | `python3 wiki/scripts/butler/discover_by_broken_link.py` |
 | 记录操作 | `python3 wiki/scripts/butler/record_action.py ROUND ACTION SLUG SCORE "NOTE"` |
 | 构建 FTS | `python3 wiki/scripts/build_fts_index.py` |
 | 本地预览 | `bash wiki/wiki.sh` |

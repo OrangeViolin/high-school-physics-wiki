@@ -90,7 +90,7 @@ Butler 是一个 AI agent，在永续循环中运行：从队列选任务 → �
 
 | 轮次条件 | 任务 |
 |----------|------|
-| round % 11 == 0 | discover_wanted + housekeeping scan |
+| round % 11 == 0 | discover_by_broken_link + housekeeping scan |
 | round % 13 == 0 | H20 wikilink-pass |
 | round % 17 == 0 | `/wiki` 发布 |
 | round % 29 == 0 | W5 反思，更新 rules.md |
