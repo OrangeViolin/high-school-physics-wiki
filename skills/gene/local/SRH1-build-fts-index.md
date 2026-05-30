@@ -14,7 +14,8 @@ Create `local/config/srh1.config.json` to customize FTS index build:
   "chapterNumField": "chapter_num",
   "chapterTitleField": "chapter_title",
   "idField": "id",
-  "paragraphJoin": " "
+  "paragraphJoin": " ",
+  "pnFormat": "{chapter_num:03d}-{pn_counter:03d}"
 }
 ```
 
