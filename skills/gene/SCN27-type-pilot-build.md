@@ -82,8 +82,8 @@ WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/add_page.py" {slug} - \
 id: {slug}
 type: {type}
 label: '{label}'
-quality: standard
 description: '{one-sentence definition}'
+quality: standard
 ...（类型专属字段）
 ---
 
