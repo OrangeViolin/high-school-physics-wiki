@@ -1001,7 +1001,7 @@ description: One-line description
 
 ## Phase 4：章节导入与目录
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 > 确保 `docs/wiki/pages/` 和 `docs/wiki/history/` 根目录无直接 `.md` 文件（详见 `LNT16`）。
 >
@@ -1016,7 +1016,7 @@ description: One-line description
 - [ ] 导入前确认：`LAW.md` 中语料页类型为 `chapter`，`types.js` 中有 `chapter` 键。
 - [ ] 创建 `wiki/scripts/build_chapter_pages.py`，参考 `$MEMEX_ROOT/wiki/scripts/build_chapter_pages.py` 的模式：
   - 读取语料文件，按章切分内容
-  - 写入 `docs/wiki/pages/` 下对应 `.md` 文件，frontmatter 格式：
+  - 写入 `docs/wiki/pages/` 下对应 `.md` 文件，写入路径**必须**通过 `from page_bucket import page_bucket` 和 `page_bucket(slug)` 计算分桶，禁止自建 bucket 算法（如 hex 编码、单字符截取等），frontmatter 格式：
     ```yaml
     ---
     id: ch01-introduction
@@ -1097,6 +1097,10 @@ SCRIPTS="$MEMEX_ROOT/wiki/scripts"
 
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 
+> 🔍 **分桶检查点**（章节导入完成后执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+> 确保 `build_chapter_pages.py` 未产生不合规桶目录。
+
 
 ### 4-B 创建 Contents 目录页
 
@@ -1161,7 +1165,7 @@ TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`
 
 ## Phase 5：PN 段落编号
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 >
 > **前置条件**：Phase 4 章节导入完成（`docs/wiki/pages/` 下所有章节页面已生成）。
@@ -1270,6 +1274,8 @@ pn_prefix: "001"    # 对应 NNN，字符串形式
   > page_file = PAGES_DIR / pages[pid]['path']   # 正确
   > # page_file = PAGES_DIR / pid[:2] / f'{pid}.md'  # 禁止
   > ```
+  >
+  > **铁律（写）**：创建页面文件时必须使用 `page_bucket(slug)` 确定分桶目录，禁止自建 bucket 算法或从 slug 截取前缀。所有写 `docs/wiki/pages/` 的操作（`add_page.py`、`build_chapter_pages.py`、butler 批量导入等）均受此约束。
 - [ ] 执行脚本，确认所有赋 PN 章节的 `pn_prefix` 字段已写入
 - [ ] 确认 `data/chapter_map.json` 格式正确——必须为 **`nnn → page_id`** 映射：
   ```json
@@ -1382,6 +1388,10 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] 全量完成后再次整体验证跨章连续性（`QUO10-cross-chapter-pn-verify`）
 - [ ] 执行 `$MEMEX_ROOT/ref/spec/workflow-post-pn-lint.md` 定义的全量 PN 验收工作流（语料复核、PN 格式与编号完整性、wikilink 有效性、frontmatter、渲染质量）
 
+> 🔍 **分桶检查点**（PN 赋号完成后执行一次）：
+> `python3 wiki/scripts/lint_bucket_structure.py --fix`
+> 确保 PN 赋号过程中未产生不合规桶目录。
+
 
 ### 5-D PN 后超长段落拆分（可选步骤，默认跳过）
 
@@ -1440,7 +1450,7 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 5 全书 PN 段落编号完成"
 
 ## Phase 6：基础数据建设
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 >
 > **目标**：建立句子库（Sentence Index）和全文索引（FTS Index），作为内容分析（butler SCN5、QUO20 等）和前端搜索的基础数据。
@@ -1513,7 +1523,7 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 6-B 全文索引构建完成"
 
 ## Phase 7 — 知识结构摸底与类型体系调整
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 6 完成（基础数据就绪），**非章节词条建立之前**执行。
@@ -1580,7 +1590,7 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
 
 ## Phase 8 — Butler 准备期
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 7 完成（类型体系和图式模板就绪），且 5-F `data/pn-source.json` 已构建。
@@ -1734,7 +1744,7 @@ RUL1 基因（标注错误沉淀为规则）和 W5 反思在写入知识时需�
 
 ## Phase 9 — 类型 Pilot（SCN27/EVV5 循环）
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 8 完成（butler 基础设施就绪、首轮试跑无报错）。
@@ -2138,7 +2148,7 @@ python3 wiki/scripts/build_registry.py
 
 ## Phase 10 — 总结复盘与启动 Butler
 
-> **分桶结构检查**（Phase 启动时执行一次）：
+> **分桶结构检查**（Phase 启动时 + 每个写 pages/ 步骤后执行）：
 > `python3 wiki/scripts/lint_bucket_structure.py --fix`
 
 **前置条件**：Phase 9 全部类型的 EVV6 完成且人工审核通过。
