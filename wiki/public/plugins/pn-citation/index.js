@@ -182,8 +182,11 @@ export default {
       }
     });
 
-    core.hooks.onAfterRender.add((html) => {
-      html = expandAnchors(html);
+    core.hooks.onAfterRender.add((html, { meta }) => {
+      // 只在 chapter 页面做定义锚点展开（[NNN-PPP] → pn-label）
+      // 其他页面（concept/event/person 等）只做引文链接
+      const isChapter = meta?.type === 'chapter';
+      if (isChapter) html = expandAnchors(html);
       if (chapterMap) html = expandCitations(html, chapterMap, core);
       return html;
     });
