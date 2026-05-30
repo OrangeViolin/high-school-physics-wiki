@@ -182,18 +182,83 @@
   > ```
   > 后续 `publish.sh --push` 推送后，sync 脚本自动从 gh-pages 分支 pull 并 rsync 到该目录。
 - [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；创建 wrapper `wiki/scripts/publish.sh`（见下方 wrapper 段），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
-- [ ] **方案 B/C**：创建 wrapper `wiki/scripts/publish.sh`，委托 memex 统一发布管道：
+- [ ] **方案 B/C**：创建 `wiki/scripts/publish.sh`，委托 memex 统一发布管道：
   ```bash
-  cat > wiki/scripts/publish.sh << 'WRAPPER'
+  cat > wiki/scripts/publish.sh << 'TEMPLATE'
   #!/usr/bin/env bash
-  # publish.sh — 发布脚本，委托 memex 统一管道
+  # publish.sh — Wiki 发布脚本模板
+  #
+  # 用法：
+  #   bash wiki/scripts/publish.sh           # 仅构建，不推送
+  #   bash wiki/scripts/publish.sh --push    # 构建 + 推送到 gh-pages（Droplet 部署专用）
+  #
+  # 目录约定：
+  #   docs/wiki/pages/      ← 页面源文件
+  #   docs/wiki/history/    ← 修订历史
+  #   docs/wiki/pages.json  ← 注册表（由本脚本重建）
+  #   docs/wiki/local/      ← 插件配置（源文件，无需 copy）
+  #
+  # CSS/JS 由 serve.js fallback 或 CDN onerror 机制提供，publish.sh 无需处理。
+
   set -euo pipefail
-  MEMEX_ROOT="${MEMEX_ROOT:-$HOME/memex}"
+
   SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-  exec "$MEMEX_ROOT/wiki/scripts/publish.sh" --wiki-root "$(cd "$SCRIPT_DIR/../.." && pwd)" "$@"
-  WRAPPER
+  ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+  WIKI_DIR="$ROOT/docs/wiki"
+  MEMEX_ROOT="${MEMEX_ROOT:-$HOME/memex}"
+  SCRIPTS="$MEMEX_ROOT/wiki/scripts"
+
+  # ── 1. 前置检查 ──────────────────────────────────────────────────
+  if [[ ! -d "$WIKI_DIR/pages" ]]; then
+    echo "Error: $WIKI_DIR/pages 不存在" >&2; exit 1
+  fi
+
+  # ── 2. 重建注册表 ────────────────────────────────────────────────
+  echo "[publish] 重建 pages.json + pages.lite.json..."
+  python3 "$SCRIPTS/build_registry.py" "$WIKI_DIR/pages" \
+    --out "$WIKI_DIR/pages.json" --out-lite "$WIKI_DIR/pages.lite.json"
+
+  # ── 3. 构建全文索引 ──────────────────────────────────────────────
+  echo "[publish] 构建全文索引 (FTS)..."
+  python3 "$SCRIPTS/build_fts_index.py" "$ROOT"
+
+  # ── 4. 记录修订 ──────────────────────────────────────────────────
+  echo "[publish] 记录修订到 history/ ..."
+  {
+    git -C "$ROOT" -c core.quotePath=false diff --cached --name-only HEAD 2>/dev/null
+    git -C "$ROOT" -c core.quotePath=false diff --name-only 2>/dev/null
+    git -C "$ROOT" -c core.quotePath=false ls-files --others --exclude-standard 2>/dev/null
+  } | grep '^docs/wiki/pages/.*\.md$' | sort -u | while read -r fpath; do
+    slug=$(basename "$fpath" .md)
+    python3 "$SCRIPTS/record_revision.py" "$slug" --author butler || true
+  done || true
+
+  # ── 5. 重建反链索引 ──────────────────────────────────────────────
+  echo "[publish] 重建反链索引..."
+  python3 "$SCRIPTS/build_backlinks.py"
+
+  # ── 6. 更新知识量快照 ────────────────────────────────────────────
+  echo "[publish] 更新知识量快照..."
+  python3 "$SCRIPTS/compute_knowledge.py"
+
+  echo ""
+  echo "[publish] 完成。下一步："
+  echo "  git add docs/wiki/"
+  echo "  bash wiki/scripts/wiki_commit.sh \"wiki: 发布\""
+
+  # ── 可选推送 ──────────────────────────────────────────────────────
+  if [[ "${1:-}" == "--push" ]]; then
+    BRANCH=$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)
+    [[ "$BRANCH" != "main" ]] && { echo "Error: --push 只在 main 分支" >&2; exit 1; }
+    git -C "$ROOT" push origin main
+    git -C "$ROOT" subtree push --prefix=docs/wiki origin gh-pages
+    echo "[publish] 已推送。"
+  fi
+  TEMPLATE
   chmod +x wiki/scripts/publish.sh
   ```
+  > 此模板为实例独立版，通过 `$MEMEX_ROOT/wiki/scripts/` 调用 memex 引擎管道。
+  > 规范模板始终以 `$MEMEX_ROOT/wiki/scripts/publish.sh` 为准，此处的代码块为快照。
 - [ ] **方案 B/C 完成后**：在 wiki 根目录创建 `publish.sh` 快捷方式（RFC-memex-0020）：
   ```bash
   cat > publish.sh << 'EOF'
