@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 # publish.sh — Wiki 发布脚本模板
 #
-# ⚠️ DEPRECATED（RFC-investor-0028）
-# 新 wiki 不再 cp 此模板，改用 wrapper 委托 $MEMEX_ROOT/wiki/scripts/publish.sh。
-# 保留一个版本周期后移除。
-#
 # 放置位置：wiki/scripts/publish.sh（宪法 §0.2）
 # 用法：
 #   bash wiki/scripts/publish.sh           # 仅构建，不推送
@@ -51,7 +47,15 @@ python3 "$SCRIPTS/build_registry.py" "$WIKI_DIR/pages" \
   --out      "$WIKI_DIR/pages.json" \
   --out-lite "$WIKI_DIR/pages.lite.json"
 
-# ── 3. 记录修订（仅处理本次变更的页面）──────────────────────────────────────
+# ── 3. 构建全文索引（FTS）────────────────────────────────────────────────────
+#
+# ${SCRIPTS}/build_fts_index.py 读取 $ROOT/docs/wiki/pages/ 中所有页面，建立全文搜索索引。
+# 依赖 $ROOT/local/config/srh1.config.json（SRH1 配置），若无则使用内置默认值。
+
+echo "[publish] 构建全文索引 (FTS)..."
+python3 "$SCRIPTS/build_fts_index.py" "$ROOT"
+
+# ── 4. 记录修订（仅处理本次变更的页面）──────────────────────────────────────
 
 echo "[publish] 记录修订到 history/ ..."
 {
@@ -64,12 +68,12 @@ echo "[publish] 记录修订到 history/ ..."
   python3 "$SCRIPTS/record_revision.py" "$slug" --author butler || true
 done
 
-# ── 4. 重建反向引用索引 ───────────────────────────────────────────────────────
+# ── 5. 重建反向引用索引 ───────────────────────────────────────────────────────
 
 echo "[publish] 重建反向引用索引..."
 python3 "$SCRIPTS/build_backlinks.py"
 
-# ── 5. 更新知识量快照 ─────────────────────────────────────────────────────────
+# ── 6. 更新知识量快照 ─────────────────────────────────────────────────────────
 
 echo "[publish] 更新知识量快照..."
 python3 "$SCRIPTS/compute_knowledge.py"
