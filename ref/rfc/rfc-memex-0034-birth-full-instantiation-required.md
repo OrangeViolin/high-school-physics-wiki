@@ -1,6 +1,6 @@
 # RFC-memex-0034: boot auto 模式必须完全实例化 BIRTH.md，禁止 check-only 折叠
 
-- **Status**: proposed
+- **Status**: implemented
 - **Date**: 2026-06-01
 - **Issue**: https://github.com/baojie/memex/issues/238
 - **Source wiki**: memex
@@ -95,3 +95,15 @@ grep -c '<!-- MUST-COPY:' "$MEMEX_ROOT/BIRTH.spec.md"
 - `skills/boot/SKILL.md`：auto 模式流程增加 BIRTH 实例化自检步骤
 - 历史 wiki（aima/lingao/buffett/shengjing/hitchhiker 等）：已达标，无需改动
 - 受影响 wiki：仅 liangjing（已手工修复至 750 行）
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-06-01
+**Commits**:
+- baojie/memex@80703b3fad82a70f780cbf6729d5365de82cf3d7: implement RFC-memex-0034
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | BIRTH.spec.md 顶部「完全实例化要求」段 | ✅ | 行数/子节/MUST-COPY 三判定 |
+| 2 | boot SKILL.md auto 模式实例化自检 | ✅ | end-summary 前执行 |
