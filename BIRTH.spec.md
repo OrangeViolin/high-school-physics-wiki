@@ -1043,6 +1043,11 @@ SCRIPTS="$MEMEX_ROOT/wiki/scripts"
   ```
   验证：`python3 "$SCRIPTS/normalize_paragraph_spacing.py" --dry-run` 应输出 "0 需要修复"
 
+- [ ] **可选**：安装 git pre-commit hook（RFC-liangjing-0023），在每次 `git commit` 前自动修复非法 PN 格式：
+  ```bash
+  bash "$SCRIPTS/install_precommit_hook.sh"
+  ```
+
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 
 > 🔍 **分桶检查点**（章节导入完成后执行一次）：
