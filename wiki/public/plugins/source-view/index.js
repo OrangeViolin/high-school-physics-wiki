@@ -68,6 +68,18 @@ async function renderSource(core, pid, meta) {
   document.getElementById('broken-info').textContent = '';
   window.scrollTo(0, 0);
 
+  // 固定代码块背景色为深色（RFC-liangjing-0020）：Shiki/Prism 暗色 token 色
+  // 在亮色/纸色主题下可读，避免各 wiki 自行覆写 token 颜色
+  (function() {
+    var id = 'src-view-theme-fix';
+    if (!document.getElementById(id)) {
+      var s = document.createElement('style');
+      s.id = id;
+      s.textContent = '.src-pre code { background: #0d1117 !important; }';
+      document.head.appendChild(s);
+    }
+  })();
+
   // 高亮：Shiki → 降级 Prism → 纯文本
   try {
     await Promise.race([
