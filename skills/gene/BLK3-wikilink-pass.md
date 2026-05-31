@@ -35,6 +35,10 @@ python3 wiki/scripts/butler/bulk_wikilink.py
 python3 wiki/scripts/butler/bulk_wikilink.py --dry-run
 ```
 
+## PN 引注格式约束
+
+> **禁止范围写法**：不支持 `（001-008~001-009）`、`（001-008、001-009）`、`（001-008到001-009）` 等任何范围或列举格式。如需引用多个段落，应重复全括号：`（001-008）（001-009）`（来源：RFC-liangjing-0021）。
+
 ## 链接化规则
 
 - 从 pages.json 构建 label+aliases → slug 映射
