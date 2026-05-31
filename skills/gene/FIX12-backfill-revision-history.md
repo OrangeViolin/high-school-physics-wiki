@@ -3,7 +3,7 @@ id: FIX12-backfill-revision-history
 group: FIX
 wu: 25
 diff_limit: 单次执行 backfill_recent.py 全量回填，不直接编辑页面
-sources: [memex]
+sources: [shiji-kb]
 consumes: wiki/scripts/backfill_recent.py
 maintains: docs/wiki/history/{bucket}/, docs/wiki/recent.lite.jsonl, docs/wiki/recent.diff.jsonl, docs/wiki/line_index/
 scope: general
