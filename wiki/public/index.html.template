@@ -27,6 +27,9 @@
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
 
 <!-- 引擎样式：本地开发由 serve.js 从 $MEMEX_ROOT/wiki/public/ 回退提供；静态部署时降级至 CDN -->
+<!-- ⚠️ href 必须是 css/main.css，不得改为 memex.min.css。
+     memex.min.css 仅在 CDN 存在，fallback 目录中没有此文件。
+     写成 memex.min.css 将导致本地 dev 永远触发 onerror 加载 CDN，所有本地配置静默失效。-->
 <link id="main-css" rel="stylesheet" href="css/main.css"
       onerror="var me=this;me.onerror=null;var cdn=document.querySelector('meta[name=cdn-base]').content;fetch(cdn+'/dist-version.json').then(function(r){return r.json();}).then(function(v){me.href=cdn+'/css/'+v.css;}).catch(function(){me.href=cdn+'/css/memex.min.css';});">
 
@@ -99,7 +102,11 @@
 </footer>
 
 <!-- 引擎 JS：本地开发由 serve.js 从 $MEMEX_ROOT/wiki/public/ 回退提供；静态部署时降级至 CDN -->
-<script type="module" id="main-js" src="js/memex.min.js"
+<!-- ⚠️ src 必须是 js/core.js，不得改为 memex.min.js。
+     memex.min.js 仅在 CDN 存在，本地 wiki/public/js/ 下没有此文件。
+     写成 memex.min.js 将导致本地 dev 永远触发 onerror 加载 CDN 版本，
+     本地源码改动静默失效，无法调试。-->
+<script type="module" id="main-js" src="js/core.js"
         onerror="
           var cdn = document.querySelector('meta[name=cdn-base]').content;
           fetch(cdn + '/dist-version.json')
