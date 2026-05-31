@@ -83,6 +83,11 @@ function buildHomeSections(pages) {
     const typeFilter = sec.types || (sec.type ? [sec.type] : null);
     if (typeFilter) pool = pool.filter(p => typeFilter.includes(p.type || ''));
     if (sec.requireImage) pool = pool.filter(p => p.image || p.img);
+    // ids: 显式按 id 数组筛选并保持给定顺序（RFC-liangjing-0025）
+    if (Array.isArray(sec.ids) && sec.ids.length) {
+      const byId = new Map(pool.map(p => [p.id, p]));
+      pool = sec.ids.map(id => byId.get(id)).filter(Boolean);
+    }
     if (!pool.length) return [];
     const items = sec.limit ? pool.slice(0, sec.limit) : pool;
     // 兼容 title 和 label 两种字段名
