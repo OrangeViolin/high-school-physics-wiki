@@ -19,6 +19,14 @@ else
   PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 fi
 
+# 全 flag 扫描（RFC-liangjing-0024 P1）：不依赖 $1 位置
+PUSH=0
+for arg in "$@"; do
+  case "$arg" in
+    --push) PUSH=1 ;;
+  esac
+done
+
 WIKI_DIR="$PROJECT_ROOT/docs/wiki"
 
 # ── 1. 前置检查 ──────────────────────────────────────────────────────────────
@@ -97,7 +105,7 @@ echo "  git commit -m \"wiki: 发布\""
 
 # ── 可选：推送（--push）────────────────────────────────────────────────────
 
-if [[ "${1:-}" == "--push" ]]; then
+if [[ "$PUSH" == "1" ]]; then
   BRANCH=$(git -C "$PROJECT_ROOT" rev-parse --abbrev-ref HEAD)
   if [[ "$BRANCH" != "main" ]]; then
     echo "Error: --push 只在 main 分支执行（当前在 $BRANCH）" >&2
@@ -112,7 +120,10 @@ if [[ "${1:-}" == "--push" ]]; then
   fi
   if [[ "$DEPLOY_TARGET" == "droplet" || "$DEPLOY_TARGET" == "github-pages" ]]; then
     echo "[publish] 推送 docs/wiki/ → gh-pages 分支..."
-    git -C "$PROJECT_ROOT" subtree push --prefix=docs/wiki origin gh-pages || echo "[publish]  ⚠ gh-pages 推送跳过（需初始化 gh-pages 分支）"
+    if ! git -C "$PROJECT_ROOT" subtree push --prefix=docs/wiki origin gh-pages 2>&1; then
+      echo "[publish] ✗ gh-pages 推送失败" >&2
+      exit 1
+    fi
   fi
   echo "[publish] 已推送。"
 fi
