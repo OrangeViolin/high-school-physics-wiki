@@ -195,7 +195,7 @@
   chmod +x wiki/scripts/publish.sh
   ```
   > 此 wrapper 委托 `$MEMEX_ROOT/wiki/scripts/publish.sh` 执行完整发布管道（注册表重建、FTS 全文索引、修订记录、反链索引、坐标数据、知识量快照、可选推送）。`publish.sh.template` 为备选复制来源。
-- [ ] **方案 B/C 完成后**：在 wiki 根目录创建 `publish.sh` 快捷方式（RFC-memex-0020）：
+- [ ] **创建根目录 `publish.sh` 快捷方式**（所有方案均需执行）：
   ```bash
   cat > publish.sh << 'EOF'
   #!/usr/bin/env bash
@@ -205,6 +205,7 @@
   chmod +x publish.sh
   ```
   将 `publish.sh` 纳入版本控制（不加入 `.gitignore`）。
+- [ ] 验证：根目录 `publish.sh` 快捷方式已创建且可执行（`test -x publish.sh`）
 
 ### 0-E 初始提交
 
@@ -213,7 +214,7 @@
   git add BIRTH.md CLAUDE.md LAW.md README.md CHANGELOG.md .gitignore
   git add local/ ref/ logs/ data/ docs/ wiki/scripts/
   git add .claude/settings.json .claude/skills/ .claude/commands/
-  git add publish.sh 2>/dev/null || true  # 方案 B/C 创建，方案 A 无此文件
+  git add publish.sh 2>/dev/null || true  # 所有方案均需创建此文件
   bash wiki/scripts/skill_commit.sh "chore: Phase 0 初始化基础结构"
   ```
   > 提交范围：Phase 0-B 建立的所有目录与文件，以及 0-C 生成的安全配置。
