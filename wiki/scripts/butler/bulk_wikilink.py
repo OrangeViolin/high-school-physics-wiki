@@ -77,6 +77,8 @@ else:
 EXISTING_LINK = re.compile(r"\[\[([^\]]+)\]\]")
 HEADING       = re.compile(r"^#{1,6}(?:\s|$)")
 SEE_ALSO      = re.compile(r"^## (参见|相关词条)$")
+FENCE_OPEN    = re.compile(r"^:::\s")   # ::: query/details/image 等语义块开头
+FENCE_CLOSE   = re.compile(r"^:::$")    # fence 块结束
 
 
 def _link_text(text: str, page_slug: str) -> str:
@@ -130,9 +132,23 @@ def add_wikilinks(content: str, page_slug: str) -> tuple[str, bool]:
     new_lines = []
     changed   = False
     in_see_also = False
+    in_fence = False
 
     for line in lines:
         stripped = line.strip()
+
+        # ── ::: fence 块内（::: query/details/image 等）───
+        if FENCE_CLOSE.match(stripped) and in_fence:
+            in_fence = False
+            new_lines.append(line)
+            continue
+        if in_fence:
+            new_lines.append(line)
+            continue
+        if FENCE_OPEN.match(stripped):
+            in_fence = True
+            new_lines.append(line)
+            continue
 
         if SEE_ALSO.match(stripped):
             in_see_also = True

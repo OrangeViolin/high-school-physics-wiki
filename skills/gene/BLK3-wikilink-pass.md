@@ -39,7 +39,7 @@ python3 wiki/scripts/butler/bulk_wikilink.py --dry-run
 
 - 从 pages.json 构建 label+aliases → slug 映射
 - **最长匹配优先**（避免嵌套）
-- 保护区域：blockquote（不修改原文）、标题行、已有 `[[]]`
+- 保护区域：blockquote（不修改原文）、标题行、已有 `[[]]`、`::: query/details/image` 等 fence 块
 - 跳过 `## 参见` / `## 相关词条` 之后的内容
 - 不自链接（同页 label 不链自身）
 - 不匹配 len < 2 的词
