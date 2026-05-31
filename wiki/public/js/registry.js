@@ -41,16 +41,16 @@ export function extendRegistry(lite, full) {
  * @returns {[string, object] | null}  [pid, pageEntry] 或 null
  */
 export function resolvePageId(raw, registry) {
-  if (!raw) return null;
+  if (!raw || !registry?.pages) return null;
   if (raw in registry.pages) return [raw, registry.pages[raw]];
-  if (raw in registry.alias_index) {
+  if (registry.alias_index && raw in registry.alias_index) {
     const pid = registry.alias_index[raw];
     return [pid, registry.pages[pid]];
   }
   if (raw.includes('/')) {
     const tail = raw.split('/', 2)[1];
     if (tail in registry.pages) return [tail, registry.pages[tail]];
-    if (tail in registry.alias_index) {
+    if (registry.alias_index && tail in registry.alias_index) {
       const pid = registry.alias_index[tail];
       return [pid, registry.pages[pid]];
     }
