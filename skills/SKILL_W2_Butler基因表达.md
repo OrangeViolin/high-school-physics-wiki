@@ -77,7 +77,7 @@ ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
 | `NER` | 实体消歧 | 人名消歧、时间/地名/官职/邦国分类 |
 | `MTD` | 方法论 | 方法论页（古典中文 wiki 专用，各实例按 scope 判断是否适用）|
 | `NEW` | 新建内容 | 创建或扩充页面 |
-| `ONT` | 本体构造 | 分类树、OWL/RDF本体升格 |
+| `ONT` | 本体构造 | 分类树、OWL/RDF本体升格、兜底类型判定（ONT3）|
 | `PRE` | 预处理 | 句子索引构建、实体标注流水线 |
 | `PRJ` | 项目管理 | issue 跟踪、版本控制、changelog、成本跟踪 |
 | `QLT` | 质量评估 | 页面质量审计、覆盖率扫描（部分含内务） |
@@ -90,7 +90,6 @@ ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
 | `RUL` | 规则积累 | 标注错误→规则反向积累 |
 | `SCN` | 扫描发现 | 发现缺失词条、覆盖率扫描 |
 | `STC` | 结构分析 | 篇章关系、词法标注、指代消解 |
-| `TPG` | 类型分类 | 兜底类型判定（TPG1） |
 | `THM` | 主题配色 | 主题方案浏览、选择与应用（local.css）|
 
 **内务动作（HKP 保留组 + 重分类后纳入 LNK/QLT/FLD/RFT 的内务子集）见 W10。**
@@ -148,7 +147,7 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 | SCN30-chapter-entity-scan | 30 |
 | SCN2-chapter-scan | 120 |
 | STC1-verse-block-detect | 40 |
-| TPG1-type-classify | 10 |
+| ONT3-type-classify | 10 |
 
 ---
 

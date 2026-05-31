@@ -1,6 +1,6 @@
 ---
-id: TPG1-type-classify
-group: TPG
+id: ONT3-type-classify
+group: ONT
 wu: 10
 sources: [memex]
 scope: general
@@ -9,7 +9,7 @@ born: 2026-06-01
 tags: [type, classification, fallback, new-page]
 ---
 
-# TPG1 type-classify — 兜底类型判定
+# ONT3 type-classify — 兜底类型判定
 
 在 NEW1 新建页面时，若无法从上下文或模板确定实体的 `type`，使用本基因的四层优先级链做出兜底判定。
 
@@ -36,7 +36,7 @@ tags: [type, classification, fallback, new-page]
 | **place** | 门、桥、街、巷、湖、河、江、山、州、县、府（地名）、城、关、口、港、寺、庙、观、宫、殿、阁、楼、亭、园、陵 | 玄武门、济宁州、盛京城、会通河 |
 | **event** | 之战、之变、起义、暴动、事变、案、审判、会议、条约、逃跑、追击、登基、遇刺 | 午门血案、京城大索 |
 
-> 后缀匹配仅作为快速判断参考，不代替上下文语义分析。如果一个后缀匹配但实体明显不是该类型（如"山"在姓氏语境中），应走 T3 通用词撞名过滤。
+> 后缀匹配仅作为快速判断参考，不代替上下文语义分析。
 
 ---
 
@@ -45,7 +45,7 @@ tags: [type, classification, fallback, new-page]
 | 错误模式 | 错误类型 | 正确类型 | 说明 |
 |---------|---------|---------|------|
 | 锦衣卫 → concept | concept | **organization** | 机构实体，非抽象概念 |
-| 白莲教 → concept | concept | **organization** | 宗教组织，非抽象概念 |
+| 白莲教 → concept | concept | **organization** | 宗教组织 |
 | 东厂 → concept | concept | **organization** | 特务机构 |
 | 玄武门 → concept | concept | **place** | 具体地点/城门 |
 | 午门血案 → concept | concept | **event** | 具体历史事件 |
@@ -56,7 +56,7 @@ tags: [type, classification, fallback, new-page]
 
 | 情况 | 处理方式 |
 |------|---------|
-| 实体同时是组织和地点（如"锦衣卫"可指机构或其驻地） | 优先 **organization** |
-| 实体同时是事件和地点（如"土木堡"可指地点或事件） | 取实体在文中最常出现的语境 |
-| 实体在页码中兼做概念和机制 | 优先 **concept**（抽象概念/机制走 concept） |
-| 实在无法确定 | **concept**（最终 fallback，但须在 commit 中注明"TPG1 fallback"） |
+| 实体同时是组织和地点 | 优先 **organization** |
+| 实体同时是事件和地点 | 取实体在文中最常出现的语境 |
+| 实体在页码中兼做概念和机制 | 优先 **concept** |
+| 实在无法确定 | **concept**（最终 fallback，commit 中注明"ONT3 fallback"） |
