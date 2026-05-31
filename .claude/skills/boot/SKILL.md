@@ -226,10 +226,12 @@ if r<50: print(f'  → 疑似摘要而非实例化（<50%），补全后重新�
 ### 执行规则
 
 1. **无确认原则**：任何步骤均不暂停等待用户，包括 git push、发布配置等——如实际操作需要凭据或网络权限而失败，记录错误后**跳过该步骤继续推进**，在阶段末尾汇总跳过项
-2. **comply 失败自修正**：comply 发现问题时，就地修正 BIRTH.md，再次执行 comply，最多重试 3 次；3 次仍失败则记录问题、标注该 Phase 为 `partial`，继续下一 Phase
-3. **顺序不可跳**：Phase N 必须全部 `[x]` 完成（或标注 `partial`）才进入 Phase N+1
-4. **Phase 0 跳过**：Phase 0（git + corpus）属于 Step 0，不进入本循环
-5. **已完成 Phase 跳过**：若某 Phase 所有 `[ ]` 已为 `[x]`，直接跳到下一 Phase
+
+2. **Phase 9 EVV 降级执行**（RFC-liangjing-0008）：`--auto` 遇到 Phase 9 的 `⏸` 人工审核暂停点时，**不等待但也不跳过**。改为自动执行 EVV5/EVV6/QUO23 的评估逻辑、写日志、更新模板，仅在等待确认动作上跳过。轮次计数器正常累加，日志完整产出。详见 BIRTH.spec.md §Phase 9 "`--auto` 模式下的 Phase 9"。
+3. **comply 失败自修正**：comply 发现问题时，就地修正 BIRTH.md，再次执行 comply，最多重试 3 次；3 次仍失败则记录问题、标注该 Phase 为 `partial`，继续下一 Phase
+4. **顺序不可跳**：Phase N 必须全部 `[x]` 完成（或标注 `partial`）才进入 Phase N+1
+5. **Phase 0 跳过**：Phase 0（git + corpus）属于 Step 0，不进入本循环
+6. **已完成 Phase 跳过**：若某 Phase 所有 `[ ]` 已为 `[x]`，直接跳到下一 Phase
 
 ### 进度输出格式
 
