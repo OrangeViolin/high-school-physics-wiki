@@ -165,9 +165,12 @@ def validate(
         # sentence_index 文件名 = 两段 PN 的首两段（VVV-NNN 或 NNN）
         nnn = '-'.join(parts[:2]) if len(parts) == 3 else parts[0]
 
-        # 存在性检查
+        # 存在性检查（三段 PN 时 e['pn'] 是章节键，段落标识在 sid 前缀里）
         chapter_entries = index.get(nnn, [])
-        target_entries = [e for e in chapter_entries if e.get('pn') == pn]
+        if len(parts) == 3:
+            target_entries = [e for e in chapter_entries if e.get('sid', '').startswith(pn + '-')]
+        else:
+            target_entries = [e for e in chapter_entries if e.get('pn') == pn]
 
         if not target_entries:
             issue = {
