@@ -63,7 +63,13 @@ done || true
 echo "[publish] 重建反向引用索引..."
 python3 "$SCRIPT_DIR/build_backlinks.py" || echo "[publish]  ⚠ 反链索引跳过"
 
-# ── 6. 更新知识量快照 ───────────────────────────────────────────────────────
+# ── 6. 重建坐标数据 ──────────────────────────────────────────────────────────
+
+echo "[publish] 重建 place_coords.json..."
+python3 "$SCRIPT_DIR/build_place_coords.py" "$WIKI_DIR/pages" \
+  --out "$WIKI_DIR/data/place_coords.json" || echo "[publish]  ⚠ 坐标数据跳过（无 coords 字段页面）"
+
+# ── 7. 更新知识量快照 ───────────────────────────────────────────────────────
 
 echo "[publish] 更新知识量快照..."
 python3 "$SCRIPT_DIR/compute_knowledge.py"
@@ -72,7 +78,7 @@ python3 "$SCRIPT_DIR/compute_knowledge.py"
 
 echo ""
 echo "[publish] 完成。下一步："
-echo "  git add docs/wiki/"
+echo "  git add docs/wiki/ docs/wiki/data/"
 echo "  git commit -m \"wiki: 发布\""
 
 # ── 可选：Droplet 推送（--push）─────────────────────────────────────────────

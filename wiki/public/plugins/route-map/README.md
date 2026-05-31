@@ -42,6 +42,38 @@ places: 地点A → 地点B → 地点C
 | Leaflet CSS | `https://unpkg.com/leaflet@1.9.4/dist/leaflet.css` |
 | Leaflet JS | `https://unpkg.com/leaflet@1.9.4/dist/leaflet.js` |
 
+## 更新坐标数据
+
+`place_coords.json` 由 `wiki/scripts/build_place_coords.py` 从各页面的 frontmatter `coords` 字段自动生成。
+
+### 前置条件
+
+地名类页面（type: place / regime 等）的 frontmatter 需含有 `coords: [经度, 纬度]` 字段（WGS84 格式）。示例：
+
+```yaml
+---
+id: beijing
+type: place
+label: 北京
+coords: [116.4, 39.9]
+---
+```
+
+### 重建命令
+
+```bash
+python3 wiki/scripts/build_place_coords.py docs/wiki/pages \
+  --out docs/wiki/data/place_coords.json
+```
+
+### 自动重建
+
+已集成到 `publish.sh` Step 6。每次发布时自动从 pages/ 提取坐标、重建 `place_coords.json`，无需手动操作。
+
+### 数据消费
+
+生成后在浏览器端由本插件（route-map）和 geomap 插件通过 `data/place_coords.json` 路径按需 fetch。
+
 ## local config 必须项
 
 文件：`local/config/route-map.js`（可选）

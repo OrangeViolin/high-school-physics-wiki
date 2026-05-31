@@ -909,7 +909,23 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 ---
 
-### 2026-05-31 · [memex] 新增 FIX27：基于文件 mtime 的增量修订回填
+### 2026-05-31 · [memex] 新增 PRE23 + 植入 publish.sh + route-map 文档补全
+
+**新增基因（1 个）：**
+
+- [PRE23-build-place-coords.md](PRE23-build-place-coords.md)（memex）  （构建地名坐标数据：从 pages/ coords 字段生成 place_coords.json，供 route-map/geomap 前端插件查询坐标）
+
+**脚本变更：**
+
+- `build_place_coords.py`：从 shiji-kb 移植入 memex wiki/scripts/，docstring 路径同步为 docs/wiki/
+- `publish.sh`：Step 6（坐标数据重建，自动调用 PRE23）
+
+**文档变更：**
+
+- `plugins/route-map/README.md`：新增"更新坐标数据"说明，写明调用脚本和运行时机
+
+**同步更新：**
+- _README.md：PRE 文件数 22→23，header 活跃基因 359→360（general 244→245），统计日期更新至 2026-05-31；动作索引 PRE 表新增 PRE23 行
 
 **新增基因（1 个）：**
 

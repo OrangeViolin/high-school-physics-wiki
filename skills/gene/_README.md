@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 359 个活跃基因（统计于 2026-05-31 · general: 244, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 360 个活跃基因（统计于 2026-05-31 · general: 245, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -43,7 +43,7 @@
 | [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 28 | 54 | 新建页面（不含 enrich 类）|
 | [ONT](#ont--本体构造) | **Ont**ology | 2 | 5 | 本体构造（分类树、OWL/RDF本体升格） |
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 9 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
-| [PRE](#pre--预处理) | **Pre**processing | 22 | 77 | 数据库构建等原子预处理步骤（PRE1-22） |
+| [PRE](#pre--预处理) | **Pre**processing | 23 | 77 | 数据库构建等原子预处理步骤（PRE1-22） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 25 | 质量审计 |
 | [QRY](#qry--语义查询) | **Qu**e**r**y | 3 | 0 | 语义查询（QRY1 统计页改造；QRY2 新建聚合页；QRY3 块语法检查） |
 | [QUO](#quo--引文标注) | **Quo**tation | 23 | 79 | 引文标注（QUO1-23） |
@@ -656,6 +656,7 @@ PRE 是 butler 正式启动前的数据库构建准备步骤，按处理对象�
 | [PRE9-corpus-ocr-qa](PRE9-corpus-ocr-qa.md) | 40 | 6 | 语料 OCR 质量保证 | general | [shiji-kb] |
 | [PRE21-corpus-final-format-qa](PRE21-corpus-final-format-qa.md) | 5 | 2 | 语料终稿 9 维格式质检（标题空格/编码/括号配对/中英边界/断行/数字/工具残留/序号跳跃/标题层级；只报告，人工修正） | all-wikis | [ggs] |
 | [PRE22-corpus-pre-lint](PRE22-corpus-pre-lint.md) | 5 | 4 | 语料预处理前 7 维格式扫描（编码/空行/断行/括号/标记/工具残留/图片） | general | [aima] |
+| [PRE23-build-place-coords](PRE23-build-place-coords.md) | 5 | 0 | 从 pages/ coords 字段构建 place_coords.json（路线/地图插件数据源） | general | [memex] |
 | [PRE9M-multi-file-format-qa](PRE9M-multi-file-format-qa.md) | 40 | 1 | 多文件语料集合格式一致性扫描（命名/层级/编码/分段/双语对齐一致性检查） | corpus | [] |
 
 **② 结构化标注**
