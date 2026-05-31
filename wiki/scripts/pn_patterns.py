@@ -4,7 +4,8 @@ pn_patterns.py — Central PN (paragraph number) regex definitions.
 PN format rules (3 rules):
   1. PN has 2 or 3 segments:  NNN-PPP  or  VVV-NNN-PPP
   2. First segment: exactly 3 uppercase letters/digits (e.g. GEN, 2CO, 001, P01)
-  3. Second and third segments: 3–4 digits each (e.g. 001, 1234)
+  3. Second and third segments: 3–4 digits each, with optional 1-letter prefix
+     (e.g. 001, 1234, A01, Z03)
 
 Bracket style:
   Citation (wiki pages):    （NNN-PPP）   full-width parens
@@ -25,8 +26,9 @@ from pathlib import Path
 
 # First segment: exactly 3 letters/digits (e.g. GEN, gen, 2CO, 001, P01)
 VOL = r'[A-Za-z0-9]{3}'
-# Second/third segment: 3–4 digits
-PP = r'\d{3,4}'
+# Second/third segment: 3–4 digits, optionally 1-letter prefix
+# (兼容 hitchhiker 的 A01/P01/Z01 等附录/前言/尾声章节)
+PP = r'[A-Z]?\d{2,4}'
 
 # ── Primary patterns ──────────────────────────────────────────────────────
 
