@@ -22,6 +22,9 @@ import sys
 from pathlib import Path
 from page_utils import get_wiki_root, get_pages
 
+FRONTMATTER_RE = re.compile(r'\A---\s*\n(.*?)\n---\s*\n', re.DOTALL)
+ID_RE = re.compile(r'^id:\s*(\S+)', re.M)
+
 WIKI_ROOT = get_wiki_root()
 DEFAULT_PAGES_DIR = get_pages(WIKI_ROOT)
 
@@ -47,11 +50,28 @@ def pick_best(files: list[Path]) -> Path:
     return scored[0][0]
 
 
-def pick_canonical_name(files: list[Path]) -> str:
-    """选规范文件名：优先最短的中文名（不含描述性后缀）"""
-    names = [f.stem for f in files]
-    names_sorted = sorted(names, key=len)
-    return names_sorted[0]
+def read_id(path: Path) -> str | None:
+    """从 frontmatter 读取 id 字段（RFC-liangjing-0026 P1）"""
+    try:
+        text = path.read_text(encoding="utf-8")
+        m = FRONTMATTER_RE.match(text)
+        if not m:
+            return None
+        m2 = ID_RE.search(m.group(1))
+        return m2.group(1).strip() if m2 else None
+    except Exception:
+        return None
+
+
+def canonical_target(best: Path, pages_dir: Path) -> Path:
+    """规范目标路径 = pages_dir / <best 所在 bucket> / <id>.md（RFC-liangjing-0026 P2）"""
+    canonical_id = read_id(best)
+    if not canonical_id:
+        canonical_id = best.stem
+    rel = best.relative_to(pages_dir)
+    if rel.parent == Path('.'):
+        return pages_dir / f"{canonical_id}.md"
+    return pages_dir / rel.parent / f"{canonical_id}.md"
 
 
 def process_group(group_name: str, files: list[Path], pages_dir: Path, dry_run: bool):
@@ -69,21 +89,24 @@ def process_group(group_name: str, files: list[Path], pages_dir: Path, dry_run: 
         print(f"  {f.name}: {score[0]}B, {score[1]}行, {score[2]}节, 引用={score[3]}, 表格={score[4]}")
 
     best = pick_best(files)
-    canonical_stem = pick_canonical_name(files)
-    canonical_file = pages_dir / f"{canonical_stem}.md"
+    canonical_file = canonical_target(best, pages_dir)
+    canonical_id = read_id(best) or best.stem
 
     print(f"  最优: {best.name}")
-    print(f"  规范名: {canonical_stem}.md")
+    print(f"  规范名: {canonical_id}.md (-> {canonical_file})")
 
     if dry_run:
-        print(f"  [DRY-RUN] 拟合并到 {canonical_stem}.md，删除其余 {len(valid) - 1} 个")
+        print(f"  [DRY-RUN] 拟合并到 {canonical_file}，删除其余 {len(valid) - 1} 个")
         return
 
-    if best != canonical_file:
+    # P3: best 已是规范目标时跳过覆盖写
+    if best.resolve() != canonical_file.resolve():
+        canonical_file.parent.mkdir(parents=True, exist_ok=True)
         canonical_file.write_text(best.read_text(encoding="utf-8"), encoding="utf-8")
-        print(f"  [写入] {best.name} → {canonical_stem}.md")
-        best.unlink()
-        print(f"  [删除] {best.name}")
+        print(f"  [写入] {best.name} → {canonical_file}")
+        if best.exists():
+            best.unlink()
+            print(f"  [删除] {best.name}")
         total_deleted += 1
 
     for f in valid:
