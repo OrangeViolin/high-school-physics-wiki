@@ -25,7 +25,7 @@ ls logs/daily/*.md 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u
 ### 2. 列出所有有提交的日期（按 07:00 边界归属）
 
 ```bash
-git log --all --date=iso --pretty=format:"%cd" \
+git log --date=iso --pretty=format:"%cd" \
   | awk '{ date=$1; time=$2; if (time < "07:00:00") { cmd="date -d \"" date " -1 day\" +%Y-%m-%d"; cmd | getline date; close(cmd); } print date }' \
   | sort -u
 ```
