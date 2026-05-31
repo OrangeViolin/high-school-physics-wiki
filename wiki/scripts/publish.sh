@@ -29,14 +29,22 @@ if [[ ! -d "$WIKI_DIR/pages" ]]; then
   exit 0
 fi
 
-# ── 2. 重建注册表 ────────────────────────────────────────────────────────────
+# ── 2. PN 格式校验（可选，需本 wiki 提供 wiki/scripts/lint_pn.py）────────────
+
+LOCAL_LINT="$PROJECT_ROOT/wiki/scripts/lint_pn.py"
+if [[ -f "$LOCAL_LINT" ]]; then
+  echo "[publish] PN 格式校验..."
+  python3 "$LOCAL_LINT" "$WIKI_DIR/pages"
+fi
+
+# ── 3. 重建注册表 ────────────────────────────────────────────────────────────
 
 echo "[publish] 重建 pages.json + pages.lite.json..."
 python3 "$SCRIPT_DIR/build_registry.py" "$WIKI_DIR/pages" \
   --out      "$WIKI_DIR/pages.json" \
   --out-lite "$WIKI_DIR/pages.lite.json"
 
-# ── 3. 构建全文索引 ──────────────────────────────────────────────────────────
+# ── 4. 构建全文索引 ──────────────────────────────────────────────────────────
 
 if python3 -c "import trueskill" 2>/dev/null; then
   echo "[publish] 构建全文索引 (FTS)..."
@@ -45,7 +53,7 @@ else
   echo "[publish]  ⚠ trueskill 未安装，跳过 FTS 索引构建"
 fi
 
-# ── 4. 记录修订 ──────────────────────────────────────────────────────────────
+# ── 5. 记录修订 ──────────────────────────────────────────────────────────────
 
 echo "[publish] 记录修订到 history/ ..."
 {
@@ -58,18 +66,18 @@ echo "[publish] 记录修订到 history/ ..."
   python3 "$SCRIPT_DIR/record_revision.py" "$slug" --author butler || true
 done || true
 
-# ── 5. 重建反向引用索引 ─────────────────────────────────────────────────────
+# ── 6. 重建反向引用索引 ─────────────────────────────────────────────────────
 
 echo "[publish] 重建反向引用索引..."
 python3 "$SCRIPT_DIR/build_backlinks.py" || echo "[publish]  ⚠ 反链索引跳过"
 
-# ── 6. 重建坐标数据 ──────────────────────────────────────────────────────────
+# ── 7. 重建坐标数据 ──────────────────────────────────────────────────────────
 
 echo "[publish] 重建 place_coords.json..."
 python3 "$SCRIPT_DIR/build_place_coords.py" "$WIKI_DIR/pages" \
   --out "$WIKI_DIR/data/place_coords.json" || echo "[publish]  ⚠ 坐标数据跳过（无 coords 字段页面）"
 
-# ── 7. 更新知识量快照 ───────────────────────────────────────────────────────
+# ── 8. 更新知识量快照 ───────────────────────────────────────────────────────
 
 echo "[publish] 更新知识量快照..."
 python3 "$SCRIPT_DIR/compute_knowledge.py"
@@ -91,5 +99,10 @@ if [[ "${1:-}" == "--push" ]]; then
   fi
   echo "[publish] 推送 main → origin..."
   git -C "$PROJECT_ROOT" push origin main
+  # Droplet 部署：subtree 推送到 gh-pages（仅当通过 --wiki-root 委托调用时）
+  if grep -q 'docs/wiki' "$PROJECT_ROOT/.git/config" 2>/dev/null || [[ -f "$PROJECT_ROOT/docs/wiki/index.html" ]]; then
+    echo "[publish] 推送 docs/wiki/ → gh-pages 分支..."
+    git -C "$PROJECT_ROOT" subtree push --prefix=docs/wiki origin gh-pages || echo "[publish]  ⚠ gh-pages 推送跳过（需初始化 gh-pages 分支）"
+  fi
   echo "[publish] 已推送。"
 fi

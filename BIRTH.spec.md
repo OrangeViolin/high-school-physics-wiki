@@ -184,81 +184,17 @@
 - [ ] **方案 C**：在 1-B 中将 `docs/` 作为普通目录；创建 wrapper `wiki/scripts/publish.sh`（见下方 wrapper 段），删除 `--push` 段；在 Cloudflare Pages 控制台接入 GitHub 仓库，构建目录设为 `docs/wiki`
 - [ ] **方案 B/C**：创建 `wiki/scripts/publish.sh`，委托 memex 统一发布管道：
   ```bash
-  cat > wiki/scripts/publish.sh << 'TEMPLATE'
+  cat > wiki/scripts/publish.sh << 'WRAPPER'
   #!/usr/bin/env bash
-  # publish.sh — Wiki 发布脚本模板
-  #
-  # 用法：
-  #   bash wiki/scripts/publish.sh           # 仅构建，不推送
-  #   bash wiki/scripts/publish.sh --push    # 构建 + 推送到 gh-pages（Droplet 部署专用）
-  #
-  # 目录约定：
-  #   docs/wiki/pages/      ← 页面源文件
-  #   docs/wiki/history/    ← 修订历史
-  #   docs/wiki/pages.json  ← 注册表（由本脚本重建）
-  #   docs/wiki/local/      ← 插件配置（源文件，无需 copy）
-  #
-  # CSS/JS 由 serve.js fallback 或 CDN onerror 机制提供，publish.sh 无需处理。
-
+  # publish.sh — 发布脚本，委托 memex 统一管道
   set -euo pipefail
-
-  SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-  ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-  WIKI_DIR="$ROOT/docs/wiki"
   MEMEX_ROOT="${MEMEX_ROOT:-$HOME/memex}"
-  SCRIPTS="$MEMEX_ROOT/wiki/scripts"
-
-  # ── 1. 前置检查 ──────────────────────────────────────────────────
-  if [[ ! -d "$WIKI_DIR/pages" ]]; then
-    echo "Error: $WIKI_DIR/pages 不存在" >&2; exit 1
-  fi
-
-  # ── 2. 重建注册表 ────────────────────────────────────────────────
-  echo "[publish] 重建 pages.json + pages.lite.json..."
-  python3 "$SCRIPTS/build_registry.py" "$WIKI_DIR/pages" \
-    --out "$WIKI_DIR/pages.json" --out-lite "$WIKI_DIR/pages.lite.json"
-
-  # ── 3. 构建全文索引 ──────────────────────────────────────────────
-  echo "[publish] 构建全文索引 (FTS)..."
-  python3 "$SCRIPTS/build_fts_index.py" "$ROOT"
-
-  # ── 4. 记录修订 ──────────────────────────────────────────────────
-  echo "[publish] 记录修订到 history/ ..."
-  {
-    git -C "$ROOT" -c core.quotePath=false diff --cached --name-only HEAD 2>/dev/null
-    git -C "$ROOT" -c core.quotePath=false diff --name-only 2>/dev/null
-    git -C "$ROOT" -c core.quotePath=false ls-files --others --exclude-standard 2>/dev/null
-  } | grep '^docs/wiki/pages/.*\.md$' | sort -u | while read -r fpath; do
-    slug=$(basename "$fpath" .md)
-    python3 "$SCRIPTS/record_revision.py" "$slug" --author butler || true
-  done || true
-
-  # ── 5. 重建反链索引 ──────────────────────────────────────────────
-  echo "[publish] 重建反链索引..."
-  python3 "$SCRIPTS/build_backlinks.py"
-
-  # ── 6. 更新知识量快照 ────────────────────────────────────────────
-  echo "[publish] 更新知识量快照..."
-  python3 "$SCRIPTS/compute_knowledge.py"
-
-  echo ""
-  echo "[publish] 完成。下一步："
-  echo "  git add docs/wiki/"
-  echo "  bash wiki/scripts/wiki_commit.sh \"wiki: 发布\""
-
-  # ── 可选推送 ──────────────────────────────────────────────────────
-  if [[ "${1:-}" == "--push" ]]; then
-    BRANCH=$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)
-    [[ "$BRANCH" != "main" ]] && { echo "Error: --push 只在 main 分支" >&2; exit 1; }
-    git -C "$ROOT" push origin main
-    git -C "$ROOT" subtree push --prefix=docs/wiki origin gh-pages
-    echo "[publish] 已推送。"
-  fi
-  TEMPLATE
+  SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+  exec "$MEMEX_ROOT/wiki/scripts/publish.sh" --wiki-root "$(cd "$SCRIPT_DIR/../.." && pwd)" "$@"
+  WRAPPER
   chmod +x wiki/scripts/publish.sh
   ```
-  > 此模板为实例独立版，通过 `$MEMEX_ROOT/wiki/scripts/` 调用 memex 引擎管道。
-  > 规范模板始终以 `$MEMEX_ROOT/wiki/scripts/publish.sh` 为准，此处的代码块为快照。
+  > 此 wrapper 委托 `$MEMEX_ROOT/wiki/scripts/publish.sh` 执行完整发布管道（注册表重建、FTS 全文索引、修订记录、反链索引、坐标数据、知识量快照、可选推送）。`publish.sh.template` 为备选复制来源。
 - [ ] **方案 B/C 完成后**：在 wiki 根目录创建 `publish.sh` 快捷方式（RFC-memex-0020）：
   ```bash
   cat > publish.sh << 'EOF'
@@ -1491,11 +1427,7 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 6-A 句子库构建完成"
   python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
   ```
 - [ ] 验证输出：`docs/wiki/data/fts-index.json` 结构正确（`{chapters, entries}`），entries 数 > 0
-- [ ] 接入发布流水线：在 `publish.sh` 的 build_registry 之后、git add 之前插入：
-  ```bash
-  echo "→ build FTS index"
-  python3 "$MEMEX_ROOT/wiki/scripts/build_fts_index.py" .
-  ```
+- [ ] 接入发布流水线：`wiki/scripts/publish.sh` 为 wrapper 委托 `$MEMEX_ROOT/wiki/scripts/publish.sh`，后者已内置 build_registry → FTS → 修订记录 → 反链 → 坐标 → 知识快照的完整管道，无需手动插入。首次构建 FTS 索引后即可正常发布。
 - [ ] 本地启动 Wiki（`bash wiki-daemon.sh start`），运行自动验证脚本：
   ```bash
   python3 "$MEMEX_ROOT/wiki/scripts/verify_fts.py" \
