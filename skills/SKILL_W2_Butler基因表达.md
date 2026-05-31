@@ -144,6 +144,7 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 | SCN1-discover | 50 |
 | SCN28-wanted-discover | 40 |
 | SCN29-pn-reflect-discover | 50 |
+| SCN30-chapter-entity-scan | 30 |
 | SCN2-chapter-scan | 120 |
 | STC1-verse-block-detect | 40 |
 
