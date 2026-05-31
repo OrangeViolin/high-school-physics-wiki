@@ -10,6 +10,7 @@
   3. 生成 PreToolUse hook，拦截 Edit/Write 操作越界到项目目录之外
   4. 如果已有 settings.json，合并新增规则（不覆盖已有配置）
 """
+from __future__ import annotations
 
 import json
 import shutil
@@ -56,7 +57,6 @@ DEFAULT_DENY = [
     "Bash(git -C *memex* reset*)",
 
     # --- Python 脚本通过文件 API 写入 memex（绕过 shell 原生规则的补丁）---
-    # 要求同时出现 python、open、memex 路径和写入模式，误报率极低
     "Bash(python* *open* *memex* *'w'*)",
     "Bash(python* *open* *memex* *'a'*)",
 ]
@@ -75,10 +75,10 @@ DEFAULT_ALLOW = [
     "Bash(python3 wiki/scripts/butler/corpus_search.py*)",
     "Bash(python3 wiki/scripts/butler/record_action.py*)",
     "Bash(cat wiki/logs/butler/*)",
-    # memex 共享脚本调用（只读执行，不写入 memex；路径在生成时展开为绝对路径）
-    f'Bash(python3 "{_MEMEX}/wiki/scripts/add_page.py"*)',
-    f'Bash(python3 "{_MEMEX}/wiki/scripts/edit_page.py"*)',
-    f'Bash(bash "{_MEMEX}/wiki/wiki.sh"*)',
+    # memex 共享脚本调用（只读执行，不写入 memex；使用 $MEMEX_ROOT 保证跨机可移植）
+    'Bash(python3 "$MEMEX_ROOT/wiki/scripts/add_page.py"*)',
+    'Bash(python3 "$MEMEX_ROOT/wiki/scripts/edit_page.py"*)',
+    'Bash(bash "$MEMEX_ROOT/wiki/wiki.sh"*)',
 ]
 
 
@@ -96,16 +96,28 @@ def merge_list(existing: list, defaults: list) -> list:
 SCRIPT_DIR = Path(__file__).resolve().parent
 HOOK_SOURCE = SCRIPT_DIR / "hook_restrict_to_project.py"
 
-# PreToolUse hook 注册配置
+# PreToolUse hook 注册配置（使用 $CLAUDE_PROJECT_DIR 保证跨机可移植）
 HOOK_REGISTRATION = {
     "matcher": "Edit|Write|NotebookEdit|Bash",
     "hooks": [
         {
             "type": "command",
-            "command": "python3 .claude/hooks/restrict_to_project.py",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/restrict_to_project.py\"",
         }
     ],
 }
+
+
+def _has_absolute_path_issue(content: str) -> list[str]:
+    """检查 settings.json 内容中的可移植性问题。"""
+    issues: list[str] = []
+    # 检查常见的硬编码绝对路径前缀
+    for prefix in ["/Users/", "/home/", "C:\\", "\\private\\var\\"]:
+        if prefix in content:
+            lines = [l.strip() for l in content.split('\n') if prefix in l]
+            for line in lines:
+                issues.append(f"包含硬编码路径前缀 {prefix}: {line}")
+    return issues
 
 
 def install_hook_script(wiki_root: Path) -> Path | None:
@@ -119,12 +131,10 @@ def install_hook_script(wiki_root: Path) -> Path | None:
     dest = hook_dir / "restrict_to_project.py"
 
     if dest.exists():
-        # 内容相同则跳过，有差异则覆盖
         if dest.read_bytes() == HOOK_SOURCE.read_bytes():
             return dest
 
     shutil.copy2(HOOK_SOURCE, dest)
-    # 确保可执行
     dest.chmod(0o755)
     return dest
 
@@ -135,7 +145,6 @@ def init_settings(wiki_root: Path, template_path: Path | None = None,
     settings_file = wiki_root / ".claude" / "settings.json"
     settings_file.parent.mkdir(parents=True, exist_ok=True)
 
-    # 加载已有配置（如果存在）
     if settings_file.exists():
         with open(settings_file) as f:
             config = json.load(f)
@@ -145,17 +154,14 @@ def init_settings(wiki_root: Path, template_path: Path | None = None,
     else:
         config = {}
 
-    # 确保 permissions 结构存在
     perms = config.setdefault("permissions", {})
     perms["deny"] = merge_list(perms.get("deny", []), DEFAULT_DENY)
     perms["allow"] = merge_list(perms.get("allow", []), DEFAULT_ALLOW)
 
-    # 注册 PreToolUse hook（拦截 Edit/Write 越界）
     if not no_hook:
         hooks = config.setdefault("hooks", {})
         pre_tool = hooks.setdefault("PreToolUse", [])
 
-        # 检查是否已注册相同 hook
         already_registered = any(
             entry.get("hooks") == HOOK_REGISTRATION["hooks"]
             and HOOK_REGISTRATION["matcher"] in entry.get("matcher", "")
@@ -164,9 +170,18 @@ def init_settings(wiki_root: Path, template_path: Path | None = None,
         if not already_registered:
             pre_tool.append(HOOK_REGISTRATION)
 
+    content = json.dumps(config, indent=2, ensure_ascii=False) + "\n"
+
+    # 可移植性自检（RFC-liangjing-0015）：写入前检查硬编码绝对路径
+    portability_issues = _has_absolute_path_issue(content)
+    if portability_issues:
+        print("❌ settings.json 包含硬编码绝对路径（跨机不可移植）：", file=sys.stderr)
+        for issue in portability_issues:
+            print(f"   {issue}", file=sys.stderr)
+        sys.exit(1)
+
     with open(settings_file, "w") as f:
-        json.dump(config, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+        f.write(content)
 
     return settings_file
 

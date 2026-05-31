@@ -100,7 +100,7 @@
   "Bash(rm *memex*)"
   ```
   这些规则仅拦截写操作（重定向、cp/mv/rm 等），允许合法的只读命令（find/ls/grep/cat/python3 脚本调用等）通过。
-  allow 列表中的 memex 共享脚本调用已展开为绝对路径（由 `init_security.py` 生成时自动计算）。
+  allow 列表中的 memex 共享脚本调用使用 `$MEMEX_ROOT` 环境变量，不硬编码绝对路径，保证跨机器可移植（RFC-liangjing-0015）。
 
 - [ ] **确认 allow 列表满足需求** — 当前已预置常用命令：
   - git status / log / diff / show
