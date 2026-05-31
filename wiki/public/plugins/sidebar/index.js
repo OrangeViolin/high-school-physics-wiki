@@ -47,8 +47,13 @@ function renderSidebarPortrait(front, core) {
       credit:  img.credit  || '',
     }));
   } else if (front.image) {
+    let src = front.image;
+    // 客户端兜底：build_registry 未解析的 image: true 降级为 images/<id>.png
+    if (src === true || src === 'true') {
+      src = 'images/' + (front.id || front.label || '') + '.png';
+    }
     items = [{
-      src:     front.image,
+      src:     src,
       caption: front.image_caption || '',
       credit:  front.image_credit  || '',
     }];

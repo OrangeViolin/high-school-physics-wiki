@@ -131,6 +131,19 @@ def build_registry(pages_root: Path) -> dict:
             entry["featured"] = True
         if front.get("image"):
             entry["image"] = front["image"]
+            # 处理 image: true → 扫描 images/ 目录查找实际文件（RFC-liangjing-0010）
+            if entry["image"] is True:
+                images_dir = pages_root.parent / "images"
+                for ext in (".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp"):
+                    candidate = images_dir / f"{pid}{ext}"
+                    if candidate.exists():
+                        entry["image"] = f"images/{pid}{ext}"
+                        break
+                else:
+                    del entry["image"]
+        # images 数组字段（批量图片）
+        if front.get("images"):
+            entry["images"] = front["images"]
         entry["prose_len"] = len(body.strip())
         entry.update(compute_metrics(body))
 
