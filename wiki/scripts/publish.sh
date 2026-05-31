@@ -89,7 +89,7 @@ echo "[publish] 完成。下一步："
 echo "  git add docs/wiki/ docs/wiki/data/"
 echo "  git commit -m \"wiki: 发布\""
 
-# ── 可选：Droplet 推送（--push）─────────────────────────────────────────────
+# ── 可选：推送（--push）────────────────────────────────────────────────────
 
 if [[ "${1:-}" == "--push" ]]; then
   BRANCH=$(git -C "$PROJECT_ROOT" rev-parse --abbrev-ref HEAD)
@@ -99,8 +99,12 @@ if [[ "${1:-}" == "--push" ]]; then
   fi
   echo "[publish] 推送 main → origin..."
   git -C "$PROJECT_ROOT" push origin main
-  # Droplet 部署：subtree 推送到 gh-pages（仅当通过 --wiki-root 委托调用时）
-  if grep -q 'docs/wiki' "$PROJECT_ROOT/.git/config" 2>/dev/null || [[ -f "$PROJECT_ROOT/docs/wiki/index.html" ]]; then
+  # 读取发布方案（RFC-liangjing-0013）：subtree push 仅用于 droplet/github-pages
+  DEPLOY_TARGET=""
+  if [[ -f "$PROJECT_ROOT/local/config.md" ]]; then
+    DEPLOY_TARGET=$(grep '^DEPLOY_TARGET=' "$PROJECT_ROOT/local/config.md" 2>/dev/null | head -1 | cut -d= -f2)
+  fi
+  if [[ "$DEPLOY_TARGET" == "droplet" || "$DEPLOY_TARGET" == "github-pages" ]]; then
     echo "[publish] 推送 docs/wiki/ → gh-pages 分支..."
     git -C "$PROJECT_ROOT" subtree push --prefix=docs/wiki origin gh-pages || echo "[publish]  ⚠ gh-pages 推送跳过（需初始化 gh-pages 分支）"
   fi
