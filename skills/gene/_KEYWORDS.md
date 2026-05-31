@@ -291,6 +291,7 @@
   wu: 25
   keywords: [genome, compliance, 基因组合规检查]
   scope: general
+  applies_to: [memex]
   aliases: [detect, audit, format, gate]
   brief: 基因组合规检查
 
@@ -299,6 +300,7 @@
   wu: 21
   keywords: [wiki, page, compliance, 页面全量合规检查]
   scope: general
+  applies_to: [memex]
   aliases: [detect, audit, format, content, gate]
   brief: Wiki 页面全量合规检查
 
@@ -316,6 +318,7 @@
   wu: 25
   keywords: [citation, validity, 引用合法性核验]
   scope: general
+  applies_to: [memex]
   aliases: [citation, pn, quote, validity, detect, audit, gate, hallucination]
   brief: 引用合法性核验
 
@@ -324,6 +327,7 @@
   wu: 8
   keywords: [edit, trail, verify, 编辑足迹核验]
   scope: general
+  applies_to: [memex]
   aliases: [detect, audit, trail, history, recent, gate]
   brief: 编辑足迹核验
 
@@ -726,6 +730,15 @@
   aliases: [fix, pn, index, mapping]
   brief: PN 索引与父子关系完整性检查修复
 
+- id: FIX27-mtime-incremental-backfill
+  group: FIX
+  wu: 15
+  keywords: [mtime, incremental, backfill, 基于文件, 的增量修订回填]
+  scope: general
+  applies_to: [shiji-kb]
+  aliases: [fix, history, recent, mtime, incremental, backfill]
+  brief: 基于文件 mtime 的增量修订回填
+
 - id: FIX3-revert-expand-loss
   group: FIX
   wu: 3
@@ -761,14 +774,6 @@
   applies_to: [shiji-kb]
   aliases: [fix, content, edit]
   brief: 链式推理文字检测与修复
-
-- id: FIX6-fix-emdash
-  group: FIX
-  wu: 0
-  keywords: [fix, emdash, 已废弃]
-  scope: general
-  aliases: [deprecated]
-  brief: 已废弃
 
 - id: FIX8-type-field-audit
   group: FIX
@@ -1987,6 +1992,7 @@
   wu: 3
   keywords: [build, pn, source, 构建, 统一检索源]
   scope: general
+  applies_to: [memex]
   aliases: [pn, index, build, boot]
   brief: 构建 PN 统一检索源
 
@@ -2869,7 +2875,7 @@
   wu: 40
   keywords: [wanted, discover, 红链与, llm, 词条发现]
   scope: general
-  applies_to: [wikilinks, corpus]
+  applies_to: [memex]
   aliases: [discover, scan, wikilink, broken-link, wanted, llm]
   brief: 红链与 LLM 词条发现
 
@@ -2878,6 +2884,7 @@
   wu: 50
   keywords: [pn, reflect, discover, 颗粒度反思发现]
   scope: general
+  applies_to: [tongjian]
   aliases: [discover, scan, pn, reflect, entity, semantic]
   brief: PN 颗粒度反思发现
 

@@ -906,3 +906,14 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 - _KEYWORDS.md / _USAGE.md：由 `build_gene_keywords.py` / `gen_gene_usage.py` 重新生成
 
 当前总量：**361 个**基因文件（其中 **358 个**活跃，**3 个**废弃：[FIX6-fix-emdash.md](FIX6-fix-emdash.md)、[RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)、[CMT1-commit.md](CMT1-commit.md)；不含 _README.md、_CHANGELOG.md 和 _USAGE.md）。
+
+---
+
+### 2026-05-31 · [memex] 新增 FIX27：基于文件 mtime 的增量修订回填
+
+**新增基因（1 个）：**
+
+- [FIX27-mtime-incremental-backfill.md](FIX27-mtime-incremental-backfill.md)（shiji-kb）  （基于文件 mtime 的增量修订回填，与 FIX12 git log 全量模式互补；封装 `backfill_recent.py --mode mtime`，适用于日常增量维护和 git 历史不可用场景；RFC-lingao-0003）
+
+**同步更新：**
+- _README.md：FIX 文件数 24→25，header 活跃基因 358→359（general 243→244），统计日期更新至 2026-05-31；FIX ① 内容恢复表新增 FIX27 行

@@ -1,6 +1,6 @@
 # gene/ — 基因库
 
-> 共 358 个活跃基因（统计于 2026-05-30 · general: 243, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 359 个活跃基因（统计于 2026-05-31 · general: 244, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
 >
 > 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
@@ -30,7 +30,7 @@
 | [COR](#cor--语料校勘) | **Cor**pus | 10 | 19 | 语料校勘（古籍文本校正、句读、翻译、引文真实性等） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 2 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 8 | 16 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思、type 裂变反思、类型体系演进） |
-| [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 24 | 86 | 错误修复（FIX1-26，含间隙） |
+| [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 25 | 86 | 错误修复（FIX1-27，含间隙） |
 | [FLD](#fld--字段标签维护) | **F**ie**ld** | 9 | 14 | 字段/标签维护 |
 | [HKP](#hkp--内务运维) | **H**ouse**K**ee**P**ing | 24 | 62 | 内务运维 |
 | [IMG](#img--配图) | **Im**a**g**e | 13 | 16 | 配图（IMG1-12） |
@@ -298,6 +298,7 @@ FIX 是最高优先级的修复动作，在质量扫描或 Butler 监控发现�
 | [FIX3-revert-expand-loss](FIX3-revert-expand-loss.md) | 3 | 2 | 恢复 expand 导致的内容丢失 | general | [shiji-kb] |
 | [FIX12-backfill-revision-history](FIX12-backfill-revision-history.md) | 25 | 6 | 批量回填修订历史（git log 解析 + 去重） | general | [shiji-kb] |
 | [FIX22-git-lost-found-extract](FIX22-git-lost-found-extract.md) | 8 | 1 | Git 丢失 blob 救援（lost-found 提取分类） | general | [shiji-kb] |
+| [FIX27-mtime-incremental-backfill](FIX27-mtime-incremental-backfill.md) | 15 | 0 | 基于文件 mtime 增量回填修订历史（与 FIX12 git log 模式互补） | general | [shiji-kb] |
 
 **② 格式修复**（PN/公式/括号/结构验证）
 
