@@ -1031,6 +1031,13 @@ SCRIPTS="$MEMEX_ROOT/wiki/scripts"
 - [ ] `inject_section_anchors.py` — 注入 [a:id] 锚点到 wiki 章节页 heading 前
   （幂等：已有 `[a:id]` 的 heading 跳过；仅处理 h2 级小节）
 
+- [ ] `normalize_paragraph_spacing.py` — 在相邻非空行之间插入空行，确保段落间距合规
+  （epub 转换常丢失 Markdown 空行；幂等：已合规文件无 diff）
+  ```bash
+  python3 "$SCRIPTS/normalize_paragraph_spacing.py"
+  ```
+  验证：`python3 "$SCRIPTS/normalize_paragraph_spacing.py" --dry-run` 应输出 "0 需要修复"
+
 > 非 epub/Pandoc 来源的 wiki 可跳过此流水线；如语料来源不确定，运行后检查 diff 是否有实际修改。
 
 > 🔍 **分桶检查点**（章节导入完成后执行一次）：
