@@ -28,7 +28,7 @@
 ### 0-A 建立 Git 仓库
 
 ```bash
-git init
+git init --initial-branch=master
 git add -A && git commit -m "chore: init"
 ```
 

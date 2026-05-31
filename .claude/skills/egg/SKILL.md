@@ -42,7 +42,7 @@ description: 孵化新 Wiki：建立 git repo、准备语料，引导进入 boot
 检查 `EGG.md` 的「Step 0」节进度：
 
 **0-A Git 仓库**：
-- 若 `git status` 报错 `fatal: not a git repository`，执行 `git init`
+- 若 `git status` 报错 `fatal: not a git repository`，执行 `git init --initial-branch=master`
 - 若已有 git 仓库，跳过，勾选 `[x]`
 
 **0-B 语料准备**：
