@@ -90,6 +90,7 @@ ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
 | `RUL` | 规则积累 | 标注错误→规则反向积累 |
 | `SCN` | 扫描发现 | 发现缺失词条、覆盖率扫描 |
 | `STC` | 结构分析 | 篇章关系、词法标注、指代消解 |
+| `TPG` | 类型分类 | 兜底类型判定（TPG1） |
 | `THM` | 主题配色 | 主题方案浏览、选择与应用（local.css）|
 
 **内务动作（HKP 保留组 + 重分类后纳入 LNK/QLT/FLD/RFT 的内务子集）见 W10。**
@@ -147,6 +148,7 @@ WU（工作量单位）从各动作文件的 frontmatter `wu` 字段读取。每
 | SCN30-chapter-entity-scan | 30 |
 | SCN2-chapter-scan | 120 |
 | STC1-verse-block-detect | 40 |
+| TPG1-type-classify | 10 |
 
 ---
 

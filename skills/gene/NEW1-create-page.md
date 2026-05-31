@@ -55,6 +55,20 @@ ls local/template/{type}*.md 2>/dev/null || echo "使用 fallback: concept-schem
 
 若 EVV5/EVV6 已更新模板，使用最新版本。将模板作为正文骨架，用语料内容填充占位符，删除无内容的可选节。
 
+### Step 2.5 — 兜底类型判定（TPG1）
+
+若 Step 2 未找到 `{type}` 模板，**不直接 fallback 到 concept**，先执行 TPG1 判定：
+
+1. 运行 `skills/gene/TPG1-type-classify.md` 的四层优先级链确认 `{type}`
+2. 用判定结果重新尝试加载模板（`local/template/{type}-schema.md`）
+3. 若仍无匹配模板，最终 fallback 到 `local/template/concept-schema.md`
+4. 在 commit 中注明 "TPG1判定：{type}"（如 `TPG1判定：organization`）
+
+```bash
+# TPG1 兜底：只有所有模板都不存在时才执行
+ls local/template/{type}*.md 2>/dev/null || { echo "TPG1: 兜底类型判定"; ls local/template/concept-schema.md; }
+```
+
 ### Step 3 — 起草页面内容
 
 > **铁律：每句有据**。正文中的每一句断言必须满足以下条件之一：
