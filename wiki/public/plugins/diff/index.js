@@ -47,7 +47,7 @@ async function renderDiff(core, page, revId) {
               const resolved = await Promise.all(
                 e.diff.map(async ([op, h]) => {
                   const line = await resolveLineHash(h);
-                  return line ? { type: op === '+' ? 'add' : 'del', line } : null;
+                  return { type: op === '+' ? 'add' : 'del', line: line || ' ' };
                 })
               );
               chunks = resolved.filter(Boolean);
@@ -56,6 +56,10 @@ async function renderDiff(core, page, revId) {
                 type: op === '+' ? 'add' : op === '-' ? 'del' : 'same', line,
               }));
             }
+            // recent.diff.jsonl strips 'same' entries — without them
+            // renderDiffChunks pairs unrelated del/add for char-level diff.
+            // Fall through to full LCS reconstruction from history.
+            if (chunks && chunks.every(c => c.type !== 'same')) chunks = null;
           }
           curMeta = e;
           break;
