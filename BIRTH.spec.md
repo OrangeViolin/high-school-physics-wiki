@@ -260,6 +260,10 @@
   <meta http-equiv="refresh" content="0; url=wiki/">
   <script>location.replace('wiki/');</script>
   ```
+- [ ] 在 `docs/` 创建 `.nojekyll`（禁用 GitHub Pages Jekyll，确保 `.md` 文件可通过 fetch 访问）：
+  ```bash
+  touch docs/.nojekyll
+  ```
 - [ ] 建立 `docs/wiki/` 目录，仅含内容目录（**不建 js/ css/**，引擎由服务器回退）：
   ```
   docs/wiki/

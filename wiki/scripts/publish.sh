@@ -29,6 +29,12 @@ if [[ ! -d "$WIKI_DIR/pages" ]]; then
   exit 0
 fi
 
+# 确保 .nojekyll 存在（GitHub Pages 部署必须，RFC-liangjing-0016）
+if [[ ! -f "$PROJECT_ROOT/docs/.nojekyll" ]]; then
+  touch "$PROJECT_ROOT/docs/.nojekyll"
+  echo "[publish] 创建 docs/.nojekyll（禁用 Jekyll，确保 .md 文件可访问）"
+fi
+
 # ── 2. PN 格式校验（可选，需本 wiki 提供 wiki/scripts/lint_pn.py）────────────
 
 LOCAL_LINT="$PROJECT_ROOT/wiki/scripts/lint_pn.py"
