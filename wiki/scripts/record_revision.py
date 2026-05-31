@@ -21,6 +21,7 @@ from v2_history import (
     _compute_delta, _apply_delta,
     _diff, _read_jsonl, _extract_label, _iso,
 )
+from page_bucket import page_bucket
 
 _MEMEX  = Path(__file__).resolve().parents[2]
 WIKI_ROOT = get_wiki_root()
@@ -139,9 +140,11 @@ def main() -> int:
     ts_iso = _iso(now)
 
     # ── per-page history（flock 排他锁，防并发覆写）────────────────────────────
+    # 历史路径使用 page_bucket(page) 直接计算，不再镜像 pages 物理路径
+    # 这样当 pages 因算法变更迁桶时，history 路径自动跟随（RFC-liangjing-0004 方案 C）
     hist_dir.mkdir(exist_ok=True)
-    rel        = src.relative_to(pages_dir)
-    page_jsonl = hist_dir / rel.with_suffix(".jsonl")
+    bucket = page_bucket(page)
+    page_jsonl = (hist_dir / bucket / page).with_suffix(".jsonl")
     page_jsonl.parent.mkdir(parents=True, exist_ok=True)
 
     file_size = page_jsonl.stat().st_size if page_jsonl.exists() else 0
