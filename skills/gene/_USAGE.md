@@ -156,7 +156,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 137 | 2 | RFT | RFT1-deduplicate | 去重合并 |
 | 138 | 2 | RFT | RFT2-restructure-sections | 章节重组 |
 | 139 | 2 | RFT | RFT3-segment-paragraphs | 章节长段落语义切分 |
-| 140 | 2 | RFT | RFT5-type-system-reclassify | 类型体系扩展与批量迁… |
+| 140 | 2 | RFT | ONT4-type-system-reclassify | 类型体系扩展与批量迁… |
 | 141 | 2 | RHT | RHT1-idiom-annotation | 成语/修辞标注 |
 | 142 | 2 | SCN | SCN10-category-exhaustive-discover | 分类穷举式词条发现 |
 | 143 | 2 | SCN | SCN11-corpus-coverage-quantify | 语料覆盖率量化 |
@@ -324,7 +324,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 305 | 0 | EVT | EVT3-event-date-review | 事件年代审查——Agent驱动的年… |
 | 306 | 0 | EVT | EVT4-verb-predicate-extract | 动词标注/谓词提取——从古… |
 | 307 | 0 | EVV | EVV2-skeleton-synthesize | 骨架合成与更新 |
-| 308 | 0 |  | FIX19-type-evolution |  |
+| 308 | 0 |  | ONT5-type-evolution |  |
 | 309 | 0 | FIX | FIX22-git-lost-found-extract | Git 丢失 blob 救援 |
 | 310 | 0 | FIX | FIX23-bracket-removal-repair | 【】括号去除修复 |
 | 311 | 0 | FIX | FIX25-section-position-repair | 古籍分节位置修复 |

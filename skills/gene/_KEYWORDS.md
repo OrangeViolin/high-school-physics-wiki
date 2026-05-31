@@ -2605,7 +2605,7 @@
   aliases: [evolve, fix, wikilink, edit]
   brief: 章节互见法增强
 
-- id: RFT5-type-system-reclassify
+- id: ONT4-type-system-reclassify
   group: RFT
   wu: 50
   keywords: [type, system, reclassify, 类型体系扩展与批量迁移]

@@ -41,7 +41,7 @@ scope: general，多数 applicable: true，可跨项目复用。
 | [RFT2](../RFT2-restructure-sections.md) | restructure-sections | 章节逻辑重排（不增删内容，只重排） | 40 |
 | [RFT3](../RFT3-segment-paragraphs.md) | segment-paragraphs | 超长段落切分为语义独立段 | 30 |
 | [RFT4](../RFT4-chapter-cross-link.md) | chapter-cross-link | 章节页间交叉引用补充 | 30 |
-| [RFT5](../RFT5-type-system-reclassify.md) | type-system-reclassify | 类型体系扩展后历史词条批量迁移（concept→theory/system/method 等） | 50 |
+| [RFT5](../ONT4-type-system-reclassify.md) | type-system-reclassify | 类型体系扩展后历史词条批量迁移（concept→theory/system/method 等） | 50 |
 | ~~RFT6~~ | concept-taxonomy-decompose | 已迁移至 EVV4 | — |
 | [RFT7](../RFT7-year-page-dedup.md) | year-page-dedup | 年份页（NNN年）去重与合并 | 30 |
 | [RFT9](../RFT9-narrative-restructure.md) | narrative-restructure | 段落/叙事逻辑深度重组（节内容不变，逻辑线重排） | 50 |

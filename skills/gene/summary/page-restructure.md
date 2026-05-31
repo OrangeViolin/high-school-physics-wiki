@@ -15,7 +15,7 @@
 | [RFT2](../RFT2-restructure-sections.md) | 章节重组 | 只重排 H2 节序，不增删内容 | H-P2 |
 | [RFT3](../RFT3-segment-paragraphs.md) | 长段落切分 | >300 字段落按语义边界拆分 | — |
 | [RFT4](../RFT4-chapter-cross-link.md) | 章节互见法 | 追加跨章节叙事关联链接（4-5 条） | — |
-| [RFT5](../RFT5-type-system-reclassify.md) | 类型批量迁移 | 旧 type → 细分新 type，更新 frontmatter | — |
+| [RFT5](../ONT4-type-system-reclassify.md) | 类型批量迁移 | 旧 type → 细分新 type，更新 frontmatter | — |
 | RFT6 | 已废弃 | 功能迁移至 EVV4 | — |
 | [RFT7](../RFT7-year-page-dedup.md) | 年份页去重 | year 页 born/died/event 三块去重合并 | — |
 | [RFT9](../RFT9-narrative-restructure.md) | 叙事深度重组 | 段落内部逻辑流重构（RFT2 的深化版） | H-P1 |

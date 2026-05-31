@@ -809,7 +809,7 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 | [RFT2-restructure-sections](RFT2-restructure-sections.md) | 40 | 3 | 章节重组（重排 H2 节序） | general | [honglou] |
 | [RFT3-segment-paragraphs](RFT3-segment-paragraphs.md) | 200 | 3 | 章节长段落语义切分（不增删字符） | general | [shiji-kb] |
 | [RFT4-chapter-cross-link](RFT4-chapter-cross-link.md) | 30 | 2 | 章节互见法增强（追加跨章叙事关联节） | general | [shiji-kb] |
-| [RFT5-type-system-reclassify](RFT5-type-system-reclassify.md) | 50 | 4 | 类型体系扩展与批量迁移（concept→theory/system/method 等） | general | [shiji-kb] |
+| [ONT4-type-system-reclassify](ONT4-type-system-reclassify.md) | 50 | 4 | 类型体系扩展与批量迁移（concept→theory/system/method 等） | general | [shiji-kb] |
 | ~~RFT6-concept-taxonomy-decompose~~ | — | 已迁移至 EVV4 | — | — |
 | [RFT7-year-page-dedup](RFT7-year-page-dedup.md) | 30 | 2 | 年份页三层冗余清理（born/event/reference 重叠去重→聚合视图） | general | [shiji-kb] |
 | [RFT9-narrative-restructure](RFT9-narrative-restructure.md) | 50 | 1 | 段落/叙事逻辑深度重组（去除重复叙事、修正段落顺序） | general | [shiji-kb] |

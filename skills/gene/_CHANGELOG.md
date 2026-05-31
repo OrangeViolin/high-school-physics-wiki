@@ -157,7 +157,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - HKP50-cross-project-skill-port.md（shiji-kb） → 后改名为 [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md)
 - HKP51-inline-disambig-note.md（shiji-kb）  → 后改名为 [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md)
 - HKP52-domain-field-backfill.md（shiji-kb） → 后改名为 [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md)
-- HKP53-type-system-reclassify.md（shiji-kb） → 后改名为 [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)
+- HKP53-type-system-reclassify.md（shiji-kb） → 后改名为 [ONT4-type-system-reclassify.md](ONT4-type-system-reclassify.md)
 - HKP54-office-table-name-audit.md（shiji-kb） → 后改名为 [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md)
 - HKP55-concept-taxonomy-decompose.md（ai-history） → 后改名为 [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)
 - HKP56-knowledge-k-metric.md（ai-history）    → 后改名为 [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md)
@@ -289,7 +289,7 @@ W2 重构，引入批量执行模式，每轮目标从单页扩展为 batch_n �
 - [RFT2-restructure-sections.md](RFT2-restructure-sections.md)（honglou）           （原 HKP21）
 - [RFT3-segment-paragraphs.md](RFT3-segment-paragraphs.md)（shiji-kb）             （原 HKP29）
 - [RFT4-chapter-cross-link.md](RFT4-chapter-cross-link.md)（shiji-kb）             （原 HKP30）
-- [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md)（shiji-kb）         （原 HKP53）
+- [ONT4-type-system-reclassify.md](ONT4-type-system-reclassify.md)（shiji-kb）         （原 HKP53）
 - [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md)（ai-history）     （原 HKP55）
 - [RFT7-year-page-dedup.md](RFT7-year-page-dedup.md)（ai-history）                （原 HKP57）
 - ~~RFT8-group-by-query-refactor.md~~（→ 2026-05-25 改为 [QRY1-group-by-query-refactor](QRY1-group-by-query-refactor.md)）（ai-history）        （原 HKP58）
@@ -569,7 +569,7 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 | 2026-05-14 | HKP50-cross-project-skill-port.md | [LNK16-cross-project-skill-port.md](LNK16-cross-project-skill-port.md) | LNK 前缀独立 |
 | 2026-05-14 | HKP51-inline-disambig-note.md | [LNK17-inline-disambig-note.md](LNK17-inline-disambig-note.md) | LNK 前缀独立 |
 | 2026-05-14 | HKP52-domain-field-backfill.md | [FLD7-domain-field-backfill.md](FLD7-domain-field-backfill.md) | FLD 前缀独立 |
-| 2026-05-14 | HKP53-type-system-reclassify.md | [RFT5-type-system-reclassify.md](RFT5-type-system-reclassify.md) | RFT 前缀独立 |
+| 2026-05-14 | HKP53-type-system-reclassify.md | [ONT4-type-system-reclassify.md](ONT4-type-system-reclassify.md) | RFT 前缀独立 |
 | 2026-05-14 | HKP54-office-table-name-audit.md | [FLD8-office-table-name-audit.md](FLD8-office-table-name-audit.md) | FLD 前缀独立 |
 | 2026-05-14 | HKP55-concept-taxonomy-decompose.md | [RFT6-concept-taxonomy-decompose.md](RFT6-concept-taxonomy-decompose.md) | RFT 前缀独立 |
 | 2026-05-14 | HKP56-knowledge-k-metric.md | [MEA4-knowledge-k-metric.md](MEA4-knowledge-k-metric.md) | MEA 前缀独立 |

@@ -1,6 +1,6 @@
 ---
-id: RFT5-type-system-reclassify
-group: RFT
+id: ONT4-type-system-reclassify
+group: ONT
 wu: 50
 diff_limit: 每轮≤5个新类型定义，≤50页迁移
 sources: [shiji-kb]
@@ -10,7 +10,7 @@ origin: tongjian wiki reclassify_concepts.py将concept类型词条重分类为th
 tags: [evolve, fix, entity, batch, edit]
 born: 2026-05-12---
 
-# RFT5 type-system-reclassify — 类型体系扩展与批量迁移
+# ONT4 type-system-reclassify — 类型体系扩展与批量迁移
 
 **定义**：在 wiki 类型体系扩展（新增 `theory`、`system`、`method` 等细分类型）后，将历史词条从旧类型（如 `concept`）批量迁移到正确的新类型，并同步更新 frontmatter。
 
