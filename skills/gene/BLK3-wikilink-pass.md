@@ -14,7 +14,7 @@ born: 2026-05-10
 
 **定义**：扫描最近修改的页面，自动将正文中出现的实体名补充为 `[[wikilink]]`。
 
-## 与 E2 的区别
+## 与 BLK2 的区别
 
 BLK2 是对语料/章节原文的全量链接化；BLK3 是对 wiki 页面的**增量**链接化，每次只处理近期修改的页面，成本低。
 
@@ -43,6 +43,7 @@ python3 wiki/scripts/butler/bulk_wikilink.py --dry-run
 - 跳过 `## 参见` / `## 相关词条` 之后的内容
 - 不自链接（同页 label 不链自身）
 - 不匹配 len < 2 的词
+- 从 `local/deny_list.txt` 加载黑名单（常见中文词，防止自动链接产生大量误链）
 
 ## ⚠️ 作用范围：仅限 pages/*.md
 
@@ -52,7 +53,7 @@ wikify 标注**只允许**发生在 `docs/wiki/pages/（含分桶子目录）/*.
 - `wiki/data/sentence_index/` — 书本原始语料
 - `wiki/data/` 下其他数据文件
 - `skills/` 技能文档
-- `site/wiki/history/` 历史记录
+- `docs/wiki/history/` 历史记录
 - BibTeX、引用块、frontmatter 字段值
 - 任何非 `docs/wiki/pages/` 路径下的文件
 

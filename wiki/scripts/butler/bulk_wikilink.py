@@ -3,10 +3,12 @@
 bulk_wikilink.py — 为所有非章节页面自动添加 [[wikilink]]。
 
 数据依赖:
-  reads: docs/wiki/pages/*.md — 所有非章节页面
+  reads: docs/wiki/pages/*.md（含分桶子目录）— 所有非章节页面
   reads: docs/wiki/pages.json — 词条标签/别名注册表
-  writes: docs/wiki/pages/*.md — 直接修改页面（通过 edit_page.py）
-  depends: wiki/scripts/edit_page.py — 写入接口
+  writes: docs/wiki/pages/*.md（原地修改，绕过 edit_page.py 直写）
+  known-issue: 直写 path.write_text() 不触发 record_revision，
+               须在脚本运行后手动补录（见 BLK3 写入铁律）。
+               长期方向：替换为调用 edit_page.py。
 
 对每个实体页面，扫描正文，将已知词条标签/别名（来自 pages.json）
 包裹为 [[wikilinks]]。
@@ -18,6 +20,11 @@ bulk_wikilink.py — 为所有非章节页面自动添加 [[wikilink]]。
   - 不链接单字符词条（len < 2）
   - 跳过 "## 参见" / "## 相关词条" 之后的内容
 
+分桶约束：
+  - 从 pages.json 的 pages 键取 slug 列表，通过 page_utils.find_page_file()
+    查找实际路径（兼容平铺和分桶两种结构），而非拼接 PAGES / f"{slug}.md"。
+  - 写入时原地修改 find_page_file() 返回的路径。
+
 用法：
     python3 wiki/scripts/butler/bulk_wikilink.py [--dry-run] [--limit N]
 """
@@ -25,7 +32,7 @@ bulk_wikilink.py — 为所有非章节页面自动添加 [[wikilink]]。
 import json, os, re, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages, get_registry
+from page_utils import get_wiki_root, get_pages, get_registry, find_page_file
 
 _MEMEX = Path(__file__).resolve().parents[3]
 WIKI_ROOT = get_wiki_root()
@@ -50,18 +57,14 @@ for slug, meta in all_pages.items():
             term_to_slug[alias] = slug
 
 # ── 2b. 常见中文词黑名单（不自动链接）───────────────────────────────
-DENY_LIST: frozenset[str] = frozenset({
-    "框架", "复杂", "原理", "随机", "包含",
-    "概率", "搜索", "知识", "算法", "学习",
-    "系统", "方法", "模型", "数据", "结构",
-    "信息", "概念", "问题", "应用", "分析",
-    "过程", "基础", "理论", "计算", "机器",
-    "形式", "证明", "推理", "表示", "程序",
-    "目标", "状态", "规划", "策略", "时间",
-    "空间", "函数", "定义", "集合", "文献",
-})
-for deny in DENY_LIST:
-    term_to_slug.pop(deny, None)
+# 从 local/deny_list.txt 读取，每行一词。各 wiki 维护各自的
+# local/deny_list.txt；文件不存在时静默跳过（不限制任何词条）。
+_deny_path = WIKI_ROOT / "local" / "deny_list.txt"
+if _deny_path.exists():
+    for line in _deny_path.read_text(encoding="utf-8").splitlines():
+        deny = line.strip()
+        if deny and not deny.startswith("#"):
+            term_to_slug.pop(deny, None)
 
 terms = sorted(term_to_slug.keys(), key=len, reverse=True)
 
@@ -170,8 +173,8 @@ def main() -> None:
     t0 = time.time()
 
     for slug in slugs:
-        path = PAGES / f"{slug}.md"
-        if not path.exists():
+        path = find_page_file(slug, PAGES)
+        if not path:
             continue
 
         original    = path.read_text(encoding="utf-8")
