@@ -55,6 +55,20 @@ corpus/raw/
 - [ ] pandoc（可选，epub 转换用）
 - [ ] Node.js（可选，引擎本地预览用）
 
+### 0-D 安装 Python 依赖
+
+将 memex 的通用依赖模板复制为本项目 `requirements.txt`，并按需安装：
+
+```bash
+cp "$MEMEX_ROOT/requirement.template.txt" requirements.txt
+# 编辑 requirements.txt，取消注释本 wiki 需要的依赖
+# 然后安装：
+pip install -r requirements.txt
+```
+
+- [ ] `requirements.txt` 已建立（从 `$MEMEX_ROOT/requirement.template.txt` 复制）
+- [ ] 必装依赖已安装（如 CJK wiki 需 `pypinyin`）
+
 ---
 
 ## Step 1 — 接入 Boot 流程

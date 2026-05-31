@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+import warnings
 from pathlib import Path
 
 LEADING_PUNCT_RE = re.compile(r"^[《》（）\"''。，、？！；：·—…‥‧\s]+")
@@ -27,6 +28,11 @@ try:
     HAS_PYPINYIN = True
 except ImportError:
     HAS_PYPINYIN = False
+    warnings.warn(
+        "pypinyin 未安装，CJK slug 将使用 UTF-8 hex fallback 分桶。"
+        "建议: pip install pypinyin",
+        RuntimeWarning, stacklevel=2
+    )
 
 
 def page_bucket(name: str) -> str:

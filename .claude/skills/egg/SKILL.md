@@ -22,8 +22,12 @@ description: 孵化新 Wiki：建立 git repo、准备语料，引导进入 boot
 1. **确认 `$MEMEX_ROOT`** 可用，共享 skills 已安装
 2. **询问用户** Wiki 的基本信息（名称、语言、语料来源），填入 EGG.md 的 `{{占位符}}`
 3. 从 `$MEMEX_ROOT/EGG.spec.md` 复制为 `EGG.md`
-4. 创建 `BIRTH.md`（空壳，标注 `> 状态：未开始`）
-5. 告知用户：`已创建 EGG.md，继续 /egg 进入下一步`
+4. 复制依赖模板为 `requirements.txt`：
+   ```bash
+   cp "$MEMEX_ROOT/requirement.template.txt" requirements.txt
+   ```
+5. 创建 `BIRTH.md`（空壳，标注 `> 状态：未开始`）
+6. 告知用户：`已创建 EGG.md 和 requirements.txt，继续 /egg 进入下一步`
 
 ### 1. 前置检查
 
