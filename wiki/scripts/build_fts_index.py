@@ -115,14 +115,14 @@ def parse_paragraphs(content: str, join_with: str = " ",
                      pn_pattern: str | None = None) -> list[tuple[str, str]]:
     """提取 [PN] 标记的段落，返回 [(pn, text), ...]。
 
-    pn_pattern: PN 匹配正则字符串（含一个捕获组捕获完整 PN）。
+    pn_pattern: PN 匹配正则字符串（不含捕获组；调用方会将此值包裹在捕获组中）。
                 默认 `[A-Za-z0-9]+-\\d{3,4}` 兼容多种格式。
     """
     rest = strip_frontmatter(content)
 
     if pn_pattern is None:
         pn_pattern = r'[A-Za-z0-9]+-\d{3,4}'
-    pn_re = re.compile(r'^\[' + pn_pattern + r'\]\s*(.*)')
+    pn_re = re.compile(r'^\[(' + pn_pattern + r')\]\s*(.*)')
 
     paragraphs: list[tuple[str, str]] = []
     current_pn: str | None = None
