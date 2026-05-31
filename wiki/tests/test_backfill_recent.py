@@ -28,6 +28,84 @@ class TestV2HistoryCore(unittest.TestCase):
 
     def test_base62_id_format(self):
         """base62 id 长度为 6，仅含 base62 字符。"""
+
+    # ── _apply_delta ──────────────────────────────────────────────────────────
+
+    def test_apply_delta_empty(self):
+        """空 delta → 原样返回。"""
+        ln = ["a", "b", "c"]
+        self.assertEqual(_apply_delta(ln, []), ["a", "b", "c"])
+        # 不修改原件
+        self.assertEqual(ln, ["a", "b", "c"])
+
+    def test_apply_delta_single_del(self):
+        """单条删除。"""
+        self.assertEqual(_apply_delta(["a", "b", "c"], [["del", 0]]), ["b", "c"])
+        self.assertEqual(_apply_delta(["a", "b", "c"], [["del", 1]]), ["a", "c"])
+        self.assertEqual(_apply_delta(["a", "b", "c"], [["del", 2]]), ["a", "b"])
+
+    def test_apply_delta_single_ins(self):
+        """单条插入。"""
+        self.assertEqual(_apply_delta(["b", "c"], [["ins", 0, "a"]]), ["a", "b", "c"])
+        self.assertEqual(_apply_delta(["a", "c"], [["ins", 1, "b"]]), ["a", "b", "c"])
+        self.assertEqual(_apply_delta(["a", "b"], [["ins", 2, "c"]]), ["a", "b", "c"])
+
+    def test_apply_delta_multi_del_desc(self):
+        """多条删除：按降序排序，高位 delete 不影响低位索引。
+        RFC-liangjing-0026 修复：旧算法遍历 dl 顺序时，先删低位索引会改变后面高位的位置。"""
+        ln = ["a", "b", "c", "d", "e"]
+        # del 索引 1 ("b") 和 3 ("d")，顺序无关应当正确
+        self.assertEqual(_apply_delta(ln, [["del", 1], ["del", 3]]), ["a", "c", "e"])
+        # 反向顺序
+        self.assertEqual(_apply_delta(ln, [["del", 3], ["del", 1]]), ["a", "c", "e"])
+
+    def test_apply_delta_multi_ins_asc(self):
+        """多条插入：按降序排序，高索引先插不影响低索引位置。
+        插入位置指向原数组，ins 2 在原数组末尾，ins 0 在开头。"""
+        ln = ["b", "d"]
+        self.assertEqual(_apply_delta(ln, [["ins", 0, "a"], ["ins", 2, "c"]]), ["a", "b", "d", "c"])
+        self.assertEqual(_apply_delta(ln, [["ins", 2, "c"], ["ins", 0, "a"]]), ["a", "b", "d", "c"])
+
+    def test_apply_delta_mixed(self):
+        """混合 del + ins。"""
+        result = _apply_delta(["a", "b", "c", "d"], [["del", 1], ["del", 2], ["ins", 1, "x"]])
+        self.assertEqual(result, ["a", "x", "d"])
+        # 不同语义：del 2,3 删除原索引 2("c")和3("d")，ins 1 在 1 插"x"
+        result2 = _apply_delta(["a", "b", "c", "d"], [["ins", 1, "x"], ["del", 2], ["del", 3]])
+        self.assertEqual(result2, ["a", "x", "b"])
+
+    def test_apply_delta_del_beyond_len(self):
+        """del 索引 ≥ len(result) 时跳过不崩。"""
+        ln = ["a"]
+        self.assertEqual(_apply_delta(ln, [["del", 5]]), ["a"])
+
+    def test_apply_delta_roundtrip_delete(self):
+        """_compute_delta → _apply_delta roundtrip：删行。"""
+        parent = ["a", "b", "c", "d", "e"]
+        current = ["a", "c", "e"]
+        dl = _compute_delta(parent, current)
+        self.assertEqual(_apply_delta(parent, dl), current)
+
+    def test_apply_delta_roundtrip_insert(self):
+        """_compute_delta → _apply_delta roundtrip：增行。"""
+        parent = ["a", "c"]
+        current = ["a", "b", "c", "d"]
+        dl = _compute_delta(parent, current)
+        self.assertEqual(_apply_delta(parent, dl), current)
+
+    def test_apply_delta_roundtrip_replace(self):
+        """_compute_delta → _apply_delta roundtrip：替换。"""
+        parent = ["a", "old", "b"]
+        current = ["a", "new", "b"]
+        dl = _compute_delta(parent, current)
+        self.assertEqual(_apply_delta(parent, dl), current)
+
+    def test_apply_delta_roundtrip_complex(self):
+        """_compute_delta → _apply_delta roundtrip：混合操作。"""
+        parent = ["章一", "正文aa", "正文bb", "章二", "正文cc", "章三"]
+        current = ["章一", "正文aa", "正文bb_new", "正文cc", "章三", "附录"]
+        dl = _compute_delta(parent, current)
+        self.assertEqual(_apply_delta(parent, dl), current)
         sha = hashlib.sha256(b"some content").hexdigest()
         rid = _base62_id(sha)
         self.assertEqual(len(rid), 6)
