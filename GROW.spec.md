@@ -66,7 +66,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| `grow_phase` | 字符串，当前子阶段（`"2.1"` / `"2.2"` / `"3"`）；与 `butler.json.grow_phase`（整数）含义不同，不互相赋值 |
+| `grow_phase` | 字符串，当前子阶段（`"2.1"` / `"2.2"` / `"3"` / `"5"` / `"6-0"` … `"6-Z"` / `"mature"`）；Phase 5 起但状态与 `butler.json.grow_phase` 同步：在 Phase 5/6/10 的 state 写入中更新 `butler.json.grow_phase`，在 Phase 7/8/9 中但状态保持 `"mature"` |
 | `current_type` | 正在扩张的类型；仅 2.N-Z 处理期间为 `null` |
 | `counters.discover_streak_low` | 连续 discover 低产轮次数，达 `type_close_streak` 时触发类型关闭 |
 | `counters.rounds_since_last_evv5` | 距上次 EVV5 轮数；**类型切换时重置为 0** |
@@ -153,7 +153,7 @@
 
 - [ ] **计算关键比率**：
   - stub 比率 = stub数 / N_entries × 100%（目标 Phase 2 结束时 < 20%）
-  - featured 及以上比率 = (featured + premium) / N_entries × 100%（目标 Phase 3 结束时 > 50%）
+  - featured 及以上比率 = (featured + premium) / N_entries × 100%（不做硬性目标，取搜索热度前 10% 设为 featured）
 
 - [ ] **类型覆盖完整性**：
   对照 `local/template/` 下的模板文件，确认每种主要类型当前有多少词条：
@@ -279,9 +279,9 @@
 | Pilot（Phase 9）未完成，BIRTH Phase 9 正在进行中 | ⛔ 返回 BIRTH，完成 Phase 9 后重新做 Phase 0 |
 | Pilot（Phase 9）已完成，存在阻塞扩张的遗留问题 | ⛔ 先修复遗留问题，修复完成后重新做 Phase 0 |
 | Pilot 已完成，stub% = 0，N_entries < 80 | 🌱 **GROW Phase 2**（广度扩张）— 候选充足时直接开始 |
-| Pilot 已完成，stub% 0–20%，featured% < 20% | 🌱 **GROW Phase 2**（广度扩张）— 继续铺广度 |
-| Pilot 已完成，stub% < 5%，featured% < 50% | 📈 **GROW Phase 3**（深度提升）— 广度基本到位 |
-| Pilot 已完成，stub% < 5%，featured% > 50% | 💡 **GROW Phase 4**（洞察层）— 质量基线已高 |
+| Pilot 已完成，stub% 0–20% | 🌱 **GROW Phase 2**（广度扩张）— 继续铺广度 |
+| Pilot 已完成，stub% < 5% | 📈 **GROW Phase 3**（深度提升）— 广度基本到位 |
+| Pilot 已完成，stub% < 5% 且词条数 > 300 | 💡 **GROW Phase 4**（洞察层）— 基线已高 |
 
 - [ ] 根据规则确认阶段：当前应从 **GROW Phase {{X}}** 开始
 - [ ] 记录定位理由（用于 grow_baseline.md）
@@ -1031,8 +1031,10 @@ git diff --name-only HEAD -- ':(glob)docs/wiki/pages/**/*.md' | while read f; do
 done
 
 # 2. 扫描断链（断链 = gap 候选，直接入队）
-python3 "$MEMEX_ROOT/wiki/scripts/scan_broken_links.py" \
-  --pages-dir docs/wiki/pages >> logs/butler/queue.md
+# 使用 SCN7-wanted-pages-scan 或 SCN28-wanted-discover 替代
+python3 "$MEMEX_ROOT/wiki/scripts/butler/scan_wanted_pages.py" \
+  --pages-dir docs/wiki/pages >> logs/butler/queue.md 2>/dev/null \
+  || echo "无 scan_wanted_pages.py，改用 SCN28 基因手动扫描"
 
 # 3. 重建 backlinks
 python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats
@@ -2431,7 +2433,7 @@ butler_round_end: R{{N_end}}
 
 | 条件 | 下一步 |
 |------|--------|
-| stub% < 5% 且 featured% > 50% | **进入 Phase 4**（洞察层）|
+| stub% < 5% | **进入 Phase 4**（洞察层）|
 | 候选枯竭但质量未达标 | **Phase 3.2：集中提质**（6:4 → 2:8，以 enrich 为主）|
 | 上限触发但候选未枯竭 | **Phase 3.2：继续扩张**（维持 6:4，更换语料源后继续）|
 ```
@@ -3051,8 +3053,8 @@ s['thresholds']['rolling_qry2_max']    = 2   # List 页面上限
 s['thresholds']['rolling_rft_max']     = 2   # 新：逻辑重组上限
 s['thresholds']['rolling_window_size'] = 10
 
-# 精品冲刺目标（5.Y 节使用）
-s['phase5_featured_target'] = 15    # 目标达到 featured/premium 的页面数（10-20 可调）
+# 精品冲刺目标（5.Y 节使用）——不做硬性配额，按搜索热度前 10% 选页
+s['phase5_featured_target'] = None  # 不做硬性配额，搜索热度前 10% 设为 featured
 
 # 清理 Phase 2/3 遗留字段（Phase 5 滚动轮次制不再使用类型队列）
 s.pop('current_type', None)
@@ -3074,7 +3076,7 @@ Phase 5 运行参数
   │ Enrich 变体: RCH1/RCH2/RCH3/RCH4/QUO3/RCH9（按缺口选）    │
   │ RFT: 最长/最乱页面逻辑重组（RFT2 章节重排 / RFT9 叙事重组） │
   │ QRY2: QRY2 query 聚合页（::: query 为主体，动态渲染）      │
-  │ 精品冲刺: 10–20 页达 featured/premium（5.Y 节）            │
+  │ 精品冲刺: 搜索热度前 10% 设为 featured（5.Y 节）            │
   │ EVV5 间隔: 15 轮  │  W5 反思: 每 29 轮                     │
   │ 退出: 页面总数达 3000 或全局候选枯竭（3 轮 < 5 条）          │
   └────────────────────────────────────────────────────────────┘
@@ -3107,15 +3109,15 @@ print(f'window: NEW1={s["counters"]["new1_count_window"]}  '
       f'ENRICH≤{s["thresholds"]["rolling_enrich_max"]}, '
       f'RFT≤{s["thresholds"]["rolling_rft_max"]}, '
       f'QRY2≤{s["thresholds"]["rolling_qry2_max"]})')
-# 精品冲刺进度
+# 精品冲刺进度（搜索热度统计）
 d = json.load(open('docs/wiki/pages.json'))
 entries = {k: v for k, v in d['pages'].items()
            if v.get('type') not in ('chapter', 'overview', 'list')}
 featured_n = sum(1 for v in entries.values()
                  if v.get('quality') in ('featured', 'premium'))
-target = s.get('phase5_featured_target', 15)
 total = len(entries)
-print(f'精品: {featured_n}/{target} 目标  │  页面总数: {total}/3000')
+top10 = total // 10
+print(f'精品: {featured_n} 页  │  搜索热度前 {top10} 页可设为 featured  │  页面总数: {total}')
 ```
 
 **第二步：GROW.md 同步检查**
@@ -3268,7 +3270,7 @@ for slug, n in candidates[:10]:
 | 章节重排即可解决 | 需要段落级语义合并和重排 |
 
 每轮 RFT 处理 5 页，逐页串行，每页完成后 `sleep 1`。
-RFT 后置检查：运行 `check_size_loss.py` 确认无内容损失（QLT6-size-loss-detection）。
+RFT 后置检查：运行 `wiki/scripts/butler/check_size_loss.py` 确认无内容损失（QLT6-size-loss-detection）。
 
 ---
 
@@ -3478,38 +3480,34 @@ if discover_streak >= 3:
 
 ### 5.Y 精品冲刺（进入 5-Z 前必做）
 
-> **目标**：10–20 个词条达到 featured 或 premium 质量档，作为 wiki 的旗舰展示页面，
-> 并通过 APP5 将其列入首页精选。
+> **目标**：取全库搜索热度前 10% 的词条设为 featured（含 premium），作为 wiki 的旗舰展示页面，
+> 并通过 APP5 将其列入首页精选。**不做固定数量或比例目标**——10% 是搜索热度的自然分界。
 
 #### 5.Y-1 候选选取
+
+按搜索热度排序全库词条（以反链数作为搜索热度的代理指标），取前 10%：
 
 ```python
 import json, pathlib
 d = json.load(open('docs/wiki/pages.json'))
 entries = {k: v for k, v in d['pages'].items()
            if v.get('type') not in ('chapter', 'overview', 'list')}
+total = len(entries)
+top10_count = total // 10
 
-# 1. 已达 featured/premium：无需操作
-already = [(k, v) for k, v in entries.items()
-           if v.get('quality') in ('featured', 'premium')]
-
-# 2. 候选：standard 质量，按被引用次数排序
+# 搜索热度排序（以反链数为代理指标）
 backlinks = json.load(open('docs/wiki/backlinks.json')) if pathlib.Path('docs/wiki/backlinks.json').exists() else {}
-standard_pages = [(k, len(backlinks.get(k, [])))
-                  for k, v in entries.items() if v.get('quality') == 'standard']
-standard_pages.sort(key=lambda x: -x[1])
+all_sorted = sorted(entries.items(), key=lambda kv: -len(backlinks.get(kv[0], [])))
+top10_candidates = [slug for slug, _ in all_sorted[:top10_count]]
 
-print(f'已达精品: {len(already)} 页')
-print(f'standard 候选（按被引用排序）:')
-for slug, n_links in standard_pages[:20]:
-    print(f'  {slug}: 被引用 {n_links} 次')
+print(f'全库词条: {total} 页, 前 10% = {top10_count} 页')
+print(f'其中已有 featured/premium: {sum(1 for slug in top10_candidates if entries[slug].get("quality") in ("featured","premium"))} 页')
+print(f'需提升至 featured: {sum(1 for slug in top10_candidates if entries[slug].get("quality") not in ("featured","premium"))} 页')
 ```
-
-从 standard 候选中取 top（`phase5_featured_target - len(already)`）个，填满目标缺口。
 
 #### 5.Y-2 精品提升流程
 
-对每个候选页面：
+对前 10% 中尚未达 featured 的页面逐页处理：
 
 ```
 1. compute_quality.py --dry-run <slug>    # 诊断与 featured 的具体缺口
@@ -3524,14 +3522,14 @@ for slug, n_links in standard_pages[:20]:
 
 #### 5.Y-3 首页精选更新
 
-当 featured/premium 页面数达到目标后，运行 `APP5-homepage-featured-curation`：
+处理完前 10% 后，运行 `APP5-homepage-featured-curation`：
 - 维护首页 `CORE_FEATURED` 列表（或 `featured: true` frontmatter）
 - 确保类型多样性（每种主要 type 至少 1 页精品）
 - 精品页数量上限按 wiki 首页机制确认
 
 #### 5.Y-4 完成条件
 
-- [ ] featured + premium 页面总数 ≥ `phase5_featured_target`
+- [ ] 前 10% 词条均已设为 featured（或已具备 featured 质量）
 - [ ] APP5 已运行，首页精选列表已更新
 - [ ] 每个精品页的 `compute_quality.py` 验证通过
 - [ ] 精品冲刺日志 `logs/grow/phase5/featured-sprint.md` 存在
@@ -3656,7 +3654,7 @@ print('Phase 5 state 固化完成')
 - [ ] `logs/grow/phase5/coverage-audit.md` 存在
 - [ ] `logs/grow/phase5/quality-audit.md` 存在
 - [ ] `logs/grow/phase5/insight-audit.md` 存在
-- [ ] `logs/grow/phase5/featured-sprint.md` 存在，精品页数 ≥ `phase5_featured_target`
+- [ ] `logs/grow/phase5/featured-sprint.md` 存在，前 10% 词条已设为 featured
 - [ ] `local/memory/grow_phase5_summary.md` 存在，三维结论明确
 - [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `6`（或 `mature`）
 - [ ] `SCN26` 发现的高价值洞察候选已写入 `logs/butler/queue.md`
@@ -4033,7 +4031,7 @@ action:  对文件 {target}，按 BLK3 规程扫描正文，将已有页面的�
 
 全部页面处理完毕后：
 
-1. 运行 `wiki/scripts/build_pages_index.py` 重建注册表
+1. 运行 `wiki/scripts/build_registry.py docs/wiki/pages` 重建注册表
 2. 补录 revision 记录（`record_revision.py`），确保 recent/history 界面显示本次变更
 3. 统计本次新增 wikilink 总数，写入 `logs/grow/phase6/wikify-summary.md`
 
@@ -4104,3 +4102,2192 @@ print('Phase 6 state 固化完成，wiki 进入 maintenance 模式')
 - [ ] `logs/grow/phase6/wikify-summary.md` 存在，全站 wikilink 注入完成（6-H 产出）
 - [ ] `local/memory/grow_phase6_summary.md` 存在，结论明确
 - [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `mature`，`mode` 为 `maintenance`
+
+---
+
+## Phase 7 — 残差发现与终局收尾（Residual Discovery）
+
+> **定位**：Phase 6 完成后 wiki 已进入 maintenance 模式，所有机械/自动化发现方法（SCN7、SCN28、SCN12、SCN23 等）已穷尽。但字符串匹配和统计方法有系统性盲区——单字名、别名消歧、官职称谓、跨段指代、无名事件。
+>
+> Phase 7 是对全库 chapter 页面执行一次 SCN29 语义发现（逐 PN 阅读），靠历史常识判断捕捉一切漏网实体。这是建站流程的**最后一道语义网**。
+>
+> **Phase 7/8/9 的 "post-mature" 定位**：这三个 Phase 在 Phase 6 的 "mature" 声明之后执行，每个 Phase 的 state 写入均将 `grow_phase` 保持为 `"mature"`（不改变 wiki 的 maintenance 状态）。且同步更新 butler.json 以保持标识一致。Phase 10 是 GROW 的最终封关。
+>
+> **可选性**：本 Phase 为可选。仅当 wiki 团队判断机械发现已边际衰减且仍有明显遗漏时启动。无 PN 编号语料的 wiki 跳过。
+>
+> **并行度**：利用 Workflow 按 chapter 分片并行，每 chapter 分配一个独立 agent 执行 SCN29 全量 PN 反思。实测效力大幅高于串行处理（避免单 agent 疲劳累积）。
+
+---
+
+### 7-0 前置条件
+
+启动本 Phase 前确认：
+
+- [ ] Phase 6 已完全退出（`butler.json` 中 `grow_phase = mature`，`mode = maintenance`）
+- [ ] `docs/wiki/pages.json` 存在且包含目前所有页面
+- [ ] `pn-source.json` 存在（含全量 chapter PN 编号索引）
+- [ ] chapter 页面列表完整：
+  ```bash
+  find docs/wiki/pages -name "*.md" -path "*/chapter-*" | sort | wc -l
+  ```
+- [ ] SCN29 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" SCN29
+  ```
+- [ ] 候选队列 queue.md 当前为空或已无待建候选（Phase 7 使用独立通道）
+
+若以上任一不满足，不得进入 Phase 7。
+
+---
+
+### 7-1 目标 chapter 确认
+
+列出所有待扫描的 chapter 页面（Phase 7 只扫描 type=chapter 的页面，不扫描词条页面）：
+
+```bash
+find docs/wiki/pages -name "*.md" -name "chapter-*" | sort > /tmp/phase7-chapters.txt
+echo "待扫描 chapter 数：$(wc -l < /tmp/phase7-chapters.txt)"
+```
+
+将 chapter 列表写入 `logs/grow/phase7/chapter-list.md`：
+
+```markdown
+# Phase 7 SCN29 扫描目标
+
+| # | chapter slug | 文件名 | 已有词条数 | 上次 SCN29 日期 |
+|---|-------------|--------|-----------|----------------|
+| 1 | chapter-xxx | ... | N | — |
+```
+
+> **已有词条数**：以当前 `pages.json` 中 `chapter: xxx` 标签的页面计数。
+> **上次 SCN29 日期**：查 `logs/gene-express/` 下是否有此 chapter 的历史 SCN29 日志。首次全量扫描填 `—`。
+
+---
+
+### 7-2 Workflow 并行 SCN29 反思
+
+**核心执行单元**：用 Workflow 工具为每个 chapter 分配独立 agent，每个 agent 对一个 chapter 页面完整执行 SCN29 Phase 1–5 规程。
+
+#### 7-2-A Workflow 设计
+
+```javascript
+// 伪代码——实际在 Claude Code 中调用 Workflow 工具
+// parallel 模式：每 chapter 一个 agent，无相互依赖
+const chapters = readChapterList('/tmp/phase7-chapters.txt')
+const results = await parallel(chapters.map(ch => () =>
+  agent(`对 chapter「${ch.slug}」执行 SCN29 全量 PN 颗粒度反思发现。
+
+## 工作规范
+- 严格按 PN（段落编号）逐个处理，禁止跨 PN 合并
+- 用历史常识/领域知识判断哪些实体值得建链
+- 覆盖：人物/官职/事件/战役/地点/概念/国家/典籍/太岁纪年术语
+- 每 PN 处理后至少停顿 5 秒
+- **不读 pages.json**，不预处理去除 wikilink
+- 输入保留 [[wikilink]] 标注原样
+
+## 输出格式
+每个 chapter 写入 logs/gene-express/YYYY-MM-DD-R<N>-SCN29-${ch.slug}.md：
+
+### 原文
+（保留 wikilink 标注的原文）
+
+### 应链未链
+- 实体名（备注）
+
+### 缺页面建议
+- 实体名（类型，理由）
+
+### 备注
+消歧判断依据
+
+同时输出汇总表：
+
+| 实体 | 类型 | 理由 | 出现PN |
+|------|------|------|--------|
+
+Mislink 记录：
+
+| PN | 原文 | 当前链接 | 应为 | 严重度 |
+|----|------|---------|------|--------|
+`, {label: `SCN29:${ch.slug}`, phase: 'SCN29 反思', schema: CHAPTER_SCHEMA}))
+))
+```
+
+**关键参数**：
+- 每 chapter 一个独立 agent，互不等待（parallel 模式）
+- 每 agent 输出到独立日志文件 `logs/gene-express/YYYY-MM-DD-R<N>-SCN29-{chapter-slug}.md`
+- agent 需返回结构化摘要（发现的实体数、缺页面数、mislink 数）
+
+#### 7-2-B 执行步骤
+
+1. 读取 `/tmp/phase7-chapters.txt` 中的 chapter slug 列表
+2. 用 Workflow 的 `parallel()` 或 `pipeline()` 启动 N 个 agent（N ≤ 可用 chapter 数）
+3. 每个 agent 独立执行 SCN29 全部 5 个 Phase：
+   - **Phase 1**：读取 chapter 页面原文（保留 wikilink 标注）
+   - **Phase 2**：逐 PN 语义反思——对未标注实体判断是否值得建链，对已标注 wikilink 检查 mislink
+   - **Phase 3**：写入反思日志到 `logs/gene-express/`
+   - **Phase 4**：汇总缺页面建议表 + mislink 记录
+   - **Phase 5**：将缺页面候选写入独立临时文件 `logs/grow/phase7/candidates/{chapter-slug}.md`
+4. 所有 agent 完成后，收集全部 `candidates/*.md` 合并去重
+
+> **注意**：上述步骤 3 之前需确保 `logs/grow/phase7/candidates/` 目录已存在（见 7-3-A 的 `mkdir -p`）。建议在 7-2-A 执行前先执行一次 `mkdir -p logs/grow/phase7/candidates/`。
+
+#### 7-2-C 并发控制
+
+- 默认并发度：min(16, chapter 数, CPU 核数 - 2)
+- 超过 30 个 chapter 的项目：分批执行，每批 ≤ 16 个 chapter，批间等待人工确认"本批完成"
+- 小 wiki（≤ 5 个 chapter）：单批全量执行
+
+---
+
+### 7-3 候选去重与质量门
+
+所有 agent 完成后：
+
+#### 7-3-A 合并候选
+
+```bash
+# 将所有 chapter 的缺页面建议合并为一个文件
+mkdir -p logs/grow/phase7/candidates/
+cat logs/grow/phase7/candidates/chapter-*.md > /tmp/phase7-all-candidates.md
+echo "候选总数：$(grep -c "^\- " /tmp/phase7-all-candidates.md)"
+```
+
+#### 7-3-B 去重
+
+与 `pages.json` 比对，剔除已建页面：
+
+```python
+import json
+candidates = open('/tmp/phase7-all-candidates.md').read()
+pages = json.load(open('docs/wiki/pages.json'))['pages']
+existing = set(pages.keys())
+# 可按 label/aliases 做模糊去重，防止同名异写
+```
+
+记录去重结果（写入 `logs/grow/phase7/dedup-report.md`）：
+
+| 来源 chapter | 原始候选 | 已存在 | 新增候选 |
+|-------------|---------|-------|---------|
+| chapter-xxx | N | M | N-M |
+
+#### 7-3-C SCN6 质量门
+
+对新增候选执行 SCN6 源质量门过滤（剔除语料不足、来源不可靠或琐碎无意义的候选）：
+
+```markdown
+# SCN6 过滤记录
+
+| 候选实体 | 初始优先级 | SCN6 判定 | 原因 |
+|---------|-----------|----------|------|
+| 实体A | P1 | 通过 | 语料充足，有明确语义价值 |
+| 实体B | P2 | 否决 | 语料仅 1 段，不足以独立成页 |
+| 实体C | P1 | 降为 P2 | 仅在 1 个 PN 中出现 |
+```
+
+过滤后的候选写入 `logs/grow/phase7/approved-candidates.md`。
+
+---
+
+### 7-4 遗漏实体建页
+
+对 7-3 过滤后的候选，执行 NEW1 建页。
+
+#### 7-4-A 建页
+
+从 `approved-candidates.md` 按优先级从高到低逐条执行：
+
+```markdown
+- [ ] P1 create | 实体名 | type | SCN29 PN反思，出现N次
+- [ ] P2 stub   | 实体名 | type | SCN29 PN反思，首现 NNN-PPP
+```
+
+每轮建页数：≤ 10 条（避免批量质量下降）。
+
+执行 `NEW1` 建页脚本：
+```bash
+python3 wiki/scripts/add_page.py SLUG - --summary "add: SLUG (SCN29 PN反思)" << 'EOF'
+[yaml frontmatter + content]
+EOF
+```
+
+每建一页后在 `logs/grow/phase7/page-creation-log.md` 追加：
+
+```markdown
+| 日期 | 实体 | slug | type | 来源 PN |
+|------|------|------|------|---------|
+| YYYY-MM-DD | 实体名 | entity-slug | person | chapter-xxx-NNN-PPP |
+```
+
+#### 7-4-B 重建注册表
+
+批次建页完成后：
+
+```bash
+python3 wiki/scripts/build_registry.py docs/wiki/pages
+```
+
+确认 `pages.json` 包含新建页面。
+
+---
+
+### 7-5 Mislink 修复
+
+收集 7-2 中各 agent 报告的 mislink，汇总到 `logs/grow/phase7/mislink-summary.md`：
+
+按严重度分批修复：
+
+| 严重度 | 定义 | 处理方式 |
+|--------|------|---------|
+| P0-严重 | 链接指向完全错误的实体 | 立即修复，逐条确认 |
+| P1-消歧 | 别名指向错误页面（同名多义） | 批量修复，批量验证 |
+| P2-建议 | 链接不够精确（如指向国家而非政权） | 可选修复，记录但不阻塞 |
+
+用 ADM5 串行驱动修复：
+
+```
+objects: mislink-summary.md 中的条目（按严重度排序）
+action:  对条目 {target} 定位页面中的 [[错误链接]] 替换为 [[正确链接]]
+间隔:    每页 5 秒
+```
+
+全部修复完成后：
+
+```bash
+python3 wiki/scripts/build_registry.py docs/wiki/pages
+```
+
+#### 7-5-B 断链清零（别名归页 + 缺页补建）
+
+SCN29 新页面中的 wikilink 可能指向尚未建页的实体（包括本 Phase 同批次新页之间的交叉链接），需做一次断链清零。
+
+**核心逻辑**：扫出全库所有断链 `[[X]]`（`X` 在 `pages.json` 中无对应页面），对每个断链目标名 `X`：
+
+1. **别名归页**：在 `pages.json` 中搜索所有页面的 `label` 和 `aliases` 字段。若 `X` 是某已有页面的别名 → 将 `[[X]]` 修正为 `[[正确slug]]`
+2. **缺页补建**：若 `X` 不是任何页面的别名 → 为新页面创建词条（type 从上下文推断或用默认 person），然后 `[[X]]` 自然有目标
+
+```python
+import json, pathlib, re
+
+pages = json.load(open('docs/wiki/pages.json'))['pages']
+
+# 建立别名→slug 映射
+alias_map = {}
+for slug, info in pages.items():
+    alias_map[info.get('label', slug)] = slug
+    for a in info.get('aliases', []):
+        alias_map[a] = slug
+
+# 扫描全库所有 md 文件，提取断链
+BROKEN_LINK_RE = re.compile(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]')
+broken_links = set()
+
+for md_file in sorted(pathlib.Path('docs/wiki/pages').rglob('*.md')):
+    for m in BROKEN_LINK_RE.finditer(md_file.read_text()):
+        target = m.group(1).strip()
+        if target and target not in pages and target not in alias_map:
+            broken_links.add(target)
+
+print(f'断链总数（无对应页面）: {len(broken_links)}')
+
+# 分类处理
+to_redirect = []   # 别名归页
+to_create = []     # 缺页补建
+for target in sorted(broken_links):
+    if target in alias_map:
+        to_redirect.append((target, alias_map[target]))
+    else:
+        to_create.append(target)
+
+print(f'可归页（别名匹配）: {len(to_redirect)}')
+for old, slug in to_redirect:
+    print(f'  [[{old}]] → [[{slug}]]')
+
+print(f'\n需建新页: {len(to_create)}')
+for target in to_create:
+    print(f'  [[{target}]] → 新建页面')
+```
+
+#### 7-5-C 执行归页与补建
+
+**别名归页**：用 ADM5 串行驱动替换：
+
+```
+objects: to_redirect 列表中的条目 [(old_name, target_slug)]
+action:  在 docs/wiki/pages/ 全库搜索 [[old_name]] 并替换为 [[target_slug]]
+间隔:    每页 3 秒
+```
+
+**缺页补建**：从 `to_create` 中按优先级逐一补建（参考 7-4 的 NEW1 规则）：
+
+```bash
+# 对每个断链目标名，根据上下文判断 type，用 add_page.py 创建
+for target in "${to_create[@]}"; do
+    # 推断 type（从链接上下文的章节、相邻词条类型等判断）
+    python3 wiki/scripts/add_page.py "$target" - --summary "add: $target (Phase 7 断链清零补建)" << 'EOF'
+---
+id: $target
+type: person      # 默认 person，实际执行时按上下文调整
+label: $target
+aliases: []
+tags: []
+description: 断链清零补建页面
+---
+EOF
+done
+```
+
+执行完成后重建注册表 + backlinks：
+
+```bash
+python3 wiki/scripts/build_registry.py docs/wiki/pages
+python3 "$MEMEX_ROOT/wiki/scripts/build_backlinks.py" --stats 2>/dev/null \
+  || echo "无 build_backlinks.py，跳过"
+```
+
+- [ ] 全库断链已清零（`broken_links` 归零）
+- [ ] 别名归页已全部执行（`to_redirect` 替换完成）
+- [ ] 缺页补建已全部执行（`to_create` 已建页）
+- [ ] 注册表和 backlinks 已重建
+
+### 7-6 发现回顾与评估
+
+撰写 `logs/grow/phase7/discovery-summary.md`：
+
+```markdown
+# Phase 7 SCN29 残差发现汇总
+
+## 扫描覆盖
+- 扫描 chapter 数：N / N（全量）
+- 处理 PN 总数：N
+- 总耗时：N 轮 / N 分钟
+
+## 发现统计
+| 类型 | 数量 |
+|------|------|
+| 缺页面候选（去重前）| N |
+| 缺页面候选（去重后）| N |
+| SCN6 过滤后 | N |
+| 实际建页 | N |
+| Mislink 发现 | N |
+| 其中 P0 严重 | N |
+
+## 分类分析
+| 机械方法盲区类型 | 本次发现数 | 占比 | 典型案例 |
+|----------------|----------|------|---------|
+| 单字名（需消歧）| N | % | 秦/齐/赵… |
+| 官职称谓 | N | % | 雍门司马… |
+| 别名消歧 | N | % | — |
+| 事件/战役 | N | % | — |
+| 跨段指代 | N | % | — |
+| 其他 | N | % | — |
+
+## 对机械发现的补充评估
+（分析 SCN7/SCN28/SCN12 等在此次残差发现中被纠正的遗漏模式，
+作为后续改进机械发现的依据）
+```
+
+---
+
+### 7-7 终局写入
+
+#### 7-7-A 写入 Wiki 总结
+
+在 wiki 的 `local/memory/` 下撰写 `grow_phase7_summary.md`：
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase7_completed: {{YYYY-MM-DD}}
+chapters_scanned: N / N
+pn_processed: N
+entities_discovered: N
+pages_created: N
+mislinks_fixed: N
+scn29_method: workflow-parallel
+---
+
+# Phase 7 残差发现终局总结
+
+## 执行摘要
+## 发现详情
+## 分类分析
+## 对机械发现方法的改进建议
+## 最终建议
+```
+
+#### 7-7-B State 写入
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['grow_phase'] = 'mature'
+s['phase7'] = {
+    'completed': 'YYYY-MM-DD',
+    'chapters_scanned': N,
+    'pn_processed': N,
+    'pages_created': N,
+    'mislinks_fixed': N
+}
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+# 同步更新但 butler.json（Phase 7-9 在 mature 状态下运行，不改变 butler.json）
+b = json.load(open('local/config/butler.json'))
+b['grow_phase'] = 'mature'
+json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2)
+print('Phase 7 状态固化完成')
+```
+
+#### 7-7-C 最终 git commit
+
+```bash
+git add logs/grow/phase7/
+git add local/memory/grow_phase7_summary.md
+git add local/state/grow_state.json
+git add docs/wiki/pages.json
+bash wiki/scripts/skill_commit.sh "phase7: SCN29 残差发现终局完成（N 章 N PN，建页 N，修 mislink N）"
+```
+
+---
+
+### 7-X 退出条件
+
+- [ ] Phase 6 mature 退出条件全部满足（前置条件中确认）
+- [ ] 所有 chapter 页面均已执行 SCN29 PN 反思（`logs/gene-express/` 中存在对应日志）
+- [ ] 反思日志格式合规，每 PN 一条记录
+- [ ] 缺页面建议已经 SCN6 质量门过滤
+- [ ] `logs/grow/phase7/approved-candidates.md` 存在
+- [ ] 所有通过质量门的候选已执行 NEW1 建页（或注明因素材不足跳过）
+- [ ] `page-creation-log.md` 包含所有新建页面记录
+- [ ] 注册表已重建，`pages.json` 包含新建页面
+- [ ] Mislink 按严重度已全部修复（P0/P1 必修复，P2 可选）
+- [ ] 断链列表已清零（7-5-B），Wikify + backlinks 重建已完成
+- [ ] `logs/grow/phase7/discovery-summary.md` 存在，含分类分析
+- [ ] `local/memory/grow_phase7_summary.md` 存在，结论明确
+- [ ] state 中 `grow_phase = mature`，`phase7` 字段已写入
+- [ ] 已执行最终 git commit
+
+---
+
+### 与 SCN29 gene 的关系
+
+Phase 7 是 SCN29 的最大实战场景。SCN29 定义单次 PN 反思的微操作规程，Phase 7 定义 SCN29 在 wiki 成熟期的组织调度框架。两者关系：
+
+| 维度 | SCN29 gene | Phase 7 |
+|------|-----------|---------|
+| 颗粒度 | 单 PN 微操作 | 全 chapter 宏观调度 |
+| 执行体 | 单 agent | Workflow × N agent |
+| 输出 | 单日志文件 | 合并候选 + 去重 + 建页 + mislink 修复 |
+| 适用范围 | 任意 SCN29 场景 | 仅 post-mature 终局扫描 |
+| 必读陷阱 | SCN29 §已知陷阱清单 | 同左，Phase 7 执行前须熟读 |
+
+参考 SCN29 的已知陷阱清单（见 `skills/gene/SCN29-pn-reflect-discover.md §已知陷阱清单`），其中最关键的陷阱及其在 Workflow 并行场景下的应对：
+
+| # | 陷阱 | 并行场景风险 | 应对 |
+|---|------|------------|------|
+| 1 | 擅自批处理 | 单个 agent 直觉"好像没漏"而跳过多 PN | 每 agent prompt 首行强制声明：严格按 PN 逐段处理 |
+| 2 | 速度过快 | 无停顿导致遗漏 | SCN29 gene 要求的 5 秒停顿由 agent 自行控制 |
+| 3 | 单字名遗漏 | 跨消歧上下文丢失 | 每 agent 读取完整 chapter 后处理，非增量流式 |
+| 4 | 官职归为人物 | 各 agent 判断标准不一致 | 统一 prompt 指令：「实体名是官衔即为官职类型」 |
+
+---
+
+## Phase 8 — 残余质量重组与终局核验（Residual Quality Refactor）
+
+> **定位**：Phase 6 已完成全库体检、Phase 7 已完成残差发现。此时 wiki 内容已基本完整，但页面经过多轮 enrich 后，**其中长度在前 20% 的页面**存在严重的前后不一致、内容重复、叙事结构断裂问题。RFT2（节级重组）无法处理段落内部的问题，需 RFT9 做段落级叙事深度重组。
+>
+> 重组完成后，用 EXIT-GATE 对修改页面做五门检查，再用 QUO23（行内 PN 断言核验）+ QUO24（引文 PN 准确度核验）对**全库所有页面**做最终 PN 收网。这是 wiki 进入永久 maintenance 前的最后一个质量门。
+>
+> **三阶段流水线**：① 长页面 RFT9 重组（Workflow 并行） → ② EXIT-GATE 复核 → ③ 全库 QUO23 × QUO24 终局核验
+>
+> **并行度**：阶段①利用 Workflow 按 page 分片并行；阶段②为每个修改页面独立 EXIT-GATE；阶段③ QUO23 和 QUO24 为两个独立 Workflow 并行。
+
+---
+
+### 8-0 前置条件
+
+启动本 Phase 前确认：
+
+- [ ] Phase 7 已完全退出（或经评估跳过 Phase 7，wiki 已在 maintenance 模式）
+- [ ] `docs/wiki/pages.json` 存在且包含所有当前页面
+- [ ] `data/pn-source.json` 存在（QUO23 和 QUO24 均依赖此文件）
+- [ ] RFT9 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" RFT9
+  ```
+- [ ] `check_size_loss.py` 存在（RFT9 后置检查依赖）
+  ```bash
+  ls wiki/scripts/butler/check_size_loss.py 2>/dev/null || echo "无此脚本，改用 wc 比对"
+  ```
+- [ ] QUO23 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" QUO23
+  ```
+- [ ] QUO24 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" QUO24
+  ```
+
+若以上任一不满足，不得进入 Phase 8。
+
+---
+
+### 8-1 长页面识别
+
+#### 8-1-A 长度排序
+
+测量 `docs/wiki/pages/` 下所有词条页面的字节数，按降序排列，取前 20%：
+
+```bash
+# 排除 chapter 页面（只处理词条页面）
+find docs/wiki/pages -name "*.md" -not -path "*/chapter-*" | sort > /tmp/phase8-all-pages.txt
+TOTAL=$(wc -l < /tmp/phase8-all-pages.txt)
+TOP20=$(( (TOTAL + 4) / 5 ))  # 向上取整 20%
+echo "词条总页数：$TOTAL，前 20% 阈值：$TOP20 页"
+
+# 按字节数降序排列
+for f in $(cat /tmp/phase8-all-pages.txt); do
+  echo "$(wc -c < "$f") $f"
+done | sort -rn > /tmp/phase8-page-lengths.txt
+
+# 取前 20%
+head -n "$TOP20" /tmp/phase8-page-lengths.txt > /tmp/phase8-top20.txt
+
+# 确认阈值
+THRESHOLD=$(tail -1 /tmp/phase8-top20.txt | awk '{print $1}')
+echo "前 20% 最低字节数：$THRESHOLD"
+echo "待重组页面数：$(wc -l < /tmp/phase8-top20.txt)"
+```
+
+#### 8-1-B 检查 enrich 轮次
+
+对前 20% 页面，逐一检查其 `revision_history` 或 `quality` 字段，确认 enrich 轮次：
+
+```python
+import json, re
+from pathlib import Path
+
+pages = json.load(open('docs/wiki/pages.json'))['pages']
+top20 = [line.strip().split(' ', 1)[1] for line in open('/tmp/phase8-top20.txt')]
+
+enrich_count = {}
+for path in top20:
+    slug = Path(path).stem
+    p = pages.get(slug, {})
+    # 从 revision_history 或 CHANGELOG 推算 enrich 次数
+    enrich_n = p.get('enrich_count', 0)
+    quality = p.get('quality', 'stub')
+    enrich_count[slug] = {'enrich_n': enrich_n, 'quality': quality}
+
+# 输出 enrich >= 3 的页面（多轮 enrich 是高危标记）
+print("enrich >= 3 的长页面:")
+for slug, info in sorted(enrich_count.items(), key=lambda x: -x[1]['enrich_n']):
+    if info['enrich_n'] >= 3:
+        print(f"  {slug}: {info['enrich_n']} 次 enrich, quality={info['quality']}")
+```
+
+#### 8-1-C 确定目标列表
+
+写入 `logs/grow/phase8/refactor-pages.md`：
+
+```markdown
+# Phase 8 RFT9 重组目标
+
+| # | slug | 字节数 | enrich 次数 | quality | 诊断症状 |
+|---|------|--------|-----------|---------|---------|
+| 1 | xxx  | 15,432 | 5 | standard | 同事件多节重复、时间线断裂 |
+| 2 | yyy  | 12,800 | 4 | standard | 同类信息散落多处 |
+| ... | ... | ... | ... | ... | ... |
+```
+
+> 诊断症状在 8-2 执行时由 agent 填入，此处留空。
+
+---
+
+### 8-2 Workflow 并行 RFT9 逻辑重组
+
+**核心执行单元**：用 Workflow 为每个长页面分配独立 agent，每个 agent 对一个页面完整执行 RFT9 五步规程。
+
+#### 8-2-A Workflow 设计
+
+```javascript
+const refactorPages = readPageList('/tmp/phase8-top20.txt')
+const results = await parallel(refactorPages.map(page => () =>
+  agent(`对页面「${page.slug}」执行 RFT9 段落/叙事逻辑深度重组。
+
+## 工作规范（RFT9 铁律）
+- ✅ 全部内容必须保留（合并去重例外）
+- ✅ 允许调整段落顺序
+- ✅ 允许合并表述同一事物的分散段落
+- ✅ 允许补不超过 2 句的简短过渡句衔接逻辑断层
+- ❌ 不得新增与页面无关的内容
+- ❌ 不得以重组为名顺带 enrich（如需 enrich 拆为独立动作）
+
+## 执行步骤
+1. **诊断段落结构问题**
+   - 扫描全文，标记重复叙事段落
+   - 识别分散在各节的同类信息
+   - 标注时间线断裂点
+2. **识别重复和分散信息**
+   - 对每处重复做"保留哪个版本"的决策（保留引用更完整的位置）
+   - 对分散同类信息归类合并
+3. **设计新段落次序**
+   - 按叙事逻辑重组段落顺序
+   - 逻辑断层处补过渡句（≤2 句）
+4. **执行重组**
+   - 合并去重后写入页面
+   - 保留全部非重复内容
+5. **验证无内容损失**
+   - 用 wiki/scripts/butler/check_size_loss.py 或 wc 比对重组前后的字节数
+   - 字节数减少 ≥20% → 标记为 CRITICAL 回滚
+
+## 输出要求
+- 重组完成后，直接写入页面文件
+- 在 logs/grow/phase8/rft9-{slug}.md 记录诊断报告：
+
+### 诊断
+- 重复段落：N 处
+- 同类信息分散：N 处
+- 时间线断裂：N 处
+- 其他问题：...
+
+### 重组方案
+- 新段落顺序说明
+- 合并记录（保留的版本）
+- 过渡句（如有）
+
+### 验证
+- 重组前字节数：N
+- 重组后字节数：N
+- 内容损失检查：PASS/FAIL
+`, {label: `RFT9:${page.slug}`, phase: 'RFT9 重组', schema: RFT9_SCHEMA}))
+))
+```
+
+#### 8-2-B 执行步骤
+
+1. 读取 `/tmp/phase8-top20.txt` 中的页面 slug 列表
+2. 用 Workflow 的 `parallel()` 启动 N 个 agent（N ≤ min(20, CPU 核数 - 2)）
+3. 每个 agent 独立执行 RFT9 五步：
+   - 读取页面原文（含 frontmatter）
+   - 诊断段落结构问题
+   - 设计重组方案 → 执行重组 → 写入文件
+   - 验证无内容损失 → 写入诊断日志
+4. 所有 agent 完成后，收集全部 `rft9-*.md` 日志
+
+#### 8-2-C 失败处理
+
+若某页面 agent 报告内容损失（CRITICAL），则：
+
+```bash
+git checkout -- docs/wiki/pages/*/${slug}.md
+echo "注意：${slug} 重组回滚，标记为 FAIL 待人工处理"
+```
+
+记录到 `logs/grow/phase8/rft9-failures.md`。
+
+---
+
+### 8-3 EXIT-GATE 复核
+
+对 8-2 中所有成功重组的页面，逐页执行 EXIT-GATE 五门检查。
+
+#### 8-3-A Workflow 并行 EXIT-GATE
+
+```javascript
+const modifiedPages = getModifiedPages()  // 从 rft9-*.md 日志中提取已修改页面
+const exitResults = await parallel(modifiedPages.map(page => () =>
+  agent(`对页面「${page.slug}」执行 EXIT-GATE 五门质量检查。
+
+## G1 — 内容完整性
+- 字节数减少 ≥20% 此前阶段已检查，此处仅做二次确认
+- 关键节是否存在（按模板 schema 检查）
+- 若有异常直接标记 FAIL
+
+## G2 — 格式与质量（E1-E7）
+| E# | 检查项 | 通过条件 |
+|----|--------|---------|
+| E1 | frontmatter 结构完整 | 所有必填字段存在 |
+| E2 | quality 达到目标 | 不低于重组前的 quality 级别 |
+| E3 | 必填字段非空 | title、description 等不为空 |
+| E4 | 标题无 wikilink | 无 [[...]] 在 ## 标题行 |
+| E5 | PN 引用合法性 | inline PN 格式正确 |
+| E6 | 行文规范 | 无 AI 链式表达，段落合理 |
+| E7 | blockquote 有 PN | 所有 > 行后有引注（NNN-PPP） |
+
+> 注：本阶段 EXIT-GATE 只检查 RFT9 重组页面，E8（RCH2 仅追加约束）和
+> E9（QRY2 后置 wikilink 覆盖率）不适用，故省略。若抽检页面兼有 RCH2/QRY2
+> 历史，在 G5 中做补充确认。
+
+## G3 — 写作质量
+- PN 支撑叙事段落（关键断言有引用）
+- 无冗余重复（RFT9 已验证，此处抽检）
+- 无主观评价词汇
+- 无 AI 链式破折号表达
+
+## G4 — 记录完整性（本阶段简化）
+- 确认重组日志已写入 logs/grow/phase8/
+- pages.json 无须更新（RFT9 不改 frontmatter type）
+
+## G5 — 系统集成（抽检模式）
+- 在 logs/grow/phase8/exit-gate.md 对应行标记：
+
+| {slug} | G1 | G2 | G3 | G4 | G5 | 结论 |
+|--------|----|----|----|----|----|------|
+`, {label: `EXIT-GATE:${page.slug}`, phase: 'EXIT-GATE 复核'}))
+))
+```
+
+#### 8-3-B 汇总
+
+写入 `logs/grow/phase8/exit-gate.md`：
+
+```markdown
+# Phase 8 EXIT-GATE 汇总
+
+| slug | G1 | G2 | G3 | G4 | G5 | 结论 |
+|------|-----|-----|-----|-----|-----|------|
+| xxx | PASS | PASS | PASS | PASS | PASS | ✅ |
+| yyy | PASS | PASS | WARN | PASS | PASS | ✅ |
+| zzz | FAIL | - | - | - | - | ❌ 回滚 |
+
+## 回滚明细
+- zzz：G1 失败，关键节丢失 → 已回滚，待人工处理
+```
+
+---
+
+### 8-4 QUO23 全库行内 PN 断言核验
+
+**目标**：对全库所有页面执行行内 PN 断言语义核验（Phase 6 6-F 的后续补扫）。Phase 8 的 RFT9 可能改变了段落顺序和叙事结构，QUO23 重新确认所有 PN 断言仍指向正确的原文段落。
+
+#### 8-4-A Workflow 并行 QUO23 扫描
+
+按本章（chapter）分片并行扫描，每 chapter 一个 agent：
+
+```javascript
+const chapters = getChapterList()  // 所有 chapter slug
+const quo23Results = await parallel(chapters.map(ch => () =>
+  agent(`对 chapter「${ch.slug}」下的所有页面执行 QUO23 行内 PN 断言核验。
+
+## 规程
+1. 对 ${ch.slug} chapter 目录下每页：
+   - 读取页面正文，提取所有行内 PN 断言（排除 blockquote 行）
+   - 对每个断言，在 pn-source.json 中找到对应段落，计算关键词覆盖率
+   - 分类：ok / wrong_pn / no_citation_needed / not_in_corpus
+2. 输出 logs/grow/phase8/quo23-${ch.slug}.md：
+
+| slug | 类型 | 当前 PN | 断言摘要 | 建议 | 覆盖率 |
+|------|------|---------|---------|------|--------|
+
+## 阈值
+- min_coverage = 0.3（CJK）/ 0.4（Latin）
+- partial_threshold = 0.1
+`, {label: `QUO23:${ch.slug}`, phase: 'QUO23 全库扫描'}))
+))
+```
+
+#### 8-4-B 问题修复
+
+汇总所有 chapter 的问题，写入 `logs/grow/phase8/quo23-issues.md`，逐条修复：
+
+| 类型 | 修复方式 | 批量性 |
+|------|---------|--------|
+| `wrong_pn` | 替换为建议的 PN | 批量自动修复 |
+| `no_citation_needed` | 删去 PN 括号 | 批量自动修复 |
+| `not_in_corpus` | 人工确认（删除/保留/[来源待考]） | 逐条确认 |
+
+用 ADM5 串行驱动修复：
+
+```
+objects: quo23-issues.md 中的条目
+action:  对条目 {target} 定位页面中的 PN，按类型执行对应修复
+间隔:    每页 5 秒
+```
+
+#### 8-4-C 验证
+
+只对实际编辑过的页面重新运行 QUO23 核验，确认 `wrong_pn` 和 `no_citation_needed` 归零。
+
+产出：`logs/grow/phase8/quo23-report.json`、`logs/grow/phase8/quo23-fix-summary.md`
+
+---
+
+### 8-5 QUO24 全库引文 PN 准确度核验
+
+**目标**：对全库所有页面的 blockquote（引文块）做 PN 准确性审计——这是 QUO23（行内断言）的互补核验。
+
+#### 8-5-A Workflow 并行 QUO24 扫描
+
+与 8-4 并行执行（独立 Workflow），同样按 chapter 分片：
+
+```javascript
+const chapters = getChapterList()
+const quo24Results = await parallel(chapters.map(ch => () =>
+  agent(`对 chapter「${ch.slug}」下的所有页面执行 QUO24 引文 PN 准确度审计。
+
+## 规程
+1. 对 ${ch.slug} chapter 目录下每页：
+   - 扫描所有含 PN 引注的 blockquote（> ...（NNN-PPP））
+   - 逐条验证 PN 在 pn-source.json 中存在
+   - 引文文字与原文段落的字符相似度 ≥ 85%
+2. 每页输出 issue 列表：
+
+| slug | 类型 | PN | 相似度 | wiki 引文 | corpus 原文 |
+|------|------|----|--------|----------|------------|
+
+## 类型
+- pn_not_found：PN 编号在 pn-source.json 不存在
+- text_mismatch：引文相似度 < 85%
+
+## 阈值
+- min_similarity = 0.85（字符重叠）
+`, {label: `QUO24:${ch.slug}`, phase: 'QUO24 全库扫描'}))
+))
+```
+
+#### 8-5-B 问题修复
+
+汇总写入 `logs/grow/phase8/quo24-issues.md`，按类型处理：
+
+| 类型 | 修复方式 | 说明 |
+|------|---------|------|
+| `pn_not_found` | 删除 blockquote 的 PN，或搜索正确 PN | 人工确认后修复 |
+| `text_mismatch` | 替换引文文字或修正 PN 编号 | 以 corpus 为准 |
+
+可用 QUO6（单页 PN 核验+自动修正）或 FIX9（三层审计含归因）辅助修复。
+
+#### 8-5-C 验证
+
+对修复页面重新运行 QUO24 核验，确认问题归零。
+
+产出：`logs/grow/phase8/quo24-report.json`、`logs/grow/phase8/quo24-fix-summary.md`
+
+---
+
+### 8-6 终局总结
+
+#### 8-6-A 撰写总结
+
+写入 `logs/grow/phase8/phase8-summary.md`：
+
+```markdown
+# Phase 8 残余质量重组终局总结
+
+## 长页面重组
+- 候选重组页面（前 20%）：N 页
+- 成功重组：N 页
+- 失败回滚：N 页（原因：...）
+- 合计减少重复段落：N 处
+- 合并分散同类信息：N 处
+- 修复时间线断裂：N 处
+- 补充过渡句：N 句
+
+## EXIT-GATE 结果
+- 全部 PASS：N 页
+- 含 WARN 通过：N 页
+- FAIL 回滚：N 页
+
+## QUO23 行内 PN 核验
+- 扫描页面数：N
+- 问题总数：N
+  - wrong_pn 修复：N
+  - no_citation_needed 修除：N
+  - not_in_corpus 人工处置：N
+
+## QUO24 引文 PN 核验
+- 扫描页面数：N（含 PN blockquote 的页面）
+- 问题总数：N
+  - pn_not_found 修复：N
+  - text_mismatch 修复：N
+```
+
+写入 `local/memory/grow_phase8_summary.md`：
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase8_completed: {{YYYY-MM-DD}}
+pages_refactored: N
+quo23_issues_fixed: N
+quo24_issues_fixed: N
+exit_gate_pass: N / N
+---
+
+# Phase 8 残余质量重组终局总结
+
+## 执行摘要
+## RFT9 重组详情
+## EXIT-GATE 结果
+## QUO23 行内 PN 核验
+## QUO24 引文 PN 核验
+## 最终质量评估
+## 建议进入永久 maintenance 的结论
+```
+
+#### 8-6-B State 写入
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['grow_phase'] = 'mature'
+s['phase8'] = {
+    'completed': 'YYYY-MM-DD',
+    'pages_refactored': N,
+    'quo23_issues_fixed': N,
+    'quo24_issues_fixed': N,
+    'exit_gate_pass': N,
+    'exit_gate_total': N
+}
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+# 同步更新 butler.json（Phase 7-9 在 mature 状态下运行，保持标识一致）
+b = json.load(open('local/config/butler.json'))
+b['grow_phase'] = 'mature'
+json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2)
+print('Phase 8 状态固化完成')
+```
+
+#### 8-6-C 最终 git commit
+
+```bash
+git add logs/grow/phase8/
+git add local/memory/grow_phase8_summary.md
+git add local/state/grow_state.json
+bash wiki/scripts/skill_commit.sh "phase8: 残余质量重组终局（RFT9 N 页重组 + QUO23/24 全库核验）"
+```
+
+---
+
+### 8-X 退出条件
+
+- [ ] Phase 8 前置条件全部满足
+- [ ] 全部 candidate 长页面已执行 RFT9 重组（或注明回滚待人工处理）
+- [ ] `logs/grow/phase8/` 下存在每页的 RFT9 诊断日志
+- [ ] 字节数减少 ≥20% 的页面已回滚（`rft9-failures.md` 记录）
+- [ ] 修改页面均通过 EXIT-GATE（或回滚）（`exit-gate.md` 记录）
+- [ ] QUO23 全库扫描完成（`quo23-report.json` 存在）
+- [ ] QUO23 的 `wrong_pn` 和 `no_citation_needed` 已归零
+- [ ] QUO23 的 `not_in_corpus` 已人工处置
+- [ ] QUO24 全库扫描完成（`quo24-report.json` 存在）
+- [ ] QUO24 的 `pn_not_found` 和 `text_mismatch` 已修复归零（或注明跳过）
+- [ ] `logs/grow/phase8/phase8-summary.md` 存在且完整
+- [ ] `local/memory/grow_phase8_summary.md` 存在且完整
+- [ ] state 中 `grow_phase = mature`，`phase8` 字段已写入
+- [ ] 已执行最终 git commit
+
+---
+
+### 与 Phase 6 的关系
+
+| 维度 | Phase 6 | Phase 8 |
+|------|---------|---------|
+| 触发条件 | Phase 5 完成 | Phase 7 完成（或直接跳过 Phase 7）|
+| 主要动作 | 全库体检 + 洞察文章 + 精选页面 | 长页面 RFT9 + QUO23/24 终局核验 |
+| PN 核验 | 仅 QUO23（行内断言） | QUO23 × QUO24（双轨核验） |
+| 重组 | 无（Phase 6 无重组基因） | RFT9 段落级深度重组 |
+| Workflow 并行 | 无（ADM5 串行） | 三阶段均 Workflow 并行 |
+| 产出 | insight 文章 + 旗舰页面 | RFT9 重组页 + PN 归零 |
+| 退出状态 | maintenance | maintenance（Phase 8 后不再有 GROW Phase）|
+
+---
+
+### 已知风险
+
+1. **RFT9 内容损失**：最严重的风险。`wiki/scripts/butler/check_size_loss.py` 和字节数比对是防御，但脚本可能未覆盖所有度量（如仅字节数而忽略语义完整性）。建议对前 5 页先人工抽检一页，确认流程正确后再批量执行。
+2. **QUO23/QUO24 假阳性**：相似度算法（字符重叠）对文言文/短文本可能产生误判。min_coverage 和 min_similarity 阈值建议按 wiki 语言调整。
+3. **并发读写冲突**：Workflow 中多个 agent 可能同时写同一页面，需确保 agent 任务互斥（Phase 8 已按章/按页分片，不重叠）。
+
+---
+
+## Phase 9 — 语义聚合与洞察终章（Semantic Aggregation & Insight Finale）
+
+> **定位**：Phase 8 完成所有页面的重组和质量核验后，wiki 的内容和格式均已成熟为「可信基座」。此时 wiki 已拥有足够的同类型词条、规整的 frontmatter 字段、干净的数据（PN 归零）。但页面之间仍是孤立的——缺少跨词条的宏观视图，缺少从语料到洞察的跨层连接。
+>
+> Phase 9 是 GROW 的最后一次扩增，旨在建立 wiki 的**知识网络层**。不再建普通词条，而是建三种新类型的页面：
+>
+> | 页面类型 | type 字段 | 目的 | 主力 gene |
+> |---------|----------|------|----------|
+> | **聚合页**（Semantic Query）| `list` | 跨词条的动态索引/统计/排行/时间线 | QRY2 |
+> | **洞察页**（Insight Article）| `insight` | 有论点的分析性综述，基于 SCN26 发现的跨实体关联 | SCN26 → 内联 LLM（按"论点→证据→结论"框架撰写）|
+> | **技能级页面**（Skill-level Meta）| `skill` | 对 wiki 本身建设模式的回顾与模式抽象 | 内联代理 |
+>
+> **四条主线**：① 全元数据治理（为聚合页铺路）→ ② 聚合页系统建设（多类型 query 页面）→ ③ 洞察页建设（跨实体分析性综述）→ ④ 技能级元页面建设（建设模式回顾）。
+>
+> **并行度**：主线①为串行批量治理；主线②③④利用 Workflow 并行建设，互不阻塞。
+
+---
+
+### 9-0 前置条件
+
+启动本 Phase 前确认：
+
+- [ ] Phase 8 已完全退出（或经评估跳过 Phase 8）
+- [ ] `docs/wiki/pages.json` 存在且包含所有当前页面
+- [ ] `data/pn-source.json` 存在
+- [ ] QRY2 + QRY3 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" QRY2
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" QRY3
+  ```
+- [ ] FLD9 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" FLD9
+  ```
+- [ ] SCN26 gene 文件存在：
+  ```bash
+  bash "\${MEMEX_ROOT:?}/wiki/scripts/gene_lookup.sh" SCN26
+  ```
+- [ ] `lint_query_blocks.py` 存在：
+  ```bash
+  ls wiki/scripts/lint_query_blocks.py
+  ```
+- [ ] 词条数量足够支持语义聚合（建议 ≥ 50 词条，否则聚合视图价值不大）：
+  ```python
+  python3 -c "
+  import json
+  d = json.load(open('docs/wiki/pages.json'))
+  entry_types = {v.get('type') for v in d['pages'].values()}
+  entries = sum(1 for v in d['pages'].values() if v.get('type') not in ('chapter', 'list', 'insight', 'skill'))
+  print(f'词条类页面数：{entries}')
+  print(f'已有聚合/洞察/技能页数：{sum(1 for v in d['pages'].values() if v.get('type') in (\"list\", \"insight\", \"skill\"))}')
+  "
+  ```
+
+若以上任一不满足，不得进入 Phase 9。
+
+---
+
+### 9-A 元数据治理（Metadata Governance）
+
+**目标**：在建设聚合页之前，系统地治理所有词条的 frontmatter 元数据字段，确保 query 块依赖的过滤字段（`era`、`nationality`、`affiliation`、`field`、`born`、`died`、`tags`等）覆盖率 ≥ 50%。
+
+#### 9-A-1 字段覆盖率盘点
+
+```python
+import json
+from collections import Counter
+
+d = json.load(open('docs/wiki/pages.json'))
+pages = d['pages']
+
+# 排除 chapter 等非词条类型
+entries = {k: v for k, v in pages.items()
+           if v.get('type') not in ('chapter', 'list', 'insight', 'skill')}
+
+# 统计各字段覆盖率
+KEY_FIELDS = ['type', 'era', 'nationality', 'affiliation', 'field',
+              'born', 'died', 'tags', 'aliases', 'description', 'region', 'dynasty']
+
+coverage = {}
+for field in KEY_FIELDS:
+    filled = sum(1 for v in entries.values() if v.get(field))
+    coverage[field] = {
+        'filled': filled,
+        'total': len(entries),
+        'rate': filled / len(entries) if entries else 0
+    }
+    print(f'{field:15s} {filled:4d}/{len(entries):3d} ({filled/len(entries)*100:5.1f}%)')
+
+# 识别覆盖率 < 50% 的字段（上述 KEY_FIELDS 中性字段，非通用型跳过）
+below_50 = {k: v for k, v in coverage.items() if v['rate'] < 0.50 and k != 'dynasty'}
+print(f'\n覆盖率 < 50% 的字段（需 FLD9 治理）：{list(below_50.keys())}')
+```
+
+写入 `logs/grow/phase9/field-coverage-baseline.md`。
+
+#### 9-A-2 分类目执行 FLD9 批量回填
+
+对覆盖率 < 50% 且语义值可从正文推断的字段（如 `era`、`nationality`、`affiliation`、`field`、`region`），按字段分批次执行 FLD9 治理：
+
+```
+执行链：每批次 1 个字段 → FLD9 批量回填 → 重新计算覆盖率
+```
+
+```bash
+# 按字段逐个执行，不并行（frontmatter 写锁防冲突）
+for field in era nationality affiliation field region; do
+    echo "== 治理字段: $field =="
+    echo "== 治理字段: $field =="
+    # FLD9 批量回填函数定义见 skills/gene/FLD9-query-field-normalize.md
+    # 此处为内联实现骨架，实际执行时参考该 gene 的 batch_fill_field 代码
+    python3 << 'PYEOF'
+    import json, pathlib
+    pages_dir = 'docs/wiki/pages'
+    pages_json_path = 'docs/wiki/pages.json'
+    target_field = '$field'
+    report = {'filled': 0, 'skipped': 0, 'total_missing': 0}
+    d = json.load(open(pages_json_path))
+    for slug, info in d['pages'].items():
+        if info.get('type') in ('chapter','skill','list','insight'): continue
+        if info.get(target_field): continue
+        report['total_missing'] += 1
+        content = (pathlib.Path(pages_dir) / f'{slug}.md').read_text()
+        # 从正文推断字段值（参考 FLD9 gene 的 infer_field_from_content）
+        inferred = None
+        # 简化推断逻辑：按字段类型做关键词匹配，实际按 wiki 领域覆盖
+        if inferred:
+            report['filled'] += 1
+        else:
+            report['skipped'] += 1
+    print(f'已填: {report["filled"]}, 跳过: {report["skipped"]}, 缺失: {report["total_missing"]}')
+    PYEOF
+当标准 KEY_FIELDS 不足以支持 wiki 领域特有的语义查询时，引入自定义 frontmatter 字段：
+
+| 字段 | 适用领域 | 示例值 | 推断来源 |
+|------|---------|-------|---------|
+| `dynasty` | 中国史 | `西汉`、`东汉`、`唐` | 正文年代、官职称呼 |
+| `era` | 通用 | `1950s`、`2000s`、`战国` | 生卒年、主要活动期 |
+| `region` | 地理 | `中原`、`江南`、`关中` | 籍贯、活动范围 |
+| `fate` | 人物 | `善终`、`被诛`、`战死` | 列传末尾的结局描述 |
+| `event_type` | 事件 | `战役`、`政变`、`天象` | 类型归类 |
+
+自定义字段需先确认其在 `pages.json` 中有 ≥ 10 条已填写记录（表明语料中存在此维度），再决定是否推广。
+
+#### 9-A-4 验收
+
+- [ ] 每个词条类 type 的 `description` 字段覆盖率 100%
+- [ ] 核心过滤字段（按 wiki 选 3-5 个）覆盖率 ≥ 50%
+- [ ] 前端 query 块中将要使用的所有过滤字段均已治理
+- [ ] 所有字段值有正文依据（无可疑空白填写）
+
+完成后进入 9-B。
+
+---
+
+### 9-B 聚合页系统建设（Semantic Query Pages）
+
+**目标**：基于治理后的元数据，用 QRY2 系统性地建设 4–8 类聚合页（type=list），使 wiki 具有完整的跨词条宏观视图。
+
+#### 9-B-1 聚合页候选设计
+
+以下为通用候选，各 wiki 按领域选取并补充自定义候选：
+
+| # | 聚合主题 | 类型索引 | 过滤条件 | 排序/分组 | 用途 |
+|---|---------|---------|---------|----------|------|
+| 1 | 全量词条索引 | 全部 | 无 | `sort: label` | 字母/拼音索引 |
+| 2 | 人物索引 | person | 无 | `sort: label` | 全部人物一览 |
+| 3 | 事件时间线 | event | `era: NOT NULL` | `sort: era, fields: [label, era, description]` | 按年代排列事件 |
+| 4 | 地理索引 | place | `region: NOT NULL` | `fields: [label, region]` | 按地域归类 |
+| 5 | 组织/机构索引 | organization | `affiliation: NOT NULL` | `sort: label` | 机构层级展示 |
+| 6 | 概念索引 | concept | `field: NOT NULL` | `group_by: field` | 按领域分组概念 |
+| 7 | 引用最多 Top 50 | 全部 | 无 | `sort: total_refs, limit: 50` | 重要度排行 |
+| 8 | 跨章最广 Top 50 | 全部 | 无 | `sort: total_chapters, limit: 50` | 影响面排行 |
+| 9 | 质量排行 | 全部 | 无 | `sort: quality_score, limit: 50` | 质量标杆页 |
+| 10 | 年代分布 | 全部（有 era） | `era: NOT NULL` | `group_by: era, fields: [era, count] display: table` | 年代统计分布 |
+| 11 | 标签云索引 | 全部 | `tags: NOT NULL` | `group_by: tags` | 按标签多维度组织 |
+| 12 | 待填充字段索引 | 全部 | `birthday: NULL` | — | 元数据治理缺口提醒 |
+
+**显示模式**：`list`（默认，label 列表）和 `table`（含多列字段信息的表格）。
+
+#### 9-B-2 Workflow 并行 QRY2 建设
+
+```javascript
+const candidates = getCandidateList()  // 从 9-B-1 选取
+const queryResults = await parallel(candidates.map(c => () =>
+  agent(`创建查询页面「${c.title}」（type=list）。
+
+## 执行规程（QRY2）
+1. 设计页面 frontmatter（type=list）
+2. 写引言段（1-3 句说明本页用途）
+3. 设计 ::: query 块参数：
+   - type / type_any 过滤
+   - 字段过滤（era / nationality / etc.）
+   - sort / order / limit
+   - display: table / list
+   - fields 列定义（table 模式）
+4. 如需要可在 H2 节中放多个 query 块
+5. 通过 add_page.py 写入
+6. 运行 QRY3 lint 无 error
+
+## 字段覆盖要求
+- 所有过滤字段覆盖率须已由 9-A 治理至 ≥ 50%
+- 若某候选仍需某字段但覆盖面不足 -> 跳过并注明原因
+
+## 输出
+- 写入 docs/wiki/pages/{slug}.md
+- 确认 QRY3 lint 无 error
+- 确认查询结果非空
+`, {label: `QRY2:${c.title}`, phase: 'QRY2 聚合页'}))
+))
+```
+
+#### 9-B-3 验收
+
+- [ ] 每类聚合页 QRY3 lint 无 error
+- [ ] 每页至少一个 query 块渲染非空
+- [ ] 每页 type=list，frontmatter 完整，引言段必写
+- [ ] 页面主体无硬编码词条列表（全部来自 query 块）
+- [ ] 页面质量档至少 basic
+
+---
+
+### 9-C 洞察页建设（Insight Articles）
+
+**目标**：基于 SCN26 发现的跨实体关联假设，将其转化为 `type=insight` 的分析性综述文章。Phase 6-D 已建 ≥ 3 篇洞察文章，Phase 9-C 在此基础上深挖到 8-15 篇完整覆盖。
+
+#### 9-C-1 SCN26 洞察发现
+
+运行 SCN26 全库扫描（重激活 focus，用方法 A+B+C 组合）：
+
+### 方法 A — 共现分析（手动执行）
+
+在同类型历史人物的词条中，识别同 chapter 出现 ≥ 3 次但无 wikilink 互连的实体对。
+
+### 方法 B — 时空重叠（手动分析）
+
+筛选生卒年/活动期重叠但无关系记录的人物对，适合处理同代人物。
+
+### 方法 C — 主动思考（agent 内置）
+
+分散在各 agent 的页面阅读过程中，用以下 4 个问题自问：
+1. 这个实体在哪些章节出现？跨章节全貌是什么？
+2. 有没有两个实体功能相似值得比较？
+3. 实体的接受者/影响者是否已被 wiki 表达？
+4. 某段记载是否与其他章节矛盾？
+
+将结果写入 `logs/grow/phase9/insight-discovery.md`，按 8 类洞察类型分类：
+
+```markdown
+# SCN26 全库洞察发现（Phase 9）
+
+## COLLAB 共事关系
+- 候选人：实体A x 实体B — 证据线索，优先级 P1
+
+## CONFLICT 冲突关系
+- 候选人：实体C x 实体D — ...
+
+## LINEAGE 传承关系
+...
+
+（等共 8 类）
+```
+
+#### 9-C-2 洞察文章候选筛选
+
+从 `insight-discovery.md` 筛选适合独立成文的分析性候选：
+
+| 筛选标准 | 说明 |
+|---------|------|
+| 有足够语料支撑 | 合实体双方在语料中合计出现 ≥ 5 段 |
+| 有明确论点可提炼 | 不只为"展示关系"，而是可论证的观点 |
+| 不与其他洞察页高度重复 | 合并同类项，避免分裂 |
+| 优先 P1 候选 | 有 ≥ 2 条独立证据线索的 |
+
+目标：从候选池中精选 5-10 篇写成。
+
+#### 9-C-3 Workflow 并行洞察页撰写
+
+```javascript
+const insightCandidates = getInsightCandidates()  // 从 9-C-2 筛选
+const insightResults = await parallel(insightCandidates.slice(0, 10).map(c => () =>
+  agent(`撰写洞察文章「${c.title}」（type=insight）。
+
+## 核心要求
+- 论点明确：有核心观点
+- 证据充分：引用 pn-source.json 中的 PN 段落
+- 结论有力：总结分析后给出判断
+
+## 框架
+1. 开头段：提出核心论点（1-2 句）
+2. 论证段：3-5 个论据，每个需引用原文 PN
+3. 对比/拓展段（可选）：与同类现象比较
+4. 结论段：总结 + 开放性问题
+
+## 风格
+- 分析性文风，非列举性
+- 避免 AI 链式表达
+- PN 格式用全角 （NNN-PPP）
+
+## 输出
+- 通过 add_page.py 写入 docs/wiki/pages/insight-{slug}.md
+- type=insight
+- frontmatter.description 概括核心论点
+- tags 标注对应的洞察类型（COLLAB/CONFLICT/etc.）
+`, {label: `INSIGHT:${c.title}`, phase: '洞察页撰写'}))
+))
+```
+
+#### 9-C-4 验收
+
+- [ ] 洞察页总数 ≥ 5 篇（含 Phase 6-D 已建篇数）
+- [ ] 每篇有明确论点（可从 description 读出）
+- [ ] 每篇有 ≥ 2 个 PN 引用的原文段落支撑
+- [ ] 每篇有结论段
+- [ ] type=insight，tags 含对应洞察类型标签
+
+---
+
+### 9-D 技能级元页面建设（Skill-Level Meta Pages）
+
+**目标**：在前三条主线建设过程中，观察、记录、提炼 wiki 在 GROW 全程积累的"知识"和"技能"层面模式，写入 `type=skill` 的元页面。这些页面不是对语料的再加工，而是对 wiki 自身的**建设模式回顾**。
+
+#### 9-D-1 技能页候选类型
+
+| # | 技能主题 | 内容 | 示例 |
+|---|---------|------|------|
+| 1 | 类型体系说明 | 本 wiki 的类型分类逻辑、各类型边界 | `skill-typology.md` |
+| 2 | 命名约定 | slug 命名规则、消歧原则、别名映射表 | `skill-naming.md` |
+| 3 | 元数据字典 | 所有 frontmatter 字段的语义、用法、示例值 | `skill-metadata.md` |
+| 4 | 查询模板指南 | 各 `::: query` 模式的模板、参数说明 | `skill-query-templates.md` |
+| 5 | 质量标杆 | 本 wiki 的质量评分标准、各 quality 档的示例页面 | `skill-quality-standards.md` |
+| 6 | 建设过程反思 | GROW 各 Phase 的经验教训、gene 使用频率统计 | `skill-grow-retrospective.md` |
+| 7 | 领域词表 | 本 wiki 特有的受控词汇（类型标记、分类标签等）| `skill-vocabulary.md` |
+
+#### 9-D-2 建设方式
+
+技能级页面的素材来自 Phase 1-9 的运行日志、各 gene 的执行记录、EXIT-GATE 的历史问题汇总。不同于 QRY2 和 SCN26，**技能页不需要专门的前置扫描**——信息已在 butler 和 gene 的日志中。
+
+```javascript
+const skillCandidates = [
+  { title: '类型体系说明', slug: 'skill-typology' },
+  { title: '命名约定', slug: 'skill-naming' },
+  { title: '元数据字典', slug: 'skill-metadata' },
+  { title: '质量标杆', slug: 'skill-quality-standards' },
+  { title: '建设回顾', slug: 'skill-grow-retrospective' },
+]
+
+const skillResults = await parallel(skillCandidates.map(s => () =>
+  agent(`创建技能级元页面「${s.title}」（${s.slug}，type=skill）。
+
+## 定位
+这类页面不面向 wiki 读者，而面向 wiki 维护者和未来建站者。记录本 wiki 在 GROW 全程的建设知识。
+
+## 内容要求
+- 从 GROW.spec.md、butler 日志、EXIT-GATE 历史中提取信息
+- 以实用文档形式编写，结构清晰
+- 不对语料本身做分析，只对 wiki 的建设模式做回顾
+- type=skill，frontmatter 完整
+
+## 输出
+- 通过 add_page.py 写入 docs/wiki/pages/${s.slug}.md
+`, {label: `SKILL:${s.title}`, phase: '元页面建设'}))
+))
+```
+
+#### 9-D-3 验收
+
+- [ ] 技能页 ≥ 3 篇
+- [ ] 每篇 type=skill，frontmatter 完整
+- [ ] 内容基于 wiki 运行日志，有统计/回顾性质
+- [ ] 不对语料做事实性论断
+
+---
+
+### 9-E 终局写入
+
+#### 9-E-1 撰写汇总
+
+写入 `logs/grow/phase9/phase9-summary.md`：
+
+```markdown
+# Phase 9 语义聚合与洞察终章总结
+
+## 元数据治理
+- 治理前覆盖率（各字段）：...
+- 治理后覆盖率（各字段）：...
+- FLD9 执行批次：N 字段，累计回填 N 条
+
+## 聚合页建设
+- 新建 QRY2 聚合页：N 页
+- 聚合页类型清单：...
+- QRY3 lint：全部通过 / N 页有 WARNING
+
+## 洞察页建设
+- SCN26 发现候选：N 条（8 类分布：...）
+- 成文洞察页：N 篇
+- 洞察页清单：...
+
+## 技能级元页面
+- 新建技能页：N 篇（类型：...）
+- 面向未来维护者的 wiki 建设知识库
+```
+
+写入 `local/memory/grow_phase9_summary.md`：
+
+```markdown
+---
+wiki: {{wiki-name}}
+phase9_completed: {{YYYY-MM-DD}}
+fields_governed: [field1, field2, ...]
+query_pages_created: N
+insight_articles_created: N
+skill_pages_created: N
+---
+
+# Phase 9 语义聚合与洞察终章总结
+
+## 执行摘要
+## 元数据治理详情
+## 聚合页清单
+## 洞察页清单
+## 技能页清单
+## 最终结论与进入永久 maintenance 的声明
+```
+
+#### 9-E-2 State 写入
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['grow_phase'] = 'mature'
+s['phase9'] = {
+    'completed': 'YYYY-MM-DD',
+    'fields_governed': ['era', 'nationality', 'affiliation'],
+    'query_pages_created': N,
+    'insight_pages_created': N,
+    'skill_pages_created': N
+}
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+# 同步更新 butler.json（Phase 7-9 在 mature 状态下运行，保持标识一致）
+b = json.load(open('local/config/butler.json'))
+b['grow_phase'] = 'mature'
+json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2)
+print('Phase 9 状态固化完成')
+```
+
+#### 9-E-3 最终 git commit
+
+```bash
+git add logs/grow/phase9/
+git add local/memory/grow_phase9_summary.md
+git add local/state/grow_state.json
+# FLD9 可能修改了大量页面的 frontmatter
+git add docs/wiki/pages/
+git add docs/wiki/pages.json
+bash wiki/scripts/skill_commit.sh "phase9: 语义聚合终章（元数据治理 N 字段 + QRY2 N 页 + insight N 篇 + skill N 页）"
+```
+
+---
+
+### 9-X 退出条件
+
+- [ ] Phase 9 前置条件全部满足
+- [ ] 元数据治理完成：核心过滤字段覆盖率 ≥ 50%，逐字段有治理日志（9-A）
+- [ ] 聚合页建设完成：QRY2 创建 ≥ 4 类聚合页，QRY3 lint 全部无 error（9-B）
+- [ ] 聚合页渲染结果非空，覆盖面覆盖 wiki 主要类型（9-B）
+- [ ] 洞察页建设完成：type=insight 页面 ≥ 5 篇（含 Phase 6-D），每篇有论点+PN 引用（9-C）
+- [ ] 技能页建设完成：type=skill 页面 ≥ 3 篇（9-D）
+- [ ] `logs/grow/phase9/field-coverage-baseline.md` 存在（9-A）
+- [ ] `logs/grow/phase9/phase9-summary.md` 存在且完整（9-E）
+- [ ] `local/memory/grow_phase9_summary.md` 存在且完整（9-E）
+- [ ] state 中 `grow_phase = mature`，`phase9` 字段已写入（9-E）
+- [ ] 已执行最终 git commit（9-E）
+
+---
+
+### 与前面的 Phase 的关系
+
+| 依赖 | Phase 9 的前提 | 说明 |
+|------|---------------|------|
+| Phase 5 | QRY2 基因首次激活 | Phase 9 继承 Phase 5 的 QRY2 执行范式，但规模更大 |
+| Phase 6-D | 首批洞察文章 ≥ 3 篇 | Phase 9-C 在此基础上深挖到 5-10 篇 |
+| Phase 7 | SCN29 残差发现完成 | 确保所有实体已建页，聚合才有完整覆盖 |
+| Phase 8 | 长页面重组+PN 归零 | 确保每篇洞察引用的 PN 精确无误 |
+
+**Phase 9 与 Phase 5 的 QRY2 区别**：
+
+| 维度 | Phase 5 QRY2 | Phase 9 聚合页 |
+|------|-------------|---------------|
+| 前提 | 字段覆盖率 ≥ 30% | 字段覆盖率 ≥ 50%（经 9-A 系统治理）|
+| 配额 | 每窗 ≤ 2 页 | 无配额，一次性系统建设 4-8 页 |
+| 执行 | butler 每轮 1 页 | Workflow 并行一次建完 |
+| 范围 | 单一主题 | 覆盖所有主要类型和维度 |
+| 后缀检查 | QRY3 lint | QRY3 lint + 渲染非空确认 |
+
+---
+
+### 三条主线的并行关系
+
+```
+[9-A] 元数据治理（串行，每批次一个字段）
+       │
+       ▼
+[9-B] 聚合页系统建设 ──── Workflow parallel ──── 4-8 页同时建
+[9-C] 洞察页撰写     ──── Workflow parallel ──── 5-10 篇同时写
+[9-D] 技能级元页面   ──── Workflow parallel ──── 3-7 篇同时建
+
+三条线完成后：
+       │
+       ▼
+[9-E] 终局写入
+
+9-B 不依赖 9-C，9-C 不依赖 9-B，9-D 不依赖 9-B/9-C。
+9-B/C/D 均依赖 9-A（元数据治理为 query 块铺路）。
+9-B/C 可先于 9-D 完成，按 Workflow 各自调度。
+```
+
+---
+
+## Phase 10 — GROW 终局质检与总结（Final Quality Gate & Retrospective）
+
+> **定位**：Phase 1-9 全部完成后，GROW 流程的**最后一个 Phase**。不再建任何页面、不做任何发现、不写任何新的聚合页或洞察页。Phase 10 只做四件事：
+>
+> 1. **全库质量清零** — 对所有页面做最终 EXIT-GATE 抽样 + 质量档梳理 + QUO23/24 尾留问题归零
+> 2. **主页精选页调整** — 更新旗舰页面列表和主页布局，确保 Phase 9 新建的聚合页/洞察页在主页上有入口
+> 3. **EVV6 总结** — 跨类型的 EVV6 元反思汇总，评估 GROW 全程积累的类型模板体系
+> 4. **GROW 终局报告** — 撰写 `grow_summary.md`，完整记录 Phase 1-10 全周期
+>
+> 完成后：wiki 进入**永久 maintenance**，不再有 GROW Phase。
+
+---
+
+### 10-0 前置条件
+
+- [ ] Phase 1-9 全部完成（或经评估跳过的 Phase 已确认跳过）
+- [ ] Phase 9 退出条件全部满足
+- [ ] `logs/grow/phase9/phase9-summary.md` 存在
+- [ ] `docs/wiki/pages.json` 为最新
+- [ ] 过去 30 轮内无未提交的变更（git status clean）
+
+---
+
+### 10-A 全库质量快照
+
+**目标**：在最终质检前，先获取 wiki 的完整质量基线快照。
+
+#### 10-A-1 质量分布统计
+
+```bash
+python3 wiki/scripts/compute_quality.py --report 2>/dev/null || python3 -c "
+import json
+from collections import Counter
+
+d = json.load(open('docs/wiki/pages.json'))
+pages = d['pages']
+
+# 排除 chapter 和非词条
+entries = {k: v for k, v in pages.items()
+           if v.get('type') not in ('chapter', 'skill')}
+
+total = len(entries)
+quals = Counter()
+types = Counter()
+for v in entries.values():
+    quals[v.get('quality', 'stub')] += 1
+    types[v.get('type', '?')] += 1
+
+print('总词条数:', total)
+print()
+print('质量分布:')
+for q in ('premium', 'featured', 'standard', 'basic', 'stub'):
+    n = quals.get(q, 0)
+    print(f'  {q:10s} {n:4d}  ({n/total*100:5.1f}%)')
+print()
+print('类型分布:')
+for t, n in sorted(types.items(), key=lambda x: -x[1]):
+    print(f'  {t:15s} {n:4d}')
+"
+```
+
+写入 `logs/grow/phase10/quality-baseline.md`。
+
+#### 10-A-2 增量对比
+
+对比 Phase 6、Phase 9、Phase 10 的质量分布变化：
+
+| 质量档 | Phase 6 | Phase 9 | Phase 10 | 变化 |
+|--------|---------|---------|----------|------|
+| premium | N | N | N | ±N |
+| featured | N | N | N | ±N |
+| standard | N | N | N | ±N |
+| basic | N | N | N | ±N |
+| stub | N | N | N | ±N |
+
+#### 10-A-3 元数据覆盖率终局盘点
+
+对 Phase 9-A 治理后的字段做最终覆写率确认：
+
+```python
+import json
+d = json.load(open('docs/wiki/pages.json'))
+entries = {k: v for k, v in d['pages'].items()
+           if v.get('type') not in ('chapter', 'skill')}
+
+print('元数据覆盖率终局盘点:')
+for field in ['era', 'nationality', 'affiliation', 'field',
+              'born', 'died', 'tags', 'aliases', 'description',
+              'region', 'dynasty']:
+    filled = sum(1 for v in entries.values() if v.get(field))
+    rate = filled / len(entries) * 100 if entries else 0
+    flag = '✅' if rate >= 50 else '⚠️'
+    print(f'  {flag} {field:15s} {filled:4d}/{len(entries)} ({rate:5.1f}%)')
+```
+
+---
+
+### 10-B 最终 EXIT-GATE 质检
+
+**目标**：对全库最重要的页面执行一次全面 EXIT-GATE（五门检查），不对全库逐页跑（Phase 6/8 的 QUO23 已完成全库核验），而是抽检关键页面 + 修复尾留问题。
+
+#### 10-B-1 抽检对象
+
+| 优先级 | 对象 | 数量 | 理由 |
+|--------|------|------|------|
+| P0 | 主页旗舰页面（flagship-pages.md） | 30 页 | 主页门面，质量必须最高 |
+| P1 | Phase 9 新建聚合页 + 洞察页 | N 页 | 最新内容，异质风险最高 |
+| P2 | Phase 8 RFT9 重组页面 | N 页 | 重组可能引入新问题 |
+| P3 | quality=stub 的全部页面 | N 页 | 质量短板，决定是否升级或标记 |
+| P4 | 各 type 随机抽样 10% | N 页 | 覆盖广度 |
+
+#### 10-B-2 Workflow 并行 EXIT-GATE
+
+```javascript
+const targets = getExitGateTargets()  // 上述 P0-P4 列表
+const exitResults = await parallel(targets.map(t => () =>
+  agent(`对页面「${t.slug}」执行 EXIT-GATE 最终五门检查。
+
+## [最终版] EXIT-GATE 五门检查
+
+### G1 — 内容完整性
+- frontmatter 所有必填字段非空
+- 关键节是否存在（按 {t.type}-schema.md 模板）
+- 字节数是否低于同类均值 50%（异常缩水）
+
+### G2 — 格式与质量（E1-E9）
+| E# | 检查项 | 适用对象 |
+|----|--------|---------|
+| E1 | frontmatter 结构完整 | 全部 |
+| E2 | quality 不低于最低目标 | 全部 |
+| E3 | 必填字段非空：title/description/tags | 全部 |
+| E4 | 标题无 wikilink（## [[...]]） | 全部 |
+| E5 | PN 引注格式正确（全角括号+三位数）| 全部 |
+| E6 | 行文规范：无 AI 链式表达、段落合理 | 全部 |
+| E7 | 所有 blockquote 引文有 PN 引注 | 含 blockquote 的页面 |
+| E8 | 仅追加约束：旧 H2 节标题在新版中均有对应位置 | RCH2 深化过的页面 |
+| E9 | QRY2 后置：无悬挂 wikilink，query 覆盖率 ≥ 80% | type=list 聚合页 |
+
+### G3 — 写作质量
+- 关键断言有 PN 引用
+- 无重复叙事段落
+- 无主观评价词汇
+- 无 AI 链式破折号表达
+
+### G4 — 记录完整性
+- pages.json 中记录了正确的 type/quality/label
+- 页面文件存在于正确的 bucket 目录
+
+### G5 — 系统集成
+- 主页有此页面的链接（仅 P0+insight 页检查）
+- 相关聚合页可查询到本条目（仅 P0 检查）
+
+## 输出格式
+每页输出一条记录到 logs/grow/phase10/final-exit-gate.md：
+
+| {t.slug} | G1 | G2 | G3 | G4 | G5 | 结论 | 问题描述 |
+|----------|----|----|----|----|----|------|---------|
+`, {label: `EXIT-GATE:${t.slug}`, phase: 'EXIT-GATE 终审'}))
+))
+```
+
+#### 10-B-3 尾留修复
+
+汇总 `final-exit-gate.md` 中 FAIL 条目：
+
+| 严重度 | 定义 | 处理方式 |
+|--------|------|---------|
+| CRITICAL | G1/G2 FAIL 且影响面大 | 立即人工修复 |
+| WARNING | G3/G4 WARN 但页面可用 | 批量修复 |
+| INFO | G5 链接缺失 | 记录到主页调整候选（10-C） |
+
+FAIL 页面由 LLM 逐页修复后，重新运行对应 EXIT-GATE 确认。
+
+---
+
+### 10-C 主页精选页面更新
+
+**目标**：Review Phase 6 的 30 页旗舰列表，结合 Phase 7/8/9 的新增页面，调整精选页集，更新主页布局。
+
+#### 10-C-1 旗舰页面评估
+
+读取 `logs/grow/phase6/flagship-pages.md`（或 `logs/grow/phase6/flagship-qa.md`）的 30 页列表，逐一评估：
+
+- 此页是否仍值得在主页展示？（是否已被更好的页面替代？）
+- Phase 8 RFT9 是否改变了此页结构？
+- Phase 9 新建的聚合页/洞察页是否应取代某些旗舰页？
+
+根据评估结果，形成新的精选页列表（可少于/多于 30 页，通常 20-40 页）：
+
+```markdown
+# Phase 10 精选页面列表
+
+| slug | type | quality | SCN14 分 | 来源 | 主页展示 |
+|------|------|---------|---------|------|---------|
+| person-xxx | person | featured | 92 | Phase 6 旗舰 | ✅ 保留 |
+| query-xxx | list | standard | — | Phase 9 聚合页 | ✅ 新增 |
+| insight-yyy | insight | standard | — | Phase 9 洞察 | ✅ 新增 |
+| skill-zzz | skill | standard | — | Phase 9 技能页 | ❌ 不展示（面向维护者）|
+```
+
+#### 10-C-2 主页布局调整
+
+更新 `docs/wiki/home.md`（或 `docs/wiki/index.md`）：
+
+```markdown
+# {{Wiki Name}} — 知识库
+
+## 关于本 Wiki
+{{简介}}
+
+## 精选词条
+（列出 10-20 个最精选的旗舰页链接，配简短 description）
+
+## 按类型浏览
+::: query type=person GROUP_BY quality ...
+::: query type=event ...
+
+## 聚合视图
+- 聚合页链接列表
+- 洞察文章链接列表
+
+## 建设情况
+- 总词条数：N
+- 最后更新：YYYY-MM-DD
+```
+
+> 主页可以包含 `::: query` 块实现自动更新，也可用静态链接指向最重要的页面。
+
+#### 10-C-3 验收
+
+- [ ] 精选页面列表已更新（无需与 Phase 6 完全一致）
+- [ ] 主页包含精选词条入口
+- [ ] 主页包含按类型浏览入口（query 块或静态链接）
+- [ ] 主页包含聚合页/洞察页的导航入口
+- [ ] 主页美观可用，无断链
+
+---
+
+### 10-D 质量尾留清零
+
+**目标**：对全库所有 open 的质量问题做最终清零。
+
+#### 10-D-1 收集所有 open issues
+
+扫描以下文件（如存在），提取所有未关闭的问题：
+
+```bash
+for f in \
+  logs/grow/phase6/quo23-issues.md \
+  logs/grow/phase6/quo23-fix-summary.md \
+  logs/grow/phase6/chk6-issues.md \
+  logs/grow/phase8/quo23-issues.md \
+  logs/grow/phase8/quo24-issues.md \
+  logs/grow/phase8/rft9-failures.md \
+  logs/grow/phase10/final-exit-gate.md \
+  logs/butler/housekeeping-issues.md; do
+  if [ -f "$f" ]; then
+    echo "=== $(basename $f) ==="
+    grep -c "FAIL\|未处理\|open\|pending" "$f" 2>/dev/null || echo "0"
+  fi
+done
+```
+
+若仍有 open issues，记录到 `logs/grow/phase10/pending-issues.md` 并逐条确认处置。
+
+#### 10-D-2 最终 QUO23/QUO24 抽检
+
+对 Phase 8 标记为 FAIL 回滚的页面、以及 Phase 10 EXIT-GATE G3 有 WARNING 的页面，重新运行 QUO23 和 QUO24 确认 PN 归零：
+
+```javascript
+const problemPages = getProblemPages()
+await parallel(problemPages.map(p => () =>
+  agent(`对页面「${p.slug}」执行 QUO23 + QUO24 双轨核验。
+
+## QUO23：行内 PN 断言核验
+- 提取所有行内 PN（排除 blockquote）
+- 关键词覆盖率计算，分类 ok/wrong_pn/no_citation_needed/not_in_corpus
+- 修复 wrong_pn / no_citation_needed
+
+## QUO24：引文 PN 准确度核验
+- 扫描所有含 PN 的 blockquote
+- PN 存在性检查 + 字符相似度 ≥ 85%
+- 修复 pn_not_found / text_mismatch
+
+输出问题列表到 logs/grow/phase10/final-quo-{p.slug}.md
+`, {label: `FINAL-QUO:${p.slug}`, phase: '最终 PN 核验'}))
+))
+```
+
+#### 10-D-3 质量档升级建议（可选）
+
+对 quality=stub 但已有足够内容的页面，建议升级为 basic；对 quality=basic 但不低于 standard 标准的页面，标记为候选升级。
+
+输出到 `logs/grow/phase10/quality-upgrade-suggestions.md`，不自动执行（留到 maintenance 阶段）。
+
+---
+
+### 10-E EVV6 全库元反思总结
+
+**目标**：对 GROW 全程积累的类型模板体系做一次跨类型元反思总结——不是每个类型单独跑 EVV6（Phase 2.1-Z-0 已做过），而是汇总分析全部类型的模板演变轨迹。
+
+#### 10-E-1 收集各类型的模板状态
+
+从各类型的历史 EVV5/EVV6 日志中提取状态：
+
+```bash
+# 列出所有类型模板
+ls local/template/*-schema.md 2>/dev/null | sed 's/.*\///; s/-schema.*//'
+```
+
+对每个类型，检查以下信息（写入 `logs/grow/phase10/type-template-summary.md`）：
+
+```python
+import json, pathlib
+
+# 读取 pages.json 获取各 type 的质量分布
+pages = json.load(open('docs/wiki/pages.json'))['pages']
+types = {}
+for slug, info in pages.items():
+    t = info.get('type', '?')
+    if t in ('chapter', 'skill'):
+        continue
+    if t not in types:
+        types[t] = {'total': 0, 'quality': {'premium': 0, 'featured': 0, 'standard': 0, 'basic': 0, 'stub': 0}}
+    types[t]['total'] += 1
+    types[t]['quality'][info.get('quality', 'stub')] += 1
+
+# 检查模板文件是否存在
+template_dir = pathlib.Path('local/template')
+print('| type | 词条数 | quality 分布 | 模板文件 | 模板状态 | EVV6 记录 |')
+print('|------|--------|-------------|---------|---------|----------|')
+for t, data in sorted(types.items(), key=lambda x: -x[1]['total']):
+    q = data['quality']
+    q_str = f"stub {q['stub']}/basic {q['basic']}/std {q['standard']}/feat {q['featured']}/prem {q['premium']}"
+    has_template = '✅' if (template_dir / f'{t}-schema.md').exists() else '❌'
+    print(f'| {t:12s} | {data["total"]:5d} | {q_str} | {has_template} | TBD | TBD |')
+```
+
+#### 10-E-2 模板全面性分析
+
+评估现有模板体系是否覆盖了 wiki 中所有实际存在的类型：
+
+- 缺少模板的类型（有词条但无 `{type}-schema.md`）→ 如果词条数 ≥ 5，模板缺失是一个风险
+- 模板有但词条为 0 的类型 → 可能是废弃类型，考虑从 `pages.json` 中清理或保留定义
+- 模板质量评估：是否有清晰的质量评分标准、写作约束、必填/可选节标注
+
+每个类型的模板状态写入后，汇总为一个**模板体系健康矩阵**：
+
+```markdown
+# Template System Health Matrix
+
+| type | pages | template | EVV5 done | EVV6 status | notes |
+|------|-------|----------|-----------|-------------|-------|
+| person | 120 | ✅ | ✅ 3 rounds | ✅ converged | solid |
+| event | 45 | ✅ | ✅ 2 rounds | ✅ converged | solid |
+| concept | 67 | ✅ | ✅ 3 rounds | ⚠️ partial | missing era field guideline |
+| ... | ... | ... | ... | ... | ... |
+```
+
+#### 10-E-3 EVV6 总结陈述
+
+基于以上分析，撰写 `local/memory/evv6_summary.md`：
+
+```markdown
+# EVV6 全库元反思总结
+
+## 模板体系总览
+
+- 总类型数：N
+- 有模板的类型：N
+- EVV6 收敛类型：N
+- EVV6 部分收敛：N
+- 无模板但有词条的类型：N
+
+## 收敛评估
+
+| 类型 | EVV6 状态 | 最终模板变更次数 | 模板可用性 |
+|------|-----------|----------------|-----------|
+| person | ✅ 收敛 | 3 | 可直接用于 butler |
+| event | ✅ 收敛 | 2 | 可直接用于 butler |
+
+## 遗留问题
+
+- 需改进的模板：...
+- 缺失模板的类型：...（词条数 N）
+
+## 整体评估
+
+GROW 全程积累的模板体系总体 {收敛/基本可用/仍需要关注}。
+```
+
+---
+
+### 10-F GROW 终局报告（grow_summary）
+
+**目标**：撰写 GROW 全周期完整总结报告——GROW 流程输出的最终文档，记录 Phase 1-10 每阶段的执行情况和核心发现。
+
+#### 10-F-1 逐阶段回顾
+
+从各 Phase 的 summary 文件中提取关键数据：
+
+```python
+# 读取各 phase 的 summary 文件
+import json, pathlib
+
+reports = {}
+
+# Phase 2 总结（广度扩张）
+if (pathlib.Path('local/memory/grow_phase2_summary.md').exists()):
+    reports['phase2'] = '存在'
+# Phase 3 总结（深度扩张）
+if (pathlib.Path('local/memory/grow_phase3_summary.md').exists()):
+    reports['phase3'] = '存在'
+# Phase 4 总结
+if (pathlib.Path('local/memory/grow_phase4_summary.md').exists()):
+    reports['phase4'] = '存在'
+# Phase 5 总结
+if (pathlib.Path('local/memory/grow_phase5_summary.md').exists()):
+    reports['phase5'] = '存在'
+# Phase 6 总结
+if (pathlib.Path('local/memory/grow_phase6_summary.md').exists()):
+    reports['phase6'] = '存在'
+# Phase 7 总结（如有）
+if (pathlib.Path('local/memory/grow_phase7_summary.md').exists()):
+    reports['phase7'] = '存在'
+# Phase 8 总结
+if (pathlib.Path('local/memory/grow_phase8_summary.md').exists()):
+    reports['phase8'] = '存在'
+# Phase 9 总结
+if (pathlib.Path('local/memory/grow_phase9_summary.md').exists()):
+    reports['phase9'] = '存在'
+
+print(f'已找到 {len(reports)} 个 Phase 总结文件：')
+for k in sorted(reports.keys()):
+    print(f'  - Phase {k}')
+```
+
+#### 10-F-2 关键指标聚合
+
+统计 GROW 全程的累计数据：
+
+| 指标 | Phase 0 | 当前 | 变化 |
+|------|---------|------|------|
+| 词条总数 | N | N | +N |
+| 类型数 | N | N | +N |
+| stub 比率 | N% | N% | ±N% |
+| featured+ 比率 | N% | N% | ±N% |
+| wikilink 总数 | N | N | +N |
+| 模板文件数 | N | N | +N |
+| 使用过的 gene 数 | — | N | — |
+| butler 运行总轮数 | — | N | — |
+
+#### 10-F-3 撰写终局报告
+
+写入 `local/memory/grow_summary.md`：
+
+```markdown
+# GROW 终局报告 — {{Wiki Name}}
+
+> 本文档是 GROW 流程的最终产出，记录 Phase 1-10 全周期执行情况。
+> 完成此报告后，wiki 进入永久 maintenance 模式。
+
+---
+
+## 基本信息
+
+| 字段 | 内容 |
+|------|------|
+| Wiki 名称 | {{Wiki Name}} |
+| GROW 启动日期 | {{YYYY-MM-DD}} |
+| GROW 完成日期 | {{YYYY-MM-DD}} |
+| 历时 | {{N}} 天 / {{N}} 轮 |
+| MEMEX_ROOT | {{path}} |
+
+---
+
+## Phase 执行摘要
+
+| Phase | 名称 | 状态 | 主要产出 | 用时 |
+|-------|------|------|---------|------|
+| 0 | 基线摸底 | ✅ | grow_baseline.md | N 轮 |
+| 1 | 种子层 | ✅ | N 个类型 Pilot | N 轮 |
+| 2 | 广度扩张 | ✅ | N 词条扩展 | N 轮 |
+| 3 | 深度扩张 | ✅ | N 词条深度 | N 轮 |
+| 4 | 全库体检 | ✅ | N 个问题修复 | N 轮 |
+| 5 | 深化与洞察 | ✅ | N 页精选 + N 洞察 | N 轮 |
+| 6 | 洞察落地 | ✅ | 30 旗舰 + N insight | N 轮 |
+| 7 | 残差发现 | ✅/跳过 | N 实体补建 | N 轮 |
+| 8 | 质量重组 | ✅ | N 页 RFT9 + PN 归零 | N 轮 |
+| 9 | 语义聚合 | ✅ | N 聚合页 + N 洞察 | N 轮 |
+| 10 | 终局质检 | ✅ | 本报告 | N 轮 |
+
+---
+
+## 关键指标
+
+### 页面指标
+- 词条总数：{{N}}
+- 类型分布：{{type1: N, type2: N, ...}}
+- 质量分布：
+  - premium: N（N%）
+  - featured: N（N%）
+  - standard: N（N%）
+  - basic: N（N%）
+  - stub: N（N%）
+- featured+ 比率：N%（搜索热度前 10%，无硬性目标）
+- stub 比率：N%（目标：<5%）
+
+### 模板体系
+- 类型模板数：N
+- EVV6 收敛类型：N
+- 有词条无模板类型：N
+
+### 语义网络
+- wikilink 总数：N
+- 聚合页数（type=list）：N
+- 洞察页数（type=insight）：N
+- 技能页数（type=skill）：N
+
+### PN 质量
+- QUO23 最终 wrong_pn 归零：✅
+- QUO23 最终 no_citation_needed 归零：✅
+- QUO24 最终 pn_not_found 归零：✅
+- QUO24 最终 text_mismatch 归零：✅
+
+---
+
+## 经验与反思
+
+### 最成功的实践
+1. {经验1}
+2. {经验2}
+
+### 主要教训
+1. {教训1}
+2. {教训2}
+
+### 建议留给维护者的注意事项
+1. {建议1}
+2. {建议2}
+
+---
+
+## 最终结论
+
+**{{Wiki Name}}** 从 {{Phase 0 启动日期}} 开始 GROW 流程，
+经过 {{N}} 个 Phase、{{N}} 轮 butler 迭代，于 {{YYYY-MM-DD}} 完成全部建设目标。
+
+Wiki 当前处于成熟状态，具备：
+- 完整的类型模板体系
+- 高质量的词条内容池
+- 可动态更新的语义聚合视图
+- 跨实体的关联洞察
+- 覆盖全库的 PN 精确核验
+
+即日起转入永久 maintenance 模式。
+
+> *GROW 流程到此结束。感谢所有参与建设的过程。*
+```
+
+---
+
+### 10-G 永久 Maintenance 移交
+
+#### 10-G-1 State 固化
+
+```python
+import json
+s = json.load(open('local/state/grow_state.json'))
+s['grow_phase'] = 'mature'
+s['grow_completed'] = True
+s['phase10'] = {
+    'completed': 'YYYY-MM-DD',
+    'last_round': N,
+    'total_rounds': N,
+    'exit_gate_pass_rate': 'N/N',
+    'final_quality_premium_featured': 'N%',
+    'final_quality_stub': 'N%'
+}
+s['phase10_grow_summary'] = {
+    'phases_completed': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'phases_skipped': [],
+    'total_pages': N,
+    'total_types': N,
+    'grow_start_date': 'YYYY-MM-DD',
+    'grow_end_date': 'YYYY-MM-DD'
+}
+s['last_updated_round'] = s['counters']['current_round']
+json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
+
+# butler 模式切换
+b = json.load(open('local/config/butler.json'))
+b['grow_phase'] = 'mature'
+b['mode'] = 'maintenance'
+b['grow_completed'] = True
+json.dump(b, open('local/config/butler.json', 'w'), ensure_ascii=False, indent=2)
+
+print('=' * 50)
+print(f'  GROW 流程已全部完成')
+print(f'  wiki 已进入永久 maintenance 模式')
+print(f'  总轮次: N')
+print(f'  完成日期: YYYY-MM-DD')
+print('=' * 50)
+```
+
+#### 10-G-2 最终 git commit
+
+```bash
+git add logs/grow/phase10/
+git add local/memory/grow_summary.md
+git add local/memory/evv6_summary.md
+git add local/state/grow_state.json
+git add local/config/butler.json
+# 主页调整
+git add docs/wiki/home.md
+git add docs/wiki/pages.json
+# 修改过的页面
+git add docs/wiki/pages/
+bash wiki/scripts/skill_commit.sh "phase10: GROW 终局完成（wiki 转入永久 maintenance）"
+echo "GROW 流程已全部完成。不建议再执行 GROW 相关变动。"
+```
+
+#### 10-G-3 Maintenance 模式下 butler 的职责变更
+
+进入 permanent maintenance 后，butler 的运行模式应调整为：
+
+| 原 GROW 职责 | Maintenance 职责 |
+|-------------|----------------|
+| 建新词条（NEW1） | ❌ 停止（除非有紧急遗漏）|
+| 类型扩张（SCN27） | ❌ 停止 |
+| 聚合页建设（QRY2） | ❌ 停止，已有的 query 块自动更新 |
+| 全库扫描（SCN28/SCN29） | ❌ 停止 |
+| RFT 重组 | ❌ 停止 |
+| EVV 类型反思 | ❌ 停止 |
+| — | — |
+| 链接巡检（BLK3/BLK4） | ✅ 保留（周期性 wikify）|
+| 格式巡检（CHK6/LNT14） | ✅ 保留（按需执行）|
+| PN 核验（QUO6/QUO7） | ✅ 保留（增量修复）|
+| 质量抽检 | ✅ 保留（每 N 轮一次）|
+| ADM4 提交 | ✅ 保留（继续定期 commit）|
+| 小幅度 fix | ✅ 保留（单页问题）|
+
+---
+
+### 10-X 退出条件
+
+- [ ] Phase 10 前置条件全部满足（10-0）
+- [ ] 全库质量快照已生成（`quality-baseline.md` 存在，10-A）
+- [ ] 元数据覆盖率终局已盘点（10-A-3）
+- [ ] EXIT-GATE 抽检覆盖 P0-P4 所有页面（final-exit-gate.md 存在，10-B）
+- [ ] EXIT-GATE FAIL 条目已修复或确认跳过（10-B-3）
+- [ ] 主页精选页面已更新（10-C）
+- [ ] 主页布局已调整，包含各类型入口（10-C）
+- [ ] 所有 open issues 已处置（10-D-1）
+- [ ] QUO23/24 最终核验已执行，问题归零（10-D-2）
+- [ ] EVV6 全库元反思总结已撰写（`evv6_summary.md` 存在，10-E）
+- [ ] GROW 终局报告已撰写（`grow_summary.md` 存在，10-F）
+- [ ] state 中 `grow_phase = mature`，`grow_completed = True`（10-G）
+- [ ] butler 模式已切换为 maintenance（10-G）
+- [ ] 已执行最终 git commit（10-G）
+- [ ] 本 wiki 的 GROW 流程声明结束（10-G）
+
+---
+
+> **至此 GROW 流程全部完成。** Phase 1-10 的每一步都在本文档中有详细规范。执行各 Phase 时，找到对应节按步骤操作即可。
+>
+> 各 Phase 的独立产出位于：
+> - Phase 总结报告：`local/memory/grow_phase*.md`
+> - 各 Phase 日志：`logs/grow/phase*/`
+> - 基因表达日志：`logs/gene-express/`
+> - 最终总结：`local/memory/grow_summary.md`
