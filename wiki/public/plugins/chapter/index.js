@@ -66,7 +66,7 @@ function injectChapterNav(core, pid, meta, defaultBookLabel, tocPageId = '目录
   const book = meta.book;
   const siblings = Object.entries(pages)
     .filter(([, m]) => m.type === 'chapter' && m.book === book)
-    .sort(([, a], [, b]) => (a.book_seq || 0) - (b.book_seq || 0));
+    .sort(([, a], [, b]) => (a.book_seq ?? a.chapter ?? 0) - (b.book_seq ?? b.chapter ?? 0));
 
   const idx = siblings.findIndex(([id]) => id === pid);
   const prev = idx > 0 ? siblings[idx - 1] : null;

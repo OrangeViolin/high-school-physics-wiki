@@ -150,6 +150,10 @@ def build_registry(pages_root: Path) -> dict:
 
         pages[pid] = entry
 
+        # 自动补 book_seq（RFC-liangjing-0002）：type=chapter 且前端未显式提供时，用 chapter 字段
+        if entry.get("type") == "chapter" and "book_seq" not in entry and "chapter" in entry:
+            entry["book_seq"] = entry["chapter"]
+
         # lint：含 pn_prefix 的页面 type 必须为 chapter
         if front.get("pn_prefix") and entry.get("type") != "chapter":
             print(f"[warn] {pid}: 含 pn_prefix 但 type={entry['type']!r}，应为 chapter", file=sys.stderr)
