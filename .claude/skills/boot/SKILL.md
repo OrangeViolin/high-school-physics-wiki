@@ -244,6 +244,31 @@ if r<50: print(f'  → 疑似摘要而非实例化（<50%），补全后重新�
 ✅ Phase N 完成 / ⚠️ Phase N partial（跳过 K 项，见末尾汇总）
 ```
 
+### BIRTH 实例化自检（RFC-memex-0034）
+
+所有 Phase 完成后，在输出汇总之前执行以下自检：
+
+```bash
+# 1. 行数比
+SPEC_LINES=$(wc -l < "$MEMEX_ROOT/BIRTH.spec.md")
+LOCAL_LINES=$(wc -l < BIRTH.md)
+RATIO=$(echo "scale=2; $LOCAL_LINES / $SPEC_LINES" | bc)
+if (( $(echo "$RATIO < 0.60" | bc -l) )); then
+  echo "⚠ BIRTH 行数比 ${RATIO}（期望 ≥ 0.60），实例化不完整"
+fi
+
+# 2. 子节扫描
+MISSING=$(grep -oP '^### \d+-\w+' "$MEMEX_ROOT/BIRTH.spec.md" | while read h; do
+  grep -qF "$h" BIRTH.md || echo "MISSING: $h"
+done)
+if [[ -n "$MISSING" ]]; then
+  echo "⚠ 缺失子节："
+  echo "$MISSING"
+fi
+```
+
+发现不达标时，回到对应 Phase 补全后再输出汇总。
+
 所有 Phase 完成后输出汇总：
 
 ```
