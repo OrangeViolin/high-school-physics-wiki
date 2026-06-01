@@ -50,29 +50,99 @@ class TestV2HistoryCore(unittest.TestCase):
         self.assertEqual(_apply_delta(["a", "c"], [["ins", 1, "b"]]), ["a", "b", "c"])
         self.assertEqual(_apply_delta(["a", "b"], [["ins", 2, "c"]]), ["a", "b", "c"])
 
-    def test_apply_delta_multi_del_desc(self):
-        """多条删除：按降序排序，高位 delete 不影响低位索引。
-        RFC-liangjing-0026 修复：旧算法遍历 dl 顺序时，先删低位索引会改变后面高位的位置。"""
-        ln = ["a", "b", "c", "d", "e"]
-        # del 索引 1 ("b") 和 3 ("d")，顺序无关应当正确
-        self.assertEqual(_apply_delta(ln, [["del", 1], ["del", 3]]), ["a", "c", "e"])
-        # 反向顺序
-        self.assertEqual(_apply_delta(ln, [["del", 3], ["del", 1]]), ["a", "c", "e"])
+    def test_apply_delta_multi_del_sequential(self):
+        """多条删除：按 dl 顺序逐 op 应用，每个 op 的 index 指当时的 result。
 
-    def test_apply_delta_multi_ins_asc(self):
-        """多条插入：按降序排序，高索引先插不影响低索引位置。
-        插入位置指向原数组，ins 2 在原数组末尾，ins 0 在开头。"""
-        ln = ["b", "d"]
-        self.assertEqual(_apply_delta(ln, [["ins", 0, "a"], ["ins", 2, "c"]]), ["a", "b", "d", "c"])
-        self.assertEqual(_apply_delta(ln, [["ins", 2, "c"], ["ins", 0, "a"]]), ["a", "b", "d", "c"])
+        RFC-memex-0036：_compute_delta 输出 dl 时按 reversed get_opcodes，
+        所以同段 del 是降序排的（先删高 idx）；按 dl 顺序应用恰好正确。
+        本测试用 _compute_delta 真实产出，不要手写"顺序无关"的反例。
+        """
+        # [a,b,c,d,e] → [a,c,e]：_compute_delta 会输出 [del 3, del 1]
+        dl = _compute_delta(["a", "b", "c", "d", "e"], ["a", "c", "e"])
+        self.assertEqual(_apply_delta(["a", "b", "c", "d", "e"], dl), ["a", "c", "e"])
 
-    def test_apply_delta_mixed(self):
-        """混合 del + ins。"""
-        result = _apply_delta(["a", "b", "c", "d"], [["del", 1], ["del", 2], ["ins", 1, "x"]])
-        self.assertEqual(result, ["a", "x", "d"])
-        # 不同语义：del 2,3 删除原索引 2("c")和3("d")，ins 1 在 1 插"x"
-        result2 = _apply_delta(["a", "b", "c", "d"], [["ins", 1, "x"], ["del", 2], ["del", 3]])
-        self.assertEqual(result2, ["a", "x", "b"])
+        # 顺序敏感性：反向 dl 在新语义下结果不同（这是设计，不是 bug）
+        # [del 1, del 3] on [a,b,c,d,e]: del 1→[a,c,d,e], del 3→[a,c,d]，不等于 [a,c,e]
+        self.assertEqual(
+            _apply_delta(["a", "b", "c", "d", "e"], [["del", 1], ["del", 3]]),
+            ["a", "c", "d"])
+
+    def test_apply_delta_multi_ins_sequential(self):
+        """多条插入：dl 顺序敏感，每个 ins 的 idx 指当时 result 的位置。
+
+        _compute_delta 对同段 ins 按 reversed j 输出（同一 i1 上重复 ins），
+        逐 op 应用时形成"在 i1 处依次插入，先插入的被后插入的推后"，
+        最终顺序正确。
+        """
+        # [b,d] → [a,b,d,c]：_compute_delta 输出 [ins 2 c, ins 0 a]
+        dl = _compute_delta(["b", "d"], ["a", "b", "d", "c"])
+        self.assertEqual(_apply_delta(["b", "d"], dl), ["a", "b", "d", "c"])
+
+        # 同一 ins idx 多次（来自 _compute_delta 反向 j 输出）
+        # parent=[X], current=[A,B,C,X]：dl=[ins 0 C, ins 0 B, ins 0 A]
+        # 按顺序执行：[C,X] → [B,C,X] → [A,B,C,X]
+        dl2 = [["ins", 0, "C"], ["ins", 0, "B"], ["ins", 0, "A"]]
+        self.assertEqual(_apply_delta(["X"], dl2), ["A", "B", "C", "X"])
+
+    def test_apply_delta_double_replace_dispersed(self):
+        """双 replace 分散——正是 681f9a1"排序批量"版本错的场景。
+
+        parent=[A,B,C,D,E] → current=[A,X,C,Y,E]
+        _compute_delta 输出 [del 3, ins 3 Y, del 1, ins 1 X]
+
+        新 _apply_delta（顺序 splice）：
+          del 3:    [A,B,C,E]
+          ins 3 Y: [A,B,C,Y,E]
+          del 1:    [A,C,Y,E]
+          ins 1 X: [A,X,C,Y,E] ✓
+
+        旧 _apply_delta（先全 del 后全 ins，各降序）：
+          del 3:   [A,B,C,E]
+          del 1:   [A,C,E]       ← result 缩到 3 元素
+          ins 3 Y: insert(3) on len=3 → append → [A,C,E,Y]
+          ins 1 X: [A,X,C,E,Y] ✗ 行序乱
+
+        旧测试集合体没覆盖此场景，导致错版本伪装"通过测试"5 个月。
+        """
+        parent = ["A", "B", "C", "D", "E"]
+        current = ["A", "X", "C", "Y", "E"]
+        dl = _compute_delta(parent, current)
+        self.assertEqual(_apply_delta(parent, dl), current)
+
+    def test_apply_delta_js_parity(self):
+        """Python _apply_delta 必须与 JS plugins/recent/line-resolver.js
+        applyDelta 行为字节一致（顺序 splice 语义）。
+
+        JS 算法：
+            for (const op of dl) {
+              if (op[0] === 'del') result.splice(op[1], 1);
+              else if (op[0] === 'ins') result.splice(op[1], 0, op[2]);
+            }
+
+        本测试用 Python 精确复刻 JS 算法作为参照，对随机 (parent, current)
+        生成 dl 后比较两版输出。
+        """
+        import random
+
+        def js_apply_reference(ln, dl):
+            result = list(ln)
+            for op in dl:
+                if op[0] == "del":
+                    if op[1] < len(result):
+                        del result[op[1]]
+                elif op[0] == "ins":
+                    idx = min(op[1], len(result))
+                    result.insert(idx, op[2])
+            return result
+
+        rng = random.Random(42)
+        alphabet = list("ABCDEFGHIJKLMNOP")
+        for _ in range(100):
+            parent = [rng.choice(alphabet) for _ in range(rng.randint(0, 12))]
+            current = [rng.choice(alphabet) for _ in range(rng.randint(0, 12))]
+            dl = _compute_delta(parent, current)
+            self.assertEqual(_apply_delta(parent, dl), js_apply_reference(parent, dl),
+                             f"Python/JS divergence on parent={parent} current={current}")
 
     def test_apply_delta_del_beyond_len(self):
         """del 索引 ≥ len(result) 时跳过不崩。"""
