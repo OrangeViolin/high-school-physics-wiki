@@ -125,19 +125,25 @@ def _compute_delta(parent_ln: list[str], current_ln: list[str]) -> list[list]:
 
 
 def _apply_delta(ln: list[str], dl: list[list]) -> list[str]:
-    """Apply delta operations to line list.
-    Sorts del ops in DESCENDING order so deleting a high index doesn't shift lower ones.
+    """Apply delta operations to line list, in dl order.
+
+    Matches JS ``applyDelta`` (plugins/recent/line-resolver.js) semantics:
+    each op's index refers to the result state at that point in execution,
+    not the original ``ln``. ``_compute_delta`` emits dl in reverse order
+    so this sequential application keeps indices valid throughout.
+
+    RFC-memex-0036: the previous implementation sorted del/ins separately
+    and applied in batches, which broke ``_compute_delta``'s reverse-order
+    invariant and caused 85% of liangjing's delta to diverge from JS output.
     """
-    if not dl:
-        return list(ln)
-    del_ops = sorted([op for op in dl if op[0] == "del"], key=lambda x: -x[1])
-    ins_ops = sorted([op for op in dl if op[0] == "ins"], key=lambda x: -x[1])
     result = list(ln)
-    for op in del_ops:
-        if op[1] < len(result):
-            del result[op[1]]
-    for op in ins_ops:
-        result.insert(op[1], op[2])
+    for op in dl:
+        if op[0] == "del":
+            if op[1] < len(result):
+                del result[op[1]]
+        elif op[0] == "ins":
+            idx = min(op[1], len(result))
+            result.insert(idx, op[2])
     return result
 
 
