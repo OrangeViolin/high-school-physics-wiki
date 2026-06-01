@@ -1126,9 +1126,9 @@ TOC 页面标准：文件名按语言（`en` → `TOC.md`，`zh` → `目录.md`
   ```
   确认 D01–D07 全部通过（章节数据完整性、配置字段存在、首页可达、编码洁净、TOC wikilink 可解析、导航配置连续）。
   若 D06 提示重启持久化需验证，手动执行 `./wiki-daemon.sh restart` 后重跑确认。
-- [ ] 回填修订历史：运行 `backfill_recent.py --public docs/wiki`
+- [ ] 回填修订历史：运行 `backfill_recent.py --mode hybrid --public docs/wiki`
   ```bash
-  python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
+  python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --mode hybrid --public docs/wiki
   ```
   确认输出显示所有章节页面均有 1 条初始修订记录（`共 N 个页面，N 条修订记录`）。
 - [ ] commit `docs/wiki/pages/`、`pages.json`、`pages.lite.json`、`local/config/home.js`、`docs/wiki/images/` 及修订历史文件
@@ -2167,7 +2167,7 @@ python3 wiki/scripts/build_registry.py
 - [ ] 发现的工作流问题已记录为 RFC（堵塞性）或加入 housekeeping 队列
 - [ ] 回填修订历史：
   ```bash
-  python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --public docs/wiki
+  python3 "$MEMEX_ROOT/wiki/scripts/backfill_recent.py" --mode hybrid --public docs/wiki
   ```
 - [ ] commit: `pilot: Phase 9 complete — {N} types × 15 pages, templates finalized`
 
@@ -2228,6 +2228,8 @@ EVV5/EVV6 遗留问题（共 N 条）：
 
 ════════════════════════════════════════
 ```
+
+- [ ] **history 数据完整性检查**：确认 `docs/wiki/recent.lite.jsonl` 存在且非空，`docs/wiki/history/` 下至少有章节页面的初始修订记录。若为空，重新运行 `backfill_recent.py --mode hybrid --public docs/wiki`
 
 ### 10-B Boot 过程复盘
 
