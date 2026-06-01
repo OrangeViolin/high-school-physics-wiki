@@ -10,9 +10,10 @@
 #   css/memex.min.{hash}.css — 样式表（带内容哈希）
 #   css/memex.min.css        — 同上无版本名副本
 #   plugins.json       — 插件清单（供工具链读取）
+#   plugins/           — 插件源文件副本（兼容旧版动态加载路径）
 #   LocalSettings.js   — 本地配置模板（新 wiki 复制到 docs/wiki/local/ 后修改）
 #
-# CDN 部署只需 js/ 和 css/ 两个目录，无需 plugins/ 目录。
+# CDN 部署主要依赖 js/ 和 css/；plugins/ 作为兼容性兜底，供仍走动态 import 路径的旧版引擎使用。
 # 本地开发（localhost）由 serve.js 提供源文件，走动态 import 路径，不使用此 bundle。
 
 set -euo pipefail
@@ -92,6 +93,17 @@ echo "{\"css\":\"memex.min.$CSS_HASH.css\",\"js\":\"memex.min.$JS_HASH.js\"}" > 
 
 echo "→ 复制 plugins.json ..."
 cp "$PUBLIC_DIR/plugins.json" "$DIST_DIR/plugins.json"
+
+echo "→ 复制 plugins/ 源文件（兼容旧版动态加载路径） ..."
+mkdir -p "$DIST_DIR/plugins"
+# 复制每个插件目录；排除 README、测试与 node_modules，保留运行所需源文件
+rsync -a \
+  --exclude='README.md' \
+  --exclude='__tests__' \
+  --exclude='*.test.js' \
+  --exclude='*.test.mjs' \
+  --exclude='node_modules' \
+  "$PUBLIC_DIR/plugins/" "$DIST_DIR/plugins/"
 
 echo "→ 生成 LocalSettings.js 模板 ..."
 cat > "$DIST_DIR/LocalSettings.js" << 'SETTINGS'
