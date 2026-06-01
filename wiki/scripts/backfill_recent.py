@@ -159,6 +159,8 @@ def scan_by_mtime(args) -> int:
     regs = _load_registries(line_index_dir)
 
     for rel_path, page, _mtime in page_files:
+        if args.only_page and page != args.only_page:
+            continue
         src_path = pages_root / rel_path
         content = src_path.read_text(encoding="utf-8")
         sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
@@ -353,6 +355,8 @@ def _rotate_all(lite_entries: list[dict], diff_entries: list[dict]
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only-page", default=None,
+                    help="只处理指定 page slug（调试 / 局部回填用）")
     ap.add_argument("--public", default=None,
                     help="wiki public 目录（含 pages/、history/）；默认 site/wiki")
     ap.add_argument("--mode", choices=["git", "mtime", "hybrid"], default="git",
@@ -407,6 +411,8 @@ def main() -> int:
 
         for rel in page_files:
             page = Path(rel).stem
+            if args.only_page and page != args.only_page:
+                continue
             content = git_file_at(c["hash"], rel)
             if content is None:
                 continue
