@@ -40,3 +40,74 @@
 **GitHub issue**: https://github.com/baojie/memex/issues/252
 
 ---
+
+## ADM2 实施（2026-06-02）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | pn_patterns.VOL 放宽到 1–3 字符 | ✅ | `[A-Za-z0-9]{3}` → `[A-Za-z0-9]{1,3}` + 注释 |
+| 2 | build_fts_index 去重键改 pn_prefix | ✅ | seen 用 pn_prefix 字符串，回退 seq；排序键 (pn_prefix, seq) |
+| 3 | LAW.spec.md VVV 约束与 pn_prefix 唯一性 | ✅ | §三 三段 PN 节补充两条说明 |
+| 4 | build_sentence_index 不动 | ✅ | 已确认现行 normalize_pn + sid 前缀匹配为正确设计 |
+
+**规范检查**: OK（`python3 -m py_compile` 通过）
+**安全检查**: OK（无 memex 路径外写入，无凭据，无破坏性操作）
+
+**Commits**:
+- `6267f75`: fix(pn): 修复 volume PN 方案端到端不被支持（RFC-memex-0039）
+
+---
+
+## ADM3 Review（2026-06-02）
+
+**结论**: faithful
+
+| RFC 项 | commit 6267f75 落地情况 |
+|--------|------------------------|
+| VOL 放宽 + 文档化 | pn_patterns.py:28 + LAW.spec.md §三 |
+| FTS 去重键修正 | build_fts_index.py:235-264 + 排序键 :271-273 |
+| sentence_index 不动 | 已说明设计意图，未改动 |
+
+**差异说明**: 无。accept-modified 调整方向全部按 ADM1 落地。
+**回归风险**: 单卷 standard wiki 因 `pn_prefix` 为空字符串落回 seq 去重，行为不变。volume 方案下 `pn_prefix=VVV-NNN` 字符串排序与既往按 chapter_num 排序在卷内一致。
+**RFC Status 更新**: implemented（无独立 RFC 文件，仅记录日志）
+**Issue 关闭**: 是
+
+---
+
+## 补正与测试覆盖（2026-06-02）
+
+**触发**：
+1. 用户反馈：VVV 宽度上限应为 4（如 BPLI/2024 风格卷代号），不只 3
+2. 用户要求：为修改的 `pn_patterns.py` / `build_fts_index.py` 补充测试用例
+
+**改动**：
+
+1. `pn_patterns.py` 重构 VOL 放宽方式（避免破坏 2 段 PN 严格性）：
+   - 新增 `VV = [A-Za-z0-9]{1,4}` 专用于 3 段 PN 卷号
+   - 保留 `VOL = [A-Za-z0-9]{3}` 用于 2 段 PN 首段（章号严格 3 位）
+   - 引入 `FIRST` 复合模式：`(?:(?=VV-PP-PP)VV|VOL)` —— lookahead 探测 3 段时用 VV，否则强制 VOL
+   - 所有 primary patterns（PN_ANCHOR_RE / PN_CITE_RE / RE_PN_FULL 等）改用 `FIRST`
+   - `RE_BARE_PN` 改为 `(?:VV-\d{3,4}-\d{3,4}|VOL-\d{3,4})` 显式两段/三段分支
+   - 影响：`[03-042]`（2 段，首段 2 字符）仍正确拒绝；`[1-001-001]`、`[BPLI-001-001]` 现合法
+
+2. `LAW.spec.md` VVV 上限改为 4 字符
+
+3. 新增 `wiki/tests/test_pn_patterns.py` 5 个 PN_ANCHOR_RE 用例覆盖 VV 1/2/4/5 字符 + 数字 4 位
+4. 新增 `wiki/tests/test_pn_patterns.py` 5 个 RE_BARE_PN 用例覆盖 VV 1/2/4 字符 + 5 字符拒绝 + 2 段保留严格性
+5. 新增 `wiki/tests/test_pn_patterns.py` 3 个 VV fragment 用例（接受 1-4 / 拒绝 5+ / 拒绝空串）
+6. 新增 `wiki/tests/test_build_fts_index.py` 4 个用例：
+   - `test_two_volumes_no_dedup_collision`：双卷各 3 章重叠 → 输出 6 章 12 段（修复前会被压成 3 章）
+   - `test_two_volumes_sort_order`：双卷乱序写入 → 输出 vol1-ch1/vol1-ch2/vol2-ch1/vol2-ch2 有序
+   - `test_single_volume_standard_unchanged`：单卷向后兼容
+   - `test_no_pn_prefix_fallback_to_seq`：无 pn_prefix 时回退按 chapter int 去重
+
+**测试结果**：
+- `test_pn_patterns.py`: 130 passed, 6 failed（**全部为 pre-existing**：PP=`\d{2,4}` 与测试期望 `\d{3,4}` 的历史不一致，与本 RFC 无关）
+- `test_build_fts_index.py`: 4/4 passed
+
+**已知遗留**（超本 RFC 范围）：
+- `pn_format_to_pattern('{pn_prefix}-{ppp:03d}')` 生成 `[A-Za-z0-9]+-\d{3}`，无法正确匹配 3 段锚点 `[1-001-001]`（pn_prefix 含 `-` 导致截断）。多卷 wiki 需显式配置 `pnFormat: "{vol}-{chapter_num:03d}-{ppp:03d}"`。后续可考虑令模板生成函数感知多段 pn_prefix。
+

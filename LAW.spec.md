@@ -54,13 +54,13 @@ pn_prefix = NNN           每章 frontmatter 存此值
 **三段 PN（volume 方案）**：
 ```
 PN = VVV-NNN-PPP
-VVV = {卷号}              卷号，1–3 个字母/数字（见下方卷号映射表）
+VVV = {卷号}              卷号，1–4 个字母/数字（见下方卷号映射表）
 NNN = {章号:03d}         章号，纯数字
 PPP = {段号:03d}         段号，纯数字
 pn_prefix = VVV-NNN       每章 frontmatter 存此值；跨卷范围内必须唯一
 ```
 
-> **VVV 约束**：长度 1–3 字符（正则 `[A-Za-z0-9]{1,3}`），如 `1`/`2`、`V1`/`V2`、`GEN`/`2CO`。
+> **VVV 约束**：长度 1–4 字符（正则 `[A-Za-z0-9]{1,4}`），如 `1`/`2`、`V1`/`V2`、`GEN`/`2CO`、`BPLI`、`2024`。
 > **pn_prefix 唯一性**：双卷各自的「卷一第 1 章」与「卷二第 1 章」必须有不同的 `pn_prefix`（例如 `1-001` vs `2-001`），否则 `build_fts_index.py` 与 `build_sentence_index.py` 会跨卷碰撞。
 
 ### 括号格式

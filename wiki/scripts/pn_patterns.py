@@ -24,43 +24,49 @@ from pathlib import Path
 
 # ── Base fragments (strings, compose into larger patterns) ────────────────
 
-# First segment: 1–3 letters/digits (e.g. GEN, gen, 2CO, 001, P01, V1, 1)
-# Width 1–3 supports both 3-char prefixes (圣经书卷 GEN/2CO 等) and
-# short volume codes (multi-volume novels using 1/2/V1/V2).
-# Spec: LAW.spec.md §三 三段 PN 卷号约定。
-VOL = r'[A-Za-z0-9]{1,3}'
+# First segment of 2-segment PN (NNN-PPP): exactly 3 letters/digits
+# (e.g. GEN, 2CO, 001, P01). NNN is "章号:03d"，always 3 chars.
+VOL = r'[A-Za-z0-9]{3}'
+# First segment of 3-segment PN (VVV-NNN-PPP): 1–4 letters/digits
+# (e.g. GEN, 2CO, V1, V01, 1, BPLI, 2024). VVV is "卷号"，spec LAW.spec.md §三 allows 1–4.
+VV = r'[A-Za-z0-9]{1,4}'
 # Second/third segment: 3–4 digits, optionally 1-letter prefix
 # (兼容 hitchhiker 的 A01/P01/Z01 等附录/前言/尾声章节)
 PP = r'[A-Z]?\d{2,4}'
 
+# Composite first-segment matcher: width-aware between 2-seg and 3-seg PN.
+# Lookahead peeks for a 3rd segment; if present, allow VV (1–4 chars),
+# else require strict VOL (3 chars). Group structure unchanged for callers.
+FIRST = rf'(?:(?={VV}-{PP}-{PP}){VV}|{VOL})'
+
 # ── Primary patterns ──────────────────────────────────────────────────────
 
 # [NNN-PPP] or [VVV-NNN-PPP] — anchor at start of chapter-page line
-# group(1)=first (3-char), group(2)=second (3-4 digit), group(3)=third (or None), group(4)=rest
+# group(1)=first (3-char for 2-seg, 1–3 char for 3-seg), group(2)=second, group(3)=third or None, group(4)=rest
 # Callers must check wiki PN_SCHEME to disambiguate 3-segment PN semantics.
-PN_ANCHOR_RE = re.compile(rf'^\[({VOL})-({PP})(?:-({PP}))?\]\s*(.*)')
+PN_ANCHOR_RE = re.compile(rf'^\[({FIRST})-({PP})(?:-({PP}))?\]\s*(.*)')
 
 # ::: image pn=NNN-PPP or pn=VVV-NNN-PPP — image block in chapter pages
-IMAGE_PN_RE = re.compile(rf'^:::\s+image\s+pn=({VOL})-({PP})')
+IMAGE_PN_RE = re.compile(rf'^:::\s+image\s+pn=({FIRST})-({PP})')
 
 # （NNN-PPP） or （VVV-NNN-PPP） — inline citation in wiki pages (with capture groups)
 # group(1)=first, group(2)=second, group(3)=third (or None)
-PN_CITE_RE = re.compile(rf'（({VOL})-({PP})(?:-({PP}))?）')
+PN_CITE_RE = re.compile(rf'（({FIRST})-({PP})(?:-({PP}))?）')
 
 # （NNN-PPP） or （VVV-NNN-PPP） — full-width bracket variant
-RE_PN_FULL = re.compile(rf'（{VOL}-{PP}(?:-{PP})?）')
+RE_PN_FULL = re.compile(rf'（{FIRST}-{PP}(?:-{PP})?）')
 
 # [^NNN-PPP] or [^NNN-PPP-SSS] — caret (footnote-style) citation (malformed)
 # Matches Markdown footnote syntax wrongly used as PN citation.
 # group(1)=first, group(2)=second, group(3)=third (or None)
-PN_CARET_CITE_RE = re.compile(rf'\[\^({VOL})-({PP})(?:-({PP}))?\]')
+PN_CARET_CITE_RE = re.compile(rf'\[\^({FIRST})-({PP})(?:-({PP}))?\]')
 
 # (NNN-PPP) or (VVV-NNN-PPP) — half-width bracket variant (English wikis)
-RE_PN_HALF = re.compile(rf'\({VOL}-{PP}(?:-{PP})?\)')
+RE_PN_HALF = re.compile(rf'\({FIRST}-{PP}(?:-{PP})?\)')
 
 # [（(]NNN-PPP[）)] or [（(]VVV-NNN-PPP[）)] — both bracket types, full PN in group(1)
 # Used by pn_validator.py for extraction from wiki page content.
-RE_PN_REF = re.compile(rf'[（(]({VOL}-{PP}(?:-{PP})?)[）)]')
+RE_PN_REF = re.compile(rf'[（(]({FIRST}-{PP}(?:-{PP})?)[）)]')
 
 def _detect_pn_lang() -> str:
     """Read WIKI_LANG from local/config.md (cwd = wiki root)."""
@@ -77,8 +83,10 @@ def _detect_pn_lang() -> str:
 # Language-aware alias used by build_registry, compute_quality, etc.
 RE_PN = RE_PN_HALF if _detect_pn_lang() == 'en' else RE_PN_FULL
 
-# ^[A-Za-z0-9]{3}-\d{3,4}(-\d{3,4})?$  — bare PN (with optional third segment)
-RE_BARE_PN = re.compile(rf'^[A-Za-z0-9]{{3}}-\d{{3,4}}(?:-\d{{3,4}})?$')
+# Bare PN (with optional third segment), width-aware:
+#   2-seg: VOL(3)-PP        e.g. 003-042, GEN-001
+#   3-seg: VV(1–3)-PP-PP    e.g. GEN-001-001, 1-001-001, V01-003-016
+RE_BARE_PN = re.compile(rf'^(?:{VV}-\d{{3,4}}-\d{{3,4}}|{VOL}-\d{{3,4}})$')
 
 # ── Lint patterns ─────────────────────────────────────────────────────────
 # These detect formatting violations.  Each one matches only the bad form

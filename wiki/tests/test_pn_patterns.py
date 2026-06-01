@@ -23,6 +23,7 @@ from pn_patterns import (
     RE_PN_FULL,
     RE_PN_HALF,
     RE_BARE_PN,
+    VV,
     # Lint
     RE_COMMA_IN_PAREN,
     RE_SPACE_AFTER_PAREN,
@@ -155,13 +156,39 @@ class TestPNAnchorRe:
         """invalid: 第一段 4 位"""
         assert not PN_ANCHOR_RE.match("[1234-042] 第一段太长")
 
-    def test_first_one_char(self):
-        """invalid: 第一段 1 位"""
-        assert not PN_ANCHOR_RE.match("[3-032-102] 1 位第一段不应匹配")
+    # ── 3-segment VOL width is 1–4 (RFC-memex-0039) ─────────
+    # Original spec required exactly 3 chars; relaxed for multi-volume wikis
+    # using short codes (1/2/V1) or 4-char codes (BPLI/2024).
 
-    def test_first_two_letter(self):
-        """invalid: 第一段 2 字母"""
-        assert not PN_ANCHOR_RE.match("[BH-001-001] 字母太短")
+    def test_vol_one_char(self):
+        """valid: VVV 1 字符（如双卷小说卷号 1/2）"""
+        m = PN_ANCHOR_RE.match("[1-001-001] 卷一第 1 章第 1 段")
+        assert m
+        assert m.group(1) == "1"
+        assert m.group(2) == "001"
+        assert m.group(3) == "001"
+
+    def test_vol_two_char(self):
+        """valid: VVV 2 字符（如 BH 简写）"""
+        m = PN_ANCHOR_RE.match("[BH-001-001] 2 字符卷号")
+        assert m
+        assert m.group(1) == "BH"
+
+    def test_vol_four_char(self):
+        """valid: VVV 4 字符（如 BPLI/2024 风格卷号）"""
+        m = PN_ANCHOR_RE.match("[BPLI-001-001] 4 字符卷号")
+        assert m
+        assert m.group(1) == "BPLI"
+
+    def test_vol_four_digit(self):
+        """valid: VVV 4 位数字（如 2024 年份卷号）"""
+        m = PN_ANCHOR_RE.match("[2024-001-001] 4 位数字卷号")
+        assert m
+        assert m.group(1) == "2024"
+
+    def test_vol_five_char_rejected(self):
+        """invalid: VVV 5 字符超上限"""
+        assert not PN_ANCHOR_RE.match("[ABCDE-001-001] 5 字符卷号超上限")
 
     def test_paragraph_too_short(self):
         """invalid: 段号 2 位"""
@@ -361,13 +388,29 @@ class TestReBarePn:
         """invalid: 第一段 5 位"""
         assert not RE_BARE_PN.match("1003-042")
 
-    def test_two_char_vol(self):
-        """invalid: 2 字母第一段"""
-        assert not RE_BARE_PN.match("BH-1977-001")
+    # ── 3-segment VOL width is 1–4 (RFC-memex-0039) ─────────
 
-    def test_one_char_vol(self):
-        """invalid: 1 位第一段"""
-        assert not RE_BARE_PN.match("3-032-001")
+    def test_two_char_vol_3seg(self):
+        """valid: 2 字符 VVV 在三段 PN 中合法"""
+        assert RE_BARE_PN.match("BH-1977-001")
+
+    def test_one_char_vol_3seg(self):
+        """valid: 1 字符 VVV 在三段 PN 中合法"""
+        assert RE_BARE_PN.match("3-032-001")
+
+    def test_four_char_vol_3seg(self):
+        """valid: 4 字符 VVV"""
+        assert RE_BARE_PN.match("BPLI-1977-001")
+        assert RE_BARE_PN.match("2024-001-001")
+
+    def test_five_char_vol_3seg_rejected(self):
+        """invalid: 5 字符 VVV 超上限"""
+        assert not RE_BARE_PN.match("ABCDE-001-001")
+
+    def test_two_char_first_2seg_rejected(self):
+        """invalid: 2 字符第一段在两段 PN 中（NNN 必须 3 字符）"""
+        assert not RE_BARE_PN.match("BH-001")
+        assert not RE_BARE_PN.match("03-042")
 
     def test_five_char_first(self):
         """invalid: 5 字符第一段"""
@@ -742,12 +785,29 @@ class TestFragments:
         assert re.fullmatch(VOL, "ABC")
 
     def test_vol_reject_short(self):
-        """invalid: VOL 不足 3 位"""
+        """invalid: VOL（2 段 PN 首段）不足 3 位"""
         import re
         assert not re.fullmatch(VOL, "BH")
         assert not re.fullmatch(VOL, "A")
         assert not re.fullmatch(VOL, "3")
         assert not re.fullmatch(VOL, "03")
+
+    def test_vv_accepts_1_to_4(self):
+        """valid: VV（3 段 PN 卷号）1–4 字符 (RFC-memex-0039)"""
+        import re
+        for s in ("1", "V1", "BH", "GEN", "2CO", "BPLI", "2024"):
+            assert re.fullmatch(VV, s), f"VV 应接受 {s!r}"
+
+    def test_vv_reject_long(self):
+        """invalid: VV 超过 4 字符"""
+        import re
+        assert not re.fullmatch(VV, "ABCDE")
+        assert not re.fullmatch(VV, "12345")
+
+    def test_vv_reject_empty(self):
+        """invalid: VV 空串"""
+        import re
+        assert not re.fullmatch(VV, "")
 
     def test_vol_reject_long(self):
         """invalid: VOL 超过 3 位"""
