@@ -147,6 +147,8 @@ def main() -> None:
                     help="允许 frontmatter 丢失或内容大幅缩减（redirect/merge 专用）")
     ap.add_argument("--allow-emdash", action="store_true",
                     help="跳过破折号密度和段落长度检查（合法成对插入语等边缘情况）")
+    ap.add_argument("--skip-prose-check", action="store_true",
+                    help="跳过散文质量硬拦截（PN-only 修正等不涉及 prose 内容的改动专用）")
     ap.add_argument("--enrich", action="store_true",
                     help="追加模式：检查旧版 ## 节全部保留，禁止替换已有节")
     ap.add_argument("--pn-validate", choices=["off", "warn", "strict"], default="warn",
@@ -230,7 +232,7 @@ def main() -> None:
 
     # 散文质量自动修复 + 硬拦截（见 ref/散文质量强制规范.md）
     new_content = _fix_em_dashes(new_content)
-    if not args.allow_emdash:
+    if not (args.allow_emdash or args.skip_prose_check):
         body = new_content
         if body.lstrip().startswith("---"):
             parts = body.split("---", 2)
