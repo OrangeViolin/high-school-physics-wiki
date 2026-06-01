@@ -219,8 +219,8 @@ article table {
 }
 article th { background: #0c1e38; color: var(--accent); padding: .5em .8em; border: 1px solid #a0c8e8; text-align: left; }
 article td { padding: .4em .8em; border: 1px solid #a0c8e8; }
-article tr:nth-child(odd) td { background: #050d1a; }
-article tr:nth-child(even) td { background: #0a1e34; }
+article tr:nth-child(odd) td { background: var(--bg-table); }
+article tr:nth-child(even) td { background: var(--bg-stripe); }
 /* 个别列需要 nowrap 请用类名覆盖，不再全局设置 */
 
 article hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
