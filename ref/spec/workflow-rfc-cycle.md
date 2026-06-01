@@ -114,7 +114,7 @@ W29: ADM1 — 扫描所有 open RFC issue，完成评审 → 触发 ADM2/ADM3
 | 1 | ... | ✅ / ⚠️ / ❌ | ... |
 
 **Commits**:
-- `<sha>`: <commit 描述>
+- `[<7位sha>](https://github.com/baojie/memex/commit/<sha>)`: <commit 描述>
 
 ---
 
