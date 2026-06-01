@@ -52,7 +52,7 @@ print(candidates)
 "
 
 # 语料中搜索该词的上下文
-python3 wiki/scripts/butler/corpus_search.py "宣王" --context 30 --max 10
+python3 wiki/scripts/butler/corpus_search.py "宣王" --max 10
 ```
 
 ### 步骤二：语境判断

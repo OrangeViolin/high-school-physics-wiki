@@ -86,7 +86,7 @@ born: 2026-05-12---
 python3 wiki/scripts/butler/corpus_search.py "晴雯" --max 20
 
 # 2. 搜索他人对目标的评价原文
-python3 wiki/scripts/butler/corpus_search.py "晴雯" "袭人" --max 10  # 双人共现
+python3 wiki/scripts/butler/corpus_search.py "晴雯" --max 10
 
 # 3. 整理两节内容，通过 edit_page.py 追加
 python3 wiki/scripts/edit_page.py 晴雯 - --summary "enrich: RCH4 追加他人视角+作者笔法节" --author butler --enrich << 'EOF'

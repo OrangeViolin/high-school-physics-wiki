@@ -65,8 +65,8 @@ echo "已有词条/别名: $(wc -l < /tmp/known_terms.txt) 个"
 
 ```bash
 # 每个主题用 corpus_search 搜索多个关键词
-python3 wiki/scripts/butler/corpus_search.py "关键词1" --max 30 --no-context
-python3 wiki/scripts/butler/corpus_search.py "关键词2" --max 30 --no-context
+python3 wiki/scripts/butler/corpus_search.py "关键词1" --max 30
+python3 wiki/scripts/butler/corpus_search.py "关键词2" --max 30
 
 # 筛选：命中 ≥ 5 次且不在 known_terms.txt 中的
 ```

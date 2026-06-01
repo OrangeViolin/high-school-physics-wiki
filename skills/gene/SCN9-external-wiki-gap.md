@@ -86,7 +86,7 @@ echo "缺失词条: $(wc -l < /tmp/gaps.txt) 个"
 
 # 步骤四：corpus 验证（批量）
 while read term; do
-  count=$(python3 wiki/scripts/butler/corpus_search.py "$term" --max 3 2>/dev/null | grep -c "^（")
+  count=$(python3 wiki/scripts/butler/corpus_search.py "$term" --max 3 2>/dev/null | grep -c "^\[PN=")
   echo "$count $term"
 done < /tmp/gaps.txt | sort -rn | head -50
 

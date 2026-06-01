@@ -97,11 +97,11 @@ EOF
 
 ```bash
 python3 wiki/scripts/butler/record_action.py \
+  --round "${R_now}" \
   --gene ADM4 \
-  --target "(commit)" \
+  --page "(commit)" \
   --result accept \
-  --wu 15 \
-  --note "R${R_start}→R${R_now} 新建${X}页 更新${Y}页"
+  --desc "R${R_start}→R${R_now} 新建${X}页 更新${Y}页"
 ```
 
 在 `logs/gene-express/` 写基因表达日志（格式见 butler SKILL.md §基因表达日志要求）。

@@ -41,7 +41,7 @@ for f in glob.glob('docs/wiki/pages/**/*.md'):
 2. 读取候选页，识别**关键断言句**（优先：含年代数字 / 人物关系 / 事件结果）
 3. 用语料搜索找对应 PN：
    ```bash
-   python3 wiki/scripts/butler/corpus_search.py "关键词" --context "人物名" --max 5
+   python3 wiki/scripts/butler/corpus_search.py "关键词" --max 5
    ```
 4. 确认搜索命中段落确实支持该断言（相似度 ≥ 0.8）
 5. 在断言句末追加行内 PN：
