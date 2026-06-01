@@ -24,8 +24,11 @@ from pathlib import Path
 
 # ── Base fragments (strings, compose into larger patterns) ────────────────
 
-# First segment: exactly 3 letters/digits (e.g. GEN, gen, 2CO, 001, P01)
-VOL = r'[A-Za-z0-9]{3}'
+# First segment: 1–3 letters/digits (e.g. GEN, gen, 2CO, 001, P01, V1, 1)
+# Width 1–3 supports both 3-char prefixes (圣经书卷 GEN/2CO 等) and
+# short volume codes (multi-volume novels using 1/2/V1/V2).
+# Spec: LAW.spec.md §三 三段 PN 卷号约定。
+VOL = r'[A-Za-z0-9]{1,3}'
 # Second/third segment: 3–4 digits, optionally 1-letter prefix
 # (兼容 hitchhiker 的 A01/P01/Z01 等附录/前言/尾声章节)
 PP = r'[A-Z]?\d{2,4}'

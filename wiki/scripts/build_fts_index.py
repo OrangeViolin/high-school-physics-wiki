@@ -233,7 +233,9 @@ def main():
 
     # 扫描章节
     raw_chapters: list[tuple[dict, list[tuple[str, str]]]] = []
-    seen: set[int] = set()
+    # 去重键：优先 pn_prefix（字符串，volume 方案下形如 VVV-NNN，跨卷唯一），
+    # 回退 seq（int，standard 单卷方案）。避免双卷各 1–8 章碰撞为 8 章。
+    seen: set = set()
 
     for fpath in sorted(pages_dir.rglob("*.md")):
         try:
@@ -252,10 +254,13 @@ def main():
             print(f"  ⚠️  解析失败 {fpath.name}: {e}")
             continue
 
-        if chap_info["n"] in seen:
+        pn_prefix = fm.get("pn_prefix", "")
+        dedup_key = pn_prefix if pn_prefix else chap_info["n"]
+        if dedup_key in seen:
             continue
-        seen.add(chap_info["n"])
-        raw_chapters.append((chap_info, paragraphs))
+        seen.add(dedup_key)
+        # 暂存 pn_prefix 供排序使用（不写入最终 chap_info 以保持索引 schema）
+        raw_chapters.append((chap_info, paragraphs, pn_prefix))
 
     if not raw_chapters:
         print(f"⚠️  未找到 type={config['pageType']} 的章节页面")
@@ -263,13 +268,15 @@ def main():
         _write_empty(output_path)
         return
 
-    raw_chapters.sort(key=lambda x: x[0]["n"])
+    # 排序：优先 pn_prefix（volume 方案下 VVV-NNN 字符串排序保证卷内章序），
+    # 再以 seq 为次键作 standard 方案兼容。
+    raw_chapters.sort(key=lambda x: (x[2], x[0]["n"]))
 
     # 构建索引
     chapters: list[dict] = []
     all_entries: list[dict] = []
 
-    for idx, (chap_info, paragraphs) in enumerate(raw_chapters):
+    for idx, (chap_info, paragraphs, _pn_prefix) in enumerate(raw_chapters):
         chapters.append(chap_info)
         for pn, raw_text in paragraphs:
             clean = clean_text(raw_text)
