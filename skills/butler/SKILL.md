@@ -1,6 +1,6 @@
 ---
 name: butler
-description: 启动 Wiki 管家永续 loop。两队列系统（content/housekeeping）。每轮：W1队列选任务→W2执行→W3自评→记账，无需用户逐轮确认。每11轮discover+housekeeping-scan，每17轮自动/wiki发布，每29轮W5反思，每37轮H17覆盖扫描。项目路径见 local/config.md。
+description: 启动 Wiki 管家永续 loop。两队列系统（content/housekeeping）。每轮：W1队列选任务→W2执行→W3自评→记账，无需用户逐轮确认。每11轮discover+housekeeping-scan，每17轮自动/wiki发布，每29轮W5反思，每37轮H17覆盖扫描。带 --auto 参数时忽略 fail 暂停 + 上下文将满时 ScheduleWakeup 自续。项目路径见 local/config.md。
 ---
 
 # /butler — Wiki 管家
@@ -27,6 +27,33 @@ description: 启动 Wiki 管家永续 loop。两队列系统（content/housekeep
 | `--focus discover` | `all` | 只做发现任务 |
 | `--focus all` | `all` | 领取任意类型任务 |
 | `--instance NAME` | 见 local/config.md | 实例标识符 |
+| `--auto` | off | 自动续跑模式（详见下节）|
+
+## `--auto` 模式
+
+触发条件：参数含 `--auto`。在普通永续 loop 之上覆盖两条暂停保护：
+
+1. **忽略「连续 5 轮 fail」保护**
+   原本连续 5 轮 fail 会立即中止 loop。`--auto` 下 fail 也继续下一轮，
+   不因短期质量波动中断。但 fail 仍记账（W3 normal），fail 模式会进
+   discover_by_broken_link 自纠正路径。
+
+2. **上下文边界自续（ScheduleWakeup）**
+   当本轮 release_round 之后判断剩余上下文 ≤ 10k token 时：
+   - 完成当前轮 W3 记账 + release 锁（不留死锁）
+   - 调用 `ScheduleWakeup({delaySeconds: 60, prompt: "/butler --auto", reason: "butler --auto 续跑（上下文将满）"})`
+   - 主动结束当前会话；下次唤醒时从 `round_counter.txt` + `queue.md` 状态继续
+
+   状态全部已经持久化在 `wiki/logs/butler/`（round_counter、queue、actions
+   等），唤醒后从步骤 1 重新启动即可无缝接续。
+
+**仍然有效的中止条件**（即使在 --auto 模式下）：
+- 用户在新消息中明示「停止/pause」→ 立即中止，**不再** schedule
+- `claim_round.py` 返回 `DUPLICATE`/`RACE` → 立即停止（避免双实例打架）
+- 致命错误（脚本崩溃、git 不可用等）→ 报告后退出，不 schedule
+
+> 一句话：`--auto` 让 butler 在「质量小波动」和「上下文边界」两类原本会
+> 触发暂停的情况下继续跑，其他保护机制不变。
 
 ## 启动流程
 
@@ -159,9 +186,13 @@ python3 wiki/scripts/butler/release_round.py $ROUND
 
 ## 暂停条件
 
-- 用户说"停止"/"pause"
-- 连续 5 轮 fail
-- 上下文将满（剩 ~10k token 时停止）
+| 条件 | 默认（无 --auto）| `--auto` 模式 |
+|------|----------------|--------------|
+| 用户说"停止"/"pause" | 立即停止 | 立即停止 |
+| 连续 5 轮 fail | 停止 | 继续（fail 也跑下轮）|
+| 上下文将满（剩 ~10k token）| 停止 | ScheduleWakeup 续跑 |
+| claim_round 返回 RACE/DUPLICATE | 停止 | 停止（不 schedule）|
+| 致命错误（脚本崩溃 / git 不可用）| 停止 | 停止（不 schedule）|
 
 ## 可用工具
 
