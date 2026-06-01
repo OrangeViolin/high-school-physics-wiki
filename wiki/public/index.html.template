@@ -13,7 +13,10 @@
      document.write 确保 importmap 在所有 type="module" 脚本之前注入 -->
 <script>
 (function () {
-  var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var h = location.hostname;
+  var local = h === 'localhost' || h === '127.0.0.1' || h === '::1'
+    || /^192\.168\./.test(h) || /^10\./.test(h)
+    || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
   var plugins = local ? '/plugins/' : 'https://baojie.github.io/memex/dist/plugins/';
   var map = '{"imports":{"@wiki/local/":"./local/","@wiki/plugins/":"' + plugins + '"}}';
   document.write('<script type="importmap">' + map + '<' + '/script>');
