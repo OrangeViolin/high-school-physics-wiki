@@ -23,7 +23,9 @@
 ## 二、语料声明
 
 - `{{corpus 路径}}`：{{语料描述}}，**只读，不可修改**。
-- corpus 文件均受版权保护，不提交到 git（见 .gitignore）。
+- corpus 是否纳入版本控制由 BIRTH 0-B 选择：
+  - **public-domain 模式**：全文跟踪，按 Phase 3 默认提交规则
+  - **copyrighted 模式**：`corpus/raw/**` 已排除于 git 之外（见 .gitignore 和 BIRTH 0-B 决策记录），下方表格中标注排除理由
 - 引用语料时只记录位置（章节、段落号），不复制大段原文到页面。
 
 <!--

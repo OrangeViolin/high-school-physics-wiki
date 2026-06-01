@@ -58,7 +58,9 @@ private/
 #   logs/rfc/                — RFC 实施日志
 #   logs/daily/              — 每日工作日志
 #   logs/butler/queue.md     — butler 任务队列（注：logs/butler/*.log 可忽略，整目录不可忽略）
-#   corpus/                  — 原始语料（除非 LAW.md 写明版权豁免）
+#   corpus/                  — 原始语料（跟踪模式见 BIRTH.spec 0-B：「语料跟踪模式选择」）
+#                               public-domain 模式：必须跟踪，禁止 gitignore
+#                               copyrighted 模式：排除 corpus/raw/**，在 LAW.md 写明版权理由
 #   data/sentence_index/     — 句子级索引（核心数据资产）
 #   CLAUDE.md                — Claude 入口配置
 #   LAW.md                   — 本地法律

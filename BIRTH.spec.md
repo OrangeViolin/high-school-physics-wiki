@@ -77,8 +77,18 @@
 - [ ] 从 `$MEMEX_ROOT/.gitignore.example` 复制 `.gitignore`，并验证合规：
   - **必须包含**（至少含以下模式）：`tmp/`、`private/`、`*.pyc`、`__pycache__/`、`.DS_Store`、`node_modules/`、`.claude/settings.local.json`
   - **禁止包含**（以下路径不得出现在 .gitignore 中）：
-    `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`corpus/`、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIRTH.md`
-  - 如需豁免（如排除 corpus/ 下特定版权文件）：在 `LAW.md` 写明理由，使用精确路径（如 `corpus/raw/secret.pdf`），禁止通配排除整目录
+    `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIRTH.md`
+  - `corpus/` 是否加入 `.gitignore` 取决于本步骤之后的语料跟踪模式选择（见下方）
+- [ ] **语料跟踪模式选择**：决定 `corpus/raw/` 是否纳入 git 跟踪：
+  - **A. 受版权保护**（商业书、论文等，默认推荐）→ 选择 **copyrighted 模式**：
+    - 在 `.gitignore` 追加 `corpus/raw/**`
+    - 在 `LAW.md` §二 注明版权归属和排除理由
+    - Phase 3 提交命令需适应 gitignore 状态
+  - **B. 公共领域**（经典、开源、自创、CC 协议）→ 选择 **public-domain 模式**：
+    - 保持 `.gitignore` 不含 `corpus/` 或 `corpus/raw/`
+    - 按 Phase 3 默认提交规则，语料全文受 git 跟踪
+  - > 选定后记录到 `BIRTH.md` 的 0-B 节和 `LAW.md` §二。**中途不可切换**——切换会破坏 git 历史：受版权文件一旦提交就永远在历史中。新建 wiki 在 Phase 3 开始前确认即可。
+  - > `.gitignore.example` 的 MUST-TRACK 中 `corpus/` 条目在本选择后按需实施。
 - [ ] 从 `$MEMEX_ROOT/LAW.spec.md` 复制创建 `LAW.md`：
   - 填写 `{{占位符}}`：项目基本参数、语料声明、PN 映射规则、页面类型等核心节
   - 删除不适用的可选节（Frontmatter 规范、Wikilink 规范、日志格式、标签约定等）
@@ -236,7 +246,7 @@
   bash wiki/scripts/skill_commit.sh "chore: Phase 0 初始化基础结构"
   ```
   > 提交范围：Phase 0-B 建立的所有目录与文件，以及 0-C 生成的安全配置。
-  > corpus/ 目录此时通常为空，无需特殊处理；语料文件在 Phase 3 导入后默认纳入版本控制。
+  > corpus/ 目录此时通常为空，无需特殊处理。语料是否纳入版本控制在 0-B 已选定（copyrighted 模式排除，public-domain 模式跟踪），此处不再重复决策。
 
 ---
 
@@ -733,6 +743,7 @@ description: One-line description
 >
 > **提交规则**：3-B / 3-C / 3-E 各自结束时提交一次，**只 `git add corpus/`**。
 > Phase 3 过程中各基因（PRE/LNT 等）产生的其他变更由各基因自行提交，不在这三个节点合并。
+> **copyrighted 模式**下 `corpus/raw/**` 已在 `.gitignore` 中排除，`git add corpus/` 不会实际添加语料文件——此即预期行为，无须 --force。
 
 ---
 
@@ -845,7 +856,7 @@ description: One-line description
   git add corpus/raw/
   bash wiki/scripts/skill_commit.sh "corpus: epub 转换初步 MD 稿"
   ```
-  > corpus/ 原始语料默认纳入版本控制。如有版权顾虑需排除，由用户在 .gitignore 中手动添加规则，BIRTH 不自动忽略。
+  > corpus/ 跟踪模式已在 0-B 选定。copyrighted 模式下 `corpus/raw/**` 已在 .gitignore 排除，此提交不添加实际语料文件（预期行为）。
 
 
 ### 3-C 文本质检
