@@ -75,13 +75,19 @@ ADM3 pre-commit review: RFC-<wiki>-<NNNN>
 
 ### 5. 构造 GitHub issue 评论（post-commit 模式）
 
-**commit 链接格式**（GitHub 自动点击规范）：
+**commit 链接格式**（使用完整 URL + 7 位短 SHA）：
 
 ```
-baojie/memex@<full-sha>
+https://github.com/baojie/memex/commit/<7位sha>
 ```
 
-完整 SHA（40位）才能在任意页面自动渲染为可点击链接；短 SHA 仅在同仓库 issue 内有效。
+**必须验证每个 commit URL 可访问**：
+
+```bash
+curl -s -o /dev/null -w "%{http_code}" "https://github.com/baojie/memex/commit/<sha>"
+```
+
+返回非 200 时，该 commit 可能尚未推送到远程，需告知用户先 `git push` 再继续。
 
 评论格式：
 
@@ -94,8 +100,8 @@ baojie/memex@<full-sha>
 
 | # | RFC 要求 | 实施状态 | 说明 |
 |---|---------|---------|------|
-| 1 | 创建脚本 xxx.py | ✅ | baojie/memex@<sha> |
-| 2 | 基因定义 | ✅ | baojie/memex@<sha> |
+| 1 | 创建脚本 xxx.py | ✅ | [commit](https://github.com/baojie/memex/commit/<sha>) |
+| 2 | 基因定义 | ✅ | [commit](https://github.com/baojie/memex/commit/<sha>) |
 | 3 | BIRTH.spec.md 更新 | ⚠️ | 描述简化，见下 |
 | 4 | ref/spec/yyy.md | ❌ | 未实施 |
 
@@ -103,8 +109,8 @@ baojie/memex@<full-sha>
 <若有 partial/diverged，具体说明每处差异>
 
 ### Commits
-- baojie/memex@<full-sha-1>: <commit message 首行>
-- baojie/memex@<full-sha-2>: <commit message 首行>
+- [<sha>](https://github.com/baojie/memex/commit/<sha>): <commit message 首行>
+- [<sha>](https://github.com/baojie/memex/commit/<sha>): <commit message 首行>
 ```
 
 ---
@@ -119,7 +125,7 @@ baojie/memex@<full-sha>
 **Review**: faithful | partial | diverged
 **Date**: YYYY-MM-DD
 **Commits**:
-- baojie/memex@<full-sha>: <描述>
+- [<7位sha>](https://github.com/baojie/memex/commit/<sha>): <描述>
 
 [若 partial] **未实施项**:
 - <列出遗漏项>
@@ -138,7 +144,7 @@ baojie/memex@<full-sha>
 
 ```bash
 gh issue close <N> --repo baojie/memex \
-  --comment "RFC 实施完成。baojie/memex@<full-sha>"
+  --comment "RFC 实施完成。https://github.com/baojie/memex/commit/<7位sha>"
 ```
 
 `diverged` 或重要 `partial` 时不关闭，留评论后等待 ADM2 补做。

@@ -161,7 +161,7 @@ git commit -m "implement RFC-<wiki>-<NNNN>: <简短描述>
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
 ```
 
-commit 完成后，将 SHA 传给 ADM3 用于 issue 回复与关闭。
+commit 完成后，将 7 位 SHA 传给 ADM3 用于 issue 回复与关闭（ADM3 会拼成完整 URL `https://github.com/baojie/memex/commit/<sha>` 并验证可访问）。
 
 ---
 
@@ -200,7 +200,7 @@ commit 完成后，将 SHA 传给 ADM3 用于 issue 回复与关闭。
 | 1 | ... | ✅ / ⚠️ / ❌ | ... |
 
 **Commits**:
-- `<sha>`: <commit 描述>
+- `[<7位sha>](https://github.com/baojie/memex/commit/<sha>)`: <commit 描述>
 ```
 
 完整格式见 `$MEMEX_ROOT/ref/spec/workflow-rfc-cycle.md`。
