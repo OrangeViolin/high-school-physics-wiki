@@ -40,19 +40,32 @@
 
 | # | RFC 要求 | 状态 | 说明 |
 |---|---------|------|------|
-| 1 | import `CH` → `VOL` |  | `pn_patterns` 的 `CH` 已不存在，改用公开的 `VOL` |
-| 2 | 简化 `_FIRST` |  | `_FIRST = rf'(?:{VOL}|{CH})'` → `_FIRST = VOL`（重复 alternation） |
-| 3 | `_BLOCK_PN_RE` 支持三段 PN |  | 正则和 handler 各加可选第三段 `(?:-({PP}))?` |
-| 4 | 语法验证 |  | `python3 -m py_compile` 通过 |
+| 1 | import `CH` → `VOL` | ✅ | `pn_patterns` 的 `CH` 已不存在，改用公开的 `VOL`（`_LINT_CH` 是私有名不应外部 import）|
+| 2 | 简化 `_FIRST` | ✅ | `_FIRST = rf'(?:{VOL}|{CH})'` → `_FIRST = VOL`（去除冗余 alternation） |
+| 3 | `_BLOCK_PN_RE` 支持三段 PN | ✅ | 正则加 `(?:-({PP}))?` 可选第三段；handler 条件拼接 `blk.group(4)` |
+| 4 | 语法验证 | ✅ | `python3 -m py_compile` 通过 |
+
+**规范检查**: OK（`python3 -m py_compile` 通过）
+**安全检查**: OK（无 memex 路径外写入，无凭据，无破坏性操作）
 
 **Commits**:
-- `[<7位sha>](https://github.com/baojie/memex/commit/<sha>)`: <commit 描述>
+- `[c276ee2](https://github.com/baojie/memex/commit/c276ee2)`: fix(pn): build_pn_source.py ImportError + 三段 PN 块级支持（RFC-memex-0040）
+  > ⚠️ commit 尚未 push，URL 在 `git push` 后生效
 
 ---
 
-## ADM3 Review（YYYY-MM-DD）
+## ADM3 Review（2026-06-02）
 
-**结论**: faithful / partial / diverged
-**差异说明**: 
-**Issue 关闭**: 是 / 否
-**RFC Status 更新**: implemented / partial-implemented / rejected
+**结论**: faithful
+
+| # | RFC 要求 | 实施状态 | 说明 |
+|---|---------|---------|------|
+| 1 | import `CH` → `VOL` | ✅ | `CH`→`VOL`，`_LINT_CH` 私有名未用 |
+| 2 | 简化 `_FIRST` | ✅ | 去冗余 alternation |
+| 3 | `_BLOCK_PN_RE` 三段 PN | ✅ | 可选第三段 group(4) |
+| 4 | block handler 三段 PN | ✅ | 条件拼接 group(4) |
+
+**差异说明**: 无。所有项按 ADM1 评估方向完整实施。
+**回归风险**: 非 volume wiki（只有两段式 PN）因可选组不命中，行为完全不变。volume wiki 此前 `:::` block 中三段 PN 因不匹配被跳过→现在正确收录。
+**Issue 关闭**: 是（commit `c276ee2`，push 后 URL 生效）
+**RFC Status 更新**: implemented
