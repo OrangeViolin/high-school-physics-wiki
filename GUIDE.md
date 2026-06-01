@@ -1,6 +1,6 @@
 # Memex 文档导航
 
-项目文档入口汇总。更新于 2026-05-30。
+项目文档入口汇总。更新于 2026-06-01。
 
 ---
 
@@ -35,9 +35,32 @@
    /egg           # 孵化：空仓库 → 接入 boot 流程
    /boot --auto   # 出生：逐 Phase 自动执行 BIRTH 流程（引擎→配置→语料→章节→PN→数据→类型→管家→Pilot→复盘）
    /grow --auto   # 增长：螺旋推进知识图谱与常态化建设
+   /butler        # 永续：管家 Agent 自动持续改进 Wiki（内容创建、链接修复、质量提升）
    ```
 
-   完成后，你将拥有一个带引擎、PN 引用体系、管家 Agent 的自构建 Wiki。
+   完成后，你将拥有一个带引擎、PN 引用体系、管家 Agent 的自构建 Wiki。`/butler` 会永续运行：从队列选取任务 → 执行 → 自评 → 记账，无需逐轮确认。每 11 轮自动发现新词条，每 17 轮自动 commit。
+
+   Butler 默认扮演 5 个角色，自动轮换：
+
+   | 角色 | 职责 | 启动参数 |
+   |------|------|---------|
+   | **创建者** (Creator) | 从语料提取信息创建新词条 | `--focus create` |
+   | **丰富者** (Enricher) | 扩充已有页面的内容与引注 | `--focus enrich` |
+   | **发现者** (Discoverer) | 扫描 broken link，发现待建实体缺口 | `--focus discover` |
+   | **内务整理者** (Housekeeper) | 质量检查、链接修复、别名补全 | `--focus housekeeping` |
+   | **发布者** (Publisher) | 定期 git commit，打包变更 | `--focus publish` |
+
+   不带参数时 5 个角色全部启用；也可用 `--focus <角色>` 指定单一角色，如 `/butler --focus create` 只做创建任务。
+
+5. **保持持续运行** — 用 `/loop 1m continue` 让 Claude Code 不间断地驱动整个流水线：
+
+   ```
+   /loop 1m continue
+   ```
+
+   这条命令让 Claude 每 1 分钟自我唤醒，自动推进当前阶段的后续步骤。配合 `/butler` 的永续循环，可以实现 Wiki 的**无人值守持续建设**——你只需偶尔回来检查进度，或通过前端浏览最新内容。
+
+   > **技巧**：`/loop 1m continue` 在 `/boot --auto`、`/grow --auto`、`/butler` 三个阶段都适用。它让 Claude 在完成任务后不退出，而是自动继续下一轮，非常适合长时间运行的建设任务。
 
 5. **本地预览** — 启动 Wiki 守护进程（后台运行，自动重建索引）：
 
