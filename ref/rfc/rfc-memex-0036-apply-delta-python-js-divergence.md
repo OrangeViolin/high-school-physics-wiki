@@ -1,6 +1,6 @@
 # RFC-memex-0036: v2_history._apply_delta 与 JS applyDelta 语义不一致
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-06-01
 - **Issue**: https://github.com/baojie/memex/issues/241
 - **Source wiki**: memex
@@ -136,3 +136,23 @@ def _apply_delta(ln: list[str], dl: list[list]) -> list[str]:
 - 端到端发现日志：会话 2026-06-01，RFC-memex-0035 ADM2 端到端测试时遭遇
 - liangjing 受影响数据：会话 2026-06-01 扫描结果（5149/6040 delta）
 - 相关 RFC：[RFC-memex-0035](rfc-memex-0035-revision-id-collision-on-revert.md)（rev_id 防碰撞，与本 RFC 是两个独立 bug）
+
+## Implementation
+
+**Commit**: `12414e9` implement RFC-memex-0036: _apply_delta 改为 JS 顺序 splice 语义
+**附加**: `ecf5b77` feat(backfill): 加 --only-page 参数支持单页回填（测试需要）
+
+按 RFC §A-C 全部 faithful 实施：
+- A. `_apply_delta` 改为按 dl 顺序逐 op splice（与 JS applyDelta 字节一致）
+- B. 9 round-trip case + 200 轮随机 fuzz 全过
+- C. Python/JS parity 测试用 `js_apply_reference`（JS 算法精确复刻）做参照
+
+ADM2 端到端验证（在 liangjing 上）：
+- 新 `_apply_delta` 重建 revert 后的 page → 与原始 markdown 100% 一致
+- diff UI 显示完美 line-level diff（无错位、字符级高亮准确，见会话截图 Image #5）
+
+backfill_recent.py 兼容性验证（在 liangjing 汶水页面）：
+- dedup 正确（content=latest 时跳过）
+- 幂等（重复跑无重复写）
+- 不破坏现有 history（写入只 append，含旧重复 ID 的 entries 全保留）
+- snap path old_content 修复确认（不再"整页全 +"）
