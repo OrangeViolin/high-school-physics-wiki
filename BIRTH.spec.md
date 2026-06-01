@@ -1384,6 +1384,14 @@ RFC 合并或明确标注"不阻塞"后，方可进入全量赋号。
 - [ ] **Step 5 — Frontmatter 完整性验证**：所有页面元数据齐全
 - [ ] **Step 6 — Markdown 渲染质量检查**：人工抽检
 
+**Workflow 加速**：Step 2–5 四项检查完全独立，当 wiki 规模较大时可并行执行：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/post-pn-lint-parallel.js"})
+```
+
+该脚本通过 `parallel` barrier 同时分发 Step 2–5 到四个 agent，合并结果写入 `logs/birth/phase5/pn-verify-report.md`。完成后人工执行 Step 6 并补做 Step 1 中的 PRE22。
+
 全部通过后提交：
 
 ```bash
@@ -1483,6 +1491,35 @@ bash wiki/scripts/skill_commit.sh "feat: Phase 6-B 全文索引构建完成"
 - **FTS 不依赖 PN**：即使 PN 未完成亦可构建 FTS（仅依赖 `type: chapter` 页面和段落文本）
 - **管家集成**：句子库建成后，butler 的 W13 步骤自动包含 PRE1，W17/SCN5 依赖句子索引
 
+### 6-D PN 完整性批量核验（Workflow 可选）
+
+> **适用条件**：用户 Claude Code 具备 workflow 能力。仅 Phase 6 数据就绪后执行一次，作为 Phase 4 PN 赋号和 Phase 6 句子库/全文索引质量的联合验证。
+
+PN 核验涉及两种检查：
+- **引用格式检查**：逐页确认 PN 格式正确（`NNN-PPP` 或 `P0N-PPP`）、括号语种统一、无悬挂引用
+- **段落存在性检查**：每条 PN 引用能定位到句子索引或章节页面中的实际段落
+
+当 wiki 规模较大（如 >50 个章节页、>1000 条 PN 引用），串行检查耗时很长。此时可用 workflow 并行化。
+
+**执行方式**（在 Claude Code 中）：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/pn-verify-batch.js"})
+```
+
+该脚本自动：
+
+1. 读取 `pages.json`，筛选所有非 chapter 页面
+2. 按 20 页一批分包
+3. 通过 `pipeline` 机制分发到多个并行 agent 独立核验
+4. 合并各批结果 → 计算合规统计（✅/⚠️/❌）
+5. 写入 `logs/birth/phase6/pn-verify-report.md`
+
+**退出条件**：
+
+- [ ] 严重问题数为 0（有则先修复再重新核验）
+- [ ] 轻微问题记录在案，可后续逐步清理
+- [ ] `logs/birth/phase6/pn-verify-report.md` 已写入
 
 ---
 
@@ -1545,6 +1582,14 @@ MTD3-page-schema-template（对每个主要 type 执行一次）
    原书无插图或该类型词条与图表关联不强时，此项标注"不适用"即可。
 
 **输出**：`local/template/<type>-schema.md`（每个主要 type 一份）
+
+**Workflow 加速**：当需要设计的类型 ≥ 3 种时，可并行执行：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/mtd3-parallel-template-design.js"})
+```
+
+该脚本先通过 agent 读取 `types.js` 和 `type-survey.md` 确定待设计类型列表，再用 `parallel` barrier 为每个类型分配独立 agent 并发设计，最后依次写入 `local/template/`。已存在的类型模板不受影响。
 
 **完成条件**：
 - [ ] 所有占比 ≥ 5% 的 type 均有对应模板文件

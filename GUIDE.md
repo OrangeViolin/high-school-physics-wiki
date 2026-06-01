@@ -39,6 +39,19 @@
 
    完成后，你将拥有一个带引擎、PN 引用体系、管家 Agent 的自构建 Wiki。
 
+5. **本地预览** — 启动 Wiki 守护进程（后台运行，自动重建索引）：
+
+   ```bash
+   ./wiki-daemon.sh start            # 启动（使用 BIRTH 阶段配置的端口）
+   ./wiki-daemon.sh start 5800       # 或指定端口
+   ./wiki-daemon.sh stop             # 停止
+   ./wiki-daemon.sh restart          # 重启
+   ./wiki-daemon.sh status           # 查看状态
+   ./wiki-daemon.sh log              # 实时查看日志
+   ```
+
+   `wiki-daemon.sh` 由 `/boot` 在 Phase 1-C 自动生成（从 `$MEMEX_ROOT/wiki-daemon.sh.example` 实例化）。以守护进程方式运行，启动后访问 `http://localhost:<端口>` 即可浏览。端口建议用该项目对应书籍的成书/奠基年份。
+
 ---
 
 ---
