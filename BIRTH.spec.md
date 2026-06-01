@@ -315,11 +315,10 @@
 - **local/local.css** 通过页面底部的 script 动态追加载，确保排在引擎样式之后。不要添加静态 `<link rel="stylesheet" href="local/local.css">`，否则会被引擎样式覆盖。
 - [ ] 生成内联 SVG favicon（替换 `{{FAVICON_SVG}}` 占位符）：
   ```bash
-  # 从 local/config.md 读取主题色
-  PRIMARY=$(grep 'PRIMARY_COLOR' docs/wiki/local/config.md 2>/dev/null | grep -oP '#\w+' | tr -d '#')
+  # 从 local/config.md（项目根，KEY=value 格式）读取主题色与 wiki 名称
+  PRIMARY=$(grep '^PRIMARY_COLOR=' local/config.md 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"#'"'"' ')
   PRIMARY=${PRIMARY:-"a82a2a"}
-  # 取 wiki 名称首字符
-  WIKI_NAME=$(grep 'WIKI_NAME' docs/wiki/local/config.md 2>/dev/null | head -1 | grep -oP '(?<=\|).*(?=\|)')
+  WIKI_NAME=$(grep '^WIKI_NAME=' local/config.md 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"'"'"' ')
   CHAR=$(echo "${WIKI_NAME:-W}" | sed 's/^\(.\).*$/\1/')
   # 生成并替换
   FAVICON="<link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23${PRIMARY}'/><text x='16' y='24' text-anchor='middle' font-family='serif' font-size='22' fill='%23f5f0e8' font-weight='bold'>${CHAR}</text></svg>\">"
@@ -1721,7 +1720,7 @@ PORT=（本地预览端口）
 
 - [ ] 验证 `CORPUS_PATH` 所指文件确实存在（**前置条件**：5-F `data/pn-source.json` 已构建）：
   ```bash
-  python3 "$MEMEX_ROOT/wiki/scripts/corpus_search.py" . "测试" --limit 3
+  python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "测试" --max 3
   ```
 
 ### 8-E 建立 quality_rules.md

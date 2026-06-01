@@ -102,9 +102,8 @@ EOF
 # 本地预览
 bash "$MEMEX_ROOT/wiki/wiki.sh"
 
-# 发布
-bash publish.sh
-git add site
-git commit -m "wiki: update"
+# 发布（推荐用 /wiki skill 一键完成）
+bash "$MEMEX_ROOT/wiki/scripts/publish.sh"
+bash "$MEMEX_ROOT/wiki/scripts/wiki_commit.sh" -m "wiki: update"
 git push
 ```

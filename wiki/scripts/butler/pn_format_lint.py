@@ -30,7 +30,7 @@ import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from page_utils import get_wiki_root, get_pages
+from page_utils import get_wiki_root, get_pages, find_page_file
 from pn_patterns import (
     RE_COMMA_IN_PAREN, RE_SPACE_AFTER_PAREN, RE_PAREN_SPACE,
     RE_RANGE_IN_PAREN, RE_HALFWIDTH_PAREN,
@@ -338,9 +338,9 @@ def main():
         sys.exit(1)
 
     if specific:
-        path = pages_dir / f"{specific}.md"
-        if not path.exists():
-            print(f"❌ {specific}.md not found in {pages_dir}")
+        path = find_page_file(specific, pages_dir)
+        if path is None:
+            print(f"❌ {specific}.md not found in {pages_dir}（已扫描分桶子目录）")
             sys.exit(1)
         issues = check_page(path, is_cjk)
         if issues:
@@ -377,7 +377,10 @@ def main():
         print(f"\n--- 开始自动修复 ---")
         total_fixed = 0
         for slug, issues in results.items():
-            path = pages_dir / f"{slug}.md"
+            path = find_page_file(slug, pages_dir)
+            if path is None:
+                print(f"  ⚠ {slug}: 文件丢失，跳过")
+                continue
             n, fixes = fix_page(path, issues, is_cjk)
             if n:
                 total_fixed += n

@@ -70,6 +70,7 @@ DEFAULT_ALLOW = [
     "Bash(git add wiki/public*)",
     "Bash(python3 wiki/scripts/build_registry.py*)",
     "Bash(bash wiki/scripts/wiki_commit.sh*)",
+    "Bash(bash wiki/scripts/skill_commit.sh*)",
     "Bash(bash wiki/scripts/publish.sh)",
     "Bash(python3 wiki/scripts/butler/discover_by_broken_link.py*)",
     "Bash(python3 wiki/scripts/butler/corpus_search.py*)",

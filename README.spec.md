@@ -9,8 +9,7 @@
 
 ```
 ├── corpus/          原文语料
-├── site/            发布网站（git submodule）
-├── docs/            构建文档
+├── docs/wiki/       发布站点（由 publish.sh 生成，纳入版本控制）
 ├── data/            中间数据
 ├── local/           本地定制
 └── ...
@@ -30,9 +29,10 @@ ln -s "$MEMEX_ROOT/.claude/skills/wiki"   .claude/skills/wiki
 # 本地预览
 bash "$MEMEX_ROOT/wiki/wiki.sh"
 
-# 发布
-bash publish.sh
-git add site && git commit -m "wiki: update" && git push
+# 发布（推荐统一走 /wiki skill：重建注册表 → publish.sh → commit）
+bash "$MEMEX_ROOT/wiki/scripts/publish.sh"
+bash "$MEMEX_ROOT/wiki/scripts/wiki_commit.sh" -m "wiki: update"
+git push
 ```
 
 ## 相关链接
