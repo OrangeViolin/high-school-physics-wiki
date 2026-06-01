@@ -1,6 +1,6 @@
 # RFC-memex-0035: rev_id 在 revert / 内容重复时碰撞，diff 数据写坏
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-06-01
 - **Issue**: https://github.com/baojie/memex/issues/240
 - **Source wiki**: memex
@@ -190,3 +190,17 @@ old_content = git_file_at(parent_hash, rel) if parent_hash else ""
 - 已尝试的数据迁移脚本（弃用）：`/tmp/fix_dup_rev_ids.py`，证实"重命名 ID 不能修好
   delta 语义"
 - 已 commit 相关：`6a08bd1` (diff/index.js fall-through)、`99dbc01` (dist rebuild)
+
+## Implementation
+
+**Commit**: `f3a3bf0` implement RFC-memex-0035: rev_id 防碰撞 + 修复 backfill old_content
+
+按 RFC §A-E 全部 faithful 实施。端到端测试在 liangjing 真实环境跑 A→B→A 验证通过：
+- rev_1=`spxEVV` / rev_2=`QXa6Ie` / rev_3=`spxEVV.2`
+- history 三条 ID 全唯一，recent.diff 三条 ID 全唯一
+- 单元测试三项（unique 后缀、多次 revert 后缀递增、连续相同跳过）全过
+
+**遗留**（不属本 RFC 范围，已建议另起 RFC）：
+- Python `v2_history._apply_delta` 排序批量 del+ins 与 JS `applyDelta` 顺序 splice
+  语义不一致 → reconstruct 出错位（行序颠倒）。本 RFC 实施后的端到端测试在 diff UI
+  上仍可见此症状，但不属于 rev_id 碰撞问题。
