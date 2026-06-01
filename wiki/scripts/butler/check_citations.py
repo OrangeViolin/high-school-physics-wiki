@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from page_utils import get_wiki_root, get_pages, get_corpus, get_logs_butler
 
 WIKI_ROOT = get_wiki_root()
+REPO_ROOT = WIKI_ROOT
 CORPUS_FILE = get_corpus(WIKI_ROOT) / "人工智能简史3版定.md"
 PAGES_DIR = get_pages(WIKI_ROOT)
 ISSUES_LOG = get_logs_butler(WIKI_ROOT) / "citation_issues.jsonl"

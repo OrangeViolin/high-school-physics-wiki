@@ -98,7 +98,7 @@ def write_json(wanted: list[dict]) -> None:
         "items": wanted,
     }
     OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"✓ 写入 {OUT_JSON.relative_to(ROOT)}  ({len(wanted)} 条)")
+    print(f"✓ 写入 {OUT_JSON.relative_to(WIKI_ROOT)}  ({len(wanted)} 条)")
 
 
 SPECIAL_HEADER = """\
@@ -164,7 +164,7 @@ def update_special_page(wanted: list[dict]) -> None:
         + SPECIAL_FOOTER
     )
     SPECIAL_PAGE.write_text(content, encoding="utf-8")
-    print(f"✓ 更新 {SPECIAL_PAGE.relative_to(ROOT)}")
+    print(f"✓ 更新 {SPECIAL_PAGE.relative_to(WIKI_ROOT)}")
 
 
 def main() -> int:

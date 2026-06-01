@@ -67,14 +67,10 @@ def fix_page(pages_dir: Path, slug: str) -> bool:
     original = text
 
     # 替换逻辑：字母[[target|display]]字母 → 字母display字母
-    # 先处理带 pipe 的，再处理不带 pipe 的
+    # PARTIAL_RE 使用 zero-width lookahead/lookbehind（(?=[A-Za-z])/(?<=[A-Za-z])），
+    # 两侧字母不属于 match 范围，re.sub 不会消耗它们，因此 replace_match 只需返回纯文本。
     def replace_match(m: re.Match) -> str:
-        before = text[max(0, m.start()-1):m.start()]
-        after  = text[m.end():m.end()+1]
-        left_char = before[-1] if before else ''
-        right_char = after[0] if after else ''
-        display = _display_text(m.group(1))
-        return left_char + display + right_char
+        return _display_text(m.group(1))
 
     fixed_text = PARTIAL_RE.sub(replace_match, text)
     if fixed_text != original:

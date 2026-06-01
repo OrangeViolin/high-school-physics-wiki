@@ -63,7 +63,7 @@ def load_alias_index() -> dict[str, str]:
         return alias_map
 
     # fallback: 尝试 alias_index.json
-    alias_path = ROOT / "wiki" / "alias_index.json"
+    alias_path = WIKI_ROOT / "wiki" / "alias_index.json"
     if alias_path.exists():
         return json.loads(alias_path.read_text(encoding="utf-8"))
 

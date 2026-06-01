@@ -258,6 +258,10 @@ def fix_page(md_file: Path, issues: list, is_cjk: bool = True) -> tuple[int, lis
         fixes.append('cleanup: 括号内空格')
         text = clean_text
 
+    if fixes:
+        md_file.write_text(text, encoding='utf-8')
+    return (len(fixes), fixes)
+
 
 # ── 扫描 ──
 

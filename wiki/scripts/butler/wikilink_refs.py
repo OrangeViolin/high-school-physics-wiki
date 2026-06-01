@@ -265,7 +265,7 @@ def _apply_fix(slug: str, old_content: str, new_content: str,
          "--allow-citation-edit"],
         input=new_content,
         capture_output=True, text=True,
-        cwd=ROOT,
+        cwd=WIKI_ROOT,
     )
     if result.returncode == 0:
         print(f"  ✓ {slug}: {len(changes)} 处已修改")

@@ -162,7 +162,9 @@ def main():
     ap = argparse.ArgumentParser(description='扫描 broken wikilinks，发现待建词条')
     ap.add_argument('--pages', default=str(PAGES_DIR), help='页面目录路径')
     ap.add_argument('--top', type=int, default=30, help='返回结果数量上限')
-    ap.add_argument('--json', action='store_true', help='以 JSON 格式输出')
+    ap.add_argument('--json', action='store_true', help='以 JSON 格式输出到 stdout')
+    ap.add_argument('--output-json', type=str, default=None,
+                    help='以 JSON 格式写入指定文件路径')
     ap.add_argument('--blacklist', default=str(BLACKLIST_PATH),
                     help='黑名单路径（纯文本，# 注释，每行一个 slug）')
     args = ap.parse_args()
@@ -176,8 +178,14 @@ def main():
     )
     results = [{'slug': slug, 'count': count, 'source': 'broken-link'} for slug, count in broken]
 
-    if args.json:
-        print(json.dumps(results, ensure_ascii=False, indent=2))
+    if args.output_json:
+        Path(args.output_json).write_text(
+            json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8'
+        )
+
+    if args.json or args.output_json:
+        if not args.output_json:
+            print(json.dumps(results, ensure_ascii=False, indent=2))
     else:
         header = '引用次数'
         pad = _cjk_len(header)

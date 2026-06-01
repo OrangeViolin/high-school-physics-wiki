@@ -200,7 +200,7 @@ def process_page() -> int:
          "--allow-citation-edit"],
         input=new_content,
         capture_output=True, text=True,
-        cwd=ROOT,
+        cwd=WIKI_ROOT,
     )
     if result.returncode == 0:
         print("✓ 已写入", file=sys.stderr)
@@ -316,7 +316,7 @@ def _create_dangling_page(title: str, chapter_slug: str = "",
          "--author", "butler"],
         input=content,
         capture_output=True, text=True,
-        cwd=ROOT,
+        cwd=WIKI_ROOT,
     )
     if result.returncode == 0:
         print(f"  ✓ 创建断链: [{page_id}] {title}", file=sys.stderr)
@@ -452,7 +452,7 @@ def process_chapter_body(slug: str, eng_map: dict[str, str],
              "--allow-citation-edit"],
             input=new_full,
             capture_output=True, text=True,
-            cwd=ROOT,
+            cwd=WIKI_ROOT,
         )
         if result.returncode == 0:
             print(f"  ✓ {slug}: {len(changes)} 处已写入", file=sys.stderr)
