@@ -231,9 +231,25 @@ def strip_lite(entry: dict) -> dict:
     return {k: entry[k] for k in ("type", "label", "aliases", "path") if k in entry}
 
 
-def write_json(path: Path, data) -> None:
+def write_json(path: Path, data, timestamp_key: str = "generated") -> bool:
+    """写 JSON；若与已有内容（去除 timestamp_key 后）一致则完全不写。
+
+    返回 True 表示文件被实际写入（内容变了），False 表示跳过（内容未变）。
+    跳过时既不更新文件 mtime，也不刷新时间戳——避免 git diff 噪音。
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(old, dict) and isinstance(data, dict):
+                old_body = {k: v for k, v in old.items() if k != timestamp_key}
+                new_body = {k: v for k, v in data.items() if k != timestamp_key}
+                if old_body == new_body:
+                    return False
+        except (json.JSONDecodeError, OSError):
+            pass
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return True
 
 
 def main():
@@ -273,8 +289,9 @@ def main():
 
     # ── 全量输出 ──
     out = Path(args.out)
-    write_json(out, registry)
-    print(f"[ok] {len(registry['pages'])} pages → {out}")
+    wrote = write_json(out, registry)
+    suffix = "" if wrote else " (unchanged, skipped)"
+    print(f"[ok] {len(registry['pages'])} pages → {out}{suffix}")
 
     # lint：chapter_map.json 键与 pn_prefix 一致性检查
     chapter_map_path = out.parent / "chapter_map.json"
@@ -300,8 +317,9 @@ def main():
         "page_count":  registry["page_count"],
         "generated":   registry["generated"],
     }
-    write_json(lite_path, lite_registry)
-    print(f"[ok] {len(lite_registry['pages'])} pages → {lite_path} (lite)")
+    wrote_lite = write_json(lite_path, lite_registry)
+    suffix_lite = "" if wrote_lite else " (unchanged, skipped)"
+    print(f"[ok] {len(lite_registry['pages'])} pages → {lite_path} (lite){suffix_lite}")
 
 
 if __name__ == "__main__":
