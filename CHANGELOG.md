@@ -7,6 +7,21 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-06-01
+
+- `feat` home 插件 section 支持 `ids` 显式选页，不再依赖 tags 隐式过滤（RFC-liangjing-0025）
+- `feat` publish.sh `--push` 全 flag 扫描 + subtree 推送错误显式传播（RFC-liangjing-0024）
+- `feat` install_precommit_hook.sh 脚本 + BIRTH 可选步骤，预提交钩子自动化安装（RFC-liangjing-0023）
+- `feat` implement RFC-memex-0034：BIRTH.md 完全实例化要求 + auto 模式自检强制全通过
+- `fix` dedup_wiki_pages.py 三处 bug 修复：路径拼接/重复检测/空行处理（RFC-liangjing-0026）
+- `fix` v2_history `_apply_delta` 先删后插，降序排序防索引偏移
+- `fix` BLK3/BLK4 增加 PN 引注格式约束（RFC-liangjing-0021）
+- `fix` source-view 插件代码块背景固定 `#0d1117`，消除亮色/暗色主题切换时的背景闪烁（RFC-liangjing-0020）
+- `docs` route-map README 修正为 YAML 主格式描述（RFC-liangjing-0022）
+- `docs` GROW.spec.md 更新 Phase 5/6 内容，调整阶段转换规则
+- `docs` 记录 RFC-liangjing-0020~0026 和 RFC-memex-0034 处理日志
+- `build` 更新 dist JS 构建产物（memex.min.f214b793f0.js）
+
 ## 2026-05-30
 
 - `feat` labs/ 目录新增 pairwise-ranking 成对比较排序工具包（TrueSkill 增量评分 + 主动挑对，终端/网页/Claude 自动三种用法）
