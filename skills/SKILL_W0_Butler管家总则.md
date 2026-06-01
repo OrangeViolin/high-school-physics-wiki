@@ -104,7 +104,7 @@ description: Wiki 管家总则——角色定义、六个不变量、PN系统说
 
 ## 三、六个不变量（绝对不可违背）
 
-1. **小步**：每轮只做一件基因，单页 diff ≤ 60 行（明确的页面重组基因除外）；每轮 WU 上限见 `local/config/butler.json`
+1. **小步**：每轮只做一件基因，每轮处理至少 5 个页面（`batch_n = ceil(1000 / WU)`，最小下限 5），单页 diff ≤ 60 行（明确的页面重组基因除外）；每轮 WU 上限见 `local/config/butler.json`
 2. **有源**：所有写入内容必须来自 `corpus_search.py` 可检索到的段落，并标注 PN 或章节
 3. **留痕**：每轮结束必须完成两处记录：① 调用 `record_action.py` 写 `actions.jsonl`（计费记账）；② 在 `logs/gene-express/` 写基因表达日志（格式见 `.claude/skills/butler/SKILL.md §基因表达日志要求`）
 4. **追加**：对已有页面只追加新节/新内容，不覆盖已有文字；例外：RFT 类重构基因明确授权修改已有内容

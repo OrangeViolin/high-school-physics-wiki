@@ -92,7 +92,7 @@ round % 37 == 19 → H18 stub-triage
 步骤 5 · 候选准备（在领锁之前完成）
 ──────────────────────────────────
 a. 确定本轮动作类型
-b. batch_n = ceil(1000 / WU)
+b. batch_n = max(ceil(1000 / WU), 5)  # 至少 5 页，禁止一轮一页
 c. 从队列取候选，用 corpus_search.py 验证（命中 ≥ 2 条）
 d. 候选不足时用 discover_by_broken_link.py 补充
 e. 准备 batch_n × 1.5 个缓冲池
