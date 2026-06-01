@@ -15,7 +15,7 @@
 2. **初始化 Skills** — 把 Memex 的 AI 技能变为全局可用：
 
    ```bash
-   cd ~/memex && python3 scripts/init_skills.py
+   cd ~/memex && bash wiki/scripts/init_skills.sh
    ```
 
    这会将 `.claude/skills/` 下的所有技能链接到 Claude Code 的全局 skill 目录，确保 `/egg`、`/boot`、`/grow` 等命令在任何项目中可用。
