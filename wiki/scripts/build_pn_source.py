@@ -20,10 +20,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from page_utils import get_wiki_root, get_pages, iter_pages, get_data_dir, strip_wikilinks, strip_frontmatter, get_pn_scheme
-from pn_patterns import PN_ANCHOR_RE, CH, VOL, PP
+from pn_patterns import PN_ANCHOR_RE, VOL, PP
 
-# First segment: volume or chapter
-_FIRST = rf'(?:{VOL}|{CH})'
+# First segment: volume or chapter (同 pn_patterns.VOL: [A-Za-z0-9]{1,3})
+_FIRST = VOL
 
 import yaml
 
@@ -37,7 +37,7 @@ _BOLD_ITALIC    = re.compile(r'\*{1,2}([^*]+)\*{1,2}')
 _SUPERSCRIPT_NUM = re.compile(r'\^\d+\^|\[\^\d+\]')
 
 # ::: image/table/... 块：pn= 可出现在行内任意位置
-_BLOCK_PN_RE  = re.compile(rf'^:::\s+(\w+)\b.*\bpn=({_FIRST})-({PP})')
+_BLOCK_PN_RE  = re.compile(rf'^:::\s+(\w+)\b.*\bpn=({_FIRST})-({PP})(?:-({PP}))?')
 _CAPTION_RE   = re.compile(r'caption="((?:[^"\\]|\\.)*)"')
 _ALT_TEXT_RE  = re.compile(r'!\[([^\]]*)\]')
 
@@ -160,7 +160,7 @@ def _extract_pn_entries(body: str) -> list[tuple[str, str]]:
         if blk:
             flush()
             block_type  = blk.group(1).lower()   # 'image' | 'table' | ...
-            current_pn  = f'{blk.group(2)}-{blk.group(3)}'
+            current_pn  = f'{blk.group(2)}-{blk.group(3)}' + (f'-{blk.group(4)}' if blk.group(4) else '')
             in_block    = True
             parts       = []
             if block_type == 'image':
