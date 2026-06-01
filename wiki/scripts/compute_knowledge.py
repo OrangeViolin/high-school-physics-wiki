@@ -101,6 +101,11 @@ def snapshot_key(s: dict) -> str:
     return s.get("generated", "")[:10]  # date-level dedup
 
 
+def snapshot_body(s: dict) -> dict:
+    """返回 snapshot 除 generated 时间戳外的内容部分，用于变化检测。"""
+    return {k: v for k, v in s.items() if k != "generated"}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -119,13 +124,25 @@ def main():
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+    # ── 变化检测：与 timeline 最后一条比较内容（除 generated 外）──
+    # 这是"上次数据"的权威基准；同时 latest 通常与 timeline 末条一致。
+    new_body = snapshot_body(snap)
+    timeline = load_timeline()
+    last_snap = timeline[-1] if timeline else None
+    unchanged = last_snap is not None and snapshot_body(last_snap) == new_body
+
+    if unchanged:
+        # 完全不写——既不更新 latest，也不追加 timeline，
+        # 既保留 mtime 也保留旧 generated 时间戳。
+        print(f"[compute_knowledge] 内容与上次完全一致，跳过写入。")
+        return
+
     LATEST_PATH.write_text(
         json.dumps(snap, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
     # 追加到时间线（同一天只保留最新一条）
-    timeline = load_timeline()
     today = snap["generated"][:10]
     timeline = [s for s in timeline if snapshot_key(s) != today]
     timeline.append(snap)
