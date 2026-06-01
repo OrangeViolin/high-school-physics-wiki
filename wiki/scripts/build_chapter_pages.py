@@ -10,6 +10,14 @@ Original: ai-history / build_chapter_pages.py
 # - Set PAGES_DIR to your docs/wiki/pages/ path
 # - Customize frontmatter fields for your entity types
 #
+# ⚠️ 写入路径必须使用 page_bucket 分桶（BIRTH.spec.md Phase 4-A 强制要求）：
+#   from page_bucket import page_bucket
+#   slug = "ch01-introduction"
+#   bucket = page_bucket(slug)          # e.g. "ch" → "docs/wiki/pages/ch/"
+#   page_file = PAGES_DIR / bucket / f"{slug}.md"
+#   page_file.parent.mkdir(parents=True, exist_ok=True)
+#   禁止将页面文件直接写入 pages/ 根目录，否则 lint_bucket_structure.py 报错。
+#
 # ⚠️ chapter_map.json 生成规则（RFC-investor-0016）：
 #   chapter_map 的键必须使用各页面 frontmatter 中的 pn_prefix 字段值，
 #   绝不使用 enumerate 产生的顺序编号作键（顺序与 PN 前缀不一致会导致跳转错误）。
@@ -17,7 +25,8 @@ Original: ai-history / build_chapter_pages.py
 #   正确模式：
 #     chapter_map = {}
 #     for sid, _ in sections:
-#         page_file = PAGES_DIR / f'{sid}.md'
+#         bucket = page_bucket(sid)
+#         page_file = PAGES_DIR / bucket / f'{sid}.md'
 #         if page_file.exists():
 #             text = page_file.read_text(encoding='utf-8')
 #             m = re.search(r'^pn_prefix:\s*"([^"]+)"', text, re.MULTILINE)
