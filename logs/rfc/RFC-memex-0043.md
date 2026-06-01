@@ -52,20 +52,31 @@
 
 | # | 文件 | 改动 | 状态 |
 |---|------|------|------|
-| 1 | `BIRTH.spec.md` 0-B | 新增语料跟踪模式决策点 + 调整豁免规则 | |
-| 2 | `BIRTH.spec.md` 0-E | 删除"默认纳入版本控制"断言 | |
-| 3 | `BIRTH.spec.md` Phase 3 | corpus 已 gitignore 时提交命令调整 | |
-| 4 | `LAW.spec.md` §二 | 跟踪模式改为由 BIRTH 0-B 选择 | |
-| 5 | `.gitignore.example` | MUST-TRACK 中 corpus/ 改为条件性 | |
+| 1 | `BIRTH.spec.md` 0-B | 新增语料跟踪模式决策点 + 豁免规则放宽 | ✅ |
+| 2 | `BIRTH.spec.md` 0-E | 删除"默认纳入版本控制"断言 | ✅ |
+| 3 | `BIRTH.spec.md` Phase 3 | 提交规则增加 copyrighted 模式说明 | ✅ |
+| 4 | `LAW.spec.md` §二 | 改为双模式描述，引用 0-B 决策 | ✅ |
+| 5 | `.gitignore.example` | MUST-TRACK 中 corpus/ 改为条件性 | ✅ |
 
 **Commits**:
-- `[sha]`: fix(spec): corpus 跟踪策略用户选择制（RFC-memex-0043）
+- `[1720bfe](https://github.com/baojie/memex/commit/1720bfe)`: fix(spec): corpus 跟踪策略用户选择制，解决 0-E 与 LAW.spec 矛盾（RFC-memex-0043）
+  > ⚠️ commit 尚未 push，URL 在 `git push` 后生效
 
 ---
 
-## ADM3 Review（YYYY-MM-DD）
+## ADM3 Review（2026-06-02）
 
-**结论**: faithful / partial / diverged
-**差异说明**:
-**Issue 关闭**: 是 / 否
-**RFC Status 更新**: implemented / partial-implemented / rejected
+**结论**: faithful
+
+| # | RFC 要求 | 实施状态 | 说明 |
+|---|---------|---------|------|
+| 1 | 0-B 决策点 + 豁免调整 | ✅ | corpus/ 移出禁止项，新增双模式选择 |
+| 2 | 0-E 断言删除 | ✅ | "默认纳入" → "0-B已选定" |
+| 3 | Phase 3 提交规则 | ✅ | 版权模式 git add 行为说明 |
+| 4 | LAW.spec §二 | ✅ | 绝对断言改双模式 |
+| 5 | .gitignore.example | ✅ | 条件化注释，指向 0-B |
+
+**差异说明**: 无。
+**回归风险**: 仅改 spec 模板和注释，不影响既有 wiki。
+**Issue 关闭**: 是（commit `1720bfe`，push 后 URL 生效）
+**RFC Status 更新**: implemented
