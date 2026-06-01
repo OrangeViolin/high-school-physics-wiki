@@ -16,7 +16,7 @@ from pathlib import Path
 from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent, find_page_file
 from v2_history import (
     SNAP_INTERVAL,
-    _hex_to_base62, _base62_id,
+    _hex_to_base62, _base62_id, _unique_rev_id,
     _load_registries, _resolve_line, _line_hash,
     _compute_delta, _apply_delta,
     _diff, _read_jsonl, _extract_label, _iso,
@@ -162,7 +162,8 @@ def main() -> int:
         is_v2 = args.format == "v2"
         last  = entries[-1] if entries else None
 
-        # dedup check
+        # dedup check：只对"和最后一条相同"跳过；中间间隔后再 revert
+        # 不跳过——会生成 <base>.<n> 形态的 rev_id（见 v2_history._unique_rev_id）
         if is_v2:
             if last and last.get("id") == _base62_id(sha):
                 print(f"= {page} 内容与 latest 相同，跳过")
@@ -183,7 +184,9 @@ def main() -> int:
             line_index_dir.mkdir(parents=True, exist_ok=True)
             regs = _load_registries(line_index_dir)
 
-            rev_id      = _base62_id(sha)
+            # rev_id 防碰撞：扫全 history 已有 id，冲突则用 <base>.<n>
+            existing_ids = {e.get("id") for e in entries if e.get("id")}
+            rev_id      = _unique_rev_id(_base62_id(sha), existing_ids)
             ts_int      = int(now.timestamp())
             summary_txt = args.summary or f"{args.author} {args.action}"
             su_hash     = _line_hash(summary_txt, regs)

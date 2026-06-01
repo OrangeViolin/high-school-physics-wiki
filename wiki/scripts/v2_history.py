@@ -37,6 +37,46 @@ def _base62_id(sha256_hex: str) -> str:
     return _hex_to_base62(sha256_hex)[:6]
 
 
+def _unique_rev_id(base_id: str, existing_ids: set[str]) -> str:
+    """生成不与 existing_ids 冲突的 rev_id。
+
+    内容相同（sha 相同）时 _base62_id 必然碰撞——典型场景是 revert
+    (A→B→A) 或巧合恢复。本函数在冲突时返回 ``<base>.<n>`` 形态，
+    n 从 2 起递增直到唯一。
+
+    调用方应先单独判断"内容与 latest 相同则跳过"（不写入），再调用本函数。
+    """
+    if base_id not in existing_ids:
+        return base_id
+    n = 2
+    while f"{base_id}.{n}" in existing_ids:
+        n += 1
+    return f"{base_id}.{n}"
+
+
+def _rebuild_parent_content(entries: list[dict],
+                            regs: dict[str, dict[str, str]]) -> str:
+    """从 entries 重建最后一条对应的 content（snap→delta 链回放）。
+
+    用于 backfill 计算 diff 时取真实 parent 内容，而非空字符串。
+    返回值末尾不带换行（与 _diff 输入约定一致）。
+    若 entries 为空或全部非 v2，返回 ""。
+    """
+    if not entries:
+        return ""
+    # 找到最近的 snap
+    snap_idx = len(entries) - 1
+    while snap_idx >= 0 and entries[snap_idx].get("t") != "snap":
+        snap_idx -= 1
+    if snap_idx < 0:
+        return ""
+    parent_ln = entries[snap_idx]["ln"].split()
+    for j in range(snap_idx + 1, len(entries)):
+        parent_ln = _apply_delta(parent_ln, entries[j].get("dl", []))
+    parent_lines = [_resolve_line(h, regs) for h in parent_ln]
+    return "\n".join(parent_lines) + "\n" if parent_lines else ""
+
+
 def _load_registries(line_index_dir: Path) -> dict[str, dict[str, str]]:
     regs: dict[str, dict[str, str]] = {}
     for f in sorted(line_index_dir.glob("*.jsonl")):

@@ -1,6 +1,6 @@
 # RFC-memex-0035: rev_id 在 revert / 内容重复时碰撞，diff 数据写坏
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-06-01
 - **Issue**: https://github.com/baojie/memex/issues/240
 - **Source wiki**: memex

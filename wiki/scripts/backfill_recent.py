@@ -29,7 +29,7 @@ from pathlib import Path
 from page_utils import get_wiki_root, get_public, get_pages, get_history, get_logs_recent, find_page_file
 from v2_history import (
     SNAP_INTERVAL,
-    _base62_id,
+    _base62_id, _unique_rev_id, _rebuild_parent_content,
     _load_registries, _resolve_line, _line_hash,
     _compute_delta, _apply_delta,
     _diff, _read_jsonl, _extract_label, _iso,
@@ -162,26 +162,24 @@ def scan_by_mtime(args) -> int:
         src_path = pages_root / rel_path
         content = src_path.read_text(encoding="utf-8")
         sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
-        rid = _base62_id(sha)
+        base_id = _base62_id(sha)
 
-        # — 去重：history 文件最后一条的 id 相同 → 内容未变
+        # — 去重：仅当"和最后一条相同"时跳过（内容未变）
         hist_entries = _nearest_history(page)
         last = hist_entries[-1] if hist_entries else None
-        if last and last.get("id") == rid:
+        if last and last.get("id") == base_id:
             continue
 
-        # — 去重：recent.lite/diff 中已有该 (page, rev_id)
+        # — rev_id 防碰撞：扫全 history，冲突则用 <base>.<n>
+        existing_ids = {e.get("id") for e in hist_entries if e.get("id")}
+        rid = _unique_rev_id(base_id, existing_ids)
+
+        # — 已在 recent 窗口的精确 (page, rid) 跳过（避免重复 append）
         if (page, rid) in existing_recent:
             continue
 
-        # — 获取旧内容用于 diff（从 history 重建）
-        if last and last.get("v") == 2:
-            if last.get("t") == "snap":
-                old_content = ""  # snap 不存原文，diff 从空开始
-            else:
-                old_content = ""  # delta 重建较复杂，从空开始
-        else:
-            old_content = ""
+        # — 真实 parent content 用于 diff（snap/delta 链回放）
+        old_content = _rebuild_parent_content(hist_entries, regs)
 
         # — v2 history entry（与 git 模式一致的 snap/delta 逻辑）
         size_after    = len(content.encode("utf-8"))
@@ -229,9 +227,7 @@ def scan_by_mtime(args) -> int:
                 "szb": size_before, "la": la, "lr": lr,
                 "dl": dl,
             }
-            parent_lines = [_resolve_line(h, regs) for h in parent_ln]
-            parent_content = "\n".join(parent_lines) + "\n" if parent_lines else ""
-            diff_chunks = _diff(parent_content, content)
+            diff_chunks = _diff(old_content, content)
 
         # — recent.lite entry
         page_label = _extract_label(content)
@@ -416,17 +412,7 @@ def main() -> int:
                 continue
 
             sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
-            rid = _base62_id(sha)
-
-            if (page, rid) in existing_recent:
-                continue
-
-            # 获取 parent 内容以计算 diff
-            try:
-                parent_hash = git("rev-parse", f"{c['hash']}^").strip()
-                old_content = git_file_at(parent_hash, rel) or ""
-            except subprocess.CalledProcessError:
-                old_content = ""
+            base_id = _base62_id(sha)
 
             # ── v2 history entry ──────────────────────────────────────────
             hist_entries = load_existing_history(page)
@@ -435,6 +421,27 @@ def main() -> int:
             # 上一条若是 v0 格式，无法延续 snap/delta 链，从 snap 开始
             if last and last.get("v") != 2:
                 last = None
+
+            # — 去重：仅当"和最后一条相同"时跳过
+            if last and last.get("id") == base_id:
+                continue
+
+            # — rev_id 防碰撞：扫全 history，冲突则用 <base>.<n>
+            existing_ids = {e.get("id") for e in hist_entries if e.get("id")}
+            rid = _unique_rev_id(base_id, existing_ids)
+
+            if (page, rid) in existing_recent:
+                continue
+
+            # 获取 parent 内容用于 diff：取"上一次修改该文件的 commit"，
+            # 而非 commit^（merge commit 或跨多个不修改该文件的 commit 时错位）
+            try:
+                prev = git("log", "--format=%H", "-2", c["hash"], "--", rel
+                           ).splitlines()
+                parent_hash = prev[1] if len(prev) > 1 else None
+                old_content = git_file_at(parent_hash, rel) or "" if parent_hash else ""
+            except subprocess.CalledProcessError:
+                old_content = ""
 
             size_after    = len(content.encode("utf-8"))
             content_lines = content.splitlines()
