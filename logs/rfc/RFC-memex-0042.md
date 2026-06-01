@@ -44,7 +44,7 @@
 **安全检查**: OK
 
 **Commits**:
-- 待 commit 后回填
+- `9c41662`: docs(spec): Phase 1-A 端口登记改为提 RFC，禁止子 wiki 直写 sys-ports.md（RFC-memex-0042）
 
 ---
 
