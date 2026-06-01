@@ -159,6 +159,8 @@
 
 - [ ] **⚠️ 承诺规则**：确认 CONSTITUTION.md §1.3 已生效——任何对 `$MEMEX_ROOT` 的直接写操作（Edit/Write 工具、shell 重定向、cp/rm/mv 等）在子 wiki 项目中绝对禁止。`.claude/settings.json` 的 deny 规则提供 Bash 层的技术保障，但 Edit/Write 工具层的保护依赖此宪法承诺。
 
+- [ ] **/tmp 读写已默认放行** — `PreToolUse` hook (`restrict_to_project.py`) 把 `/tmp/` 和 `/var/tmp/` 列入「允许的系统外目录白名单」，所有 Edit/Write/Bash 操作针对这两个路径前缀都不会被拦。理由：脚本常用 `/tmp` 暂存（gitmsg、备份、测试 fixture 等），强制项目目录内会让常规工作流失效。其他外部路径（`/etc`、`/var/log`、其他项目目录等）仍被拒绝。无需手动配置。
+
 ### 0-D 发布配置
 
 > 发布目标决定了 `docs/` 目录的组织方式和 `publish.sh` 的行为，必须在 Phase 1 建立 docs/ 结构之前确认。

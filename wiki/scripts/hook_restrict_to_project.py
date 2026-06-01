@@ -20,6 +20,14 @@ import sys
 
 PROJECT_ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
+# 允许写入的系统目录白名单（除项目目录之外）：
+# /tmp 是系统级临时区，脚本常用作暂存（gitmsg、备份、测试 fixture 等），
+# 限制它会让常规工作流（如 git commit -F /tmp/gitmsg_*、tmpfile 测试）失效。
+_ALLOWED_EXTERNAL_PREFIXES = (
+    "/tmp/",
+    "/var/tmp/",
+)
+
 # Bash 写操作静态检测模式：(正则, 捕获组索引, 说明)
 # 每条模式从命令中提取目标路径，若路径在 PROJECT_ROOT 外则拒绝。
 _WRITE_PATTERNS: list[tuple[re.Pattern, int, str]] = [
@@ -41,14 +49,22 @@ _WRITE_PATTERNS: list[tuple[re.Pattern, int, str]] = [
 
 
 def _is_external(path: str) -> bool:
-    """如果 path 解析后在 PROJECT_ROOT 之外则返回 True。"""
+    """如果 path 解析后在 PROJECT_ROOT 之外且不在白名单系统目录下，返回 True。
+
+    /tmp 与 /var/tmp 视为可写的系统区，不算 external。
+    """
     if not path:
         return False
     path = os.path.expanduser(path)
     if not os.path.isabs(path):
         return False  # 相对路径假定在项目内
     real = os.path.realpath(path)
-    return not (real.startswith(PROJECT_ROOT + os.sep) or real == PROJECT_ROOT)
+    if real.startswith(PROJECT_ROOT + os.sep) or real == PROJECT_ROOT:
+        return False
+    for prefix in _ALLOWED_EXTERNAL_PREFIXES:
+        if real.startswith(prefix) or real == prefix.rstrip("/"):
+            return False
+    return True
 
 
 def _scan_bash_writes(command: str) -> list[str]:
