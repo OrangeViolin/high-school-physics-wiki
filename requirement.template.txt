@@ -3,7 +3,7 @@
 # 按需取消注释，运行 pip install -r requirements.txt
 
 # ── CJK wiki 必装（中文/日文/韩文）────────────
-# pypinyin          # CJK slug → 拼音桶名（page_bucket.py）
+pypinyin          # CJK slug → 拼音桶名（page_bucket.py）
 #                   # 缺失时回退到 hex 桶名，可能导致桶名不一致
 
 # ── epub 来源 wiki ────────────────────────────
