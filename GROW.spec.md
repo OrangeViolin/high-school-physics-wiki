@@ -153,7 +153,7 @@
 
 - [ ] **计算关键比率**：
   - stub 比率 = stub数 / N_entries × 100%（目标 Phase 2 结束时 < 20%）
-  - featured 及以上比率 = (featured + premium) / N_entries × 100%（不做硬性目标，取搜索热度前 10% 设为 featured）
+  - featured 及以上比率 = (featured + premium) / N_entries × 100%（不做硬性目标，取搜索热度前 5% 设为 featured）
 
 - [ ] **类型覆盖完整性**：
   对照 `local/template/` 下的模板文件，确认每种主要类型当前有多少词条：
@@ -2671,6 +2671,14 @@ P1 条目（FABRICATED_QUOTE、not_in_corpus、裸断言密度超标页面）单
 
 #### 4-A-4 问题汇总与优先级分级
 
+**Workflow 加速**：4-A-1（格式扫描）、4-A-2（幻觉扫描）、4-A-3（语料自适应）三项完全独立，可并行执行：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/phase4-lint-parallel.js"})
+```
+
+该脚本通过 `parallel` barrier 同时分发三项扫描到三个 agent，合并结果写入 `logs/grow/phase4/lint-audit.md`。
+
 合并 4-A-1 / 4-A-2 / 4-A-3 所有输出，写入 `logs/grow/phase4/lint-audit.md` 头部：
 
 | 优先级 | 标准 | 处理 |
@@ -3053,8 +3061,8 @@ s['thresholds']['rolling_qry2_max']    = 2   # List 页面上限
 s['thresholds']['rolling_rft_max']     = 2   # 新：逻辑重组上限
 s['thresholds']['rolling_window_size'] = 10
 
-# 精品冲刺目标（5.Y 节使用）——不做硬性配额，按搜索热度前 10% 选页
-s['phase5_featured_target'] = None  # 不做硬性配额，搜索热度前 10% 设为 featured
+# 精品冲刺目标（5.Y 节使用）——不做硬性配额，按搜索热度前 5% 选页
+s['phase5_featured_target'] = None  # 不做硬性配额，搜索热度前 5% 设为 featured
 
 # 清理 Phase 2/3 遗留字段（Phase 5 滚动轮次制不再使用类型队列）
 s.pop('current_type', None)
@@ -3076,7 +3084,7 @@ Phase 5 运行参数
   │ Enrich 变体: RCH1/RCH2/RCH3/RCH4/QUO3/RCH9（按缺口选）    │
   │ RFT: 最长/最乱页面逻辑重组（RFT2 章节重排 / RFT9 叙事重组） │
   │ QRY2: QRY2 query 聚合页（::: query 为主体，动态渲染）      │
-  │ 精品冲刺: 搜索热度前 10% 设为 featured（5.Y 节）            │
+  │ 精品冲刺: 搜索热度前 5% 设为 featured（5.Y 节）             │
   │ EVV5 间隔: 15 轮  │  W5 反思: 每 29 轮                     │
   │ 退出: 页面总数达 3000 或全局候选枯竭（3 轮 < 5 条）          │
   └────────────────────────────────────────────────────────────┘
@@ -3116,8 +3124,8 @@ entries = {k: v for k, v in d['pages'].items()
 featured_n = sum(1 for v in entries.values()
                  if v.get('quality') in ('featured', 'premium'))
 total = len(entries)
-top10 = total // 10
-print(f'精品: {featured_n} 页  │  搜索热度前 {top10} 页可设为 featured  │  页面总数: {total}')
+top5 = total // 20
+print(f'精品: {featured_n} 页  │  搜索热度前 {top5} 页可设为 featured  │  页面总数: {total}')
 ```
 
 **第二步：GROW.md 同步检查**
@@ -3480,12 +3488,12 @@ if discover_streak >= 3:
 
 ### 5.Y 精品冲刺（进入 5-Z 前必做）
 
-> **目标**：取全库搜索热度前 10% 的词条设为 featured（含 premium），作为 wiki 的旗舰展示页面，
-> 并通过 APP5 将其列入首页精选。**不做固定数量或比例目标**——10% 是搜索热度的自然分界。
+> **目标**：取全库搜索热度前 5% 的词条设为 featured（含 premium），作为 wiki 的旗舰展示页面，
+> 并通过 APP5 将其列入首页精选。**5% 是搜索热度的自然分界**（比 10% 更符合幂律分布，避免对短篇幅词条强制凑节注水）。
 
 #### 5.Y-1 候选选取
 
-按搜索热度排序全库词条（以反链数作为搜索热度的代理指标），取前 10%：
+按搜索热度排序全库词条（以反链数作为搜索热度的代理指标），取前 5%：
 
 ```python
 import json, pathlib
@@ -3493,21 +3501,21 @@ d = json.load(open('docs/wiki/pages.json'))
 entries = {k: v for k, v in d['pages'].items()
            if v.get('type') not in ('chapter', 'overview', 'list')}
 total = len(entries)
-top10_count = total // 10
+top5_count = total // 20
 
 # 搜索热度排序（以反链数为代理指标）
 backlinks = json.load(open('docs/wiki/backlinks.json')) if pathlib.Path('docs/wiki/backlinks.json').exists() else {}
 all_sorted = sorted(entries.items(), key=lambda kv: -len(backlinks.get(kv[0], [])))
-top10_candidates = [slug for slug, _ in all_sorted[:top10_count]]
+top5_candidates = [slug for slug, _ in all_sorted[:top5_count]]
 
-print(f'全库词条: {total} 页, 前 10% = {top10_count} 页')
-print(f'其中已有 featured/premium: {sum(1 for slug in top10_candidates if entries[slug].get("quality") in ("featured","premium"))} 页')
-print(f'需提升至 featured: {sum(1 for slug in top10_candidates if entries[slug].get("quality") not in ("featured","premium"))} 页')
+print(f'全库词条: {total} 页, 前 5% = {top5_count} 页')
+print(f'其中已有 featured/premium: {sum(1 for slug in top5_candidates if entries[slug].get("quality") in ("featured","premium"))} 页')
+print(f'需提升至 featured: {sum(1 for slug in top5_candidates if entries[slug].get("quality") not in ("featured","premium"))} 页')
 ```
 
 #### 5.Y-2 精品提升流程
 
-对前 10% 中尚未达 featured 的页面逐页处理：
+对前 5% 中尚未达 featured 的页面逐页处理：
 
 ```
 1. compute_quality.py --dry-run <slug>    # 诊断与 featured 的具体缺口
@@ -3522,14 +3530,14 @@ print(f'需提升至 featured: {sum(1 for slug in top10_candidates if entries[sl
 
 #### 5.Y-3 首页精选更新
 
-处理完前 10% 后，运行 `APP5-homepage-featured-curation`：
+处理完前 5% 后，运行 `APP5-homepage-featured-curation`：
 - 维护首页 `CORE_FEATURED` 列表（或 `featured: true` frontmatter）
 - 确保类型多样性（每种主要 type 至少 1 页精品）
 - 精品页数量上限按 wiki 首页机制确认
 
 #### 5.Y-4 完成条件
 
-- [ ] 前 10% 词条均已设为 featured（或已具备 featured 质量）
+- [ ] 前 5% 词条均已设为 featured（或已具备 featured 质量）
 - [ ] APP5 已运行，首页精选列表已更新
 - [ ] 每个精品页的 `compute_quality.py` 验证通过
 - [ ] 精品冲刺日志 `logs/grow/phase5/featured-sprint.md` 存在
@@ -3540,6 +3548,14 @@ print(f'需提升至 featured: {sum(1 for slug in top10_candidates if entries[sl
 
 > **这是 GROW 流程中最重要的反思节点。**
 > 三个维度逐一深挖，产出可操作的结论，指导 wiki 进入成熟期维护或下一轮扩张。
+
+**Workflow 加速**：5-Z-1（覆盖率）、5-Z-2（页面质量）、5-Z-3（洞察）三个维度完全独立，扫描不同数据源、产出不同审计报告，可并行执行：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/phase5z-reflection-parallel.js"})
+```
+
+该脚本通过 `parallel` barrier 同时运行三个 agent，各写一份独立审计报告后自动合成综合摘要。当 wiki 词条较多（> 200 页）时，从串行约 15min 缩至并行约 5min。
 
 #### 5-Z-1 覆盖率反思
 
@@ -3654,7 +3670,7 @@ print('Phase 5 state 固化完成')
 - [ ] `logs/grow/phase5/coverage-audit.md` 存在
 - [ ] `logs/grow/phase5/quality-audit.md` 存在
 - [ ] `logs/grow/phase5/insight-audit.md` 存在
-- [ ] `logs/grow/phase5/featured-sprint.md` 存在，前 10% 词条已设为 featured
+- [ ] `logs/grow/phase5/featured-sprint.md` 存在，前 5% 词条已设为 featured
 - [ ] `local/memory/grow_phase5_summary.md` 存在，三维结论明确
 - [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `6`（或 `mature`）
 - [ ] `SCN26` 发现的高价值洞察候选已写入 `logs/butler/queue.md`
@@ -3841,6 +3857,14 @@ echo "新增页面数：$(wc -l < /tmp/new-pages-phase5plus.txt)"
 
 **执行协议**：用 `ADM5`（串行执行器）驱动 `QUO23`，对 `docs/wiki/pages/` 下全部页面逐页处理，处理完一页间隔 5 秒再处理下一页。
 
+**Workflow 加速**（当页面数 > 100 时推荐）：按 30 页一批分包，通过 pipeline 并行核验，节省总耗时。脚本参考：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/phase6f-pn-quality-parallel.js"})
+```
+
+注意：Phase 6-F Workflow 只做扫描（发现 PN 断言问题但不自动修复），修复仍按 6-F-3 的 ADM5 串行流程逐条处理，避免并行修复引发文件写冲突。
+
 #### 6-F-1 ADM5 × QUO23 串行扫描
 
 **执行主体是 LLM**，而非独立脚本。ADM5 提供串行迭代纪律，QUO23 是 LLM 对每一页执行的检查规程。
@@ -3890,9 +3914,13 @@ QUO23 扫描完成
 
 LLM 读取该条目的 `suggested_pn`，在页面文件中找到 `（OLD_PN）` 或 `(OLD_PN)`，直接替换为 `（SUGGESTED_PN）` 或 `(SUGGESTED_PN)`。替换后验证上下文未被破坏。
 
+若通过 `edit_page.py` 写入，须加 `--skip-prose-check` 标志——PN 修正不涉及 prose 内容改动，不应被散文质量门拦截。
+
 **`no_citation_needed`：删去 PN 括号**
 
 LLM 在页面文件中定位该断言句，删去行尾的 `（NNN-PPP）` 或 `(NNN-PPP)` 括号，保留断言句本身不变。
+
+若通过 `edit_page.py` 写入，须加 `--skip-prose-check` 标志。
 
 **`not_in_corpus`：人工确认后处理**
 
@@ -4170,6 +4198,14 @@ echo "待扫描 chapter 数：$(wc -l < /tmp/phase7-chapters.txt)"
 
 #### 7-2-A Workflow 设计
 
+**快捷执行**（一步调用，无需阅读伪代码）：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/phase7-scn29-parallel.js"})
+```
+
+**手动模式**（如需定制参数）：
+
 ```javascript
 // 伪代码——实际在 Claude Code 中调用 Workflow 工具
 // parallel 模式：每 chapter 一个 agent，无相互依赖
@@ -4293,7 +4329,9 @@ existing = set(pages.keys())
 
 对 7-3 过滤后的候选，执行 NEW1 建页。
 
-#### 7-4-A 建页
+**建页方式二选一**：
+
+#### 7-4-A 串行建页（默认，适合小批量 ≤ 20 页）
 
 从 `approved-candidates.md` 按优先级从高到低逐条执行：
 
@@ -4319,7 +4357,57 @@ EOF
 | YYYY-MM-DD | 实体名 | entity-slug | person | chapter-xxx-NNN-PPP |
 ```
 
-#### 7-4-B 重建注册表
+#### 7-4-B Workflow 并行建页（适合大批量 > 20 页）
+
+> **适用条件**：用户 Claude Code 具备 workflow 能力，且候选数 > 20。
+
+候选页面之间无相互依赖（交叉链接由后续 7-5-B 断链清零处理），可安全并行。
+
+```javascript
+// 伪代码——用 Workflow pipeline 并行建页
+// 一次性建页数上限：40 页（避免 tokens 过度消耗）
+
+const candidates = loadApprovedCandidates('logs/grow/phase7/approved-candidates.md')
+const BATCH_SIZE = 10
+const batches = candidates.slice(0, 40)      // 上限 40 页/轮
+  .reduce((acc, c, i) => {
+    const idx = Math.floor(i / BATCH_SIZE)
+    if (!acc[idx]) acc[idx] = []
+    acc[idx].push(c)
+    return acc
+  }, [])
+
+const results = await pipeline(
+  batches,
+  // Stage 1：并行建页——每 agent 建一批
+  stage1: (batch) => agent(
+    `为以下候选实体逐页创建 wiki 页面（共 ${batch.length} 页）：
+
+${JSON.stringify(batch, null, 2)}
+
+对每页执行 NEW1 建页：
+1. 使用 \`python3 wiki/scripts/add_page.py SLUG - --summary "add: SLUG (SCN29 PN反思)"\` 建页
+2. 内容至少包含：N 段 prose + PN 引用（(NNN-PPP) 格式），type 与候选一致
+3. 每页间隔 2 秒（防止文件系统竞争）
+4. 在 logs/grow/phase7/page-creation-log.md 追加记录
+
+注意：
+- 新建页面不可依赖同批次其他页面（可能不存在）
+- 输出格式：每页一行「✅ slug」或「❌ slug + 失败原因」`,
+    { isolation: 'worktree' }   // 各 agent 在独立 worktree 中操作，互不冲突
+  ),
+  // Stage 2：合并结果
+  stage2: (allResults) => mergeCreationLogs(allResults)
+)
+```
+
+**关键参数**：
+- 每 agent 负责 10 页，总并发上限 4 agent（40 页/轮）
+- 使用 `isolation: 'worktree'` 确保各 agent 的文件操作互不冲突（worktree 在 agent 完成后自动清理）
+- 同一 agent 内的 10 页有 2 秒间隔 → 不会竞态
+- 当前轮次不提交 git——建页 + 断链清零 + 注册表重建后统一提交
+
+#### 7-4-C 重建注册表
 
 批次建页完成后：
 
@@ -4709,6 +4797,14 @@ for slug, info in sorted(enrich_count.items(), key=lambda x: -x[1]['enrich_n']):
 **核心执行单元**：用 Workflow 为每个长页面分配独立 agent，每个 agent 对一个页面完整执行 RFT9 五步规程。
 
 #### 8-2-A Workflow 设计
+
+**快捷执行**（一步调用，无需阅读伪代码）：
+
+```
+Workflow({scriptPath: "$MEMEX_ROOT/ref/workflows/phase8-rft9-parallel.js"})
+```
+
+**手动模式**（如需定制参数）：
 
 ```javascript
 const refactorPages = readPageList('/tmp/phase8-top20.txt')
@@ -6072,7 +6168,44 @@ for k in sorted(reports.keys()):
 | 使用过的 gene 数 | — | N | — |
 | butler 运行总轮数 | — | N | — |
 
-#### 10-F-3 撰写终局报告
+#### 10-F-3 GROW 全程 RFC 汇总
+
+**目标**：列出 Phase 1-10 期间提交到 memex 的全部 RFC，作为 GROW 流程"向上反馈"的完整记录。RFC 是 wiki 在建设过程中发现 memex 框架本身需要演进的产物，是 grow_summary 必备节。
+
+逐项收集：
+
+```bash
+# 1. 列出本 wiki 所有 RFC 文件（按编号排序）
+WIKI=$(basename "$(pwd)")
+ls ref/rfc/rfc-${WIKI}-*.md 2>/dev/null | sort
+
+# 2. 提取每个 RFC 的关键字段（编号 / Status / Issue / 标题）
+for f in ref/rfc/rfc-${WIKI}-*.md; do
+  [ -f "$f" ] || continue
+  echo "=== $f ==="
+  head -10 "$f" | grep -E "^# RFC-|^- \*\*Status\*\*|^- \*\*Issue\*\*"
+done
+
+# 3. 关联 GROW 阶段：用 git log 看每个 RFC 文件的首次 commit 日期，
+#    与 phase{N}_start_date / phase{N}_end_date 对照判断属于哪个 Phase
+for f in ref/rfc/rfc-${WIKI}-*.md; do
+  [ -f "$f" ] || continue
+  d=$(git log --reverse --format=%ai -- "$f" 2>/dev/null | head -1 | awk '{print $1}')
+  printf "%-50s %s\n" "$(basename "$f")" "$d"
+done
+```
+
+按 Phase 归类，填入 10-F-4 模板的 "RFC 清单（GROW 全程）" 节。重点标注：
+- **触发 Phase**（按提交日期落到哪个 Phase 区间）
+- **状态**（implemented / proposed / rejected / deferred）
+- **目标 memex 文件**（看 RFC frontmatter 的 Target 字段）
+- **一句话动机**（从 Problem 节首句提取）
+
+> **目的**：让维护者一眼看到 GROW 流程为 memex 框架贡献了哪些演进，
+> 哪些已落地、哪些仍 proposed。也是评估"该 wiki 是否在演进过程中遇到
+> 普遍性问题"的依据——若同一 RFC 主题被多 wiki 提出，应推动 memex 优先处理。
+
+#### 10-F-4 撰写终局报告
 
 写入 `local/memory/grow_summary.md`：
 
@@ -6125,7 +6258,7 @@ for k in sorted(reports.keys()):
   - standard: N（N%）
   - basic: N（N%）
   - stub: N（N%）
-- featured+ 比率：N%（搜索热度前 10%，无硬性目标）
+- featured+ 比率：N%（搜索热度前 5%，无硬性目标）
 - stub 比率：N%（目标：<5%）
 
 ### 模板体系
@@ -6144,6 +6277,42 @@ for k in sorted(reports.keys()):
 - QUO23 最终 no_citation_needed 归零：✅
 - QUO24 最终 pn_not_found 归零：✅
 - QUO24 最终 text_mismatch 归零：✅
+
+---
+
+## RFC 清单（GROW 全程）
+
+> Phase 1-10 期间从本 wiki 提交到 memex 的所有 RFC（含未关闭项）。
+> 按编号升序。Phase 字段标注首次 commit 时所属的 GROW 阶段。
+
+| 编号 | slug | Status | 触发 Phase | 目标文件 | 一句话动机 |
+|------|------|--------|-----------|---------|-----------|
+| {{RFC-wiki-NNNN}} | {{slug}} | implemented / partial-implemented / proposed / rejected / deferred | {{Phase N}} | {{file}} | {{Problem 节首句}} |
+
+**统计**：
+
+| 状态 | 数量 |
+|------|------|
+| implemented | {{N}} |
+| partial-implemented | {{N}} |
+| proposed（待处理）| {{N}} |
+| deferred | {{N}} |
+| rejected | {{N}} |
+| **合计** | **{{N}}** |
+
+**触发 Phase 分布**：
+
+| Phase | RFC 数 | 主要主题 |
+|-------|--------|---------|
+| 1-2 | {{N}} | {{类型模板 / 字段约定 / ...}} |
+| 3-4 | {{N}} | {{lint / 质检规则 / ...}} |
+| 5-6 | {{N}} | {{insight / 旗舰页 / ...}} |
+| 7-9 | {{N}} | {{聚合页 / 残差发现 / ...}} |
+| 10 | {{N}} | {{终局质检 / ...}} |
+
+**重要 RFC 高亮**（implemented 且影响多 wiki / 改架构的）：
+
+- {{RFC-N}}：{{一句话价值描述}}
 
 ---
 
@@ -6205,7 +6374,13 @@ s['phase10_grow_summary'] = {
     'total_pages': N,
     'total_types': N,
     'grow_start_date': 'YYYY-MM-DD',
-    'grow_end_date': 'YYYY-MM-DD'
+    'grow_end_date': 'YYYY-MM-DD',
+    # RFC 全程统计（来自 10-F-3 汇总）
+    'rfc_total': N,
+    'rfc_implemented': N,
+    'rfc_proposed_open': N,
+    'rfc_deferred': N,
+    'rfc_rejected': N,
 }
 s['last_updated_round'] = s['counters']['current_round']
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
