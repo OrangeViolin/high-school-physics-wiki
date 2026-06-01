@@ -12,13 +12,21 @@
    git clone git@github.com:baojie/memex.git ~/memex
    ```
 
-2. **初始化 Skills** — 把 Memex 的 AI 技能变为全局可用：
+2. **初始化 Skills** — 把 Memex 的 AI 技能链接到 Claude Code：
 
    ```bash
-   cd ~/memex && bash wiki/scripts/init_skills.sh
+   cd ~/memex
+
+   # 全局安装（本机所有 Claude Code 项目均可使用 memex 命令）
+   bash wiki/scripts/init_skills.sh
+
+   # 或按项目安装（仅当前项目可访问 memex 命令）
+   bash wiki/scripts/init_skills.sh --project .
    ```
 
-   这会将 `.claude/skills/` 下的所有技能链接到 Claude Code 的全局 skill 目录，确保 `/egg`、`/boot`、`/grow` 等命令在任何项目中可用。
+   这会将 `.claude/skills/` 下的所有技能链接到对应的 skill 目录，确保 `/egg`、`/boot`、`/grow` 等命令可用。
+
+   > **全局 vs 项目安装**：全局安装（`~/.claude/skills`）一次完成，所有项目均可使用 memex 命令；项目安装仅限当前项目，适合不希望在非 memex 项目命令面板看到这些命令的场景。
 
 3. **准备语料** — 创建一个新的空 Git 仓库，将你要处理的书放入 `corpus/raw/`：
 
