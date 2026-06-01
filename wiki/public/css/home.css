@@ -6,7 +6,7 @@ body.is-home .wiki-home { max-width: none; margin: 0; }
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #000;
+  background: var(--hero-bg, var(--bg-primary, #000));
   line-height: 1;
 }
 .hero-cosmos {
