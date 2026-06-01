@@ -763,13 +763,24 @@ description: One-line description
 | 节 | 单文件 A | 多文件 B | 备注 |
 |----|---------|---------|------|
 | 3-A 确认语料 | 检查 `doc_final.md` | 检查各卷目录文件数 | 见 3-A 多文件等价命令 |
-| 3-B epub 转换 | 按需执行 | **整体跳过** | 多文件场景语料已是 MD |
+| 3-B epub 转换 | 按需执行 | **整体跳过 / 循环逐卷转换** | 多文件语料若是 MD 则跳过；若是多卷 epub/PDF，对每卷循环执行 3-B（见下方"多卷原始格式"说明） |
 | 3-C 文本质检 | PRE9/PRE6 | PRE9-M（见基因文件） | 多文件需格式一致性扫描 |
 | 3-C2 章节结构重建 | PRE18 | **整体跳过** | 每文件即独立文档单元 |
 | 3-D Lint | LNT11/LNT12 | LNT11-M / LNT12（条件） | 多文件脚注需独立检查 |
 | 3-E 终稿生成 | `doc_final.md` | `MANIFEST.md` | 见 3-E 多文件替代方案 |
 
 - [ ] 确认类型并在 wiki BIRTH.md 记录：`语料来源类型: A / B / C`
+- [ ] 若为 **B 类且语料为多卷 epub/PDF（非 MD）**：执行多卷等效流程
+  > B 类默认假设语料已是 MD。若原始格式是每卷一 epub/PDF，则对每卷循环执行 3-A→3-B→3-C（单卷流程），但跳过 3-C2（章节结构重建）和 3-D（每卷独立 lint）。最终 3-E 产出一份合并的 MANIFEST.md。见下方 "多卷原始格式" 框。
+  
+  **多卷原始格式拆解指引**：
+  ```bash
+  # 示例：三卷册的 epub 转换
+  for vol in vol1.epub vol2.epub vol3.epub; do
+    python3 "$MEMEX_ROOT/wiki/scripts/convert_epub.py" "$vol" "corpus/raw/$(basename $vol .epub)/"
+  done
+  ```
+  > 转换后每卷一个子目录，`doc_final.md` 替换为含各卷路径的 `MANIFEST.md`。
 
 ---
 

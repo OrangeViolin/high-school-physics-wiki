@@ -42,6 +42,12 @@ PROJECT_ROOT = os.path.realpath(os.getcwd())
 _ALLOWED_PREFIXES = [
     "/tmp/",
     "/tmp",  # "/tmp" 本身也允许（如 `dd of=/tmp/foo`）
+    # 放行项目 Claude 记忆目录（~/.claude/projects/<project-name>/memory/）
+    os.path.join(
+        os.path.expanduser("~/.claude/projects"),
+        "-" + PROJECT_ROOT.strip("/").replace(os.sep, "-"),
+        "memory",
+    ),
 ]
 
 # 通过环境变量扩展白名单（冒号分隔）
