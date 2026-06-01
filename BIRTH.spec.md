@@ -987,6 +987,7 @@ description: One-line description
     ---
     ```
   - **不插入 PN**，保留原文结构
+  - **段落间保留空行**：导入后的章节页中，每个自然段落之间必须有一个空行分隔。连续行在 Markdown 中会被合并为单一段落，导致 PN 赋号（Phase 5）后 `[NNN-PPP]` 段落渲染时全部粘连
   - 运行后更新 `docs/wiki/pages.json` + `pages.lite.json`
 
   > ⚠️ **所有从语料切分的页面均使用 `type: chapter`**，包括前言、序言、目录、导言、后记、附录、参考文献、索引等任何位置的原文内容页。
