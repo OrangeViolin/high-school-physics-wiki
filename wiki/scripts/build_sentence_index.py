@@ -278,7 +278,7 @@ def main():
     parser.add_argument('--lang', default='zh', help='语言（zh/en），默认 zh')
     args = parser.parse_args()
 
-    wiki_root = Path(args.wiki_root).resolve() if args.wiki_root else ROOT
+    wiki_root = Path(args.wiki_root).resolve() if args.wiki_root else get_wiki_root()
     lang = args.lang
 
     if args.pages_dir:
