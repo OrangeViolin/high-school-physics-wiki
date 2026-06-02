@@ -67,20 +67,7 @@ else
   echo "[publish]  ⚠ trueskill 未安装，跳过 FTS 索引构建"
 fi
 
-# ── 5. 记录修订 ──────────────────────────────────────────────────────────────
-
-echo "[publish] 记录修订到 history/ ..."
-{
-  git -C "$PROJECT_ROOT" -c core.quotePath=false diff --cached --name-only HEAD 2>/dev/null
-  git -C "$PROJECT_ROOT" -c core.quotePath=false diff --name-only 2>/dev/null
-  git -C "$PROJECT_ROOT" -c core.quotePath=false ls-files --others --exclude-standard 2>/dev/null
-} | grep '^docs/wiki/pages/.*\.md$' | sort -u | while read -r fpath; do
-  slug=$(basename "$fpath" .md)
-  echo "  record_revision: $slug"
-  python3 "$SCRIPT_DIR/record_revision.py" "$slug" --author butler || true
-done || true
-
-# ── 6. 重建反向引用索引 ─────────────────────────────────────────────────────
+# ── 5. 重建反向引用索引 ─────────────────────────────────────────────────────
 
 echo "[publish] 重建反向引用索引..."
 python3 "$SCRIPT_DIR/build_backlinks.py" || echo "[publish]  ⚠ 反链索引跳过"
