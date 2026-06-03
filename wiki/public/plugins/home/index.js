@@ -89,9 +89,11 @@ function buildHomeSections(pages) {
       pool = sec.ids.map(id => byId.get(id)).filter(Boolean);
     }
     if (!pool.length) return [];
-    const items = sec.limit ? pool.slice(0, sec.limit) : pool;
+    const items = pool.slice(0, sec.limit ?? 10);
+    // typeLink: 供首页分类标题链接到分面浏览器
+    const typeLink = sec.type || (Array.isArray(sec.types) ? sec.types[0] : null);
     // 兼容 title 和 label 两种字段名
-    return [{ title: sec.title ?? sec.label, subtitle: sec.subtitle, cardsHtml: items.map(renderFeaturedCard).join('') }];
+    return [{ title: sec.title ?? sec.label, subtitle: sec.subtitle, cardsHtml: items.map(renderFeaturedCard).join(''), typeLink }];
   });
 
   return {
@@ -107,11 +109,14 @@ function buildHomeSections(pages) {
 // ── 首页 HTML 模板 ────────────────────────────────────────────────────────────
 
 function buildHomeBodyHtml(bookCardsHtml, sections, totalPages, t = k => k) {
-  const sectionHtml = sections.map(({ title, subtitle, cardsHtml }) => {
+  const sectionHtml = sections.map(({ title, subtitle, cardsHtml, typeLink }) => {
     if (!cardsHtml) return '';
     const subHtml = subtitle ? `<span class="home-section-sub">${escapeHtml(subtitle)}</span>` : '';
+    const titleHtml = typeLink
+      ? `<a class="home-section-link" href="#${encodeURIComponent('Special:AllPages')}?type=${encodeURIComponent(typeLink)}"><h2 class="home-section-title">${escapeHtml(title)}</h2></a>`
+      : `<h2 class="home-section-title">${escapeHtml(title)}</h2>`;
     return `<div class="home-section-header">
-        <h2 class="home-section-title">${escapeHtml(title)}</h2>
+        ${titleHtml}
         ${subHtml}
       </div>
       <div class="featured-grid">${cardsHtml}</div>`;
