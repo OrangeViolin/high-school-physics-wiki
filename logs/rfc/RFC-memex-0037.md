@@ -63,3 +63,29 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/265
+
+
+## ADM2 实施（2026-06-04）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | ADM2-rfc-implement.md §4 增加前缀审批门控 | ✅ | 四步门控已插入 §4 顶部 |
+| 2 | ADM2-rfc-implement.md §4 禁止直接修改 SKILL_W2 元数据 | ✅ | 禁止条款 + 替代更新路径已插入 §4 |
+| 3 | 基因编号自动 +1 | ⚠️ | 已有规则 L117，无需改动 |
+
+**规范检查**: OK
+**安全检查**: OK
+
+**Commits**:
+- [b146cae](https://github.com/baojie/memex/commit/b146cae): implement RFC-memex-0037: ADM2 新增基因前缀审批门控 + 禁止直接改元数据
+
+---
+
+## ADM3 Review（2026-06-04）
+
+**结论**: faithful
+**差异说明**: 无
+**Issue 关闭**: 是（已关闭）
+**RFC Status 更新**: implemented

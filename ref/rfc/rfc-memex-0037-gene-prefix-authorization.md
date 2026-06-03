@@ -1,6 +1,6 @@
 # RFC-memex-0037: ADM2 和其他创建基因的流程不得擅自添加新基因前缀
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-06-04
 - **Issue**: https://github.com/baojie/memex/issues/265
 - **Source wiki**: memex
@@ -53,3 +53,10 @@ ADM2 不得在实施 commit 中直接修改：
 ## Implementation priority
 
 P2 — 不影响现有 wiki 功能，但影响基因体系长期可维护性。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-06-04
+**Commits**:
+- [b146cae](https://github.com/baojie/memex/commit/b146cae): implement RFC-memex-0037: ADM2 新增基因前缀审批门控 + 禁止直接改元数据
