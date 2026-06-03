@@ -1853,6 +1853,14 @@
   applies_to: [three-body, honglou]
   brief: 虚构纪元年表构建
 
+- id: NEW36-seed-showcase-build
+  group: NEW
+  wu: 60
+  keywords: [seed, showcase, pilot, premium, featured, 样板页, 首批精品页, 质量基线]
+  scope: general
+  applies_to: [所有新建 wiki 的 BIRTH 阶段]
+  brief: 首批 10–15 页 quality:featured 精品样板奠基；与 SCN27 滚动循环互补，BIRTH Phase 7→8 之间一次性投入
+
 - id: NEW5-poem-batch-create
   group: NEW
   wu: 150

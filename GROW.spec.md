@@ -529,6 +529,13 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 > **广度:深度 = 7:3**。建页为主，每类完成后立即提质一批，不让 stub 积压。
 > 参考 `$MEMEX_ROOT/ref/spec/butler-phased-strategy-seed.md §Phase 2` 和 `§每轮质量门`。
 
+> **执行顺序**（Phase 2 启动后严格按序）：
+> 1. **2.1-0** 基本配置（WU quota、butler.json、state 初始化）
+> 2. **2.1-Showcase** 首批精品样板奠基（NEW36，每类型 2 页，按 corpus 频率选）—— *Phase 2 起步唯一一次，强制先于扩张*
+> 3. **2.1-A** 新类型 Mini-Pilot（如有未做模板的新类型）
+> 4. **2.1-B** 类型扩张主循环
+> 5. **2.1-C / D / E** 每轮 EXIT-GATE / 日志 / 类型完成 wikify
+
 ---
 
 ### 2.1-0 基本配置（Phase 2 开始前一次性执行）
@@ -553,9 +560,9 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 | 轮次模式 | 包含操作 | 预估 WU |
 |---------|---------|---------|
-| 轻量轮 | 1 页 NEW1 新建 | ~100–130 |
-| 标准轮 | 1 页 NEW1 新建 + 1 页 enrich | ~150–180 |
-| 重型轮 | 2 页 NEW1 新建 | ~200–230 |
+| 轻量轮 | 5 页 NEW1 新建 | ~500–650 |
+| 标准轮 | 3 页 NEW1 新建 + 2 页 enrich | ~400–500 |
+| 重型轮 | 5 页 NEW1 新建 | ~500–600 |
 | 发现轮 | discover + 队列整理 | ~50–80 |
 | wikify 轮 | 10 页 wikilink pass | ~200–300 |
 
@@ -567,9 +574,9 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 每轮 WU 上限建议设为多少？
 
   推荐选项：
-  A — 200 WU/轮（标准轮 × 1，适合稳健推进）
-  B — 300 WU/轮（可容纳重型轮，速度更快）
-  C — 500 WU/轮（批量建设模式，适合集中建站期）
+  A — 500 WU/轮（5 页 NEW1，适合稳健推进）
+  B — 800 WU/轮（混合轮，速度更快）
+  C — 1000 WU/轮（批量建设模式，适合集中建站期）
   D — 自定义
 
   说明：WU 上限只是软约束，butler 在单轮内不会因为 WU 超限而中断；
@@ -605,6 +612,62 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 ---
 
+### 2.1-Showcase 首批精品样板奠基（强制，Phase 2 起步唯一一次）
+
+> **目标**：在 Phase 2 大规模扩张前，先用 `NEW36-seed-showcase-build` 打造一轮跨类型精品样板，作为后续 2.1-B 批量建页的质量基线与模板溯源。
+>
+> **执行时机**：Phase 2 启动、2.1-0 配置完成后立即执行；必须先于 2.1-A Mini-Pilot 与 2.1-B 类型扩张。
+> **方法论依据**：`skills/gene/summary/premium-seed-pages.md`
+
+#### 选页规则
+
+- **每种 LAW.md §四 列出的核心类型选 2 页**（共 6–10 页，按 wiki 实际类型数）
+- **选页判据：原文出现频率最高**——对每种类型的候选实体跑：
+  ```bash
+  WIKI_ROOT=$PWD python3 "$MEMEX_ROOT/wiki/scripts/butler/corpus_search.py" "<候选实体>" --max 20
+  ```
+  取命中段落数最高的两个实体（同类型已有 `quality: featured` 页则跳过，避免重复打磨）
+- **跨样板互引**：本轮 6–10 页之间必须 seealso 互引，被引 ≥ 2，避免孤岛
+
+#### 执行流程
+
+- [ ] 1. 读 `LAW.md` §四 列表，列出核心类型（一般 3–5 种）
+- [ ] 2. 对每种类型跑 corpus_search，记录每个候选实体的命中段数，取 Top 2，写入本轮日志「选页表」：
+
+  | 类型 | 候选实体 | corpus 命中段数 | 入选 | 主要 PN 源 |
+  |------|---------|----------------|------|-----------|
+  | person | ... | ... | ✅/❌ | ... |
+
+- [ ] 3. 按 `NEW36-seed-showcase-build` 八要素逐页建页，每页满足：
+  - frontmatter 完整含 `quality: featured`
+  - 开篇导语 ≥3 个 wikilink
+  - H2 章节 3–6 个（按类型骨架，见 NEW36）
+  - blockquote 原著引文 ≥2 处带 PN
+  - 至少 1 处结构化元素（表格/列表/::: image）
+  - 章尾 seealso 引向其他样板
+- [ ] 4. **每 5 页一次 EVV5 反思**（`EVV5-type-pilot-reflect`）
+- [ ] 5. 全部建完后**一次 EVV6 元反思**（`EVV6-type-template-meta-reflect`）固化 `local/template/{type}-schema.md`
+
+#### EXIT-GATE（必做）
+
+- [ ] 6–10 页全部 `quality: featured`，八要素自检表行行 ✓
+- [ ] 互引图无孤岛（每页被引 ≥2）
+- [ ] EVV5 至少 1 次、EVV6 1 次，反思日志已写入
+- [ ] 已固化至少 N–1 个类型模板（N = 核心类型数）
+
+未通过任一项 → 不得进入 2.1-A / 2.1-B，补做到满足。
+
+#### 日志与提交
+
+- 日志路径：`logs/grow/SHOWCASE-r{N}.md`（N 取当前 round，见 state.counters.current_round）
+- 计入 `phase2_iteration = 1` 的首轮，state 中标注 `showcase_done: true`
+- 单页或每 2–3 页提交一次：
+  ```bash
+  bash wiki/scripts/wiki_commit.sh "wiki: showcase {{slug-list}} (NEW36, phase2 奠基)"
+  ```
+
+---
+
 ### 2.1-A 新类型 Mini-Pilot（如有）
 
 若 Phase 1 发现了尚无模板的新类型（type-survey 中有但未 Pilot）：
@@ -630,6 +693,7 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
     "grow_phase": "2.1",
     "phase2_iteration": 1,
     "phase2_closed": False,
+    "showcase_done": False,  # 2.1-Showcase 完成后置 True；未完成不得进入 2.1-A/B
     "current_type": "{{第一个扩张类型}}",
     "type_queue": ["{{type1}}", "{{type2}}", "{{type3}}"],  # 按 2.1-B 确认的顺序
     "closed_types": [  # Pilot 已饱和类型（如 strategy）若存在，预登记到此列表
@@ -713,6 +777,10 @@ Phase 1 完成的标志（全部满足方可进入 Phase 2）：
 
 butler 启动每一轮前，必须先读 state，决定本轮任务类型，再执行任何操作。
 
+> **本轮公告**：**R{{round}} — Phase 2 — {{gene}} — {{type}} — 5 页**
+>
+> 每轮启动时在日志 frontmatter 的 `round` 字段声明当前轮次号，确保各 phase 的 round 编号始终可追踪。
+
 **第一步：读 state**
 
 ```bash
@@ -773,16 +841,24 @@ if s['current_type'] is None:
 | 1b | `rounds_since_last_evv5 >= evv5_interval` | `EVV5` |
 | 2 | `discover_streak_low >= type_close_streak` | `CLOSE+SCN28`（关闭当前类型 + discover） |
 | 3 | `queue_size < discover_queue_threshold` 或 `rounds_since_last_discover >= discover_periodic_interval` | `SCN28` |
-| 4 | `stub% >= 20%` | `RCH2`（强制 enrich 2–3 页，暂停 NEW1 新建）|
-| 5 | `stub% in [15%, 20%)` | `NEW1+RCH2`（标准轮：1 新建 + 1 enrich）|
-| 6 | 默认 | `NEW1` |
+| 4 | `stub% >= 20%` | `RCH2`（强制 enrich 5 页，暂停 NEW1 新建）|
+| 5 | `stub% in [15%, 20%)` | `NEW1+RCH2`（混合轮：3 新建 + 2 enrich）|
+| 6 | 默认 | `NEW1`（新建 5 页，standard 档）|
 
 > **gene 枚举**：`NEW1` / `RCH2` / `SCN28` / `EVV5` / `EVV5+SCN28` / `CLOSE+SCN28` / `NEW1+RCH2` / `BLK3` / `EVV6`。
 > 日志 frontmatter 的 `gene` 字段必须是以上枚举值之一，不得随意命名。
 >
 > **优先级 2 说明**：关闭动作（写 closed_types、更新 current_type、重置计数器）先于 discover 执行，确保 discover 结果进入新类型的候选队列。
 
-**第四步：本轮日志 frontmatter 扩展**（在 2.1-D 格式基础上新增字段）
+**第四步：决定后的动作**
+
+- `NEW1` → 本轮新建 **5 页**（standard 档），**逐页串行**：每页完整执行 NEW1 流程（corpus_search → 写作 → frontmatter），写完一页后 `sleep 1`，再写下一页；禁止并行。
+- `RCH2` → 从当前类型的候选池中选最需要质提的页面，本轮 enrich **5 页**至 standard，**逐页串行**，每页完成后 `sleep 1`。
+- `NEW1+RCH2` → 混合轮：3 页新建 + 2 页 enrich，新建和 enrich 交替执行，每页完成后 `sleep 1`。
+- `SCN28` / `EVV5` / `CLOSE+SCN28` / `EVV5+SCN28` → 各自的标准流程，不涉及大量页面写入。
+- `BLK3` → 类型完成后执行（见 2.1-E），不走此决策矩阵。
+
+**第五步：本轮日志 frontmatter 扩展**（在 2.1-D 格式基础上新增字段）
 
 ```yaml
 ---
@@ -798,7 +874,7 @@ result: accept
 ---
 ```
 
-**第五步：EXIT-GATE 通过后更新 state**
+**第六步：EXIT-GATE 通过后更新 state**
 
 ```python
 import json
@@ -828,7 +904,7 @@ s['last_updated_round'] = s['counters']['current_round']
 json.dump(s, open('local/state/grow_state.json', 'w'), ensure_ascii=False, indent=2)
 ```
 
-**第六步：state 与页面文件同批 commit**
+**第七步：state 与页面文件同批 commit**
 
 ```bash
 git add local/state/grow_state.json docs/wiki/pages.json logs/gene-express/{{本轮日志}}
@@ -932,8 +1008,8 @@ print(f'stub%: {stub_pct:.1f}%  ({q.get(\"stub\",0)}/{len(entries)})')
 
 | stub% 触发条件 | 动作 |
 |--------------|------|
-| stub% ≥ 20% | ⚠️ 下一轮强制安排 enrich 批次（RCH2，2–3 页），暂停 NEW1 新建 |
-| stub% 15–20% | 下一轮安排 1 页 enrich + 1 页 NEW1 新建（标准轮）|
+| stub% ≥ 20% | ⚠️ 下一轮强制安排 enrich 批次（RCH2，5 页），暂停 NEW1 新建 |
+| stub% 15–20% | 下一轮安排 3 页 NEW1 新建 + 2 页 enrich（标准轮）|
 | stub% < 15% | 正常建页节奏，无需特殊处置 |
 
 > **目的**：将 stub% 控制在 20% 以内是 Phase 2 退出条件之一。
@@ -1656,10 +1732,10 @@ Phase 3 的 WU 消耗模式与 Phase 2 不同：
 
 | 轮次模式 | 包含操作 | 预估 WU |
 |---------|---------|---------|
-| 轻量轮 | 1 页 NEW1（basic）| ~80–100 |
-| 标准轮 | 1 页 NEW1（basic）+ 1 页 enrich | ~130–160 |
-| RCH1 轮 | 1–2 页 RCH1（内容增补）| ~80–120 |
-| RCH2 轮 | 1–2 页 RCH2（质量升档）| ~60–100 |
+| 轻量轮 | 5 页 NEW1（basic）| ~400–500 |
+| 标准轮 | 3 页 NEW1（basic）+ 2 页 enrich | ~400–500 |
+| RCH1 轮 | 5 页 RCH1（内容增补）| ~400–500 |
+| RCH2 轮 | 5 页 RCH2（质量升档）| ~300–500 |
 | 发现轮 | SCN28 discover + 队列整理 | ~50–80 |
 | W5 反思轮 | 全类型质量扫描 + 分析 | ~100–150 |
 | wikify 轮 | 单类型 wikilink 注入 | ~100–200 |
@@ -1802,6 +1878,10 @@ Phase 3 运行参数
 >    **禁止并行同时写多个页面**。
 
 > **每句有据**：NEW1 新建页时须遵守"每句有据"铁律——正文每一句断言必须来自 corpus_search 命中段落，逐句标注 PN，禁止以训练数据常识替代原文依据。Phase 3 新建目标为 basic 档，即使档位降低，引文准确性的要求不降低。
+
+> **本轮公告**：**R{{round}} — Phase 3 — {{gene}} — {{type}} — 5 页**
+>
+> 每轮启动时在日志 frontmatter 的 `round` 字段声明当前轮次号，确保各 phase 的 round 编号始终可追踪。
 
 **第一步：读 state**
 
@@ -3095,6 +3175,10 @@ Phase 5 运行参数
 ### 5.1 每轮 pre-flight check（强制，每轮第一步）
 
 > **⚠️ 每轮开始前必读提醒**（同 Phase 3，Phase 5 继续执行）
+>
+> **本轮公告**：**R{{round}} — Phase 5 — {{gene}} — 5 页**
+>
+> 每轮启动时在日志 frontmatter 的 `round` 字段声明当前轮次号，确保各 phase 的 round 编号始终可追踪。
 >
 > 1. **Slug 语言**：页面 slug 必须使用本 wiki 的默认语言（`WIKI_LANG`）。
 >    `WIKI_LANG=zh` → 中文/拼音 slug；`WIKI_LANG=en` → 英文 slug。
