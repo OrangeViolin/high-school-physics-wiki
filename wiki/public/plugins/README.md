@@ -9,6 +9,13 @@ memex wiki 插件系统。所有插件在 `plugins.json` 中声明，由 core �
 - `localConfig: required` — 必须提供 `local/config/<plugin>.js`；`optional` — 可选；`no` — 无需配置
 - `dependencies` — 声明后由加载器保证依赖先于当前插件初始化
 
+## 构建产出
+
+运行 `wiki/scripts/dist_build.sh` 后：
+
+- **`js/memex.min.js`** — 所有插件合并为单个 bundle，生产环境使用此文件
+- **`plugins/` 目录** — 各插件源文件保留在此，用于兼容旧版动态加载路径（CDN 部署时 `plugins/` 目录仍然存在，`memex.min.js` 不可用时才逐个加载）。新项目应直接引用 `memex.min.js`
+
 ## 插件总览（33 个）
 
 ### 基础框架（2）
