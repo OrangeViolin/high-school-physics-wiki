@@ -51,7 +51,7 @@ cat "$(bash "$MEMEX_ROOT/wiki/scripts/gene_lookup.sh" NEW1)"
 
 ```bash
 # 查看共享基因库
-ls skills/gene/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,HGN,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC}*.md 2>/dev/null | sort
+ls skills/gene/{ADM,AFF,BLK,CHK,COR,CRR,EVT,FIX,FLD,IMG,KLG,LNK,LNT,MTD,NER,NEW,ONT,PRE,PRJ,QLT,QUO,RCH,RFT,RHT,RSN,REL,RUL,SCN,STC,THM,UI}*.md 2>/dev/null | sort
 
 # 查看本 wiki 扩展/覆盖基因
 ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
@@ -70,7 +70,6 @@ ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
 | `EVT` | 事件提取 | 事件识别、年代审查、动词谓词标注 |
 | `FIX` | 错误修复 | 恢复丢失内容（P0 最高优先级） |
 | `FLD` | 字段/域 | description/tags/type 等 frontmatter 字段管理 |
-| `HGN` | Hero 基因 | 基因引擎 + SVG 渲染器，将书的 DNA 表达为 Hero 背景 |
 | `IMG` | 配图 | 图片获取与生成 |
 | `KLG` | 知识管理 | 粒度标准化、覆盖差距分析、准确性评估 |
 | `LNK` | 链接管理 | 存根、断链、别名、互链（部分含内务） |
@@ -92,6 +91,7 @@ ls local/gene/*.md skills/gene/local/*.md 2>/dev/null
 | `SCN` | 扫描发现 | 发现缺失词条、覆盖率扫描 |
 | `STC` | 结构分析 | 篇章关系、词法标注、指代消解 |
 | `THM` | 主题配色 | 主题方案浏览、选择与应用（local.css）|
+| `UI` | 界面设计 | Hero SVG 设计、首页布局、自定义视觉组件 |
 
 **内务动作（HKP 保留组 + 重分类后纳入 LNK/QLT/FLD/RFT 的内务子集）见 W10。**
 
