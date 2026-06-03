@@ -1,15 +1,15 @@
 /* ============================================================
  * 板岩玫瑰 (slate-rose)
- * 现代学术、社科人文类 wiki
+ * 
  *
  * 适用于: 现代学术、社科人文类 wiki
+ * 推荐配对: 
  * 风格分类: dark-violet
- * 模式: dark (dark/light)
+ * 模式: 暗色 (dark) / ダーク
  *
- * 来源: RFC-investor-0026 预置配色方案
  * ============================================================ */
+/* ---------- 1. CSS 变量体系 / CSS variables / CSS変数 ---------- */
 
-/* ---------- 1. CSS 变量体系 ---------- */
 :root {
   --fg: #e8e0f0;
   --fg-muted: #9888b0;
@@ -26,7 +26,7 @@
   --bg-stripe: #161028;
 }
 
-/* ---------- 2. 首页 Hero 区 ---------- */
+/* ---------- 2. 首页 Hero 区 / Home hero section / ヒーローセクション ---------- */
 .hero-eyebrow { color: #9888b0; }
 .hero-title {
   color: #e8e0f0;
@@ -61,14 +61,14 @@
 .fts-all a { color: #c79af0; border-top: 1px solid #282040; }
 .fts-all a:hover { background: #342050; }
 
-/* ---------- 3. 首页 K 面板 ---------- */
+/* ---------- 3. 首页 Knowledge 面板 / Knowledge panel / ナレッジパネル ---------- */
 .k-title-link { color: #c79af0; }
 .k-value { color: #e8e0f0; }
 .k-row { color: #e8e0f0; }
 .k-row.muted { color: #9888b0; }
 .k-panel { background: #1e1230; border: 1px solid #282040; }
 
-/* ---------- 4. 书卡 ---------- */
+/* ---------- 4. 首页书卡 / Book cards / ブックカード ---------- */
 .book-card { background: #1e1230; border: 1px solid #282040; }
 .bc-icon { color: #c79af0; background: #342050; }
 .bc-title { color: #e8e0f0; }
@@ -78,7 +78,7 @@
 .bc-chap:hover { color: #c79af0; }
 .bc-chap--pre, .bc-chap--app { color: #9888b0; }
 
-/* ---------- 5. 文章正文 ---------- */
+/* ---------- 5. 文章正文 / Article body / 記事本文 ---------- */
 article h2 { color: #c79af0; border-bottom: 1px solid #282040; }
 article h3 { color: #e8e0f0; }
 article code { color: #c79af0; background: #1e1230; border: 1px solid #282040; }
@@ -90,7 +90,7 @@ article hr { border-top: 1px solid #282040; }
 .seealso-block { background: #342050; border-left: 4px solid #c79af0; }
 blockquote { border-left: 4px solid #342050; color: #9888b0; }
 
-/* ---------- 6. Diff ---------- */
+/* ---------- 6. Diff 对比 / Diff view / 差分表示 ---------- */
 .diff-added { color: #4ade80; }
 .diff-removed { color: #fb7185; }
 .diff-add { color: #4ade80; background: #1a2818; }
@@ -98,14 +98,14 @@ blockquote { border-left: 4px solid #342050; color: #9888b0; }
 .diff-del { color: #fb7185; background: #2a1010; }
 .diff-del .diff-char { color: #fb7185; background: #5a1820; }
 
-/* ---------- 7. 实体卡片 ---------- */
+/* ---------- 7. 实体卡片 / Entity cards / エンティティカード ---------- */
 .card-header h3 { color: #c79af0; }
 .featured-card { background: #1e1230; border: 1px solid #282040; }
 .featured-card:hover { border-color: #c79af0; }
 .featured-card .card-eyebrow { color: #c79af0; background: #342050; }
 .featured-card .card-desc { color: #9888b0; }
 
-/* ---------- 8. 实体类型强调色 ---------- */
+/* ---------- 8. 实体类型强调色 / Entity accent colors / エンティティアクセント ---------- */
 .entity-person       { border-left-color: #c79af0; }
 .entity-concept      { border-left-color: #818cf8; }
 .entity-event        { border-left-color: #34d399; }
@@ -126,29 +126,29 @@ blockquote { border-left: 4px solid #342050; color: #9888b0; }
 .tag-place        { color: #34d399;        border-color: #34d399; }
 .tag-overview     { color: #34d399;     border-color: #34d399; }
 
-/* ---------- 9. 质量徽章 ---------- */
+/* ---------- 9. 质量徽章 / Quality badges / 品質バッジ ---------- */
 .badge-premium   { background: #3a2870; color: #d8c0f8; }
 .badge-featured  { background: #1a4878; color: #a8d8f0; }
 .badge-standard  { background: #1f4828; color: #a8e0b8; }
 .badge-basic     { background: #3a2e08; color: #e8c870; }
 .badge-stub      { background: #3a1818; color: #f8a8a8; }
 
-/* ---------- 10. 近期更改 ---------- */
+/* ---------- 10. 近期更改 / Recent changes / 最近の更新 ---------- */
 .rc-size-plus, .rc-plus { color: #4ade80; }
 .rc-size-minus, .rc-minus { color: #fb7185; }
 
-/* ---------- 11. 阅读进度条 ---------- */
+/* ---------- 11. 阅读进度条 / Reading progress / 読書進捗 ---------- */
 .reading-progress { background: linear-gradient(90deg, #c79af0, #e8e0f0); }
 
-/* ---------- 12. 源代码视图 ---------- */
+/* ---------- 12. 源代码视图 / Source view / ソース表示 ---------- */
 .src-container-fence { color: #9888b0; }
 .source-view { color: #e8e0f0; background: #1e1230; }
 .src-pre.src-fm { border-top: 1px solid #282040; }
 
-/* ---------- 13. 滚动条 ---------- */
+/* ---------- 13. 滚动条 / Scrollbar / スクロールバー ---------- */
 ::-webkit-scrollbar-track { background: #12091e; }
 ::-webkit-scrollbar-thumb { background: #282040; }
 ::-webkit-scrollbar-thumb:hover { background: #c79af0; }
 
-/* ---------- 14. 选中文本 ---------- */
+/* ---------- 14. 选中文本 / Selection / 選択範囲 ---------- */
 ::selection { background: #c79af040; color: #e8e0f0; }

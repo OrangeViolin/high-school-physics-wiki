@@ -19,7 +19,13 @@
       "link": "#e6c050",
       "link_broken": "#f85149",
       "border": "#0a1a2e"
-    }
+    },
+    "tags": [
+      "技术",
+      "笔记",
+      "通用",
+      "阅读"
+    ]
   },
   {
     "id": 2,
@@ -41,7 +47,11 @@
       "link": "#f0c870",
       "link_broken": "#f06060",
       "border": "#15243d"
-    }
+    },
+    "tags": [
+      "历史",
+      "阅读"
+    ]
   },
   {
     "id": 3,
@@ -63,7 +73,11 @@
       "link": "#ffb454",
       "link_broken": "#ff6b6b",
       "border": "#1f2630"
-    }
+    },
+    "tags": [
+      "技术",
+      "阅读"
+    ]
   },
   {
     "id": 4,
@@ -85,7 +99,11 @@
       "link": "#f0b870",
       "link_broken": "#f06090",
       "border": "#2a2540"
-    }
+    },
+    "tags": [
+      "文学",
+      "艺术文化"
+    ]
   },
   {
     "id": 5,
@@ -107,7 +125,11 @@
       "link": "#f1fa8c",
       "link_broken": "#ff5555",
       "border": "#44475a"
-    }
+    },
+    "tags": [
+      "技术",
+      "笔记"
+    ]
   },
   {
     "id": 6,
@@ -129,7 +151,10 @@
       "link": "#e0af68",
       "link_broken": "#f7768e",
       "border": "#414868"
-    }
+    },
+    "tags": [
+      "科幻"
+    ]
   },
   {
     "id": 7,
@@ -151,7 +176,10 @@
       "link": "#e8b850",
       "link_broken": "#e85858",
       "border": "#1a2e22"
-    }
+    },
+    "tags": [
+      "自然"
+    ]
   },
   {
     "id": 8,
@@ -173,7 +201,13 @@
       "link": "#d4a04a",
       "link_broken": "#d85858",
       "border": "#1c281f"
-    }
+    },
+    "tags": [
+      "历史",
+      "学术",
+      "宗教",
+      "文学"
+    ]
   },
   {
     "id": 9,
@@ -195,7 +229,11 @@
       "link": "#d4a574",
       "link_broken": "#d86060",
       "border": "#3a3026"
-    }
+    },
+    "tags": [
+      "历史",
+      "阅读"
+    ]
   },
   {
     "id": 10,
@@ -217,7 +255,10 @@
       "link": "#c89858",
       "link_broken": "#c84040",
       "border": "#4a3826"
-    }
+    },
+    "tags": [
+      "文学"
+    ]
   },
   {
     "id": 11,
@@ -239,7 +280,10 @@
       "link": "#e8a050",
       "link_broken": "#d86045",
       "border": "#3e2e1f"
-    }
+    },
+    "tags": [
+      "艺术文化"
+    ]
   },
   {
     "id": 12,
@@ -261,7 +305,11 @@
       "link": "#58a6ff",
       "link_broken": "#f85149",
       "border": "#30363d"
-    }
+    },
+    "tags": [
+      "技术",
+      "通用"
+    ]
   },
   {
     "id": 13,
@@ -283,7 +331,12 @@
       "link": "#e5c07b",
       "link_broken": "#e06c75",
       "border": "#4b5263"
-    }
+    },
+    "tags": [
+      "技术",
+      "通用",
+      "阅读"
+    ]
   },
   {
     "id": 14,
@@ -305,7 +358,11 @@
       "link": "#ebcb8b",
       "link_broken": "#bf616a",
       "border": "#4c566a"
-    }
+    },
+    "tags": [
+      "学术",
+      "阅读"
+    ]
   },
   {
     "id": 15,
@@ -327,7 +384,12 @@
       "link": "#fbbf24",
       "link_broken": "#f87171",
       "border": "#2e2e36"
-    }
+    },
+    "tags": [
+      "笔记",
+      "设计",
+      "阅读"
+    ]
   },
   {
     "id": 16,
@@ -349,7 +411,10 @@
       "link": "#fcd34d",
       "link_broken": "#fb7185",
       "border": "#334155"
-    }
+    },
+    "tags": [
+      "设计"
+    ]
   },
   {
     "id": 17,
@@ -371,7 +436,10 @@
       "link": "#e8b870",
       "link_broken": "#f06090",
       "border": "#3a2530"
-    }
+    },
+    "tags": [
+      "文学"
+    ]
   },
   {
     "id": 18,
@@ -393,7 +461,10 @@
       "link": "#3366cc",
       "link_broken": "#ba0000",
       "border": "#a2a9b1"
-    }
+    },
+    "tags": [
+      "通用"
+    ]
   },
   {
     "id": 19,
@@ -415,7 +486,12 @@
       "link": "#36c",
       "link_broken": "#d33",
       "border": "#c8ccd1"
-    }
+    },
+    "tags": [
+      "笔记",
+      "设计",
+      "通用"
+    ]
   },
   {
     "id": 20,
@@ -437,7 +513,11 @@
       "link": "#a82a2a",
       "link_broken": "#cf222e",
       "border": "#d4c8b0"
-    }
+    },
+    "tags": [
+      "历史",
+      "通用"
+    ]
   },
   {
     "id": 21,
@@ -459,7 +539,11 @@
       "link": "#0969da",
       "link_broken": "#cf222e",
       "border": "#d0d7de"
-    }
+    },
+    "tags": [
+      "技术",
+      "通用"
+    ]
   },
   {
     "id": 22,
@@ -481,7 +565,11 @@
       "link": "#0070f3",
       "link_broken": "#ee0000",
       "border": "#eaeaea"
-    }
+    },
+    "tags": [
+      "笔记",
+      "设计"
+    ]
   },
   {
     "id": 23,
@@ -503,7 +591,13 @@
       "link": "#5e6ad2",
       "link_broken": "#eb5757",
       "border": "#e0e1e2"
-    }
+    },
+    "tags": [
+      "技术",
+      "笔记",
+      "设计",
+      "通用"
+    ]
   },
   {
     "id": 24,
@@ -525,7 +619,10 @@
       "link": "#0284c7",
       "link_broken": "#dc2626",
       "border": "#cbd5e1"
-    }
+    },
+    "tags": [
+      "技术"
+    ]
   },
   {
     "id": 25,
@@ -547,7 +644,11 @@
       "link": "#635bff",
       "link_broken": "#df1b41",
       "border": "#e3e8ee"
-    }
+    },
+    "tags": [
+      "技术",
+      "金融"
+    ]
   },
   {
     "id": 26,
@@ -569,7 +670,10 @@
       "link": "#1068bf",
       "link_broken": "#dd2b0e",
       "border": "#dbdbdb"
-    }
+    },
+    "tags": [
+      "技术"
+    ]
   },
   {
     "id": 27,
@@ -591,7 +695,11 @@
       "link": "#2383e2",
       "link_broken": "#e03e3e",
       "border": "#e9e9e7"
-    }
+    },
+    "tags": [
+      "笔记",
+      "通用"
+    ]
   },
   {
     "id": 28,
@@ -613,7 +721,10 @@
       "link": "#0066cc",
       "link_broken": "#ff3b30",
       "border": "#d2d2d7"
-    }
+    },
+    "tags": [
+      "设计"
+    ]
   },
   {
     "id": 29,
@@ -635,7 +746,10 @@
       "link": "#6750a4",
       "link_broken": "#b3261e",
       "border": "#cac4d0"
-    }
+    },
+    "tags": [
+      "通用"
+    ]
   },
   {
     "id": 30,
@@ -657,7 +771,10 @@
       "link": "#16a34a",
       "link_broken": "#dc2626",
       "border": "#e7e5e4"
-    }
+    },
+    "tags": [
+      "技术"
+    ]
   },
   {
     "id": 31,
@@ -679,7 +796,10 @@
       "link": "#8b3a3a",
       "link_broken": "#a02020",
       "border": "#c9b88a"
-    }
+    },
+    "tags": [
+      "历史"
+    ]
   },
   {
     "id": 32,
@@ -701,7 +821,10 @@
       "link": "#3a7d5c",
       "link_broken": "#9a3030",
       "border": "#a8c0b0"
-    }
+    },
+    "tags": [
+      "艺术文化"
+    ]
   },
   {
     "id": 33,
@@ -723,7 +846,10 @@
       "link": "#a83232",
       "link_broken": "#c82020",
       "border": "#d4a574"
-    }
+    },
+    "tags": [
+      "文学"
+    ]
   },
   {
     "id": 34,
@@ -745,7 +871,12 @@
       "link": "#2c4a6b",
       "link_broken": "#982020",
       "border": "#b0bcc8"
-    }
+    },
+    "tags": [
+      "历史",
+      "文学",
+      "笔记"
+    ]
   },
   {
     "id": 35,
@@ -767,7 +898,10 @@
       "link": "#b8501e",
       "link_broken": "#a01818",
       "border": "#d4a060"
-    }
+    },
+    "tags": [
+      "艺术文化"
+    ]
   },
   {
     "id": 36,
@@ -789,7 +923,10 @@
       "link": "#7a3a1a",
       "link_broken": "#a02020",
       "border": "#bfa872"
-    }
+    },
+    "tags": [
+      "历史"
+    ]
   },
   {
     "id": 37,
@@ -811,7 +948,12 @@
       "link": "#4a5a3a",
       "link_broken": "#8a2020",
       "border": "#a8b0a0"
-    }
+    },
+    "tags": [
+      "历史",
+      "文学",
+      "艺术文化"
+    ]
   },
   {
     "id": 38,
@@ -833,7 +975,11 @@
       "link": "#8a5a1a",
       "link_broken": "#a02020",
       "border": "#ccb878"
-    }
+    },
+    "tags": [
+      "文学",
+      "艺术文化"
+    ]
   },
   {
     "id": 39,
@@ -855,7 +1001,12 @@
       "link": "#8b0000",
       "link_broken": "#a82020",
       "border": "#d4d4d0"
-    }
+    },
+    "tags": [
+      "历史",
+      "学术",
+      "通用"
+    ]
   },
   {
     "id": 40,
@@ -877,7 +1028,11 @@
       "link": "#003c71",
       "link_broken": "#a01818",
       "border": "#c8c4b0"
-    }
+    },
+    "tags": [
+      "历史",
+      "学术"
+    ]
   },
   {
     "id": 41,
@@ -899,7 +1054,11 @@
       "link": "#7a1f1f",
       "link_broken": "#a02020",
       "border": "#d4c0a0"
-    }
+    },
+    "tags": [
+      "历史",
+      "学术"
+    ]
   },
   {
     "id": 42,
@@ -921,7 +1080,12 @@
       "link": "#268bd2",
       "link_broken": "#dc322f",
       "border": "#93a1a1"
-    }
+    },
+    "tags": [
+      "技术",
+      "笔记",
+      "阅读"
+    ]
   },
   {
     "id": 43,
@@ -943,7 +1107,11 @@
       "link": "#076678",
       "link_broken": "#9d0006",
       "border": "#bdae93"
-    }
+    },
+    "tags": [
+      "技术",
+      "笔记"
+    ]
   },
   {
     "id": 44,
@@ -965,7 +1133,10 @@
       "link": "#5e81ac",
       "link_broken": "#bf616a",
       "border": "#c0c8d4"
-    }
+    },
+    "tags": [
+      "通用"
+    ]
   },
   {
     "id": 45,
@@ -987,7 +1158,10 @@
       "link": "#3a6fa0",
       "link_broken": "#a83232",
       "border": "#c0cdd9"
-    }
+    },
+    "tags": [
+      "自然"
+    ]
   },
   {
     "id": 46,
@@ -1009,7 +1183,10 @@
       "link": "#2d6a4f",
       "link_broken": "#a02020",
       "border": "#b8cdb0"
-    }
+    },
+    "tags": [
+      "自然"
+    ]
   },
   {
     "id": 47,
@@ -1031,7 +1208,10 @@
       "link": "#c2570c",
       "link_broken": "#a02020",
       "border": "#e8c89a"
-    }
+    },
+    "tags": [
+      "艺术文化"
+    ]
   },
   {
     "id": 48,
@@ -1053,7 +1233,10 @@
       "link": "#8b5a2b",
       "link_broken": "#a02020",
       "border": "#d4bc94"
-    }
+    },
+    "tags": [
+      "生活"
+    ]
   },
   {
     "id": 49,
@@ -1075,7 +1258,11 @@
       "link": "#6b4ca5",
       "link_broken": "#a02020",
       "border": "#c8b8e0"
-    }
+    },
+    "tags": [
+      "文学",
+      "艺术文化"
+    ]
   },
   {
     "id": 50,
@@ -1097,7 +1284,10 @@
       "link": "#1a5a85",
       "link_broken": "#a02020",
       "border": "#a8c4d4"
-    }
+    },
+    "tags": [
+      "自然"
+    ]
   },
   {
     "id": 51,
@@ -1105,7 +1295,24 @@
     "name": "默认蓝",
     "category": "dark-blue",
     "best_for": "memex 默认配色，技术 wiki、知识库",
-    "filename": "51-default-blue.css"
+    "filename": "51-default-blue.css",
+    "tags": [
+      "技术",
+      "笔记",
+      "通用"
+    ],
+    "mode": "dark",
+    "preview": {
+      "bg": "#0d1117",
+      "box": "#161b22",
+      "nav": "#010409",
+      "fg": "#e6edf3",
+      "muted": "#8d96a0",
+      "accent": "#388bfd",
+      "link": "#58a6ff",
+      "link_broken": "#f85149",
+      "border": "#30363d"
+    }
   },
   {
     "id": 52,
@@ -1113,7 +1320,23 @@
     "name": "琥珀金",
     "category": "dark-warm",
     "best_for": "古典金融、经济史、商业类 wiki",
-    "filename": "52-amber-gold.css"
+    "filename": "52-amber-gold.css",
+    "tags": [
+      "历史",
+      "金融"
+    ],
+    "mode": "dark",
+    "preview": {
+      "bg": "#1a1410",
+      "box": "#241e18",
+      "nav": "#0e0a08",
+      "fg": "#e8dcc4",
+      "muted": "#a89870",
+      "accent": "#d4a040",
+      "link": "#e0c060",
+      "link_broken": "#d84838",
+      "border": "#3a3018"
+    }
   },
   {
     "id": 53,
@@ -1121,7 +1344,22 @@
     "name": "翡翠 Bloomberg",
     "category": "dark-green",
     "best_for": "金融数据、量化分析、Bloomberg 风格",
-    "filename": "53-emerald-bloomberg.css"
+    "filename": "53-emerald-bloomberg.css",
+    "tags": [
+      "金融"
+    ],
+    "mode": "dark",
+    "preview": {
+      "bg": "#0e1612",
+      "box": "#16201c",
+      "nav": "#080c0a",
+      "fg": "#d0e8d8",
+      "muted": "#78a088",
+      "accent": "#28b068",
+      "link": "#d0d868",
+      "link_broken": "#d84848",
+      "border": "#1c3026"
+    }
   },
   {
     "id": 54,
@@ -1129,7 +1367,23 @@
     "name": "板岩玫瑰",
     "category": "dark-violet",
     "best_for": "现代学术、社科人文类 wiki",
-    "filename": "54-slate-rose.css"
+    "filename": "54-slate-rose.css",
+    "tags": [
+      "学术",
+      "设计"
+    ],
+    "mode": "dark",
+    "preview": {
+      "bg": "#14101e",
+      "box": "#1e1830",
+      "nav": "#0c0814",
+      "fg": "#e0d4f0",
+      "muted": "#9888b8",
+      "accent": "#b888d0",
+      "link": "#e0c878",
+      "link_broken": "#d84858",
+      "border": "#2e2048"
+    }
   },
   {
     "id": 55,
@@ -1137,6 +1391,1192 @@
     "name": "纸质书亮色",
     "category": "light-paper",
     "best_for": "纸质书阅读体验、长文阅读、人文社科",
-    "filename": "55-paper-light.css"
+    "filename": "55-paper-light.css",
+    "tags": [
+      "学术",
+      "阅读"
+    ],
+    "mode": "light",
+    "preview": {
+      "bg": "#f8f4ec",
+      "box": "#efe8d8",
+      "nav": "#f0ece0",
+      "fg": "#2c241a",
+      "muted": "#7a6a50",
+      "accent": "#8a7a5a",
+      "link": "#8a7a5a",
+      "link_broken": "#a83828",
+      "border": "#d4c8b0"
+    }
+  },
+  {
+    "id": 56,
+    "slug": "dark-crimson",
+    "name": "暗红",
+    "category": "dark-red",
+    "mode": "dark",
+    "mood": "热烈、庄重、血色",
+    "best_for": "革命史、战争史、红色主题 wiki",
+    "pair_with": "#96 青花瓷",
+    "tags": [
+      "历史",
+      "学术"
+    ],
+    "preview": {
+      "bg": "#1a0a0a",
+      "box": "#261010",
+      "nav": "#100505",
+      "fg": "#f0d0d0",
+      "muted": "#b08080",
+      "accent": "#e84040",
+      "link": "#f0c060",
+      "link_broken": "#f06060",
+      "border": "#3a1a1a"
+    },
+    "filename": "56-dark-crimson.css"
+  },
+  {
+    "id": 57,
+    "slug": "burnt-orange",
+    "name": "烧橙",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "温暖、炽热、秋日",
+    "best_for": "美食、节气、民俗类 wiki 夜间",
+    "pair_with": "#92 赤陶",
+    "tags": [
+      "生活",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#1a1008",
+      "box": "#261a0e",
+      "nav": "#100a04",
+      "fg": "#f0dcc8",
+      "muted": "#b09068",
+      "accent": "#e87838",
+      "link": "#f0c860",
+      "link_broken": "#f06040",
+      "border": "#3a2818"
+    },
+    "filename": "57-burnt-orange.css"
+  },
+  {
+    "id": 58,
+    "slug": "golden-amber",
+    "name": "金琥珀",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "奢华、温暖、醇厚",
+    "best_for": "经济史、金融、商业类 wiki",
+    "pair_with": "#94 香槟",
+    "tags": [
+      "金融",
+      "历史"
+    ],
+    "preview": {
+      "bg": "#141008",
+      "box": "#1e180e",
+      "nav": "#0a0804",
+      "fg": "#f0e4c8",
+      "muted": "#b0a070",
+      "accent": "#f0b830",
+      "link": "#f0d870",
+      "link_broken": "#f06840",
+      "border": "#3a2e18"
+    },
+    "filename": "58-golden-amber.css"
+  },
+  {
+    "id": 59,
+    "slug": "cyberpunk-pink",
+    "name": "赛博粉",
+    "category": "dark-violet",
+    "mode": "dark",
+    "mood": "霓虹、未来、赛博",
+    "best_for": "赛博朋克、科幻、游戏类 wiki",
+    "pair_with": "#60 品红夜",
+    "tags": [
+      "科幻",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#0e081a",
+      "box": "#1a102e",
+      "nav": "#080410",
+      "fg": "#e8d8f8",
+      "muted": "#a888c8",
+      "accent": "#ff2a95",
+      "link": "#40e0ff",
+      "link_broken": "#ff4058",
+      "border": "#2a1a48"
+    },
+    "filename": "59-cyberpunk-pink.css"
+  },
+  {
+    "id": 60,
+    "slug": "hot-magenta",
+    "name": "品红夜",
+    "category": "dark-pink",
+    "mode": "dark",
+    "mood": "艳丽、张扬、前卫",
+    "best_for": "时尚、艺术、音乐类 wiki",
+    "pair_with": "#59 赛博粉",
+    "tags": [
+      "艺术文化",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#1a0814",
+      "box": "#2a0e20",
+      "nav": "#0e040a",
+      "fg": "#f8d0e8",
+      "muted": "#c080a8",
+      "accent": "#f030a0",
+      "link": "#f0b048",
+      "link_broken": "#f04050",
+      "border": "#401830"
+    },
+    "filename": "60-hot-magenta.css"
+  },
+  {
+    "id": 61,
+    "slug": "dark-rose",
+    "name": "暗玫瑰",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "浪漫、优雅、沉静",
+    "best_for": "诗歌、爱情、情感类 wiki",
+    "pair_with": "#79 玫瑰园",
+    "tags": [
+      "文学",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#1a0e14",
+      "box": "#281620",
+      "nav": "#0e060a",
+      "fg": "#f0d0e0",
+      "muted": "#b888a0",
+      "accent": "#e04878",
+      "link": "#f0b870",
+      "link_broken": "#f04858",
+      "border": "#3e2030"
+    },
+    "filename": "61-dark-rose.css"
+  },
+  {
+    "id": 62,
+    "slug": "midnight-purple",
+    "name": "子夜紫",
+    "category": "dark-violet",
+    "mode": "dark",
+    "mood": "神秘、深邃、冥想",
+    "best_for": "哲学、宗教、玄学类 wiki",
+    "pair_with": "#90 丁香紫",
+    "tags": [
+      "学术",
+      "宗教"
+    ],
+    "preview": {
+      "bg": "#0e0818",
+      "box": "#1a1028",
+      "nav": "#080410",
+      "fg": "#e0d0f0",
+      "muted": "#a088c0",
+      "accent": "#a068e0",
+      "link": "#f0c070",
+      "link_broken": "#e05060",
+      "border": "#2e1a4a"
+    },
+    "filename": "62-midnight-purple.css"
+  },
+  {
+    "id": 63,
+    "slug": "eggplant",
+    "name": "茄紫",
+    "category": "dark-violet",
+    "mode": "dark",
+    "mood": "醇厚、低调、高级",
+    "best_for": "美食、生活方式、内省类 wiki",
+    "pair_with": "#99 象牙",
+    "tags": [
+      "生活",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#16101e",
+      "box": "#201830",
+      "nav": "#0c0810",
+      "fg": "#e4d4ec",
+      "muted": "#a890b8",
+      "accent": "#b880d0",
+      "link": "#e8c080",
+      "link_broken": "#e05868",
+      "border": "#342448"
+    },
+    "filename": "63-eggplant.css"
+  },
+  {
+    "id": 64,
+    "slug": "dark-indigo",
+    "name": "靛蓝",
+    "category": "dark-blue",
+    "mode": "dark",
+    "mood": "沉静、知性、专业",
+    "best_for": "心理学、教育、社会学 wiki",
+    "pair_with": "#85 天空蓝",
+    "tags": [
+      "学术",
+      "技术"
+    ],
+    "preview": {
+      "bg": "#0a0c1a",
+      "box": "#10142e",
+      "nav": "#060810",
+      "fg": "#c8ccf0",
+      "muted": "#7880b8",
+      "accent": "#5068e0",
+      "link": "#d8c860",
+      "link_broken": "#e84858",
+      "border": "#1e2040"
+    },
+    "filename": "64-dark-indigo.css"
+  },
+  {
+    "id": 65,
+    "slug": "dark-teal",
+    "name": "暗青绿",
+    "category": "dark-green",
+    "mode": "dark",
+    "mood": "冷静、克制、水域",
+    "best_for": "海洋、地理、生态类 wiki",
+    "pair_with": "#87 海沫",
+    "tags": [
+      "自然",
+      "学术"
+    ],
+    "preview": {
+      "bg": "#08181a",
+      "box": "#0e2628",
+      "nav": "#040e10",
+      "fg": "#c0e8e8",
+      "muted": "#78a8a8",
+      "accent": "#30b8b8",
+      "link": "#d8d868",
+      "link_broken": "#e04848",
+      "border": "#1a3838"
+    },
+    "filename": "65-dark-teal.css"
+  },
+  {
+    "id": 66,
+    "slug": "forest-pine",
+    "name": "松林深",
+    "category": "dark-green",
+    "mode": "dark",
+    "mood": "苍劲、静谧、原始",
+    "best_for": "林业、生态、自然保护 wiki",
+    "pair_with": "#89 鼠尾草",
+    "tags": [
+      "自然",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#0a1410",
+      "box": "#10201a",
+      "nav": "#060c08",
+      "fg": "#bcd8c8",
+      "muted": "#709888",
+      "accent": "#289048",
+      "link": "#d4c858",
+      "link_broken": "#d84848",
+      "border": "#1a3024"
+    },
+    "filename": "66-forest-pine.css"
+  },
+  {
+    "id": 67,
+    "slug": "gunmetal-gray",
+    "name": "枪铁灰",
+    "category": "dark-neutral",
+    "mode": "dark",
+    "mood": "冷峻、工业、实用",
+    "best_for": "工程、机械、军事类 wiki",
+    "pair_with": "#95 冷灰",
+    "tags": [
+      "技术",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#121418",
+      "box": "#1c1e24",
+      "nav": "#080a0e",
+      "fg": "#c8ccd8",
+      "muted": "#787e90",
+      "accent": "#6088b8",
+      "link": "#c8c858",
+      "link_broken": "#d84848",
+      "border": "#282c34"
+    },
+    "filename": "67-gunmetal-gray.css"
+  },
+  {
+    "id": 68,
+    "slug": "charcoal",
+    "name": "炭灰",
+    "category": "dark-neutral",
+    "mode": "dark",
+    "mood": "极简、纯粹、不偏不倚",
+    "best_for": "纯文本阅读、通用知识库",
+    "pair_with": "#94 香槟",
+    "tags": [
+      "通用",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#141414",
+      "box": "#1e1e1e",
+      "nav": "#0a0a0a",
+      "fg": "#e0e0e0",
+      "muted": "#888888",
+      "accent": "#b0b0b0",
+      "link": "#d0d0d0",
+      "link_broken": "#f06060",
+      "border": "#2e2e2e"
+    },
+    "filename": "68-charcoal.css"
+  },
+  {
+    "id": 69,
+    "slug": "obsidian",
+    "name": "黑曜石",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "极致、深邃、矿物感",
+    "best_for": "个人笔记、极简阅读站",
+    "pair_with": "#98 沙漠",
+    "tags": [
+      "笔记",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#0c0c0a",
+      "box": "#161614",
+      "nav": "#060606",
+      "fg": "#d0ccc4",
+      "muted": "#807a74",
+      "accent": "#c8b088",
+      "link": "#d8c8a0",
+      "link_broken": "#d05050",
+      "border": "#262420"
+    },
+    "filename": "69-obsidian.css"
+  },
+  {
+    "id": 70,
+    "slug": "wine-burgundy",
+    "name": "勃艮第",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "醇香、高贵、陈酿",
+    "best_for": "红酒、美食、欧洲文化 wiki",
+    "pair_with": "#97 灰玫瑰",
+    "tags": [
+      "生活",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#1a0c12",
+      "box": "#28141e",
+      "nav": "#0e060a",
+      "fg": "#ecc8d4",
+      "muted": "#b08094",
+      "accent": "#c83860",
+      "link": "#e8c878",
+      "link_broken": "#e84858",
+      "border": "#3e1e2c"
+    },
+    "filename": "70-wine-burgundy.css"
+  },
+  {
+    "id": 71,
+    "slug": "dark-gold",
+    "name": "黑金",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "奢华、低调、财富",
+    "best_for": "金融、财经、奢侈品 wiki",
+    "pair_with": "#82 蜂蜜金",
+    "tags": [
+      "金融",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#100e08",
+      "box": "#1a1810",
+      "nav": "#080604",
+      "fg": "#e8e0c8",
+      "muted": "#a89870",
+      "accent": "#d4a040",
+      "link": "#e8c860",
+      "link_broken": "#d85840",
+      "border": "#30281a"
+    },
+    "filename": "71-dark-gold.css"
+  },
+  {
+    "id": 72,
+    "slug": "rust-iron",
+    "name": "锈铁",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "粗粝、工业、沧桑",
+    "best_for": "工业史、考古、地质 wiki",
+    "pair_with": "#93 砂岩",
+    "tags": [
+      "历史",
+      "技术"
+    ],
+    "preview": {
+      "bg": "#181208",
+      "box": "#241c10",
+      "nav": "#0e0a04",
+      "fg": "#e8d0b8",
+      "muted": "#a88c6c",
+      "accent": "#c86828",
+      "link": "#d4b860",
+      "link_broken": "#d85038",
+      "border": "#38281a"
+    },
+    "filename": "72-rust-iron.css"
+  },
+  {
+    "id": 73,
+    "slug": "dark-coral",
+    "name": "暗珊瑚",
+    "category": "dark-warm",
+    "mode": "dark",
+    "mood": "温润、海洋、生命力",
+    "best_for": "海洋生物、热带生态 wiki",
+    "pair_with": "#78 珊瑚礁",
+    "tags": [
+      "自然",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#1a0e12",
+      "box": "#28141c",
+      "nav": "#0e0608",
+      "fg": "#f0ccd4",
+      "muted": "#c08490",
+      "accent": "#e85868",
+      "link": "#f0c878",
+      "link_broken": "#f04848",
+      "border": "#3e1e28"
+    },
+    "filename": "73-dark-coral.css"
+  },
+  {
+    "id": 74,
+    "slug": "plum",
+    "name": "梅子紫",
+    "category": "dark-violet",
+    "mode": "dark",
+    "mood": "甜蜜、复古、婉约",
+    "best_for": "宋词、婉约文学、古典音乐 wiki",
+    "pair_with": "#90 丁香紫",
+    "tags": [
+      "文学",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#1a0e1e",
+      "box": "#281630",
+      "nav": "#0e0610",
+      "fg": "#ecceec",
+      "muted": "#b888be",
+      "accent": "#d068b8",
+      "link": "#e8c080",
+      "link_broken": "#e04868",
+      "border": "#3e1e4a"
+    },
+    "filename": "74-plum.css"
+  },
+  {
+    "id": 75,
+    "slug": "olive-drab",
+    "name": "橄榄绿",
+    "category": "dark-green",
+    "mode": "dark",
+    "mood": "军旅、实用、大地",
+    "best_for": "军事、户外、生存类 wiki",
+    "pair_with": "#93 砂岩",
+    "tags": [
+      "自然",
+      "技术"
+    ],
+    "preview": {
+      "bg": "#10140c",
+      "box": "#1a2014",
+      "nav": "#080a06",
+      "fg": "#c8d0b4",
+      "muted": "#80906c",
+      "accent": "#7a9428",
+      "link": "#c0c858",
+      "link_broken": "#c84830",
+      "border": "#282e1c"
+    },
+    "filename": "75-olive-drab.css"
+  },
+  {
+    "id": 76,
+    "slug": "cherry-blossom",
+    "name": "樱花粉",
+    "category": "light-pink",
+    "mode": "light",
+    "mood": "柔美、浪漫、春日",
+    "best_for": "日本文化、花道、诗歌 wiki",
+    "pair_with": "#61 暗玫瑰",
+    "tags": [
+      "艺术文化",
+      "文学"
+    ],
+    "preview": {
+      "bg": "#fdf5f8",
+      "box": "#fce8ee",
+      "nav": "#fdeef2",
+      "fg": "#3a2028",
+      "muted": "#8a6070",
+      "accent": "#e05880",
+      "link": "#e05880",
+      "link_broken": "#c82840",
+      "border": "#e8c8d2"
+    },
+    "filename": "76-cherry-blossom.css"
+  },
+  {
+    "id": 77,
+    "slug": "peach-nectar",
+    "name": "蜜桃",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "甜美、清新、初夏",
+    "best_for": "饮食、生活方式、亲子 wiki",
+    "pair_with": "#57 烧橙",
+    "tags": [
+      "生活",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#fef8f2",
+      "box": "#fceddc",
+      "nav": "#fef2e4",
+      "fg": "#3a2818",
+      "muted": "#8a6848",
+      "accent": "#e07848",
+      "link": "#e07848",
+      "link_broken": "#c83828",
+      "border": "#e8d0ba"
+    },
+    "filename": "77-peach-nectar.css"
+  },
+  {
+    "id": 78,
+    "slug": "coral-reef",
+    "name": "珊瑚礁",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "温暖、活泼、海洋",
+    "best_for": "潜水、海洋生态、旅行 wiki",
+    "pair_with": "#73 暗珊瑚",
+    "tags": [
+      "自然",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#fef6f4",
+      "box": "#fce8e4",
+      "nav": "#fef0ec",
+      "fg": "#3a1e18",
+      "muted": "#8a6050",
+      "accent": "#e06050",
+      "link": "#e06050",
+      "link_broken": "#c82830",
+      "border": "#e8c8c0"
+    },
+    "filename": "78-coral-reef.css"
+  },
+  {
+    "id": 79,
+    "slug": "rose-garden",
+    "name": "玫瑰园",
+    "category": "light-pink",
+    "mode": "light",
+    "mood": "典雅、馥郁、花园",
+    "best_for": "花卉、园艺、英伦文化 wiki",
+    "pair_with": "#61 暗玫瑰",
+    "tags": [
+      "自然",
+      "生活"
+    ],
+    "preview": {
+      "bg": "#fef5f8",
+      "box": "#fce6ee",
+      "nav": "#feeeec",
+      "fg": "#3a1e28",
+      "muted": "#8a6070",
+      "accent": "#e04878",
+      "link": "#e04878",
+      "link_broken": "#c02840",
+      "border": "#e8c6d0"
+    },
+    "filename": "79-rose-garden.css"
+  },
+  {
+    "id": 80,
+    "slug": "blush-pink",
+    "name": "腮红",
+    "category": "light-pink",
+    "mode": "light",
+    "mood": "温柔、羞涩、轻盈",
+    "best_for": "美妆、时尚、女性文化 wiki",
+    "pair_with": "#76 樱花粉",
+    "tags": [
+      "生活",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#fef8f8",
+      "box": "#fcecee",
+      "nav": "#fef2f4",
+      "fg": "#3a2024",
+      "muted": "#8a6870",
+      "accent": "#e87078",
+      "link": "#e87078",
+      "link_broken": "#c83840",
+      "border": "#e8ccd0"
+    },
+    "filename": "80-blush-pink.css"
+  },
+  {
+    "id": 81,
+    "slug": "sunny-yellow",
+    "name": "阳光黄",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "明亮、欢快、活力",
+    "best_for": "儿童、亲子、教育类 wiki",
+    "pair_with": "#58 金琥珀",
+    "tags": [
+      "通用",
+      "笔记"
+    ],
+    "preview": {
+      "bg": "#fefcf0",
+      "box": "#fcf4d8",
+      "nav": "#fef8e4",
+      "fg": "#2a2410",
+      "muted": "#7a7040",
+      "accent": "#d8a800",
+      "link": "#d8a800",
+      "link_broken": "#b82020",
+      "border": "#e8dcb0"
+    },
+    "filename": "81-sunny-yellow.css"
+  },
+  {
+    "id": 82,
+    "slug": "honey-gold",
+    "name": "蜂蜜金",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "温暖、甘甜、丰收",
+    "best_for": "农业、食品、民俗 wiki",
+    "pair_with": "#71 黑金",
+    "tags": [
+      "生活",
+      "自然"
+    ],
+    "preview": {
+      "bg": "#fefaf0",
+      "box": "#fcf0d0",
+      "nav": "#fef6e4",
+      "fg": "#2e240e",
+      "muted": "#7e6a38",
+      "accent": "#d89028",
+      "link": "#d89028",
+      "link_broken": "#b83020",
+      "border": "#e8d8b0"
+    },
+    "filename": "82-honey-gold.css"
+  },
+  {
+    "id": 83,
+    "slug": "butter-cream",
+    "name": "奶油",
+    "category": "light-neutral",
+    "mode": "light",
+    "mood": "柔软、香甜、舒适",
+    "best_for": "烘焙、家居、生活方式 wiki",
+    "pair_with": "#69 黑曜石",
+    "tags": [
+      "生活",
+      "通用"
+    ],
+    "preview": {
+      "bg": "#fefcf6",
+      "box": "#fcf4e4",
+      "nav": "#fef8ec",
+      "fg": "#2a2218",
+      "muted": "#7a6a50",
+      "accent": "#c8a050",
+      "link": "#c8a050",
+      "link_broken": "#b03828",
+      "border": "#e8dcc8"
+    },
+    "filename": "83-butter-cream.css"
+  },
+  {
+    "id": 84,
+    "slug": "champagne-gold",
+    "name": "香槟",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "优雅、庆祝、奢华",
+    "best_for": "酒类、庆典、高端生活方式 wiki",
+    "pair_with": "#71 黑金",
+    "tags": [
+      "生活",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#fefaf4",
+      "box": "#fcf0e0",
+      "nav": "#fef6ec",
+      "fg": "#2a2218",
+      "muted": "#7a6a48",
+      "accent": "#d4a848",
+      "link": "#d4a848",
+      "link_broken": "#b83828",
+      "border": "#e8d8b8"
+    },
+    "filename": "84-champagne-gold.css"
+  },
+  {
+    "id": 85,
+    "slug": "sky-blue",
+    "name": "天空蓝",
+    "category": "light-cool",
+    "mode": "light",
+    "mood": "开阔、晴朗、自由",
+    "best_for": "航空、旅行、气象 wiki",
+    "pair_with": "#64 靛蓝",
+    "tags": [
+      "自然",
+      "通用"
+    ],
+    "preview": {
+      "bg": "#f0f6fe",
+      "box": "#e0eefc",
+      "nav": "#eaf4fc",
+      "fg": "#162838",
+      "muted": "#667888",
+      "accent": "#3090e0",
+      "link": "#3090e0",
+      "link_broken": "#c83030",
+      "border": "#c0d0e8"
+    },
+    "filename": "85-sky-blue.css"
+  },
+  {
+    "id": 86,
+    "slug": "ice-blue",
+    "name": "冰蓝",
+    "category": "light-cool",
+    "mode": "light",
+    "mood": "寒冷、洁净、极地",
+    "best_for": "极地、冰雪、冬季运动 wiki",
+    "pair_with": "#67 枪铁灰",
+    "tags": [
+      "自然",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#f0f5fc",
+      "box": "#e0eafa",
+      "nav": "#eaf0fa",
+      "fg": "#182838",
+      "muted": "#687890",
+      "accent": "#5898d8",
+      "link": "#5898d8",
+      "link_broken": "#b83030",
+      "border": "#c0cee8"
+    },
+    "filename": "86-ice-blue.css"
+  },
+  {
+    "id": 87,
+    "slug": "seafoam",
+    "name": "海沫",
+    "category": "light-cool",
+    "mode": "light",
+    "mood": "清新、海洋、初夏",
+    "best_for": "海滩、冲浪、海洋生物 wiki",
+    "pair_with": "#65 暗青绿",
+    "tags": [
+      "自然",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#f0faf8",
+      "box": "#e0f4f0",
+      "nav": "#eaf8f4",
+      "fg": "#162e28",
+      "muted": "#668880",
+      "accent": "#28b098",
+      "link": "#28b098",
+      "link_broken": "#b83030",
+      "border": "#b8d8d0"
+    },
+    "filename": "87-seafoam.css"
+  },
+  {
+    "id": 88,
+    "slug": "mint-fresh",
+    "name": "薄荷",
+    "category": "light-green",
+    "mode": "light",
+    "mood": "清凉、清爽、治愈",
+    "best_for": "健康、养生、芳疗 wiki",
+    "pair_with": "#66 松林深",
+    "tags": [
+      "自然",
+      "生活"
+    ],
+    "preview": {
+      "bg": "#f2faf6",
+      "box": "#e2f5ec",
+      "nav": "#ecf8f0",
+      "fg": "#182a20",
+      "muted": "#688070",
+      "accent": "#30a868",
+      "link": "#30a868",
+      "link_broken": "#b03030",
+      "border": "#c0d8ca"
+    },
+    "filename": "88-mint-fresh.css"
+  },
+  {
+    "id": 89,
+    "slug": "sage-green",
+    "name": "鼠尾草",
+    "category": "light-green",
+    "mode": "light",
+    "mood": "淡雅、泥土、静心",
+    "best_for": "香草、园艺、乡村生活 wiki",
+    "pair_with": "#66 松林深",
+    "tags": [
+      "自然",
+      "生活"
+    ],
+    "preview": {
+      "bg": "#f2f7f0",
+      "box": "#e2ece0",
+      "nav": "#ecf2e8",
+      "fg": "#202a1c",
+      "muted": "#708068",
+      "accent": "#70a860",
+      "link": "#70a860",
+      "link_broken": "#a83828",
+      "border": "#c6d4be"
+    },
+    "filename": "89-sage-green.css"
+  },
+  {
+    "id": 90,
+    "slug": "lilac",
+    "name": "丁香紫",
+    "category": "light-violet",
+    "mode": "light",
+    "mood": "优雅、浪漫、春末",
+    "best_for": "花艺、香氛、法式生活 wiki",
+    "pair_with": "#62 子夜紫",
+    "tags": [
+      "艺术文化",
+      "生活"
+    ],
+    "preview": {
+      "bg": "#f8f5fc",
+      "box": "#eee6fa",
+      "nav": "#f4eef8",
+      "fg": "#282038",
+      "muted": "#786888",
+      "accent": "#9880d8",
+      "link": "#9880d8",
+      "link_broken": "#b82848",
+      "border": "#d6c8e6"
+    },
+    "filename": "90-lilac.css"
+  },
+  {
+    "id": 91,
+    "slug": "lavender-mist",
+    "name": "紫雾",
+    "category": "light-violet",
+    "mode": "light",
+    "mood": "梦幻、朦胧、疗愈",
+    "best_for": "冥想、瑜伽、心理学 wiki",
+    "pair_with": "#63 茄紫",
+    "tags": [
+      "学术",
+      "生活"
+    ],
+    "preview": {
+      "bg": "#f6f3fc",
+      "box": "#e8e2fa",
+      "nav": "#f0ecf8",
+      "fg": "#26203a",
+      "muted": "#766890",
+      "accent": "#8878d0",
+      "link": "#8878d0",
+      "link_broken": "#b82848",
+      "border": "#d2c6e8"
+    },
+    "filename": "91-lavender-mist.css"
+  },
+  {
+    "id": 92,
+    "slug": "terracotta",
+    "name": "赤陶",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "古朴、温暖、土韵",
+    "best_for": "陶瓷、考古、地中海文化 wiki",
+    "pair_with": "#57 烧橙",
+    "tags": [
+      "历史",
+      "艺术文化"
+    ],
+    "preview": {
+      "bg": "#faf2ea",
+      "box": "#f4e2d0",
+      "nav": "#f8ece0",
+      "fg": "#382418",
+      "muted": "#886048",
+      "accent": "#b86838",
+      "link": "#b86838",
+      "link_broken": "#a02828",
+      "border": "#e0c8b0"
+    },
+    "filename": "92-terracotta.css"
+  },
+  {
+    "id": 93,
+    "slug": "sandstone",
+    "name": "砂岩",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "粗粝、干燥、大地",
+    "best_for": "地质、沙漠、考古 wiki",
+    "pair_with": "#72 锈铁",
+    "tags": [
+      "自然",
+      "学术"
+    ],
+    "preview": {
+      "bg": "#f8f4ec",
+      "box": "#eee6d8",
+      "nav": "#f2ece0",
+      "fg": "#302818",
+      "muted": "#786850",
+      "accent": "#b89058",
+      "link": "#b89058",
+      "link_broken": "#a83828",
+      "border": "#d8ccb8"
+    },
+    "filename": "93-sandstone.css"
+  },
+  {
+    "id": 94,
+    "slug": "vanilla-white",
+    "name": "香草白",
+    "category": "light-neutral",
+    "mode": "light",
+    "mood": "纯净、温暖、无印",
+    "best_for": "极简个人博客、日记、笔记",
+    "pair_with": "#68 炭灰",
+    "tags": [
+      "通用",
+      "笔记"
+    ],
+    "preview": {
+      "bg": "#fcfcfa",
+      "box": "#f4f0e8",
+      "nav": "#f8f6f0",
+      "fg": "#22201a",
+      "muted": "#726e68",
+      "accent": "#a09888",
+      "link": "#a09888",
+      "link_broken": "#b83838",
+      "border": "#d8d4cc"
+    },
+    "filename": "94-vanilla-white.css"
+  },
+  {
+    "id": 95,
+    "slug": "cool-slate",
+    "name": "冷灰",
+    "category": "light-neutral",
+    "mode": "light",
+    "mood": "冷静、理性、极简",
+    "best_for": "数据、列表、工具类 wiki",
+    "pair_with": "#67 枪铁灰",
+    "tags": [
+      "技术",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#f0f2f5",
+      "box": "#e2e6ec",
+      "nav": "#e8ecf0",
+      "fg": "#20252e",
+      "muted": "#68707e",
+      "accent": "#6080a8",
+      "link": "#6080a8",
+      "link_broken": "#b83838",
+      "border": "#c8ced8"
+    },
+    "filename": "95-cool-slate.css"
+  },
+  {
+    "id": 96,
+    "slug": "porcelain",
+    "name": "青花瓷",
+    "category": "light-cool",
+    "mode": "light",
+    "mood": "典雅、东方、蓝白",
+    "best_for": "陶瓷、明清文化、工艺 wiki",
+    "pair_with": "#56 暗红",
+    "tags": [
+      "艺术文化",
+      "历史"
+    ],
+    "preview": {
+      "bg": "#f6f8fc",
+      "box": "#e8eef8",
+      "nav": "#f0f4fa",
+      "fg": "#182838",
+      "muted": "#687888",
+      "accent": "#3068a0",
+      "link": "#3068a0",
+      "link_broken": "#b82828",
+      "border": "#c8d0e0"
+    },
+    "filename": "96-porcelain.css"
+  },
+  {
+    "id": 97,
+    "slug": "dusty-rose",
+    "name": "灰玫瑰",
+    "category": "light-pink",
+    "mode": "light",
+    "mood": "复古、克制、优雅",
+    "best_for": "复古时尚、中世纪、博物馆 wiki",
+    "pair_with": "#70 勃艮第",
+    "tags": [
+      "艺术文化",
+      "设计"
+    ],
+    "preview": {
+      "bg": "#f8f0f0",
+      "box": "#f0e4e4",
+      "nav": "#f4eaea",
+      "fg": "#382828",
+      "muted": "#887070",
+      "accent": "#c08080",
+      "link": "#c08080",
+      "link_broken": "#a83838",
+      "border": "#e0c8c8"
+    },
+    "filename": "97-dusty-rose.css"
+  },
+  {
+    "id": 98,
+    "slug": "desert-sand",
+    "name": "沙漠",
+    "category": "light-warm",
+    "mode": "light",
+    "mood": "干燥、辽阔、日落",
+    "best_for": "地理、沙漠生态、探险 wiki",
+    "pair_with": "#72 锈铁",
+    "tags": [
+      "自然",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#faf4e8",
+      "box": "#f2e6d0",
+      "nav": "#f6eee0",
+      "fg": "#302618",
+      "muted": "#786850",
+      "accent": "#b88048",
+      "link": "#b88048",
+      "link_broken": "#a83028",
+      "border": "#dcccac"
+    },
+    "filename": "98-desert-sand.css"
+  },
+  {
+    "id": 99,
+    "slug": "ivory-cream",
+    "name": "象牙",
+    "category": "light-neutral",
+    "mode": "light",
+    "mood": "温润、古董、书卷",
+    "best_for": "藏书、古典学、博物馆 wiki",
+    "pair_with": "#63 茄紫",
+    "tags": [
+      "学术",
+      "阅读"
+    ],
+    "preview": {
+      "bg": "#fcf8f0",
+      "box": "#f4ecd8",
+      "nav": "#f8f2e4",
+      "fg": "#2a2418",
+      "muted": "#7a6a4a",
+      "accent": "#b89850",
+      "link": "#b89850",
+      "link_broken": "#a83828",
+      "border": "#e0d4bc"
+    },
+    "filename": "99-ivory-cream.css"
+  },
+  {
+    "id": 100,
+    "slug": "spring-green",
+    "name": "春绿",
+    "category": "light-green",
+    "mode": "light",
+    "mood": "生机、萌芽、希望",
+    "best_for": "植物、园艺、农业 wiki",
+    "pair_with": "#75 橄榄绿",
+    "tags": [
+      "自然",
+      "生活"
+    ],
+    "preview": {
+      "bg": "#f4faf2",
+      "box": "#e4f4e0",
+      "nav": "#eef8ea",
+      "fg": "#1a2a18",
+      "muted": "#688060",
+      "accent": "#48a840",
+      "link": "#48a840",
+      "link_broken": "#a83028",
+      "border": "#c4d8be"
+    },
+    "filename": "100-spring-green.css"
   }
 ]

@@ -1,40 +1,51 @@
-# Memify Wiki 配色方案集 · 50 套
+# Themes 目录
 
-为 memify.wiki 多 wiki 平台准备的完整配色方案。每个方案覆盖了你 14 个 CSS 文件中的所有配色元素，包括：
-
-- `:root` CSS 变量（13 个）
-- 首页 Hero 区（搜索框、FTS 高亮、模式开关）
-- 首页 Knowledge 面板
-- 首页书卡
-- 文章正文（h2/h3/code/table/blockquote/seealso）
-- Diff 对比（行级 + 字符级）
-- 实体卡片 + 9 种类型强调色
-- 5 级质量徽章
-- 近期更改、阅读进度条、源代码视图
+memex wiki 主题系统。共 55 个主题，覆盖暗色/亮色/中性色/中国风等多种风格。
 
 ## 文件结构
 
 ```
-.
+themes/
 ├── README.md          本文档
-├── metadata.json      所有方案的结构化元数据（用于程序化选择/筛选）
-└── themes/            50 个 CSS 文件
-    ├── 01-deep-sea-cyan.css
-    ├── 02-midnight-cobalt.css
-    ├── ...
-    └── 50-ocean-deep-blue.css
+├── metadata.json      主题元数据（id, name, slug, 色板等）
+├── preview.html       主题预览页（浏览器打开可查看所有主题配色）
+├── 01-deep-sea-cyan.css
+├── 02-midnight-cobalt.css
+├── ...
+└── 55-paper-light.css
 ```
 
-## 用法
+## 主题覆盖机制
 
-把目标方案重命名为 `local.css`，或在 HTML 里在 `base.css` 之后引入：
+每个主题是一个独立的 CSS 文件，结构与 base.css/home.css 中的选择器一一对应。主题 CSS 覆盖 `base.css` 和 `home.css` 中的全部硬编码颜色，包括：
 
-```html
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="themes/31-xuan-paper-classic.css">
+| § | 选择器/区域 | base.css/home.css 中的用途 |
+|---|-------------|--------------------------|
+| 1 | `:root` | CSS 变量：`--fg` `--bg` `--accent` `--border` 等 |
+| 2 | `.hero-*` | 首页英雄区、搜索框、FTS 高亮 |
+| 3 | `.k-*` | 首页知识面板 |
+| 4 | `.book-card` `.*bc-*` | 首页书卡区 |
+| 5 | `article h2/h3` `code` `table` `blockquote` `.seealso-block` | 文章正文排版 |
+| 6 | `.diff-*` | 版本差异视图 |
+| 7 | `.featured-card` | 精选卡片 |
+| 8 | `.entity-*` `.tag-*` | 9 种实体类型强调色 |
+| 9 | `.badge-*` | 质量徽章（premium/featured/standard/basic/stub） |
+| 10 | `.rc-*` | 近期更改增减指示 |
+| 11 | `.reading-progress` | 阅读进度条 |
+| 12 | `.src-*` | 源代码视图 |
+| 13 | `::-webkit-scrollbar` | 滚动条配色 |
+| 14 | `::selection` | 选中文本配色 |
+
+## 使用方式
+
+将选中的主题文件内容**完整复制**到 `wiki/public/local/local.css`：
+
+```bash
+# 例如使用 Wikipedia 经典主题
+cat wiki/themes/18-wikipedia-classic.css > wiki/public/local/local.css
 ```
 
-每个文件的开头注释包含完整元数据（适用场景、配对方案等）。
+`local.css` 在 `main.css` 之后动态加载（由 `index.html` 和 `search.html` 的动态 `<script>` 注入），因此其规则覆盖 base.css 和 home.css 中的默认值。
 
 ## 风格分类速查
 
@@ -54,15 +65,21 @@
 
 | 分类 | 方案 |
 |------|------|
-| blue | 01 深海蓝青 · 02 午夜钴蓝 · 03 墨夜青金 |
-| violet | 04 紫罗兰夜 · 05 Dracula 经典 · 06 Tokyo Night |
-| green | 07 翡翠林夜 · 08 墨松夜 |
-| warm | 09 深夜阅读·墨棕 · 10 墨夜书斋 · 11 敦煌夜话 · 17 玫瑰夜曲 |
+| blue | 01 深海蓝青 · 02 午夜钴蓝 · 03 墨夜青金 · 51 默认蓝 |
+| violet | 04 紫罗兰夜 · 05 Dracula 经典 · 06 Tokyo Night · 54 板岩玫瑰 |
+| green | 07 翡翠林夜 · 08 墨松夜 · 53 翡翠 Bloomberg |
+| warm | 09 深夜阅读·墨棕 · 10 墨夜书斋 · 11 敦煌夜话 · 17 玫瑰夜曲 · 52 琥珀金 |
 | neutral | 12 GitHub Dark · 13 One Dark · 14 Nord Dark · 15 碳灰极简 · 16 石板蓝灰 |
 
-## 推荐配对（昼/夜）
+### 纸质 (paper)
 
-| Wiki 子站 | 亮色 | 暗色 |
+| 分类 | 方案 |
+|------|------|
+| paper | 55 纸质书亮色 |
+
+## 推荐昼夜配对
+
+| Wiki 类型 | 亮色 | 暗色 |
 |-----------|------|------|
 | 主索引站 | 19 Vector 2022 | 12 GitHub Dark |
 | 史记 | 31 宣纸古籍 | 09 深夜阅读·墨棕 |
@@ -72,6 +89,32 @@
 | 学术考据 | 39 学术论文 | 14 Nord Dark |
 | 博物自然 | 46 森林绿意 | 07 翡翠林夜 |
 | 敦煌艺术 | 35 敦煌石窟 | 11 敦煌夜话 |
+| 代码技术 | 21 GitHub Light | 13 One Dark |
+
+## 内容分类标签
+
+每个主题通过 `metadata.json` 中的 `tags` 字段标记其适合的 Wiki 内容类型。共 14 种标签：
+
+| 标签 | 适合的 Wiki 内容 |
+|------|----------------|
+| 技术 | 技术文档、代码、API、SaaS、开发者 |
+| 历史 | 史书、古籍、通鉴、史记、左传、古典学 |
+| 文学 | 诗词、小说、散文、红楼梦、明清文学 |
+| 学术 | 论文、考据、哲学、神学、社科 |
+| 自然 | 博物、植物、地理、气候、海洋 |
+| 艺术文化 | 敦煌、佛教、丝路、茶艺、绘画、美学 |
+| 金融 | 金融数据、商业、经济、量化分析 |
+| 设计 | 现代设计、极简、UI/UX |
+| 科幻 | 三体、近未来、科幻 |
+| 阅读 | 长篇阅读、纸质书、护眼、夜读 |
+| 笔记 | 个人知识库、笔记、极客 |
+| 生活 | 饮食、品鉴、生活方式 |
+| 宗教 | 宗教、禅 |
+| 通用 | 通用百科、维基镜像、索引站 |
+
+## 在线预览
+
+浏览器打开 `preview.html` 可查看全部 55 个主题的配色色板。支持按模式（暗/亮）和内容分类标签筛选，点击卡片可预览主题应用到页面的实际效果。
 
 ## metadata.json 字段说明
 
@@ -89,18 +132,15 @@
   "preview": {
     "bg": "#f5f0e1",
     "box": "#ebe3cf",
-    "nav": "#e0d5b8",
     "fg": "#3a2e1f",
     "muted": "#6b5a3e",
     "accent": "#8b3a3a",
-    "link": "#8b3a3a",
-    "link_broken": "#a02020",
     "border": "#c9b88a"
   }
 }
 ```
 
-可以用 `jq` 快速筛选：
+## jq 筛选
 
 ```bash
 # 所有暗色方案
@@ -113,14 +153,9 @@ jq '.[] | select(.category == "light-chinese")' metadata.json
 jq -r '.[] | "\(.id) \(.name)"' metadata.json
 ```
 
-## 自定义/扩展
+## 新建主题
 
-如需进一步调整：
-
-- **类型色**：每套方案的 9 种类型色（person/concept/event/...）都从主 accent 派生，保持同色系。如果你不需要这么多类型色（比如只有 5 种），多出来的会被忽略，不影响效果。
-- **徽章色**：暗色方案的徽章已经调成暗背景 + 亮文字，亮色方案保留了 base 风格。
-- **Diff 颜色**：每套都做了与主色协调的校准。
-
----
-
-50 套全部点校过 CSS 变量的命名与 base.css 严格对应，可以直接替换 `local.css` 使用。
+1. 在 `metadata.json` 中添加条目（参考现有格式）
+2. 创建 `<编号>-<slug>.css`，按上述 14 个章节覆盖全部选择器
+3. 编号使用下一个可用序号
+4. 建议从现有主题复制后全局替换颜色值

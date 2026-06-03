@@ -1,0 +1,236 @@
+/* ============================================================
+ * 枪铁灰 (gunmetal-gray)
+ * 冷峻、工业、实用
+ *
+ * 适用于: 工程、机械、军事类 wiki
+ * 推荐配对: #95 冷灰
+ * 风格分类: dark-neutral
+ * 模式: 暗色 (dark) / ダーク
+ *
+ * ============================================================ */
+/* ---------- 1. CSS 变量体系 / CSS variables / CSS変数 ---------- */
+
+:root {
+  --fg: #c8ccd8;
+  --fg-muted: #787e90;
+  --bg: #121418;
+  --bg-box: #1c1e24;
+  --bg-nav: #080a0e;
+  --accent: #6088b8;
+  --accent-dim: #003486;
+  --link: #c8c858;
+  --link-broken: #d84848;
+  --border: #282c34;
+  --bg-code: #1c1e24;
+  --bg-table: #121418;
+  --bg-stripe: #191b1e;
+}
+
+/* ---------- 2. 首页 Hero 区 / Home hero section / ヒーローセクション ---------- */
+.hero-eyebrow { color: #787e90; }
+.hero-title {
+  color: #c8ccd8;
+  text-shadow: 0 0 30px #6088b840;
+}
+.hero-tagline { color: #787e90; }
+.hero-count { color: #6088b8; }
+
+.hero-search input {
+  color: #c8ccd8;
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+.hero-search input:focus {
+  border-color: #6088b8;
+  box-shadow: 0 0 0 3px #6088b833;
+}
+.hero-search input::placeholder { color: #787e90; }
+.hero-search #search-results {
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+.mode-opt { color: #787e90; }
+.mode-opt input[type=checkbox] { accent-color: #6088b8; }
+
+.fts-chap { color: #787e90; }
+.fts-title { color: #6088b8; }
+.fts-pn { color: #787e90; }
+.fts-snip { color: #c8ccd8; }
+.fts-hl {
+  color: #c8c858;
+  background: #c8c85833;
+}
+.fts-all a {
+  color: #6088b8;
+  border-top: 1px solid #282c34;
+}
+.fts-all a:hover { background: #003486; }
+
+/* ---------- 3. 首页 Knowledge 面板 / Knowledge panel / ナレッジパネル ---------- */
+.k-title-link { color: #6088b8; }
+.k-value { color: #c8ccd8; }
+.k-row { color: #c8ccd8; }
+.k-row.muted { color: #787e90; }
+.k-panel {
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+
+/* ---------- 4. 首页书卡 / Book cards / ブックカード ---------- */
+.book-card {
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+.bc-icon {
+  color: #6088b8;
+  background: #003486;
+}
+.bc-title { color: #c8ccd8; }
+.bc-title:hover { color: #6088b8; }
+.bc-sub { color: #787e90; }
+.bc-chap { color: #c8c858; }
+.bc-chap:hover { color: #6088b8; }
+.bc-chap--pre, .bc-chap--app { color: #787e90; }
+
+/* ---------- 5. 文章正文 / Article body / 記事本文 ---------- */
+article h2 {
+  color: #6088b8;
+  border-bottom: 1px solid #282c34;
+}
+article h3 { color: #c8ccd8; }
+
+article code {
+  color: #6088b8;
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+
+article table { border: 1px solid #282c34; }
+article th {
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+article td { border: 1px solid #282c34; }
+article tr:nth-child(even) td { background: #191b1e; }
+
+article hr { border-top: 1px solid #282c34; }
+
+.seealso-block {
+  background: #003486;
+  border-left: 4px solid #6088b8;
+}
+
+/* blockquote */
+blockquote {
+  border-left: 4px solid #003486;
+  color: #787e90;
+}
+
+/* ---------- 6. Diff 对比 / Diff view / 差分表示 ---------- */
+.diff-added { color: #56d364; }
+.diff-removed { color: #f85149; }
+
+.diff-add {
+  color: #56d364;
+  background: #0a2818;
+}
+.diff-add .diff-sign { color: #56d364; }
+.diff-add .diff-char {
+  color: #56d364;
+  background: #1a5028;
+}
+
+.diff-del {
+  color: #f85149;
+  background: #2a0a0a;
+}
+.diff-del .diff-sign { color: #f85149; }
+.diff-del .diff-char {
+  color: #f85149;
+  background: #5a1818;
+}
+
+/* ---------- 7. 实体卡片 / Entity cards / エンティティカード ---------- */
+.card-header h3 { color: #6088b8; }
+
+.featured-card {
+  background: #1c1e24;
+  border: 1px solid #282c34;
+}
+.featured-card:hover { border-color: #6088b8; }
+.featured-card .card-eyebrow {
+  color: #6088b8;
+  background: #003486;
+}
+.featured-card .card-desc { color: #787e90; }
+
+/* ---------- 8. 实体类型强调色 / Entity accent colors / エンティティアクセント ---------- */
+.entity-person       { border-left-color: #6087b8; }
+.entity-concept      { border-left-color: #6071b8; }
+.entity-event        { border-left-color: #6460b8; }
+.entity-species      { border-left-color: #609db8; }
+.entity-theory       { border-left-color: #7a60b8; }
+.entity-chapter      { border-left-color: #b86087; }
+.entity-organization { border-left-color: #6ab860; }
+.entity-place        { border-left-color: #b89060; }
+.entity-overview     { border-left-color: #b89060; }
+
+.tag-person       { color: #6087b8;       border-color: #6087b8; }
+.tag-concept      { color: #6071b8;      border-color: #6071b8; }
+.tag-event        { color: #6460b8;        border-color: #6460b8; }
+.tag-species      { color: #609db8;      border-color: #609db8; }
+.tag-theory       { color: #7a60b8;       border-color: #7a60b8; }
+.tag-chapter      { color: #b86087;      border-color: #b86087; }
+.tag-organization { color: #6ab860; border-color: #6ab860; }
+.tag-place        { color: #b89060;        border-color: #b89060; }
+.tag-overview     { color: #b89060;     border-color: #b89060; }
+
+/* ---------- 9. 质量徽章 / Quality badges / 品質バッジ ---------- */
+.badge-premium {
+  background: #1a2a4e;
+  color: #a8c0f0;
+}
+.badge-featured {
+  background: #1a3a5a;
+  color: #a8d8f0;
+}
+.badge-standard {
+  background: #1a3a2a;
+  color: #a8e8c0;
+}
+.badge-basic {
+  background: #3a3008;
+  color: #e8c870;
+}
+.badge-stub {
+  background: #3a1818;
+  color: #f8a8a8;
+}
+
+/* ---------- 10. 近期更改 / Recent changes / 最近の更新 ---------- */
+.rc-size-plus, .rc-plus { color: #56d364; }
+.rc-size-minus, .rc-minus { color: #f85149; }
+
+/* ---------- 11. 阅读进度条 / Reading progress / 読書進捗 ---------- */
+.reading-progress {
+  background: linear-gradient(90deg, #6088b8, #8fabcd);
+}
+
+/* ---------- 12. 源代码视图 / Source view / ソース表示 ---------- */
+.src-container-fence { color: #787e90; }
+.source-view {
+  color: #c8ccd8;
+  background: #1c1e24;
+}
+.src-pre.src-fm { border-top: 1px solid #282c34; }
+
+/* ---------- 13. 滚动条 / Scrollbar / スクロールバー ---------- */
+::-webkit-scrollbar-track { background: #121418; }
+::-webkit-scrollbar-thumb { background: #282c34; }
+::-webkit-scrollbar-thumb:hover { background: #6088b8; }
+
+/* ---------- 14. 选中文本 / Selection / 選択範囲 ---------- */
+::selection {
+  background: #6088b840;
+  color: #c8ccd8;
+}

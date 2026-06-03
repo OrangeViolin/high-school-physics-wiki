@@ -5,12 +5,11 @@
  * 适用于: 古典学、神学、哲学类 wiki
  * 推荐配对: #10 墨夜书斋
  * 风格分类: light-academic
- * 模式: 亮色 (light)
+ * 模式: 亮色 (light) / ライト
  *
- * 用法: 将此文件作为 local.css 引入，覆盖 base.css 的默认配色
  * ============================================================ */
+/* ---------- 1. CSS 变量体系 / CSS variables / CSS変数 ---------- */
 
-/* ---------- 1. CSS 变量体系 (base.css :root) ---------- */
 :root {
   --fg: #1a1410;
   --fg-muted: #5a4838;
@@ -27,7 +26,7 @@
   --bg-stripe: #f5ecdf;
 }
 
-/* ---------- 2. 首页 Hero 区 (home.css 硬编码覆盖) ---------- */
+/* ---------- 2. 首页 Hero 区 / Home hero section / ヒーローセクション ---------- */
 .hero-eyebrow { color: #5a4838; }
 .hero-title {
   color: #1a1410;
@@ -71,7 +70,7 @@
 }
 .fts-all a:hover { background: #f0d8d0; }
 
-/* ---------- 3. 首页 Knowledge 面板 ---------- */
+/* ---------- 3. 首页 Knowledge 面板 / Knowledge panel / ナレッジパネル ---------- */
 .k-title-link { color: #7a1f1f; }
 .k-value { color: #1a1410; }
 .k-row { color: #1a1410; }
@@ -81,7 +80,7 @@
   border: 1px solid #d4c0a0;
 }
 
-/* ---------- 4. 首页书卡 ---------- */
+/* ---------- 4. 首页书卡 / Book cards / ブックカード ---------- */
 .book-card {
   background: #f5ece0;
   border: 1px solid #d4c0a0;
@@ -97,7 +96,7 @@
 .bc-chap:hover { color: #7a1f1f; }
 .bc-chap--pre, .bc-chap--app { color: #5a4838; }
 
-/* ---------- 5. 文章正文 ---------- */
+/* ---------- 5. 文章正文 / Article body / 記事本文 ---------- */
 article h2 {
   color: #7a1f1f;
   border-bottom: 1px solid #d4c0a0;
@@ -131,7 +130,7 @@ blockquote {
   color: #5a4838;
 }
 
-/* ---------- 6. Diff 对比 ---------- */
+/* ---------- 6. Diff 对比 / Diff view / 差分表示 ---------- */
 .diff-added { color: #3a5828; }
 .diff-removed { color: #a02020; }
 
@@ -155,7 +154,7 @@ blockquote {
   background: #dcb0a8;
 }
 
-/* ---------- 7. 实体卡片 ---------- */
+/* ---------- 7. 实体卡片 / Entity cards / エンティティカード ---------- */
 .card-header h3 { color: #7a1f1f; }
 
 .featured-card {
@@ -169,7 +168,7 @@ blockquote {
 }
 .featured-card .card-desc { color: #5a4838; }
 
-/* ---------- 8. 实体类型强调色 (types.css) ---------- */
+/* ---------- 8. 实体类型强调色 / Entity accent colors / エンティティアクセント ---------- */
 .entity-person       { border-left-color: #7a1f1f; }
 .entity-concept      { border-left-color: #5a3a18; }
 .entity-event        { border-left-color: #4a5878; }
@@ -190,7 +189,7 @@ blockquote {
 .tag-place        { color: #4a5878;        border-color: #4a5878; }
 .tag-overview     { color: #4a5878;     border-color: #4a5878; }
 
-/* ---------- 9. 质量徽章 (quality.css) ---------- */
+/* ---------- 9. 质量徽章 / Quality badges / 品質バッジ ---------- */
 .badge-premium {
   background: #e0c8e8;
   color: #5a3878;
@@ -212,16 +211,16 @@ blockquote {
   color: #8b2828;
 }
 
-/* ---------- 10. 近期更改 (pages.css) ---------- */
+/* ---------- 10. 近期更改 / Recent changes / 最近の更新 ---------- */
 .rc-size-plus, .rc-plus { color: #3a5828; }
 .rc-size-minus, .rc-minus { color: #a02020; }
 
-/* ---------- 11. 阅读进度条 (nav.css) ---------- */
+/* ---------- 11. 阅读进度条 / Reading progress / 読書進捗 ---------- */
 .reading-progress {
   background: linear-gradient(90deg, #7a1f1f, #b04040);
 }
 
-/* ---------- 12. 源代码视图 (source.css) ---------- */
+/* ---------- 12. 源代码视图 / Source view / ソース表示 ---------- */
 .src-container-fence { color: #5a4838; }
 .source-view {
   color: #1a1410;
@@ -229,12 +228,12 @@ blockquote {
 }
 .src-pre.src-fm { border-top: 1px solid #d4c0a0; }
 
-/* ---------- 13. 滚动条 ---------- */
+/* ---------- 13. 滚动条 / Scrollbar / スクロールバー ---------- */
 ::-webkit-scrollbar-track { background: #fdfaf6; }
 ::-webkit-scrollbar-thumb { background: #d4c0a0; }
 ::-webkit-scrollbar-thumb:hover { background: #7a1f1f; }
 
-/* ---------- 14. 选中文本 ---------- */
+/* ---------- 14. 选中文本 / Selection / 選択範囲 ---------- */
 ::selection {
   background: #7a1f1f40;
   color: #1a1410;
