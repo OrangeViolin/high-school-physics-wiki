@@ -5,6 +5,8 @@ description: 启动 Wiki 管家永续 loop。两队列系统（content/housekeep
 
 启动时按以下顺序读取配置与规范：
 
+**门控 — pypinyin 检查**：CJK wiki 必须先确认已安装 pypinyin（`python3 -c "import pypinyin"`），否则 butler 循环中创建中文页面时 `page_bucket.py` 会抛出 ImportError。缺失则提示用户安装并中止。
+
 ## 第一步：读取项目配置
 
 ```

@@ -67,7 +67,12 @@ def page_bucket(name: str) -> str:
         return "xx"
 
     # CJK 开头 → 拼音
-    if HAS_PYPINYIN and _is_cjk(first):
+    if _is_cjk(first):
+        if not HAS_PYPINYIN:
+            raise ImportError(
+                "pypinyin is required for CJK slug bucket calculation. "
+                "Install it with: pip install pypinyin"
+            )
         return _cjk_bucket(raw)
 
     # 其他 Unicode 字符 → NFD 正规化取 alpha 字符

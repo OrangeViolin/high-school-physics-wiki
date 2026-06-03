@@ -14,6 +14,8 @@ description: 启动或推进当前 Wiki 的 GROW 增长流程。读取 GROW.md �
 /grow init phaseN       # 初始化模式：N 为数字（如 /grow init phase2）
 ```
 
+**门控 — pypinyin 检查**：CJK wiki 必须先确认已安装 pypinyin（`python3 -c "import pypinyin"`），否则后续创建中文页面时 `page_bucket.py` 会抛出 ImportError。缺失则提示用户安装并中止。
+
 ## `init phaseN` 模式
 
 **触发条件**：参数为 `init phaseN`，N 为整数（如 `phase0`、`phase2`）。

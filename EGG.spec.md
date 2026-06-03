@@ -67,7 +67,10 @@ pip install -r requirements.txt
 ```
 
 - [ ] `requirements.txt` 已建立（从 `$MEMEX_ROOT/requirement.template.txt` 复制）
-- [ ] 必装依赖已安装（如 CJK wiki 需 `pypinyin`）
+- [ ] 必装依赖已安装
+
+  > **CJK wiki（中文/日文/韩文）必须安装 `pypinyin`**，否则 `page_bucket.py` 在遇到汉字 slug 时会抛出 ImportError，导致 BIRTH/GROW/Butler 中所有涉及页面创建的步骤失败。
+  > 安装：`pip install pypinyin`（或 `uv pip install pypinyin`）
 
 ---
 

@@ -15,6 +15,8 @@ description: 执行 BIRTH.md，推进 wiki 建设
 
 ## 普通模式（无参数）
 
+**门控 — pypinyin 检查**：CJK wiki 必须先确认已安装 pypinyin（`python3 -c "import pypinyin"`），否则后续创建中文页面时 `page_bucket.py` 会抛出 ImportError。缺失则提示用户安装并中止。
+
 Read `BIRTH.md`, check current progress, advance to next incomplete phase.
 
 ## `phaseN` 模式
