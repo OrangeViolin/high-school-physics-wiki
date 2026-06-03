@@ -71,9 +71,25 @@ def _fix_em_dashes(text: str) -> str:
     return "".join(out)
 
 
+def _split_paras_skip_code(text: str) -> list[str]:
+    """按 \\n\\n 分段，跳过 fenced code block 内部的段落。"""
+    paras = re.split(r"\n\n+", text)
+    in_code = False
+    result = []
+    for para in paras:
+        is_in_code = in_code
+        fence_count = len(re.findall(r"^```", para, flags=re.M))
+        if fence_count % 2 == 1:
+            in_code = not in_code
+        if is_in_code or para.startswith("```"):
+            continue
+        result.append(para)
+    return result
+
+
 def _check_emdash_density(text: str) -> None:
     """硬拦截：prose 段落含 ≥MAX_EMDASH_PER_PARA+1 个 —— 则拒绝。"""
-    paras = re.split(r"\n\n+", text)
+    paras = _split_paras_skip_code(text)
     for i, para in enumerate(paras, 1):
         stripped = para.strip()
         if not stripped or stripped.startswith((">", "#", "|", "```", "---")):
@@ -92,7 +108,7 @@ def _check_emdash_density(text: str) -> None:
 
 def _check_para_length(text: str) -> None:
     """硬拦截：prose 段落超 MAX_PARA_LEN 字则拒绝。"""
-    paras = re.split(r"\n\n+", text)
+    paras = _split_paras_skip_code(text)
     for i, para in enumerate(paras, 1):
         stripped = para.strip()
         if not stripped or stripped.startswith((">", "#", "|", "```", "---")):

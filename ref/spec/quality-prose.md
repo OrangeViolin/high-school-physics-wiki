@@ -33,6 +33,8 @@
 | **自动修复** | `edit_page.py` → `_fix_em_dashes()` | 写文件前自动将 `——这` → `。这` | 无害，不绕过 |
 | **硬拦截** | `edit_page.py` → `_check_emdash_density()` + `_check_para_length()` | 含 2+ `——` 或超 200 字段落拒绝写入 | ❌ **不可绕过** |
 
+> **例外**：fenced code block（```` ``` ````）内部的段落不参与散文质量检查，避免 YAML/伪代码因含空行被拆段误拦。
+
 第三层工作原理：`edit_page.py` 是 enrich-quality 写文件的**唯一通道**。每次写入前执行：
 
 ```python
