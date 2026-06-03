@@ -1,6 +1,6 @@
 # RFC-memex-0037: ADM2 和其他创建基因的流程不得擅自添加新基因前缀
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-06-04
 - **Issue**: https://github.com/baojie/memex/issues/265
 - **Source wiki**: memex

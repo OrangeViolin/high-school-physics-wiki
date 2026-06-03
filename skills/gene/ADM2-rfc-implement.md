@@ -106,6 +106,24 @@ python3 wiki/scripts/rfc_constitution_check.py <rfc-file>
 
 ### 4. 按 memex 规范落地
 
+**基因前缀审批门控**：在创建新基因文件前，必须：
+
+1. 列出所有已使用的前缀（从 `skills/SKILL_W2_Butler基因表达.md` 前缀含义表 + `skills/gene/` 目录下实际文件）
+2. 检查 RFC 提议的基因是否能归入现有前缀（`ADM`/`AFF`/`BLK`/…）——如果可以，使用该现有前缀，不新建
+3. 只有确无现有前缀可归入时，才允许新建前缀
+4. 新建前缀前，必须先在 RFC issue 评论中说明提议的前缀、含义、归入理由，等待 24 小时静默期或用户明确批准
+
+**禁止 ADM2 直接修改 SKILL_W2 元数据**：ADM2 不得在实施 commit 中直接修改：
+
+- `SKILL_W2.md` 的前缀含义表
+- `SKILL_W2.md` 的 `ls` 模式匹配表达式
+- 基因 `_README.md` / `_KEYWORDS.md` 索引等元数据文件
+
+这些元数据的更新应：
+- 由 ADM2 在 RFC issue 评论中提出并标记为"需补充元数据更新"
+- 由单独的 housekeeping 流程（或用户在合并后手动）统一更新
+- 或由 ADM4-commit（butler 定期提交基因）在下轮循环中自动补充
+
 **新基因文件**（RFC 提议新增脚本时，必须同时建基因定义）：
 
 - 文件位置：`skills/gene/<PREFIX><N>-<slug>.md`
