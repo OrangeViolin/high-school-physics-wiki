@@ -155,6 +155,19 @@
   - stub 比率 = stub数 / N_entries × 100%（目标 Phase 2 结束时 < 20%）
   - featured 及以上比率 = (featured + premium) / N_entries × 100%（不做硬性目标，取搜索热度前 5% 设为 featured）
 
+- [ ] **确认质量分布上限（硬性约束，任何升档操作前必须检查）**：
+
+  | 质量档 | 占词条总数上限 | 说明 |
+  |--------|----------------|------|
+  | premium | **5%** | 搜索热度前 5%，旗舰展示 |
+  | featured | **5%** | 搜索热度 5–10% |
+  | featured+premium 合计 | **10%** | — |
+  | standard | 30–60% | 主体内容 |
+  | basic | < 30% | — |
+  | stub | < 20% | — |
+
+  超出上限时，升档操作应被基因层 pre-flight 拒绝，不进入编辑流程。
+
 - [ ] **类型覆盖完整性**：
   对照 `local/template/` 下的模板文件，确认每种主要类型当前有多少词条：
   ```bash
@@ -4214,6 +4227,8 @@ print('Phase 6 state 固化完成，wiki 进入 maintenance 模式')
 - [ ] `logs/grow/phase6/wikify-summary.md` 存在，全站 wikilink 注入完成（6-H 产出）
 - [ ] `local/memory/grow_phase6_summary.md` 存在，结论明确
 - [ ] state 和 `butler.json` 中 `grow_phase` 已更新为 `mature`，`mode` 为 `maintenance`
+
+> **/loop 协议**：mature 是稳态终止状态，不接受自动循环升档。任何升档操作必须显式用户请求。即使 `/loop continue` 被触发，butler 也不得执行 RCH2/RFT9 等升档 gene——仅允许内务维护操作（HKP）。
 
 ---
 

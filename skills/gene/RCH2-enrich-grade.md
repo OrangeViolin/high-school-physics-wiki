@@ -32,6 +32,33 @@ RCH2 **绝对禁止**只修改 frontmatter 的 `quality:` 字段而不添加实�
 - 页面质量 < premium
 - 明确知道缺口（字数/节/PN 不足）
 
+## ⚠️ Pre-flight：质量分布门控
+
+升档前必须检查全库质量分布是否已超上限。若目标质量档已达全局上限，拒绝本次升档：
+
+```python
+def check_upgrade_allowed(slug, current_quality, target_quality, pages_json):
+    entries = [v for k,v in pages_json.items()
+               if v.get('type') not in ('chapter','overview','list')]
+    total = len(entries)
+
+    if target_quality == 'premium':
+        n_premium = sum(1 for v in entries if v.get('quality')=='premium')
+        if n_premium / total >= 0.05:
+            return False, f'premium {n_premium}/{total}={n_premium/total:.1%} ≥ 5% 上限'
+
+    if target_quality in ('featured', 'premium'):
+        n_top = sum(1 for v in entries if v.get('quality') in ('featured','premium'))
+        if n_top / total >= 0.10:
+            return False, f'featured+ {n_top}/{total}={n_top/total:.1%} ≥ 10% 上限'
+
+    return True, ''
+```
+
+检查失败时跳过本次升档，butler/grow 自动转向其他可执行 gene（NEW1/QRY2/RFT2 等）。
+
+上限阈值见 `GROW.spec.md §0` 质量分布上限表。
+
 ## 执行步骤
 
 1. 运行 `compute_quality.py --dry-run` 诊断缺口（见 local/）
