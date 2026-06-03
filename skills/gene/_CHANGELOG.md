@@ -933,3 +933,13 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 
 **同步更新：**
 - _README.md：FIX 文件数 24→25，header 活跃基因 358→359（general 243→244），统计日期更新至 2026-05-31；FIX ① 内容恢复表新增 FIX27 行
+
+### 2026-06-04 · [memex] THM 前缀 → DSG 前缀
+
+**迁移：**
+- `THM1-apply-theme.md` → `DSG2-apply-theme.md`（新建 DSG 前缀，THM 前缀取消）
+- `UI1-hero-svg-design.md` → `DSG1-hero-svg-design.md`（新建；前身 UI1 试用前缀）
+
+**同步更新：**
+- _README.md：新增 DSG 前缀（2 个文件：DSG1/DSG2），移除 THM 前缀；header 活跃基因数不变（349→349，仅重命名）
+- _KEYWORDS.md：THM1→DSG2，新增 DSG1 条目

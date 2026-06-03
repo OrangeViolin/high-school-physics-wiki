@@ -1,6 +1,6 @@
 ---
-id: THM1-apply-theme
-group: THM
+id: DSG2-apply-theme
+group: DSG
 wu: 10
 diff_limit: 仅替换 docs/wiki/local/local.css
 sources: [memex]
@@ -10,7 +10,7 @@ tags: [setup, config]
 born: 2026-05-25
 ---
 
-# THM1 apply-theme — 应用 Wiki 主题配色
+# DSG2 apply-theme — 应用 Wiki 主题配色
 
 从 `wiki/themes/` 选择并应用主题配色方案到当前 Wiki。
 
@@ -48,9 +48,9 @@ for t in data:
 
 | 参数形式 | 示例 | 匹配规则 |
 |---------|------|---------|
-| 数字 ID | `THM1 31` | 精确匹配 `metadata.json` 的 `id` 字段 |
-| slug | `THM1 xuan-paper-classic` | 精确匹配 `slug` 字段 |
-| 名称 | `THM1 宣纸古籍` | 精确匹配 `name` 字段 |
+| 数字 ID | `DSG2 31` | 精确匹配 `metadata.json` 的 `id` 字段 |
+| slug | `DSG2 xuan-paper-classic` | 精确匹配 `slug` 字段 |
+| 名称 | `DSG2 宣纸古籍` | 精确匹配 `name` 字段 |
 
 ### 3. 替换 local.css
 

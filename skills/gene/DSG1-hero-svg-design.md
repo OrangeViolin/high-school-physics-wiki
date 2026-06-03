@@ -1,6 +1,6 @@
 ---
-name: UI1-hero-svg-design
-group: UI
+name: DSG1-hero-svg-design
+group: DSG
 description: 为 wiki 首页 Hero 区域设计并实现一个主题专属的 SVG 背景。每个 wiki 应有独一无二的设计，不重用其他 wiki 的布局或样式代码。基因指导设计流程，不提供共享 JS 引擎。
 wu: 40
 scope: memex
@@ -10,7 +10,7 @@ tags: [hero, ui, svg, frontend, design]
 born: 2026-06-04
 ---
 
-# UI1: Hero SVG 设计
+# DSG1: Hero SVG 设计
 
 ## 设计原则
 

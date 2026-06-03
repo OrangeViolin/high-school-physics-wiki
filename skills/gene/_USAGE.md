@@ -304,7 +304,7 @@ description: Gene 引用次数索引，按全项目引用文件数降序排列
 | 285 | 1 | SCN | SCN4-skill-discover | 方法论发现 |
 | 286 | 1 | SCN | SCN8-thematic-catalog | 主题分组语义扫描 |
 | 287 | 1 | STC | STC1-verse-block-detect | 语义区块与韵文检测——识… |
-| 288 | 1 | THM | THM1-apply-theme | 应用 Wiki 主题配色 |
+| 288 | 1 | DSG | DSG2-apply-theme | 应用 Wiki 主题配色 |
 | 289 | 0 | APP | APP1-syntax-highlight-render | 语法高亮渲染——将标注文… |
 | 290 | 0 | APP | APP2-kb-gamify | 知识库游戏化——将知识库… |
 | 291 | 0 | APP | APP3-personalized-reader | 个性化阅读配置——为阅读… |

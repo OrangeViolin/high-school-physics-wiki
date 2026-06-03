@@ -28,6 +28,7 @@
 | [BLK](#blk--批量操作) | **B**u**lk** | 10 | 17 | 批量操作（BLK1-10） |
 | [CHK](#chk--质检清单) | **Ch**ec**k**list | 14 | 41 | 质检清单（内容质量、基因组合规、wiki 合规、新页集成、引用合法性、编辑足迹、真实性抽样、首页部署、章节完整性、部署验证、零PN检测） |
 | [COR](#cor--语料校勘) | **Cor**pus | 10 | 19 | 语料校勘（古籍文本校正、句读、翻译、引文真实性等） |
+| [DSG](#dsg--设计) | **D**e**si**g**n** | 2 | 0 | 设计（Hero SVG 设计、主题配色应用） |
 | [EVT](#evt--事件提取) | **Ev**en**t** | 4 | 2 | 事件提取（事件识别、年代审查、动词标注等） |
 | [EVV](#evv--进化反思) | **Ev**ol**v**e | 8 | 16 | 进化反思（schema 反思、骨架合成、字段演化、分类体系分解规划、pilot 反思、type 裂变反思、类型体系演进） |
 | [FIX](#fix--错误修复p0-最高优先级) | **Fix** | 25 | 86 | 错误修复（FIX1-27，含间隙） |
@@ -58,7 +59,6 @@
 | [SCN](#scn--扫描发现) | **Sc**a**n** | 29 | 90 | 扫描发现（SCN1-29） |
 | [SRH](#srh--搜索索引构建) | **S**ea**r**c**h** | 1 | 8 | 搜索索引构建（SRH1-build-fts-index） |
 | [STC](#stc--结构分析) | S**t**ru**c**ture | 8 | 1 | 结构分析（篇章关系、词法、指代消解等） |
-| [THM](#thm--主题配色) | **Th**e**m**e | 1 | 0 | 主题配色（从 wiki/themes/ 选择并应用配色方案到 local.css） |
 
 ## 前缀功能分组
 
@@ -141,7 +141,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [SAF](#saf--项目安全) | 项目安全配置 |
 | [MTD](#mtd--方法论) | 方法论（skill 工程、页面图式） |
 | [RUL](#rul--规则积累) | 规则积累 |
-| [THM](#thm--主题配色) | 主题配色（Wiki 外观配色方案应用） |
+| [DSG](#dsg--设计) | 设计（Hero SVG 设计、主题配色应用） |
 
 ## scope 字段
 
@@ -909,11 +909,12 @@ SCN 是知识库发现与覆盖度评估的核心动作组，通常在 Butler �
 | [STC7-domain-glossary](STC7-domain-glossary.md) | 40 | 0 | 领域词表构建——19类专项词表提取 | classical-chinese | [shiji-kb] |
 | [STC8-anaphora-resolve](STC8-anaphora-resolve.md) | 50 | 0 | 指代消解——人称代词/身份指代链 | classical-chinese | [shiji-kb] |
 
-### THM · 主题配色
+### DSG · 设计
 
 | 文件 | WU | 引用数 | 说明 | scope | sources |
 |------|-----|--------|-------|-------|---------|
-| [THM1-apply-theme](THM1-apply-theme.md) | 10 | 0 | 应用 Wiki 主题配色（从 wiki/themes/ 选择并应用配色方案到 docs/wiki/local/local.css） | general | [memex] |
+| [DSG1-hero-svg-design](DSG1-hero-svg-design.md) | 40 | 0 | 为 wiki 首页设计主题专属 SVG Hero 背景 | memex | [memex] |
+| [DSG2-apply-theme](DSG2-apply-theme.md) | 10 | 0 | 应用 Wiki 主题配色（从 wiki/themes/ 选择并应用配色方案到 docs/wiki/local/local.css） | general | [memex] |
 
 每个动作的 scope 值见上表，值为 general / classical-chinese / literary-fiction / sci-fi / academic-text / memex-admin / all-wikis / cjk-only / wiki / corpus 之一。
 

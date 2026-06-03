@@ -3040,11 +3040,18 @@
   applies_to: [shiji-kb]
   brief: 指代消解——解析古籍中的人称代词/身份指代（美人→虞姬、上→帝王等），建立指代链。
 
-- id: THM1-apply-theme
-  group: THM
+- id: DSG2-apply-theme
+  group: DSG
   wu: 10
   keywords: [apply, theme, 应用, wiki, 主题配色]
   scope: general
+  applies_to: [memex]
+
+- id: DSG1-hero-svg-design
+  group: DSG
+  wu: 40
+  keywords: [hero, svg, design, 设计, 首页, 背景]
+  scope: memex
   applies_to: [memex]
   aliases: [setup, config]
   brief: 应用 Wiki 主题配色

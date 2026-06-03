@@ -38,6 +38,7 @@
 - `wiki/public/hero-gene/renderer.js` — git rm
 - `wiki/public/hero-gene/traits/munger.js` — git rm
 - `SKILL_W2` 中 HGN 前缀行 — 移除
+- `skills/gene/UI1-hero-svg-design.md` — git rm（试用 UI 前缀，后改为 DSG）
 
 ### 修正实施（正确）
 
@@ -45,8 +46,9 @@
 
 | # | RFC 要求 | 状态 | 说明 |
 |---|---------|------|------|
-| 1 | UI1-hero-svg-design 基因定义 | ✅ | 描述设计流程：理解主题 → 构思 → SVG → 集成 |
-| 2 | UI 前缀加入 SKILL_W2 | ✅ | 替代错误的 HGN 前缀 |
+| 1 | DSG1-hero-svg-design 基因定义 | ✅ | 描述设计流程：理解主题 → 构思 → SVG → 集成 |
+| 2 | DSG 前缀加入 SKILL_W2 | ✅ | THM 取消、DSG 替代、UI 试用取消 |
+| 3 | THM1-apply-theme → DSG2-apply-theme | ✅ | THM 前缀并入 DSG |
 
 **设计原则**：
 - 每个 wiki 有独一无二的 Hero SVG，不重用通用布局
@@ -61,6 +63,6 @@
 ## ADM3 Review（2026-06-04）
 
 **结论**: faithful
-**差异说明**: ADM2 初次实施方向错误（共享 JS 引擎），已回滚后按正确方向（设计流程指导）重新实施
+**差异说明**: ADM2 初次实施方向错误（共享 JS 引擎），已回滚后按正确方向（设计流程指导）重新实施；前缀经历 HGN → UI → DSG 三次迭代终定
 **Issue 关闭**: 是
 **RFC Status 更新**: implemented
