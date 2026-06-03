@@ -69,6 +69,30 @@
   - `$MEMEX_ROOT` 已指向 `~/memex`，symlink 有效
   - Git 仓库（主库 + site submodule，如有）均已正确克隆
 
+- [ ] **确认 PYTHON_ENV**：询问用户本 wiki 的 Python 脚本要走哪个解释器
+
+  > 此项影响所有 Python 脚本的调用路径。选择错误会导致 `ModuleNotFoundError`（详见 RFC-munger-0002）。
+
+  | 选项 | 说明 | 适用场景 |
+  |------|------|---------|
+  | **1. uv 虚拟环境**（推荐） | 依赖隔离，`uv sync` 安装 | 有 `pyproject.toml` / `uv.lock` 的项目 |
+  | **2. 全局 `python3`** | 系统或 pyenv 全局解释器 | 无依赖管理需求，或已全局装好依赖 |
+
+  选 1 时：
+  - 检查 `command -v uv`，缺则提示 `curl -LsSf https://astral.sh/uv/install.sh | sh` 并终止
+  - 执行 `uv sync`（或首次 `uv venv && uv sync`）
+  - 后续依赖添加用 `uv add <pkg>`，而非 `pip install`
+
+  选 2 时沿用现状，跳过 uv 检查。
+
+  确认后将以下字段写入 `local/config.md`：
+
+  ```markdown
+  | PYTHON_ENV    | uv               | uv \| system                    |
+  | PYTHON_BIN    | .venv/bin/python | 解释器绝对/相对路径             |
+  | PIP_CMD       | uv pip           | uv pip \| pip3                  |
+  ```
+
 ### 0-B 基础文件
 
 - [ ] 从 `$MEMEX_ROOT/README.spec.md` 复制并编辑 `README.md`

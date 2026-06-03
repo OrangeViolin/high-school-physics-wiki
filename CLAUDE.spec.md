@@ -20,6 +20,19 @@ MEMEX_ROOT="$HOME/memex"
 export MEMEX_ROOT
 ```
 
+## Python 环境
+
+Python 调用入口在 `local/config.md` 中配置（由 BIRTH 0-A 初始化）：
+
+| 键 | 值（uv 模式） | 值（system 模式） |
+|---|---|---|
+| `PYTHON_ENV` | `uv` | `system` |
+| `PYTHON_BIN` | `.venv/bin/python` | `python3` |
+| `PIP_CMD` | `uv pip` | `pip3` |
+
+- **uv 模式**（推荐）：项目有 `.venv/` 虚拟环境。首次调用 Python 前应验证 `PYTHON_BIN` 可用，不可用时提示 `uv sync`。
+- **system 模式**（默认兼容）：沿用全局 `python3`，配置缺失时自动视为 system。
+
 ## /boot
 
 定义在 `.claude/commands/boot.md`。执行 `BIRTH.md`，推进下一个未完成的 phase。
