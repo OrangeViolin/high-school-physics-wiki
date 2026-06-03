@@ -23,3 +23,27 @@
 **规范预检**: OK
 **安全预检**: OK
 **GitHub issue**: https://github.com/baojie/memex/issues/266
+
+---
+
+## ADM2 实施（2026-06-04）
+
+**实施清单**：
+
+| # | RFC 要求 | 状态 | 说明 |
+|---|---------|------|------|
+| 1 | GROW.spec.md §0 质量分布上限表 | ✅ | premium 5% / featured 5% / 合计 10% / standard/basic/stub 目标 |
+| 2 | RCH2 pre-flight check_upgrade_allowed() | ✅ | 决策层门控，拒绝分布已达标时的升档操作 |
+| 3 | mature /loop 协议 | ✅ | mature 拒绝自动循环升档，仅允许内务维护 |
+
+**Commits**:
+- [05dd3a6](https://github.com/baojie/memex/commit/05dd3a6): implement RFC-munger-0008
+
+---
+
+## ADM3 Review（2026-06-04）
+
+**结论**: faithful
+**差异说明**: 无。RFC 明确指出 edit_page.py 不应承载分布逻辑，实施严格遵循（gate 在 RCH2 基因层）
+**Issue 关闭**: 是
+**RFC Status 更新**: implemented
