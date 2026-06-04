@@ -134,7 +134,7 @@ memex/
 │       ├── edit_page.py     # 编辑 Wiki 页面（强制 append-only）
 │       └── compute_quality.py
 ├── docs/dist/               # GitHub Pages 源码——构建后的引擎产物
-│   ├── js/memex.min.{hash}.js  # 打包引擎：核心 + 全部 34 插件（内容哈希）
+│   ├── js/memex.min.{hash}.js  # 打包引擎：核心 + 全部 36 插件（内容哈希）
 │   ├── js/memex.min.js         # 同名，无版本回退副本
 │   ├── css/memex.min.{hash}.css
 │   ├── dist-version.json    # {"js":"memex.min.{hash}.js","css":"..."} — 版本清单

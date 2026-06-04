@@ -7,8 +7,39 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 
 ---
 
+## 2026-06-04
+
+- `feat` 主题扩充至 100 套，完善 schema + 三语注释
+- `feat` 首页分类默认显示 10 页，标题链接到分面浏览器
+- `feat` NEW36 基因首批精品样板页打造 + 方法论 summary + GROW Phase 2 集成
+- `feat` Hero 设计 Gene 系统（HGN）落地：UI 设计流程指导，回滚错误的 HGN 共享 JS 引擎方案（RFC-munger-0003）
+- `feat` BIRTH 初始化时让用户选择 Python 环境（RFC-munger-0002）
+- `feat` ADM2 新增基因前缀审批门控 + 禁止直接修改元数据（RFC-memex-0037）
+- `feat` GROW spec 引入质量分布上限 + pre-flight 门控（RFC-munger-0008）
+- `refactor` 建立 DSG 前缀，THM 取消并入 DSG（基因前缀整合）
+- `fix` pypinyin 在 egg 阶段安装，消除静默 fallback（RFC-munger-0004）
+- `fix` edit_page.py 散文质量检查跳过 fenced code block（RFC-munger-0007）
+- `fix` 搜索页加载 local.css 使其跟随主题配色
+- `docs` css + plugins README 补充配色覆盖机制与构建产出说明，重建 dist
+- `docs` 补全 RFC-munger-0002/0003/0004/0007/0008、RFC-memex-0037 的 ADM2/ADM3 日志
+
+## 2026-06-02
+
+- `feat` Phase 1-A 端口登记改为提 RFC，禁止子 wiki 直写 sys-ports.md（RFC-memex-0042）
+- `fix` corpus 跟踪策略改为用户选择制，解决 0-E 与 LAW.spec 矛盾（RFC-memex-0043）
+- `fix` 修补 boot 跑通中发现的 5 处文档/脚本小问题（RFC-memex-0044）
+- `fix` 语料类型补充 + hook 放行 memory 路径（RFC-memex-0045）
+- `fix` volume PN 方案端到端支持（RFC-memex-0039）
+- `fix` build_pn_source.py ImportError + 三段 PN 块级支持（RFC-memex-0040）
+- `fix` build_sentence_index `--wiki-root` 缺省时 NameError: ROOT
+- `fix` 发布时不再回填历史修订
+- `test` 补 RFC-memex-0039 测试覆盖 + VV 宽度扩到 1–4
+- `docs` 补全 RFC-memex-0039/0040/0042/0043/0044/0045 的 ADM2/ADM3 日志
+
 ## 2026-06-01
 
+- `feat` SKL1 基因封装 type=skill 页面生成流程
+- `feat` BIRTH backfill_recent 改用 hybrid 模式 + Phase 10 history 校验
 - `feat` home 插件 section 支持 `ids` 显式选页，不再依赖 tags 隐式过滤（RFC-liangjing-0025）
 - `feat` publish.sh `--push` 全 flag 扫描 + subtree 推送错误显式传播（RFC-liangjing-0024）
 - `feat` install_precommit_hook.sh 脚本 + BIRTH 可选步骤，预提交钩子自动化安装（RFC-liangjing-0023）
@@ -19,8 +50,17 @@ Types: `init` `feat` `fix` `refactor` `docs` `skill` `harness` `meta`
 - `fix` source-view 插件代码块背景固定 `#0d1117`，消除亮色/暗色主题切换时的背景闪烁（RFC-liangjing-0020）
 - `docs` route-map README 修正为 YAML 主格式描述（RFC-liangjing-0022）
 - `docs` GROW.spec.md 更新 Phase 5/6 内容，调整阶段转换规则
+- `fix` ADM2/ADM3 commit 引用统一为 7 位 SHA + 完整 URL 并验证可访问（基因 + workflow-rfc-cycle spec 同步）
+- `fix` 局域网 IP 访问时 plugins importmap local 检测
+- `fix` base.css 表格间隔行颜色使用 CSS 变量而非硬编码
+- `docs` BIRTH.spec Phase 4-A 段落间保留空行规则
+- `docs` build_chapter_pages 写入路径补上 page_bucket 分桶说明
+- `docs` 新增 liangjing GROW 实践沉淀
+- `docs` 新增 RFC-sanguo-0001 + 多则 RFC 处理日志
 - `docs` 记录 RFC-liangjing-0020~0026 和 RFC-memex-0034 处理日志
+- `chore` requirement 模板默认启用 pypinyin
 - `build` 更新 dist JS 构建产物（memex.min.f214b793f0.js）
+- `build` 同步复制 plugins/ 到 docs/dist 以保证兼容性
 
 ## 2026-05-30
 
