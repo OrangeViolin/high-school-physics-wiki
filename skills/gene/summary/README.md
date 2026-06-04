@@ -6,12 +6,15 @@
 
 | 文件 | 主题 | 收录 gene 数 | 简述 |
 |------|------|------------|------|
-| [error-detection-correction.md](error-detection-correction.md) | 错误发现与纠错 | ~77 | 发现/修复/规则积累三层体系；含按错误类型的快速索引和 butler 调度频率 |
+| [corpus-preparation.md](corpus-preparation.md) | 语料预处理 | ~7 | PRE 组流水线：OCR 修复→格式规范化→PN 标注；BIRTH Phase 3-6 依赖链路 |
 | [discovery-exploration.md](discovery-exploration.md) | 发现与探索 | ~50 | SCN/EVV/MEA 等发现类 gene；含新 wiki 启动序列和 butler 循环中的发现顺序 |
+| [error-detection-correction.md](error-detection-correction.md) | 错误发现与纠错 | ~77 | 发现/修复/规则积累三层体系；含按错误类型的快速索引和 butler 调度频率 |
 | [gene-evolution-cluster.md](gene-evolution-cluster.md) | 知识演化 | ~20 | EVV/RFT/ONT 等演化反思类 gene；供 wiki 建库后期治理阶段参考 |
 | [hallucination-detection.md](hallucination-detection.md) | 幻觉发现与防控 | ~17 | H1 引文幻觉/H2 事实幻觉/H3 归因幻觉三层；含字符串验证流水线和 butler 调度频率 |
+| [page-restructure.md](page-restructure.md) | 页面重构 | ~12 | RFT/QLT 组页面重组、去重、分段；梳理维基内容结构的原子操作 |
 | [pn-citation-accuracy.md](pn-citation-accuracy.md) | PN 溯源准确性与描述准确性 | ~17 | PN 是否指向正确段落 + wiki 描述是否忠实原文；含精度核验流水线和 butler 调度频率 |
 | [premium-seed-pages.md](premium-seed-pages.md) | 早期样板页打造方法论 | ~6（NEW36/SCN27/EVV5/EVV6/NEW1/SCN14）| 跨 6 wiki 实践提炼：选页判据 + 八要素打磨清单 + build→reflect→templatize 节奏 |
+| [wiki-lifecycle.md](wiki-lifecycle.md) | Wiki 生命周期 | ~15 | EGG/BIRTH/GROW 三阶段流程概述；各阶段调用的关键 gene 和 skill 序列 |
 
 ## Tag 体系（gene 级别）
 

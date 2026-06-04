@@ -7,7 +7,7 @@
 ```
 skills/
 ├── README.md               # 本文件
-├── gene/                   # 基因库（跨项目通用，约 310 个动作）
+├── gene/                   # 基因库（跨项目通用，367 个动作，364 活跃）
 │   ├── README.md           # 前缀体系与动作完整索引
 │   ├── ADM*.md             # ADM 组：memex 治理（RFC）
 │   ├── AFF*.md             # AFF 组：机构关联
@@ -41,8 +41,10 @@ skills/
 │   ├── RUL*.md             # RUL 组：规则积累
 │   ├── SAF*.md             # SAF 组：项目安全
 │   ├── SCN*.md             # SCN 组：扫描发现
+│   ├── SKL*.md             # SKL 组：技能
 │   ├── SRH*.md             # SRH 组：搜索索引
 │   ├── STC*.md             # STC 组：结构分析
+│   ├── DSG*.md             # DSG 组：设计
 │   └── local/              # 本项目专属设定与约定
 │       ├── README.md
 │       ├── _context.md     # 全局上下文（PN格式/工具/类型/质量标准）
@@ -70,7 +72,7 @@ skills/
 ## 关系说明
 
 - `SKILL_W0–W10`：Butler 工作规范主干，定义调度逻辑、质量标准、评估流程等
-- `gene/`：原子任务库，收录约 310 个跨 wiki 通用动作定义，是 W2 基因表达阶段的执行素材
+- `gene/`：原子任务库，收录 367 个（364 活跃）跨 wiki 通用基因定义，是 W2 基因表达阶段的执行素材
 - `gene/local/`：本项目的动作覆盖层，`_context.md` 提供全局上下文，各动作覆盖文件优先于 gene/ 中的通用定义
 - `butler/SKILL.md`：`/butler` skill 入口，包含授权声明、启动流程与关键规则；路径由 `butler/local/config.md` 配置
 

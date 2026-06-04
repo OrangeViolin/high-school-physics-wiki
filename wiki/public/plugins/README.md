@@ -16,7 +16,7 @@ memex wiki 插件系统。所有插件在 `plugins.json` 中声明，由 core �
 - **`js/memex.min.js`** — 所有插件合并为单个 bundle，生产环境使用此文件
 - **`plugins/` 目录** — 各插件源文件保留在此，用于兼容旧版动态加载路径（CDN 部署时 `plugins/` 目录仍然存在，`memex.min.js` 不可用时才逐个加载）。新项目应直接引用 `memex.min.js`
 
-## 插件总览（33 个）
+## 插件总览（34 个）
 
 ### 基础框架（2）
 
@@ -25,7 +25,7 @@ memex wiki 插件系统。所有插件在 `plugins.json` 中声明，由 core �
 | [i18n](i18n/) | 国际化 | 多语言支持（zh/en/ja）；挂载 `core.t()` / `core.lang` / `core.setLang()`；topnav 语言选择器 | ✓ | required |
 | [variable](variable/) | 模板变量 | 替换 MD 源中的 `{{varName}}` 占位符；变量定义见 `local/config/variables.js` | ✓ | no |
 
-### 页面渲染（9）
+### 页面渲染（10）
 
 | id | 中文名 | 说明 | core | localConfig |
 |----|--------|------|:----:|:-----------:|

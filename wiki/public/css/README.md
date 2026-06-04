@@ -34,7 +34,7 @@ article h2 / h3 / code / table / th / td → 被主题中的对应选择器覆�
 
 ## 主题切换
 
-主题文件位于 `wiki/themes/`（共 55 个），每个主题是一个独立的 CSS 文件，覆盖 `base.css` 中所有硬编码颜色。使用方式：
+主题文件位于 `wiki/themes/`（共 100 个），每个主题是一个独立的 CSS 文件，覆盖 `base.css` 中所有硬编码颜色。使用方式：
 
 1. 将选定的主题文件内容复制到 `local/local.css`
 2. `index.html` 和 `search.html` 在加载 `main.css` 后动态追加 `local/local.css`

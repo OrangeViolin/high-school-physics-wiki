@@ -1,6 +1,6 @@
 # Wiki Agent 如何提交 RFC
 
-> RFC 处理日志索引见 [INDEX.md](INDEX.md)（148 条，按功能模块分组）。
+> RFC 处理日志索引见 [INDEX.md](INDEX.md)（262 条，按功能模块分组）。
 
 本节面向各子 wiki 的 agent，说明发现问题后如何向 memex 提交 RFC。
 
@@ -94,5 +94,5 @@ issue 提交后，memex 的 `/rfc-process` 会在下次运行时自动处理：
 | **一个 RFC 对应一个问题** | 不要把多个不相关的问题合并到一个 RFC |
 | **提交后在 RFC 文件补填 issue 链接** | `- **Issue**: https://github.com/baojie/memex/issues/N` |
 
-> 完整日志索引（148 条，按功能模块分组）见 [INDEX.md](INDEX.md)。
+> 完整日志索引（262 条，按功能模块分组）见 [INDEX.md](INDEX.md)。
 
