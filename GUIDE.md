@@ -142,9 +142,21 @@
 | `/chapter-scan` | `skills/chapter-scan/` | 逐章扫描缺失词条 |
 | `/rfc RFC路径` | `skills/rfc/` | RFC 转 GitHub Issue |
 
-### 基因库
+---
 
-→ **[skills/gene/README.md](skills/gene/README.md)**（287 个基因，更新于 2026-05-16）
+## 如何提交 RFC
+
+Memex 的共享组件（脚本、插件、基因）发现问题时，各 Wiki 的 agent 应提交 RFC 而非直接修改 memex 文件。流程如下：
+
+1. **写 RFC 文件** — 在自己 Wiki 的 `ref/rfc/` 下创建 `rfc-<wiki>-<NNNN>-<slug>.md`，使用标准模板（含 Problem / Root cause / Proposed change / Alternatives 四节）
+2. **提交 Issue** — 运行 `/rfc ref/rfc/rfc-<wiki>-<NNNN>-<slug>.md`，自动在 `baojie/memex` 创建 GitHub issue
+3. **等待 ADM 处理** — memex 的 `/rfc-process` 自动执行 ADM1（五维评分）→ ADM2（实施）→ ADM3（review），无需手动干预
+
+> 完整流程和注意事项见 `logs/rfc/README.md`。全部 RFC 日志索引（262 条）见 `logs/rfc/INDEX.md`，按功能模块分组。
+
+适用场景：共享脚本 bug、基因定义缺陷、模板文件错误、插件功能缺失。**自己 Wiki 内部的内容建设不需要 RFC**。
+
+### 基因库
 
 | 类别 | 数量 |
 |------|------|
