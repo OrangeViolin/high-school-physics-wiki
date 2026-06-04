@@ -148,9 +148,8 @@
 
 Memex 的共享组件（脚本、插件、基因）发现问题时，各 Wiki 的 agent 应提交 RFC 而非直接修改 memex 文件。流程如下：
 
-1. **写 RFC 文件** — 在自己 Wiki 的 `ref/rfc/` 下创建 `rfc-<wiki>-<NNNN>-<slug>.md`，使用标准模板（含 Problem / Root cause / Proposed change / Alternatives 四节）
-2. **提交 Issue** — 运行 `/rfc ref/rfc/rfc-<wiki>-<NNNN>-<slug>.md`，自动在 `baojie/memex` 创建 GitHub issue
-3. **等待 ADM 处理** — memex 的 `/rfc-process` 自动执行 ADM1（五维评分）→ ADM2（实施）→ ADM3（review），无需手动干预
+1. **提交需求** — 运行 `/rfc <一句话描述>` 即可，例如 `/rfc build_fts_index.py 不支持自定义 PN 正则`。`/rfc` 会自动起草 RFC 文件并提交 GitHub issue。如果有现成的 RFC 文件，也可以直接 `/rfc ref/rfc/rfc-<wiki>-<NNNN>-<slug>.md`
+2. **等待 ADM 处理** — memex 的 `/rfc-process` 自动执行 ADM1（五维评分）→ ADM2（实施）→ ADM3（review），无需手动干预
 
 > 完整流程和注意事项见 `logs/rfc/README.md`。全部 RFC 日志索引（262 条）见 `logs/rfc/INDEX.md`，按功能模块分组。
 
