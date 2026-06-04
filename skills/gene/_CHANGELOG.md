@@ -934,6 +934,26 @@ butler skill 通用化重构，PN 括号支持多语言。新增 PDF 处理专�
 **同步更新：**
 - _README.md：FIX 文件数 24→25，header 活跃基因 358→359（general 243→244），统计日期更新至 2026-05-31；FIX ① 内容恢复表新增 FIX27 行
 
+### 2026-06-01 · [memex] 新建 SKL 前缀 + ONT 体系扩充
+
+**新增前缀（1 个）：**
+- **SKL**（Skill）：封装 `type=skill` 页面生成流程，含 frontmatter/H2 节/实例列表。首批基因：[SKL1-skill-page-build.md](SKL1-skill-page-build.md)（memex）
+
+**改名落地（2 个）：**
+- `TPG1-type-classify.md` → [ONT3-type-classify.md](ONT3-type-classify.md)（TPG 试用前缀取消，归入 ONT 体系）
+- `RFT5-type-system-reclassify.md` → [ONT4-type-system-reclassify.md](ONT4-type-system-reclassify.md)（类型分类迁移职能归入 ONT 体系）
+
+**废弃（1 个）：**
+- `FIX19-type-evolution.md` → [ONT5-type-evolution.md](ONT5-type-evolution.md)（移入 ONT 后标记 `deprecated: true`，由 EVV8 取代）
+
+**同步更新：**
+- _README.md：新增 SKL 前缀（1 个文件）；ONT 文件数 2→5（含 1 个废弃）
+
+### 2026-06-04 · [memex] 新增 NEW36 精品样板基因
+
+**新增基因（1 个）：**
+- [NEW36-seed-showcase-build.md](NEW36-seed-showcase-build.md)（memex）  （首批 10–15 页 quality:featured 精品样板奠基；与 SCN27 滚动循环互补，BIRTH Phase 7→8 之间一次性投入；scope: general，适用于所有新建 wiki 的 BIRTH 阶段）
+
 ### 2026-06-04 · [memex] THM 前缀 → DSG 前缀
 
 **迁移：**

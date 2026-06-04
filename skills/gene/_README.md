@@ -1,13 +1,13 @@
 # gene/ — 基因库
 
-> 共 360 个活跃基因（统计于 2026-05-31 · general: 245, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1；另有 3 个废弃基因（tags: [deprecated]）：FIX6、RFT6、CMT1
+> 共 364 个活跃基因（统计于 2026-06-04 · general: 247, classical-chinese: 70, literary-fiction: 20, academic-text: 12, memex-admin: 6, all-wikis: 4, memex: 1, sci-fi: 1, cjk-only: 1, wiki: 1, corpus: 1）；另有 3 个废弃基因：CMT1、RFT6、ONT5
 >
-> 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`
+> 查询废弃基因：`grep -rl "deprecated" skills/gene/*.md --include="*.md" | grep -v _README`（当前 3 个：CMT1、RFT6、ONT5）
 > 更新统计：每次新增/废弃基因后同步修改本行数字与废弃列表。
 
 原子任务库，收录来自所有 wiki 项目（ai-history、honglou、tongjian、three-body、shiji-kb）的标准化基因定义。
 
-> **引用数**：统计每个基因在全项目 `.md` / `.py` / `.sh` 中被引用的文件数量（排除基因自身、元文件 `_README`/`_CHANGELOG`/`_USAGE`、根目录 `CHANGELOG.md`、`skills/gene/summary/` 汇总文件）。由 `wiki/scripts/gen_gene_usage.py` 自动生成 `_USAGE.md` 后汇总。统计日期：2026-05-24。需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。
+> **引用数**：统计每个基因在全项目 `.md` / `.py` / `.sh` 中被引用的文件数量（排除基因自身、元文件 `_README`/`_CHANGELOG`/`_USAGE`、根目录 `CHANGELOG.md`、`skills/gene/summary/` 汇总文件）。由 `wiki/scripts/gen_gene_usage.py` 自动生成 `_USAGE.md` 后汇总。统计日期：2026-06-04。需更新时执行 `python3 wiki/scripts/gen_gene_usage.py` 即可。
 
 ## 设计原则
 
@@ -41,13 +41,13 @@
 | [MEA](#mea--度量统计) | **Mea**sure | 4 | 9 | 度量统计（覆盖度、内容深度、PN 缺口优先级、知识量K值） |
 | [MTD](#mtd--方法论) | **M**e**th**o**d** | 3 | 8 | 方法论（MTD1-4） |
 | [NER](#ner--实体消歧与分类) | **N**amed **E**ntity **R**ecognition | 7 | 2 | 实体消歧与分类（人名消歧、地名/官职分类等） |
-| [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 28 | 54 | 新建页面（不含 enrich 类）|
-| [ONT](#ont--本体构造) | **Ont**ology | 2 | 5 | 本体构造（分类树、OWL/RDF本体升格） |
+| [NEW](#new--新建内容) | **N**ew/**E**nrich/**W**rite | 29 | 54 | 新建页面（不含 enrich 类）|
+| [ONT](#ont--本体构造) | **Ont**ology | 5 | 5 | 本体构造（分类树、OWL/RDF本体升格、兜底分类、分类迁移、类型演进） |
 | [PRJ](#prj--项目管理) | **Pr**o**j**ect | 8 | 9 | 项目管理（Issue、Git、CHANGELOG、成本统计、dist 构建） |
-| [PRE](#pre--预处理) | **Pre**processing | 23 | 77 | 数据库构建等原子预处理步骤（PRE1-22） |
+| [PRE](#pre--预处理) | **Pre**processing | 24 | 77 | 数据库构建等原子预处理步骤（PRE1-23） |
 | [QLT](#qlt--质量审计) | **Qua****l**i**t**y | 8 | 25 | 质量审计 |
 | [QRY](#qry--语义查询) | **Qu**e**r**y | 3 | 0 | 语义查询（QRY1 统计页改造；QRY2 新建聚合页；QRY3 块语法检查） |
-| [QUO](#quo--引文标注) | **Quo**tation | 23 | 79 | 引文标注（QUO1-23） |
+| [QUO](#quo--引文标注) | **Quo**tation | 24 | 79 | 引文标注（QUO1-24） |
 | [RCH](#rch--深化丰富) | **e**n**R**i**ch** | 9 | 25 | 深化丰富（从 NEW 迁出） |
 | [RSN](#rsn--逻辑推理) | **Rea**so**n**ing | 5 | 8 | 逻辑推理（生卒年推断、矛盾检测、可信度评估） |
 | [REL](#rel--关系构建) | **Rel**ation | 5 | 2 | 关系构建（事件/人物/实体关系、SPO三元组） |
@@ -57,12 +57,13 @@
 | [RUL](#rul--规则积累) | **R**u**l**e | 1 | 5 | 规则积累 |
 | [SAF](#saf--项目安全) | **S****a****f**ety | 1 | 0 | 项目安全配置（deny 列表、Git 安全） |
 | [SCN](#scn--扫描发现) | **Sc**a**n** | 29 | 90 | 扫描发现（SCN1-29） |
+| [SKL](#skl--技能) | **S**K**i**l**l** | 1 | 0 | 技能（SKL1 技能页面构建） |
 | [SRH](#srh--搜索索引构建) | **S**ea**r**c**h** | 1 | 8 | 搜索索引构建（SRH1-build-fts-index） |
 | [STC](#stc--结构分析) | S**t**ru**c**ture | 8 | 1 | 结构分析（篇章关系、词法、指代消解等） |
 
 ## 前缀功能分组
 
-34 个前缀按职能归入 7 组，方便快速定位合适的基因。
+35 个前缀按职能归入 7 组，方便快速定位合适的基因。
 
 ### A · 内容建设
 新建词条、批量扩充、深化富化、配图。
@@ -137,6 +138,7 @@ wiki 日常运维、重构、项目管理与治理。
 | [PRJ](#prj--项目管理) | 项目管理（Issue、Git、CHANGELOG、成本） |
 | [APP](#app--应用构造) | 应用构造（渲染、游戏化、语义搜索、首页策展） |
 | [SRH](#srh--搜索索引构建) | 搜索索引构建 |
+| [SKL](#skl--技能) | 技能（SKL1 技能页面构建） |
 | [ADM](#adm--memex-治理) | memex 治理（RFC 评审/实施/review） |
 | [SAF](#saf--项目安全) | 项目安全配置 |
 | [MTD](#mtd--方法论) | 方法论（skill 工程、页面图式） |
@@ -563,7 +565,7 @@ LNT 对 wiki 页面和语料做格式合规性检查，按检查对象分三类�
 
 ### NEW · 新建内容
 
-NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。按内容类型分四类：**通用词条建页**（NEW1 基本页；NEW14 分类索引；NEW26 年份索引；NEW27 技术时间线；NEW28 国家索引；NEW34 静态分类；NEW30 字段批量回填）适用于所有 wiki，在 SCN 发现后排队执行；**古籍专项建页**（NEW16 官职历任；NEW17 君主列表；NEW18/21 年份/年号；NEW19 同名消歧；NEW20 成语典故；NEW22 历史名句；NEW33 政权）配合 NER/COR/RSN 系列输出，在实体分类完成后触发；**文学虚构建页**（NEW5 诗词；NEW8 金句；NEW9 纪元；NEW12 人物分类树；NEW13 虚构科技；NEW31/32/35 科学桥接/社会风貌/虚构年表）为 honglou 和 three-body 专用；**学术类建页**（NEW24 机构；NEW25 概念）为 ai-history 专用。NEW10/11 本体与人物群体建页是 NER 完成后的升格步骤；NEW15 自提案是 Butler W5 反思阶段的自演进机制。
+NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。按内容类型分四类：**通用词条建页**（NEW1 基本页；NEW14 分类索引；NEW26 年份索引；NEW27 技术时间线；NEW28 国家索引；NEW34 静态分类；NEW30 字段批量回填；NEW36 精品样板页）适用于所有 wiki，在 SCN 发现后排队执行；**古籍专项建页**（NEW16 官职历任；NEW17 君主列表；NEW18/21 年份/年号；NEW19 同名消歧；NEW20 成语典故；NEW22 历史名句；NEW33 政权）配合 NER/COR/RSN 系列输出，在实体分类完成后触发；**文学虚构建页**（NEW5 诗词；NEW8 金句；NEW9 纪元；NEW12 人物分类树；NEW13 虚构科技；NEW31/32/35 科学桥接/社会风貌/虚构年表）为 honglou 和 three-body 专用；**学术类建页**（NEW24 机构；NEW25 概念）为 ai-history 专用。NEW10/11 本体与人物群体建页是 NER 完成后的升格步骤；NEW15 自提案是 Butler W5 反思阶段的自演进机制。
 
 **① 通用词条建页**
 
@@ -577,6 +579,7 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 | [NEW28-country-page-build](NEW28-country-page-build.md) | 15 | 1 | 国家索引页建页（人物+机构双 query 块） | general | [shiji-kb] |
 | [NEW30-field-batch-populate](NEW30-field-batch-populate.md) | 30 | 1 | 实体字段批量参数化回填 | general | [three-body] |
 | [NEW34-static-category-build](NEW34-static-category-build.md) | 6 | 1 | 静态分类索引页生成（每类型一页，按 ID 排序） | general | [three-body] |
+| [NEW36-seed-showcase-build](NEW36-seed-showcase-build.md) | 60 | 0 | 首批 10–15 页 quality:featured 精品样板奠基 | general | [所有新建 wiki BIRTH 阶段] |
 
 **② 本体与群体升格**
 
@@ -624,6 +627,9 @@ NEW 覆盖所有新建页面场景，通常由 SCN 发现队列驱动触发。�
 |------|-----|--------|-------|-------|---------|
 | [ONT1-entity-to-class](ONT1-entity-to-class.md) | 60 | 3 | 实体→本体升格——分类树→OWL/RDF TTL | general | [shiji-kb] |
 | [ONT2-bottom-up-taxonomy](ONT2-bottom-up-taxonomy.md) | 80 | 2 | Bottom-Up概念分类树——实例→归纳→拆分/合并 | general | [shiji-kb] |
+| [ONT3-type-classify](ONT3-type-classify.md) | 10 | 0 | 兜底类型判定（fallback 类型归类） | general | [memex] |
+| [ONT4-type-system-reclassify](ONT4-type-system-reclassify.md) | 50 | 2 | 类型系统扩展与批量迁移 | general | [shiji-kb] |
+| [ONT5-type-evolution](ONT5-type-evolution.md) | 0 | 0 | 类型体系演进（已废弃，由 EVV8 取代） | general | [memex] |
 
 ### PRJ · 项目管理
 
@@ -832,6 +838,12 @@ QUO 覆盖从基础引文补充到深度文学注析的全范围引用标注，�
 | 文件 | WU | 引用数 | 说明 | scope | sources |
 |------|-----|--------|-------|-------|---------|
 | [SAF1-project-safety-settings](SAF1-project-safety-settings.md) | 5 | 0 | 新项目安全配置（deny 列表 / Git 安全 / 文件保护） | general | [shiji-kb] |
+
+### SKL · 技能
+
+| 文件 | WU | 引用数 | 说明 | scope | sources |
+|------|-----|--------|-------|-------|---------|
+| [SKL1-skill-page-build](SKL1-skill-page-build.md) | 150 | 0 | 技能页面构建（封装 type=skill 页面生成流程，含 frontmatter/H2 节/实例列表） | general | [memex] |
 
 ### SRH · 搜索索引构建
 
