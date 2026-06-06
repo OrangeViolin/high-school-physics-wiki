@@ -102,17 +102,7 @@
   - **必须包含**（至少含以下模式）：`tmp/`、`private/`、`*.pyc`、`__pycache__/`、`.DS_Store`、`node_modules/`、`.claude/settings.local.json`
   - **禁止包含**（以下路径不得出现在 .gitignore 中）：
     `local/`、`local/**`、`ref/`、`ref/**`、`logs/rfc/`、`logs/daily/`、`logs/butler/`（整目录，`logs/butler/*.log` 例外）、`data/sentence_index/`、`CLAUDE.md`、`LAW.md`、`CHANGELOG.md`、`README.md`、`BIRTH.md`
-  - `corpus/` 是否加入 `.gitignore` 取决于本步骤之后的语料跟踪模式选择（见下方）
-- [ ] **语料跟踪模式选择**：决定 `corpus/raw/` 是否纳入 git 跟踪：
-  - **A. 受版权保护**（商业书、论文等，默认推荐）→ 选择 **copyrighted 模式**：
-    - 在 `.gitignore` 追加 `corpus/raw/**`
-    - 在 `LAW.md` §二 注明版权归属和排除理由
-    - Phase 3 提交命令需适应 gitignore 状态
-  - **B. 公共领域**（经典、开源、自创、CC 协议）→ 选择 **public-domain 模式**：
-    - 保持 `.gitignore` 不含 `corpus/` 或 `corpus/raw/`
-    - 按 Phase 3 默认提交规则，语料全文受 git 跟踪
-  - > 选定后记录到 `BIRTH.md` 的 0-B 节和 `LAW.md` §二。**中途不可切换**——切换会破坏 git 历史：受版权文件一旦提交就永远在历史中。新建 wiki 在 Phase 3 开始前确认即可。
-  - > `.gitignore.example` 的 MUST-TRACK 中 `corpus/` 条目在本选择后按需实施。
+  - `corpus/raw/` 是否加入 `.gitignore` 由用户自行决定（默认不加，保留在 git 跟踪中）
 - [ ] 从 `$MEMEX_ROOT/LAW.spec.md` 复制创建 `LAW.md`：
   - 填写 `{{占位符}}`：项目基本参数、语料声明、PN 映射规则、页面类型等核心节
   - 删除不适用的可选节（Frontmatter 规范、Wikilink 规范、日志格式、标签约定等）
