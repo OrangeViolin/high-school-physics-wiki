@@ -84,7 +84,7 @@ export function injectH1Tabs(core, h1, pid) {
 function mountStatusBar(core, meta, broken) {
   const sfLabel = core.t?.('source_file') ?? 'Source';
   document.getElementById('src-info').innerHTML =
-    `<a href="${escapeHtml(meta.path)}" class="src-link" target="_blank">${sfLabel}: ${escapeHtml(meta.path)}</a>`;
+    `<a href="pages/${escapeHtml(meta.path)}" class="src-link" target="_blank">${sfLabel}: ${escapeHtml(meta.path)}</a>`;
   const brokenEl = document.getElementById('broken-info');
   if (!broken.length) { brokenEl.textContent = ''; return; }
   const uniq = [...new Set(broken)].sort();

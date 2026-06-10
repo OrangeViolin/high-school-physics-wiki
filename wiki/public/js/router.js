@@ -298,7 +298,7 @@ function renderFmRedirect(core, pid, meta, target) {
   document.getElementById('crumb').textContent = label;
   document.title = label + ' · ' + core.siteName;
   document.getElementById('src-info').innerHTML =
-    `<a href="${escapeHtml(meta.path)}" class="src-link" target="_blank">${core.t?.('source_file') ?? 'Source'}: ${escapeHtml(meta.path)}</a>`;
+    `<a href="pages/${escapeHtml(meta.path)}" class="src-link" target="_blank">${core.t?.('source_file') ?? 'Source'}: ${escapeHtml(meta.path)}</a>`;
   document.getElementById('broken-info').textContent = '';
 }
 
