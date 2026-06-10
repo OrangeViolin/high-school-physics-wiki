@@ -9,14 +9,34 @@
 <!-- CDN 基地址：本地 js/css 404 时自动降级至此（本地开发由 serve.js fallback 接管，CDN 仅用于静态部署） -->
 <meta name="cdn-base" content="https://baojie.github.io/memex/dist">
 
+<!-- ipaddr.js：供下方 importmap 检测在无 serve.js 注入标记时按 CIDR 识别 LAN/CGNAT 客户端。
+     必须同步加载于检测脚本之前（检测在解析期同步执行）。 -->
+<script src="https://cdn.jsdelivr.net/npm/ipaddr.js@2/ipaddr.min.js"></script>
+
 <!-- Import map：本地用 /plugins/（serve.js fallback），生产用 CDN
      document.write 确保 importmap 在所有 type="module" 脚本之前注入 -->
 <script>
 (function () {
   var h = location.hostname;
-  var local = h === 'localhost' || h === '127.0.0.1' || h === '::1'
-    || /^192\.168\./.test(h) || /^10\./.test(h)
-    || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+  // 运行环境优先由服务端注入的 window.__LOCAL__ 决定：serve.js 在 HTML 响应里注入
+  // <script>window.__LOCAL__=true</script>（早于本段）。__LOCAL__ 为真时短路，无需 ipaddr。
+  // 其次兜底：loopback 名称 + 按 CIDR 判定常见 LAN/CGNAT 段（兼容不经 serve.js 的本地预览）。
+  // 静态部署（GitHub Pages）无 serve.js、hostname 非 IP → 全部为假 → 走 CDN。
+  function isLan(ip) {
+    if (!window.ipaddr || !ipaddr.isValid(ip)) return false;
+    var addr = ipaddr.parse(ip);
+    if (addr.kind() !== 'ipv4') return false;
+    var lanRanges = {
+      private10:  [ipaddr.parseCIDR('10.0.0.0/8')],
+      private172: [ipaddr.parseCIDR('172.16.0.0/12')],
+      private192: [ipaddr.parseCIDR('192.168.0.0/16')],
+      cgnat:      [ipaddr.parseCIDR('100.64.0.0/10')],
+    };
+    return ipaddr.subnetMatch(addr, lanRanges, 'other') !== 'other';
+  }
+  var local = window.__LOCAL__ === true
+    || h === 'localhost' || h === '127.0.0.1' || h === '::1'
+    || isLan(h);
   var plugins = local ? '/plugins/' : 'https://baojie.github.io/memex/dist/plugins/';
   var map = '{"imports":{"@wiki/local/":"./local/","@wiki/plugins/":"' + plugins + '"}}';
   document.write('<script type="importmap">' + map + '<' + '/script>');

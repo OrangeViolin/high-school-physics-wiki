@@ -70,15 +70,34 @@ function serveOptional(urlPath, res) {
   return false;
 }
 
+// 注入到 HTML <head> 起始处的本地标记。
+// 前端据此判定"本地由 serve.js 提供"（→ importmap 用 /plugins/），
+// 必须早于 index.html 中生成 importmap 的内联脚本。静态部署无 serve.js → 标记缺失 → CDN。
+const LOCAL_FLAG = '<script>window.__LOCAL__ = true;</script>';
+
 function serveFile(filePath, urlPath, res) {
-  let final = filePath;
+  const final = filePath;
   const ext  = path.extname(final).toLowerCase();
   const type = MIME[ext] || 'application/octet-stream';
-  res.writeHead(200, {
+  const headers = {
     'Content-Type': type,
     'Cache-Control': 'no-store',
     'Access-Control-Allow-Origin': '*',
-  });
+  };
+  // HTML：读入后在 <head> 后注入 __LOCAL__ 标记再发送（不再纯流式）。
+  if (ext === '.html') {
+    fs.readFile(final, 'utf8', (err, html) => {
+      if (err) { res.writeHead(500); res.end(); return; }
+      const injected = html.includes(LOCAL_FLAG)
+        ? html
+        : html.replace(/<head(\s[^>]*)?>/i, (m) => m + '\n' + LOCAL_FLAG);
+      res.writeHead(200, headers);
+      res.end(injected);
+      console.log(`  GET ${urlPath} → 200 (+__LOCAL__)`);
+    });
+    return;
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(final).on('error', () => res.end()).pipe(res);
   console.log(`  GET ${urlPath} → 200`);
 }
