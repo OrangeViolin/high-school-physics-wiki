@@ -38,3 +38,5 @@
 
 **结论**: faithful —— 仅追加 RFC 指定一行，保持升序，无范围外改动。
 **RFC Status**: implemented
+**Commit**: d0ba330（memex main）
+**Issue**: #280 已关闭（completed）
