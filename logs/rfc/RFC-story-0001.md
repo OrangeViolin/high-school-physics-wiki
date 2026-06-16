@@ -49,3 +49,19 @@
 **RFC Status（memex 侧）**: implemented
 **Commit**: 113489b（memex main）
 **Issue**: #276 已关闭（completed）
+
+## 订正（2026-06-16）：端口 2014 → 2001
+
+**背景**: ADM2 初次实施依据 GitHub issue #276 正文/标题登记端口 **2014**。事后定位到 story
+wiki 本地 RFC 源文件 `wikis/lzy/story/ref/rfc/rfc-story-0001-port.md`，其请求端口为 **2001**
+（《故事》Robert McKee 周铁东译中文版初版年，中国电影出版社），与 issue 不符。
+
+**裁决**: 按 /rfc-process 铁律「RFC 文件为权威源」，以 2001 为准（用户确认）。
+
+| 项 | 改动 | 状态 |
+|----|------|------|
+| 1 | sys-ports.md：`2014 \| story \| …天津人民出版社…` → `2001 \| story \| …Robert McKee 周铁东译中文版出版年 2001`，仍位于 1997/2019 之间，升序不变 | ✓ |
+| 2 | story wiki RFC 文件 `状态: proposed → implemented`，并补 Implementation 节记录订正 | ✓ |
+| 3 | issue #276 追加订正评论（保持 closed，端口以 2001 为最终登记值） | ✓ |
+
+**验证**: 全表 `grep 2001` 订正前零命中后插入；2001 在端口参考表各系统/服务段均无冲突。
