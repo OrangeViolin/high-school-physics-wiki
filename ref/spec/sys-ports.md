@@ -346,6 +346,7 @@
 | 1956 | ai-history | 1956 年达特茅斯会议（AI 元年） |
 | 1965 | buffett | 巴菲特 1965 年接管 Berkshire Hathaway |
 | 1997 | ggs | 《枪炮、病菌与钢铁》出版年 |
+| 2014 | story | 《故事》中文版（周铁东译）2014 年天津人民出版社出版 |
 | 2019 | death-stranding | Death Stranding 2019 年发售 |
 | 2020 | aima | AIMA 第四版出版年 |
 | 4242 | hitchhiker | 42（生命、宇宙及一切的终极答案）× 101 = 4242 |
