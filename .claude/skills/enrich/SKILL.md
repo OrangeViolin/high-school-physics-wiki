@@ -57,8 +57,39 @@ description: 升级当前 wiki 页面质量一档（stub→basic→standard→fe
 | **散文不足** | 扩写叙述性内容（历史背景、技术细节、影响） |
 | **原文引用不足** | 运行 corpus_search.py 查找相关段落，以 blockquote 引用 |
 | **wikilink不足** | 为人名/系统/概念添加 [[wikilink]] |
+| **相关插图** | 检查是否已有 `:::image` 块或 frontmatter `image:` 字段；若无，按 PN 邻近从 images.json 查候选并嵌入（见下方插图步骤） |
 
-**操作优先级**：先补原文引用（素材来源） → 再写散文 → 最后加节。
+**操作优先级**：先补原文引用（素材来源） → 再写散文 → 最后加节 → 检查插图。
+
+### 插图检查与嵌入（images.json 不存在时跳过）
+
+```bash
+# 检查页面是否已有图片
+grep -E ":::image|^image:" <页面文件> && echo "已有图片" || echo "无图片"
+
+# 若无图片，且 images.json 存在，按页面关键 PN 查候选图片（最多 3 张）
+python3 -c "
+import json, os, sys
+f = 'docs/wiki/images.json'
+if not os.path.exists(f): sys.exit(0)
+pn = '$PN'   # 页面最相关 PN，从 PN 引注中取第一个
+imgs = json.load(open(f))
+hits = [i for i in imgs if str(i.get('pn','')) == pn or str(i.get('chapter','')) == str(int(pn.split('.')[0]))][:3]
+for img in hits:
+    print(img.get('path',''), img.get('caption',''))
+" 2>/dev/null
+```
+
+嵌入格式（路径使用 `images/` 前缀，RFC-memex-0044）：
+
+```
+:::image
+src: images/<文件名>
+alt: <图片说明>
+:::
+```
+
+约束：每词条 1–3 张；只引用 `docs/wiki/images/` 已有文件；无 images.json 或目录为空时自动跳过。
 
 ### 原文引用格式与全文依据规则
 

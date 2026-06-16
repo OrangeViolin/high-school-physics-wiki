@@ -85,12 +85,33 @@ python3 wiki/scripts/build_registry.py docs/wiki/pages --out /dev/null 2>&1 | gr
 
 若有大量 broken wikilink → 🟡 **链接不完整**
 
+#### 检查 G：插图引用有效性（docs/wiki/images/ 为空时跳过）
+
+```bash
+# 校验页面 :::image 块引用的文件是否存在、路径格式是否合规
+python3 -c "
+import re, os, sys
+img_dir = 'docs/wiki/images'
+if not os.path.isdir(img_dir) or not os.listdir(img_dir): sys.exit(0)  # 基础设施未就绪 → 跳过
+page = open('$page_file').read()
+for m in re.finditer(r'src:\s*(\S+)', page):
+    src = m.group(1)
+    if not src.startswith('images/'):
+        print('🟡 路径未用 images/ 前缀（RFC-memex-0044）:', src)
+    elif not os.path.exists(os.path.join('docs/wiki', src)):
+        print('🟡 引用文件缺失:', src)
+" 2>/dev/null
+```
+
+- 引用文件不存在于 `docs/wiki/images/`，或路径未用 `images/` 前缀（RFC-memex-0044）→ 🟡 **插图引用无效**
+- 报告但不阻断审查；无 `docs/wiki/images/` 或目录为空时自动跳过
+
 ## 违规分级与评分
 
 | 级别 | 符号 | 触发条件 | 扣分 |
 |------|------|---------|------|
 | 严重 | 🔴 | 捏造引用、违反Append-Only、单轮WU=1、绕过脚本直接写 pages/ | -10 |
-| 重要 | 🟡 | 表面升级（增量<50字）、别名过短、链接严重断裂 | -5 |
+| 重要 | 🟡 | 表面升级（增量<50字）、别名过短、链接严重断裂、插图引用无效（文件缺失/路径格式错） | -5 |
 | 一般 | 🟢 | 缺少反思日志、round_counter不更新、节结构不规范 | -2 |
 
 满分 100，低于 70 发出警告。

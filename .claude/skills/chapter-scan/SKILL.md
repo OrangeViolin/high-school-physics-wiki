@@ -59,11 +59,26 @@ for name in ['实体A', '实体B']:
 1-2 hits → P2（新建 stub）
 0 hits   → 跳过
 
-步骤 6 · 写入队列（仅P1/P2）
+步骤 6 · 查相关插图（可选，images.json 不存在时跳过）
 ──────────────────────────────────
+python3 -c "
+import json, os
+f = 'docs/wiki/images.json'
+if not os.path.exists(f): exit(0)
+imgs = json.load(open(f))
+chapter_imgs = [i for i in imgs if str(i.get('chapter','')) == str($NEXT)][:3]
+for img in chapter_imgs:
+    print(img.get('path',''), img.get('caption',''))
+" 2>/dev/null
+# 命中的图片路径格式为 images/<文件名>（RFC-memex-0044）
+# 将候选路径写入队列注释供 butler 建页时参考
+
+步骤 7 · 写入队列（仅P1/P2）
+──────────────────────────────────
+# 格式：- [ ] P1 create | 词条名 | 来自第N章扫描 | images: images/xxx.png（若步骤6有命中）
 echo "- [ ] P1 create | 词条名 | 来自第N章扫描" >> wiki/logs/butler/queue.md
 
-步骤 7 · 更新进度
+步骤 9 · 更新进度
 ──────────────────────────────────
 python3 -c "
 import json, os
