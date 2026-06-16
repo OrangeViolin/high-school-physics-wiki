@@ -36,3 +36,16 @@
 - 全表 `grep 2014` 插入前零命中后插入
 - 插入后复检：1997 → 2014 → 2019 → 2020，保持端口升序
 - 文档级变更，无脚本需 py_compile
+
+## ADM3 Review（2026-06-16）
+
+逐项对照 RFC Proposed change：
+
+| 项 | 期望 | 结果 |
+|----|------|------|
+| 1 | sys-ports.md「已分配」表追加 `2014 \| story \| …` | ✓ 已追加，按端口升序位于 1997/ggs 与 2019/death-stranding 之间 |
+
+**结论**: faithful —— 仅追加 RFC 指定一行，保持升序，无范围外改动。
+**RFC Status（memex 侧）**: implemented
+**Commit**: 113489b（memex main）
+**Issue**: #276 已关闭（completed）
