@@ -85,6 +85,8 @@ def load_pages(pages_root: Path) -> set[str]:
         clean_pid = pid.replace('[[', '').replace(']]', '')
         existing.add(clean_pid)
         existing.add(clean_pid.lower())
+        existing.add(f.stem)
+        existing.add(f.stem.lower())
 
         text = f.read_text(encoding='utf-8')
         m = re.match(r'\A---\s*\n(.*?)\n---\s*\n', text, re.DOTALL)
