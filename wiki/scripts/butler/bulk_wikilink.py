@@ -57,14 +57,21 @@ for slug, meta in all_pages.items():
             term_to_slug[alias] = slug
 
 # ── 2b. 常见中文词黑名单（不自动链接）───────────────────────────────
-# 从 local/deny_list.txt 读取，每行一词。各 wiki 维护各自的
-# local/deny_list.txt；文件不存在时静默跳过（不限制任何词条）。
-_deny_path = WIKI_ROOT / "local" / "deny_list.txt"
-if _deny_path.exists():
-    for line in _deny_path.read_text(encoding="utf-8").splitlines():
-        deny = line.strip()
-        if deny and not deny.startswith("#"):
-            term_to_slug.pop(deny, None)
+# 来源1：local/deny_list.txt（人工维护，文件不存在时静默跳过）
+# 来源2：data/scan_blacklist.txt（SCN28 自动维护，合并同步 RFC-memex-0047 方案A）
+def _load_deny(path) -> list:
+    if not path.exists():
+        return []
+    result = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        slug = line.split("|")[0].strip()  # 兼容 "slug | 日期 | 来源" 格式
+        if slug and not slug.startswith("#"):
+            result.append(slug)
+    return result
+
+for _deny in (_load_deny(WIKI_ROOT / "local" / "deny_list.txt") +
+              _load_deny(WIKI_ROOT / "data" / "scan_blacklist.txt")):
+    term_to_slug.pop(_deny, None)
 
 terms = sorted(term_to_slug.keys(), key=len, reverse=True)
 

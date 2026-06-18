@@ -47,7 +47,7 @@ python3 wiki/scripts/butler/bulk_wikilink.py --dry-run
 - 跳过 `## 参见` / `## 相关词条` 之后的内容
 - 不自链接（同页 label 不链自身）
 - 不匹配 len < 2 的词
-- 从 `local/deny_list.txt` 加载黑名单（常见中文词，防止自动链接产生大量误链）
+- 黑名单合并两个来源（RFC-memex-0047 方案A）：`local/deny_list.txt`（人工维护，不存在时跳过）+ `data/scan_blacklist.txt`（SCN28 自动维护，不存在时跳过）
 
 ## ⚠️ 作用范围：仅限 pages/*.md
 

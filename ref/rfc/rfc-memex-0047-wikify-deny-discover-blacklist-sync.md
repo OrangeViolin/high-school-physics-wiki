@@ -1,6 +1,6 @@
 # RFC-memex-0047: wikify deny list 与 discover 黑名单不同步导致通用词产生 broken wikilink
 
-- **Status**: proposed
+- **Status**: accepted
 - **Date**: 2026-06-16
 - **Issue**: https://github.com/baojie/memex/issues/288
 - **Source wiki**: money-master-game
