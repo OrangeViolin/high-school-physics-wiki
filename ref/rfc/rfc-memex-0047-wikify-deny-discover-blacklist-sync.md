@@ -1,6 +1,6 @@
 # RFC-memex-0047: wikify deny list 与 discover 黑名单不同步导致通用词产生 broken wikilink
 
-- **Status**: accepted
+- **Status**: implemented
 - **Date**: 2026-06-16
 - **Issue**: https://github.com/baojie/memex/issues/288
 - **Source wiki**: money-master-game
@@ -37,3 +37,10 @@ BLK3（`wikilink-pass`）和 SCN28（`wanted-discover`）各自维护独立黑�
 **方案 C（补丁 + 告警）**：在 SCN28 Phase 4 入队/写黑名单时，顺带扫描现有 wiki 页面，若发现已有 `[[X]]` wikilink 指向被 skip 的 X，则输出告警，提示使用 FIX16 清理。
 
 推荐优先实施方案 A，再逐步向方案 B 演进。
+
+## Implementation
+
+**Review**: faithful
+**Date**: 2026-06-18
+**Commits**:
+- [10d2b72](https://github.com/baojie/memex/commit/10d2b723621484896033c4459395cf82f19204bc): implement RFC-memex-0047: BLK3/BLK2 合并 scan_blacklist.txt 防通用词 broken wikilink
