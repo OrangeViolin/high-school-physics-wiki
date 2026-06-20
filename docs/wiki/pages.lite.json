@@ -127,6 +127,12 @@
       "aliases": [],
       "path": "physics/examples/electromagnetism-examples.md"
     },
+    "energy-momentum-examples": {
+      "type": "examples",
+      "label": "energy-momentum-examples",
+      "aliases": [],
+      "path": "physics/examples/energy-momentum-examples.md"
+    },
     "mechanics-examples": {
       "type": "examples",
       "label": "mechanics-examples",
@@ -138,6 +144,12 @@
       "label": "problem-solving-methods",
       "aliases": [],
       "path": "physics/examples/problem-solving-methods.md"
+    },
+    "thermo-modern-examples": {
+      "type": "examples",
+      "label": "thermo-modern-examples",
+      "aliases": [],
+      "path": "physics/examples/thermo-modern-examples.md"
     },
     "dianxue": {
       "type": "formula-index",
@@ -186,13 +198,15 @@
     "lixue": "lixue",
     "rexue": "rexue",
     "electromagnetism-examples": "electromagnetism-examples",
+    "energy-momentum-examples": "energy-momentum-examples",
     "mechanics-examples": "mechanics-examples",
     "problem-solving-methods": "problem-solving-methods",
+    "thermo-modern-examples": "thermo-modern-examples",
     "dianxue": "dianxue",
     "guangxue": "guangxue",
     "relixue": "relixue",
     "yundongxue": "yundongxue"
   },
-  "page_count": 27,
-  "generated": "2026-06-20T19:29:31Z"
+  "page_count": 29,
+  "generated": "2026-06-20T19:31:09Z"
 }

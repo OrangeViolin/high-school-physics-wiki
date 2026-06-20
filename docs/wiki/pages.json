@@ -363,6 +363,28 @@
       "blockquote_count": 1,
       "total_refs": 0
     },
+    "energy-momentum-examples": {
+      "type": "examples",
+      "label": "energy-momentum-examples",
+      "aliases": [],
+      "tags": [
+        "能量",
+        "动量",
+        "例题",
+        "碰撞",
+        "子弹打木块",
+        "人船模型",
+        "爆炸"
+      ],
+      "path": "physics/examples/energy-momentum-examples.md",
+      "prose_len": 7792,
+      "prose_chars": 7167,
+      "h2_count": 6,
+      "pn_count": 0,
+      "wikilink_count": 1,
+      "blockquote_count": 1,
+      "total_refs": 0
+    },
     "mechanics-examples": {
       "type": "examples",
       "label": "mechanics-examples",
@@ -396,7 +418,29 @@
       "pn_count": 0,
       "wikilink_count": 3,
       "blockquote_count": 1,
-      "total_refs": 2
+      "total_refs": 4
+    },
+    "thermo-modern-examples": {
+      "type": "examples",
+      "label": "thermo-modern-examples",
+      "aliases": [],
+      "tags": [
+        "热学",
+        "近代物理",
+        "例题",
+        "气体",
+        "光电效应",
+        "氢原子",
+        "核衰变"
+      ],
+      "path": "physics/examples/thermo-modern-examples.md",
+      "prose_len": 8778,
+      "prose_chars": 7486,
+      "h2_count": 5,
+      "pn_count": 0,
+      "wikilink_count": 1,
+      "blockquote_count": 1,
+      "total_refs": 0
     },
     "dianxue": {
       "type": "formula-index",
@@ -477,13 +521,15 @@
     "lixue": "lixue",
     "rexue": "rexue",
     "electromagnetism-examples": "electromagnetism-examples",
+    "energy-momentum-examples": "energy-momentum-examples",
     "mechanics-examples": "mechanics-examples",
     "problem-solving-methods": "problem-solving-methods",
+    "thermo-modern-examples": "thermo-modern-examples",
     "dianxue": "dianxue",
     "guangxue": "guangxue",
     "relixue": "relixue",
     "yundongxue": "yundongxue"
   },
-  "page_count": 27,
-  "generated": "2026-06-20T19:29:31Z"
+  "page_count": 29,
+  "generated": "2026-06-20T19:31:09Z"
 }
