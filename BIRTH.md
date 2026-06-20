@@ -57,3 +57,37 @@
 
 > **comply**: pass
 > Phase 0 完成于 2026-06-21
+
+---
+
+## Phase 1：引擎接通
+
+> **comply**: pass
+
+### 1-A 端口确认
+
+- [x] PORT=2019 已写入 `local/config.md`
+- [x] CDN_BASE=`https://baojie.github.io/memex/dist` 已确认
+
+### 1-B 建立 docs/ 结构
+
+- [x] `docs/index.html`：重定向到 wiki/
+- [x] `docs/.nojekyll`：已创建
+- [x] `docs/wiki/index.html`：从模板创建，替换了 Wiki 名称和 favicon
+- [x] JS/CSS 路径验证通过
+
+### 1-C wiki-daemon.sh
+
+- [x] 从 `wiki-daemon.sh.example` 创建，配置 WIKI_NAME=gaozhong-wuli, PORT=2019
+- [x] `chmod +x wiki-daemon.sh`
+
+### 1-D 共享脚本
+
+- [x] `page_utils.py` 存在
+- [x] `serve.js` 存在
+
+### 1-E 提交
+
+- [x] Phase 1 文件已提交
+
+> Phase 1 完成于 2026-06-21
