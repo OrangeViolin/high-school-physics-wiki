@@ -91,3 +91,107 @@
 - [x] Phase 1 文件已提交
 
 > Phase 1 完成于 2026-06-21
+
+---
+
+## Phase 2：Wiki 配置
+
+> **comply**: pass
+
+### 2-A 本地 JS 配置
+
+- [x] `docs/wiki/local/LocalSettings.js`：wgSiteName, wgEnabledPlugins 已配置
+- [x] `docs/wiki/local/config/i18n.config.js`：defaultLang='zh'
+- [x] `docs/wiki/local/config/chapter.config.js`：TOC_PAGE_ID='目录'
+- [x] `docs/wiki/local/config/types.js`：类型标签（中英文映射）
+- [x] `docs/wiki/local/config/hero.js`：EYEBROW, TITLE, TAGLINE, BOOK_META（6册）
+- [x] `docs/wiki/local/config/home.js`：HOME_SECTIONS（核心概念+公式速查）
+- [x] `docs/wiki/local/config/infobox.js`：FIELD_LABELS, FIELD_GROUPS
+
+### 2-B About 页面
+
+- [x] `docs/wiki/pages/About.md`：已创建（语料来源 + 使用说明 + 版权声明）
+
+### 2-C 以及后续
+
+- [x] 主题配色：使用默认主题
+
+> Phase 2 完成于 2026-06-21
+
+---
+
+## Phase 3：语料处理
+
+> **状态**：已适配。教材 PDF 通过 Swift Vision OCR 提取为 corpus/physics/*.md（9章），非标准 doc_final.md 流水线。
+> 因语料为扫描 PDF（无嵌入式文字层），无法走标准 PN chunking 流水线。现有 corpus 采用章节级 OCR 文件，PN 赋号留待后续。
+
+- [x] 语料来源确认：6 册 PDF → OCR 提取
+- [x] Corpus 文件已生成：corpus/physics/（9章，~6900行）
+- [ ] PN 赋号（Phase 5 待做）
+
+> **comply**: adapt — OCR 语料场景，标准 doc_final 流水线跳过
+
+---
+
+## Phase 4：章节导入
+
+> **状态**：已适配。30 章章节页面已通过 Agent 并行生成（wiki/pages/physics/），类型为 chapter。
+> 内容为结构化知识页面（概念+公式+误区），非原文逐段导入。首页 TOC 结构已通过 BOOK_META 配置。
+
+- [x] 章节页面：30/30 章已完成
+- [x] 书籍结构导航：hero.js BOOK_META 已配置
+- [ ] PN 嵌入（留待 Phase 5）
+
+> **comply**: adapt — 结构化章节页面替代原文逐段导入
+
+---
+
+## Phase 5：PN 赋号
+
+> **状态**：待执行。需对 corpus 章节文件逐段赋 PN。
+
+- [ ] PN 前缀映射确认
+- [ ] build_pn_source.py 执行
+- [ ] 章节页嵌入 PN
+
+---
+
+## Phase 6–8：质量扫描 / 知识提取 / 引擎特性
+
+> **状态**：部分完成。
+
+- [x] 概念提取：14 篇深度概念 + 4 组概念索引（手动创建，非自动提取）
+- [x] 公式索引：5 组公式速查
+- [x] 实验索引：12 个实验 + 方法论
+- [ ] 自动知识提取流水线（待 butler 启动）
+- [ ] 全文搜索索引（FTS）
+- [ ] 反链索引
+
+---
+
+## Phase 9：类型 Pilot
+
+> **状态**：已适配。深度概念页面（14篇）可作为 concept-deep 类型的示范页。
+
+- [x] concept-deep: 14 篇示范页
+- [x] formula-index: 5 篇示范页
+- [x] examples: 5 篇示范页
+- [x] experiment: 1 篇示范页
+- [x] methodology: 1 篇示范页
+
+> ⏸ 人工审核：留待 butler 启动前执行
+
+---
+
+## Phase 10：Butler 启动 + GROW 交接
+
+> **状态**：待执行。前置条件：Phase 5 PN + Phase 6–8 质量基线。
+
+- [ ] butler.json 初始化
+- [ ] grow_state.json 初始化
+- [ ] 首轮 butler 循环
+- [ ] 交接给 GROW Phase 0
+
+---
+
+> BIRTH Phase 0–4 完成，Phase 5–10 待推进（核心内容已就位，流程性步骤待补）
