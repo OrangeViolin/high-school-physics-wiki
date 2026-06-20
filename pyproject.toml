@@ -1,0 +1,11 @@
+[project]
+name = "gaozhong-wuli-wiki"
+version = "0.1.0"
+description = "高中物理 Wiki — 人教版（2019版）知识库"
+requires-python = ">=3.12"
+dependencies = [
+    "pypinyin>=0.50",
+]
+
+[tool.uv]
+dev-dependencies = []

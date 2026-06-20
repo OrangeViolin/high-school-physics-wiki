@@ -1,26 +1,57 @@
-# Dependencies
-node_modules/
+# ============================================================
+# 高中物理 Wiki .gitignore
+# 基于 $MEMEX_ROOT/.gitignore.example 实例化
+# ============================================================
 
-# Build artifacts
-wiki/public/pages.json
-wiki/public/pages.lite.json
-wiki/public/backlinks.json
-wiki/public/recent.*.jsonl
-
-# Python cache
-**/__pycache__/
+# Python
 *.pyc
+*.pyo
+*.pyd
+__pycache__/
+.venv/
+venv/
+*.egg-info/
 
-# Local overrides (not committed, project-specific)
-# wiki/public/local/
+# Node
+node_modules/
+package.json
+package-lock.json
 
-# Editor swap files
+# OS / Editor
+.DS_Store
+Thumbs.db
 *.swp
 *.swo
+*~
 
-# Logs
-wiki/logs/
+# 临时文件
+tmp/
+*.tmp
+
+# 运行时锁文件
+*.lock
+logs/butler/*.lock
+.claude/scheduled_tasks.lock
+
+# 运行时日志
+*.log
+logs/butler/*.log
 logs/wiki-server.log
 
+# 私有内容（草稿、本地笔记等）
 private/
 
+# Claude Code 本地覆盖（用户专属，不提交）
+.claude/worktrees/
+.claude/settings.local.json
+
+# ============================================================
+# ⚠️  MUST-TRACK：以下路径禁止出现在 .gitignore 中
+# ============================================================
+# local/ logs/rfc/ logs/daily/ corpus/（public-domain模式）
+# data/sentence_index/ CLAUDE.md LAW.md CHANGELOG.md README.md BIOS.md .gitignore
+# ============================================================
+
+# 项目特定排除
+# corpus/raw/ 中的 PDF 原始文件（版权材料，不跟踪）
+corpus/raw/**

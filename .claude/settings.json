@@ -51,7 +51,23 @@
       "Bash(git -C *memex* reset*)",
       "Bash(*expanduser*memex*)",
       "Bash(*open*$MEMEX_ROOT*)",
-      "Bash(*open*~/memex*)"
+      "Bash(*open*~/memex*)",
+      "Bash(git commit*)",
+      "Bash(python* *open* *memex* *'w'*)",
+      "Bash(python* *open* *memex* *'a'*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/restrict_to_project.py\""
+          }
+        ]
+      }
     ]
   }
 }
