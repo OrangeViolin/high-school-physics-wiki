@@ -13,6 +13,90 @@
       "aliases": [],
       "path": "physics/b1-bixiu1/xuyan.md"
     },
+    "bohr-model-transition": {
+      "type": "concept-deep",
+      "label": "bohr-model-transition",
+      "aliases": [],
+      "path": "physics/concepts/deep/bohr-model-transition.md"
+    },
+    "closed-circuit-ohm": {
+      "type": "concept-deep",
+      "label": "closed-circuit-ohm",
+      "aliases": [],
+      "path": "physics/concepts/deep/closed-circuit-ohm.md"
+    },
+    "coulombs-law-electric-field": {
+      "type": "concept-deep",
+      "label": "coulombs-law-electric-field",
+      "aliases": [],
+      "path": "physics/concepts/deep/coulombs-law-electric-field.md"
+    },
+    "electric-potential-energy": {
+      "type": "concept-deep",
+      "label": "electric-potential-energy",
+      "aliases": [],
+      "path": "physics/concepts/deep/electric-potential-energy.md"
+    },
+    "faraday-lenz-law": {
+      "type": "concept-deep",
+      "label": "faraday-lenz-law",
+      "aliases": [],
+      "path": "physics/concepts/deep/faraday-lenz-law.md"
+    },
+    "ideal-gas-law": {
+      "type": "concept-deep",
+      "label": "ideal-gas-law",
+      "aliases": [],
+      "path": "physics/concepts/deep/ideal-gas-law.md"
+    },
+    "kinetic-energy-theorem": {
+      "type": "concept-deep",
+      "label": "kinetic-energy-theorem",
+      "aliases": [],
+      "path": "physics/concepts/deep/kinetic-energy-theorem.md"
+    },
+    "lorentz-force-circular": {
+      "type": "concept-deep",
+      "label": "lorentz-force-circular",
+      "aliases": [],
+      "path": "physics/concepts/deep/lorentz-force-circular.md"
+    },
+    "mechanical-energy-conservation": {
+      "type": "concept-deep",
+      "label": "mechanical-energy-conservation",
+      "aliases": [],
+      "path": "physics/concepts/deep/mechanical-energy-conservation.md"
+    },
+    "momentum-conservation": {
+      "type": "concept-deep",
+      "label": "momentum-conservation",
+      "aliases": [],
+      "path": "physics/concepts/deep/momentum-conservation.md"
+    },
+    "newton-second-law": {
+      "type": "concept-deep",
+      "label": "newton-second-law",
+      "aliases": [],
+      "path": "physics/concepts/deep/newton-second-law.md"
+    },
+    "newton-three-laws-comparison": {
+      "type": "concept-deep",
+      "label": "newton-three-laws-comparison",
+      "aliases": [],
+      "path": "physics/concepts/deep/newton-three-laws-comparison.md"
+    },
+    "photoelectric-effect": {
+      "type": "concept-deep",
+      "label": "photoelectric-effect",
+      "aliases": [],
+      "path": "physics/concepts/deep/photoelectric-effect.md"
+    },
+    "thermodynamics-first-law": {
+      "type": "concept-deep",
+      "label": "thermodynamics-first-law",
+      "aliases": [],
+      "path": "physics/concepts/deep/thermodynamics-first-law.md"
+    },
     "diancixue": {
       "type": "concept-index",
       "label": "diancixue",
@@ -36,6 +120,24 @@
       "label": "rexue",
       "aliases": [],
       "path": "physics/concepts/rexue.md"
+    },
+    "electromagnetism-examples": {
+      "type": "examples",
+      "label": "electromagnetism-examples",
+      "aliases": [],
+      "path": "physics/examples/electromagnetism-examples.md"
+    },
+    "mechanics-examples": {
+      "type": "examples",
+      "label": "mechanics-examples",
+      "aliases": [],
+      "path": "physics/examples/mechanics-examples.md"
+    },
+    "problem-solving-methods": {
+      "type": "methodology",
+      "label": "problem-solving-methods",
+      "aliases": [],
+      "path": "physics/examples/problem-solving-methods.md"
     },
     "dianxue": {
       "type": "formula-index",
@@ -65,15 +167,32 @@
   "alias_index": {
     "index": "index",
     "xuyan": "xuyan",
+    "bohr-model-transition": "bohr-model-transition",
+    "closed-circuit-ohm": "closed-circuit-ohm",
+    "coulombs-law-electric-field": "coulombs-law-electric-field",
+    "electric-potential-energy": "electric-potential-energy",
+    "faraday-lenz-law": "faraday-lenz-law",
+    "ideal-gas-law": "ideal-gas-law",
+    "kinetic-energy-theorem": "kinetic-energy-theorem",
+    "lorentz-force-circular": "lorentz-force-circular",
+    "mechanical-energy-conservation": "mechanical-energy-conservation",
+    "momentum-conservation": "momentum-conservation",
+    "newton-second-law": "newton-second-law",
+    "newton-three-laws-comparison": "newton-three-laws-comparison",
+    "photoelectric-effect": "photoelectric-effect",
+    "thermodynamics-first-law": "thermodynamics-first-law",
     "diancixue": "diancixue",
     "jindaiwuli": "jindaiwuli",
     "lixue": "lixue",
     "rexue": "rexue",
+    "electromagnetism-examples": "electromagnetism-examples",
+    "mechanics-examples": "mechanics-examples",
+    "problem-solving-methods": "problem-solving-methods",
     "dianxue": "dianxue",
     "guangxue": "guangxue",
     "relixue": "relixue",
     "yundongxue": "yundongxue"
   },
-  "page_count": 10,
-  "generated": "2026-06-20T15:28:55Z"
+  "page_count": 27,
+  "generated": "2026-06-20T19:29:31Z"
 }
