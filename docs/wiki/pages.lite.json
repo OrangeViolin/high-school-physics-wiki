@@ -1,0 +1,79 @@
+{
+  "_schema_version": 2,
+  "pages": {
+    "index": {
+      "type": "unknown",
+      "label": "index",
+      "aliases": [],
+      "path": "physics/x3-xuanze3/index.md"
+    },
+    "xuyan": {
+      "type": "unknown",
+      "label": "xuyan",
+      "aliases": [],
+      "path": "physics/b1-bixiu1/xuyan.md"
+    },
+    "diancixue": {
+      "type": "concept-index",
+      "label": "diancixue",
+      "aliases": [],
+      "path": "physics/concepts/diancixue.md"
+    },
+    "jindaiwuli": {
+      "type": "concept-index",
+      "label": "jindaiwuli",
+      "aliases": [],
+      "path": "physics/concepts/jindaiwuli.md"
+    },
+    "lixue": {
+      "type": "formula-index",
+      "label": "lixue",
+      "aliases": [],
+      "path": "physics/formulas/lixue.md"
+    },
+    "rexue": {
+      "type": "concept-index",
+      "label": "rexue",
+      "aliases": [],
+      "path": "physics/concepts/rexue.md"
+    },
+    "dianxue": {
+      "type": "formula-index",
+      "label": "dianxue",
+      "aliases": [],
+      "path": "physics/formulas/dianxue.md"
+    },
+    "guangxue": {
+      "type": "formula-index",
+      "label": "guangxue",
+      "aliases": [],
+      "path": "physics/formulas/guangxue.md"
+    },
+    "relixue": {
+      "type": "formula-index",
+      "label": "relixue",
+      "aliases": [],
+      "path": "physics/formulas/relixue.md"
+    },
+    "yundongxue": {
+      "type": "formula-index",
+      "label": "yundongxue",
+      "aliases": [],
+      "path": "physics/formulas/yundongxue.md"
+    }
+  },
+  "alias_index": {
+    "index": "index",
+    "xuyan": "xuyan",
+    "diancixue": "diancixue",
+    "jindaiwuli": "jindaiwuli",
+    "lixue": "lixue",
+    "rexue": "rexue",
+    "dianxue": "dianxue",
+    "guangxue": "guangxue",
+    "relixue": "relixue",
+    "yundongxue": "yundongxue"
+  },
+  "page_count": 10,
+  "generated": "2026-06-20T15:28:55Z"
+}
