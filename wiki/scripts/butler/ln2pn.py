@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+[DEPRECATED] — 不鼓励使用，仅保留向后兼容（来源: RFC-memex-0015）。
+
 给定语料文件行号，返回对应的 PN（NNN-PPP）。
 
 PN 权威来源：data/pn-source.json（由 build_pn_source.py 构建）。
